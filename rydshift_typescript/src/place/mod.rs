@@ -31,6 +31,9 @@ pub(crate) enum PatternPlace {
     /// A field its struct declares of a type parameter, which any code may have written, read
     /// as code that names its type holds it.
     Given(Box<PatternPlace>, Given),
+    /// An addressed reference held as the value it refers to, not as the `Ref` of its place
+    /// (`expressions/addressed`).
+    Valued(Box<PatternPlace>),
 }
 
 #[derive(Clone, Debug)]
@@ -74,6 +77,9 @@ impl PatternPlace {
     }
 
     pub(crate) fn of_expression(codegen: &TsCodegen<'_, '_>, expression: &Expression) -> Self {
+        if codegen.addressed_reference(&expression.ty) && !codegen.holds_addressed(expression) {
+            return Self::Valued(Box::new(Self::temporary(codegen, expression)));
+        }
         match &expression.kind {
             ExpressionKind::Local(local) => codegen
                 .local_name(*local)
@@ -113,7 +119,7 @@ impl PatternPlace {
                             ReferenceMutability::Shared
                         },
                         pointee,
-                        codegen.index,
+                        codegen,
                     ),
                     Type::Unit
                     | Type::RawPointer { .. }
@@ -184,14 +190,34 @@ impl PatternPlace {
 
     fn temporary(codegen: &TsCodegen<'_, '_>, expression: &Expression) -> Self {
         let name = codegen.temp("patternValue");
-        let value = codegen.compile_expr(expression);
-        codegen.push(codegen.js.let_decl(
-            &name,
-            Some(codegen.compile_type(&expression.ty)),
-            Some(value),
-            false,
-        ));
+        // An addressed reference is matched as the `Ref` where it is one.
+        let (value, ty) = if codegen.holds_addressed(expression) {
+            (
+                codegen.expression(expression),
+                codegen.compile_type(&expression.ty),
+            )
+        } else if let Type::Reference { pointee, .. } = &expression.ty
+            && codegen.addressed_reference(&expression.ty)
+        {
+            (codegen.compile_expr(expression), codegen.compile_type(pointee))
+        } else {
+            (
+                codegen.compile_expr(expression),
+                codegen.compile_type(&expression.ty),
+            )
+        };
+        codegen.push(codegen.js.let_decl(&name, Some(ty), Some(value), false));
         Self::Local(name)
+    }
+
+    /// What a pattern is matched against where `value`, `scrutinee` compiled as it is stored, was
+    /// spilled to `name`.
+    pub(crate) fn spilled(codegen: &TsCodegen<'_, '_>, scrutinee: &Expression, name: String) -> Self {
+        if codegen.addressed_reference(&scrutinee.ty) && !codegen.holds_addressed(scrutinee) {
+            Self::Valued(Box::new(Self::Local(name)))
+        } else {
+            Self::Local(name)
+        }
     }
 
     pub(crate) fn field(self, key: impl Into<String>) -> Self {
@@ -236,9 +262,17 @@ impl PatternPlace {
         self,
         mutability: ReferenceMutability,
         pointee: &Type,
-        index: &CrateIndex<'_>,
+        codegen: &TsCodegen<'_, '_>,
     ) -> Self {
+        let index = codegen.index;
+        if let Self::Valued(base) = self {
+            return *base;
+        }
         match mutability {
+            // A shared reference whose place the crate keeps is the `Ref` of that place.
+            ReferenceMutability::Shared if codegen.addressed_pointee(pointee) => {
+                Self::RefValue(Box::new(self))
+            }
             ReferenceMutability::Shared => self,
             ReferenceMutability::Mutable
                 if matches!(pointee, Type::Parameter(_) | Type::Projection { .. }) =>
@@ -294,6 +328,7 @@ impl PatternPlace {
             Self::Given(base, given) => {
                 codegen.field_given(base.read(codegen), given.place, &given.ty, given.span)
             }
+            Self::Valued(base) => base.read(codegen),
         }
     }
 
@@ -310,7 +345,8 @@ impl PatternPlace {
             Self::SomePayload(base, _)
             | Self::ObjectDeref(base)
             | Self::GenericDeref(base)
-            | Self::Given(base, _) => base.target(codegen),
+            | Self::Given(base, _)
+            | Self::Valued(base) => base.target(codegen),
         }
     }
 
@@ -333,7 +369,7 @@ impl PatternPlace {
                     .js
                     .call(codegen.runtime(RuntimeValue::Some), [value]),
             ),
-            Self::Given(base, _) => base.assign(codegen, value),
+            Self::Given(base, _) | Self::Valued(base) => base.assign(codegen, value),
             Self::ObjectDeref(base) => codegen.js.call(
                 codegen.runtime(RuntimeValue::AssignInPlace),
                 [base.read(codegen), value],
@@ -434,7 +470,7 @@ impl PatternPlace {
                     [base.reference(codegen)?, mapping],
                 ))
             }
-            Self::Local(_) | Self::ObjectDeref(_) | Self::GenericDeref(_) => None,
+            Self::Local(_) | Self::ObjectDeref(_) | Self::GenericDeref(_) | Self::Valued(_) => None,
         }
     }
 }

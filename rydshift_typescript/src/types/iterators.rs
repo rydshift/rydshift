@@ -85,6 +85,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 .get(index)
                 .map_or_else(|| js.ty_never(), |part| self.compile_type(part))
         };
+        // A part a map lends, which is its `Ref` where the crate reads the addresses of its type.
+        let lent = |index: usize| {
+            arguments.get(index).map_or_else(
+                || js.ty_never(),
+                |part| {
+                    self.compile_type(&Type::Reference {
+                        mutable: false,
+                        pointee: Ty::new(part.clone()),
+                    })
+                },
+            )
+        };
         Some(match std_type {
             StdType::SliceIter
             | StdType::OptionIter
@@ -92,8 +104,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::Iterated(_)
             | StdType::VecSplice
             | StdType::Peekable
-            | StdType::MapKeys
             | StdType::MapIntoKeys => part(0),
+            StdType::MapKeys => lent(0),
             // Each item is a slice of the elements.
             StdType::Windows | StdType::Chunks => js.ty_array(part(0)),
             StdType::SliceIterMut => arguments.first().map_or_else(
@@ -119,10 +131,10 @@ impl<'a> TsCodegen<'_, 'a> {
             StdType::Chars | StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => {
                 js.ty_string()
             }
-            StdType::HashMapIntoIter | StdType::HashMapIter | StdType::BTreeMapRange => {
-                js.ty_tuple(vec![part(0), part(1)])
-            }
-            StdType::MapValues | StdType::MapIntoValues => part(1),
+            StdType::HashMapIntoIter => js.ty_tuple(vec![part(0), part(1)]),
+            StdType::HashMapIter | StdType::BTreeMapRange => js.ty_tuple(vec![lent(0), lent(1)]),
+            StdType::MapValues => lent(1),
+            StdType::MapIntoValues => part(1),
             StdType::Option
             | StdType::Result
             | StdType::ControlFlow

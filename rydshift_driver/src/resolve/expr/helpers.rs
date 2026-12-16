@@ -68,6 +68,7 @@ pub(super) fn index_expression(
         &[body.thir[index].ty],
         body.thir[lhs].span,
     );
+    body.record_indexed_layout(lhs, index);
     let base = body.place_operand(lhs);
     let index = body.expr(index);
     ExpressionKind::Index {

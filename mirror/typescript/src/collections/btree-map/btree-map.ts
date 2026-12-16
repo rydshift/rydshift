@@ -391,13 +391,13 @@ export function extend<K, V>(self: BTreeMap<K, V>, entries: Iterable<[K, V]>, dr
   }, BTREE_MAP_EXTEND_FOR_EACH);
 }
 
-function firstKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
+export function firstKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
   if (self.root === null) return null;
   const edge = firstLeafEdge(self.root);
   return edge.index < nodeLen(edge.node) ? edge : null;
 }
 
-function lastKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
+export function lastKv<K, V>(self: BTreeMap<K, V>): Handle<K, V> | null {
   if (self.root === null) return null;
   return nextBackKv(lastLeafEdge(self.root));
 }

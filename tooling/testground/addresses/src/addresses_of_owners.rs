@@ -1,8 +1,10 @@
 //! Covers: fixtures::owner_addresses.
 //! `{:p}` of what owns what it points at: a box writes where its value lies, which a move of the
 //! box leaves as it is, and an `Rc` or an `Arc` where its clones' value does. A pointer to a trait
-//! object writes its vtable beside that, and one to a slice or text its length. No address is
-//! printed: only what must hold of them.
+//! object writes its vtable beside that, and one to a slice or text its length. A box of a value
+//! held by value lies where it is however it moves, and one of a zero-sized value or closure at its
+//! alignment, the one address printed; of the rest only what must hold of them. A box of a trait
+//! object of the standard library's writes where its value lies and its type's vtable.
 
 use std::pin::Pin;
 use std::rc::Rc;
@@ -110,9 +112,65 @@ fn raw_objects() {
     println!("{}", format!("{pointer:p}") == format!("{object:p}"));
 }
 
+/// What holds nothing, which a box holds at no allocation.
+struct Marker;
+
+/// A box of a value held by value lies where it is however it moves, and one of a zero-sized
+/// value or closure lies at its alignment.
+fn values_and_closures() {
+    let mut number = Box::new(5u8);
+    let before = format!("{number:p}");
+    *number += 1;
+    let moved = number;
+    println!(
+        "values {} {} {} {}",
+        before == format!("{moved:p}"),
+        before == format!("{:p}", Box::new(5u8)),
+        before == format!("{:p}", &raw const *moved),
+        *moved
+    );
+    let first = Box::new(Marker);
+    let second = Box::new(Marker);
+    println!(
+        "markers {first:p} {}",
+        format!("{first:p}") == format!("{second:p}")
+    );
+    let quiet: Box<dyn Fn() -> u8> = Box::new(|| 1);
+    let other: Box<dyn Fn() -> u8> = Box::new(|| 2);
+    let base = *moved;
+    let counting: Box<dyn Fn() -> u8> = Box::new(move || base);
+    let shown = format!("{counting:p}");
+    let kept = counting;
+    // A vtable lies where the program was loaded, which differs from run to run.
+    println!(
+        "closures {} {} {} {} {}",
+        format!("{quiet:p}").starts_with("Pointer { addr: 0x1, metadata: DynMetadata(0x"),
+        format!("{quiet:p}") == format!("{other:p}"),
+        shown == format!("{kept:p}"),
+        shown == format!("{quiet:p}"),
+        quiet() + other() + kept()
+    );
+}
+
+/// Boxes of a trait object of the standard library's: each where its error lies, beside the
+/// vtable of its type, which a move keeps.
+fn errors() {
+    let parsed: Box<dyn std::error::Error> = Box::new("x".parse::<u8>().unwrap_err());
+    let other: Box<dyn std::error::Error> = Box::new("y".parse::<u8>().unwrap_err());
+    let shown = format!("{parsed:p}");
+    let moved = parsed;
+    println!(
+        "errors {} {} {moved}",
+        shown == format!("{moved:p}"),
+        shown == format!("{other:p}")
+    );
+}
+
 pub fn main() {
     boxes();
     wide_boxes();
     counted();
     raw_objects();
+    values_and_closures();
+    errors();
 }

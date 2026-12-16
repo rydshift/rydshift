@@ -216,8 +216,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let value = self.value(operand, out)?;
                 self.unsized_pointer(value, (&operand.ty, ty), &Unsizing::Slice, span, out)
             }
-            CoercionKind::FunctionTraitObject { trait_id } => {
-                self.function_object(operand, *trait_id, ty, span, out)
+            CoercionKind::FunctionTraitObject { trait_id, vtable } => {
+                self.function_object(operand, (*trait_id, *vtable), ty, span, out)
             }
             CoercionKind::RangeBounds { proof } => self.range_view(operand, proof, ty, span, out),
             CoercionKind::IntoIterator { proof, .. } => {

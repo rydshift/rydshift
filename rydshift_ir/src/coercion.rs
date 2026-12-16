@@ -1,6 +1,6 @@
 //! How a coercion changes a value's representation.
 
-use super::call::{Proof, TraitId};
+use super::call::{Proof, TraitId, TypeIdentity};
 use super::layout::LayoutSite;
 use super::places::Storage;
 use super::symbol::CallerLocation;
@@ -34,6 +34,14 @@ pub enum NullMade {
     /// A place, as `Place`, of a pointee whose size generic code learns from the layout `site`
     /// hands it, which is refused only where that size is not zero.
     SizedPlace(LayoutSite),
+}
+
+/// The vtable a trait object of a callable is made with, one for each type it is made of, as
+/// rustc's: of the type the program names, or of the whole type a site hands generic code.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CallableVtable {
+    Named(TypeIdentity),
+    Handed(LayoutSite),
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -78,6 +86,7 @@ pub enum CoercionKind {
     },
     FunctionTraitObject {
         trait_id: super::std_item::StdTrait,
+        vtable: CallableVtable,
     },
     TraitObject {
         trait_id: TraitId,

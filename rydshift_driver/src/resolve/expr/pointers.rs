@@ -206,6 +206,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             },
             ty: self.ty(borrow, span),
             span: self.resolver.span(span),
+        };
+        // A `&mut` is placed where it is made, which finds where its part lies by its span, as an
+        // ordinary borrow's.
+        if self.is_part(place)
+            && let Some(within) = self.within(place)
+        {
+            self.placed_borrows.push(rydshift_ir::body::PlacedBorrow {
+                span: borrowed.span,
+                within,
+            });
         }
+        borrowed
     }
 }

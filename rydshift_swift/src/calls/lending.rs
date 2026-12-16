@@ -33,7 +33,7 @@ impl<'ir> Lowering<'ir, '_> {
         for (position, ((value, argument), param)) in
             values.iter_mut().zip(arguments).zip(params).enumerate()
         {
-            if crate::items::inout::passed_place(function, position).is_some() {
+            if crate::items::inout::passed_place(self.module.context, function, position).is_some() {
                 continue;
             }
             // An argument of a trait object's type is a borrow of one, which the resolver makes

@@ -204,6 +204,24 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // A mutable borrow of an element that is an object is the object itself.
         let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
+        // A getter gives the places of the elements where the crate reads their addresses.
+        let gets_elements = matches!(function, VecFunction::First | VecFunction::Iter)
+            || function == VecFunction::IntoIter
+                && matches!(receiver_ty, Some(Type::Reference { mutable: false, .. }));
+        let mut placed = false;
+        if gets_elements
+            && let (Some(element), Some(receiver), Some(first)) =
+                (element, arguments.first(), values.first_mut())
+        {
+            let held = std::mem::replace(first, self.js.null());
+            *first = match self.laid_out_row(held, receiver, element, span) {
+                Ok(laid_out) => {
+                    placed = true;
+                    laid_out
+                }
+                Err(held) => held,
+            };
+        }
         let method = match function {
             // The resolver makes each a call of the impl's record.
             VecFunction::ExtendOne | VecFunction::ExtendReserve => {
@@ -245,7 +263,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     value
                 };
             }
-            VecFunction::BoxNew | VecFunction::AsSlice | VecFunction::IntoBoxedSlice => {
+            VecFunction::BoxNew => {
+                return match (values.into_iter().next(), arguments.first()) {
+                    (Some(value), Some(held)) => self.made_box(value, &held.ty, layouts, span),
+                    _ => self.rejected(span, "rydshift: Vec wrapper without a value"),
+                };
+            }
+            VecFunction::AsSlice | VecFunction::IntoBoxedSlice => {
                 return match values.into_iter().next() {
                     Some(value) => value,
                     None => self.rejected(span, "rydshift: Vec wrapper without a value"),
@@ -268,14 +292,17 @@ impl<'a> TsCodegen<'_, 'a> {
             VecFunction::IntoIter => match receiver_ty {
                 Some(Type::Reference { mutable: true, .. }) if objects => VecMethod::IterMutObjects,
                 Some(Type::Reference { mutable: true, .. }) => VecMethod::IterMut,
+                Some(Type::Reference { mutable: false, .. }) if placed => VecMethod::IterMut,
                 Some(Type::Reference { mutable: false, .. }) => VecMethod::Iter,
                 Some(_) | None => VecMethod::IntoIter,
             },
             VecFunction::Push => VecMethod::Push,
             VecFunction::Len => VecMethod::Len,
+            VecFunction::Iter if placed => VecMethod::IterMut,
             VecFunction::Iter => VecMethod::Iter,
             VecFunction::Pop => VecMethod::Pop,
             VecFunction::Clear => VecMethod::Clear,
+            VecFunction::First if placed => VecMethod::FirstMut,
             VecFunction::First => VecMethod::First,
             VecFunction::IsEmpty => VecMethod::IsEmpty,
             VecFunction::ToVec => VecMethod::ToVec,

@@ -35,16 +35,24 @@ impl<'a> TsCodegen<'_, 'a> {
         let through = if let Some(method) = RefRecordMethod::of_place(trait_id) {
             self.lent_by_place(mutable, pointee).then_some(method)
         } else if equality || trait_id == TraitId::Std(StdTrait::PartialOrd) {
-            Some(match (mutable, equality) {
-                (false, true) => RefRecordMethod::SharedPartialEq,
-                (false, false) => RefRecordMethod::SharedPartialOrd,
-                (true, true) => RefRecordMethod::PartialEq,
-                (true, false) => RefRecordMethod::PartialOrd,
+            let placed = !mutable && self.addressed_pointee(pointee);
+            Some(match (mutable, equality, placed) {
+                (false, true, false) => RefRecordMethod::SharedPartialEq,
+                (false, false, false) => RefRecordMethod::SharedPartialOrd,
+                (false, true, true) => RefRecordMethod::PlacedPartialEq,
+                (false, false, true) => RefRecordMethod::PlacedPartialOrd,
+                (true, true, _) => RefRecordMethod::PartialEq,
+                (true, false, _) => RefRecordMethod::PartialOrd,
             })
         } else {
-            (mutable && self.reference_is_boxed(pointee))
-                .then(|| RefRecordMethod::of(trait_id))
-                .flatten()
+            // A shared reference held as the `Ref` of its place is read through, as a mutable one
+            // of a value held by value is.
+            let held = if mutable {
+                self.reference_is_boxed(pointee)
+            } else {
+                self.addressed_pointee(pointee)
+            };
+            held.then(|| RefRecordMethod::of(trait_id)).flatten()
         };
         match through {
             Some(method) => self.js.call(

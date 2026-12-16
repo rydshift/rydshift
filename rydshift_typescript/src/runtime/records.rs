@@ -62,6 +62,9 @@ pub enum RefRecordMethod {
     /// `PartialEq` and `PartialOrd` of a shared borrow: the value's, called at the borrow's site.
     SharedPartialEq,
     SharedPartialOrd,
+    /// The same of a shared borrow held as the `Ref` of its place, which is read through.
+    PlacedPartialEq,
+    PlacedPartialOrd,
     /// The traits of writing, reading and seeking, whose record of a place of the borrow reaches
     /// the borrow.
     FmtWrite,
@@ -126,6 +129,8 @@ impl RefRecordMethod {
             Self::CloneShared => "cloneShared",
             Self::SharedPartialEq => "sharedPartialEq",
             Self::SharedPartialOrd => "sharedPartialOrd",
+            Self::PlacedPartialEq => "placedPartialEq",
+            Self::PlacedPartialOrd => "placedPartialOrd",
             Self::FmtWrite => "fmtWrite",
             Self::IoWrite => "ioWrite",
             Self::IoRead => "ioRead",

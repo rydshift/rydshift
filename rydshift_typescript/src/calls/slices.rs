@@ -8,7 +8,7 @@ use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -47,6 +47,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let element = arguments
             .first()
             .and_then(|receiver| element_of(&receiver.ty));
+        // What splits, windows or chunks a shared slice gives copies of its elements, which lie
+        // elsewhere than the slice's, so a crate that reads their addresses is refused them.
+        if matches!(
+            function,
+            SliceFunction::SplitAt | SliceFunction::Windows | SliceFunction::Chunks
+        ) && let Some(element) = &element
+        {
+            self.unplaced(&Type::Slice(Ty::new((*element).clone())), span);
+        }
         let borrowing = impls.iter().find(|proof| {
             proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
         });
@@ -187,6 +196,32 @@ impl<'a> TsCodegen<'_, 'a> {
             arguments.get(1).map(|index| index.ty.peel_references()),
             Some(Type::Int(IntType::Usize))
         );
+        // A getter gives the places of the elements where the crate reads their addresses, as a
+        // mutable one does of elements held by value.
+        let gets_elements = matches!(
+            function,
+            SliceFunction::Last
+                | SliceFunction::FirstMut
+                | SliceFunction::LastMut
+                | SliceFunction::SplitFirstMut
+                | SliceFunction::SplitLastMut
+                | SliceFunction::IterMut
+        ) || matches!(function, SliceFunction::Get | SliceFunction::GetMut) && !by_range;
+        let mut placed = false;
+        if gets_elements
+            && let (Some(element), Some(receiver), Some(first)) =
+                (element, arguments.first(), values.first_mut())
+        {
+            let held = std::mem::replace(first, self.js.null());
+            *first = match self.laid_out_row(held, receiver, element, span) {
+                Ok(laid_out) => {
+                    placed = true;
+                    laid_out
+                }
+                Err(held) => held,
+            };
+        }
+        let boxed = boxed || placed;
         let method = match function {
             SliceFunction::Len => VecMethod::Len,
             SliceFunction::SplitAtMut => VecMethod::SplitAtMut,
@@ -243,6 +278,7 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::Fill => VecMethod::Fill,
             SliceFunction::Repeat => VecMethod::Repeat,
             SliceFunction::CloneFromSlice => VecMethod::CloneFromSlice,
+            SliceFunction::Last if placed => VecMethod::LastMut,
             SliceFunction::Last => VecMethod::Last,
             SliceFunction::FirstMut if boxed => VecMethod::FirstMut,
             SliceFunction::FirstMut => VecMethod::First,
@@ -253,6 +289,7 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::SplitLastMut if boxed => VecMethod::SplitLastMut,
             SliceFunction::SplitLastMut => VecMethod::SplitLastMutObjects,
             SliceFunction::Get if by_range => VecMethod::GetRange,
+            SliceFunction::Get if placed => VecMethod::GetMut,
             SliceFunction::Get => VecMethod::Get,
             SliceFunction::GetMut if by_range => VecMethod::GetMutRange,
             SliceFunction::GetMut if boxed => VecMethod::GetMut,

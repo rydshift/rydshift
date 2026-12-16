@@ -7,7 +7,7 @@ import type { Default, Hash, PartialEq } from "../../lang/traits.ts";
 import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
-import { ref } from "../../lang/ref.ts";
+import { fieldRef } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
@@ -230,9 +230,7 @@ export function get<K, V, S>(self: HashMap<K, V, S>, key: K): Option<V> {
 }
 
 export function placeOf<K, V>(pair: Pair<K, V>): Ref<V> {
-  return ref(() => pair.value, (value) => {
-    pair.value = value;
-  });
+  return fieldRef(pair, "value");
 }
 
 export function getMut<K, V, S>(self: HashMap<K, V, S>, key: K): Option<Ref<V>> {
@@ -315,7 +313,7 @@ export function clear<K, V, S>(self: HashMap<K, V, S>, drops?: EntryDrops<K, V>)
   self.store.clearNoDrop();
 }
 
-function pairs<K, V, S>(self: HashMap<K, V, S>): Pair<K, V>[] {
+export function pairs<K, V, S>(self: HashMap<K, V, S>): Pair<K, V>[] {
   return self.store.entries().map(({ pair }) => pair);
 }
 

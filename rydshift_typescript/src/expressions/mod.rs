@@ -8,6 +8,7 @@ mod arguments;
 mod array_casts;
 mod c_str_conversions;
 mod callable_objects;
+mod callable_vtables;
 pub(crate) mod calls;
 mod casts;
 pub(crate) mod closures;
@@ -26,6 +27,7 @@ mod operands;
 mod path_conversions;
 pub(crate) mod place_addresses;
 mod places;
+pub(crate) mod pointer_calls;
 pub(crate) mod pointer_records;
 pub(crate) mod pointers;
 pub(crate) mod program_callables;
@@ -196,7 +198,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 operand,
                 bound_parts,
             } => {
-                let value = self.compile_expr(without_copy(operand));
+                // An addressed reference is read once, as the copy (`compile_expr`).
+                let value = if self.holds_addressed(expression) {
+                    self.expression(without_copy(operand))
+                } else {
+                    self.compile_expr(without_copy(operand))
+                };
                 if bound_parts.is_empty()
                     && (matches!(
                         expression.ty,
@@ -344,11 +351,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.expression_into(expression, &Dest::Discard);
                 js.undefined()
             }
-            // A shared reference is the value it refers to.
+            // A shared reference is the value it refers to, which an addressed reference is as
+            // its `Ref`.
             ExpressionKind::Borrow {
                 mutable: false,
                 place,
-            } => self.compile_expr(without_copy(place)),
+            } => self.compile_held(without_copy(place)),
             ExpressionKind::Borrow {
                 mutable: true,
                 place,
@@ -383,7 +391,10 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Borrow {
                 mutable: true,
                 place,
-            } => self.mutable_borrow(place, expression.span),
+            } => {
+                let made = self.mutable_borrow(place, expression.span);
+                self.placed_mutable_borrow(made, expression, place)
+            }
             ExpressionKind::Deref(inner) => self.dereferenced(inner),
             ExpressionKind::Tuple(fields) => self.tuple_literal(fields, expression),
             ExpressionKind::Array(elements) => self.array_literal(elements, expression),

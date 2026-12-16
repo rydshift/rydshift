@@ -143,8 +143,11 @@ impl<'ir> Lowering<'ir, '_> {
             | MemFunction::PointerAsRef
             | MemFunction::PointerCast
             | MemFunction::PointerAddress
+            | MemFunction::ElementsPointer
             | MemFunction::CounterIntoRaw
-            | MemFunction::CounterFromRaw => self.pointer_call(function, arguments, ty, span, out),
+            | MemFunction::CounterFromRaw => {
+                self.pointer_call((function, call.layouts), arguments, ty, span, out)
+            }
             MemFunction::FunctionAddressEq => {
                 let mut values = self.operands(arguments.iter(), out)?.into_iter();
                 let (Some(left), Some(right)) = (values.next(), values.next()) else {

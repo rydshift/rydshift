@@ -1,5 +1,5 @@
 import { hasElement } from "../vec/element.ts";
-import type { PlaceAddress } from "./address.ts";
+import { elementPlace, layElements, type PlaceAddress } from "./address.ts";
 import { panic } from "./panic.ts";
 
 /** Marks runtime `Ref` places, so generic code can tell a `Ref` from an object passed directly. */
@@ -11,6 +11,10 @@ abstract class RuntimeRef<T> implements Ref<T> {
 	get [REF_BRAND](): true { return true; }
 	abstract get v(): T;
 	abstract set v(value: T);
+	/** Where the place the reference is of lies, where the runtime knows it. */
+	get place(): PlaceAddress | undefined { return undefined; }
+	/** Lays out the row of elements of `size` bytes the reference is of one of, where it is. */
+	layOutRow(_size: bigint): void {}
 }
 
 class ClosureRef<T> extends RuntimeRef<T> {
@@ -36,16 +40,32 @@ class IndexRef<T> extends RuntimeRef<T> {
 		return panic(`index out of bounds: the len is ${this.array.length} but the index is ${this.index}`);
 	}
 	set v(value: T) { this.array[this.index] = value; }
+	override get place(): PlaceAddress | undefined { return elementPlace(this.array, this.index); }
+	override layOutRow(size: bigint): void {
+		if (elementPlace(this.array, 0) === undefined) layElements(this.array, size, undefined);
+	}
+}
+
+/** `reference`, of an element of a vector or a slice of `size`-byte elements, which lie in a row. */
+export function laidOutElement<T>(reference: Ref<T>, size: bigint): Ref<T> {
+	if (reference instanceof RuntimeRef) reference.layOutRow(size);
+	return reference;
 }
 
 /** A reference to a place the program holds by value, which keeps where the place lies. */
 export class PlacedRef<T> extends RuntimeRef<T> {
 	constructor(
 		private readonly inner: Ref<T>,
-		readonly place: PlaceAddress,
+		private readonly lying: PlaceAddress,
 	) { super(); }
 	get v(): T { return this.inner.v; }
 	set v(value: T) { this.inner.v = value; }
+	override get place(): PlaceAddress { return this.lying; }
+}
+
+/** Where the place `reference` is of lies, where the runtime knows it. */
+export function placeOfRef<T>(reference: T | Ref<T>): PlaceAddress | undefined {
+	return reference instanceof RuntimeRef ? reference.place : undefined;
 }
 
 class MappedRef<H, T extends H> extends RuntimeRef<T> {

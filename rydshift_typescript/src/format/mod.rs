@@ -133,7 +133,24 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return fused;
         }
-        let mut values = self.operands(arguments);
+        if let StdItem::Mem(MemFunction::PointerEq) = item
+            && let Some(compared) = self.borrowed_cells_eq(arguments)
+        {
+            return compared;
+        }
+        // An addressed reference the library takes as a value of a type parameter is its `Ref`.
+        let kept: Vec<bool> = arguments
+            .iter()
+            .enumerate()
+            .map(|(position, argument)| {
+                self.addressed_reference(&argument.ty)
+                    && self
+                        .body
+                        .get()
+                        .is_some_and(|body| body.generic_operand(span, position))
+            })
+            .collect();
+        let mut values = self.operands_keeping(arguments, &kept);
         let released = self.released_closures(item, arguments, output, &mut values);
         let made = self.std_call_with(call, arguments, output, span, values);
         self.closures_released(made, &released, output)
@@ -348,9 +365,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | MemFunction::PointerAsRef
                 | MemFunction::PointerCast
                 | MemFunction::PointerAddress
+                | MemFunction::ElementsPointer
                 | MemFunction::CounterIntoRaw
                 | MemFunction::CounterFromRaw),
-            ) => self.pointer_call(function, arguments, output, span, values),
+            ) => self.pointer_call(function, (arguments, layouts), output, span, values),
             StdItem::Mem(function) => {
                 self.memory_call(function, impls, layouts, arguments, span, values)
             }

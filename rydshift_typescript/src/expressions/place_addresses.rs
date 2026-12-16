@@ -12,7 +12,8 @@ use rydshift_ir::call::{CallItem, TraitId};
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
+    AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, place_root, pointer_local,
+    referring_local, scoped_value, temporary,
 };
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
@@ -39,24 +40,43 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// Starts what `body` reserves storage for and keeps the places of.
     pub(crate) fn start_place_addresses(&self, body: &Body) {
         *self.place_addresses.borrow_mut() = PlaceAddresses {
-            places: AddressedPlaces::of(body),
+            places: AddressedPlaces::of(
+                body,
+                &|pointee| self.addressed_pointee(pointee),
+                &|pointee| self.addressed_mutable_pointee(pointee),
+            ),
             storage: BTreeMap::new(),
             known: BTreeMap::new(),
+            temporaries: BTreeMap::new(),
+            dereferenced: dereferenced_calls(body),
         };
+    }
+
+    /// Whether the reference the call at `span` gives is only read or written through there.
+    pub(crate) fn dereferenced_call(&self, span: SpanId) -> bool {
+        self.place_addresses.borrow().dereferenced.contains(&span)
     }
 
     /// The storage of the body's variables that pointers are made of places of, which a
     /// function's body begins with.
     pub(crate) fn place_storage(&self) -> Vec<Statement<'a>> {
-        let sizes: Vec<(LocalId, u64)> = self
-            .place_addresses
-            .borrow()
-            .places
-            .storage
-            .iter()
-            .map(|(local, size)| (*local, *size))
-            .collect();
+        let (sizes, temporaries): (Vec<(LocalId, u64)>, Vec<(BorrowSite, u64)>) = {
+            let addresses = self.place_addresses.borrow();
+            (
+                addresses.places.storage.iter().map(|(local, size)| (*local, *size)).collect(),
+                addresses.places.temporaries.iter().map(|(site, size)| (*site, *size)).collect(),
+            )
+        };
         let mut statements = Vec::new();
+        // A temporary lies in a slot of its own wherever the borrow is made, as rustc gives it.
+        for (site, size) in temporaries {
+            let name = self.temp("temporaryAddress");
+            statements.push(self.js.let_decl(&name, None, Some(self.reserved(size)), true));
+            self.place_addresses
+                .borrow_mut()
+                .temporaries
+                .insert(site, name);
+        }
         for (local, size) in sizes {
             let wanted = self
                 .body
@@ -64,17 +84,48 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .and_then(|body| body.local(local))
                 .map_or_else(|| "place".to_owned(), |declared| value_case(&declared.name));
             let name = self.temp(&format!("{wanted}Address"));
-            let reserved = self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "storage"),
-                [self.js.bigint(&size.to_string())],
-            );
-            statements.push(self.js.let_decl(&name, None, Some(reserved), true));
+            statements.push(self.js.let_decl(&name, None, Some(self.reserved(size)), true));
             self.place_addresses
                 .borrow_mut()
                 .storage
                 .insert(local, name);
         }
         statements
+    }
+
+    /// `Ptr.storage(size)`: storage of `size` bytes no other place shares.
+    fn reserved(&self, size: u64) -> JsExpression<'a> {
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "storage"),
+            [self.js.bigint(&size.to_string())],
+        )
+    }
+
+    /// Where the place `borrow`, a borrow of `place`, is of lies, `within` what it is a part of:
+    /// a temporary in the static rustc promotes it to or in a slot of its own, and any other place
+    /// where it is, `None` where that cannot be named.
+    pub(crate) fn borrowed_address(
+        &self,
+        borrow: &Expression,
+        place: &Expression,
+        within: Option<PlaceWithin>,
+    ) -> Option<JsExpression<'a>> {
+        if !temporary(place) {
+            return self.place_address(place, within);
+        }
+        if let Some(promoted) = self.promoted_place(borrow.span) {
+            return Some(promoted);
+        }
+        let reserved = self
+            .place_addresses
+            .borrow()
+            .temporaries
+            .get(&BorrowSite::of(borrow))
+            .cloned();
+        Some(match reserved {
+            Some(name) => self.js.ident(&name),
+            None => self.reserved(within.map_or(0, |within| within.size)),
+        })
     }
 
     /// Where `place` lies, `within` its variable or referent: `None` where it cannot be named.
@@ -84,7 +135,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         within: Option<PlaceWithin>,
     ) -> Option<JsExpression<'a>> {
         let (root, part) = place_root(place)?;
-        let lying = self.root_address(&root)?;
+        let lying = match self.root_address(&root) {
+            Some(lying) => lying,
+            None => self.object_referent(&root, within)?,
+        };
         if !part {
             return Some(lying);
         }
@@ -99,9 +153,96 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(crate) fn referent_address(&self, reference: &Expression) -> Option<JsExpression<'a>> {
         let reference = without_copy(reference);
         match &reference.kind {
-            ExpressionKind::Borrow { place, .. } => self.place_address(place, None),
+            ExpressionKind::Borrow { place, .. } => {
+                let within = self.body.get().and_then(|body| body.borrow_within(reference.span));
+                self.borrowed_address(reference, place, within)
+            }
             _ => self.root_address(&PlaceRoot::Referred(reference)),
         }
+    }
+
+    /// Where an object a reference, pointer or box local, or a pin of one, refers to lies, of the
+    /// size `within` gives: in the object, which every reference to it reaches and a box that is
+    /// no cell is; and what a box local that is a cell holds, in the cell.
+    fn object_referent(
+        &self,
+        root: &PlaceRoot<'_>,
+        within: Option<PlaceWithin>,
+    ) -> Option<JsExpression<'a>> {
+        let PlaceRoot::Referred(inner) = root else {
+            return None;
+        };
+        // A box's or a pin's `deref` is the value it holds, which lies where the box does.
+        if let ExpressionKind::Call { call, arguments } = &without_copy(inner).kind
+            && matches!(call.item, CallItem::TraitMethod { trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut), .. })
+            && let [argument] = arguments.as_slice()
+            && let ExpressionKind::Borrow { place, .. } = &without_copy(argument).kind
+            && matches!(
+                place.ty,
+                Type::Std(StdType::Box | StdType::Pin, _)
+            )
+        {
+            return self.object_referent(&PlaceRoot::Referred(place), within);
+        }
+        // A pin is the pointer it holds.
+        let pointer = match &inner.ty {
+            Type::Std(StdType::Pin, held) => held.first()?,
+            pointer => pointer,
+        };
+        let pointee = match pointer {
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => pointee.as_ref(),
+            Type::Std(StdType::Box, held) => held.first()?,
+            _ => return None,
+        };
+        if !self.celled_box_type(pointer)
+            && (self.held_by_value(pointee) || matches!(pointee, Type::TraitObject(_)))
+        {
+            return None;
+        }
+        let ExpressionKind::Local(local) = &without_copy(inner).kind else {
+            return None;
+        };
+        // What a box that is a cell holds lies in the cell.
+        if self.celled_box_type(pointer) {
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "boxPlace"),
+                [self.js.ident(&self.local_name(*local)?)],
+            ));
+        }
+        Some(self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "objectPlace"),
+            [
+                self.js.ident(&self.local_name(*local)?),
+                self.js.bigint(&within?.size.to_string()),
+            ],
+        ))
+    }
+
+    /// Where the borrow at `span` lies where rustc promotes it to a constant of its own: in
+    /// storage the module reserves once, as Rust's static is one wherever the borrow is made.
+    pub(crate) fn promoted_place(&self, span: SpanId) -> Option<JsExpression<'a>> {
+        let size = self.body.get()?.promoted(span)?;
+        let key = format!("promoted:{}:{}", span.krate.0, span.index);
+        let known = self
+            .hoisted_pointers
+            .borrow()
+            .iter()
+            .find(|(hoisted, _)| *hoisted == key)
+            .map(|(_, name)| name.clone());
+        if let Some(name) = known {
+            return Some(self.js.ident(&name));
+        }
+        // Module-level, named by the borrow, as no name of the program's can be.
+        let name = format!("promoted${}_{}", span.krate.0, span.index);
+        let reserved = self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "storage"),
+            [self.js.bigint(&size.to_string())],
+        );
+        self.object_registrations
+            .borrow_mut()
+            .push(self.js.let_decl(&name, None, Some(reserved), true));
+        self.hoisted_pointers.borrow_mut().push((key, name.clone()));
+        Some(self.js.ident(&name))
     }
 
     /// `ptr.placeAddress(local)`, of the pointer `local`.

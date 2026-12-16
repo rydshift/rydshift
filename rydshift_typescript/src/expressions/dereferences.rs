@@ -18,6 +18,10 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.generic_reference(&inner.ty) {
             return self.js.call(self.runtime(RuntimeValue::Deref), [reference]);
         }
+        // A box that is a cell holds its value in the cell.
+        if self.celled_box_type(&inner.ty) {
+            return self.js.member(reference, ReferenceField::Value.as_str());
+        }
         if let Type::Reference {
             mutable: true,
             pointee,

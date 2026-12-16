@@ -20,12 +20,14 @@ use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
 
-/// How the slice at a range is borrowed: to read, to change, or to read by `get`, which gives
-/// none where indexing panics.
+/// How the slice at a range is borrowed: to read, to change, to read where the crate reads where
+/// it lies, of a `MutSlice` that keeps that, or to read by `get`, which gives none where indexing
+/// panics.
 #[derive(Clone, Copy)]
 pub(super) enum Lent {
     Shared,
     Mutable,
+    Viewed,
     Got,
     GotMutable,
 }
@@ -371,7 +373,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Lent::Got | Lent::GotMutable => {
                     SwiftExpression::Implicit("some".to_owned()).call(vec![slice])
                 }
-                Lent::Shared | Lent::Mutable => slice,
+                Lent::Shared | Lent::Mutable | Lent::Viewed => slice,
             });
         };
         let mut values = self
@@ -411,7 +413,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .call_with(handed)
                     .tried()
             }
-            Lent::Mutable => slice
+            Lent::Mutable | Lent::Viewed => slice
                 .member(member)
                 .call_with(located(arguments, self)?)
                 .tried(),
@@ -467,6 +469,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match lent {
             Lent::Shared | Lent::Got => Some(indexed.slice(held)),
+            Lent::Viewed => Some(held),
             Lent::Mutable | Lent::GotMutable => {
                 let Type::Reference {
                     mutable: true,

@@ -1,4 +1,14 @@
 // The `BTreeMap` namespace: exactly the functions and records generated code reaches through it.
+export {
+	firstKeyValuePlaced,
+	getKeyValuePlaced,
+	getPlaced,
+	iterPlaced,
+	keysPlaced,
+	laidOutNodes,
+	lastKeyValuePlaced,
+	valuesPlaced,
+} from "../placed.ts";
 export { indexBorrowed } from "../borrowed-index.ts";
 export {
 	storedKey,

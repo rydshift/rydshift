@@ -25,13 +25,17 @@ impl PatternPlace {
             Self::Given(base, given) => {
                 Self::Given(Box::new(base.without_narrowing()), given.clone())
             }
+            Self::Valued(base) => Self::Valued(Box::new(base.without_narrowing())),
         }
     }
 
     pub(crate) fn narrows(&self) -> bool {
         match self {
             Self::Local(_) => true,
-            Self::Field(base, _) | Self::RefValue(base) | Self::ObjectDeref(base) => base.narrows(),
+            Self::Field(base, _)
+            | Self::RefValue(base)
+            | Self::ObjectDeref(base)
+            | Self::Valued(base) => base.narrows(),
             Self::SomePayload(base, payload) => match payload.holding {
                 Holding::Bare => base.narrows(),
                 Holding::Unnarrowed | Holding::Boxed => false,

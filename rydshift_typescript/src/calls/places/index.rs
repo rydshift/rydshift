@@ -327,6 +327,11 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::Vec, _) | Type::Array { .. } | Type::Slice(_) => {
                 let method = match (range, *mutable) {
                     (true, true) => VecMethod::IndexMutRange,
+                    // A range of a shared slice whose address the crate reads is a view, at
+                    // the address of its elements; any other is a copy.
+                    (true, false) if self.addressed.own().holds(pointee.peel_references()) => {
+                        VecMethod::IndexMutRange
+                    }
                     (true, false) => VecMethod::IndexRange,
                     (false, _) if boxed && self.unchecked() => VecMethod::IndexMutUnchecked,
                     (false, _) if boxed => VecMethod::IndexMut,

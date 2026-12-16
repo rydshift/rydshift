@@ -51,6 +51,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .resolver
             .tcx
             .type_is_copy_modulo_regions(self.typing_env, expr.ty);
+        let mark = self.pending_mark();
         let kind = match &expr.kind {
             // Wrappers that say where a value is used, not what it is.
             ExprKind::Scope {
@@ -399,6 +400,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: self.ty(expr.ty, span),
             span: self.resolver.span(span),
         };
+        // An index's layout is found by the span of the index.
+        let indexed = matches!(expression.kind, ExpressionKind::Index { .. });
+        self.claim_pending(mark, indexed.then_some(expression.span));
         if copied_place {
             Expression {
                 ty: expression.ty.clone(),

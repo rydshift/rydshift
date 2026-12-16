@@ -131,6 +131,7 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
+        self.unplaced_given(&call.item, &expression.ty, arguments, span);
         match &call.item {
             CallItem::Function(symbol) => {
                 self.function_call(*symbol, call, arguments, &expression.ty, span, out)

@@ -115,6 +115,17 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // The addresses of pointers to values held by value, which decide how the crate holds every
+    // reference to them.
+    Suite {
+        package: "testground_addresses",
+        directory: "tooling/testground/addresses",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // Every integer a number, its operators JavaScript's own.
     Suite {
         package: "testground_numbers",

@@ -91,7 +91,7 @@ impl SwiftCodegen<'_> {
         if let Some(kind) = RuntimeValueKind::of(ty) {
             return self.runtime_value_witness(kind, witnessed, span);
         }
-        if let Some(pointer) = self.pointer_witness(witnessed, ty, span)? {
+        if let Some(pointer) = self.pointer_witness(witnessed, ty, proof, span)? {
             return Some(pointer);
         }
         Some(match ty {

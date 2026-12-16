@@ -1,17 +1,9 @@
 #![feature(closure_track_caller, stmt_expr_attributes)]
-// A dependency is translated without knowing what this crate hands it, so it cannot tell a
-// closure it holds in a field, or calls from several places, where each call of it is.
+// A dependency's generic code hands a closure it is handed to `is_sorted_by_key`, which gives it to
+// a `Map` that it steps by `next` and by `try_fold`, two lines of the library's that call it.
 
-pub fn held() -> Option<u8> {
-    let mut runner = used::Runner {
-        call: #[track_caller]
-        |value: u8| value,
-    };
-    runner.run() //~ ERROR rydshift: another crate hands this `#[track_caller]` closure to the standard library
-}
-
-pub fn several() -> u8 {
+pub fn sorted() -> bool {
     let tracked = #[track_caller]
-    |value: u8| value;
-    used::twice(tracked) //~ ERROR rydshift: the standard library calls this `#[track_caller]` closure from no one place
+    |value: &u8| *value;
+    used::sorted(&[1, 2, 3], tracked) //~ ERROR rydshift: the standard library calls this `#[track_caller]` closure from no one place
 }

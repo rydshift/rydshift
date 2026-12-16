@@ -3,18 +3,17 @@ import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import { lengthPointer, objectPointer, pointer } from "../fmt/pointer.ts";
 import type { Hasher } from "../hash/hash.ts";
-import { address as objectAddress, elementsAddress, PlaceAddress, Placed, reserved } from "../lang/address.ts";
+import { address as objectAddress, layElements, PlaceAddress, Placed, reserved } from "../lang/address.ts";
 import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
-import { deref, isRef, PlacedRef, type Ref, ref } from "../lang/ref.ts";
+import { deref, isRef, PlacedRef, placeOfRef, type Ref, ref } from "../lang/ref.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { type Allocation, originOf, Rc, unsizedAllocation } from "../rc/rc.ts";
-import type { LayoutSize, RustLayout } from "../slice/sort/rust-layout.ts";
+import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import { utf8Length } from "../str/utf8.ts";
-import type { Slice } from "../vec/indexing.ts";
 import { SliceMut } from "../vec/slice-mut.ts";
 
 /**
@@ -31,7 +30,8 @@ export type Thin = unknown;
 export function address(target: Thin): bigint {
 	if (target === null) return 0n;
 	if (target instanceof Placed) return target.address;
-	if (target instanceof PlacedRef) return target.place.address;
+	const placed = placeOfRef(target);
+	if (placed !== undefined) return placed.address;
 	if (typeof target === "object" || typeof target === "function") return objectAddress(target);
 	throw new Error("rydshift: the address of a value held by value, which has none");
 }
@@ -47,6 +47,16 @@ export function dynAddress(target: Dyn<unknown> | null): bigint {
 	return target.place === undefined ? address(target.data) : target.place.address;
 }
 
+/**
+ * `values`, whose elements are `size` bytes each, so a reference to one of them lies where Rust's
+ * does: at `lying`, the storage of the variable that holds the array, or else among the elements
+ * the array keeps. A mutable view's elements are its array's.
+ */
+export function laidOut<V extends readonly unknown[] | SliceMut<unknown>>(values: V, size: bigint, lying?: PlaceAddress): V {
+	layElements(values instanceof SliceMut ? values.array : values, size, lying);
+	return values;
+}
+
 /** The storage of a variable of `size` bytes that a pointer is made of a place of. */
 export function storage(size: bigint): PlaceAddress {
 	const held = {};
@@ -58,7 +68,7 @@ export function storage(size: bigint): PlaceAddress {
 export function at(place: PlaceAddress, offset: bigint): PlaceAddress;
 export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddress | undefined;
 export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddress | undefined {
-	return place === undefined ? undefined : new PlaceAddress(place.storage, place.offset + offset);
+	return place === undefined ? undefined : place.at(offset);
 }
 
 /** The reference `pointer` to a place held by value, which lies at `place`. */
@@ -78,7 +88,49 @@ export function placedGeneric<T>(pointer: T | Ref<T>, place: PlaceAddress): T | 
 
 /** Where the place `pointer` points at lies, if it was made where it does. */
 export function placeAddress(pointer: unknown): PlaceAddress | undefined {
-	return pointer instanceof PlacedRef ? pointer.place : undefined;
+	return placeOfRef(pointer);
+}
+
+/**
+ * Where the place the addressed reference `pointer` was made of lies. The back end hands only a
+ * reference it made of a place it names, and refuses a crate that reads the address of any other.
+ */
+export function placeOf<T>(pointer: Ref<T>): PlaceAddress {
+	const placed = placeOfRef(pointer);
+	if (placed !== undefined) return placed;
+	throw new Error("rydshift: the address of a reference made of no place the back end names");
+}
+
+/** What each function a crate made a value of is called as, by how it is adapted. */
+const adaptedFunctions = new WeakMap<object, Map<string, (...handed: unknown[]) => unknown>>();
+
+/**
+ * `called`, a function of the crate, as code that hands addressed references as their `Ref`s or as
+ * their values calls it: those at `valued` it takes as values, which are read through, and those at
+ * `refs` as `Ref`s, which a value is made one of; where `returns`, the value it gives is made a
+ * `Ref`. One function for each, as a function's value is one.
+ */
+export function adapted(
+	called: (...handed: never[]) => unknown,
+	valued: readonly number[],
+	refs: readonly number[],
+	returns: boolean,
+): (...handed: unknown[]) => unknown {
+	const adaptations = adaptedFunctions.get(called) ?? new Map<string, (...handed: unknown[]) => unknown>();
+	adaptedFunctions.set(called, adaptations);
+	const adaptation = `${valued.join(",")};${refs.join(",")};${returns}`;
+	const known = adaptations.get(adaptation);
+	if (known !== undefined) return known;
+	const made = (...handed: unknown[]): unknown => {
+		const given = handed.map((value, position) => {
+			if (valued.includes(position)) return deref(value);
+			return refs.includes(position) ? kept(value) : value;
+		});
+		const result: unknown = Reflect.apply(called, undefined, given);
+		return returns ? fixed(result) : result;
+	};
+	adaptations.set(adaptation, made);
+	return made;
 }
 
 /** The trait object `object`, made of a place that lies at `place`. */
@@ -144,6 +196,21 @@ export function asRef<T>(target: T | null): Option<T> {
  * A pointer to a value held by value that no place a later write reaches holds: one made of a
  * shared reference, or of a place Rust never writes. Writing through it is undefined in Rust.
  */
+/** A part a placed getter gives as the reference to its place, where the program keeps that. */
+export function keptPart<T>(reference: Ref<T>): Ref<T> {
+	return reference;
+}
+
+/** A part a placed getter gives as the value it refers to, where the program reads no place of it. */
+export function valuePart<T>(reference: Ref<T>): T {
+	return reference.v;
+}
+
+/** A reference generic code or the runtime hands as the value or as the `Ref` of its place. */
+export function kept<T>(handed: T | Ref<T>): Ref<T> {
+	return isRef(handed) ? handed : fixed(handed);
+}
+
 export function fixed<T>(value: T): Ref<T> {
 	return ref(
 		() => value,
@@ -218,7 +285,7 @@ export function dereferencedSized<T>(pointer: T | null, layout: Pick<RustLayout,
 	return pointer;
 }
 
-function ordered(left: bigint, right: bigint): Ordering {
+export function ordered(left: bigint, right: bigint): Ordering {
 	return left < right ? LESS : left > right ? GREATER : EQUAL;
 }
 
@@ -271,7 +338,7 @@ const DYN_POINTER: Debug<Dyn<unknown> | null> = {
 };
 
 /** Where the value of a counted pointer lies: an object in itself, as `into_raw` points at it. */
-function countedAddress(shared: Rc<unknown>): bigint {
+export function countedAddress(shared: Rc<unknown>): bigint {
 	return isObject(shared.value) ? address(shared.value) : counted(shared).address;
 }
 
@@ -347,51 +414,6 @@ export function CountedSlicePointer<T extends Rc<{ readonly length: number }>>()
 /** `fmt::Pointer` of an `Rc` of text. */
 export function CountedStrPointer<T extends Rc<string>>(): Debug<T> {
 	return COUNTED_STR_POINTER;
-}
-
-/** Where the first element of a slice of elements of `size` bytes lies, in the array that keeps it. */
-export function sliceAddress(slice: Slice<unknown> | null, size: LayoutSize): bigint {
-	if (slice === null) return 0n;
-	const [array, start] = slice instanceof SliceMut ? [slice.array, slice.start] : [slice, 0];
-	const stride = BigInt(size);
-	return elementsAddress(array, BigInt(array.length) * stride) + BigInt(start) * stride;
-}
-
-function sliceOrdered(left: Slice<unknown> | null, right: Slice<unknown> | null, size: LayoutSize): Ordering {
-	const at = ordered(sliceAddress(left, size), sliceAddress(right, size));
-	return at === EQUAL ? ordered(BigInt(left?.length ?? 0), BigInt(right?.length ?? 0)) : at;
-}
-
-/**
- * `fmt::Pointer` and `Debug` of a mutable pointer to a slice, or a box of one, whose elements are
- * laid out as `layout`: the address beside the length.
- */
-export function SlicePointer<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): Debug<T> {
-	return {
-		fmt: (slice, formatter) => lengthPointer(formatter, sliceAddress(slice, layout.size), BigInt(slice?.length ?? 0)),
-	};
-}
-
-export function SlicePartialEq<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): PartialEq<T> {
-	return { isEq: true, eq: (left, right) => sliceOrdered(left, right, layout.size) === EQUAL };
-}
-
-export function SliceOrd<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): Ord<T> {
-	return { cmp: (left, right) => sliceOrdered(left, right, layout.size) };
-}
-
-export function SlicePartialOrd<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): PartialOrd<T> {
-	return { partialCmp: (left, right) => sliceOrdered(left, right, layout.size) };
-}
-
-/** A pointer to a slice hashes its address, then its length. */
-export function SliceHash<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): Hash<T> {
-	return {
-		hash: (slice, state) => {
-			state.writeUsize(sliceAddress(slice, layout.size));
-			return state.writeUsize(BigInt(slice?.length ?? 0));
-		},
-	};
 }
 
 /** `fmt::Pointer` and `Debug` of a pointer to a trait object: the address of its data, and its vtable's. */

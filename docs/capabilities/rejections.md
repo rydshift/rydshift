@@ -46,6 +46,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::simd_value` | held | n/a | n/a | n/a |
 | `fail::standard_library_frontier` | held | held | not held | not held |
 | `fail::swift_needs` | n/a | held | n/a | n/a |
+| `fail::swift_element_objects` | n/a | held | n/a | n/a |
 | `fail::swift_pointer_addresses` | n/a | held | n/a | n/a |
 | `fail::swift_translate_attributes` | n/a | held | n/a | n/a |
 | `fail::swift_translation_config_paths` | n/a | held | n/a | n/a |

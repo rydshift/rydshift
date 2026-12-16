@@ -2,6 +2,7 @@
 //! family names rehomed from the program's proxy, an island value by its entry, and an option, a
 //! result, a `ControlFlow` or a tuple of them part by part.
 
+use rustc_attr_ir::LangItem;
 use rustc_middle::ty::{self, Ty};
 use rustc_span::sym;
 use rydshift_ir::island::shim::values::{support_path, wire_path};
@@ -185,7 +186,8 @@ impl<'tcx> Writer<'_, 'tcx> {
         }
     }
 
-    /// `value` of an option, a result, a `ControlFlow` or a tuple, each part of it made by `part`.
+    /// `value` of an option, a result, a `Poll`, a `ControlFlow` or a tuple, each part of it made
+    /// by `part`.
     fn compound(
         &self,
         ty: Ty<'tcx>,
@@ -204,6 +206,12 @@ impl<'tcx> Writer<'_, 'tcx> {
                 let error = part(arguments.type_at(1), "value")?;
                 Some(format!(
                     "match {value} {{ crate::__rydshift_extern_core::result::Result::Ok(value) => crate::__rydshift_extern_core::result::Result::Ok({ok}), crate::__rydshift_extern_core::result::Result::Err(value) => crate::__rydshift_extern_core::result::Result::Err({error}) }}"
+                ))
+            }
+            ty::Adt(adt, arguments) if self.tcx.is_lang_item(adt.did(), LangItem::Poll) => {
+                let ready = part(arguments.type_at(0), "value")?;
+                Some(format!(
+                    "match {value} {{ crate::__rydshift_extern_core::task::Poll::Ready(value) => crate::__rydshift_extern_core::task::Poll::Ready({ready}), crate::__rydshift_extern_core::task::Poll::Pending => crate::__rydshift_extern_core::task::Poll::Pending }}"
                 ))
             }
             ty::Adt(adt, arguments) if self.tcx.is_diagnostic_item(sym::ControlFlow, adt.did()) => {

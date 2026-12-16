@@ -118,7 +118,14 @@ pub struct AddressedPlaces {
 }
 
 impl AddressedPlaces {
-    pub fn of(body: &Body) -> Self {
+    /// What of `body` pointers and trait objects are made of, the shared borrows of what
+    /// `addressed` says a shared reference keeps the place of (`Addressed`), and the mutable
+    /// borrows of what `addressed_mutably` says a mutable one does.
+    pub fn of(
+        body: &Body,
+        addressed: &dyn Fn(&Type) -> bool,
+        addressed_mutably: &dyn Fn(&Type) -> bool,
+    ) -> Self {
         let mut storage: BTreeMap<LocalId, u64> = BTreeMap::new();
         let mut referring = BTreeSet::new();
         let mut temporaries: BTreeMap<BorrowSite, u64> = BTreeMap::new();

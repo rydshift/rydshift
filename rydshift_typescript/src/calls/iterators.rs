@@ -117,6 +117,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 [receiver],
             );
         }
+        // What copies, clones or adds up the items reads each addressed reference through its
+        // `Ref`.
+        if matches!(
+            function,
+            IterFunction::Copied | IterFunction::Cloned | IterFunction::Sum | IterFunction::Product
+        ) && let Some(item) = source_arguments
+            .first()
+            .and_then(|iterator| iterator.ty.iterator_item())
+        {
+            receiver = self.read_items(receiver, item);
+        }
         let mut arguments: Vec<JsExpression<'a>> = values.collect();
         // A fold hands an impl's own the codecs it needs of what its type parameters build.
         if matches!(

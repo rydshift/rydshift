@@ -41,6 +41,19 @@ export function sharedPartialOrd<T>(inner: PartialOrd<T>): PartialOrd<T> {
   return forwardPartialOrd(inner, (left, right, compare) => compare(left, right), "ref");
 }
 
+/** `PartialEq` of `&T` held as the `Ref` of its place: `T`'s, called at the library's site of `&T`'s. */
+export function placedPartialEq<T>(inner: PartialEq<T>): PartialEq<T | Ref<T>> {
+  return {
+    eq: (left, right) => inner.eq(deref(left), deref(right), wrappedEqAt("ref")),
+    ne: (left, right) => notEqual(inner, deref(left), deref(right)),
+  };
+}
+
+/** `PartialOrd` of `&T` held as the `Ref` of its place: `T`'s, called at the library's site of `&T`'s. */
+export function placedPartialOrd<T>(inner: PartialOrd<T>): PartialOrd<T | Ref<T>> {
+  return forwardPartialOrd(inner, (left, right, compare) => compare(deref(left), deref(right)), "ref");
+}
+
 export function ord<T>(inner: Ord<T>): Ord<T | Ref<T>> {
   return { cmp: (left, right) => inner.cmp(deref(left), deref(right)) };
 }

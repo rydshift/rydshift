@@ -1,6 +1,7 @@
 //! A `&mut` parameter whose borrow ends with the call is Swift's `inout`: the caller hands its
 //! place, which the function reads and writes as Rust's does through the reference, and which
-//! Swift's exclusivity holds to Rust's borrow rule.
+//! Swift's exclusivity holds to Rust's borrow rule. One to a value whose addresses the crate
+//! that generates the function reads is a `MutRef`, which keeps where its place lies.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{Code, Function, Lending, TraitMethod};
@@ -13,13 +14,31 @@ use crate::types::mutable_reference_is_object;
 
 /// The type of the place the parameter at `position` of `function`, a function of a module or of
 /// a type's own impl, is handed `inout`. None where it takes a reference: it is no `&mut` the call
-/// only passes, or the reference is the runtime's object it refers to.
-pub(crate) fn passed_place(function: &Function, position: usize) -> Option<&Type> {
+/// only passes, the reference is the runtime's object it refers to, or it keeps its place's
+/// address.
+pub(crate) fn passed_place<'ir>(
+    context: &CrateContext<'_>,
+    function: &'ir Function,
+    position: usize,
+) -> Option<&'ir Type> {
     let ty = match &function.code {
         Code::Body { params, .. } | Code::Declared { params, .. } => &params.get(position)?.ty,
         Code::Island(island) => &island.params.get(position)?.ty,
     };
     passed_type(ty, function.lending.get(position))
+        .filter(|pointee| !addressed_place(context, function, pointee))
+}
+
+/// Whether `function`, of a module or of a type's own impl, takes a `&mut` of `pointee` as a
+/// `MutRef` that keeps where its place lies: the crate that generates it reads the addresses of
+/// such references. A trait's method takes what its protocol does, in every crate alike.
+fn addressed_place(context: &CrateContext<'_>, function: &Function, pointee: &Type) -> bool {
+    !matches!(pointee, Type::Slice(_) | Type::Str | Type::TraitObject(_))
+        && matches!(
+            context.index.function(function.symbol),
+            Some((Owner::Module | Owner::Inherent(_), _))
+        )
+        && context.addressed.signature_holds(function, pointee)
 }
 
 /// The type of the place the parameter at `position` of `function` is handed `inout`, as every
@@ -35,11 +54,11 @@ pub(crate) fn member_place<'ir>(
 ) -> Option<&'ir Type> {
     let (owner, _) = context.index.function(function.symbol)?;
     match owner {
-        Owner::Module | Owner::Inherent(_) => passed_place(function, position),
+        Owner::Module | Owner::Inherent(_) => passed_place(context, function, position),
         Owner::Trait(_) => {
             let method = context.index.trait_method(function.symbol)?;
             requirement_place(method, position)
-                .filter(|_| passed_place(function, position).is_some())
+                .filter(|_| passed_place(context, function, position).is_some())
         }
         Owner::TraitImpl(implementation) => match implementation.trait_ref.as_ref()?.trait_id {
             TraitId::User(trait_symbol) => {
@@ -56,11 +75,10 @@ pub(crate) fn member_place<'ir>(
                             .is_some_and(|declared| declared == name)
                     })?;
                 requirement_place(method, position)
-                    .filter(|_| passed_place(function, position).is_some())
+                    .filter(|_| passed_place(context, function, position).is_some())
             }
-            TraitId::Std(_) => {
-                passed_place(function, position).filter(|pointee| !passed_directly(pointee))
-            }
+            TraitId::Std(_) => passed_place(context, function, position)
+                .filter(|pointee| !passed_directly(pointee)),
         },
     }
 }

@@ -36,14 +36,14 @@ impl BodyResolver<'_, '_> {
         };
         let tcx = self.resolver.tcx;
         let cx = LayoutCx::new(tcx, self.typing_env);
-        let size = tcx
-            .layout_of(
+        let size = self.size_of(thir[root].ty)?;
+        let layout_of = |ty: Ty<'tcx>| {
+            tcx.layout_of(
                 self.typing_env
-                    .as_query_input(tcx.erase_and_anonymize_regions(thir[root].ty)),
+                    .as_query_input(tcx.erase_and_anonymize_regions(ty)),
             )
-            .ok()?
-            .size
-            .bytes();
+            .ok()
+        };
         let mut offset = 0u64;
         for (parent, variant, field) in steps.iter().rev() {
             let layout = tcx

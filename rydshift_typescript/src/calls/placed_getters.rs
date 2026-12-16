@@ -1,0 +1,304 @@
+//! The getters of slices, vectors and the standard library's collections where the crate reads the
+//! addresses of references to what they give: each gives the `Ref` of where the element lies, by
+//! the layout of the elements the driver gives at the call (`rydshift_ir::body::ElementLayout`).
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::body::ElementLayout;
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::expressions::access::without_copy;
+use super::super::runtime::RuntimeValue;
+
+/// Which parts of an entry a getter gives references to.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Given {
+    Keys,
+    Values,
+    Entries,
+}
+
+/// How a getter lends what it gives.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Lent {
+    Shared,
+    Mutable,
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// Whether a getter that lends `element` gives the `Ref` of its place: where the crate reads
+    /// the addresses of references to it.
+    fn places_element(&self, element: &Type) -> bool {
+        self.addressed_pointee(element)
+    }
+
+    /// The row of elements `value` is, the receiver of the getter at `span` of a slice, a vector
+    /// or an array `receiver`, laid out as the driver gives where the crate reads the addresses of
+    /// references to its elements, `element`. None where it does not, or where no layout is given.
+    pub(crate) fn laid_out_row(
+        &self,
+        value: JsExpression<'a>,
+        receiver: &Expression,
+        element: &Type,
+        span: SpanId,
+    ) -> Result<JsExpression<'a>, JsExpression<'a>> {
+        let Some(ElementLayout::Row { size }) = self.row_layout_at(span, element) else {
+            return Err(value);
+        };
+        let size = self.js.bigint(&size.to_string());
+        let lying = self.array_lying(receiver);
+        Ok(self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "laidOut"),
+            [value, size].into_iter().chain(lying),
+        ))
+    }
+
+    /// Where the elements of `receiver` lie where it borrows an array, perhaps made a slice: in
+    /// the array's own place, where the back end names it.
+    pub(crate) fn array_lying(&self, receiver: &Expression) -> Option<JsExpression<'a>> {
+        let receiver = if let ExpressionKind::Coerce {
+            kind: CoercionKind::Unsize,
+            operand,
+        } = &without_copy(receiver).kind
+        {
+            without_copy(operand)
+        } else {
+            without_copy(receiver)
+        };
+        if let ExpressionKind::Borrow { place, .. } = &receiver.kind
+            && matches!(place.ty, Type::Array { .. })
+        {
+            self.place_address(place, None)
+        } else {
+            None
+        }
+    }
+
+    fn row_layout_at(&self, span: SpanId, element: &Type) -> Option<ElementLayout> {
+        if !self.places_element(element) {
+            return None;
+        }
+        self.body.get()?.element_layout(span)
+    }
+
+    /// The member of the placed getter of `call` at `span`, with `values`, its operands, given as
+    /// it takes them, where the collection's getter gives references the crate reads the
+    /// addresses of. `parts` are the collection's type arguments.
+    pub(crate) fn placed_collection_getter(
+        &self,
+        call: CollectionCall,
+        parts: &[Type],
+        values: &mut Vec<JsExpression<'a>>,
+        span: SpanId,
+    ) -> Option<&'static str> {
+        let operation = call.operation;
+        let (given, lent) = given_parts(call.kind, operation)?;
+        let (key, value) = match call.kind {
+            CollectionKind::HashMap | CollectionKind::BTreeMap => (parts.first(), parts.get(1)),
+            CollectionKind::HashSet
+            | CollectionKind::BTreeSet
+            | CollectionKind::VecDeque
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => (parts.first(), None),
+        };
+        let placed = |part: Option<&Type>| part.is_some_and(|part| self.places_element(part));
+        let places = match given {
+            Given::Keys => placed(key),
+            Given::Values => placed(value),
+            Given::Entries => placed(key) || placed(value),
+        };
+        if !places {
+            return None;
+        }
+        let layout = self.body.get()?.element_layout(span)?;
+        let laid_out = self.laid_out_collection(call.kind, layout)?;
+        let receiver = values.first_mut()?;
+        let held = std::mem::replace(receiver, self.js.null());
+        *receiver = self.js.call(laid_out.0, [held].into_iter().chain(laid_out.1));
+        // An entry's key and value are each its place's `Ref` or the value, as its type holds it.
+        if given == Given::Entries
+            && matches!(call.kind, CollectionKind::HashMap | CollectionKind::BTreeMap)
+        {
+            let part = |part: Option<&Type>, lending: Lent| {
+                let kept = match (lending, part) {
+                    (Lent::Mutable, Some(part)) => self.reference_is_boxed(part),
+                    (Lent::Shared, Some(part)) => self.places_element(part),
+                    (Lent::Mutable | Lent::Shared, None) => false,
+                };
+                self.runtime_member(
+                    RuntimeValue::Ptr,
+                    if kept { "keptPart" } else { "valuePart" },
+                )
+            };
+            values.push(part(key, Lent::Shared));
+            values.push(part(value, lent));
+        }
+        placed_member(call.kind, operation)
+    }
+
+    /// The function that lays out a collection of `kind` as `layout` says, and what it takes after
+    /// the collection.
+    fn laid_out_collection(
+        &self,
+        kind: CollectionKind,
+        layout: ElementLayout,
+    ) -> Option<(JsExpression<'a>, Vec<JsExpression<'a>>)> {
+        let bigint = |value: u64| self.js.bigint(&value.to_string());
+        let (namespace, member, operands) = match (kind, layout) {
+            (CollectionKind::HashMap, ElementLayout::Entries { size, key, value }) => (
+                RuntimeValue::HashMap,
+                "laidOutEntries",
+                vec![bigint(size), bigint(key), bigint(value)],
+            ),
+            (CollectionKind::HashSet, ElementLayout::Entries { size, .. }) => {
+                (RuntimeValue::HashSet, "laidOutElements", vec![bigint(size)])
+            }
+            (CollectionKind::VecDeque, ElementLayout::Row { size }) => {
+                (RuntimeValue::VecDeque, "laidOutElements", vec![bigint(size)])
+            }
+            (
+                CollectionKind::BTreeMap | CollectionKind::BTreeSet,
+                ElementLayout::Nodes {
+                    node,
+                    key,
+                    value,
+                    keys,
+                    values,
+                },
+            ) => {
+                let layout = self.js.object([
+                    ("node".to_owned(), bigint(node)),
+                    ("key".to_owned(), bigint(key)),
+                    ("value".to_owned(), bigint(value)),
+                    ("keys".to_owned(), bigint(keys)),
+                    ("values".to_owned(), bigint(values)),
+                ]);
+                let (namespace, member) = if kind == CollectionKind::BTreeMap {
+                    (RuntimeValue::BTreeMap, "laidOutNodes")
+                } else {
+                    (RuntimeValue::BTreeSet, "laidOutElements")
+                };
+                (namespace, member, vec![layout])
+            }
+            (
+                CollectionKind::HashMap
+                | CollectionKind::HashSet
+                | CollectionKind::VecDeque
+                | CollectionKind::BTreeMap
+                | CollectionKind::BTreeSet
+                | CollectionKind::BinaryHeap
+                | CollectionKind::LinkedList,
+                ElementLayout::Row { .. }
+                | ElementLayout::Entries { .. }
+                | ElementLayout::Nodes { .. },
+            ) => return None,
+        };
+        Some((self.runtime_member(namespace, member), operands))
+    }
+}
+
+/// What the getter `operation` of a collection of `kind` gives references to, and how it lends
+/// them. None for anything else.
+fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<(Given, Lent)> {
+    let given = if matches!(
+        operation,
+        CollectionOperation::Get
+            | CollectionOperation::Values
+            | CollectionOperation::First
+            | CollectionOperation::Last
+            | CollectionOperation::Front
+            | CollectionOperation::Back
+    ) {
+        (Given::Values, Lent::Shared)
+    } else if matches!(
+        operation,
+        CollectionOperation::GetMut
+            | CollectionOperation::ValuesMut
+            | CollectionOperation::FrontMut
+            | CollectionOperation::BackMut
+    ) {
+        (Given::Values, Lent::Mutable)
+    } else if operation == CollectionOperation::Keys {
+        (Given::Keys, Lent::Shared)
+    } else if matches!(
+        operation,
+        CollectionOperation::Iter
+            | CollectionOperation::FirstKeyValue
+            | CollectionOperation::LastKeyValue
+    ) {
+        (Given::Entries, Lent::Shared)
+    } else if operation == CollectionOperation::IterMut {
+        (Given::Entries, Lent::Mutable)
+    } else {
+        return None;
+    };
+    // What a set or a sequence holds is in its keys' place, which each of its getters gives.
+    if matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap) {
+        Some(given)
+    } else {
+        Some((Given::Keys, given.1))
+    }
+}
+
+/// The member of the placed getter `operation` of a collection of `kind`.
+fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option<&'static str> {
+    let laid_out = !matches!(
+        kind,
+        CollectionKind::BinaryHeap | CollectionKind::LinkedList
+    );
+    let map = matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap);
+    let member = if laid_out
+        && matches!(
+            operation,
+            CollectionOperation::Get | CollectionOperation::GetMut
+        )
+    {
+        "getPlaced"
+    } else if laid_out
+        && matches!(
+            operation,
+            CollectionOperation::Iter | CollectionOperation::IterMut
+        )
+    {
+        "iterPlaced"
+    } else if map && operation == CollectionOperation::Keys {
+        "keysPlaced"
+    } else if map
+        && matches!(
+            operation,
+            CollectionOperation::Values | CollectionOperation::ValuesMut
+        )
+    {
+        "valuesPlaced"
+    } else if kind == CollectionKind::BTreeMap && operation == CollectionOperation::FirstKeyValue {
+        "firstKeyValuePlaced"
+    } else if kind == CollectionKind::BTreeMap && operation == CollectionOperation::LastKeyValue {
+        "lastKeyValuePlaced"
+    } else if kind == CollectionKind::BTreeSet && operation == CollectionOperation::First {
+        "firstPlaced"
+    } else if kind == CollectionKind::BTreeSet && operation == CollectionOperation::Last {
+        "lastPlaced"
+    } else if kind == CollectionKind::VecDeque
+        && matches!(
+            operation,
+            CollectionOperation::Front | CollectionOperation::FrontMut
+        )
+    {
+        "frontPlaced"
+    } else if kind == CollectionKind::VecDeque
+        && matches!(
+            operation,
+            CollectionOperation::Back | CollectionOperation::BackMut
+        )
+    {
+        "backPlaced"
+    } else {
+        return None;
+    };
+    Some(member)
+}

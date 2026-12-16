@@ -112,6 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::PointerAsRef
             | MemFunction::PointerCast
             | MemFunction::PointerAddress
+            | MemFunction::ElementsPointer
             | MemFunction::CounterIntoRaw
             | MemFunction::CounterFromRaw => {}
         }
@@ -163,6 +164,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::PointerAsRef
             | MemFunction::PointerCast
             | MemFunction::PointerAddress
+            | MemFunction::ElementsPointer
             | MemFunction::CounterIntoRaw
             | MemFunction::CounterFromRaw => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");

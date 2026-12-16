@@ -4,6 +4,15 @@ public protocol PointeeMetadata {
     static func fmt(_ pointee: Pointee, at address: Swift.UInt, _ formatter: Formatter) throws(Panic) -> FmtResult
 }
 
+/// A box that lies at its alignment where it holds a zero-sized value.
+public protocol DanglingBox: AnyObject {
+    var dangling: Swift.UInt? { get }
+    /// The address of the vtable of the trait object it is, where it is one of a callable.
+    var vtable: Swift.UInt { get }
+}
+
+extension Owning: DanglingBox {}
+
 extension RawPointers {
     /// A pointee whose size its type gives: the address alone.
     public enum SizedPointee<Pointee>: PointeeMetadata {
@@ -18,6 +27,16 @@ extension RawPointers {
             _ pointee: Pointee, at address: Swift.UInt, _ formatter: Formatter
         ) throws(Panic) -> FmtResult {
             try formatter.objectPointer(address, vtable(ofObject: pointee))
+        }
+    }
+
+    /// A trait object of the standard library's, a value of Swift's, beside its vtable: one for
+    /// each type it is made of, as Rust's is for each impl.
+    public enum StdObjectPointee<Pointee>: PointeeMetadata {
+        public static func fmt(
+            _ pointee: Pointee, at address: Swift.UInt, _ formatter: Formatter
+        ) throws(Panic) -> FmtResult {
+            try formatter.objectPointer(address, Swift.UInt(bitPattern: ObjectIdentifier(type(of: pointee as Any))))
         }
     }
 
@@ -44,6 +63,56 @@ extension RawPointers {
         }
     }
 
+    /// `fmt::Pointer` of a box of a function: where the function lies, which a box of a
+    /// zero-sized one gives at its alignment, beside the vtable it was made a trait object with.
+    public enum BoxedFunction<Value: DanglingBox>: PointerWitness {
+        public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.objectPointer(value.dangling ?? objectAddress(value), value.vtable)
+        }
+    }
+
+    /// `callable` made a trait object of `trait`, of the type `Identity` gives the identity of: it
+    /// is called through the vtable of that type and trait, the same for every value of the type.
+    public static func callableObject<each Argument, Output, Identity: TypeIdentity>(
+        _ callable: Owning<repeat each Argument, Output>, _: Identity.Type, _ trait: Swift.String
+    ) -> Owning<repeat each Argument, Output> {
+        let identity = Identity.id()
+        callable.vtable = FnPointer.address("vtable \(identity.low) \(identity.high) \(trait)", [])
+        return callable
+    }
+
+    /// `fmt::Pointer` of a reference to text: where its first byte lies in the storage of the
+    /// bytes it is a view of, or, where it has none, at the alignment of a byte, as Rust's empty
+    /// string's does.
+    public enum TextReferenced: PointerWitness {
+        public static func fmt(_ value: Str, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            let start = value.bytes.withUnsafeBufferPointer { (buffer) -> Swift.UInt? in
+                buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
+            }
+            return try formatter.pointer(start ?? 1)
+        }
+    }
+
+    /// `boxed`, a box of a zero-sized value, lies at `align`.
+    public static func dangling<Held>(_ boxed: Box<Held>, _ align: Swift.UInt) -> Box<Held> {
+        boxed.dangling = align
+        return boxed
+    }
+
+    /// `boxed`, a box of a zero-sized function, lies at `align`.
+    public static func dangling<each Argument, Output>(
+        _ boxed: Owning<repeat each Argument, Output>, _ align: Swift.UInt
+    ) -> Owning<repeat each Argument, Output> {
+        boxed.dangling = align
+        return boxed
+    }
+
+    /// Where what `owner` holds lies, which a pointer made of a place in it keeps: what its
+    /// `fmt::Pointer` writes.
+    public static func placeAddress<Held>(ofBox owner: Box<Held>) -> PlaceAddress? {
+        owner.lying
+    }
+
     /// `fmt::Pointer` of an `Rc` or an `Arc`: where the value lies, which its clones share.
     public enum Counted<Held: PointeeMetadata>: PointerWitness {
         public static func fmt(_ value: Rc<Held.Pointee>, _ formatter: Formatter) throws(Panic) -> FmtResult {
@@ -56,6 +125,7 @@ extension Box {
     /// Where the value lies: an object of the runtime's where it is, a trait object where what it
     /// was made of does, and any other in the box.
     var lying: PlaceAddress {
+        if let dangling { return PlaceAddress(self, dangling: dangling) }
         let held = value
         if Subject.self is AnyClass { return PlaceAddress(held as AnyObject) }
         return RawPointers.placeAddress(ofObject: held) ?? PlaceAddress(placing?.source ?? self)

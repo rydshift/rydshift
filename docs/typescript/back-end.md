@@ -179,9 +179,26 @@ lies at the offset rustc lays it out at, which the driver gives with the coercio
 A reference local the function binds once keeps the place it was made of, and a pointer read
 through keeps its own (`expressions/place_addresses.rs`, with what the places are in
 `rydshift_ir::places`). A pointer or an object made of a place none of those name is refused only
-where the crate reads the address of a pointer to what it points at, or to a type parameter. The
-address of a shared reference itself, which is a copy, and of a pointer to a shared slice, which may
-be one, or to a string have no form and are refused at their span. A mutable slice and a box of one
+where the crate reads the address of a pointer to what it points at, or to a type parameter.
+A shared reference to a value held by value is a copy of it, except where the crate reads the
+address of a pointer to its type: the crate is generated again with that type addressed
+(`rydshift_ir::places::Addressed`, `crate_generation.rs`), and a shared reference to it is the
+`Ref` of the place it was made of wherever its type is written, as a `&mut` of a value held by
+value is: a local, a field, an element, an item, a callable's parameter and result. It is read
+through where its value is read, and records of `&T` read through it (`RefRecord.placed*`). A
+function of a module or of a type's own impl takes and gives it so, as the crate that generated
+it keeps them, and so does a trait's method where the trait declares it of a type parameter;
+another trait's method, and a function of a published translation another crate reaches, takes and
+gives the value, which a local holding it keeps. As a value, a function is adapted to callers that
+hand either (`Ptr.adapted`), and a closure takes either (`Ptr.kept`). What a getter of a slice, a
+vector, a map, a set or a deque gives is the `Ref` of where the element lies, by the layout of the
+elements the driver gives at the call (`rydshift_ir::body::ElementLayout`, `calls/placed_getters.rs`),
+and so is `&v[i]` of a vector or a slice. A reference that keeps no place, as a pattern's `ref`
+binding, is followed through the locals it reaches and refused where the address of its place is
+read (`rydshift_ir::places::KeptReferences`); one that cannot be followed, as what generic code
+gives nested in what it gives, is refused where it is made.
+The address of a pointer to a shared slice, which may be a copy, or to a string has no form and is
+refused at its span. A mutable slice and a box of one
 keep their elements in one array, whose first lies at the array's `elementsAddress`, so a pointer to
 one is the address of its first element, by the layout of the elements its proof hands, beside its
 length; the `Debug` of `chunks_mut` and its kin writes it. A box is written by `{:p}` as the object

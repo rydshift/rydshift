@@ -15,11 +15,10 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::format::StdCall;
-use super::super::js::Param as JsParam;
-use super::super::names::Positional;
 use super::super::names::value_case;
 use super::super::runtime::trait_records::TraitMethod;
 use super::program_callables::{Called, Turning};
+use super::addressed::signatures::Slot;
 use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
 use crate::calls::std_traits::StdTraitCall;
@@ -44,6 +43,18 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         self.caller_consumed.set(false);
         self.hands_standard_callables(call, arguments);
+        if !self.places_its_borrows(&call.item) {
+            self.unplaced_given(output, arguments, span);
+        }
+        self.unplaced_handed(call, arguments, span);
+        // A closure handed to a standard call is called with what its receiver yields or holds.
+        let fed = match &call.item {
+            CallItem::Std(_) => arguments
+                .first()
+                .and_then(|receiver| super::addressed::given::fed_item(&receiver.ty)),
+            CallItem::Function(_) | CallItem::TraitMethod { .. } | CallItem::Host(_) => None,
+        };
+        let outer_fed = self.fed_items.replace(fed);
         // What the arguments lend turned for the call is turned back as it ends.
         let outer = self.lent_restores.take();
         let called = call
@@ -51,6 +62,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .as_deref()
             .and_then(|provided| self.provided_call(provided, call, arguments, output, span))
             .unwrap_or_else(|| self.dispatched_call(call, arguments, output, span));
+        self.fed_items.replace(outer_fed);
         let restores = self.lent_restores.replace(outer);
         let called = self.restored_after(called, restores, output);
         self.given_back(called, call, output, span)
@@ -67,7 +79,26 @@ impl<'a> TsCodegen<'_, 'a> {
         match &call.item {
             CallItem::Function(symbol) => {
                 let callee = self.index.function(*symbol);
-                let operands = self.operands(&arguments);
+                // An addressed reference is handed as its `Ref` where the function keeps it, or
+                // where it holds it as a value of a type parameter.
+                let kept: Vec<bool> = match &callee {
+                    Some(callee) => callee
+                        .function
+                        .parameter_types()
+                        .iter()
+                        .zip(&arguments)
+                        .enumerate()
+                        .map(|(position, (declared, argument))| {
+                            self.signature_ref(callee.function, Slot::Parameter(position), declared)
+                                || matches!(
+                                    declared.as_ref(),
+                                    Type::Parameter(_) | Type::Projection { .. }
+                                ) && self.addressed_reference(&argument.ty)
+                        })
+                        .collect(),
+                    None => Vec::new(),
+                };
+                let operands = self.operands_keeping(&arguments, &kept);
                 // What the arguments lend turned for the call is turned back as it ends.
                 let outer = self.lent_restores.take();
                 let mut values: Vec<_> = operands

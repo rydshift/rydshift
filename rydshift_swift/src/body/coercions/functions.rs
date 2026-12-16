@@ -1,6 +1,7 @@
 //! Function values as `dyn Fn…` objects behind a box or a reference, and behind whatever else
 //! holds one (`items/objects/within/`).
 
+use rydshift_ir::coercion::CallableVtable;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -19,7 +20,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn function_object(
         &mut self,
         operand: &'ir Expression,
-        trait_id: StdTrait,
+        (trait_id, vtable): (StdTrait, CallableVtable),
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -42,11 +43,14 @@ impl<'ir> Lowering<'ir, '_> {
             value = self.trait_object_callable(value, &operand.ty, trait_id, span, out)?;
         }
         let (held, function) = match (&operand.ty, ty) {
-            // A box of a function is its `Owning` already, and so is a `dyn Fn…` a reference
-            // reaches, which a shared borrow of it is.
+            // A box of a function is its `Owning` already, which keeps the vtable it is made
+            // with.
             (Type::Std(StdType::Box, _), Type::Std(StdType::Box, _))
-            | (Type::Std(StdType::Pin, _), Type::Std(StdType::Pin, _))
-            | (
+            | (Type::Std(StdType::Pin, _), Type::Std(StdType::Pin, _)) => {
+                return self.callable_vtable(value, (trait_id, vtable), span);
+            }
+            // So is a `dyn Fn…` a reference reaches, which a shared borrow of it is.
+            (
                 Type::Function {
                     captures: Captures::Unknown,
                     ..
@@ -112,6 +116,30 @@ impl<'ir> Lowering<'ir, '_> {
             crate::runtime::owning::owning_of(function)
         };
         Some(object)
+    }
+
+    /// `owning`, an `Owning`, made a trait object of `trait_id` with the vtable of the type
+    /// `vtable` names.
+    fn callable_vtable(
+        &self,
+        owning: SwiftExpression,
+        (trait_id, vtable): (StdTrait, CallableVtable),
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let identity = match vtable {
+            CallableVtable::Named(identity) => self.module.type_identity_witness(identity),
+            CallableVtable::Handed(site) => self.module.handed_layout_kind(site, span)?,
+        };
+        Some(
+            Runtime::RawPointers
+                .value()
+                .member("callableObject")
+                .call(vec![
+                    owning,
+                    SwiftExpression::Metatype(identity),
+                    SwiftExpression::Literal(Literal::String(format!("{trait_id:?}"))),
+                ]),
+        )
     }
 
     /// The `Owning` of a `dyn Fn…` of `held`, a function value of `source` behind what holds it: the

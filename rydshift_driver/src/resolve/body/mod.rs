@@ -64,6 +64,24 @@ pub struct BodyResolver<'r, 'tcx> {
     /// What each parameter of the item this body is written in stands for, where the item that
     /// reads it resolves it as its own (`types/computed.rs`).
     pub(in crate::resolve) given: Option<rustc_middle::ty::GenericArgsRef<'tcx>>,
+    /// Where the place of each borrow of a part lies in it (`Body::placed_borrows`).
+    pub(in crate::resolve) placed_borrows: Vec<rydshift_ir::body::PlacedBorrow>,
+    /// What each call hands the program's members the code it calls reaches (`Body::framings`).
+    pub(in crate::resolve) framings: Vec<rydshift_ir::body::Framing>,
+    /// The spans of the borrows rustc promotes to a constant of their own, once a borrow of a
+    /// temporary asks.
+    promoted_spans: std::cell::OnceCell<FxHashSet<Span>>,
+    /// The borrows of this body that are promoted (`Body::promoted_borrows`).
+    pub(in crate::resolve) promoted_borrows: Vec<rydshift_ir::body::PromotedBorrow>,
+    /// How the elements lie that each standard getter call gives references to
+    /// (`Body::element_layouts`).
+    pub(in crate::resolve) element_layouts: Vec<(rydshift_ir::symbol::SpanId, rydshift_ir::body::ElementLayout)>,
+    /// The operands of standard calls that hand a shared reference as a type parameter's value
+    /// (`Body::generic_operands`).
+    pub(in crate::resolve) generic_operands: Vec<(rydshift_ir::symbol::SpanId, Vec<usize>)>,
+    /// What a call or an index records of those before the span id of its expression is made,
+    /// which `claim_pending` keys by that id.
+    pub(in crate::resolve) pending: crate::resolve::calls::element_layouts::Pending,
 }
 
 /// The trait of the `Fn` family a function value is called through.
@@ -117,7 +135,41 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             objects: Vec::new(),
             erased: Vec::new(),
             given: None,
+            placed_borrows: Vec::new(),
+            framings: Vec::new(),
+            promoted_spans: std::cell::OnceCell::new(),
+            promoted_borrows: Vec::new(),
+            element_layouts: Vec::new(),
+            generic_operands: Vec::new(),
+            pending: crate::resolve::calls::element_layouts::Pending::default(),
         }
+    }
+
+    /// Whether the borrow at `span` is one rustc promotes to a constant, which lies in one static
+    /// however often the borrow is made: the promoted bodies of the item and of the closures in it
+    /// each have the span of the borrow they stand for.
+    pub(in crate::resolve) fn promoted(&self, span: Span) -> bool {
+        // Only a function's body has promoted constants of its own; a constant's is evaluated.
+        self.promoted_spans
+            .get_or_init(|| {
+                let tcx = self.resolver.tcx;
+                let Some(local) = self.owner.as_local() else {
+                    return FxHashSet::default();
+                };
+                let root = tcx.typeck_root_def_id_local(local);
+                if !matches!(
+                    tcx.def_kind(root),
+                    rustc_hir::def::DefKind::Fn | rustc_hir::def::DefKind::AssocFn
+                ) {
+                    return FxHashSet::default();
+                }
+                std::iter::once(root)
+                    .chain(tcx.nested_bodies_within(root).iter())
+                    .flat_map(|body| tcx.promoted_mir(body.to_def_id()).iter())
+                    .map(|promoted| promoted.span)
+                    .collect()
+            })
+            .contains(&span)
     }
 
     pub(super) fn caller(&self, span: Span) -> CallerLocation {
@@ -156,6 +208,11 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             value,
             objects,
             erased,
+            placed_borrows: self.placed_borrows,
+            framings: self.framings,
+            promoted_borrows: self.promoted_borrows,
+            element_layouts: self.element_layouts,
+            generic_operands: self.generic_operands,
         }
     }
 

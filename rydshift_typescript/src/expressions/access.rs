@@ -118,7 +118,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// The place a projection or borrow reads. A `Copy` there duplicates that place
 /// before the field, index or reference is taken.
-pub(super) fn without_copy(expression: &Expression) -> &Expression {
+pub(crate) fn without_copy(expression: &Expression) -> &Expression {
     match &expression.kind {
         ExpressionKind::Copy { operand, .. } => without_copy(operand),
         ExpressionKind::Literal(_)

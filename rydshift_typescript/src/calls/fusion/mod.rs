@@ -35,6 +35,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let receiver = *arguments.first()?;
         let holding = self.held_integers();
         let chain = recognize_chain(receiver, holding)?;
+        // A loop binds what it reads as values, where a reference the crate reads the address of
+        // is the `Ref` of its place.
+        if self.addressed_pointee(chain.item_ty.peel_references()) {
+            return None;
+        }
         match function {
             IterFunction::Fold if arguments.len() == 3 => {
                 let init = *arguments.get(1)?;

@@ -4,20 +4,24 @@
 public struct PlaceAddress {
     public let storage: AnyObject
     public let offset: Swift.UInt
+    /// Where the storage lies where it is no object's: a box of a zero-sized value, at its
+    /// alignment, as Rust's is.
+    public let dangling: Swift.UInt?
 
-    @inlinable public init(_ storage: AnyObject, offset: Swift.UInt = 0) {
+    @inlinable public init(_ storage: AnyObject, offset: Swift.UInt = 0, dangling: Swift.UInt? = nil) {
         self.storage = storage
         self.offset = offset
+        self.dangling = dangling
     }
 
     /// The address Rust compares, orders and hashes a pointer to the place by.
     @inlinable public var address: Swift.UInt {
-        RawPointers.objectAddress(storage) &+ offset
+        (dangling ?? RawPointers.objectAddress(storage)) &+ offset
     }
 
     /// Where a part of the place lies, `offset` bytes into it.
     @inlinable public func at(_ offset: Swift.UInt) -> PlaceAddress {
-        PlaceAddress(storage, offset: self.offset &+ offset)
+        PlaceAddress(storage, offset: self.offset &+ offset, dangling: dangling)
     }
 }
 

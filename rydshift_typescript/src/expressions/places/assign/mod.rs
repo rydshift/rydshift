@@ -66,8 +66,15 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.mutable_borrow_with_holding(base, span, boxed);
         }
-        // A box is the value it holds, so what it holds is borrowed where the box is.
-        // A trait object is that object, which nothing replaces.
+        // A box that is a cell is the place of what it holds.
+        if let ExpressionKind::Deref(holder) = &place.kind
+            && self.celled_box_type(&holder.ty)
+        {
+            return self.compile_expr(holder);
+        }
+        // A box is the value it holds, so what it holds is borrowed where the box is. A trait
+        // object is that object, which nothing replaces, and an object a borrow lends itself is
+        // borrowed as itself.
         if let ExpressionKind::Deref(holder) = &place.kind
             && matches!(holder.ty, Type::Std(StdType::Box, _))
             && !matches!(place.ty, Type::TraitObject(_))

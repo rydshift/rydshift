@@ -11,6 +11,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::addressed::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `called`, what `call` gives back as `output`, as this code holds it: a reference generic
@@ -67,7 +68,15 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[&Expression],
         span: SpanId,
     ) -> Vec<JsExpression<'a>> {
-        let values = self.operands(arguments);
+        // An addressed reference the trait declares of a type parameter is handed as its `Ref`.
+        let kept: Vec<bool> = arguments
+            .iter()
+            .enumerate()
+            .map(|(position, argument)| {
+                self.requirement_ref(method, Slot::Parameter(position), &argument.ty)
+            })
+            .collect();
+        let values = self.operands_keeping(arguments, &kept);
         let Some(declared) = self.declared_method(method) else {
             return values;
         };

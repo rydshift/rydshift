@@ -1,3 +1,5 @@
+import { bufferOf } from "../vec/capacity.ts";
+
 /** Where the addresses of objects start, past the null page, and how far apart they are. */
 const FIRST_ADDRESS = 0x1000n;
 const ADDRESS_STRIDE = 0x10n;
@@ -14,8 +16,18 @@ export function viewing<View extends object>(view: View, origin: object): View {
 	return view;
 }
 
+/** The values boxed at no allocation, each at its alignment, as Rust's box of a zero-sized value is. */
+const dangling = new WeakMap<object, bigint>();
+
+/** `object`, boxed where it takes no bytes, lies at `align`, as every such box of its type does. */
+export function danglingAt(object: object, align: bigint): void {
+	dangling.set(object, align);
+}
+
 /** The address of `object`, which is its own for as long as it lives and no other object's. */
 export function address(object: object): bigint {
+	const boxed = dangling.get(object);
+	if (boxed !== undefined) return boxed;
 	const known = addresses.get(object);
 	if (known !== undefined) return known;
 	const origin: unknown = Reflect.get(object, VIEWED);
@@ -71,6 +83,84 @@ export class PlaceAddress {
 	/** The address Rust compares, orders and hashes a pointer to the place by. */
 	get address(): bigint {
 		return address(this.storage) + this.offset;
+	}
+
+	/** Where the part `offset` bytes into the place lies. */
+	at(offset: bigint): PlaceAddress {
+		return new PlaceAddress(this.storage, this.offset + offset);
+	}
+}
+
+/** The size of the elements of each array a reference to one of them is placed by, and where they lie where a variable holds the array. */
+const layouts = new WeakMap<readonly unknown[], { readonly size: bigint; readonly lying: PlaceAddress | undefined }>();
+
+/** `array`'s elements are `size` bytes each, and lie at `lying` where a variable holds it. */
+export function layElements(array: readonly unknown[], size: bigint, lying: PlaceAddress | undefined): void {
+	layouts.set(array, { size, lying });
+}
+
+/** Where element `index` of `array` lies, if its elements were laid out. */
+export function elementPlace(array: readonly unknown[], index: number): PlaceAddress | undefined {
+	const layout = layouts.get(array);
+	if (layout === undefined) return undefined;
+	const offset = BigInt(index) * layout.size;
+	return layout.lying === undefined ? new ElementPlace(array, layout.size, offset) : layout.lying.at(offset);
+}
+
+/**
+ * Where the elements of `array`, of `size` bytes each, start: where the variable that holds it
+ * lies, else in storage of their own, and at `align` where they take no bytes, as those of a
+ * vector that allocated none do.
+ */
+export function rowAddress(array: readonly unknown[], size: bigint, align: bigint): bigint {
+	const lying = layouts.get(array)?.lying;
+	if (lying !== undefined) return lying.address;
+	const held = BigInt(heldElements(array)) * size;
+	return held === 0n ? align : elementsAddress(array, held);
+}
+
+/** A place at `at`, an address no storage of the runtime's stands for, as a dangling pointer's. */
+class FixedPlace extends PlaceAddress {
+	constructor(private readonly fixed: bigint) {
+		super(FixedPlace, 0n);
+	}
+
+	override get address(): bigint {
+		return this.fixed;
+	}
+
+	override at(offset: bigint): PlaceAddress {
+		return new FixedPlace(this.fixed + offset);
+	}
+}
+
+/** The place at the address `at`. */
+export function fixedPlace(at: bigint): PlaceAddress {
+	return new FixedPlace(at);
+}
+
+/** How many elements `array` has room for: a vector's capacity, which its elements move past. */
+export function heldElements(array: readonly unknown[]): number {
+	const buffer = bufferOf(array);
+	return buffer === undefined || buffer.cap < array.length ? array.length : buffer.cap;
+}
+
+/** Where a part of the elements an array keeps lies, `offset` bytes past the first. */
+class ElementPlace extends PlaceAddress {
+	constructor(
+		private readonly array: readonly unknown[],
+		private readonly size: bigint,
+		offset: bigint,
+	) {
+		super(array, offset);
+	}
+
+	override get address(): bigint {
+		return elementsAddress(this.array, BigInt(heldElements(this.array)) * this.size) + this.offset;
+	}
+
+	override at(offset: bigint): PlaceAddress {
+		return new ElementPlace(this.array, this.size, this.offset + offset);
 	}
 }
 

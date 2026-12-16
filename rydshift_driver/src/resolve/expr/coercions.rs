@@ -210,7 +210,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 );
                 return CoercionKind::Unsize;
             };
-            return CoercionKind::FunctionTraitObject { trait_id };
+            // Each type a callable object is made of has a vtable of its own, which `{:p}` writes.
+            let vtable = if concrete.has_param() {
+                CallableVtable::Handed(self.resolver.identity_site(self.owner, span, concrete))
+            } else {
+                CallableVtable::Named(TypeIdentity(
+                    self.resolver.tcx.type_id_hash(concrete).as_u128(),
+                ))
+            };
+            return CoercionKind::FunctionTraitObject { trait_id, vtable };
         }
         let iterating = |trait_id| {
             matches!(

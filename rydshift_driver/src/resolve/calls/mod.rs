@@ -50,7 +50,7 @@ mod wrapped;
 mod zeroed;
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::ExprId;
+use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
@@ -58,7 +58,7 @@ use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
 use rydshift_ir::std_item::special::SpecialCall;
 
 use super::body::{BodyResolver, FnTrait};
-use super::classify::crossing::proxies::adapters::makes_function_pointer;
+use super::classify::crossing::proxies::adapters::{is_const_eval_select, makes_function_pointer};
 use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
 use super::paths::std_key;

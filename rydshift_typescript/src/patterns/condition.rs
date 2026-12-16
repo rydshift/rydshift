@@ -57,7 +57,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutability,
                 pointee,
             } => {
-                let inner = place.clone().dereference(*mutability, pointee, self.index);
+                let inner = place.clone().dereference(*mutability, pointee, self);
                 self.pattern_place_condition(pattern, &inner)
             }
             Pattern::DerefCall {
@@ -168,6 +168,18 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let mut assignments = Vec::new();
         let value = match read {
+            // A reference held as the value is bound as a `Ref` of no address, which is followed
+            // to where its place is read.
+            BindingRead::Move | BindingRead::Copy { .. }
+                if matches!(place, PatternPlace::Valued(_))
+                    && !self.valued_locals.borrow().contains(&local) =>
+            {
+                self.taint_addressed(local);
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "fixed"),
+                    [place.read(self)],
+                )
+            }
             BindingRead::Move | BindingRead::Shared => place.read(self),
             BindingRead::Relocated(storage) => {
                 self.relocated(place.read(self), storage, declared.span)

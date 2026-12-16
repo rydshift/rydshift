@@ -10,7 +10,7 @@ import { LITERAL, panic } from "../lang/panic.ts";
 import type { Debug } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
-import { sliceAddress } from "../ptr/ptr.ts";
+import { sliceAddress } from "../ptr/slices.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { arrayOf, length, type Slice, sliceMut } from "./indexing.ts";
 import { Debug as DebugSlice } from "./records.ts";
@@ -217,7 +217,7 @@ export class MutWindows<T> extends ArrayIter<Slice<T>> {
   /** As Rust's writes it: the pointer to what is left as `v`, what is left over, and the size. */
   debug(item: Debug<T>, layout: SortLayout, formatter: Formatter): FmtResult {
     const [start, left] = this.left();
-    const address = this.emptied ? BigInt(layout.align) : sliceAddress(this.source, layout.size) + BigInt(start) * BigInt(layout.size);
+    const address = this.emptied ? BigInt(layout.align) : sliceAddress(this.source, layout) + BigInt(start) * BigInt(layout.size);
     const pointed: Debug<bigint> = { fmt: (at, inner) => lengthPointer(inner, at, this.emptied ? 0n : BigInt(left)) };
     let struct = fieldDebugStruct(debugStruct(formatter, this.windowed), "v", address, pointed);
     if (this.windowed === "ChunksExactMut" || this.windowed === "RChunksExactMut") struct = fieldDebugStruct(struct, "rem", arrayOf(this.remainder), DebugSlice(item));

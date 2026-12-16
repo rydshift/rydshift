@@ -76,7 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // Text is a string, which has no address. A slice lies where its elements do.
             Type::Reference { pointee, .. }
                 if self.held_by_value(pointee)
-                    && !matches!(pointee.as_ref(), Type::TraitObject(_)) =>
+                    && !matches!(pointee.as_ref(), Type::TraitObject(_) | Type::Slice(_)) =>
             {
                 self.error(span, VALUE_ADDRESS);
                 return None;
@@ -86,25 +86,30 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Function { .. } => pointer,
             Type::Std(StdType::Rc, held) => {
                 return Some(record(match held.first() {
+                    Some(held) if callable_object(held) => "CountedCallablePointer",
                     Some(Type::TraitObject(_)) => "CountedDynPointer",
                     Some(Type::Slice(_)) => "CountedSlicePointer",
                     Some(Type::Str) => "CountedStrPointer",
                     _ => "CountedPointer",
                 }));
             }
-            // A box is what it holds, so what it holds by value has no address of its own.
+            // A box of a value held by value is a cell where the crate reads its address, and one
+            // of a closure is the function: each lies in the object it is, and one of a
+            // zero-sized value at its alignment (`Ptr.boxedCell`, `Ptr.boxedObject`).
             Type::Std(StdType::Box, held) if let Some(held) = held.first() => {
-                let function = matches!(
-                    held,
-                    Type::TraitObject(object)
-                        if matches!(
-                            object.trait_id,
-                            TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-                        )
-                );
+                let function = callable_object(held);
                 if function || self.held_by_value(held) && !matches!(held, Type::Slice(_)) {
-                    self.error(span, VALUE_ADDRESS);
-                    return None;
+                    self.address_read(pointer);
+                    if !self.addressed.own().holds(pointer) {
+                        self.unplaced(pointer, span);
+                    }
+                    let kind = if function { "Callable" } else { "Thin" };
+                    return Some(record(&format!("{kind}{}", pointer_member(member)?)));
+                }
+                // A box of an object is made at its alignment where it is zero-sized.
+                self.address_read(pointer);
+                if !self.addressed.own().holds(pointer) {
+                    self.unplaced(pointer, span);
                 }
                 held
             }
@@ -113,24 +118,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 return None;
             }
         };
-        // A pointer's `Debug` is its `fmt::Pointer`, the address.
-        let name = [
-            (TraitRecordMember::Debug, "Pointer"),
-            (TraitRecordMember::Pointer, "Pointer"),
-            (TraitRecordMember::PartialEq, "PartialEq"),
-            (TraitRecordMember::PartialOrd, "PartialOrd"),
-            (TraitRecordMember::Ord, "Ord"),
-            (TraitRecordMember::Hash, "Hash"),
-        ]
-        .into_iter()
-        .find_map(|(implemented, name)| (implemented == member).then_some(name))?;
+        let name = pointer_member(member)?;
         // A mutable slice and a boxed one keep their elements in one array, where a shared slice
         // may be a copy of them.
         let shared = matches!(
             pointer,
             Type::RawPointer { mutable: false, .. } | Type::Reference { mutable: false, .. }
         );
-        if matches!(pointee, Type::Slice(_)) && !shared {
+        // A shared slice is a view of the elements where the crate reads the address of one, made
+        // so by generating it again; any other may be a copy.
+        if matches!(pointee, Type::Slice(_)) && shared {
+            self.address_read(pointee);
+            if !self.addressed.own().holds(pointee) {
+                self.unplaced(pointee, span);
+            }
+        }
+        if matches!(pointee, Type::Slice(_)) {
             let layout = self.site_layouts(layouts, span);
             if layout.is_empty() {
                 self.error(
@@ -144,9 +147,37 @@ impl<'a> TsCodegen<'_, 'a> {
         let kind = match self.addressed(pointee, span)? {
             Addressed::Thin => "Thin",
             Addressed::Object => "Dyn",
+            Addressed::Callable => "Callable",
         };
         Some(record(&format!("{kind}{name}")))
     }
+}
+
+/// The name of the record of `member` of a pointer. A pointer's `Debug` is its `fmt::Pointer`, the
+/// address.
+/// Whether `held` is a trait object of a function trait, which is the callable it was made of.
+pub(super) fn callable_object(held: &Type) -> bool {
+    matches!(
+        held,
+        Type::TraitObject(object)
+            if matches!(
+                object.trait_id,
+                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+            )
+    )
+}
+
+fn pointer_member(member: TraitRecordMember) -> Option<&'static str> {
+    [
+        (TraitRecordMember::Debug, "Pointer"),
+        (TraitRecordMember::Pointer, "Pointer"),
+        (TraitRecordMember::PartialEq, "PartialEq"),
+        (TraitRecordMember::PartialOrd, "PartialOrd"),
+        (TraitRecordMember::Ord, "Ord"),
+        (TraitRecordMember::Hash, "Hash"),
+    ]
+    .into_iter()
+    .find_map(|(implemented, name)| (implemented == member).then_some(name))
 }
 
 /// The pointer whose record `ty` names: a raw pointer or a function pointer, behind the references

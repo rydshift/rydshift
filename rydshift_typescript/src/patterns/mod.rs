@@ -18,11 +18,18 @@ use super::names::value_case;
 use super::place::PatternPlace;
 
 impl<'a> TsCodegen<'_, 'a> {
-    pub(crate) fn bind_pattern_value(&self, pattern: &Pattern, value: JsExpression<'a>) {
+    pub(crate) fn bind_pattern_value(&self, pattern: &Pattern, scrutinee: &Expression) {
         self.declare_pattern_bindings(pattern);
         let name = self.temp("patternValue");
+        // An addressed reference is matched as the `Ref` where it is one.
+        let value = if self.holds_addressed(scrutinee) {
+            self.expression(scrutinee)
+        } else {
+            self.compile_expr(scrutinee)
+        };
         self.push(self.js.let_decl(&name, None, Some(value), true));
-        let condition = self.pattern_place_condition(pattern, &PatternPlace::Local(name));
+        let place = PatternPlace::spilled(self, scrutinee, name);
+        let condition = self.pattern_place_condition(pattern, &place);
         if !matches!(&condition, JsExpression::BooleanLiteral(literal) if literal.value) {
             self.push(self.js.expr_stmt(condition));
         }
@@ -33,8 +40,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// place itself and not of a copy of it; one that moves out takes the value.
     pub(crate) fn bind_pattern_initializer(&self, pattern: &Pattern, initializer: &Expression) {
         if helpers::moves_out(pattern) {
-            let value = self.compile_expr(initializer);
-            self.bind_pattern_value(pattern, value);
+            self.bind_pattern_value(pattern, initializer);
             return;
         }
         self.declare_pattern_bindings(pattern);
@@ -62,17 +68,23 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.declare_deref_operands(pattern);
                 }
             }
-            Pattern::Binding { local, .. } | Pattern::BindingAt { local, .. } => {
+            Pattern::Binding { local, read } | Pattern::BindingAt { local, read, .. } => {
                 let Some(declared) = self.body.get().and_then(|body| body.local(*local)) else {
                     return;
                 };
                 let name = self.bind_local(*local, &value_case(&declared.name));
-                self.push(self.js.let_decl(
-                    &name,
-                    Some(self.compile_type(&declared.ty)),
-                    None,
-                    false,
-                ));
+                // A reference a pattern makes to a part of what it matches has no place the back
+                // end names: it is held as the value.
+                let ty = if let (BindingRead::Shared, Type::Reference { pointee, .. }) =
+                    (read, &declared.ty)
+                    && self.addressed_reference(&declared.ty)
+                {
+                    self.value_addressed(*local);
+                    self.compile_type(pointee)
+                } else {
+                    self.compile_type(&declared.ty)
+                };
+                self.push(self.js.let_decl(&name, Some(ty), None, false));
                 if let Some(flag) = self.register_drop_flag(*local, DropFlagState::Uninitialized) {
                     self.push(flag);
                 }

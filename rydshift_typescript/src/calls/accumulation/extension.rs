@@ -293,6 +293,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let iterated = self
             .js
             .call(self.runtime_member(RuntimeValue::Iter, "from"), [taken]);
+        let iterated = match proof.trait_ref.types().next() {
+            Some(element) => self.read_items(iterated, element),
+            None => iterated,
+        };
         let adapter = |method: IterMethod| self.runtime_member(RuntimeValue::Iter, method.as_str());
         *items = match kind {
             ReferencedItems::Cloned => {

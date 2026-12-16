@@ -57,6 +57,48 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .growth_layouts_site(self.owner, span, elements),
             );
         }
+        // A box of a zero-sized value lies at its alignment, as do the elements of a vector that
+        // allocated none. Generic code is handed no layout, and a back end refuses its boxes
+        // where the crate reads their addresses.
+        if matches!(
+            item,
+            StdItem::Vec(VecFunction::BoxNew) | StdItem::Mem(MemFunction::ElementsPointer)
+        ) {
+            return generic_args
+                .types()
+                .next()
+                .filter(|ty| !ty.has_param())
+                .map(|ty| {
+                    self.resolver
+                        .layout_site(self.owner, span, DemandKind::Standard(vec![ty]))
+                });
+        }
+        // A pointer to a slice has the address of its first element, which lies at its index
+        // times its element's size into the elements' array: each slice's element, in order.
+        if matches!(
+            item,
+            StdItem::Mem(
+                MemFunction::PointerAddress
+                    | MemFunction::PointerAddressEq
+                    | MemFunction::PointerEq
+            )
+        ) {
+            let elements: Vec<Ty<'tcx>> = generic_args
+                .types()
+                .filter_map(|ty| match ty.kind() {
+                    TyKind::Slice(element) => Some(*element),
+                    _ => None,
+                })
+                .collect();
+            return (!elements.is_empty() && !elements.iter().any(|element| element.has_param()))
+                .then(|| {
+                    self.resolver.layout_site(
+                        self.owner,
+                        span,
+                        DemandKind::Standard(elements),
+                    )
+                });
+        }
         if item == StdItem::Mem(MemFunction::Discriminant) {
             return generic_args
                 .types()

@@ -57,7 +57,8 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return Some(self.runtime_member(RuntimeValue::Waker, member.as_str()));
         }
-        // `Pin<P>` clones by cloning `P`; proofs for what `P` dereferences to are unrelated.
+        // `Pin<P>` clones by cloning `P`, and derives `Clone`, so its `clone_from` is the
+        // provided one; proofs for what `P` dereferences to are unrelated.
         if member == TraitRecordMember::Clone
             && let Type::Std(StdType::Pin, arguments) = bound.trait_ref.self_ty.peel_references()
             && let Some(pointer) = arguments.first()
@@ -66,7 +67,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     && proof.trait_ref.self_ty == *pointer
             })
         {
-            return self.trait_record(proof, span);
+            let pointer = self.trait_record(proof, span)?;
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Mem, "CloneProvided"),
+                [pointer],
+            ));
         }
         // A pin, as the pointer it holds, is the future that pointer leads to: `Pin<P>` and a box
         // are what they hold, so the record is the future's own, reached through the `DerefMut`

@@ -162,6 +162,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map_or_else(|| js.ty_never(), |element| self.compile_type(element));
                 self.runtime_type_with_arguments(RuntimeType::Range, vec![argument])
             }
+            // A box the crate reads the address of is a cell where its value is held by value.
+            Type::Std(StdType::Box, arguments)
+                if let Some(held) = arguments.first()
+                    && self.celled_box(held) =>
+            {
+                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)])
+            }
             // Each is the value it holds: a `NonZero`, a `Wrapping` and a `Saturating` are their
             // integer, and an `UnsafeCell` what only an island changes in place.
             Type::Std(StdType::Box, arguments)

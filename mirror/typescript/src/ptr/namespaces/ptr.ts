@@ -1,5 +1,6 @@
 // The `Ptr` namespace: exactly the functions and records generated code reaches through it.
 export {
+	adapted,
 	address,
 	addressNumber,
 	asRef,
@@ -31,20 +32,46 @@ export {
 	fromRaw,
 	intoRaw,
 	intoRawGeneric,
+	kept,
+	keptPart,
+	laidOut,
+	objectPlace,
 	placeAddress,
 	placed,
 	placedGeneric,
+	placeOf,
 	PointerClone,
 	referenced,
-	SliceHash,
-	SliceOrd,
-	SlicePartialEq,
-	SlicePartialOrd,
-	SlicePointer,
 	storage,
 	ThinHash,
 	ThinOrd,
 	ThinPartialEq,
 	ThinPartialOrd,
 	ThinPointer,
+	valuePart,
 } from "../ptr.ts";
+export {
+	elementsObject,
+	elementsPointer,
+	SliceHash,
+	sliceEq,
+	sliceLayoutAddress,
+	sliceLayoutAddressNumber,
+	SliceOrd,
+	SlicePartialEq,
+	SlicePartialOrd,
+	SlicePointer,
+} from "../slices.ts";
+export {
+	callableEq,
+	CallableHash,
+	callableObject,
+	callableUpcast,
+	CallableOrd,
+	CallablePartialEq,
+	CallablePartialOrd,
+	CallablePointer,
+	CountedCallablePointer,
+} from "../callables.ts";
+export { boxPlace, CellClone, CellDefault, CellError, danglingCell, danglingObject } from "../boxes.ts";
+export { laidOutElement } from "../../lang/ref.ts";

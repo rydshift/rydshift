@@ -57,7 +57,7 @@ impl SwiftCodegen<'_> {
             let value = Expression::name(&param.name);
             let value = if !param.inout {
                 value
-            } else if passed_place(rust, position).is_some_and(passed_directly) {
+            } else if passed_place(self.context, rust, position).is_some_and(passed_directly) {
                 param.inout = false;
                 let copy = format!("{}_passed", param.name);
                 copies.push(Statement::Var {

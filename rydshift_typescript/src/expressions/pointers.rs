@@ -1,26 +1,27 @@
-//! Raw pointers, each the reference it was made of or null: their casts and the standard
-//! library's operations on them, through the runtime's `Ptr` (their records are `pointer_records.rs`).
+//! Raw pointers, each the reference it was made of or null, and their casts, through the
+//! runtime's `Ptr` (the standard library's operations on them are `pointer_calls.rs`, their records
+//! `pointer_records.rs`).
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
+use super::pointer_records::callable_object;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::types::is_bigint;
 use super::access::without_copy;
 
-/// What a pointer reads an address of: the object it is, or a trait object's data.
+/// What a pointer reads an address of: the object it is, a trait object's data, or the callable a
+/// trait object of a function trait is, beside the vtable it was made with.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Addressed {
     Thin,
     Object,
+    Callable,
 }
 
 pub(super) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value TypeScript holds by value, which has no address";
@@ -51,6 +52,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// How a pointer to `pointee` has an address, or `None` once it is refused at `span`. A
     /// `*const ()` is a pointer erased of its type, made only of one to an object.
     pub(crate) fn addressed(&self, pointee: &Type, span: SpanId) -> Option<Addressed> {
+        if callable_object(pointee) {
+            return Some(Addressed::Callable);
+        }
         if matches!(pointee, Type::TraitObject(_)) {
             self.address_read(pointee);
             return Some(Addressed::Object);
@@ -68,7 +72,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The address of the pointer `value` to `pointee`, as a `usize` is held.
-    fn pointer_address(
+    pub(super) fn pointer_address(
         &self,
         value: JsExpression<'a>,
         pointee: &Type,
@@ -77,8 +81,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let wide = is_bigint(IntType::Usize, self.program.integers);
         let member = match (self.addressed(pointee, span), wide) {
             (None, _) => return self.js.undefined(),
-            (Some(Addressed::Thin), true) => "address",
-            (Some(Addressed::Thin), false) => "addressNumber",
+            (Some(Addressed::Thin | Addressed::Callable), true) => "address",
+            (Some(Addressed::Thin | Addressed::Callable), false) => "addressNumber",
             (Some(Addressed::Object), true) => "dynAddress",
             (Some(Addressed::Object), false) => "dynAddressNumber",
         };

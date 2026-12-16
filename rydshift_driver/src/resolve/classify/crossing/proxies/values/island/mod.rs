@@ -243,7 +243,12 @@ fn functions(tcx: TyCtxt<'_>) -> BTreeMap<String, LocalDefId> {
 pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<IslandModule> {
     let tcx = resolver.tcx;
     let values = resolver.island_values.borrow();
-    if values.injected_families().next().is_none() && values.adapting.helpers.is_empty() {
+    // The analysis has the module wherever it has code of a family or an adapter, and the
+    // island has the functions the analysis found in it.
+    if values.injected_families().next().is_none()
+        && values.adapting.helpers.is_empty()
+        && values.adapting.analysed.is_empty()
+    {
         return None;
     }
     let defs = functions(tcx);

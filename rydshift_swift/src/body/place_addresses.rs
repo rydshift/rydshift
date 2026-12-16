@@ -11,7 +11,8 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
+    AddressedPlaces, BorrowSite, PlaceRoot, box_local, dereferenced_calls, place_root, pointer_local,
+    reborrowed, referring_local, scoped_value, temporary,
 };
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
@@ -38,12 +39,27 @@ pub(crate) struct PlaceAddresses {
     /// Whether the body's statements begin with the storage, which a body lowered as a function
     /// declares and one lowered elsewhere does not.
     declared: bool,
+    /// The calls whose reference is only read or written through where it is given.
+    dereferenced: HashSet<SpanId>,
 }
 
 impl PlaceAddresses {
     /// What `body` reserves storage for and keeps the places of, named among `names`.
-    pub(crate) fn of(body: &Body, names: &mut Names) -> Self {
-        let AddressedPlaces { storage, referring } = AddressedPlaces::of(body);
+    /// `addressed` and `addressed_mutably` say what a shared and a mutable reference keep the
+    /// place of (`places::Addressed`).
+    pub(crate) fn of(
+        body: &Body,
+        names: &mut Names,
+        (addressed, addressed_mutably): (
+            &dyn Fn(&rydshift_ir::types::Type) -> bool,
+            &dyn Fn(&rydshift_ir::types::Type) -> bool,
+        ),
+    ) -> Self {
+        let AddressedPlaces {
+            storage,
+            referring,
+            temporaries,
+        } = AddressedPlaces::of(body, addressed, addressed_mutably);
         let storage = storage
             .into_iter()
             .map(|(local, size)| {
@@ -62,6 +78,7 @@ impl PlaceAddresses {
             referring,
             known: BTreeMap::new(),
             declared: false,
+            dereferenced: dereferenced_calls(body),
         }
     }
 }
@@ -77,6 +94,42 @@ fn unsigned(value: u64) -> SwiftExpression {
 /// `RawPointers.<name>`.
 fn raw(name: &str) -> SwiftExpression {
     Runtime::RawPointers.value().member(name)
+}
+
+impl crate::SwiftCodegen<'_> {
+    /// Where the borrow at `span`, of `size` bytes, lies where rustc promotes it to a constant of
+    /// its own: in a static of the module's, as Rust's is one wherever the borrow is made.
+    pub(crate) fn promoted_place(&self, span: SpanId, size: u64) -> SwiftExpression {
+        let name = format!("promoted{}_{}", span.krate.0, span.index);
+        let mut places = self.promoted_places.borrow_mut();
+        if !places.iter().any(|(promoted, _)| *promoted == span) {
+            places.push((
+                span,
+                crate::swift::Declaration::Static {
+                    name: name.clone(),
+                    ty: Runtime::PlaceAddress.ty(Vec::new()),
+                    value: raw("storage").call(vec![unsigned(size)]),
+                },
+            ));
+        }
+        let namespace = crate::paths::namespace(self.module);
+        match namespace.split_first() {
+            Some((root, rest)) => rest
+                .iter()
+                .chain(std::iter::once(&name))
+                .fold(SwiftExpression::name(root), |path, member| path.member(member)),
+            None => SwiftExpression::name(&name),
+        }
+    }
+
+    /// The statics the module's promoted borrows lie in.
+    pub(crate) fn promoted_place_declarations(&self) -> Vec<crate::swift::Declaration> {
+        self.promoted_places
+            .take()
+            .into_iter()
+            .map(|(_, declaration)| declaration)
+            .collect()
+    }
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -112,7 +165,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// Where what the reference `reference` refers to lies: `None` where Swift cannot name it.
     pub(crate) fn referent_address(&self, reference: &'ir Expression) -> Option<SwiftExpression> {
-        let reference = without_copy(reference);
+        let reference = reborrowed(without_copy(reference));
         match &reference.kind {
             ExpressionKind::Borrow { place, .. } => self.place_address(place, None),
             _ => self.root_address(&PlaceRoot::Referred(reference)),
@@ -202,6 +255,84 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(made);
         };
         Some(made.member("placed").call_labelled("at", lying))
+    }
+
+    /// `borrow`, `&mut place`, made `made`: where the crate reads the addresses of references to
+    /// what it refers to, the `MutRef` keeps where its place lies, and a reborrow of a `&mut`
+    /// keeps what that reference keeps.
+    pub(crate) fn placed_mutable_borrow(
+        &mut self,
+        made: SwiftExpression,
+        borrow: &'ir Expression,
+        place: &'ir Expression,
+    ) -> SwiftExpression {
+        let Type::Reference {
+            mutable: true,
+            pointee,
+        } = &borrow.ty
+        else {
+            return made;
+        };
+        if !self.module.addressed_pointee(pointee) {
+            return made;
+        }
+        if let ExpressionKind::Deref(inner) = &without_copy(place).kind
+            && matches!(inner.ty, Type::Reference { mutable: true, .. })
+        {
+            return made;
+        }
+        let within = self.body.borrow_within(borrow.span);
+        match self.borrowed_address(borrow, place, within) {
+            Some(lying) => made.member("placed").call_labelled("at", lying),
+            None => {
+                self.unplaced(pointee, borrow.span);
+                made
+            }
+        }
+    }
+
+    /// Refuses, at `span`, each `&mut` to a value the crate reads the addresses of that the call
+    /// of `item` gives without being handed it, as no borrow placed it: a function of the crate's
+    /// own gives what its body placed, where its result is generic over no parameter.
+    pub(crate) fn unplaced_given(
+        &self,
+        item: &CallItem,
+        output: &Type,
+        arguments: &[Expression],
+        span: SpanId,
+    ) {
+        let context = self.module.context;
+        if let CallItem::Function(symbol) = item
+            && symbol.krate == context.krate.key
+            && context
+                .index
+                .function(*symbol)
+                .is_some_and(|(_, callee)| !callee.output.mentions_parameters())
+        {
+            return;
+        }
+        let mut given = Vec::new();
+        output.mutable_pointees(&mut given);
+        given.retain(|pointee| self.module.addressed_pointee(pointee));
+        if given.is_empty() {
+            return;
+        }
+        let mut handed = Vec::new();
+        for argument in arguments {
+            argument.ty.mutable_pointees(&mut handed);
+        }
+        // A reference only written or read through where it is given has no address anything reads.
+        let through = match output {
+            Type::Reference { pointee, .. } if self.place_addresses.dereferenced.contains(&span) => {
+                Some(pointee.as_ref())
+            }
+            _ => None,
+        };
+        for pointee in given {
+            if !handed.contains(&pointee) && through != Some(&pointee) {
+                self.unplaced(&pointee, span);
+            }
+        }
     }
 
     /// Records that a pointer to `pointee` was made at `span` of a place Swift cannot name.

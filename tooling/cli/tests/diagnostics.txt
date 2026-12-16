@@ -112,6 +112,7 @@ internal: rydshift: a call into `proc_macro` lost the operand no value of exists
 internal: rydshift: a call of a method of a trait of descriptors bypassed witness dispatch
 internal: rydshift: a call that gathers or extends without the location it hands
 internal: rydshift: a call through a vtable of a trait the crate does not declare
+internal: rydshift: a callable trait object without the identity of the type it is made of
 internal: rydshift: a clone of an iterator the standard library makes none of
 internal: rydshift: a computed constant of which no module keeps the body
 internal: rydshift: a constant of a type that declares no const parameter for it
@@ -198,6 +199,10 @@ internal: rydshift: `array::from_fn` without its closure
 internal: rydshift: a composed layout that reads what is none of its parts
 internal: rydshift: a composed layout that may be missing read for more than its size
 internal: rydshift: the adapter `{}` was analysed with cannot be written again, as {reason}; this is a bug in rydshift
+internal: rydshift: the elements of a pointer to no slice
+internal: rydshift: the trait object `{}` an earlier analysis shared cannot be found again, as {reason}; this is a bug in rydshift
+internal: rydshift: the function that holds a shared trait object's objects does not call its island function; this is a bug in rydshift
+internal: rydshift: the island function of a shared trait object has no slot; this is a bug in rydshift
 internal: rydshift: the layouts this item hands on grow without end, as those of a function that calls itself at ever larger types do
 internal: rydshift: a type's name with a hole of no part
 internal: rydshift: a compound assignment by an operator of `NonZero` without the place it assigns
@@ -958,6 +963,7 @@ internal: rydshift: a call of `std::panic` without its argument
 internal: rydshift: a caught panic in a crate that reaches no `String`
 internal: rydshift: `deref` without its `AssertUnwindSafe`
 internal: rydshift: `deref_mut` without its `AssertUnwindSafe`
+internal: rydshift: `deref_mut` without its `String`
 internal: rydshift: `as_deref_mut` without its `DerefMut` proof
 internal: rydshift: the selected `DerefMut` impl is unavailable
 internal: rydshift: an iterator partition without an item type

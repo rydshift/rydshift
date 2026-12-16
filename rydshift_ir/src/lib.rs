@@ -307,6 +307,20 @@ impl Crate {
         self.linked_crate(key).map(|linked| &linked.layouts)
     }
 
+    /// The layout the site `site` hands first, where it is known where the code is generated.
+    pub fn known_layout(&self, site: layout::LayoutSite) -> Option<&layout::TypeLayout> {
+        match self.layouts_of(site.krate)?.site(site.index)?.first()? {
+            layout::ArgumentLayout::Known(known) => Some(known),
+            layout::ArgumentLayout::Need(_)
+            | layout::ArgumentLayout::Requirement(_)
+            | layout::ArgumentLayout::Composed(_)
+            | layout::ArgumentLayout::Tabled(_)
+            | layout::ArgumentLayout::Framed { .. }
+            | layout::ArgumentLayout::Unknown
+            | layout::ArgumentLayout::Unread => None,
+        }
+    }
+
     /// Takes the crates it links out of the crate, with their items, and gives their keys in the
     /// order it links them: what crosses to a back end in another process, which reads them from
     /// where each was kept (`relink`).

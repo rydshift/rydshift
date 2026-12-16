@@ -119,6 +119,119 @@ pub struct Body {
     /// the witness of the bound, which a back end that holds such a value as that witness gives
     /// it drops it through.
     pub erased: Vec<Proof>,
+    /// Where the place of each borrow of a part of a variable or referent lies in it, by
+    /// the borrow's span, as rustc lays it out: what a back end that holds what is borrowed by
+    /// value gives the reference's address by.
+    #[serde(default)]
+    pub placed_borrows: Vec<PlacedBorrow>,
+    /// What each call hands the program's members the code it calls reaches (`Framing`).
+    #[serde(default)]
+    pub framings: Vec<Framing>,
+    /// The borrows rustc promotes to a constant of their own, each of which lies in one static
+    /// however often it is made.
+    #[serde(default)]
+    pub promoted_borrows: Vec<PromotedBorrow>,
+    /// How the elements lie that each call of a standard getter at a span gives references to,
+    /// where their types are known: what a back end that holds them by value places them by.
+    #[serde(default)]
+    pub element_layouts: Vec<(SpanId, ElementLayout)>,
+    /// The positions of each call of the standard library's at a span that hand a shared
+    /// reference as a value of one of the callee's own type parameters, which it keeps as it is
+    /// handed, where a parameter declared a reference is handed what that refers to.
+    #[serde(default)]
+    pub generic_operands: Vec<(SpanId, Vec<usize>)>,
+}
+
+/// How a collection's elements lie, as rustc lays out what holds them.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ElementLayout {
+    /// In a row, `size` bytes each: a slice's, a vector's or a deque's.
+    Row { size: u64 },
+    /// In a hash table's entries of `size` bytes, the key `key` bytes into one and the value
+    /// `value`.
+    Entries { size: u64, key: u64, value: u64 },
+    /// In a B-tree's nodes of `node` bytes: keys of `key` bytes in a row from `keys`, and values
+    /// of `value` bytes from `values`.
+    Nodes {
+        node: u64,
+        key: u64,
+        value: u64,
+        keys: u64,
+        values: u64,
+    },
+}
+
+/// A borrow at `span` rustc promotes to a constant of its own, of `size` bytes.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct PromotedBorrow {
+    pub span: SpanId,
+    pub size: u64,
+}
+
+/// What a call at `span` hands, while it runs, a method of the program's impl of another crate's
+/// trait that the code it calls reaches and that keys a value by one of the method's own type
+/// parameters, which that code's calls of the method hand none of: the layouts of those
+/// parameters, in order, at `site`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Framing {
+    pub span: SpanId,
+    pub member: SymbolId,
+    pub site: crate::layout::LayoutSite,
+    /// The positions no type of the calling code gives, whose layout fails where it is read.
+    #[serde(default)]
+    pub absent: Vec<usize>,
+}
+
+/// Where the place a borrow at `span` is of lies, `within` what it is a part of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct PlacedBorrow {
+    pub span: SpanId,
+    pub within: crate::coercion::PlaceWithin,
+}
+
+impl Body {
+    /// The size of what the borrow at `span` borrows, where rustc promotes it to a constant of
+    /// its own.
+    pub fn promoted(&self, span: SpanId) -> Option<u64> {
+        self.promoted_borrows
+            .iter()
+            .find(|promoted| promoted.span == span)
+            .map(|promoted| promoted.size)
+    }
+
+    /// How the elements lie that the call of a standard getter at `span` gives references to.
+    pub fn element_layout(&self, span: SpanId) -> Option<ElementLayout> {
+        self.element_layouts
+            .iter()
+            .find_map(|(at, layout)| (*at == span).then_some(*layout))
+    }
+
+    /// Whether the operand at `position` of the standard call at `span` hands a shared reference
+    /// as a value of one of the callee's type parameters.
+    pub fn generic_operand(&self, span: SpanId, position: usize) -> bool {
+        self.generic_operands
+            .iter()
+            .any(|(at, positions)| *at == span && positions.contains(&position))
+    }
+
+    /// What the call at `span` hands the program's members the code it calls reaches.
+    pub fn framings(&self, span: SpanId) -> impl Iterator<Item = &Framing> {
+        self.framings
+            .iter()
+            .filter(move |framing| framing.span == span)
+    }
+
+    /// Where the place the borrow at `span` is of lies, where every borrow there is of
+    /// the same part.
+    pub fn borrow_within(&self, span: SpanId) -> Option<crate::coercion::PlaceWithin> {
+        let mut found = self
+            .placed_borrows
+            .iter()
+            .filter(|placed| placed.span == span)
+            .map(|placed| placed.within);
+        let first = found.next()?;
+        found.all(|other| other == first).then_some(first)
+    }
 }
 
 /// A trait object of a trait of the crate's that a value of a body holds, or that a part of one
@@ -151,6 +264,11 @@ impl Body {
             partial_moves: Vec::new(),
             objects: Vec::new(),
             erased: Vec::new(),
+            placed_borrows: Vec::new(),
+            framings: Vec::new(),
+            promoted_borrows: Vec::new(),
+            element_layouts: Vec::new(),
+            generic_operands: Vec::new(),
             value: Expression {
                 kind: ExpressionKind::Literal(Literal::Unit),
                 ty: Type::Unit,

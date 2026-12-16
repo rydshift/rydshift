@@ -92,8 +92,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(pattern) = &binder.pattern else {
             return Vec::new();
         };
-        let value = self.compile_expr(&binder.scrutinee());
-        self.bind_pattern_value(pattern, value);
+        self.bind_pattern_value(pattern, &binder.scrutinee());
         let mut bound = Vec::new();
         self.pattern_drop_locals(pattern, &mut bound);
         bound

@@ -73,6 +73,7 @@ pub mod constructor_fix_test;
 pub mod disjoint_borrows;
 pub mod lent_slices;
 pub mod mathematical_operations;
+pub mod mutable_addresses;
 pub mod parameter_bound_objects;
 pub mod pinned_slots;
 pub mod place_supertraits;

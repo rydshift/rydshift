@@ -55,7 +55,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             self.js.bool(true),
         ]);
-        let inner = PatternPlace::Local(derefed).dereference(mutability, target, self.index);
+        let inner = PatternPlace::Local(derefed).dereference(mutability, target, self);
         self.conjunction([reached, self.pattern_place_condition(pattern, &inner)])
     }
 }

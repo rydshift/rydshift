@@ -250,43 +250,69 @@ impl<'a> TsCodegen<'_, 'a> {
                 cloning.then(|| glue(arguments.first())).flatten(),
                 cloning.then_some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
             ),
-            Type::Std(StdType::Box, arguments)
-                if cloning && matches!(arguments.first(), Some(Type::Slice(_))) =>
-            {
-                let element = match arguments.first() {
-                    Some(Type::Slice(element)) => Some(element.as_ref()),
-                    Some(_) | None => None,
-                };
-                // A boxed slice's clone is its `to_vec`, which clones each element as a vector's
-                // clone does.
-                self.sequence_record(
-                    member,
-                    records,
-                    element.and_then(|element| self.drop_function(element)),
-                    Some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
-                )
-            }
-            Type::Std(StdType::Box, _) if cloning => {
+            // A box that is a cell reads its value's record through the cell.
+            Type::Std(StdType::Box, _) if self.celled_box_type(ty) => {
                 let record = records.into_iter().next()?;
-                let value = RecordParameter::Value.as_str();
-                let called = self.js.call(
-                    self.js.member(record, TraitMethod::Clone.as_str()),
-                    [
-                        self.js.ident(value),
-                        self.std_location(StdPanicSite::Library(LibrarySite::BoxCloneValue)),
-                    ],
-                );
-                Some(self.js.object([(
-                    TraitMethod::Clone.as_str().to_string(),
-                    self.js.arrow_expr(
-                        vec![JsParam {
-                            name: value.to_string(),
-                            ty: Some(self.compile_type(ty)),
-                            optional: false,
-                        }],
-                        called,
+                // What writes, reads, seeks, hashes into or polls the value takes its place,
+                // which the cell is.
+                if matches!(
+                    member,
+                    TraitRecordMember::FmtWrite
+                        | TraitRecordMember::IoWrite
+                        | TraitRecordMember::IoRead
+                        | TraitRecordMember::BufRead
+                        | TraitRecordMember::Seek
+                        | TraitRecordMember::Hasher
+                        | TraitRecordMember::Future
+                ) {
+                    return Some(record);
+                }
+                let fmt = RefRecordMethod::Fmt.as_str();
+                let through = [
+                    (TraitRecordMember::Clone, RuntimeValue::Ptr, "CellClone"),
+                    (TraitRecordMember::Default, RuntimeValue::Ptr, "CellDefault"),
+                    (TraitRecordMember::Error, RuntimeValue::Ptr, "CellError"),
+                    (TraitRecordMember::Debug, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::Display, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::Binary, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::Octal, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::LowerHex, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::UpperHex, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::LowerExp, RuntimeValue::RefRecord, fmt),
+                    (TraitRecordMember::UpperExp, RuntimeValue::RefRecord, fmt),
+                    (
+                        TraitRecordMember::PartialEq,
+                        RuntimeValue::RefRecord,
+                        RefRecordMethod::PartialEq.as_str(),
                     ),
-                )]))
+                    (
+                        TraitRecordMember::PartialOrd,
+                        RuntimeValue::RefRecord,
+                        RefRecordMethod::PartialOrd.as_str(),
+                    ),
+                    (
+                        TraitRecordMember::Ord,
+                        RuntimeValue::RefRecord,
+                        RefRecordMethod::Ord.as_str(),
+                    ),
+                    (
+                        TraitRecordMember::Hash,
+                        RuntimeValue::RefRecord,
+                        RefRecordMethod::Hash.as_str(),
+                    ),
+                ]
+                .into_iter()
+                .find_map(|(read, namespace, method)| {
+                    (read == member).then_some((namespace, method))
+                });
+                let Some((namespace, method)) = through else {
+                    self.error(
+                        span,
+                        "rydshift: a trait of a box whose address the crate reads, other than those of its value it writes, compares, hashes, clones and makes",
+                    );
+                    return None;
+                };
+                Some(self.js.call(self.runtime_member(namespace, method), [record]))
             }
             Type::Std(StdType::Box, _) => records.into_iter().next(),
             // The value it holds, whose impls its derived ones are, but for `Debug`, as an

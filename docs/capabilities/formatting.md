@@ -24,7 +24,7 @@
 | `fixtures::std_small_values` | held | held | not held | not held |
 | `fixtures::wide_derives` | held | held | not held | not held |
 | `fixtures::writer_limits` | held | held | not held | not held |
-| `testground::addresses_of_owners` | held | held | not held | not held |
+| `testground_addresses::addresses_of_owners` | held | held | not held | not held |
 | `testground::format_specs` | held | held | not held | not held |
 | `testground::format_writers` | held | held | not held | not held |
 | `testground::formatter_output` | held | held | not held | not held |

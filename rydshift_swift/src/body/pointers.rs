@@ -4,17 +4,17 @@
 
 use rydshift_ir::coercion::{NullCheck, NullMade};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Ty, Type};
+use rydshift_ir::types::{IntType, Type};
 
 use super::Lowering;
 use super::operators::infix;
 use super::references::without_copy;
-use super::scope::CodeScope;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
@@ -22,13 +22,15 @@ use crate::types::{Addressing, mutable_reference_is_object};
 
 pub(crate) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value Swift holds by value, which has no address";
 
+const OBJECT_ELEMENTS: &str = "rydshift: `as_ptr` of a slice of objects, a pointer to one of which Swift holds as the object, which a slice with no elements has none of";
+
 /// `RawPointers.<name>`.
 fn raw(name: &str) -> SwiftExpression {
     Runtime::RawPointers.value().member(name)
 }
 
 /// What a raw pointer of `ty` points at.
-fn pointee_of(ty: Option<&Type>) -> Option<&Type> {
+pub(super) fn pointee_of(ty: Option<&Type>) -> Option<&Type> {
     match ty {
         Some(Type::RawPointer { pointee, .. }) => Some(pointee),
         _ => None,
@@ -50,7 +52,7 @@ impl SwiftCodegen<'_> {
     }
 
     /// `<kind of pointers to pointee>.<name>`.
-    fn kind_member(&self, pointee: &Type, name: &str, span: SpanId) -> Option<SwiftExpression> {
+    pub(super) fn kind_member(&self, pointee: &Type, name: &str, span: SpanId) -> Option<SwiftExpression> {
         Some(SwiftExpression::TypeName(self.pointer_kind(pointee, Some(span))?).member(name))
     }
 
@@ -176,7 +178,11 @@ impl<'ir> Lowering<'ir, '_> {
         if *mutable || object {
             return self.value(operand, out);
         }
-        // A shared slice is a view no write reaches.
+        // A shared slice is a view no write reaches, which keeps where its elements lie where the
+        // crate reads that.
+        if self.module.addressed_reference(&operand.ty) && matches!(**pointee, Type::Slice(_)) {
+            return self.addressed(operand, Keeping::Elsewhere, out);
+        }
         if let Type::Slice(_) = pointee.as_ref() {
             let shared = self.value(operand, out)?;
             return Some(
@@ -288,7 +294,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// A standard function on raw pointers, `function`, of `arguments`, whose call is of `ty`.
     pub(crate) fn pointer_call(
         &mut self,
-        function: MemFunction,
+        (function, layouts): (MemFunction, Option<LayoutSite>),
         arguments: &'ir [Expression],
         ty: &Type,
         span: SpanId,
@@ -306,6 +312,22 @@ impl<'ir> Lowering<'ir, '_> {
             value
         };
         match function {
+            // The place of a slice's first element, which keeps no address: one the crate reads
+            // the address of is refused where it reads it.
+            MemFunction::ElementsPointer => {
+                let slice = next("`as_ptr`")?;
+                let element = pointee_of(Some(ty))?;
+                if mutable_reference_is_object(element) {
+                    self.module.error(span, OBJECT_ELEMENTS);
+                    return None;
+                }
+                self.module
+                    .context
+                    .addresses
+                    .borrow_mut()
+                    .unplaced(element.clone(), span);
+                Some(raw("elementsPointer").call(vec![slice]))
+            }
             MemFunction::PointerNull => Some(SwiftExpression::Typed {
                 literal: Literal::Nil,
                 ty: self.ty(ty, span)?,
@@ -338,7 +360,13 @@ impl<'ir> Lowering<'ir, '_> {
             }
             MemFunction::PointerAddress => {
                 let pointer = next("`addr`")?;
-                let address = self.module.pointer_address(pointer, first?, span)?;
+                let pointee = first?;
+                let address = if let Type::Slice(_) = pointee {
+                    self.module
+                        .elements_address(pointer, pointee, (layouts, 0), span)?
+                } else {
+                    self.module.pointer_address(pointer, pointee, span)?
+                };
                 self.module.cast_value(
                     address,
                     &Type::Int(IntType::Usize),
@@ -349,12 +377,30 @@ impl<'ir> Lowering<'ir, '_> {
             }
             MemFunction::PointerEq => {
                 let (left, right) = (next("`ptr::eq`")?, next("`ptr::eq`")?);
-                self.module.pointers_same((left, right), first?, span)
+                let pointee = first?;
+                if let Type::Slice(_) = pointee {
+                    return self
+                        .module
+                        .elements_same((left, right), pointee, layouts, span);
+                }
+                self.module.pointers_same((left, right), pointee, span)
             }
             MemFunction::PointerAddressEq => {
                 let (left, right) = (next("`ptr::addr_eq`")?, next("`ptr::addr_eq`")?);
-                let left = self.module.pointer_address(left, first?, span)?;
-                let right = self.module.pointer_address(right, second?, span)?;
+                // The driver hands the layout of each slice's elements, in order.
+                let (first, second) = (first?, second?);
+                let left = match first {
+                    Type::Slice(_) => self.module.elements_address(left, first, (layouts, 0), span)?,
+                    _ => self.module.pointer_address(left, first, span)?,
+                };
+                let position = usize::from(matches!(first, Type::Slice(_)));
+                let right = match second {
+                    Type::Slice(_) => {
+                        self.module
+                            .elements_address(right, second, (layouts, position), span)?
+                    }
+                    _ => self.module.pointer_address(right, second, span)?,
+                };
                 Some(SwiftExpression::Binary {
                     operator: "==",
                     lhs: Box::new(left),

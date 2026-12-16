@@ -342,6 +342,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let handed_by_any = matches!(kind, ClosureKind::Function | ClosureKind::AsyncFunction)
             && !self.standard_callables.borrow().contains(&span);
         let mut taken = Vec::new();
+        // What the standard call it is handed to yields: references of it its items, placed.
+        let fed = self.fed_items.borrow().clone();
+        let mut kept = Vec::new();
         let mut emitted: Vec<JsParam<'a>> = params
             .iter()
             .map(|param| {
@@ -350,6 +353,30 @@ impl<'a> TsCodegen<'_, 'a> {
                     .get()
                     .and_then(|body| body.local(param.local))
                     .map_or_else(|| "parameter".to_string(), |local| value_case(&local.name));
+                // An addressed reference is handed as its `Ref` or, by code that holds it as the
+                // value, as that value, which has no place the back end names.
+                if let Type::Reference {
+                    mutable: false,
+                    pointee,
+                } = &param.ty
+                    && self.addressed_pointee(pointee)
+                {
+                    let handed = self.temp("handed");
+                    let name = self.bind_local(param.local, &wanted);
+                    if fed.as_ref() != Some(&param.ty) {
+                        self.taint_addressed(param.local);
+                    }
+                    kept.push((name, handed.clone(), param.ty.clone()));
+                    let ty = self.js.ty_union(vec![
+                        self.compile_type(pointee),
+                        self.compile_type(&param.ty),
+                    ]);
+                    return JsParam {
+                        name: handed,
+                        ty: Some(ty),
+                        optional: false,
+                    };
+                }
                 if handed_by_any && self.may_hold_made_reference(&param.ty) {
                     let handed = self.temp("handed");
                     let name = self.bind_local(param.local, &wanted);
@@ -385,6 +412,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let resumed = matches!(kind, ClosureKind::Coroutine { caller } if caller.tracks());
         let outer = self.resumed_caller.replace(resumed);
         let mut statements = self.collect(|| {
+            for (name, handed, ty) in kept {
+                let made = self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "kept"),
+                    [self.js.ident(&handed)],
+                );
+                self.push(
+                    self.js
+                        .let_decl(&name, Some(self.compile_type(&ty)), Some(made), true),
+                );
+            }
             for (param, name, mutable, value) in taken {
                 let value = self.taken_from_any(value, &param.ty, param.span);
                 self.push(self.js.let_decl(
@@ -395,6 +432,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 ));
             }
         });
+        // A closure gives an addressed reference it returns as its `Ref`, which the items of an
+        // iterator that maps by it are.
+        let returns_addressed = self
+            .returns_addressed
+            .replace(self.addressed_reference(&body.ty));
         statements
             .extend(self.bind_parameters(params, || self.expression_into(body, &Dest::Return)));
         self.returns_addressed.set(returns_addressed);

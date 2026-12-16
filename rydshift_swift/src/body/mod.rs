@@ -29,12 +29,14 @@ pub(crate) mod owned;
 mod parts;
 pub(crate) mod patterns;
 pub(crate) mod place_addresses;
+mod pointer_casts;
 pub(crate) mod pointers;
 mod reassigned;
 pub(crate) mod references;
 mod resume;
 mod returns;
 pub(crate) mod scope;
+mod slice_addresses;
 mod storage;
 mod suspend;
 mod temporaries;
@@ -174,7 +176,14 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
     pub(crate) fn new(module: &'module SwiftCodegen<'ir>, body: &'ir Body, item: SymbolId) -> Self {
         module.register_erased_proofs(body);
         let mut names = names::Names::default();
-        let place_addresses = place_addresses::PlaceAddresses::of(body, &mut names);
+        let place_addresses = place_addresses::PlaceAddresses::of(
+            body,
+            &mut names,
+            (
+                &|pointee| module.addressed_pointee(pointee) || module.addressed_slice(pointee),
+                &|pointee| module.addressed_pointee(pointee),
+            ),
+        );
         Lowering {
             module,
             body,

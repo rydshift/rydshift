@@ -152,11 +152,11 @@ fn widen<T: Into<u64>>(value: T) -> u64 {
     value.into()
 }
 
-/// The first byte of `bytes`, read through a raw pointer.
+/// The first byte of `bytes`, read as an `i8` through a raw pointer cast to one.
 pub fn first_byte(bytes: &[u8]) -> u8 {
     match bytes.first() {
-        // SAFETY: the pointer is made from a reference to the byte, so it is valid to read.
-        Some(first) => unsafe { *std::ptr::from_ref(first) },
+        // SAFETY: the pointer is made from a reference to the byte, and an `i8` is a byte too.
+        Some(first) => unsafe { *(std::ptr::from_ref(first) as *const i8) }.cast_unsigned(),
         None => 0,
     }
 }

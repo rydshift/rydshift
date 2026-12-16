@@ -334,6 +334,11 @@ impl<'ir> SwiftCodegen<'ir> {
                     (place_name, place_type(pointee)?, true)
                 }
                 Some(pointee) => {
+                    // The copy lies nowhere that stays: a trait's method the crate reads the
+                    // addresses of such references in has no place to give one.
+                    if self.addressed_pointee(pointee) {
+                        lowering.unplaced(pointee, param.span);
+                    }
                     let held_type = place_type(pointee)?;
                     let place_name = lowering.fresh(&format!("{}_place", bound.name));
                     let held = lowering.fresh(&format!("{}_held", bound.name));

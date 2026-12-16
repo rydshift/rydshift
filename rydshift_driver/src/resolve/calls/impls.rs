@@ -336,6 +336,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::PointerAsRef
                 | MemFunction::PointerCast
                 | MemFunction::PointerAddress
+                | MemFunction::ElementsPointer
                 | MemFunction::CounterIntoRaw
                 | MemFunction::CounterFromRaw,
             ) => Vec::new(),

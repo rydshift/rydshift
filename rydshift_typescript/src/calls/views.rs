@@ -151,9 +151,15 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             return None;
         };
-        let borrowed = Type::Reference {
-            mutable: view.mutable(),
-            pointee: Ty::new(bound.trait_ref.self_ty.clone()),
+        // The runtime lends a value it holds as the value, even where the crate reads the
+        // addresses of references to it.
+        let borrowed = if view.mutable() {
+            Type::Reference {
+                mutable: true,
+                pointee: Ty::new(bound.trait_ref.self_ty.clone()),
+            }
+        } else {
+            bound.trait_ref.self_ty.clone()
         };
         Some(self.js.object([(
             TraitMethod::of_view(view).as_str().to_string(),

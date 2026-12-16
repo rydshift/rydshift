@@ -5,13 +5,22 @@
 //! are refused where the crate reads the address of a pointer to what they point at. And what of a
 //! variable stays where it is while the variable is assigned (`storage.rs`).
 
+mod addressed;
+mod dereferenced;
+mod formatted;
+mod kept;
 mod roots;
 mod storage;
 
 pub use roots::{
-    AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
+    AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, place_root,
+    pointer_local, reborrowed, referring_local, scoped_value, temporary,
 };
 
+pub use addressed::{Addressed, CrateAddresses};
+pub use dereferenced::dereferenced_calls;
+pub use formatted::{formatted_reference, read_again};
+pub use kept::{Keeping, KeptReferences};
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
 
 use crate::backend::Diagnostics;
@@ -23,6 +32,9 @@ use crate::types::Type;
 pub struct Addresses {
     read: Vec<Type>,
     unplaced: Vec<(Type, SpanId)>,
+    /// What a reference reaches a part of where a pointer to the part is made of no place the
+    /// back end can name, with the part.
+    through: Vec<(Type, Type)>,
 }
 
 impl Addresses {
@@ -36,6 +48,30 @@ impl Addresses {
     /// A pointer to `pointee` is made at `span` of a place the back end cannot name.
     pub fn unplaced(&mut self, pointee: Type, span: SpanId) {
         self.unplaced.push((pointee, span));
+    }
+
+    /// The pointer to `part` made of no place the back end can name was made through a
+    /// reference to `holder`, which keeps where `holder` lies once it is addressed.
+    pub fn through(&mut self, holder: Type, part: Type) {
+        self.through.push((holder, part));
+    }
+
+    /// The types of the pointers made of places the back end cannot name whose addresses the crate
+    /// may read, and of what they were reached through, which a generation of the crate that
+    /// addresses them makes of named places.
+    pub fn refused(&self) -> Vec<Type> {
+        let read = |made: &Type| self.read.iter().any(|read| meets(read, made));
+        self.unplaced
+            .iter()
+            .filter(|(made, _)| read(made))
+            .map(|(made, _)| made.clone())
+            .chain(
+                self.through
+                    .iter()
+                    .filter(|(_, part)| read(part))
+                    .map(|(holder, _)| holder.clone()),
+            )
+            .collect()
     }
 
     /// Refuses, with `message`, each pointer made of a place the back end cannot name whose
@@ -118,7 +154,8 @@ fn meets(read: &Type, made: &Type) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::meets;
+    use super::{Addresses, meets};
+    use crate::symbol::{CrateKey, SpanId};
     use crate::call::TraitId;
     use crate::generics::{GenericArgument, GenericParamId, ParamOwner, Placeholder};
     use crate::std_item::{StdTrait, StdType};
@@ -164,5 +201,19 @@ mod tests {
         let held = |part: Type| Type::Std(StdType::Result, vec![part, parameter()].into());
         assert!(!meets(&held(Type::Bool), &held(Type::Char)));
         assert!(meets(&held(Type::Bool), &held(Type::Bool)));
+    }
+
+    #[test]
+    fn what_a_part_read_is_reached_through_is_refused_with_it() {
+        let span = SpanId {
+            krate: CrateKey(0),
+            index: 0,
+        };
+        let mut addresses = Addresses::default();
+        addresses.unplaced(Type::Char, span);
+        addresses.through(Type::Bool, Type::Char);
+        assert!(addresses.refused().is_empty());
+        addresses.read(&Type::Char);
+        assert_eq!(addresses.refused(), vec![Type::Char, Type::Bool]);
     }
 }

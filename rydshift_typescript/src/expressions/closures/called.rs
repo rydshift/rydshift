@@ -53,7 +53,8 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let arguments: Vec<&Expression> = arguments.iter().collect();
         let operands = || -> Vec<JsExpression<'a>> {
-            self.operands(&arguments)
+            // A callable is handed addressed references as their `Ref`s, as its type says.
+            self.held_operands(&arguments)
                 .into_iter()
                 .zip(&arguments)
                 .map(|(value, argument)| self.lent_references(value, None, &argument.ty, span))

@@ -7,8 +7,7 @@ import { GENERIC_SHUNT_SIZE_HINT, GENERIC_SHUNT_TRY_FOLD_TRY_FOLD } from "../lan
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
-import type { Buffer } from "../vec/capacity.ts";
-import { type ControlFlow, Iter, folded, isPresent, owning, proceed, stop } from "./iter.ts";
+import { type ControlFlow, type InPlaceSource, Iter, folded, isPresent, owning, proceed, stop } from "./iter.ts";
 
 /** An item's payload, or the residual that stops the collection: a `None`, an error. */
 export type Step<U, R> = { readonly stops: false; readonly value: U } | { readonly stops: true; readonly residual: R };
@@ -33,7 +32,7 @@ export class ShuntIter<T, U, R> extends Iter<U> {
     super();
   }
   /** `InPlaceIterable`: a vector of the payloads may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   /** `try_for_each(ControlFlow::Break)`: the first payload a `try_fold` of the source stops at. */

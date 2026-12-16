@@ -94,6 +94,11 @@ impl<'a> TsCodegen<'_, 'a> {
                         VecMethod::IndexUnchecked
                     }
                     Some(Type::Int(IntType::Usize)) => VecMethod::Index,
+                    // A range of a slice whose address the crate reads is a view, at the address
+                    // of its elements.
+                    Some(_) if matches!(output, Type::Reference { pointee, .. } if self.addressed.own().holds(pointee)) => {
+                        VecMethod::IndexMutRange
+                    }
                     Some(_) => VecMethod::IndexRange,
                     None => return self.rejected(span, "rydshift: indexing without an index type"),
                 };

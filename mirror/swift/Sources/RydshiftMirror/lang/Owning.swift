@@ -14,6 +14,12 @@ public final class Owning<each Argument, Output> {
     var program: AnyObject?
     /// The address of the function pointer it was made of, where a box of one is.
     public var address: Swift.UInt = 0
+    /// Where it lies where it holds a zero-sized function: at its alignment, as Rust's box of one
+    /// does.
+    public var dangling: Swift.UInt? = nil
+    /// The address of the vtable it was made a trait object with, one for each type it is made of
+    /// and each function trait, as rustc's.
+    public var vtable: Swift.UInt = 0
 
     public init(
         _ call: @escaping (repeat each Argument) throws(Panic) -> Output,

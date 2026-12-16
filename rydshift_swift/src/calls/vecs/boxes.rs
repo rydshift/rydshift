@@ -1,6 +1,7 @@
 //! What a leaked box gives: the mutable borrow of what it held, for good.
 
 use rydshift_ir::expression::Expression;
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -53,5 +54,50 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             }
         })
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `boxed`, the box `Box::new` makes of `held`, at the alignment of a zero-sized value, as
+    /// Rust's box of one lies, in a crate that reads the address of a box. Generic code is handed
+    /// no layout of what it boxes, and is refused where the crate reads such an address.
+    pub(super) fn dangling_box(
+        &mut self,
+        boxed: SwiftExpression,
+        held: Option<&'ir Expression>,
+        layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let context = self.module.context;
+        let reads = context
+            .addressed
+            .own()
+            .types()
+            .iter()
+            .any(|ty| matches!(ty, Type::Std(StdType::Box, _)));
+        let Some(held) = held else {
+            return Some(boxed);
+        };
+        if !reads {
+            return Some(boxed);
+        }
+        let Some(layout) = layouts.and_then(|site| context.krate.known_layout(site)) else {
+            self.module
+                .context
+                .addresses
+                .borrow_mut()
+                .unplaced(Type::Std(StdType::Box, vec![held.ty.clone()].into()), span);
+            return Some(boxed);
+        };
+        if layout.memory.size != 0 {
+            return Some(boxed);
+        }
+        Some(Runtime::RawPointers.value().member("dangling").call(vec![
+            boxed,
+            SwiftExpression::Literal(Literal::Integer {
+                magnitude: u128::from(layout.memory.align),
+                negative: false,
+            }),
+        ]))
     }
 }

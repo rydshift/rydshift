@@ -39,6 +39,9 @@ pub enum MemFunction {
     PointerCast,
     /// A pointer's `addr` and `expose_provenance`: its address.
     PointerAddress,
+    /// `as_ptr` and `as_mut_ptr` of a slice or a vector: a pointer at its first element, or where
+    /// it would lie where there is none.
+    ElementsPointer,
     /// `Arc::into_raw` and `Rc::into_raw`: a pointer at the value, whose count is never
     /// decremented.
     CounterIntoRaw,
@@ -71,6 +74,10 @@ impl MemFunction {
             | "core::ptr::mut_ptr::addr"
             | "core::ptr::const_ptr::expose_provenance"
             | "core::ptr::mut_ptr::expose_provenance" => Self::PointerAddress,
+            "core::slice::slice::as_ptr"
+            | "core::slice::slice::as_mut_ptr"
+            | "alloc::vec::Vec::as_ptr"
+            | "alloc::vec::Vec::as_mut_ptr" => Self::ElementsPointer,
             "alloc::rcs::arc::Arc::into_raw" | "alloc::rcs::rc::Rc::into_raw" => {
                 Self::CounterIntoRaw
             }
@@ -103,6 +110,10 @@ mod tests {
         assert_eq!(
             MemFunction::parse("core::mem::manually_drop::ManuallyDrop::into_inner"),
             Some(MemFunction::ManuallyDrop)
+        );
+        assert_eq!(
+            MemFunction::parse("alloc::vec::Vec::as_mut_ptr"),
+            Some(MemFunction::ElementsPointer)
         );
         assert_eq!(MemFunction::parse("core::mem::unknown"), None);
     }

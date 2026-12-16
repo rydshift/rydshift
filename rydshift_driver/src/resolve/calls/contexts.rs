@@ -23,6 +23,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'_>,
     ) -> ExpressionKind {
         let span = site.span;
+        self.record_element_layout(item, site);
+        self.record_generic_operands(def_id, generic_args, site);
         ExpressionKind::Call {
             call: Call {
                 item: CallItem::Std(item),

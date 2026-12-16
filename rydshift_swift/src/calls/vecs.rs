@@ -2,8 +2,8 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -247,7 +247,7 @@ impl<'ir> Lowering<'ir, '_> {
             // with glue is already.
             VecFunction::BoxNew => {
                 let value = receiver()?;
-                match arguments.first().map(|argument| &argument.ty) {
+                let boxed = match arguments.first().map(|argument| &argument.ty) {
                     Some(held) if self.module.callable_signature(held).is_some() => {
                         if self.module.is_owning(held) {
                             value
@@ -258,7 +258,8 @@ impl<'ir> Lowering<'ir, '_> {
                         }
                     }
                     _ => made(self)?.call(vec![value]),
-                }
+                };
+                self.dangling_box(boxed, arguments.first(), call.layouts, span)?
             }
             // A value with glue is dropped where no element takes it, and with the clones made
             // where one panics.
@@ -327,7 +328,10 @@ impl<'ir> Lowering<'ir, '_> {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
                         if elements.first().is_some_and(changed_in_place))
                 });
-                if !arguments.get(1).is_some_and(|range| slice_bounds(&range.ty)) {
+                if !arguments
+                    .get(1)
+                    .is_some_and(|range| slice_bounds(&range.ty))
+                {
                     self.module.error(
                         span,
                         "rydshift: a resolved vector drain range was not normalized to slice bounds",
@@ -335,7 +339,11 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 }
                 let vector = receiver()?;
-                let method = if changed { "extractIfValue" } else { "extractIf" };
+                let method = if changed {
+                    "extractIfValue"
+                } else {
+                    "extractIf"
+                };
                 vector.member(method).call(values.collect()).tried()
             }
             VecFunction::Dedup | VecFunction::DedupByKey => {

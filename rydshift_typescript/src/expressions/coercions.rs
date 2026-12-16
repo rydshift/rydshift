@@ -88,6 +88,9 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.reference_pointer(operand, *within, expression.span);
         }
         let value = self.compile_expr(operand);
+        if let CoercionKind::FunctionTraitObject { trait_id, vtable } = kind {
+            return self.callable_with_vtable(value, *trait_id, *vtable, expression.span);
+        }
         if let CoercionKind::TraitObject {
             trait_id,
             proof,
@@ -397,12 +400,19 @@ impl<'a> TsCodegen<'_, 'a> {
         let Type::TraitObject(source) = proof.trait_ref.self_ty.peel_references() else {
             return self.rejected(span, "rydshift: trait-object upcast of no trait object");
         };
-        // An object of a trait of functions made of one whose trait extends it is the function.
-        if matches!(
-            proof.trait_ref.trait_id,
-            TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-        ) {
-            return self.object_function(object());
+        // An object of a trait of functions made of one whose trait extends it is the function,
+        // called through a vtable the source's holds.
+        if let TraitId::Std(callable @ (StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)) =
+            proof.trait_ref.trait_id
+        {
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "callableUpcast"),
+                [
+                    self.object_function(object()),
+                    self.js.member(object(), DynField::Vtable.as_str()),
+                    self.js.string(&format!("{callable:?}")),
+                ],
+            );
         }
         let vtable = || self.js.member(object(), DynField::Vtable.as_str());
         let mut spreads = vec![vtable()];

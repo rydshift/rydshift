@@ -220,6 +220,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The holders a function pointer's address is read from, one for each place one is read
     /// (`body/addressed.rs`).
     pub(crate) addressed_functions: RefCell<Vec<Declaration>>,
+    /// The storage of each borrow rustc promotes to a constant of its own, by its span
+    /// (`body/place_addresses.rs`).
+    pub(crate) promoted_places: RefCell<Vec<(SpanId, Declaration)>>,
     /// The witness of each bound of an associated type of the trait object whose protocol and
     /// conformers are being declared, as the protocol names it
     /// (`items/objects/declaration/member_bounds.rs`).
@@ -301,6 +304,7 @@ impl<'ir> SwiftCodegen<'ir> {
             program_makers: RefCell::new(Vec::new()),
             program_sides: RefCell::new(Vec::new()),
             addressed_functions: RefCell::new(Vec::new()),
+            promoted_places: RefCell::new(Vec::new()),
             object_member_witnesses: RefCell::new(Vec::new()),
             program_forwarders: RefCell::new(Vec::new()),
             view_forwarders: RefCell::new(Vec::new()),
@@ -349,6 +353,7 @@ impl<'ir> SwiftCodegen<'ir> {
         members.extend(self.program_maker_declarations());
         members.extend(self.program_side_declarations());
         members.extend(self.addressed_function_declarations());
+        members.extend(self.promoted_place_declarations());
         members.extend(self.crossed_object_declarations());
         members.extend(self.type_name_declarations());
         members.extend(self.type_identity_declarations());

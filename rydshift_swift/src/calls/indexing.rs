@@ -8,6 +8,7 @@ mod generic;
 mod objects;
 mod ranges;
 pub(super) mod text;
+mod viewed;
 
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;

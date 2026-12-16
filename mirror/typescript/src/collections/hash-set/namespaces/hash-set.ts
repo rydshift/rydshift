@@ -1,4 +1,5 @@
 // The `HashSet` namespace: exactly the functions and records generated code reaches through it.
+export { getPlaced, iterPlaced, laidOutElements } from "../placed.ts";
 export {
 	get,
 	getBorrowed,

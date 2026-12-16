@@ -177,6 +177,17 @@ pub struct TsCodegen<'ir, 'a> {
     addressed: &'ir rydshift_ir::places::CrateAddresses,
     /// The storage of the body being generated (`expressions/place_addresses.rs`).
     place_addresses: RefCell<expressions::place_addresses::PlaceAddresses>,
+    /// The locals of the body being generated that keep addressed references
+    /// (`expressions/addressed.rs`).
+    addressed_locals: RefCell<rydshift_ir::places::KeptReferences>,
+    /// Whether the function being generated gives an addressed reference as its `Ref`.
+    returns_addressed: Cell<bool>,
+    /// What the receiver of the standard call whose arguments are being generated yields or
+    /// holds, which a closure handed to it is called with.
+    fed_items: RefCell<Option<rydshift_ir::types::Type>>,
+    /// The locals of the body being generated that hold addressed references as the values they
+    /// refer to: the parameters its callers hand them so, and `ref` bindings of patterns.
+    valued_locals: RefCell<Vec<LocalId>>,
     /// Whether anything in this module could not be generated.
     failed: Cell<bool>,
     js: Js<'a>,
@@ -294,13 +305,13 @@ pub struct TsCodegen<'ir, 'a> {
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
     /// Named types and conversion functions for recursive values crossing the web boundary.
     recursive_statements: RefCell<Vec<Statement<'a>>>,
-    /// What registers each trait object a worker's message can copy, by its place's key, and
-    /// each closure made a function pointer the module hoists, and the keys registered
-    /// (`expressions/coercions/copies.rs`).
+    /// What registers each trait object a worker's message can copy, by its place's key, each
+    /// closure made a function pointer the module hoists, and the storage of each promoted
+    /// borrow, and the keys registered (`expressions/coercions/copies.rs`).
     object_registrations: RefCell<Vec<Statement<'a>>>,
     registered_objects: RefCell<Vec<String>>,
     /// The closures made function pointers the module hoists, by their place's key, each with
-    /// the constant it is.
+    /// the constant it is, and the storage of each promoted borrow (`promoted_place`).
     hoisted_pointers: RefCell<Vec<(String, String)>>,
     /// The closure a worker's message may hold being made by its module's function of what it
     /// captured, and what that function hands it (`expressions/closures/crossing.rs`).

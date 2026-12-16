@@ -415,6 +415,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         }
+        // A getter gives the places of what it gives where the crate reads their addresses.
+        let member = self
+            .placed_collection_getter(call, parts, &mut values, span)
+            .unwrap_or(member);
         js.call(self.runtime_member(namespace, member), values)
     }
 }
