@@ -319,6 +319,40 @@ import {
 	ZIP_IMPL_SIZE_HINT_SIZE_HINT_A1,
 	ZIP_IMPL_SIZE_HINT_SIZE_HINT_B2,
 	ZIP_NEXT_BACK_MISMATCH,
+	ARRAY_FOLD_CALLED,
+	ARRAY_RFOLD_CALLED,
+	CHAIN_FOLD_FIRST_CALLED,
+	CHAIN_RFOLD_FIRST_CALLED,
+	COPIED_FOLD_CALLED,
+	COPIED_RFOLD_CALLED,
+	FILTER_COUNT_CALLED,
+	FILTER_FOLD_CALLED,
+	FILTER_MAP_FOLD_CALLED,
+	FILTER_MAP_NEXT_BACK_CALLED,
+	FILTER_MAP_NEXT_CALLED,
+	FILTER_MAP_RFOLD_CALLED,
+	FILTER_MAP_TRY_FOLD_CALLED,
+	FILTER_MAP_TRY_RFOLD_CALLED,
+	FILTER_NEXT_BACK_CALLED,
+	FILTER_NEXT_CALLED,
+	FILTER_RFOLD_CALLED,
+	FILTER_TRY_FOLD_CALLED,
+	FILTER_TRY_RFOLD_CALLED,
+	FROM_FN_NEXT_CALLED,
+	INSPECT_FOLD_CALLED,
+	INSPECT_NEXT_BACK_CALLED,
+	INSPECT_NEXT_CALLED,
+	INSPECT_RFOLD_CALLED,
+	INSPECT_TRY_FOLD_CALLED,
+	INSPECT_TRY_RFOLD_CALLED,
+	MAP_WHILE_NEXT_CALLED,
+	MAP_WHILE_TRY_FOLD_CALLED,
+	SCAN_NEXT_CALLED,
+	SCAN_TRY_FOLD_CALLED,
+	SKIP_WHILE_NEXT_CALLED,
+	SUCCESSORS_NEXT_CALLED,
+	TAKE_WHILE_NEXT_CALLED,
+	TAKE_WHILE_TRY_FOLD_CALLED,
 } from "../lang/std-locations.ts";
 import type { Clone, PartialEq } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
@@ -329,6 +363,7 @@ import { cell, deref, held, ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
 import { from } from "./sources.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
+import { at, calledAt, trackedOf, type Tracked } from "../lang/tracked.ts";
 
 export interface DoubleEndedIter<T> {
   nextBack(): Option<T>;
@@ -1023,6 +1058,13 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
     return entry.value;
   }
   /** As a slice's and a vector's: it steps past the items it skips, dropping what it owns of them. */
+  /** As the base's, with the folder called where Rust's array `IntoIter` folds by `try_fold`. */
+  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, site?: Location): A {
+    return super.fold(initial, at(folder, ARRAY_FOLD_CALLED), codecs, site);
+  }
+  override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A, site?: Location): A {
+    return super.rfold(initial, at(folder, ARRAY_RFOLD_CALLED), site);
+  }
   override advanceBy(count: number, dropItem?: (value: T) => void): number {
     const step = Math.min(count, this.back - this.front);
     const end = this.front + step;
@@ -1666,25 +1708,9 @@ const MAP_ITEM_CALLS: Readonly<Record<ItemCall, StdSite>> = {
   tryFold: MAP_TRY_FOLD_CLOSURE_CALL,
 };
 
-/** A function a map calls that takes where it is called, and the line of the `Fn` trait's method. */
-type Tracked<T, U> = Mapping<[value: T, caller: Location, traitCaller: Location], U>;
-
-/** Where a map's function made of one that tracks its caller keeps that one. */
-const TRACKED: unique symbol = Symbol("rydshift.map.tracked");
-
-/** A map's function made of `called`, which tracks its caller. */
-export function tracking<T, U>(called: Tracked<T, U>): Mapping<[value: T], U> {
-  return Object.assign((value: T): U => called(value, stdAt(MAP_CLOSURE_CALL), stdAt(FN_MUT_CALL_MUT)), { [TRACKED]: called });
-}
-
-/** Whether `mapper` was made of a function that tracks its caller. */
-function tracks<T, U>(mapper: Mapping<[value: T], U>): mapper is Mapping<[value: T], U> & { readonly [TRACKED]: Tracked<T, U> } {
-  return TRACKED in mapper;
-}
-
 export class MapIter<T, U> extends Iter<U> {
   /** The program's function a map calls that tracks its caller, which a worker's message crosses as itself. */
-  readonly called: Tracked<T, U> | undefined;
+  readonly called: Tracked<[value: T], U> | undefined;
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
   override get inPlace(): Buffer | undefined {
     return this.source.inPlace;
@@ -1694,7 +1720,7 @@ export class MapIter<T, U> extends Iter<U> {
     readonly mapper: Mapping<[value: T], U>,
   ) {
     super();
-    this.called = tracks<T, U>(mapper) ? mapper[TRACKED] : undefined;
+    this.called = trackedOf(mapper);
   }
   /** What `map` makes of `value`, an item `call` reads. */
   protected mapped(value: T, call: ItemCall): U {
@@ -1734,19 +1760,25 @@ export class MapIter<T, U> extends Iter<U> {
   override itemAt(index: number): U {
     return this.mapped(this.source.itemAt(index), "itemAt");
   }
-  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A, _codecs?: FoldCodecs, at?: Location): A {
+  /** Where its `fold` and `rfold` call the folder, where Rust's calls it from lines of its own, as `Copied` does. */
+  protected get foldCalls(): readonly [fold: StdSite, rfold: StdSite] | undefined {
+    return undefined;
+  }
+  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A, _codecs?: FoldCodecs, site?: Location): A {
+    const folding = this.foldCalls === undefined ? folder : at(folder, this.foldCalls[0]);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, "fold")), undefined, placed(this.siteOf("fold", at))),
+        this.source.fold(initial, (accumulated, value) => folding(accumulated, this.mapped(value, "fold")), undefined, placed(this.siteOf("fold", site))),
       () => dropClosure(this.mapper),
     );
   }
-  override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A, at?: Location): A {
+  override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A, site?: Location): A {
+    const folding = this.foldCalls === undefined ? folder : at(folder, this.foldCalls[1]);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, "rfold")), placed(this.siteOf("rfold", at))),
+        this.source.rfold(initial, (accumulated, value) => folding(accumulated, this.mapped(value, "rfold")), placed(this.siteOf("rfold", site))),
       () => dropClosure(this.mapper),
     );
   }
@@ -1843,6 +1875,9 @@ export class CopiedIter<T> extends MapIter<T, T> {
   protected override siteOf(call: MapCall): StdSite {
     return COPIED_CALLS[call];
   }
+  protected override get foldCalls(): readonly [fold: StdSite, rfold: StdSite] {
+    return [COPIED_FOLD_CALLED, COPIED_RFOLD_CALLED];
+  }
   /** As Rust's: the source skips what it copies, which Copy items leave nothing of to drop. */
   override advanceBy(count: number, dropItem?: (value: T) => void): number {
     return this.source.advanceBy(count, dropItem, stdAt(COPIED_ADVANCE_BY_ADVANCE_BY));
@@ -1895,36 +1930,38 @@ export class FilterIter<T> extends Iter<T> {
   ) {
     super();
   }
-  /** Whether the item passes, which a panic of the test drops. */
-  private passes(value: T): boolean {
-    return lend(value, (held) => this.discard(held), this.predicate);
+  /** Whether the item passes `test`, which a panic of the test drops. */
+  private passes(value: T, test: (value: T) => boolean): boolean {
+    return lend(value, (held) => this.discard(held), test);
   }
   override sizeHint(): [number, Option<number>] {
     return [0, this.source.sizeHint(stdAt(FILTER_SIZE_HINT_SIZE_HINT))[1]];
   }
   /** As Rust's: the source's `find`. */
   next(): Option<T> {
-    return findOf(this.source, this.predicate, stdAt(FILTER_NEXT_FIND), (value) => this.discard(value));
+    return findOf(this.source, at(this.predicate, FILTER_NEXT_CALLED), stdAt(FILTER_NEXT_FIND), (value) => this.discard(value));
   }
   /** As Rust's: the source's `rfind`. */
   override nextBack(): Option<T> {
-    return rfindOf(this.source, this.predicate, stdAt(FILTER_NEXT_BACK_RFIND), (value) => this.discard(value));
+    return rfindOf(this.source, at(this.predicate, FILTER_NEXT_BACK_CALLED), stdAt(FILTER_NEXT_BACK_RFIND), (value) => this.discard(value));
   }
   /** As Rust's: a sum of whether each item passes, after it reads the source's bound. */
   override count(): number {
     this.source.sizeHint(stdAt(FILTER_COUNT_SIZE_HINT));
+    const test = at(this.predicate, FILTER_COUNT_CALLED);
     return this.source.fold(0, (counted, value) => {
-      const passing = this.passes(value);
+      const passing = this.passes(value, test);
       this.discard(value);
       return counted + (passing ? 1 : 0);
     }, undefined, stdAt(MAP_FOLD_FOLD));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    const test = at(this.predicate, FILTER_FOLD_CALLED);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
         this.source.fold(initial, (accumulated, value) => {
-      if (this.passes(value)) return folder(accumulated, value);
+      if (this.passes(value, test)) return folder(accumulated, value);
       this.discard(value);
       return accumulated;
     }, undefined, stdAt(FILTER_FOLD_FOLD)),
@@ -1932,11 +1969,12 @@ export class FilterIter<T> extends Iter<T> {
     );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    const test = at(this.predicate, FILTER_RFOLD_CALLED);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
         this.source.rfold(initial, (accumulated, value) => {
-      if (this.passes(value)) return folder(accumulated, value);
+      if (this.passes(value, test)) return folder(accumulated, value);
       this.discard(value);
       return accumulated;
     }, stdAt(FILTER_RFOLD_RFOLD)),
@@ -1944,15 +1982,17 @@ export class FilterIter<T> extends Iter<T> {
     );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const test = at(this.predicate, FILTER_TRY_FOLD_CALLED);
     return this.source.tryFold(initial, (accumulated, value) => {
-      if (this.passes(value)) return folder(accumulated, value);
+      if (this.passes(value, test)) return folder(accumulated, value);
       this.discard(value);
       return proceed(accumulated);
     }, undefined, stdAt(FILTER_TRY_FOLD_TRY_FOLD));
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const test = at(this.predicate, FILTER_TRY_RFOLD_CALLED);
     return this.source.tryRfold(initial, (accumulated, value) => {
-      if (this.passes(value)) return folder(accumulated, value);
+      if (this.passes(value, test)) return folder(accumulated, value);
       this.discard(value);
       return proceed(accumulated);
     }, stdAt(FILTER_TRY_RFOLD_TRY_RFOLD));
@@ -2014,50 +2054,56 @@ export class FilterMapIter<T, U> extends Iter<U> {
   }
   /** As Rust's: the source's `find_map`, its own where it has one. */
   next(): Option<U> {
-    const own = this.source.ownFindMap(this.mapper, stdAt(FILTER_MAP_NEXT_FIND_MAP));
+    const called = at(this.mapper, FILTER_MAP_NEXT_CALLED);
+    const own = this.source.ownFindMap(called, stdAt(FILTER_MAP_NEXT_FIND_MAP));
     if (own !== undefined) return own;
     return found(this.source.tryFold<undefined, U>(undefined, (_unit, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
     }, undefined, stdAt(ITERATOR_FIND_MAP_TRY_FOLD)));
   }
   override nextBack(): Option<U> {
+    const called = at(this.mapper, FILTER_MAP_NEXT_BACK_CALLED);
     return found(this.source.tryRfold<undefined, U>(undefined, (_unit, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       return isPresent(mapped) ? stop(unwrapSome(mapped)) : proceed(undefined);
     }, stdAt(FILTER_MAP_NEXT_BACK_TRY_RFOLD)));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+    const called = at(this.mapper, FILTER_MAP_FOLD_CALLED);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
         this.source.fold(initial, (accumulated, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       return isPresent(mapped) ? folder(accumulated, unwrapSome(mapped)) : accumulated;
     }, undefined, stdAt(FILTER_MAP_FOLD_FOLD)),
       () => dropClosure(this.mapper),
     );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+    const called = at(this.mapper, FILTER_MAP_RFOLD_CALLED);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
         this.source.rfold(initial, (accumulated, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       return isPresent(mapped) ? folder(accumulated, unwrapSome(mapped)) : accumulated;
     }, stdAt(FILTER_MAP_RFOLD_RFOLD)),
       () => dropClosure(this.mapper),
     );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const called = at(this.mapper, FILTER_MAP_TRY_FOLD_CALLED);
     return this.source.tryFold(initial, (accumulated, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       return isPresent(mapped) ? folder(accumulated, unwrapSome(mapped)) : proceed(accumulated);
     }, undefined, stdAt(FILTER_MAP_TRY_FOLD_TRY_FOLD));
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const called = at(this.mapper, FILTER_MAP_TRY_RFOLD_CALLED);
     return this.source.tryRfold(initial, (accumulated, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       return isPresent(mapped) ? folder(accumulated, unwrapSome(mapped)) : proceed(accumulated);
     }, stdAt(FILTER_MAP_TRY_RFOLD_TRY_RFOLD));
   }
@@ -2486,7 +2532,7 @@ export class ChainIter<T> extends Iter<T> {
     const second = this.second;
     this.first = null;
     this.second = null;
-    const accumulated = owningRest(second, () => (first === null ? initial : first.fold(initial, folder, undefined, stdAt(CHAIN_FOLD_FOLD_A1))));
+    const accumulated = owningRest(second, () => (first === null ? initial : first.fold(initial, at(folder, CHAIN_FOLD_FIRST_CALLED), undefined, stdAt(CHAIN_FOLD_FOLD_A1))));
     return second === null ? accumulated : second.fold(accumulated, folder, undefined, stdAt(CHAIN_FOLD_FOLD_B2));
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
@@ -2494,7 +2540,7 @@ export class ChainIter<T> extends Iter<T> {
     const second = this.second;
     this.first = null;
     this.second = null;
-    const accumulated = owningRest(first, () => (second === null ? initial : second.rfold(initial, folder, stdAt(CHAIN_RFOLD_RFOLD_B1))));
+    const accumulated = owningRest(first, () => (second === null ? initial : second.rfold(initial, at(folder, CHAIN_RFOLD_FIRST_CALLED), stdAt(CHAIN_RFOLD_RFOLD_B1))));
     return first === null ? accumulated : first.rfold(accumulated, folder, stdAt(CHAIN_RFOLD_RFOLD_A2));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
@@ -2868,10 +2914,11 @@ export class TakeWhileIter<T> extends Iter<T> {
     return this.done ? [0, some(0)] : [0, this.source.sizeHint(stdAt(TAKE_WHILE_SIZE_HINT_SIZE_HINT))[1]];
   }
   next(): Option<T> {
+    const called = at(this.predicate, TAKE_WHILE_NEXT_CALLED);
     if (this.done) return null;
     const value = this.source.next(TAKE_WHILE_NEXT_NEXT);
     if (!isPresent(value)) return null;
-    if (!lend(unwrapSome(value), (held) => this.discard(held), this.predicate)) {
+    if (!lend(unwrapSome(value), (held) => this.discard(held), called)) {
       this.done = true;
       this.discard(unwrapSome(value));
       return null;
@@ -2879,9 +2926,10 @@ export class TakeWhileIter<T> extends Iter<T> {
     return value;
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const called = at(this.predicate, TAKE_WHILE_TRY_FOLD_CALLED);
     if (this.done) return proceed(initial);
     const flow = this.source.tryFold<A, ControlFlow<B, A>>(initial, (accumulated, value) => {
-      if (!lend(value, (held) => this.discard(held), this.predicate)) {
+      if (!lend(value, (held) => this.discard(held), called)) {
         this.done = true;
         this.discard(value);
         return stop(proceed(accumulated));
@@ -2920,8 +2968,9 @@ export class SkipWhileIter<T> extends Iter<T> {
   }
   /** As Rust's: the source's `find` of the first item not skipped. */
   next(): Option<T> {
+    const predicate = at(this.predicate, SKIP_WHILE_NEXT_CALLED);
     const first = (value: T): boolean => {
-      if (this.skipping && this.predicate(value)) return false;
+      if (this.skipping && predicate(value)) return false;
       this.skipping = false;
       return true;
     };
@@ -2982,12 +3031,14 @@ export class MapWhileIter<T, U> extends Iter<U> {
     return [0, this.source.sizeHint(stdAt(MAP_WHILE_SIZE_HINT_SIZE_HINT))[1]];
   }
   next(): Option<U> {
+    const called = at(this.mapper, MAP_WHILE_NEXT_CALLED);
     const value = this.source.next(MAP_WHILE_NEXT_NEXT);
-    return isPresent(value) ? this.mapper(unwrapSome(value)) : null;
+    return isPresent(value) ? called(unwrapSome(value)) : null;
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const called = at(this.mapper, MAP_WHILE_TRY_FOLD_CALLED);
     const flow = this.source.tryFold<A, ControlFlow<B, A>>(initial, (accumulated, value) => {
-      const mapped = this.mapper(value);
+      const mapped = called(value);
       if (!isPresent(mapped)) return stop(proceed(accumulated));
       const result = folder(accumulated, unwrapSome(mapped));
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
@@ -3598,13 +3649,15 @@ export class ScanIter<T, S, U, B> extends Iter<U> {
     return [0, this.source.sizeHint(stdAt(SCAN_SIZE_HINT_SIZE_HINT))[1]];
   }
   next(): Option<U> {
+    const called = at(this.mapper, SCAN_NEXT_CALLED);
     const value = this.source.next(SCAN_NEXT_NEXT);
     if (!isPresent(value)) return null;
-    return this.mapper(this.borrow(this.state), unwrapSome(value));
+    return called(this.borrow(this.state), unwrapSome(value));
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const called = at(this.mapper, SCAN_TRY_FOLD_CALLED);
     const flow = this.source.tryFold<A, ControlFlow<B, A>>(initial, (accumulated, value) => {
-      const mapped = this.mapper(this.borrow(this.state), value);
+      const mapped = called(this.borrow(this.state), value);
       if (!isPresent(mapped)) return stop(proceed(accumulated));
       const result = folder(accumulated, unwrapSome(mapped));
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
@@ -3630,19 +3683,21 @@ export class InspectIter<T> extends Iter<T> {
   ) {
     super();
   }
-  /** Hands the item to the closure, which a panic of it drops. */
-  private inspected(value: T): T {
-    lend(value, (held) => this.discard(held), this.inspector);
+  /** Hands the item to `inspector`, the closure as a method calls it, which a panic of it drops. */
+  private inspected(value: T, inspector: (value: T) => void): T {
+    lend(value, (held) => this.discard(held), inspector);
     return value;
   }
   next(): Option<T> {
+    const inspector = at(this.inspector, INSPECT_NEXT_CALLED);
     const value = this.source.next(INSPECT_NEXT_NEXT);
-    if (isPresent(value)) this.inspected(unwrapSome(value));
+    if (isPresent(value)) this.inspected(unwrapSome(value), inspector);
     return value;
   }
   override nextBack(): Option<T> {
+    const inspector = at(this.inspector, INSPECT_NEXT_BACK_CALLED);
     const value = pullBack(this.source, INSPECT_NEXT_BACK_NEXT_BACK);
-    if (isPresent(value)) this.inspected(unwrapSome(value));
+    if (isPresent(value)) this.inspected(unwrapSome(value), inspector);
     return value;
   }
   override sizeHint(): [number, Option<number>] {
@@ -3655,26 +3710,30 @@ export class InspectIter<T> extends Iter<T> {
     return this.source.isEmpty(stdAt(INSPECT_IS_EMPTY_IS_EMPTY));
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    const inspector = at(this.inspector, INSPECT_FOLD_CALLED);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)), undefined, stdAt(INSPECT_FOLD_FOLD)),
+        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.inspected(value, inspector)), undefined, stdAt(INSPECT_FOLD_FOLD)),
       () => dropClosure(this.inspector),
     );
   }
   override rfold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    const inspector = at(this.inspector, INSPECT_RFOLD_CALLED);
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)), stdAt(INSPECT_RFOLD_RFOLD)),
+        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.inspected(value, inspector)), stdAt(INSPECT_RFOLD_RFOLD)),
       () => dropClosure(this.inspector),
     );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
-    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)), undefined, stdAt(INSPECT_TRY_FOLD_TRY_FOLD));
+    const inspector = at(this.inspector, INSPECT_TRY_FOLD_CALLED);
+    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.inspected(value, inspector)), undefined, stdAt(INSPECT_TRY_FOLD_TRY_FOLD));
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
-    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.inspected(value)), stdAt(INSPECT_TRY_RFOLD_TRY_RFOLD));
+    const inspector = at(this.inspector, INSPECT_TRY_RFOLD_CALLED);
+    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.inspected(value, inspector)), stdAt(INSPECT_TRY_RFOLD_TRY_RFOLD));
   }
   override discard(value: T): undefined {
     return this.source.discard(value);

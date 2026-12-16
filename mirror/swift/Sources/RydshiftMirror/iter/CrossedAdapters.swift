@@ -167,6 +167,7 @@ extension FilterMapIter {
                 { (value: OtherSource) throws(Panic) -> Other? in try owning.call(sourceReturning(value)).map(toward) }
             }
         }
+        made.located = crossedFilterMapLocated(located, sourceReturning, toward)
         crossedDrops(made, returning)
         return made
     }
@@ -191,10 +192,36 @@ func crossedRemaking<Item, Other, Given>(
     }
 }
 
+/// `located`, a filter-map closure that tracks its caller, handed a source item of the other side
+/// crossed back, its item crossed `toward` the other side.
+func crossedFilterMapLocated<Source, Item, OtherSource, Other>(
+    _ located: ((Source, Location, Location) throws(Panic) -> Item?)?,
+    _ sourceReturning: @escaping (OtherSource) -> Source, _ toward: @escaping (Item) -> Other
+) -> ((OtherSource, Location, Location) throws(Panic) -> Other?)? {
+    guard let located else { return nil }
+    return { (value: OtherSource, caller: Location, traitCaller: Location) throws(Panic) -> Other? in
+        guard let item = try located(sourceReturning(value), caller, traitCaller) else { return nil }
+        return toward(item)
+    }
+}
+
+/// `located`, a closure that tracks its caller and is handed an item, handed one of the other side
+/// crossed back. Unwrapped by `guard`: Swift 6.4's SILGen crashes on `Optional.map` of an escaping
+/// closure that throws a typed error into another closure.
+func crossedLocated<Item, Other, Given>(
+    _ located: ((Item, Location, Location) throws(Panic) -> Given)?, _ returning: @escaping (Other) -> Item
+) -> ((Other, Location, Location) throws(Panic) -> Given)? {
+    guard let located else { return nil }
+    return { (value: Other, caller: Location, traitCaller: Location) throws(Panic) -> Given in
+        try located(returning(value), caller, traitCaller)
+    }
+}
+
 extension FilterIter {
     public func crossed<Other>(_ toward: @escaping (Item) -> Other, _ returning: @escaping (Other) -> Item) -> FilterIter<Other> {
         let made = FilterIter<Other>(source.crossedItems(toward, returning), crossedPredicate(predicate, returning))
         made.remaking = crossedRemaking(remaking, returning)
+        made.located = crossedLocated(located, returning)
         crossedDrops(made, returning)
         return made
     }
@@ -206,6 +233,7 @@ extension TakeWhileIter {
     ) -> TakeWhileIter<Other> {
         let made = TakeWhileIter<Other>(source.crossedItems(toward, returning), crossedPredicate(predicate, returning))
         made.remaking = crossedRemaking(remaking, returning)
+        made.located = crossedLocated(located, returning)
         made.finished = finished
         crossedDrops(made, returning)
         return made
@@ -218,6 +246,7 @@ extension SkipWhileIter {
     ) -> SkipWhileIter<Other> {
         let made = SkipWhileIter<Other>(source.crossedItems(toward, returning), crossedPredicate(predicate, returning))
         made.remaking = crossedRemaking(remaking, returning)
+        made.located = crossedLocated(located, returning)
         made.skipped = skipped
         crossedDrops(made, returning)
         return made
@@ -230,6 +259,7 @@ extension InspectIter {
     ) -> InspectIter<Other> {
         let made = InspectIter<Other>(source.crossedItems(toward, returning), crossedPredicate(inspector, returning))
         made.remaking = crossedRemaking(remaking, returning)
+        made.located = crossedLocated(located, returning)
         crossedDrops(made, returning)
         return made
     }

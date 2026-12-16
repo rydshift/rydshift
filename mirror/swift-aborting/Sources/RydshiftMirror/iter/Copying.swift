@@ -94,6 +94,17 @@ public final class CopiedIter<Item>: CopyingIter<Item> {
         }
     }
 
+    override func locatedFoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) -> Accumulated
+    ) -> Accumulated {
+        fold(initial, handing(folder, at: StdLocations.current.iterators.copiedFoldCalled))
+    }
+    override func locatedRfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) -> Accumulated
+    ) -> Accumulated {
+        rfold(initial, handing(folder, at: StdLocations.current.iterators.copiedRfoldCalled))
+    }
+
     override func advanceByImpl(_ count: Swift.UInt) -> Swift.UInt {
         source.advanceBy(count, at: StdLocations.current.iterators.copiedAdvanceByAdvanceBy)
     }

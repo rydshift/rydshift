@@ -101,11 +101,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             if !owning {
                 *value =
-                    self.library_called(value.clone(), &argument.ty, function, called, span, out)?;
+                    self.library_called(value.clone(), &argument.ty, sited, called, span, out)?;
                 continue;
             }
             let owning = self.spill(value.clone(), out);
-            *value = self.owning_called(owning.clone(), &argument.ty, function, called, span)?;
+            *value = self.owning_called(owning.clone(), &argument.ty, sited, called, span)?;
             // One that owns nothing with glue, made again by its clone, has nothing to drop.
             if self.module.has_glue(&argument.ty, span)? {
                 held.push(owning);
@@ -164,7 +164,7 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
         if function.is_some_and(|function| self.module.takes_locations(function)) {
-            handed.extend(self.library_locations(library_function, called, &mut taken));
+            handed.extend(self.library_locations(sited, called, &mut taken, span)?);
         }
         let output = self.ty(&output, span)?;
         let made = owning.clone().member("call").call(handed).tried();
@@ -219,7 +219,7 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
         if self.module.takes_locations(ty) {
-            handed.extend(self.library_locations(library_function, called, &mut taken));
+            handed.extend(self.library_locations(sited, called, &mut taken, span)?);
         }
         let function = if self.lends_owning(ty) {
             function.member("call")
@@ -236,8 +236,9 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The locations the library hands a function value that takes them, as Rust's do: where its
     /// own code calls it, which a `#[track_caller]` closure reads, and the line of the method of
-    /// the function trait it calls it through, which a function reads. The runtime's `map` hands
-    /// them itself, each of its methods its own, so the closure written takes them, as `taken`.
+    /// the function trait it calls it through, which a function reads. Where the library calls it
+    /// from more than one line, `sited`, the runtime hands them itself, each call its own, so the
+    /// closure written takes them, as `taken`.
     fn library_locations(
         &mut self,
         function: Option<IterFunction>,

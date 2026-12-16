@@ -18,13 +18,6 @@ export function map<T, U>(self: Iter<T>, mapper: (value: T) => U): MapIter<T, U>
   return new MapIter(self, mapper);
 }
 
-/** `map` whose mapping closure tracks where the standard library calls it. */
-export function mapTracked<T, U>(
-  self: Iter<T>, mapper: (value: T, caller: Location, traitCaller: Location) => U,
-): MapIter<T, U> {
-  return new MapIter(self, crossed(mapper, tracking));
-}
-
 export function filter<T>(self: Iter<T>, predicate: (value: T) => boolean, dropItem?: (value: T) => void): FilterIter<T> {
   return new FilterIter(self, predicate, dropItem);
 }

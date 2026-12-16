@@ -81,6 +81,8 @@ public final class OnceWith<Item>: Iter<Item> {
 public final class RepeatWith<Item>: Iter<Item> {
     let make: () throws(Panic) -> Item
     let remaking: Owning<Item>?
+    /// A closure that tracks its caller, handed where each method calls it.
+    var located: ((Location, Location) throws(Panic) -> Item)? = nil
 
     public init(_ make: @escaping () throws(Panic) -> Item) {
         self.make = make
@@ -92,7 +94,26 @@ public final class RepeatWith<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
-    override func nextImpl() throws(Panic) -> Item? { try make() }
+    public convenience init(_ located: @escaping (Location, Location) throws(Panic) -> Item) {
+        self.init(unsited(located))
+        self.located = located
+    }
+
+    override func nextImpl() throws(Panic) -> Item? { try sited(make, located, at: StdLocations.current.iterators.repeatWithNextCalled)() }
+
+    /// As Rust's: a loop of its closure, which only the fold ends.
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
+    ) throws(Panic) -> Flow<Accumulated, Stop> {
+        let make = sited(self.make, located, at: StdLocations.current.iterators.repeatWithTryFoldCalled)
+        var accumulated = initial
+        while true {
+            switch try folder(accumulated, try make()) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+    }
     override func sizeHintImpl() throws(Panic) -> SizeHint { (Swift.UInt.max, nil) }
     override var trustedLenImpl: Swift.Bool { true }
 
@@ -108,6 +129,9 @@ public final class RepeatWith<Item>: Iter<Item> {
         public static func clone(_ value: RepeatWith<Item>, at location: Location) throws(Panic) -> RepeatWith<Item> {
             if let remaking = value.remaking {
                 return RepeatWith(try remaking.cloned()).dropsAs(value)
+            }
+            if let located = value.located {
+                return RepeatWith(located).dropsAs(value)
             }
             return RepeatWith(value.make).dropsAs(value)
         }

@@ -7,6 +7,8 @@ public final class InspectIter<Item>: Iter<Item> {
     var source: Iter<Item>
     var inspector: (Item) -> Void
     var remaking: Owning<Item, Void>?
+    /// An inspector that tracks its caller, handed where each method calls it.
+    var located: ((Item, Location, Location) -> Void)? = nil
 
     init(_ source: Iter<Item>, _ inspector: @escaping (Item) -> Void) {
         self.source = source
@@ -20,6 +22,11 @@ public final class InspectIter<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    convenience init(_ source: Iter<Item>, located: @escaping (Item, Location, Location) -> Void) {
+        self.init(source, unsited(located))
+        self.located = located
+    }
+
     override func dropImpl() {
         Panics.withCleanup({ () in source.drop() }) { () in
             if let remaking { remaking.drop() } else { dropClosure() }
@@ -27,12 +34,14 @@ public final class InspectIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() -> Item? {
+        let inspector = sited(self.inspector, located, at: StdLocations.current.iterators.inspectNextCalled)
         guard let value = source.next(at: StdLocations.current.iterators.inspectNextNext) else { return nil }
         source.guarding(value) { () in inspector(value) }
         return value
     }
 
     override func nextBackImpl() -> Item? {
+        let inspector = sited(self.inspector, located, at: StdLocations.current.iterators.inspectNextBackCalled)
         guard let value = source.nextBack(at: StdLocations.current.iterators.inspectNextBackNextBack) else { return nil }
         source.guarding(value) { () in inspector(value) }
         return value
@@ -45,7 +54,8 @@ public final class InspectIter<Item>: Iter<Item> {
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial, at: StdLocations.current.iterators.inspectFoldFold) { (accumulated: Accumulated, item: Item) in
+        let inspector = sited(self.inspector, located, at: StdLocations.current.iterators.inspectFoldCalled)
+        return source.fold(initial, at: StdLocations.current.iterators.inspectFoldFold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }
@@ -54,7 +64,8 @@ public final class InspectIter<Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial, at: StdLocations.current.iterators.inspectRfoldRfold) { (accumulated: Accumulated, item: Item) in
+        let inspector = sited(self.inspector, located, at: StdLocations.current.iterators.inspectRfoldCalled)
+        return source.rfold(initial, at: StdLocations.current.iterators.inspectRfoldRfold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }
@@ -63,7 +74,8 @@ public final class InspectIter<Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial, at: StdLocations.current.iterators.inspectTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
+        let inspector = sited(self.inspector, located, at: StdLocations.current.iterators.inspectTryFoldCalled)
+        return source.tryFold(initial, at: StdLocations.current.iterators.inspectTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }
@@ -72,7 +84,8 @@ public final class InspectIter<Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial, at: StdLocations.current.iterators.inspectTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
+        let inspector = sited(self.inspector, located, at: StdLocations.current.iterators.inspectTryRfoldCalled)
+        return source.tryRfold(initial, at: StdLocations.current.iterators.inspectTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
             inspector(item)
             return folder(accumulated, item)
         }

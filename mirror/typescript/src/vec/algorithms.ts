@@ -3,7 +3,16 @@ import type { Ordering } from "../cmp/cmp.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { ROTATE_LEFT, SLICE_JOIN_SEPARATOR_CLONE, SLICE_ROTATE_RIGHT } from "../lang/std-locations.ts";
+import {
+  BINARY_SEARCH_BY_END_CALLED,
+  BINARY_SEARCH_BY_LOOP_CALLED,
+  CLONE_FROM_CLONE,
+  ROTATE_LEFT,
+  SLICE_FILL_CLONE_FROM,
+  SLICE_JOIN_SEPARATOR_CLONE,
+  SLICE_ROTATE_RIGHT,
+} from "../lang/std-locations.ts";
+import { at, calledAt } from "../lang/tracked.ts";
 import { dropEach } from "./element.ts";
 import { Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
@@ -24,13 +33,14 @@ export function binarySearchBy<T>(
   let size = length(values);
   if (size === 0) return { ok: false, error: 0 };
   let base = 0;
+  const halving = at(compare, BINARY_SEARCH_BY_LOOP_CALLED);
   while (size > 1) {
     const half = Math.floor(size / 2);
     const middle = base + half;
-    if (compare(checked(values, middle)) !== "Greater") base = middle;
+    if (halving(checked(values, middle)) !== "Greater") base = middle;
     size -= half;
   }
-  const ordering = compare(checked(values, base));
+  const ordering = calledAt(compare, BINARY_SEARCH_BY_END_CALLED, checked(values, base));
   return ordering === "Equal"
     ? { ok: true, value: base }
     : { ok: false, error: base + (ordering === "Less" ? 1 : 0) };

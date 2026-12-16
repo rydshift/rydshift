@@ -29,6 +29,11 @@ extension Iter {
         FilterIter(self, predicate)
     }
 
+    /// `filter` by a closure that tracks its caller, handed where each method calls it.
+    public func filter(_ predicate: @escaping (Item, Location, Location) -> Swift.Bool) -> FilterIter<Item> {
+        FilterIter(self, located: predicate)
+    }
+
     public func filterMap<Mapped>(_ mapper: @escaping (Item) -> Mapped?)
         -> FilterMapIter<Item, Mapped>
     {
@@ -39,6 +44,12 @@ extension Iter {
         FilterMapIter(self, mapper)
     }
 
+    public func filterMap<Mapped>(_ mapper: @escaping (Item, Location, Location) -> Mapped?)
+        -> FilterMapIter<Item, Mapped>
+    {
+        FilterMapIter(self, located: mapper)
+    }
+
     public func mapWhile<Mapped>(_ mapper: @escaping (Item) -> Mapped?)
         -> MapWhileIter<Item, Mapped>
     {
@@ -47,6 +58,12 @@ extension Iter {
 
     public func mapWhile<Mapped>(_ mapper: Owning<Item, Mapped?>) -> MapWhileIter<Item, Mapped> {
         MapWhileIter(self, mapper)
+    }
+
+    public func mapWhile<Mapped>(_ mapper: @escaping (Item, Location, Location) -> Mapped?)
+        -> MapWhileIter<Item, Mapped>
+    {
+        MapWhileIter(self, located: mapper)
     }
 
     /// `scan`: the closure is handed the state, which it may change, and each item.
@@ -62,6 +79,22 @@ extension Iter {
         _ dropState: ((State) -> Void)? = nil
     ) -> ScanIter<Item, State, Mapped> {
         ScanIter(self, state, step, dropState)
+    }
+
+    public func scan<State, Mapped>(
+        _ state: State, _ step: @escaping (MutRef<State>, Item, Location, Location) -> Mapped?,
+        _ dropState: ((State) -> Void)? = nil
+    ) -> ScanIter<Item, State, Mapped> {
+        ScanIter(self, state, located: step, dropState)
+    }
+
+    public func scanObject<State: AnyObject, Mapped>(
+        _ state: State, _ step: @escaping (State, Item, Location, Location) -> Mapped?,
+        _ dropState: ((State) -> Void)? = nil
+    ) -> ScanIter<Item, State, Mapped> {
+        ScanIter(self, state, located: { (place: MutRef<State>, item: Item, caller: Location, traitCaller: Location) in
+            step(place.value, item, caller, traitCaller)
+        }, dropState)
     }
 
     /// A scan whose state is a runtime object: its mutable borrow is the object itself.
@@ -111,12 +144,20 @@ extension Iter {
         TakeWhileIter(self, predicate)
     }
 
+    public func takeWhile(_ predicate: @escaping (Item, Location, Location) -> Swift.Bool) -> TakeWhileIter<Item> {
+        TakeWhileIter(self, located: predicate)
+    }
+
     public func skipWhile(_ predicate: @escaping (Item) -> Swift.Bool) -> SkipWhileIter<Item> {
         SkipWhileIter(self, predicate)
     }
 
     public func skipWhile(_ predicate: Owning<Item, Swift.Bool>) -> SkipWhileIter<Item> {
         SkipWhileIter(self, predicate)
+    }
+
+    public func skipWhile(_ predicate: @escaping (Item, Location, Location) -> Swift.Bool) -> SkipWhileIter<Item> {
+        SkipWhileIter(self, located: predicate)
     }
 
     public func stepBy(_ step: Swift.UInt) -> StepByIter<Item> {
@@ -133,6 +174,10 @@ extension Iter {
 
     public func inspect(_ inspector: Owning<Item, Void>) -> InspectIter<Item> {
         InspectIter(self, inspector)
+    }
+
+    public func inspect(_ inspector: @escaping (Item, Location, Location) -> Void) -> InspectIter<Item> {
+        InspectIter(self, located: inspector)
     }
 
     public func fuse() -> FuseIter<Item> {
@@ -173,6 +218,16 @@ extension Iter {
         keeps: Swift.Bool
     ) -> FlattenIter<Mapped, Inner> {
         FlattenIter(MapIter(self, mapper), into, holds, keeps: keeps)
+    }
+
+    /// `flat_map` by a closure that tracks its caller, which the map it flattens calls.
+    public func flatMap<Mapped, Inner>(
+        _ mapper: @escaping (Item, Location, Location) -> Mapped,
+        _ into: @escaping (Mapped) -> Iter<Inner>,
+        _ holds: Holds,
+        keeps: Swift.Bool
+    ) -> FlattenIter<Mapped, Inner> {
+        FlattenIter(MapIter(self, located: Owning(mapper, drop: nil)), into, holds, keeps: keeps)
     }
 
     /// `by_ref`, and an iterator a method that takes it by value is handed through a `&mut`.

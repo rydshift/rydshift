@@ -157,6 +157,8 @@ public final class FilterIter<Item>: Iter<Item> {
     var source: Iter<Item>
     var predicate: (Item) throws(Panic) -> Swift.Bool
     var remaking: Owning<Item, Swift.Bool>?
+    /// A predicate that tracks its caller, handed where each method calls it.
+    var located: ((Item, Location, Location) throws(Panic) -> Swift.Bool)? = nil
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
         self.source = source
@@ -170,6 +172,11 @@ public final class FilterIter<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    convenience init(_ source: Iter<Item>, located: @escaping (Item, Location, Location) throws(Panic) -> Swift.Bool) {
+        self.init(source, unsited(located))
+        self.located = located
+    }
+
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
@@ -178,13 +185,14 @@ public final class FilterIter<Item>: Iter<Item> {
     }
 
     /// As Rust's: the source's `find` and `rfind`.
-    override func nextImpl() throws(Panic) -> Item? { try source.find(predicate, at: StdLocations.current.iterators.filterNextFind) }
-    override func nextBackImpl() throws(Panic) -> Item? { try source.rfind(predicate, at: StdLocations.current.iterators.filterNextBackRfind) }
+    override func nextImpl() throws(Panic) -> Item? { try source.find(sited(predicate, located, at: StdLocations.current.iterators.filterNextCalled), at: StdLocations.current.iterators.filterNextFind) }
+    override func nextBackImpl() throws(Panic) -> Item? { try source.rfind(sited(predicate, located, at: StdLocations.current.iterators.filterNextBackCalled), at: StdLocations.current.iterators.filterNextBackRfind) }
     override func sizeHintImpl() throws(Panic) -> SizeHint { (0, try source.sizeHint(at: StdLocations.current.iterators.filterSizeHintSizeHint).1) }
 
     /// As Rust's: a sum of whether each item passes, which overflows where a sum of `usize` does,
     /// after it reads the source's bound.
     override func countImpl() throws(Panic) -> Swift.UInt {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.filterCountCalled)
         _ = try source.sizeHint(at: StdLocations.current.iterators.filterCountSizeHint)
         if dropItem == nil {
             return try source.fold(0, at: StdLocations.current.iterators.mapFoldFold) { (counted: Swift.UInt, item: Item) throws(Panic) in
@@ -205,6 +213,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.filterFoldCalled)
         if dropItem == nil {
             return try source.fold(initial, at: StdLocations.current.iterators.filterFoldFold) { (accumulated: Accumulated, item: Item) throws(Panic) in
                 try predicate(item) ? try folder(accumulated, item) : accumulated
@@ -218,6 +227,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.filterRfoldCalled)
         if dropItem == nil {
             return try source.rfold(initial, at: StdLocations.current.iterators.filterRfoldRfold) { (accumulated: Accumulated, item: Item) throws(Panic) in
                 try predicate(item) ? try folder(accumulated, item) : accumulated
@@ -231,6 +241,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.filterTryFoldCalled)
         if dropItem == nil {
             return try source.tryFold(initial, at: StdLocations.current.iterators.filterTryFoldTryFold) { (accumulated: Accumulated, item: Item) throws(Panic) in
                 try predicate(item) ? try folder(accumulated, item) : .proceed(accumulated)
@@ -244,6 +255,7 @@ public final class FilterIter<Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.filterTryRfoldCalled)
         if dropItem == nil {
             return try source.tryRfold(initial, at: StdLocations.current.iterators.filterTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) throws(Panic) in
                 try predicate(item) ? try folder(accumulated, item) : .proceed(accumulated)
@@ -263,6 +275,8 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     var source: Iter<Source>
     var mapper: (Source) throws(Panic) -> Item?
     var remaking: Owning<Source, Item?>?
+    /// A closure that tracks its caller, handed where each method calls it.
+    var located: ((Source, Location, Location) throws(Panic) -> Item?)? = nil
 
     init(_ source: Iter<Source>, _ mapper: @escaping (Source) throws(Panic) -> Item?) {
         self.source = source
@@ -276,6 +290,11 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    convenience init(_ source: Iter<Source>, located: @escaping (Source, Location, Location) throws(Panic) -> Item?) {
+        self.init(source, unsited(located))
+        self.located = located
+    }
+
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
@@ -284,9 +303,10 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     }
 
     /// As Rust's: the source's `find_map`.
-    override func nextImpl() throws(Panic) -> Item? { try source.findMap(mapper, at: StdLocations.current.iterators.filterMapNextFindMap) }
+    override func nextImpl() throws(Panic) -> Item? { try source.findMap(sited(mapper, located, at: StdLocations.current.iterators.filterMapNextCalled), at: StdLocations.current.iterators.filterMapNextFindMap) }
 
     override func nextBackImpl() throws(Panic) -> Item? {
+        let mapper = sited(self.mapper, located, at: StdLocations.current.iterators.filterMapNextBackCalled)
         let found: Flow<Void, Item> = try source.tryRfold((), at: StdLocations.current.iterators.filterMapNextBackTryRfold) { (_: Void, value: Source) throws(Panic) in
             guard let mapped = try mapper(value) else { return .proceed(()) }
             return .stop(mapped)
@@ -300,7 +320,8 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        try source.fold(initial, at: StdLocations.current.iterators.filterMapFoldFold) { (accumulated: Accumulated, value: Source) throws(Panic) in
+        let mapper = sited(self.mapper, located, at: StdLocations.current.iterators.filterMapFoldCalled)
+        return try source.fold(initial, at: StdLocations.current.iterators.filterMapFoldFold) { (accumulated: Accumulated, value: Source) throws(Panic) in
             guard let mapped = try mapper(value) else { return accumulated }
             return try folder(accumulated, mapped)
         }
@@ -309,7 +330,8 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {
-        try source.rfold(initial, at: StdLocations.current.iterators.filterMapRfoldRfold) { (accumulated: Accumulated, value: Source) throws(Panic) in
+        let mapper = sited(self.mapper, located, at: StdLocations.current.iterators.filterMapRfoldCalled)
+        return try source.rfold(initial, at: StdLocations.current.iterators.filterMapRfoldRfold) { (accumulated: Accumulated, value: Source) throws(Panic) in
             guard let mapped = try mapper(value) else { return accumulated }
             return try folder(accumulated, mapped)
         }
@@ -318,7 +340,8 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
-        try source.tryFold(initial, at: StdLocations.current.iterators.filterMapTryFoldTryFold) { (accumulated: Accumulated, value: Source) throws(Panic) in
+        let mapper = sited(self.mapper, located, at: StdLocations.current.iterators.filterMapTryFoldCalled)
+        return try source.tryFold(initial, at: StdLocations.current.iterators.filterMapTryFoldTryFold) { (accumulated: Accumulated, value: Source) throws(Panic) in
             guard let mapped = try mapper(value) else { return .proceed(accumulated) }
             return try folder(accumulated, mapped)
         }

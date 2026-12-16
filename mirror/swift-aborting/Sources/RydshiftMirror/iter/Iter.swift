@@ -365,6 +365,20 @@ public class Iter<Item> {
         rfoldImpl(initial, folder)
     }
 
+    // Each fold by a folder that tracks its caller, handed where the iterator's own fold calls
+    // it: where no fold of the library's says, as `map` calls it.
+    func locatedFoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) -> Accumulated
+    ) -> Accumulated {
+        fold(initial, unsited(folder))
+    }
+
+    func locatedRfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) -> Accumulated
+    ) -> Accumulated {
+        rfold(initial, unsited(folder))
+    }
+
     // An impl's own of each provided consumer, which a holder of an iterator of the program's
     // answers from its witness (`OwnConsumers.swift`); no other iterator has one.
     func ownTryForEachImpl<Stop>(_ visitor: (Item) -> Flow<Void, Stop>) -> Flow<Void, Stop>? {

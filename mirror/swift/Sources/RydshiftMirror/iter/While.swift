@@ -8,6 +8,8 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     var source: Iter<Item>
     var predicate: (Item) throws(Panic) -> Swift.Bool
     var remaking: Owning<Item, Swift.Bool>?
+    /// A predicate that tracks its caller, handed where each method calls it.
+    var located: ((Item, Location, Location) throws(Panic) -> Swift.Bool)? = nil
     var finished = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
@@ -22,6 +24,11 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    convenience init(_ source: Iter<Item>, located: @escaping (Item, Location, Location) throws(Panic) -> Swift.Bool) {
+        self.init(source, unsited(located))
+        self.located = located
+    }
+
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
@@ -30,6 +37,7 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() throws(Panic) -> Item? {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.takeWhileNextCalled)
         guard !finished, let value = try source.next(at: StdLocations.current.iterators.takeWhileNextNext) else { return nil }
         if try guarding(value, { () throws(Panic) in try predicate(value) }) { return value }
         finished = true
@@ -44,6 +52,7 @@ public final class TakeWhileIter<Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.takeWhileTryFoldCalled)
         guard !finished else { return .proceed(initial) }
         let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = try source.tryFold(initial, at: StdLocations.current.iterators.takeWhileTryFoldTryFold) {
             (accumulated: Accumulated, item: Item) throws(Panic) in
@@ -72,6 +81,8 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     var source: Iter<Item>
     var predicate: (Item) throws(Panic) -> Swift.Bool
     var remaking: Owning<Item, Swift.Bool>?
+    /// A predicate that tracks its caller, handed where each method calls it.
+    var located: ((Item, Location, Location) throws(Panic) -> Swift.Bool)? = nil
     var skipped = false
 
     init(_ source: Iter<Item>, _ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) {
@@ -86,6 +97,11 @@ public final class SkipWhileIter<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    convenience init(_ source: Iter<Item>, located: @escaping (Item, Location, Location) throws(Panic) -> Swift.Bool) {
+        self.init(source, unsited(located))
+        self.located = located
+    }
+
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
@@ -94,6 +110,7 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     }
 
     override func nextImpl() throws(Panic) -> Item? {
+        let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.skipWhileNextCalled)
         // As Rust's: the source's `find` of the first item not skipped.
         try source.find({ (item: Item) throws(Panic) in
             if skipped { return true }

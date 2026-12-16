@@ -6,8 +6,20 @@ import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builder
 import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
-import { stdAt } from "../lang/std-site.ts";
-import { SLICE_SPLIT_CLONE, SLICE_SPLIT_INCLUSIVE_CLONE } from "../lang/std-locations.ts";
+import { stdAt, type StdSite } from "../lang/std-site.ts";
+import {
+  SLICE_SPLIT_CLONE,
+  SLICE_SPLIT_INCLUSIVE_CLONE,
+  SLICE_SPLIT_INCLUSIVE_MUT_NEXT_BACK_CALLED,
+  SLICE_SPLIT_INCLUSIVE_MUT_NEXT_CALLED,
+  SLICE_SPLIT_INCLUSIVE_NEXT_BACK_CALLED,
+  SLICE_SPLIT_INCLUSIVE_NEXT_CALLED,
+  SLICE_SPLIT_MUT_NEXT_BACK_CALLED,
+  SLICE_SPLIT_MUT_NEXT_CALLED,
+  SLICE_SPLIT_NEXT_BACK_CALLED,
+  SLICE_SPLIT_NEXT_CALLED,
+} from "../lang/std-locations.ts";
+import { at } from "../lang/tracked.ts";
 import { Iter } from "../iter/iter.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
@@ -29,6 +41,18 @@ export interface PiecesAt<T> {
   readonly finished: boolean;
   readonly left: number | undefined;
 }
+
+/** Where each cut's iterator, shared and mutable, calls its predicate from the front and the back. */
+const SPLIT_SITES: Readonly<Record<Cut, readonly [readonly [StdSite, StdSite], readonly [StdSite, StdSite]]>> = {
+  split: [
+    [SLICE_SPLIT_NEXT_CALLED, SLICE_SPLIT_NEXT_BACK_CALLED],
+    [SLICE_SPLIT_MUT_NEXT_CALLED, SLICE_SPLIT_MUT_NEXT_BACK_CALLED],
+  ],
+  inclusive: [
+    [SLICE_SPLIT_INCLUSIVE_NEXT_CALLED, SLICE_SPLIT_INCLUSIVE_NEXT_BACK_CALLED],
+    [SLICE_SPLIT_INCLUSIVE_MUT_NEXT_CALLED, SLICE_SPLIT_INCLUSIVE_MUT_NEXT_BACK_CALLED],
+  ],
+};
 
 /**
  * `slice::Split` and `slice::SplitInclusive`, and through `Pieces` the reversed and counted ones:
@@ -54,18 +78,26 @@ class Runs<T, Piece extends Slice<T>> extends Iter<Piece> {
     this.finished = cut === "inclusive" && this.end === 0;
   }
 
+  /** Where Rust's iterator of this cut calls its predicate, from the front or the back. */
+  private site(backward: boolean): StdSite {
+    const sites = SPLIT_SITES[this.cut][this.mutable ? 1 : 0];
+    return sites[backward ? 1 : 0];
+  }
+
   /** The first position at or past `from`, before `to`, whose element matches. */
   private position(from: number, to: number): number | undefined {
+    const matches = at(this.matches, this.site(false));
     for (let index = from; index < to; index += 1) {
-      if (this.matches(checked(this.values, index))) return index;
+      if (matches(checked(this.values, index))) return index;
     }
     return undefined;
   }
 
   /** The last position before `to`, at or past `from`, whose element matches. */
   private lastPosition(from: number, to: number): number | undefined {
+    const matches = at(this.matches, this.site(true));
     for (let index = to - 1; index >= from; index -= 1) {
-      if (this.matches(checked(this.values, index))) return index;
+      if (matches(checked(this.values, index))) return index;
     }
     return undefined;
   }

@@ -22,16 +22,35 @@ extension Slices {
     public static func binarySearchBy(
         _ slice: ArraySlice<Held>, _ compare: (Held) throws(Panic) -> Ordering
     ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
+        try binarySearchBy(slice, probing: compare, ending: compare)
+    }
+
+    /// `binary_search_by` by a closure that tracks its caller, handed the line of each call: in
+    /// the loop that halves, or where it ends.
+    public static func binarySearchBy(
+        _ slice: ArraySlice<Held>, _ compare: (Held, Location, Location) throws(Panic) -> Ordering
+    ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
+        try binarySearchBy(
+            slice,
+            probing: { (element: Held) throws(Panic) in try compare(element, StdLocations.current.iterators.binarySearchByLoopCalled, StdLocations.current.library.fnMutCallMut) },
+            ending: { (element: Held) throws(Panic) in try compare(element, StdLocations.current.iterators.binarySearchByEndCalled, StdLocations.current.library.fnMutCallMut) })
+    }
+
+    /// `binary_search_by`, by `probing` in the loop that halves what is left and `ending` once.
+    static func binarySearchBy(
+        _ slice: ArraySlice<Held>, probing: (Held) throws(Panic) -> Ordering,
+        ending: (Held) throws(Panic) -> Ordering
+    ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
         var size = slice.count
         if size == 0 { return .err(0) }
         var base = 0
         while size > 1 {
             let half = size / 2
             let middle = base + half
-            if try compare(slice[slice.startIndex + middle]) != .Greater { base = middle }
+            if try probing(slice[slice.startIndex + middle]) != .Greater { base = middle }
             size -= half
         }
-        let ordering = try compare(slice[slice.startIndex + base])
+        let ordering = try ending(slice[slice.startIndex + base])
         if ordering == .Equal { return .ok(Swift.UInt(base)) }
         return .err(Swift.UInt(ordering == .Less ? base + 1 : base))
     }

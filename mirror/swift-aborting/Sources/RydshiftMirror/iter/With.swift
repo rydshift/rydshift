@@ -82,6 +82,8 @@ public final class OnceWith<Item>: Iter<Item> {
 public final class RepeatWith<Item>: Iter<Item> {
     let make: () -> Item
     let remaking: Owning<Item>?
+    /// A closure that tracks its caller, handed where each method calls it.
+    var located: ((Location, Location) -> Item)? = nil
 
     public init(_ make: @escaping () -> Item) {
         self.make = make
@@ -93,7 +95,26 @@ public final class RepeatWith<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
-    override func nextImpl() -> Item? { make() }
+    public convenience init(_ located: @escaping (Location, Location) -> Item) {
+        self.init(unsited(located))
+        self.located = located
+    }
+
+    override func nextImpl() -> Item? { sited(make, located, at: StdLocations.current.iterators.repeatWithNextCalled)() }
+
+    /// As Rust's: a loop of its closure, which only the fold ends.
+    override func tryFoldImpl<Accumulated, Stop>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
+    ) -> Flow<Accumulated, Stop> {
+        let make = sited(self.make, located, at: StdLocations.current.iterators.repeatWithTryFoldCalled)
+        var accumulated = initial
+        while true {
+            switch folder(accumulated, make()) {
+            case .proceed(let folded): accumulated = folded
+            case .stop(let stop): return .stop(stop)
+            }
+        }
+    }
     override func sizeHintImpl() -> SizeHint { (Swift.UInt.max, nil) }
     override var trustedLenImpl: Swift.Bool { true }
 
@@ -109,6 +130,9 @@ public final class RepeatWith<Item>: Iter<Item> {
         public static func clone(_ value: RepeatWith<Item>, at location: Location) -> RepeatWith<Item> {
             if let remaking = value.remaking {
                 return RepeatWith(remaking.cloned()).dropsAs(value)
+            }
+            if let located = value.located {
+                return RepeatWith(located).dropsAs(value)
             }
             return RepeatWith(value.make).dropsAs(value)
         }

@@ -6,7 +6,14 @@ import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import { Iter } from "../iter/iter.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { CHUNK_BY_CLONE } from "../lang/std-locations.ts";
+import {
+  CHUNK_BY_CLONE,
+  CHUNK_BY_MUT_NEXT_BACK_CALLED,
+  CHUNK_BY_MUT_NEXT_CALLED,
+  CHUNK_BY_NEXT_BACK_CALLED,
+  CHUNK_BY_NEXT_CALLED,
+} from "../lang/std-locations.ts";
+import { at } from "../lang/tracked.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
@@ -27,9 +34,10 @@ export class ChunkBy<T, Piece extends Slice<T>> extends Iter<Piece> {
   }
 
   next(): Option<Piece> {
+    const joins = at(this.joins, this.mutable ? CHUNK_BY_MUT_NEXT_CALLED : CHUNK_BY_NEXT_CALLED);
     if (this.start >= this.end) return null;
     let length = 1;
-    while (this.start + length < this.end && this.joins(checked(this.values, this.start + length - 1), checked(this.values, this.start + length))) {
+    while (this.start + length < this.end && joins(checked(this.values, this.start + length - 1), checked(this.values, this.start + length))) {
       length += 1;
     }
     const run = this.piece(this.start, this.start + length);
@@ -38,9 +46,10 @@ export class ChunkBy<T, Piece extends Slice<T>> extends Iter<Piece> {
   }
 
   override nextBack(): Option<Piece> {
+    const joins = at(this.joins, this.mutable ? CHUNK_BY_MUT_NEXT_BACK_CALLED : CHUNK_BY_NEXT_BACK_CALLED);
     if (this.start >= this.end) return null;
     let length = 1;
-    while (this.end - length > this.start && this.joins(checked(this.values, this.end - length - 1), checked(this.values, this.end - length))) {
+    while (this.end - length > this.start && joins(checked(this.values, this.end - length - 1), checked(this.values, this.end - length))) {
       length += 1;
     }
     const run = this.piece(this.end - length, this.end);

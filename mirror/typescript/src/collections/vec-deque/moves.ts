@@ -5,6 +5,9 @@ import type { Ordering } from "../../cmp/cmp.ts";
 import { LITERAL, panic, unwinding } from "../../lang/panic.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import {
+	DEQUE_BINARY_SEARCH_BY_BACK_CALLED,
+	DEQUE_RETAIN_MUT_BACK_CALLED,
+	DEQUE_RETAIN_MUT_FRONT_CALLED,
 	REPEAT_NNEXT_CLONE,
 	VEC_DEQUE_CONTAINS_ELEMENT,
 	VEC_DEQUE_EXTEND_HELD_NEXT,
@@ -17,6 +20,7 @@ import {
 	VEC_DEQUE_SWAP_FIRST,
 	VEC_DEQUE_SWAP_SECOND,
 } from "../../lang/std-locations.ts";
+import { at, calledAt } from "../../lang/tracked.ts";
 import type { Clone, Ord, PartialEq } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { Option } from "../../option/option.ts";
@@ -222,14 +226,16 @@ export function retainMut<T>(self: VecDeque<T>, predicate: (value: Ref<T>) => bo
   const length = self.len;
   let kept = 0;
   let current = 0;
+  const retained = at(predicate, DEQUE_RETAIN_MUT_FRONT_CALLED);
   while (current < length) {
-    const keep = predicate(place(self, current));
+    const keep = retained(place(self, current));
     current += 1;
     if (!keep) break;
     kept += 1;
   }
+  const swapped = at(predicate, DEQUE_RETAIN_MUT_BACK_CALLED);
   for (; current < length; current += 1) {
-    if (!predicate(place(self, current))) continue;
+    if (!swapped(place(self, current))) continue;
     swapAt(self, kept, current);
     kept += 1;
   }
@@ -351,7 +357,7 @@ export function binarySearchBy<T>(self: VecDeque<T>, compare: (value: T) => Orde
   const [front, back] = asSlices(self);
   const frontLength = sliceLength(front);
   if (sliceLength(back) > 0) {
-    const ordering = compare(held(self, back.start));
+    const ordering = calledAt(compare, DEQUE_BINARY_SEARCH_BY_BACK_CALLED, held(self, back.start));
     if (ordering === "Equal") return { ok: true, value: frontLength };
     if (ordering === "Less") {
       const found = sliceBinarySearchBy(back, compare);

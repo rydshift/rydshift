@@ -201,16 +201,36 @@ extension VecDeque {
     public func retainMut(
         _ keep: (MutRef<Held>) throws(Panic) -> Swift.Bool, _ dropElement: ((Held) throws(Panic) -> Void)? = nil
     ) throws(Panic) {
+        try retainMut(front: keep, back: keep, dropElement)
+    }
+
+    /// `retain_mut` by a closure that tracks its caller, handed the line of each of Rust's loops.
+    public func retainMut(
+        _ keep: (MutRef<Held>, Location, Location) throws(Panic) -> Swift.Bool,
+        _ dropElement: ((Held) throws(Panic) -> Void)? = nil
+    ) throws(Panic) {
+        try retainMut(
+            front: { (lent: MutRef<Held>) throws(Panic) in try keep(lent, StdLocations.current.iterators.dequeRetainMutFrontCalled, StdLocations.current.library.fnMutCallMut) },
+            back: { (lent: MutRef<Held>) throws(Panic) in try keep(lent, StdLocations.current.iterators.dequeRetainMutBackCalled, StdLocations.current.library.fnMutCallMut) },
+            dropElement)
+    }
+
+    /// `retain_mut` by `front` while it keeps the elements at the front, then by `back`, as Rust's
+    /// calls its closure from two loops.
+    func retainMut(
+        front: (MutRef<Held>) throws(Panic) -> Swift.Bool, back: (MutRef<Held>) throws(Panic) -> Swift.Bool,
+        _ dropElement: ((Held) throws(Panic) -> Void)?
+    ) throws(Panic) {
         var kept = 0
         var current = 0
         while current < count {
-            let keeps = try keep(place(current))
+            let keeps = try front(place(current))
             current += 1
             if !keeps { break }
             kept += 1
         }
         while current < count {
-            if try keep(place(current)) {
+            if try back(place(current)) {
                 swapAt(kept, current)
                 kept += 1
             }
@@ -321,9 +341,34 @@ extension VecDeque {
     /// `binary_search_by`: the slice after the ring's end searched where its first element is
     /// not greater than what is sought, the slice before it otherwise.
     public func binarySearchBy(_ compare: (Held) throws(Panic) -> Ordering) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
+        try binarySearchBy(first: compare, compare)
+    }
+
+    /// `binary_search_by` by a closure that tracks its caller, handed the line of each call.
+    public func binarySearchBy(
+        _ compare: (Held, Location, Location) throws(Panic) -> Ordering
+    ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
         let (front, back) = asSlices()
         if let first = back.first {
-            let ordering = try compare(first)
+            let ordering = try compare(first, StdLocations.current.iterators.dequeBinarySearchByBackCalled, StdLocations.current.library.fnMutCallMut)
+            if ordering == .Equal { return .ok(Swift.UInt(front.count)) }
+            if ordering == .Less {
+                switch try Slices<Held>.binarySearchBy(back, compare) {
+                case .ok(let found): return .ok(found + Swift.UInt(front.count))
+                case .err(let place): return .err(place + Swift.UInt(front.count))
+                }
+            }
+        }
+        return try Slices<Held>.binarySearchBy(front, compare)
+    }
+
+    /// `binary_search_by`, which calls `first` on the first element after the ring's end.
+    func binarySearchBy(
+        first: (Held) throws(Panic) -> Ordering, _ compare: (Held) throws(Panic) -> Ordering
+    ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
+        let (front, back) = asSlices()
+        if let element = back.first {
+            let ordering = try first(element)
             if ordering == .Equal { return .ok(Swift.UInt(front.count)) }
             if ordering == .Less {
                 switch try Slices<Held>.binarySearchBy(back, compare) {

@@ -21,6 +21,8 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
     let mapped: MapWhileIter<Source, Item>
     let remaking: Owning<MutRef<State>, Source, Item?>?
     let dropState: ((State) -> Void)?
+    /// A closure that tracks its caller, handed where each method calls it.
+    var located: ((MutRef<State>, Source, Location, Location) -> Item?)? = nil
 
     init(
         _ source: Iter<Source>, _ state: State,
@@ -48,6 +50,20 @@ public final class ScanIter<Source, State, Item>: Iter<Item> {
         self.remaking = remaking
         self.dropState = dropState
         mapped = MapWhileIter(source, calling: .scan) { (value: Source) in remaking.call(place, value) }
+    }
+
+    convenience init(
+        _ source: Iter<Source>, _ state: State,
+        located: @escaping (MutRef<State>, Source, Location, Location) -> Item?,
+        _ dropState: ((State) -> Void)? = nil
+    ) {
+        self.init(source, state, unsited(located), dropState)
+        self.located = located
+        let held = self.held
+        let place = MutRef(get: { held.state }, set: { (written: State) in held.state = written })
+        mapped.located = { (value: Source, caller: Location, traitCaller: Location) in
+            located(place, value, caller, traitCaller)
+        }
     }
 
     /// The drop: what it adapts, then the closure, then its state, as its Rust fields drop.
@@ -92,6 +108,9 @@ extension ScanIter {
                 guard let remaking = value.remaking else {
                     let state = StateClone.clone(
                         value.held.state, at: StdLocations.current.iterators.scanCloneState)
+                if let located = value.located {
+                    return ScanIter(source, state, located: located, value.dropState).dropsAs(value)
+                }
                 return ScanIter(source, state, value.step, value.dropState).dropsAs(value)
                 }
                 let closure = remaking.cloned()

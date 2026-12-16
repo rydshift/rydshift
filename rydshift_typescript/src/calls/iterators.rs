@@ -139,14 +139,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     .and_then(|state| self.drop_function(&state.ty)),
             );
         }
-        let method = if function == IterFunction::Map
-            && source_arguments.get(1).is_some_and(
-                |argument| matches!(&argument.ty, Type::Function { caller, .. } if caller.tracks()),
-            ) {
-            IterMethod::MapTracked
-        } else {
-            method
-        };
         // A second iterator taken by value that is not an `Iter` of the runtime's becomes one.
         if function.takes_other_iterator()
             && let Some(other) = source_arguments.get(1)

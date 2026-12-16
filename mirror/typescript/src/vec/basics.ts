@@ -7,6 +7,8 @@ import { FORMATTED, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";
 import {
+	DEDUP_BY_FIRST_CALLED,
+	DEDUP_BY_REST_CALLED,
 	SLICE_EXTEND_FROM_SLICE_CLONE,
 	VEC_CLONE_ELEMENT,
 	VEC_DEDUP_BY_KEY_EQ,
@@ -17,6 +19,7 @@ import {
 	VEC_EXTEND_WITH_CLONE,
 	VEC_SWAP_REMOVE,
 } from "../lang/std-locations.ts";
+import { at } from "../lang/tracked.ts";
 import { cloneEach, dropEach } from "./element.ts";
 import { type ArrayIter, ByRefIter, isPresent, Iter, type SpliceIter } from "../iter/iter.ts";
 import { collectVec } from "../iter/collect.ts";
@@ -228,9 +231,12 @@ export function dedupBy<T>(
   sameBucket: (left: Ref<T>, right: Ref<T>) => boolean,
   dropValue?: (value: T) => void,
 ): undefined {
+  // Rust's finds the first duplicate in one loop and moves what follows it in another.
+  let compared = at(sameBucket, DEDUP_BY_FIRST_CALLED);
   let index = 1;
   while (index < values.length) {
-    if (sameBucket(indexRef(values, index), indexRef(values, index - 1))) {
+    if (compared(indexRef(values, index), indexRef(values, index - 1))) {
+      compared = at(sameBucket, DEDUP_BY_REST_CALLED);
       const removed = values.splice(index, 1)[0];
       if (removed !== undefined) dropValue?.(removed);
     } else index += 1;

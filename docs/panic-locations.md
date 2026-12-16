@@ -52,8 +52,16 @@ conformance runner holds each panic's header to Rust's.
   that code's own call; made a trait object, its shim hands the function trait method's line.
   Handed to a function of the standard library, it is wrapped in a closure that hands it where the
   library calls it, which the driver reads from the library's MIR as rustc does
-  (`resolve/calls/library_sites.rs`); one the library calls from no one place, as `filter`'s is by
-  each of the iterator's methods, is an error.
+  (`resolve/calls/library_sites.rs`). One the library calls from more than one of its lines, as
+  `filter`'s is by each of the iterator's methods, is coerced by `CoercionKind::Tracking`, and the
+  runtime hands it the line of each call itself (`resolve/calls/each_call.rs` lists those
+  functions: the lazy adapters, `repeat_with`, `from_fn`, `successors` and `once_with`, and a
+  `LazyCell`'s and a `LazyLock`'s `new`, which call it after the call that takes it returns, the
+  last two from the line of the force by a shared or a mutable borrow; a slice's splits and `chunk_by`, the binary searches,
+  `Vec::dedup_by`, `VecDeque::retain_mut`, and the folds of a chain, an array's iterator and
+  `copied`); TypeScript's `Closure.tracking` marks it and the runtime's `at` hands it a site, and
+  Swift's runtime takes it by an overload of its own type. One the library calls from no one place
+  that the runtime sites is an error.
   Generic code does not know that what it is handed tracks its caller, so where the library calls
   one it hands on is found from each call of the crate's that hands it one
   (`resolve/calls/relayed/`), and written at that code's own call of the library. A borrow of one

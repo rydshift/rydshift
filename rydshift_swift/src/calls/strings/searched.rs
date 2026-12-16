@@ -99,7 +99,6 @@ impl Searched {
 }
 
 /// How a pattern of its Rust type is made the runtime's `StrPattern`.
-#[derive(Clone, Copy)]
 enum PatternShape {
     Char,
     Text,
@@ -156,7 +155,7 @@ pub(in crate::calls) fn searcher_owns(searched: Searched, arguments: &[Expressio
 impl<'ir> Lowering<'ir, '_> {
     /// `searched` of the text `arguments` begin with, whose values are `values`.
     pub(in crate::calls) fn searched(
-        &self,
+        &mut self,
         searched: Searched,
         values: Vec<SwiftExpression>,
         arguments: &[Expression],

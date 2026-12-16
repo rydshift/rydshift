@@ -15,6 +15,7 @@ public struct CellMaker<Element> {
     public init(_ call: @escaping () throws(Panic) -> Element) {
         self.call = call
         owning = nil
+        located = nil
     }
 
     public init(_ owning: Owning<Element>) {

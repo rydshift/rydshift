@@ -79,6 +79,19 @@ public final class Elements<Item>: Iter<Item> {
         return elements[back]
     }
 
+    /// As Rust's array iterator: its folds call the folder through its `try_fold`.
+    override func locatedFoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) -> Accumulated
+    ) -> Accumulated {
+        fold(initial, handing(folder, at: StdLocations.current.iterators.arrayFoldCalled))
+    }
+
+    override func locatedRfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) -> Accumulated
+    ) -> Accumulated {
+        rfold(initial, handing(folder, at: StdLocations.current.iterators.arrayRfoldCalled))
+    }
+
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {

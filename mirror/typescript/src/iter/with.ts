@@ -73,7 +73,18 @@ export class RepeatWith<T> extends Iter<T> {
   }
 
   next(): Option<T> {
-    return some(this.make());
+    return some(calledAt(this.make, REPEAT_WITH_NEXT_CALLED));
+  }
+
+  /** As Rust's: the closure's items folded until the fold stops, which only it can. */
+  override tryFold<A, B>(initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>): ControlFlow<B, A> {
+    const make = at(this.make, REPEAT_WITH_TRY_FOLD_CALLED);
+    let accumulated = initial;
+    for (;;) {
+      const flow = folder(accumulated, make());
+      if (flow.tag === "Break") return flow;
+      accumulated = flow[0];
+    }
   }
 
   override sizeHint(): [number, Option<number>] {

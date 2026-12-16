@@ -8,7 +8,13 @@ import { ref, REF_BRAND, type Ref } from "../lang/ref.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { CELL_EQ_VALUE, REF_CELL_SWAP_OTHER, REF_CELL_SWAP_SELF, REF_CELL_TAKE } from "../lang/std-locations.ts";
+import {
+  CELL_EQ_VALUE,
+  CLONE_FROM_CLONE,
+  REF_CELL_SWAP_OTHER,
+  REF_CELL_SWAP_SELF,
+  REF_CELL_TAKE,
+} from "../lang/std-locations.ts";
 import type { Glue } from "../lang/closure.ts";
 import {
   type BorrowOwner,
@@ -261,7 +267,7 @@ export function CloneRefCell<T>(inner: Clone<T>): Clone<RefCell<T>> {
         if (cloneFrom !== undefined) {
           cloneFrom(ref(() => target.value, (value: T) => { target.value = value; }), guard.v, at);
         } else {
-          target.value = inner.clone(guard.v, at);
+          target.value = inner.clone(guard.v, stdAt(CLONE_FROM_CLONE));
         }
       } finally {
         dropBorrowRef(guard);

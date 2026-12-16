@@ -23,16 +23,35 @@ extension Slices {
     public static func binarySearchBy(
         _ slice: ArraySlice<Held>, _ compare: (Held) -> Ordering
     ) -> RustResult<Swift.UInt, Swift.UInt> {
+        binarySearchBy(slice, probing: compare, ending: compare)
+    }
+
+    /// `binary_search_by` by a closure that tracks its caller, handed the line of each call: in
+    /// the loop that halves, or where it ends.
+    public static func binarySearchBy(
+        _ slice: ArraySlice<Held>, _ compare: (Held, Location, Location) -> Ordering
+    ) -> RustResult<Swift.UInt, Swift.UInt> {
+        binarySearchBy(
+            slice,
+            probing: { (element: Held) in compare(element, StdLocations.current.iterators.binarySearchByLoopCalled, StdLocations.current.library.fnMutCallMut) },
+            ending: { (element: Held) in compare(element, StdLocations.current.iterators.binarySearchByEndCalled, StdLocations.current.library.fnMutCallMut) })
+    }
+
+    /// `binary_search_by`, by `probing` in the loop that halves what is left and `ending` once.
+    static func binarySearchBy(
+        _ slice: ArraySlice<Held>, probing: (Held) -> Ordering,
+        ending: (Held) -> Ordering
+    ) -> RustResult<Swift.UInt, Swift.UInt> {
         var size = slice.count
         if size == 0 { return .err(0) }
         var base = 0
         while size > 1 {
             let half = size / 2
             let middle = base + half
-            if compare(slice[slice.startIndex + middle]) != .Greater { base = middle }
+            if probing(slice[slice.startIndex + middle]) != .Greater { base = middle }
             size -= half
         }
-        let ordering = compare(slice[slice.startIndex + base])
+        let ordering = ending(slice[slice.startIndex + base])
         if ordering == .Equal { return .ok(Swift.UInt(base)) }
         return .err(Swift.UInt(ordering == .Less ? base + 1 : base))
     }

@@ -20,7 +20,8 @@ type Reached<'tcx> = (Instance<'tcx>, Option<CallerLocation>);
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(in crate::resolve) enum CalledAt {
     Place(CallerLocation),
-    /// Where each call says: what `Iterator::map` makes tells its closure.
+    /// Where each call says: the runtime hands it the line of each of the library's calls
+    /// (`each_call`).
     EachCall,
 }
 
@@ -47,8 +48,10 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<CalledAt> {
         let tcx = self.tcx;
         let borrowed = handing.operand.is_ref();
+        let (function, arguments) = handing.function;
         if !borrowed
-            && std_path(tcx, handing.function.0) == "core::iter::traits::iterator::Iterator::map"
+            && let Some(receiver) = arguments.types().next()
+            && sites_each_call(tcx, &std_key(tcx, function), receiver)
         {
             return Some(CalledAt::EachCall);
         }

@@ -10,6 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::pieces::element;
 use crate::body::Lowering;
+use crate::calls::iterators::owning::tracking;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -48,7 +49,12 @@ impl<'ir> Lowering<'ir, '_> {
                 path: vec![MODULE.to_owned(), "SlicePredicate".to_owned()],
                 arguments: Vec::new(),
             };
-            values.push(SwiftExpression::TypeName(named).call(vec![last]));
+            // One that tracks its caller is handed the line of each of the library's calls.
+            values.push(if arguments.last().is_some_and(tracking) {
+                SwiftExpression::Name(format!("{MODULE}.sitedPredicate")).call(vec![last])
+            } else {
+                SwiftExpression::TypeName(named).call(vec![last])
+            });
             Some(())
         };
         let name = function.runtime_name();

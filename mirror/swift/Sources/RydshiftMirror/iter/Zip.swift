@@ -316,6 +316,31 @@ public final class ChainIter<Item>: Iter<Item> {
         return accumulated
     }
 
+    /// As Rust's: the first part folds a borrow of the folder, the second the folder itself.
+    override func locatedFoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        if let running = first {
+            accumulated = try running.fold(
+                accumulated, at: StdLocations.current.iterators.chainFoldFoldA1, handing(folder, at: StdLocations.current.iterators.chainFoldFirstCalled))
+        }
+        if let following = second { accumulated = try following.fold(accumulated, folder) }
+        return accumulated
+    }
+
+    override func locatedRfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: @escaping (Accumulated, Item, Location, Location) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        if let following = second {
+            accumulated = try following.rfold(
+                accumulated, at: StdLocations.current.iterators.chainRfoldRfoldB1, handing(folder, at: StdLocations.current.iterators.chainRfoldFirstCalled))
+        }
+        if let running = first { accumulated = try running.rfold(accumulated, folder) }
+        return accumulated
+    }
+
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
     ) throws(Panic) -> Accumulated {

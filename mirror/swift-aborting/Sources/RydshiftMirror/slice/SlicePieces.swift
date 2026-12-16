@@ -3,28 +3,63 @@
 /// captured, which a clone of the iterator remakes and its drop drops.
 public struct SlicePredicate<each Argument> {
     let judge: Owning<repeat each Argument, Swift.Bool>
+    /// A predicate that tracks its caller, handed the line of each of the library's calls and the
+    /// line of the `FnMut` method, first: a function type takes nothing after a pack.
+    let located: ((Location, Location, repeat each Argument) -> Swift.Bool)?
 
     public init(_ call: @escaping (repeat each Argument) -> Swift.Bool) {
         judge = Owning(call, drop: nil)
+        located = nil
     }
 
     public init(_ judge: Owning<repeat each Argument, Swift.Bool>) {
         self.judge = judge
+        located = nil
     }
 
-    func call(_ argument: repeat each Argument) -> Swift.Bool {
-        judge.call(repeat each argument)
+    init(located: @escaping (Location, Location, repeat each Argument) -> Swift.Bool) {
+        judge = Owning({ (argument: repeat each Argument) in
+            located(
+                StdLocations.current.iterators.mapClosureCall, StdLocations.current.library.fnMutCallMut,
+                repeat each argument)
+        }, drop: nil)
+        self.located = located
+    }
+
+    /// Calls it where the library's code at `site` calls it.
+    func call(_ argument: repeat each Argument, at site: Location) -> Swift.Bool {
+        if let located { return located(site, StdLocations.current.library.fnMutCallMut, repeat each argument) }
+        return judge.call(repeat each argument)
     }
 
     /// `Clone` of the predicate: remade from clones of what it owns, or shared.
     func cloned() -> SlicePredicate<repeat each Argument> {
-        SlicePredicate<repeat each Argument>(judge.cloned())
+        if let located { return SlicePredicate<repeat each Argument>(located: located) }
+        return SlicePredicate<repeat each Argument>(judge.cloned())
     }
 
     /// Drops what it owns, the first time.
     func drop() {
         judge.drop()
     }
+}
+
+/// A predicate of one element that tracks its caller, which takes the locations after it.
+public func sitedPredicate<Argument>(
+    _ located: @escaping (Argument, Location, Location) -> Swift.Bool
+) -> SlicePredicate<Argument> {
+    SlicePredicate(located: { (site: Location, library: Location, argument: Argument) in
+        located(argument, site, library)
+    })
+}
+
+/// A predicate of two elements that tracks its caller, as `chunk_by`'s.
+public func sitedPredicate<First, Second>(
+    _ located: @escaping (First, Second, Location, Location) -> Swift.Bool
+) -> SlicePredicate<First, Second> {
+    SlicePredicate(located: { (site: Location, library: Location, first: First, second: Second) in
+        located(first, second, site, library)
+    })
 }
 
 /// `slice::Split` and `slice::SplitInclusive`, shared and mutable: the runs of what is left
@@ -69,11 +104,27 @@ public final class SliceRuns<Held, Piece>: Iter<Piece> {
         finished = cut == .inclusive && count == 0
     }
 
+    /// Where Rust's calls the predicate: in `next`, or in `next_back`.
+    func site(backward: Swift.Bool) -> Location {
+        let sites = StdLocations.current.iterators
+        switch (lending, cut, backward) {
+        case (.shared, .split, false): return sites.sliceSplitNextCalled
+        case (.shared, .split, true): return sites.sliceSplitNextBackCalled
+        case (.shared, .inclusive, false): return sites.sliceSplitInclusiveNextCalled
+        case (.shared, .inclusive, true): return sites.sliceSplitInclusiveNextBackCalled
+        case (.mutable, .split, false): return sites.sliceSplitMutNextCalled
+        case (.mutable, .split, true): return sites.sliceSplitMutNextBackCalled
+        case (.mutable, .inclusive, false): return sites.sliceSplitInclusiveMutNextCalled
+        case (.mutable, .inclusive, true): return sites.sliceSplitInclusiveMutNextBackCalled
+        }
+    }
+
     /// The first position from `from` to before `to` whose element matches.
     func position(_ from: Swift.Int, _ to: Swift.Int) -> Swift.Int? {
+        let called = site(backward: false)
         var index = from
         while index < to {
-            if predicate.call(element(index)) { return index }
+            if predicate.call(element(index), at: called) { return index }
             index += 1
         }
         return nil
@@ -81,9 +132,10 @@ public final class SliceRuns<Held, Piece>: Iter<Piece> {
 
     /// The last position before `to`, from `from`, whose element matches.
     func lastPosition(_ from: Swift.Int, _ to: Swift.Int) -> Swift.Int? {
+        let called = site(backward: true)
         var index = to - 1
         while index >= from {
-            if predicate.call(element(index)) { return index }
+            if predicate.call(element(index), at: called) { return index }
             index -= 1
         }
         return nil

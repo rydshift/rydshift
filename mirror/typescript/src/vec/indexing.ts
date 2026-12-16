@@ -13,7 +13,10 @@ import { bufferOf } from "./capacity.ts";
 import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, sliceRange, tryIndexedRange } from "../slice/range.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { SLICE_CONTAINS_COMPARE } from "../lang/std-locations.ts";
+import {
+  CLONE_FROM_CLONE,
+  SLICE_CONTAINS_COMPARE,
+} from "../lang/std-locations.ts";
 import { type Integer, usizeText } from "../num/integer/spec.ts";
 
 /** `&mut [T]`: a whole array, or a view of part of one. */

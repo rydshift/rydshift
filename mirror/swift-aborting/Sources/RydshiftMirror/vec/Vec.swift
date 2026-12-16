@@ -347,15 +347,27 @@ public final class Vec<Held> {
         _ sameBucket: (MutRef<Held>, MutRef<Held>) -> Swift.Bool,
         _ dropping: ((Held) -> Void)? = nil
     ) {
+        dedupBy(first: sameBucket, rest: sameBucket, dropping)
+    }
+
+    /// `dedup_by` by `first` until it finds a duplicate, and by `rest` after, as Rust's calls its
+    /// closure from one loop, then from another.
+    func dedupBy(
+        first: (MutRef<Held>, MutRef<Held>) -> Swift.Bool,
+        rest: (MutRef<Held>, MutRef<Held>) -> Swift.Bool,
+        _ dropping: ((Held) -> Void)?
+    ) {
         guard elements.count > 1 else { return }
         var written = 1
         var read = 1
+        var found = false
         defer { elements.removeSubrange(written..<read) }
         while read < elements.count {
             let (current, previous) = (read, written - 1)
-            let same = sameBucket(
-                MutRef(get: { self.elements[current] }, set: { value in self.elements[current] = value }),
-                MutRef(get: { self.elements[previous] }, set: { value in self.elements[previous] = value }))
+            let reading = MutRef(get: { self.elements[current] }, set: { value in self.elements[current] = value })
+            let kept = MutRef(get: { self.elements[previous] }, set: { value in self.elements[previous] = value })
+            let same = found ? rest(reading, kept) : first(reading, kept)
+            if same { found = true }
             read += 1
             if !same {
                 if written != current { elements[written] = elements[current] }
