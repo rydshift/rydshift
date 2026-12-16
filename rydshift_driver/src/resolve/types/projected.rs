@@ -62,6 +62,45 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
+    /// Records, while a type's fields are searched, the projections of its parameters an object
+    /// of `principal`, a trait of the crate's, fixes by its trait's arguments: what its methods
+    /// name of a bound of the trait's parameters, as `dyn Feed<Origin>` takes an `Origin::Item`.
+    pub(super) fn record_object_projections(&self, principal: ty::ExistentialTraitRef<'tcx>) {
+        if self.recorded_projections.borrow().is_none() {
+            return;
+        }
+        let tcx = self.tcx;
+        let arguments = principal
+            .with_self_ty(tcx, tcx.types.trait_object_dummy_self)
+            .args;
+        for item in tcx.associated_items(principal.def_id).in_definition_order() {
+            if !item.is_fn() {
+                continue;
+            }
+            let signature = tcx
+                .fn_sig(item.def_id)
+                .instantiate_identity()
+                .skip_normalization()
+                .skip_binder();
+            for ty in signature.inputs_and_output {
+                ty.walk().filter_map(|part| part.as_type()).for_each(|part| {
+                    if let ty::Alias(_, alias) = part.kind()
+                        && matches!(alias.kind, ty::AliasTyKind::Projection { .. })
+                        && let ty::Param(parameter) = alias.self_ty().kind()
+                        && parameter.index != 0
+                    {
+                        let fixed = EarlyBinder::bind(tcx, part)
+                            .instantiate(tcx, arguments)
+                            .skip_normalization();
+                        if fixed.has_param() {
+                            self.record_projection(tcx.erase_and_anonymize_regions(fixed));
+                        }
+                    }
+                });
+            }
+        }
+    }
+
     /// The projections the fields of `adt` name, in its own parameters, in the order resolving
     /// them meets them: those `Adt::projections` lists.
     pub(in crate::resolve) fn adt_projections(&self, adt: AdtDef<'tcx>) -> Rc<[Ty<'tcx>]> {

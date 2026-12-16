@@ -1,6 +1,6 @@
-//! What a projection of what a bound by the standard library gives is, where the code's bounds
-//! pin it or the type the bound is of says: an iterator or a future of the runtime's, an
-//! associated type of the crate's whose bound fixes it, or a type with an impl of the crate's.
+//! What a projection is, where the code's bounds pin it or the type the bound is of says: an
+//! iterator or a future of the runtime's, an associated type of the crate's whose bound fixes it,
+//! or a type with an impl of the crate's.
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericArgument, GenericParam, TraitRef};
@@ -46,6 +46,18 @@ impl SwiftCodegen<'_> {
                 trait_ref: iterable.clone(),
                 associated: AssociatedTypeId::Std(StdAssociatedType::Item),
             });
+        }
+        // One of a trait of the crate's, at types that name no parameter, is what the crate's impl
+        // for them gives: no bound in scope proves it, as a trait object fixes its parameter.
+        if let Type::Projection {
+            trait_ref,
+            associated: associated @ AssociatedTypeId::User(_),
+        } = projected
+        {
+            return (!trait_ref.self_ty.mentions_parameters()
+                && !trait_ref.types().any(Type::mentions_parameters))
+            .then(|| self.context.index.given_by_impl(trait_ref, associated))
+            .flatten();
         }
         let Type::Projection {
             trait_ref,

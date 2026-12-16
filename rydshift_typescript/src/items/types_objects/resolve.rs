@@ -164,7 +164,11 @@ impl TsCodegen<'_, '_> {
         let declaration = self.index.user_trait(held.trait_id)?;
         let types = self.trait_types(declaration);
         let fixed = |projection: &Type| {
-            let Type::Projection { associated, .. } = projection else {
+            let Type::Projection {
+                trait_ref,
+                associated,
+            } = projection
+            else {
                 return None;
             };
             object

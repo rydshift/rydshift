@@ -247,12 +247,10 @@ impl SwiftCodegen<'_> {
         if let Some(glue) = self.projected_drop_glue(ty) {
             return Some(glue);
         }
-        // What a bound of the standard library's gives that the code's bounds pin, or that the
-        // standard library fixes, is dropped as that type, as the analysis of its glue reads it.
-        if let Type::Projection {
-            associated: AssociatedTypeId::Std(_),
-            ..
-        } = ty
+        // What a bound gives that the code's bounds pin, that the standard library fixes or that
+        // an impl of the crate's gives a type of no parameter, is dropped as that type, as the
+        // analysis of its glue reads it.
+        if let Type::Projection { .. } = ty
             && let Some(known) = self.known_projection(ty)
         {
             return self.drop_glue_type(&known, span);

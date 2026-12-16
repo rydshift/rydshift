@@ -165,6 +165,9 @@ impl SwiftCodegen<'_> {
             // What a bound by a trait of the crate's gives is dropped by the glue the code is
             // handed for it, as a type holds it, or by the witness of the bound.
             Type::Projection { .. } if self.projected_drop_glue(ty).is_some() => Glue::Runs,
+            Type::Projection { .. } if let Some(known) = self.known_projection(ty) => {
+                self.glue_within(&known, visiting)
+            }
             Type::Projection {
                 trait_ref,
                 associated,
@@ -386,6 +389,9 @@ impl SwiftCodegen<'_> {
                         .call(vec![value])
                         .tried(),
                 )]
+            }
+            Type::Projection { .. } if let Some(known) = self.known_projection(ty) => {
+                self.drop_value(&known, value, span)?
             }
             Type::Projection {
                 trait_ref,

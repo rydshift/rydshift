@@ -273,6 +273,9 @@ impl<'tcx> Resolver<'tcx> {
                         caller: CallerTracking::Own,
                     }
                 } else {
+                    if self.is_user(principal.def_id) {
+                        self.record_object_projections(principal);
+                    }
                     let trait_id = if self.is_user(principal.def_id) {
                         self.symbol_of(principal.def_id).map(TraitId::User)
                     } else {
