@@ -48,9 +48,10 @@ pub enum Change {
     HandWeak,
 }
 
-impl Decode for Change {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
+impl Change {
+    /// The change a number names.
+    fn of(number: u8) -> Result<Self, Malformed> {
+        match number {
             0 => Ok(Change::RetainStrong),
             1 => Ok(Change::ReleaseStrong),
             2 => Ok(Change::RetainWeak),
@@ -116,6 +117,9 @@ trait Linked: Any {
 
     /// Forgets where the value was, and gives the numbers of the cells that were in it.
     fn emptied(&mut self) -> Vec<u64>;
+
+    /// Does `act` of the allocation another crate's island is lent or handed (`foreign.rs`).
+    fn foreign(&mut self, act: foreign::Act, input: &mut Input<'_>) -> Result<Vec<u8>, Malformed>;
 }
 
 /// Lets go of a strong reference the program let go of, once the links are no longer locked, as
@@ -143,6 +147,9 @@ struct Links {
     pending: BTreeMap<u64, Pending>,
     /// The number of the next link the island makes.
     next: u64,
+    /// How many references are lent uncounted to each allocation another crate's island shares
+    /// with the program, by where its value is (`foreign.rs`).
+    foreign: BTreeMap<usize, usize>,
 }
 
 // A link stays once it holds nothing for the program, as the island may still hold the
@@ -222,6 +229,7 @@ fn narrow(value: u64) -> Result<usize, Malformed> {
     usize::try_from(value).map_err(|_| Malformed::Shared)
 }
 
+mod foreign;
 mod link;
 mod pointers;
 mod weak;
@@ -232,7 +240,17 @@ mod weak;
 pub fn answer_hold(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
     let mut input = Input::new(input);
     let link = u64::decode(&mut input)?;
-    let change = Change::decode(&mut input)?;
+    let act = u8::decode(&mut input)?;
+    if let Some(act) = foreign::Act::of(act) {
+        let written = with_links(|links| match links.entries.get_mut(&link) {
+            Some(entry) if !entry.0.is_reading() => entry.0.foreign(act, &mut input),
+            _ => Err(Malformed::Shared),
+        })?;
+        input.finish()?;
+        output.extend(written);
+        return Ok(());
+    }
+    let change = Change::of(act)?;
     let has_parts = bool::decode(&mut input)?;
     input.finish()?;
     let released = with_links(|links| match links.entries.get_mut(&link) {

@@ -8,7 +8,8 @@ import { panic } from "../../lang/panic.ts";
 import type { Clone } from "../../lang/traits.ts";
 import { steppedClone } from "./clone.ts";
 import { characterLength } from "../../str/utf8.ts";
-import { of, type Reader, readU32, text, type Writer, writeLength } from "../wire.ts";
+import { text } from "../text-wire.ts";
+import { of, type Reader, readU32, type Writer, writeLength } from "../wire.ts";
 import { type Adapted, type Items, readCount, writeCount } from "./items.ts";
 import { steppedIter } from "./stepped.ts";
 

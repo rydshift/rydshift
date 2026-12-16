@@ -11,7 +11,7 @@ use crate::__rydshift_extern_std::sync::atomic::{AtomicBool, Ordering};
 use crate::__rydshift_extern_std::{convert::TryFrom, string::String, vec, vec::Vec};
 
 use super::Malformed;
-use super::places;
+use super::{homes, places};
 
 /// A value of the program's, by its entry in the call that handed it to the island.
 pub struct Held {
@@ -77,9 +77,12 @@ impl Held {
             return Ok(());
         }
         let mut panicked = 0_u64;
-        // SAFETY: the host writes `panicked` before it returns, and keeps the panic's message
-        // until it is asked for it.
-        let length = unsafe { host_release(self.entry, &raw mut panicked) };
+        let length = {
+            let _out = homes::Out::begin();
+            // SAFETY: the host writes `panicked` before it returns, and keeps the panic's message
+            // until it is asked for it.
+            unsafe { host_release(self.entry, &raw mut panicked) }
+        };
         answered(length, panicked).map(|_| ())
     }
 
@@ -116,6 +119,7 @@ impl Held {
     pub fn call(entry: u64, method: u32, input: &[u8]) -> Result<Vec<u8>, Called> {
         // What the program is called for may reach a place the island put another value in.
         places::settle();
+        let _out = homes::Out::begin();
         let mut panicked = 0_u64;
         // SAFETY: the host reads `input` for the call alone and writes `panicked` before it
         // returns; it keeps what the method wrote until it is asked for it, which follows.

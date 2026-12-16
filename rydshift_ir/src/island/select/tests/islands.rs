@@ -14,7 +14,7 @@ use crate::island::classification::records::{
 };
 use crate::island::classification::refusals::CannotCross;
 use crate::island::classification::{Candidate, Classification, Owner, Reach, Session};
-use crate::island::home::{Convention, Scalar};
+use crate::island::home::{Convention, ReadOrder, Scalar};
 use crate::island::manifest::{Hosted, Injection, LayoutFact, Position};
 use crate::island::select::{Entry, Export, Through, select};
 use crate::need::Need;
@@ -329,6 +329,8 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
                 entry: Entry {
                     name: "rydshift:lib:fixture:island:3".to_owned(),
                     convention: Convention::Bytes,
+                    order: ReadOrder::default(),
+                    goes_home: Vec::new(),
                     params: vec!["value".to_owned()],
                 },
                 forwarded: Vec::new(),

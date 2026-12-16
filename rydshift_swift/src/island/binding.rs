@@ -9,6 +9,8 @@
 mod bytes;
 mod instances;
 mod lent;
+mod objects;
+mod placed;
 mod proxied;
 mod slices;
 mod tracked;
@@ -285,15 +287,7 @@ impl SwiftCodegen<'_> {
     ) -> Option<Vec<Statement>> {
         match export.convention {
             Convention::Direct => self.direct_call(&export.name, output, arguments, names, place),
-            Convention::Bytes => {
-                self.bytes_call(
-                    (export, output),
-                    arguments,
-                    names,
-                    place,
-                    None,
-                )
-            }
+            Convention::Bytes => self.bytes_call((export, output), arguments, names, place, None),
         }
     }
 

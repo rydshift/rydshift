@@ -123,9 +123,11 @@ export function changingVec<T>(codec: Wire<T[]>): Wire<T[]> {
 
 /** A slice, whose elements are changed where they are. */
 export function changingSlice<T>(codec: Wire<T[], Slice<T>>): Wire<Slice<T>> {
-	return lentToChange(codec, (lent) => arrayOf(lent), (lent, left) => {
+	const back = (lent: Slice<T>, left: readonly T[]): undefined => {
 		left.forEach((element, index) => set(lent, index, element));
-	});
+	};
+	return lentToChange(codec, (lent) => arrayOf(lent), back, (lent) =>
+		ref(() => lent, (left: Slice<T>) => back(lent, arrayOf(left))), (left) => left);
 }
 
 /** What the parameter just written lends to change, read back after the call by `changed`. */

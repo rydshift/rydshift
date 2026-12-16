@@ -65,6 +65,10 @@ pub const WIRE: [(&str, &str); 45] = [
     ("gathered.rs", include_str!("wire/gathered.rs")),
     ("handle.rs", include_str!("wire/handle.rs")),
     ("handle/extent.rs", include_str!("wire/handle/extent.rs")),
+    (
+        "handle/instances.rs",
+        include_str!("wire/handle/instances.rs"),
+    ),
     ("hashed.rs", include_str!("wire/hashed.rs")),
     ("held.rs", include_str!("wire/held.rs")),
     ("homes.rs", include_str!("wire/homes.rs")),

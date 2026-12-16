@@ -103,7 +103,7 @@ export function written(writer: Writer): Uint8Array<ArrayBuffer> {
 
 /** The bytes an island answered a call with, read from the front. */
 export class Reader {
-  readonly view: DataView;
+  view: DataView;
   at = 0;
   /** How deep the values being read are shown by shared references, held by the other side. */
   showing = 0;

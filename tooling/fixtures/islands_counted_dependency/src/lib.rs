@@ -25,6 +25,38 @@ pub fn announced(by: u32) -> String {
     format!("one counted {}", counted(by))
 }
 
+/// Adds one to what a cell holds, in this crate's island, and gives what it holds then.
+pub fn bumped(cell: &std::cell::RefCell<u32>) -> u32 {
+    set_aside!();
+    *cell.borrow_mut() += 1;
+    *cell.borrow()
+}
+
+/// Adds one to what a shared cell holds, and gives what it holds then and how many hold it.
+pub fn counted_beside(shared: &std::rc::Rc<std::cell::RefCell<u32>>) -> (u32, usize) {
+    set_aside!();
+    *shared.borrow_mut() += 1;
+    (*shared.borrow(), std::rc::Rc::strong_count(shared))
+}
+
+/// Gives back what it takes, and another reference made of it.
+pub fn doubled(
+    shared: std::rc::Rc<std::cell::RefCell<u32>>,
+) -> (
+    std::rc::Rc<std::cell::RefCell<u32>>,
+    std::rc::Rc<std::cell::RefCell<u32>>,
+) {
+    set_aside!();
+    let other = std::rc::Rc::clone(&shared);
+    (shared, other)
+}
+
+/// What a weak reference reaches, where it still reaches anything.
+pub fn upgraded(weak: &std::rc::Weak<std::cell::RefCell<u32>>) -> Option<u32> {
+    set_aside!();
+    weak.upgrade().map(|shared| *shared.borrow())
+}
+
 /// What two island functions of this crate read of the same static.
 pub fn total() -> u32 {
     set_aside!();

@@ -51,6 +51,11 @@ export class OnceCell<T> {
 }
 
 /** The place of a once cell's value, which it holds: what its `&mut` is. */
+/** The cell's slot as it is now, which a call may have filled since it was last read. */
+function slotOf<T>(cell: OnceCell<T>): Slot<T> {
+  return cell.slot;
+}
+
 function slotRef<T>(cell: OnceCell<T>, slot: { full: true; value: T }): Ref<T> {
   return {
     get v(): T {

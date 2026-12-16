@@ -109,10 +109,10 @@ export function struct<T extends object, Key extends keyof T, U>(
 	holder: Holder<T>,
 	key: Key,
 	make: (held: Holder<T[Key]>) => U,
-): Omit<T, Key> & Record<Key, U> {
+): (Omit<T, Key | Kept> & Record<Key, U> & Unkept) | BufWriter<U> {
 	const source = holder.value;
 	const others = Object.keys(source).filter((name) => name !== String(key));
-	const view: Omit<T, Key> & Record<Key, U> = Object.create(Object.getPrototypeOf(source));
+	const view: Omit<T, Key | Kept> & Record<Key, U> & Unkept = Object.create(Object.getPrototypeOf(source));
 	shared(view, () => holder.value, others);
 	const object = make(lent(() => holder.value[key], (value) => {
 		holder.value[key] = value;

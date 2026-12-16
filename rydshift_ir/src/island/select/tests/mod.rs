@@ -14,7 +14,7 @@ use crate::island::classification::homes::{Home, Located, Place, Safety};
 use crate::island::classification::{
     Audience, Candidate, Classification, Hosting, ItemNeeds, Owner, Session,
 };
-use crate::island::home::{Convention, DirectParam, Scalar};
+use crate::island::home::{Convention, DirectParam, ReadOrder, Scalar};
 use crate::island::manifest::{Position, Unit};
 use crate::need::{Need, NeedSite};
 use crate::symbol::{CrateKey, ModuleId, SpanId, Symbol, SymbolId, SymbolTable};
@@ -176,6 +176,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
     Candidate {
         names: vec!["value".to_owned()],
         crossing,
+        order: ReadOrder::default(),
         home: Home {
             relay: Default::default(),
             place: place(file, position),
@@ -239,6 +240,8 @@ pub(super) fn direct(symbol: usize) -> Export {
             entry: Entry {
                 name: format!("rydshift:lib:fixture:island:{symbol}"),
                 convention: Convention::Direct,
+                order: ReadOrder::default(),
+                goes_home: Vec::new(),
                 params: vec!["value".to_owned()],
             },
             forwarded: Vec::new(),

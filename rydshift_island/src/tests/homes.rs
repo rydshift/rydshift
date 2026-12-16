@@ -11,6 +11,7 @@ use super::wire::{decoded, encoded};
 use crate::wire::cells::Walker;
 use crate::wire::forget::Forget;
 use crate::wire::handle::{self, Address, Inside, borrow, give, show};
+use crate::wire::homes::Out;
 use crate::wire::lend::{Held, Lent};
 use crate::wire::shared::answer_hold;
 use crate::wire::{Decode, Encode, Give, Input, Malformed, TooLong, error};
@@ -240,5 +241,41 @@ fn an_answer_names_what_it_refers_to_where_the_program_holds_it() -> Result<(), 
         assert_eq!(handle::take::<Tally>(tally).0.get(), 5);
     }
     assert_eq!(drops.get(), 2);
+    Ok(())
+}
+
+#[test]
+fn an_outer_frame_reaches_a_value_away_from_home_in_each_call_out() -> Result<(), Malformed> {
+    let drops = Rc::new(Cell::new(0));
+    let tally = give(Tally(Cell::new(1), Rc::clone(&drops)));
+    // SAFETY: an outer frame is lent the value by its address, for the whole test.
+    let outer: &Tally = unsafe { borrow(tally) };
+    let bytes = [vec![1, 0, 0, 0], encoded(&tally).unwrap_or_default()].concat();
+    let held = Held::new();
+    let tallies: &[Tally] = Lent::lend(&mut Input::new(&bytes), &held)?;
+    let [inner] = tallies else {
+        panic!("one was lent");
+    };
+    assert!(!std::ptr::eq(inner, outer));
+    inner.0.set(2);
+    {
+        let _out = Out::begin();
+        assert_eq!(outer.0.get(), 2);
+        outer.0.set(3);
+        {
+            // A call out within a call of the island's own the program made meanwhile.
+            let _nested = Out::begin();
+            outer.0.set(outer.0.get() + 1);
+        }
+        // SAFETY: the program reaches it by its address, which leads home meanwhile.
+        assert!(std::ptr::eq(unsafe { borrow::<Tally>(tally) }, outer));
+    }
+    assert_eq!(inner.0.get(), 4);
+    inner.0.set(5);
+    drop(held);
+    assert_eq!(outer.0.get(), 5);
+    // SAFETY: the value is the host's again, given up once.
+    drop(unsafe { handle::take::<Tally>(tally) });
+    assert_eq!(drops.get(), 1);
     Ok(())
 }

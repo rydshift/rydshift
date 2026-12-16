@@ -42,12 +42,14 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_impl_handles` | held | held | not held | not held |
 | `fixtures_islands::island_kept_references` | held | held | not held | not held |
 | `fixtures_islands::island_layouts` | held | held | not held | not held |
+| `fixtures_islands::island_lent_beside` | held | held | not held | not held |
 | `fixtures_islands::island_lent_to_methods` | held | held | not held | not held |
 | `fixtures_islands::island_linked_records` | held | held | not held | not held |
 | `fixtures_islands::island_marked` | held | held | not held | not held |
 | `fixtures_islands::island_methods` | held | held | not held | not held |
 | `fixtures_islands::island_modules` | held | held | not held | not held |
 | `fixtures_islands::island_multicast` | held | held | not held | not held |
+| `fixtures_islands::island_mutable_answers` | held | held | not held | not held |
 | `fixtures_islands::island_mutable_borrows` | held | held | not held | not held |
 | `fixtures_islands::island_no_std` | held | held | not held | not held |
 | `fixtures_islands::island_options` | held | held | not held | not held |

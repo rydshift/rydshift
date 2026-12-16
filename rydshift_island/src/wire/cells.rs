@@ -58,6 +58,9 @@ const ISLAND_NUMBER: u64 = 1 << 63;
 /// The number of a value the island keeps is its address with this bit set.
 const KEPT_NUMBER: u64 = 1 << 62;
 
+/// What follows a cell's number where another crate's island has it (`foreign.rs`).
+const FOREIGN: u8 = 2;
+
 /// A type by its name's identity, whatever it borrows: nothing is read through it.
 pub fn type_of<Named: ?Sized>() -> TypeId {
     trait Identified {
@@ -258,7 +261,12 @@ fn take<Kind: Celled>(
     if number == 0 {
         return referred::celled(|| read(input, Loan::Moved)).map(|(cell, _)| cell);
     }
-    let is_new = bool::decode(input)?;
+    let is_new = match u8::decode(input)? {
+        0 => false,
+        1 => true,
+        FOREIGN => return foreign::read_foreign::<Kind>(input, number),
+        _ => return Err(Malformed::Cell),
+    };
     let known = with_cells(|cells| {
         let entry = cells.entries.get(&number)?;
         (entry.kind == type_of::<Kind>()).then_some(entry.at)?
@@ -407,6 +415,17 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
     let mut input = Input::new(input);
     let number = u64::decode(&mut input)?;
     let act = Act::decode(&mut input)?;
+    if act == Act::Where {
+        let live = with_cells(|cells| cells.entries.contains_key(&number));
+        live.encode(output)?;
+        if live {
+            foreign::answer_where(number, output)?;
+        }
+        return Ok(input.finish()?);
+    }
+    if loans::answered(number, act, output)? {
+        return Ok(input.finish()?);
+    }
     let found = with_cells(|cells| {
         let entry = cells.entries.get_mut(&number)?;
         let Numbered::Cell { act, .. } = entry.numbered else {

@@ -54,7 +54,6 @@ import {
   readU64,
   readU8,
   readVariant,
-  text,
   vec,
   type Wire,
   type Writer,
@@ -63,6 +62,7 @@ import {
   writeU8,
   writeVariant,
 } from "./wire.ts";
+import { text } from "./text-wire.ts";
 
 /** A signed integer of any width, as its sign and the bytes of its magnitude. */
 function writeWide(writer: Writer, value: bigint): undefined {

@@ -43,6 +43,8 @@ impl<Of: Proxy> Settling for Place<Of> {
     fn settle(&self) {
         let now = self.proxy.entry();
         if now != self.known.replace(now) {
+            // The value the program lets go of there is dropped by its code.
+            let _out = super::homes::Out::begin();
             // SAFETY: the host reads the two entries alone.
             unsafe { host_put(self.place, now) };
         }

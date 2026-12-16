@@ -9,7 +9,8 @@ import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import { panic } from "../lang/panic.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { LocalKey } from "../thread/local.ts";
-import { type Reader, readU8, type Wire, type Writer, of, text, writeU8 } from "./wire.ts";
+import { type Reader, readU8, type Wire, type Writer, of, writeU8 } from "./wire.ts";
+import { text } from "./text-wire.ts";
 
 /** What a registered value carries of the key it was registered under. */
 const KEY = Symbol("rydshift registered key");

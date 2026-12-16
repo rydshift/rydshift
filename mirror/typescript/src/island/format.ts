@@ -1,7 +1,8 @@
 import { FmtError, type FmtResult, type FormatSpec, Formatter, StringSink, writeStrFormatter } from "../fmt/fmt.ts";
 import { char } from "./codec.ts";
 import { readSpec } from "./host-errors.ts";
-import { type Encoder, type Reader, text, type Wire, type Writer, writeU16, writeU8 } from "./wire.ts";
+import { type Encoder, type Reader, type Wire, type Writer, writeU16, writeU8 } from "./wire.ts";
+import { text } from "./text-wire.ts";
 
 /** The number an alignment crosses as, after 0 for none. */
 function alignment(align: FormatSpec["align"]): number {

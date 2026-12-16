@@ -320,9 +320,7 @@ export const LINKED = new WeakMap<object, Numbered>();
 /** What `cell` is to the crate of `cells`, which is the one its value is in while it is in any. */
 export function linkedIn(cells: Cells, cell: object): Numbered | undefined {
 	const linked = LINKED.get(cell);
-	if (linked === undefined || linked.cells === cells) return linked;
-	if (linked.live) throw new Error("a cell shared with one island's crate crossed to another's");
-	return undefined;
+	return linked === undefined || linked.cells === cells ? linked : undefined;
 }
 
 /**
@@ -336,6 +334,11 @@ export function share<T, Kind extends object>(
 	linked: Linked<T, Kind>,
 	hold: () => void,
 ): undefined {
+	const elsewhere = LINKED.get(cell);
+	if (elsewhere !== undefined && elsewhere.cells !== cells && elsewhere.live) {
+		if (writer.handing) throw new Error("a cell another crate's island holds was handed over to this one's");
+		return lentElsewhere(writer, linked.number, elsewhere);
+	}
 	if (writer.handing) return handed(linked);
 	LINKED.set(cell, linked);
 	writer.parts += 1;
@@ -352,6 +355,38 @@ export function share<T, Kind extends object>(
 		linked.loaned = true;
 	}
 	linked.link();
+}
+
+/** What follows a cell's number where another crate's island has it. */
+const FOREIGN = 2;
+
+/**
+ * Writes a cell whose value another crate's island has as `number` of this one's: every crate's
+ * island is in one memory, so it is lent where the other keeps it, and the values it is the first
+ * cell of there, which the island asked gives (`cells/foreign.rs` of the island's codec).
+ */
+function lentElsewhere(writer: Writer, number: bigint, elsewhere: Numbered): undefined {
+	const place = acted(elsewhere.cells, elsewhere.number, WHERE, undefined, (reader) => {
+		const at = readU64(reader);
+		const count = readU32(reader);
+		const holders: [bigint, bigint, bigint][] = [];
+		for (let index = 0; index < count; index += 1) holders.push([readU64(reader), readU64(reader), readU64(reader)]);
+		return { at, holders };
+	});
+	if (place === undefined || place.answer.at === 0n) {
+		throw new Error("a cell another crate's island holds was lent to this one's before it was where it stays");
+	}
+	writer.parts += 1;
+	writeU64(writer, number);
+	writeU8(writer, FOREIGN);
+	writeU64(writer, place.answer.at);
+	writeU32(writer, place.answer.holders.length);
+	for (const [low, high, at] of place.answer.holders) {
+		writeU64(writer, low);
+		writeU64(writer, high);
+		writeU64(writer, at);
+	}
+	return undefined;
 }
 
 /** Lets go of the number of a cell in a value that is the island's from now on. */

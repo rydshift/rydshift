@@ -196,7 +196,13 @@ impl Reading {
             let holder = cells.entries.get(first).and_then(|entry| {
                 let found =
                     |(kind, at): &(TypeId, usize)| (*kind == type_of::<Value>()).then_some(*at);
-                entry.holders.iter().find_map(found)
+                let elsewhere = entry.foreign.as_ref().and_then(|holders| {
+                    let kind = identity(type_of::<Value>());
+                    holders
+                        .iter()
+                        .find_map(|(held, at)| (*held == kind).then_some(*at))
+                });
+                entry.holders.iter().find_map(found).or(elsewhere)
             });
             let at = holder.ok_or(Malformed::Cell)?;
             Ok((numbers, Some(ptr::with_exposed_provenance(at))))

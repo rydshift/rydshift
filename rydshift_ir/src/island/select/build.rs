@@ -100,6 +100,7 @@ pub(super) fn build<'selection>(
                 export: name,
                 function: function.clone(),
                 crossing: &candidate.crossing,
+                order: &candidate.order,
                 home: &candidate.home,
                 proxies: &candidate.proxies,
             });

@@ -10,7 +10,8 @@ import { type ErrorKind, IoError } from "../io/error.ts";
 import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import { panic } from "../lang/panic.ts";
 import { dynObject } from "./registered.ts";
-import { of, readI32, readU64, readU8, readVariant, text, type Wire, writeI32, writeU64, writeU8, writeVariant } from "./wire.ts";
+import { of, readI32, readU64, readU8, readVariant, type Wire, writeI32, writeU64, writeU8, writeVariant } from "./wire.ts";
+import { text } from "./text-wire.ts";
 
 export function cursor<T>(held: Wire<T>): Wire<Cursor<T>> {
 	return {

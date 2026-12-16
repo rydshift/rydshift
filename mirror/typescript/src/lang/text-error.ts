@@ -2,7 +2,7 @@
 // `Display` and `Debug` are the text's and which has no source. It crosses a worker's message as
 // its text, which this module registers the copy of.
 import { registerObject } from "../island/registered.ts";
-import { text } from "../island/wire.ts";
+import { text } from "../island/text-wire.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
 import { COPY_KEY, type ErrorVtable, errorRecord } from "./dyn.ts";
 import type { Dyn } from "./dyn.ts";

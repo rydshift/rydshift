@@ -204,7 +204,7 @@ pub unsafe fn read<Value>(address: Address, input: &Input<'_>, inside: Inside) -
                 Handing::Lent | Handing::Answered | Handing::Borrowed | Handing::Shared,
                 Inside::Changing,
             )
-            | (Handing::Answered, Inside::Frozen) => cells::read_kept(address),
+            | (Handing::Answered, Inside::Frozen) => cells::kept::read_kept(address),
             (Handing::Lent, Inside::Frozen) => copied(address),
             (Handing::Borrowed | Handing::Shared, Inside::Frozen) => {
                 homes::leave(Home::of(Placed::<Value>::at(address)));

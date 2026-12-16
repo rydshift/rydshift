@@ -3,7 +3,8 @@
 // such a type can only hold it, drop it or send it on, so a copy on another side holds its place,
 // and one sent back to the side that made it is that value again.
 
-import { of, type Reader, readU32, text, type Wire, type Writer, writeU32 } from "./wire.ts";
+import { of, type Reader, readU32, type Wire, type Writer, writeU32 } from "./wire.ts";
+import { text } from "./text-wire.ts";
 import { codecOf, type MessageCodec } from "./messages.ts";
 import { identityOf } from "../slice/sort/compose.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";

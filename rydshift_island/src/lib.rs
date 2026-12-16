@@ -17,8 +17,14 @@
         io_error_inprogress,
         io_error_too_many_open_files,
         io_error_input_output_error,
-        io_error_uncategorized
+        io_error_uncategorized,
+        mutex_data_ptr,
+        rwlock_data_ptr
     )
+)]
+#![cfg_attr(
+    all(feature = "compiled", target_has_atomic = "128"),
+    feature(integer_atomics)
 )]
 // The support and the codec are written into crates that may have no standard prelude, with
 // `std` handed to them as an extern crate: compiled here the same way, each names what it uses.

@@ -175,7 +175,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `(value) => Atomic.new(value, <integer>)`: an atomic of `held` made as the program makes
     /// one.
-    fn atomic_maker(&self, held: &Type) -> JsExpression<'a> {
+    pub(super) fn atomic_maker(&self, held: &Type) -> JsExpression<'a> {
         let value = self.names.borrow_mut().fresh("value");
         // An atomic holds an integer or a `bool`: what else it could hold is a pointer, which
         // crosses in no message.

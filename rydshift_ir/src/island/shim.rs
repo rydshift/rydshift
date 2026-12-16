@@ -80,6 +80,7 @@ pub struct Exported<'island> {
     /// The name of the function that is exported, which is unique in its module.
     pub function: String,
     pub crossing: &'island Crossing,
+    pub order: &'island ReadOrder,
     pub home: &'island Home,
     /// The host proxy of each of the function's slots, where it is generic.
     pub proxies: &'island Proxies,
@@ -195,7 +196,10 @@ fn bytes_export(
     let mut held = String::new();
     let mut arguments = Vec::new();
     let mut changed = String::new();
+    // Each parameter is read in the export's order, and handed to the function in its own.
+    let mut reads = Vec::new();
     for (index, lend) in params.iter().enumerate() {
+        let mut reading = String::new();
         // The type of what is read is the function's to say: the export names none, but
         // that of a handle, which is an address whatever the value is.
         let (mutable, ty) = match lend {

@@ -236,7 +236,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// borrow it, among the news of the island's cells once the last of them is gone.
     fn bytes_call<'call>(
         &self,
-        export: &str,
+        export: &IslandExport,
         output: &Type,
         arguments: impl Iterator<Item = (&'call Type, &'call str)>,
         span: SpanId,
@@ -283,6 +283,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.ident(name),
                     ],
                 )));
+                chunks.push(Some(chunk));
                 continue;
             }
             let lent = match ty {
@@ -382,7 +383,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     [self.js.ident(&places), self.js.ident(&changed)],
                 )));
             }
-            written_back.extend(lent.back);
+            written_back.extend(back);
+            chunks.push(Some(chunk));
         }
         for position in export.order.positions(chunks.len()) {
             if let Some(chunk) = chunks.get_mut(position).and_then(Option::take) {

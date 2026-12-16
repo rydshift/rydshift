@@ -35,6 +35,7 @@ mod kept_lent;
 mod lending;
 mod lived;
 mod normalized;
+mod order;
 mod parts;
 mod payloads;
 pub(in crate::resolve) mod proxies;

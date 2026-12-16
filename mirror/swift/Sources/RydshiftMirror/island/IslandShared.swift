@@ -57,6 +57,8 @@ final class IslandLink: @unchecked Sendable {
     /// Reads the value over the program's copy, which the allocation of the link holds.
     private let adopt: (inout IslandReader) throws(Panic) -> Void
     private let state: Synchronization.Mutex<IslandShareState>
+    /// Whether the program asked whether the allocation is one it lent from another crate's island.
+    let checked = Synchronization.Atomic<Swift.Bool>(false)
 
     init(
         entries: IslandEntries, id: UInt64, held: Swift.Bool,
@@ -196,7 +198,7 @@ final class IslandLink: @unchecked Sendable {
     /// This link, where it is of `entries`' crate.
     func of(_ entries: IslandEntries) -> IslandLink {
         guard key == entries.key.description else {
-            fatalError("rydshift: an allocation shared with one island's crate crossed to another's")
+            fatalError("rydshift: an allocation shared with one island's crate is linked to another's")
         }
         return self
     }
@@ -339,6 +341,9 @@ extension IslandCodecs {
         IslandCodec(
             encode: { (handed: Rc<Element>, writer: inout IslandWriter) throws(Panic) in
                 let allocation = handed.allocation
+                if let home = elsewhere(allocation.counts, entries) {
+                    return lentElsewhere(&writer, home, allocation, strong: true)
+                }
                 if writer.handing {
                     _ = allocation.counts.linked().changed(.handStrong, of: allocation.counts)
                     return
@@ -361,14 +366,20 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Rc<Element> in
                 let id = try reader.number(UInt64.self)
-                let allocation = named(entries, id, value)
+                let found = named(entries, id, value)
                 reader.parts += 1
                 // A value the program held no strong reference to is the island's as it is.
-                if allocation.counts.heldStrong == 0 {
-                    try allocation.counts.linked().shown(&reader)
+                if found.counts.heldStrong == 0, let link = found.counts.shared,
+                    link.key == entries.key.description
+                {
+                    try link.shown(&reader)
+                } else if found.counts.heldStrong == 0 {
+                    found.value = try reader.shown(value.decode)
                 } else {
                     _ = try reader.shown(value.decode)
                 }
+                let allocation = lentBack(entries, id, found, strong: true, given: reader.showing == 0)
+                if allocation !== found && allocation.counts.heldStrong == 0 { allocation.value = found.value }
                 // The island holds the reference it gave for the program already. One shown by a
                 // shared reference is read through it, and none of it is the program's.
                 if reader.showing == 0 {
@@ -383,6 +394,9 @@ extension IslandCodecs {
         IslandCodec(
             encode: { (handed: Weak<Element>, writer: inout IslandWriter) throws(Panic) in
                 guard let allocation = handed.allocation else { return writer.bool(false) }
+                if let home = elsewhere(allocation.counts, entries) {
+                    return lentElsewhere(&writer, home, allocation, strong: false)
+                }
                 if writer.handing {
                     _ = allocation.counts.linked().changed(.handWeak, of: allocation.counts)
                     return
@@ -411,7 +425,9 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Weak<Element> in
                 guard try reader.tag(of: "whether a weak reference points anywhere") else { return Weak() }
-                let allocation = named(entries, try reader.number(UInt64.self), value)
+                let id = try reader.number(UInt64.self)
+                let allocation = lentBack(
+                    entries, id, named(entries, id, value), strong: false, given: reader.showing == 0)
                 reader.parts += 1
                 if reader.showing == 0 {
                     _ = allocation.counts.weakCount.wrappingAdd(1, ordering: .relaxed)

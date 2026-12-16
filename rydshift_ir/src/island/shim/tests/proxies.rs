@@ -191,6 +191,7 @@ fn the_proxies_module_is_named_by_the_function_as_the_export_need_be_no_identifi
             export: "rydshift:lib:walks:island:4",
             function: "island_4".to_owned(),
             crossing: &crossing,
+            order: &DECLARED,
             home: &home("super::walk", Safety::Safe),
             proxies: &proxies,
         }],

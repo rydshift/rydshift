@@ -6,9 +6,10 @@ use rustc_hir::def::DefKind;
 use rustc_middle::ty::{AdtDef, GenericArgs, Ty, TypingEnv};
 use rydshift_ir::island::classification::Candidate;
 use rydshift_ir::island::classification::crossing::{Access, Crossing, Lend};
-use rydshift_ir::island::classification::homes::{Home, Safety};
+use rydshift_ir::island::classification::homes::{Home, Located, Relay, Safety};
+use rydshift_ir::island::home::ReadOrder;
 
-use super::super::home::place;
+use super::super::home::place::place;
 use super::normalized::normalized;
 use super::{Crosser, Walked, is_generic};
 
@@ -72,12 +73,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     written.join(", ")
                 ),
                 safety: Safety::Safe,
+                located: Located::Own,
             },
             names,
             crossing: Crossing::Bytes {
                 params: lends,
                 output: given,
             },
+            // A struct's fields borrow nothing, so none is in another.
+            order: ReadOrder::default(),
             pointer_sized: walked.pointer_sized,
             records: walked.records,
             handles: walked.handles,

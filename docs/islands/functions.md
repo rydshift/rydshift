@@ -138,7 +138,33 @@ often in the island, by guards the program lets go of. Once the loan is over wha
 goes home among the news the host reads after the call (`cell_news`), so what an island changed
 before it panicked stays changed. A reference in a cell refers to a value the island keeps for the
 rest of the run, once for each value (`wire/interned.rs`), as nothing says how long the cell holds
-it.
+it. What changes through one changes in cells, which are lent for the rest of the run: the island
+keeps the value once for its cells, and finds it again by them, so both sides reach one cell.
+A mutable reference in a cell crosses as the place it refers to (`wire/cells/referred.rs`,
+`island/changing.ts`, `IslandChanging.swift`): a number, then what is there. The island keeps what
+a place of the program's holds in a box for the rest of the run, and writes it back under its
+number, which the program puts in the place; a place of the island's is numbered by its address,
+and what the program writes back under that number goes there. Where the cell moves into the call
+the program waits for the place among the news, which the island writes as the call is over, as
+Rust's borrow of the place ends with it.
+
+A cell, or a value with cells in it, lent beside a value that holds it is the one that value
+holds: the export reads each parameter after every other whose type may hold what it refers to,
+and the program writes them in that order (`ReadOrder`, `crossing/order.rs`), so the island finds
+it lent already where it reads it.
+
+An atomic of a `bool` or an integer, a `OnceCell`, a `OnceLock`, a `Mutex` and a
+`RwLock` are cells the same way (`wire/cells/`, `island/sync-cells.ts`, `IslandSyncCells.swift`).
+By value each crosses as its state: a lock as how leaked guards hold it and whether it is poisoned,
+then its value. Lent, a number names the same cell to every thread, and the borrows a thread holds
+of it, the guards of a lock, are that thread's own. An atomic loads and stores in the island and
+does every read-modify-write as a compare-exchange there until one holds. A once cell reads its
+value once it is set, as it never changes after, and sets it only where it is empty; a `OnceLock`
+the program initializes while a thread of the island's does runs both closures, and keeps the
+first value set. The program takes a lock in the island, waiting there for its threads, and has
+the value for as long as it holds the lock exclusively, or a copy while it reads it; it puts the
+value back as it lets go, which poisons the lock where it was panicking. A lock the program holds
+as it lends it holds nothing in the island until the program lets go.
 
 A value the island keeps is in a box an `Arc` or an `Rc` of it is made of where it is, so one the
 program shares never moves (`handle::give`, `Held::kept`). One inside another value the program
@@ -157,8 +183,17 @@ A shared allocation behind a shared
 reference the island gives back or hands a program's method is shown: written as one given is,
 the program reads it without holding any of it (`showing`, `lending`), and the island keeps where
 its value is, which a reference the program then makes of it is made of while the program holds
-no other. An allocation is shared with one crate's island, and handing it to
-another's is an error at run time. A parameter may borrow, at any depth: a reference, text, a slice,
+no other. An allocation linked to one crate's island crosses to another crate's island where it
+is (`shared/foreign.rs`, `IslandSharedElsewhere.swift`): the program asks the first for its
+pointer, or, where it moves the reference, for one of the references the first holds for it, and
+writes the second the pointer, which counts nothing more. A reference the second gives back is one
+of its own links, which the program, asking where it is, finds is one it lent: the second
+surrenders it and the first adopts it, so the program holds the one allocation by the first's
+link. A cell whose value one crate's island has is lent to another
+crate's island where it is: every crate's island is in the program's memory, so the program asks
+the first where the cell is and the values it is the first cell of there (`Act::Where`), and
+writes the cell to the second as that address (`cells/foreign.rs`, `IslandForeignCells.swift`),
+which sends nothing of it home. A parameter may borrow, at any depth: a reference, text, a slice,
 `&OsStr`, `&Path`, and any of them inside an option, a tuple, an array, a collection, a box, a
 `Cow` or a struct or an enum generic over lifetimes, a linked crate's where this crate can build
 it. The host writes what a reference refers to where it meets the reference. The export reads the

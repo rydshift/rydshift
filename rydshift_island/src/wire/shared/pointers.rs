@@ -8,7 +8,8 @@ use super::super::homes::Leaving;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
 use super::{
-    Entry, ISLAND_LINK, Links, READ, is_showing, link, showing, with_links, with_links_once,
+    Entry, ISLAND_LINK, Links, READ, foreign, is_showing, link, showing, with_links,
+    with_links_once,
 };
 
 macro_rules! shared {
@@ -17,6 +18,7 @@ macro_rules! shared {
             use crate::__rydshift_extern_std::$module::$pointer as Pointer;
             use crate::__rydshift_extern_std::{boxed::Box, thread, vec::Vec};
 
+            use super::foreign::{self, $module::{forgotten, read_strong}};
             use super::link::$module::Link;
             use super::{
                 Address, Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Leaving,
@@ -148,7 +150,12 @@ macro_rules! shared {
                 fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
                     let number = u64::decode(input)?;
                     let lent = bool::decode(input)?;
-                    let has_value = bool::decode(input)?;
+                    let has_value = match u8::decode(input)? {
+                        0 => false,
+                        1 => true,
+                        foreign::FOREIGN => return read_strong(input, lent),
+                        _ => return Err(Malformed::Shared),
+                    };
                     let held = if is_read::<Value>(number, has_value, input)? {
                         let _counted: (u64, u64) = Decode::decode(input)?;
                         with_links(|links| {
@@ -229,6 +236,10 @@ macro_rules! shared {
             impl<Value: ?Sized + Held + 'static> Forget for Pointer<Value> {
                 fn forget(self) {
                     let at = address(Pointer::as_ptr(&self));
+                    if forgotten(at) {
+                        // Counted by the reference the other island holds for the program.
+                        return crate::__rydshift_extern_core::mem::forget(self);
+                    }
                     let own = with_links(|links| {
                         let number = links.addresses.get(&at).copied();
                         let link = number.and_then(|number| found::<Value>(links, number));

@@ -283,9 +283,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 output: given,
             },
         };
+        let order = match crossing {
+            Crossing::Bytes { .. } => read_order(tcx, env, &inputs),
+            Crossing::Direct { .. } => ReadOrder::default(),
+        };
         Ok(Candidate {
             names,
             crossing,
+            order,
             home: home(tcx, def, self.shared)?,
             pointer_sized: walked.pointer_sized,
             records: walked.records,

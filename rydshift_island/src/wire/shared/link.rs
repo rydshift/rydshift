@@ -2,7 +2,7 @@
 
 use super::super::held::Held;
 use super::super::homes::Home;
-use super::{Change, Linked, Malformed, Released, Writing};
+use super::{Change, Input, Linked, Malformed, Released, Writing, foreign};
 
 macro_rules! link {
     ($module:ident, $pointer:ident, $let_go:ident) => {
@@ -11,7 +11,9 @@ macro_rules! link {
             use crate::__rydshift_extern_std::$module::{Weak, $pointer as Pointer};
             use crate::__rydshift_extern_std::{boxed::Box, thread, vec::Vec};
 
-            use super::{Change, Held, Home, Linked, Malformed, Released, Writing};
+            use super::{
+                Change, Held, Home, Input, Linked, Malformed, Released, Writing, foreign,
+            };
 
             /// The references the island holds for the program, and where the value lent to the
             /// calls running is, while any runs: a reference the program lent is the island's
@@ -237,6 +239,14 @@ macro_rules! link {
                     // SAFETY: the program holds the reference just made for it, and lets go of it
                     // only once it has read the value.
                     Some(Box::new(move |output| unsafe { &*at }.write(output)))
+                }
+
+                fn foreign(
+                    &mut self,
+                    act: foreign::Act,
+                    input: &mut Input<'_>,
+                ) -> Result<Vec<u8>, Malformed> {
+                    Link::foreign(self, act, input)
                 }
 
                 fn emptied(&mut self) -> Vec<u64> {

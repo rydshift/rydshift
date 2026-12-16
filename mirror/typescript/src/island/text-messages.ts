@@ -26,7 +26,8 @@ import { StrSearcher } from "../str/str-searcher.ts";
 import { charIndices } from "../str/iterators.ts";
 import { type Adapted, readCount, writeCount } from "./iterator-messages/items.ts";
 import { functionValue } from "./registered.ts";
-import { of, type Reader, readU32, readU8, text, type Wire, type Writer, writeLength, writeU8 } from "./wire.ts";
+import { of, type Reader, readU32, readU8, type Wire, type Writer, writeLength, writeU8 } from "./wire.ts";
+import { text } from "./text-wire.ts";
 
 /** A predicate a search of many characters calls, which crosses as the program's function does. */
 type Predicate = (character: string) => boolean;

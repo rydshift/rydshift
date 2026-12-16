@@ -230,3 +230,70 @@ fn a_reference_a_cell_holds_is_kept_once_for_the_value_it_refers_to() -> Result<
     assert_eq!(of(&slice), held(&of([7_u16, 8].as_slice())));
     Ok(())
 }
+
+/// A cell another crate's island keeps at `at`, the first cell of nothing else, under `number`.
+fn foreign_cell(number: u64, at: u64) -> Vec<u8> {
+    bytes(&[&number.to_le_bytes(), &[2], &at.to_le_bytes(), &0_u32.to_le_bytes()])
+}
+
+#[test]
+fn a_cell_lent_by_where_another_island_keeps_it_is_that_cell_and_goes_home_from_there()
+-> Result<(), Fault> {
+    let held = Held::new();
+    let input = lent_cell(57, &of(&3_u32));
+    let cell: &Cell<u32> = Lent::lend(&mut Input::new(&input), &held)?;
+    let at = u64::try_from(std::ptr::from_ref(cell).expose_provenance())
+        .map_err(|_| Fault::Malformed(Malformed::Cell))?;
+    let answer = act(57, 16, &[])?;
+    let (live, place) = answer.split_first().ok_or(Fault::Malformed(Malformed::Cell))?;
+    assert_eq!(*live, 1);
+    assert_eq!(place.get(..8), Some(at.to_le_bytes().as_slice()));
+    let other = Held::new();
+    let foreign: &Cell<u32> = Lent::lend(&mut Input::new(&foreign_cell(52, at)), &other)?;
+    assert!(std::ptr::eq(foreign, cell));
+    foreign.set(4);
+    drop(other);
+    // The other island's loan sends nothing home: the cell is the first's still.
+    assert!(news()?.is_empty());
+    assert_eq!(act(57, 0, &[])?, bytes(&[&[1], &of(&4_u32)]));
+    drop(held);
+    assert_eq!(news()?, bytes(&[&57_u64.to_le_bytes(), &of(&4_u32)]));
+    // Where a cell no longer is, the island says it is not lent.
+    assert_eq!(act(57, 16, &[])?, [0]);
+    Ok(())
+}
+
+#[test]
+fn a_foreign_cell_at_no_address_is_malformed() {
+    let held = Held::new();
+    assert_eq!(
+        <&Cell<u8>>::lend(&mut Input::new(&foreign_cell(61, 0)), &held).err(),
+        Some(Malformed::Cell)
+    );
+}
+
+/// Sends no cell home, in a batch, as it drops with the thread's other values.
+struct EndsWithTheThread;
+
+impl Drop for EndsWithTheThread {
+    fn drop(&mut self) {
+        crate::wire::cells::homeward::together(|| ());
+    }
+}
+
+std::thread_local! {
+    static BEFORE: EndsWithTheThread = const { EndsWithTheThread };
+    static AFTER: EndsWithTheThread = const { EndsWithTheThread };
+}
+
+#[test]
+fn a_value_a_thread_drops_as_it_ends_sends_cells_home_after_the_batch_is_gone() {
+    // Whichever order the thread drops its values in, one of these drops after the batch.
+    let ended = std::thread::spawn(|| {
+        BEFORE.with(|_| ());
+        crate::wire::cells::homeward::together(|| ());
+        AFTER.with(|_| ());
+    })
+    .join();
+    assert!(ended.is_ok());
+}

@@ -8,7 +8,7 @@ use super::super::forget::Forget;
 use super::super::held::Held;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
-use super::{Entry, Links, is_showing, link, pointers, with_links};
+use super::{Entry, Links, foreign, is_showing, link, pointers, with_links};
 
 /// What of the value follows a weak reference the program writes.
 enum Following {
@@ -17,6 +17,8 @@ enum Following {
     Value,
     /// Nothing: no strong reference was left as the program first wrote the link.
     Dropped,
+    /// The pointer, where another crate's island holds the allocation (`foreign.rs`).
+    Foreign,
 }
 
 impl Decode for Following {
@@ -25,6 +27,7 @@ impl Decode for Following {
             0 => Ok(Following::Nothing),
             1 => Ok(Following::Value),
             2 => Ok(Following::Dropped),
+            foreign::FOREIGN_WEAK => Ok(Following::Foreign),
             _ => Err(Malformed::Shared),
         }
     }
@@ -36,6 +39,7 @@ macro_rules! weak {
             use crate::__rydshift_extern_std::$module::{Weak, $pointer as Pointer};
             use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
+            use super::foreign::$module::{forgotten, read_weak};
             use super::link::$module::Link;
             use super::pointers::$module::{address, begin, found, is_read, linked, read_first};
             use super::{
@@ -75,6 +79,7 @@ macro_rules! weak {
                     let number = u64::decode(input)?;
                     let lent = bool::decode(input)?;
                     let held = match Following::decode(input)? {
+                        Following::Foreign => return read_weak(input, lent),
                         Following::Dropped => {
                             let (_, weak): (u64, u64) = Decode::decode(input)?;
                             dropped(number, weak)?
@@ -211,6 +216,10 @@ macro_rules! weak {
             impl<Value: ?Sized + Held + 'static> Forget for Weak<Value> {
                 fn forget(self) {
                     let at = address(self.as_ptr());
+                    if forgotten(at) {
+                        // Counted by the reference the other island holds for the program.
+                        return crate::__rydshift_extern_core::mem::forget(self);
+                    }
                     with_links(|links| {
                         let number = links.addresses.get(&at).copied();
                         let link = number.and_then(|number| found::<Value>(links, number));

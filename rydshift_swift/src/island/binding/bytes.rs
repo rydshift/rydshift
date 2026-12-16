@@ -79,7 +79,7 @@ impl SwiftCodegen<'_> {
             }
             if !matches!(ty, Type::Reference { mutable: true, .. }) && self.lends_to_change(ty) {
                 let places = names.fresh("places");
-                written.push(Statement::Let {
+                chunk.push(Statement::Let {
                     name: places.clone(),
                     ty: None,
                     value: Some(
@@ -96,6 +96,12 @@ impl SwiftCodegen<'_> {
                 ));
             }
             written_back.extend(lent.back);
+            chunks.push(Some(chunk));
+        }
+        for position in export.order.positions(chunks.len()) {
+            if let Some(chunk) = chunks.get_mut(position).and_then(Option::take) {
+                written.extend(chunk);
+            }
         }
         let begun = Some(island_member(IslandMember::Begin).call(Vec::new()));
         let mut body = vec![if written.is_empty() {

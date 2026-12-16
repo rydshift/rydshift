@@ -200,6 +200,29 @@ pub struct Island {
 pub struct IslandExport {
     pub name: String,
     pub convention: Convention,
+    pub order: ReadOrder,
+    /// The positions of the parameters lent to change whose changes the island sends home among
+    /// the news of its cells, once the last value the call gives that borrows them is dropped.
+    pub goes_home: Vec<u32>,
+}
+
+/// The order an export reads its parameters in, as their positions: one lent alone is read
+/// after a value lent beside it that may hold it, so that it is the one that value holds. Empty
+/// where it reads them as they are declared.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug, Default)]
+pub struct ReadOrder(pub Vec<u32>);
+
+impl ReadOrder {
+    /// The positions of `count` parameters in the order they are read.
+    pub fn positions(&self, count: usize) -> Vec<usize> {
+        if self.0.is_empty() {
+            return (0..count).collect();
+        }
+        self.0
+            .iter()
+            .filter_map(|position| usize::try_from(*position).ok())
+            .collect()
+    }
 }
 
 /// How translated code reaches an island function.

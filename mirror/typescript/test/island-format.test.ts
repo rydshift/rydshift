@@ -3,7 +3,8 @@ import { type FormatSpec, Formatter, toString } from "../src/fmt/fmt.ts";
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../src/fmt/builders.ts";
 import { fmtError, formatted, formatter } from "../src/island/format.ts";
 import { begin, send } from "../src/island/island.ts";
-import { finish, result, string, unit } from "../src/island/wire.ts";
+import { finish, result, unit } from "../src/island/wire.ts";
+import { string } from "../src/island/text-wire.ts";
 import { ok } from "../src/result/result.ts";
 import { probe } from "./island-probe.ts";
 

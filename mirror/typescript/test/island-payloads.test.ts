@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { errorCopy, payloadCopy, registerObject, registerPayload } from "../src/island/registered.ts";
-import { type Wire, text } from "../src/island/wire.ts";
+import type { Wire } from "../src/island/wire.ts";
+import { text } from "../src/island/text-wire.ts";
 import type { SortLayout } from "../src/slice/sort/layout.ts";
 
 /** A vtable an error object of the test's has: an error's three records. */

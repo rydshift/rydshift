@@ -185,7 +185,7 @@ fn declare(function: &Function, declarations: &mut Vec<Declaration>) -> Result<(
         )?),
         // What proxies stand in for crosses in bytes.
         Reached::Proxies { export, .. } => {
-            declarations.push(declaration("void", export, "void"));
+            declarations.push(declaration("void", &export.name, "void"));
         }
         Reached::Instances(instances) => {
             for instance in &instances.each {
@@ -315,7 +315,7 @@ fn c_type(scalar: Scalar) -> Result<&'static str, String> {
 
 #[cfg(test)]
 mod tests {
-    use rydshift_ir::island::home::{Convention, IslandExport};
+    use rydshift_ir::island::home::{Convention, IslandExport, ReadOrder};
     use rydshift_ir::island::shim::entry_exports;
     use rydshift_ir::types::{IntType, Ty, Type};
 
@@ -342,6 +342,8 @@ mod tests {
         IslandExport {
             name: name.to_owned(),
             convention: Convention::Direct,
+            order: ReadOrder::default(),
+            goes_home: Vec::new(),
         }
     }
 
@@ -397,6 +399,8 @@ mod tests {
         let export = IslandExport {
             name: "rydshift:bin:tool:island:0".to_owned(),
             convention: Convention::Bytes,
+            order: ReadOrder::default(),
+            goes_home: Vec::new(),
         };
         let text = [Type::Str];
         assert_eq!(

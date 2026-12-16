@@ -216,8 +216,10 @@ class LinkedSubject<Subject> {
         return written != nil
     }
 
-    /// Whether the value is in an island of other than `cells`: a cell is in one at a time.
-    fileprivate func usable(_ cells: IslandCells) -> Swift.Bool {
+    /// Whether the value is in an island of other than `cells`: a cell is in one at a time. One
+    /// another thread lent stays its own while it is lent, and one another crate's island has is
+    /// lent where it is before this is asked (`IslandForeignCells.swift`).
+    func usable(_ cells: IslandCells) -> Swift.Bool {
         if self.cells === cells { return true }
         guard homing.locked({ live }) else { return false }
         if shared, self.cells.entries.key.description == cells.entries.key.description { return true }
@@ -406,24 +408,6 @@ extension IslandCodecs {
         link()
     }
 
-    /// Writes what a `RefCell` lent holds: the value where no borrow prevents it, as it is while
-    /// one is read.
-    private static func lent<Subject>(
-        _ writer: inout IslandWriter, _ cell: RefCell<Subject>, _ value: IslandCodec<Subject>
-    ) {
-        writer.number(Int32(clamping: cell.borrows))
-        if cell.borrows < 0 { return }
-        if cell.borrows == 0 {
-            return writer.moving { (writer: inout IslandWriter) in
-                value.encode(cell.value, &writer)
-            }
-        }
-        let lending = writer.lending
-        writer.lending = max(lending, 1)
-        value.encode(cell.value, &writer)
-        writer.lending = lending
-    }
-
     /// Whether a cell being written moves with what holds it.
     static func isMoving(_ writer: IslandWriter) -> Swift.Bool {
         writer.lending == 0 && writer.sharing == nil && !writer.handing
@@ -440,6 +424,7 @@ extension IslandCodecs {
                     return movingValue.encode(held.value, &writer)
                 }
                 let cells = IslandCells.of(entries)
+                if lentElsewhere(&writer, held.linked, cells) { return }
                 let linked = held.linked.flatMap { $0.usable(cells) ? $0 : nil }
                     ?? LinkedCell(cells, cells.number(), value, held)
                 share(&writer, linked, linked, held, linked.link) {
@@ -476,6 +461,7 @@ extension IslandCodecs {
                     return movingValue.encode(held.value, &writer)
                 }
                 let cells = IslandCells.of(entries)
+                if lentElsewhere(&writer, held.linked, cells) { return }
                 let linked = held.linked.flatMap { $0.usable(cells) ? $0 : nil }
                     ?? LinkedRefCell(cells, cells.number(), value, held)
                 if !writer.handing { linked.within = writer.sharing }

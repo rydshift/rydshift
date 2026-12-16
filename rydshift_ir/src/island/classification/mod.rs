@@ -20,6 +20,7 @@ pub mod shape;
 use crossing::Crossing;
 use handles::HandleType;
 use homes::Home;
+use crate::island::home::ReadOrder;
 use records::{Record, RecordKey};
 use refusals::{CannotCross, Why};
 
@@ -227,8 +228,9 @@ pub struct Instantiated {
 pub struct Candidate {
     /// The name each parameter was given.
     pub names: Vec<String>,
-    /// How what it takes and gives crosses.
+    /// How what it takes and gives crosses, and the order it reads its parameters in.
     pub crossing: Crossing,
+    pub order: ReadOrder,
     pub home: Home,
     /// A type in what it takes and gives that is as wide as a pointer, as Rust names it.
     pub pointer_sized: Option<String>,
