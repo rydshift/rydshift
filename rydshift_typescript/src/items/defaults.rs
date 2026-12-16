@@ -21,8 +21,7 @@ use super::super::runtime::methods::{StrMethod, TupleMethod};
 use super::super::runtime::records::RefRecordMethod;
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use super::super::types::is_bigint;
-use super::super::{TsCodegen, index_number};
-use super::copies::{ResultVariantCopy, bound_part};
+use super::super::TsCodegen;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn copy_value(

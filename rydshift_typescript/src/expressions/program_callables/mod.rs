@@ -9,7 +9,8 @@ use oxc_span::SPAN;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 pub(in crate::expressions) mod borrows;

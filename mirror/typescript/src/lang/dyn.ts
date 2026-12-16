@@ -35,6 +35,7 @@ export function layout(value: Dyn<unknown>): SortLayout {
  * object, which carries the layout of what it was made of.
  */
 export function layoutOfValue(layout: SortLayout, value: unknown): SortLayout {
+  if (layout.measure !== undefined) return { ...layout, ...layout.measure(value) };
   const unsized = layout.size === 0 || layout.size === 0n;
   if (!unsized || typeof value !== "object" || value === null) return layout;
   if (!("vtable" in value) || !("data" in value) || !("layout" in value)) return layout;

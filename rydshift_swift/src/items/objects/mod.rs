@@ -408,9 +408,6 @@ pub(crate) fn object_behind(ty: &Type) -> Option<&TraitObject> {
 pub(crate) fn keeps_layout(object: &TraitObject) -> bool {
     match object.trait_id {
         TraitId::User(_) => true,
-        // The runtime's future keeps none.
-        TraitId::Std(std_trait) => {
-            Standard::of(std_trait).is_some_and(|standard| standard != Standard::Future)
-        }
+        TraitId::Std(std_trait) => Standard::of(std_trait).is_some(),
     }
 }

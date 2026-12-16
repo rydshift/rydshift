@@ -190,7 +190,15 @@ each type's last field (a `StdField` where a standard type holds it: `CellValue`
 `LayoutFunction::Enclosing` per type around it, outermost last, each handed the offset rustc gives
 the type's last field, its alignment without the tail and the alignment its `repr(packed)` caps the
 tail at. The runtimes lay the tail as Rust's `size_of_val` does (`enclosingLayout`,
-`RustLayout.enclosing`).
+`RustLayout.enclosing`). A `Path`, an `OsStr` and a `CStr` are measured as bytes, their length.
+Generic code handed the layout of such a type, unsized, cannot walk it, so the `TypeLayout` of
+an unsized type carries its `UnsizedMeasure` (`layout/measure.rs`): the same steps to the tail,
+by field, tuple position or `StdField`, the same prefixes, and what the tail is (an object, a
+slice of elements of a layout, text or bytes). TypeScript writes it as the layout's `measure`,
+`Layouts.measuring`, which `layoutOfValue` reads; Swift as the layout enum's `measured`, which
+`RustLayout.ofValue` calls and which walks the value with `Mirror`. Swift's runtime future is a
+`dyn Future` as it is, and the coercion lays it out (`Future.laid`) with the layout of what it was
+made of.
 The standard conversion errors are distinct IR types, including `TryFromCharError` for a checked
 conversion from `char` to an integer and `CharTryFromError` for one from `u32` to `char`.
 `MaybeUninit::new`, `Box::new_uninit` and `Box::write` are explicit standard items. Back ends

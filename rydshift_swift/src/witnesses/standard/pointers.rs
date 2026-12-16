@@ -24,6 +24,7 @@ impl SwiftCodegen<'_> {
         &self,
         witnessed: Witnessed,
         ty: &Type,
+        proof: &Proof,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
         match ty {

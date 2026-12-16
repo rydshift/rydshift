@@ -28,6 +28,7 @@ public protocol SortLayoutKind {
 public protocol TypeLayoutKind: SortLayoutKind, TypeName, TypeIdentity {
     static var dropFree: Swift.Bool { get }
     static var discriminant: DiscriminantLayout { get }
+    static func measured(_ value: Any) -> RustLayout?
 }
 
 extension TypeLayoutKind {

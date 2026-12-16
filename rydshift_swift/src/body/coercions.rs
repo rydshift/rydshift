@@ -131,8 +131,13 @@ impl<'ir> Lowering<'ir, '_> {
             CoercionKind::TraitObject {
                 trait_id: TraitId::Std(StdTrait::Future),
                 proof,
+                layout,
                 ..
-            } => self.future_object(operand, proof, ty, span, out),
+            } => {
+                let made = self.module.handed_layout_kind(*layout, span)?;
+                let made = SwiftExpression::TypeName(made).member("rust");
+                self.future_object(operand, proof, &made, ty, span, out)
+            }
             CoercionKind::TraitObject {
                 trait_id:
                     TraitId::Std(
@@ -289,6 +294,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         operand: &'ir Expression,
         proof: &Proof,
+        made: &SwiftExpression,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -301,7 +307,8 @@ impl<'ir> Lowering<'ir, '_> {
         let value = self.value(operand, out)?;
         if pointer_of(&operand.ty, ty).is_none() {
             let types = (&operand.ty, ty);
-            return self.unsized_pointer(value, types, &Unsizing::Future(proof), span, out);
+            let unsizing = Unsizing::Future(proof, made);
+            return self.unsized_pointer(value, types, &unsizing, span, out);
         }
         if let Some(Type::Reference {
             mutable: true,
@@ -314,7 +321,9 @@ impl<'ir> Lowering<'ir, '_> {
                 std::slice::from_ref(proof),
                 PolledBy::Lent,
                 span,
-            )?;
+            )?
+            .member("laid")
+            .call(vec![made.clone()]);
             let target = if let Type::Std(StdType::Pin, arguments) = ty {
                 arguments.first()
             } else {
@@ -341,7 +350,9 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(
                 SwiftExpression::TypeName(self.ty(ty, span)?)
                     .member("observing")
-                    .call(vec![value]),
+                    .call(vec![value])
+                    .member("laid")
+                    .call(vec![made.clone()]),
             );
         }
         let Some(Type::Std(StdType::Box, held)) = unpinned else {
@@ -356,15 +367,18 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         if runtime_future_output(future).is_some() {
-            return Some(value);
+            return Some(value.member("laid").call(vec![made.clone()]));
         }
-        let polled = self.future_argument(
-            value.member("value"),
-            future,
-            std::slice::from_ref(proof),
-            PolledBy::Boxed,
-            span,
-        )?;
+        let polled = self
+            .future_argument(
+                value.member("value"),
+                future,
+                std::slice::from_ref(proof),
+                PolledBy::Boxed,
+                span,
+            )?
+            .member("laid")
+            .call(vec![made.clone()]);
         Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![polled]))
     }
 }

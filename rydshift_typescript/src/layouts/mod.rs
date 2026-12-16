@@ -19,6 +19,7 @@ use super::runtime::types::RuntimeType;
 use super::runtime::vec::SortLayoutField;
 
 mod composed;
+mod measure;
 mod required;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -135,6 +136,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.discriminant_reader(layout, span),
             ),
         ]);
+        if let Some(measure) = &layout.measure {
+            fields.push((
+                SortLayoutField::Measure.key(),
+                self.unsized_measure(measure, span)?,
+            ));
+        }
         Some(js.object(fields))
     }
 

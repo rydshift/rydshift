@@ -241,7 +241,7 @@ impl SwiftCodegen<'_> {
             .into_iter()
             .enumerate()
             .map(|(index, known)| {
-                layout_enum(
+                let mut declaration = layout_enum(
                     known_name(index),
                     Vec::new(),
                     LayoutMembers {
@@ -253,7 +253,15 @@ impl SwiftCodegen<'_> {
                         identity: IdentityMember::Known(known.identity),
                         discriminant: discriminant_layout(&known.discriminant),
                     },
-                )
+                );
+                // An unsized type's is measured of the value, which holds the rest of it.
+                if let (Some(measure), Declaration::Witness { members, .. }) =
+                    (&known.measure, &mut declaration)
+                    && let Some(measured) = self.measured_member(measure)
+                {
+                    members.push(measured);
+                }
+                declaration
             });
         let composed = self
             .composed_layouts

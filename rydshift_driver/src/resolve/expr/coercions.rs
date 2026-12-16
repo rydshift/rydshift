@@ -1,11 +1,12 @@
 //! Coercions to trait objects.
 
 use crate::resolve::layouts::DemandKind;
-use rustc_middle::ty::{self, TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_middle::ty::{self, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt};
 use rustc_span::Span;
 use rustc_span::sym;
 use rustc_type_ir::Interner;
-use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
+use rydshift_ir::call::TypeIdentity;
+use rydshift_ir::coercion::{CallableVtable, CoercionKind, ObjectCopy};
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;

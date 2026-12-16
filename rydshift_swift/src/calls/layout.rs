@@ -61,14 +61,16 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let site = call.layouts?;
                 let kind = self.module.handed_layout_kind(site, span)?;
-                let layout = SwiftExpression::TypeName(kind).member("rust");
-                // A value of a type generic code takes may be a trait object, unsized, whose
-                // layout is that of what it was made of.
+                // A value of a type generic code takes may be a trait object, or end in an
+                // unsized part, whose layout is measured of the value.
                 if let Some(Type::Parameter(_) | Type::Projection { .. }) = referred {
                     let value = self.one(arguments, span, out)?;
-                    let layout = rust_layout().member("ofValue").call(vec![value, layout]);
+                    let layout = rust_layout()
+                        .member("ofValue")
+                        .call(vec![value, SwiftExpression::Metatype(kind)]);
                     return Some(measured(function, layout));
                 }
+                let layout = SwiftExpression::TypeName(kind).member("rust");
                 // A slice's or text's size is its length times its element's, whose layout the
                 // site hands.
                 if let Some(length) = self.unsized_length(arguments, span, out)? {

@@ -276,6 +276,7 @@ pub enum SortLayoutField {
     Pack,
     Repr,
     HidesNiche,
+    Measure,
 }
 
 impl SortLayoutField {
@@ -302,6 +303,7 @@ impl SortLayoutField {
             Self::Pack => "pack",
             Self::Repr => "repr",
             Self::HidesNiche => "hidesNiche",
+            Self::Measure => "measure",
         }
     }
 

@@ -65,6 +65,8 @@ open class Future<Output> {
     private let afterCompletion: Ended?
     private let afterPanic: Ended?
     private var stage = Stage.unstarted
+    /// The layout of the future a `dyn Future` was made of, given where the program unsizes it.
+    var unsizedLayout: RustLayout?
 
     init(
         _ body: @escaping (Resumption) throws(Panic) -> Poll<Output>,

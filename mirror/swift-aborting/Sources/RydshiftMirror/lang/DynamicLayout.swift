@@ -5,6 +5,9 @@
 /// A trait object, which carries the layout of the value it was made of.
 public protocol DynamicLayout {
     func rustLayout() -> RustLayout
+    /// The layout of the value the object was made of, where it was made of one: a value that is
+    /// an object only where a program unsizes it has none until then.
+    var madeLayout: RustLayout? { get }
     /// Where the value the object was made of lies, which a pointer to the object has as its
     /// address: absent where it was made of no place a pointer is made of.
     var placeAddress: PlaceAddress? { get }
@@ -14,6 +17,8 @@ public protocol DynamicLayout {
 }
 
 extension DynamicLayout {
+    public var madeLayout: RustLayout? { rustLayout() }
+
     public var placeAddress: PlaceAddress? { nil }
 
     public var rustVtable: Swift.UInt { Swift.UInt(bitPattern: ObjectIdentifier(type(of: self))) }
@@ -24,8 +29,8 @@ extension RustLayout {
     /// the type is a trait object's, unsized and so of no size of its own, and the value is the
     /// object.
     public static func ofValue<Value>(_ value: Value, _ layout: RustLayout) -> RustLayout {
-        if layout.size == 0, let object = value as? any DynamicLayout {
-            return object.rustLayout()
+        if layout.size == 0, let object = value as? any DynamicLayout, let made = object.madeLayout {
+            return made
         }
         return layout
     }

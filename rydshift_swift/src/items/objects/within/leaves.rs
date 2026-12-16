@@ -31,7 +31,11 @@ impl Lowering<'_, '_> {
                 owned,
             } => self.object_of_place(&reached, implementation, *owned, span, out),
             Unsizing::Iterator(proofs) => self.placed_iterator(&reached, proofs, span),
-            Unsizing::Future(proof) => self.placed_future(reached, proof, span),
+            Unsizing::Future(proof, made) => Some(
+                self.placed_future(reached, proof, span)?
+                    .member("laid")
+                    .call(vec![(*made).clone()]),
+            ),
             Unsizing::Function(trait_id) => {
                 self.placed_function(reached.read, &reached.source, *trait_id, span, out)
             }

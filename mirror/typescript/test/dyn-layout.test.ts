@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { layoutOfValue } from "../src/lang/dyn.ts";
+import { layout as objectLayout, layoutOfValue } from "../src/lang/dyn.ts";
 import type { SortLayout } from "../src/slice/sort/layout.ts";
 
 const layout = (size: number, align: number, name: string): SortLayout => ({

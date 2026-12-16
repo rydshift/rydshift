@@ -16,6 +16,8 @@ export interface SortLayout extends RustLayout {
   readonly name: string;
   readonly identity: string | null;
   readonly discriminant?: DiscriminantReader;
+  /** The layout of a value of the type, unsized, which lies partly in what the value holds. */
+  readonly measure?: (value: unknown) => RustLayout;
 }
 
 /** `SMALL_SORT_GENERAL_SCRATCH_LEN`: what the general small sort needs beside the slice. */

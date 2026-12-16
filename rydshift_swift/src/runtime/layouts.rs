@@ -15,6 +15,9 @@ pub(crate) enum LayoutName {
     TabledLayouts,
     TabledLayout,
     UnreadLayout,
+    LayoutError,
+    UnsizedTail,
+    MeasureStep,
 }
 
 impl LayoutName {
@@ -31,6 +34,9 @@ impl LayoutName {
             Self::TabledLayouts => "TabledLayouts",
             Self::TabledLayout => "TabledLayout",
             Self::UnreadLayout => "UnreadLayout",
+            Self::LayoutError => "LayoutError",
+            Self::UnsizedTail => "UnsizedTail",
+            Self::MeasureStep => "MeasureStep",
         }
     }
 }

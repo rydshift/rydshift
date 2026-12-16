@@ -452,14 +452,8 @@ impl SwiftCodegen<'_> {
         Some(Declaration::Function(SwiftFunction {
             name: DROP.to_owned(),
             is_static: true,
-            generics: Vec::new(),
-            params: vec![Param {
-                escaping: true,
-                label: None,
-                name: "value".to_owned(),
-                ty: SwiftType::Conforming,
-                inout: false,
-            }],
+            generics,
+            params,
             throws: Some(panics()),
             output: SwiftType::unit(),
             requirements: Vec::new(),
