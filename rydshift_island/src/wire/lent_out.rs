@@ -3,7 +3,8 @@
 //! the value is the program's while the call runs, and the place is given what the program left
 //! there as the call ends, whether it returned or panicked.
 
-use crate::__rydshift_extern_std::ptr;
+use crate::__rydshift_extern_std::convert::TryFrom;
+use crate::__rydshift_extern_std::io::IoSliceMut;
 use crate::__rydshift_extern_std::{boxed::Box, io::Write, vec::Vec};
 
 use super::island_values::{self, Table};

@@ -2,6 +2,7 @@
 
 use rustc_middle::ty::{IsRigid, Ty, TyKind, TypingEnv, Unnormalized};
 use rydshift_ir::island::classification::crossing::{Given, GivenPart};
+use rydshift_ir::island::classification::handles::InstanceRecord;
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::island::classification::shape::Shape;
@@ -29,6 +30,32 @@ impl<'tcx> Crosser<'_, 'tcx> {
             walked.handles.insert(symbol);
         }
         kept
+    }
+
+    /// Where a value of `ty`, whose values stay in an island, records its instance as the island
+    /// gives it. A value of an instance with drop glue of a type `Copy` at others is refused:
+    /// the program frees every value of the type when nothing reaches it.
+    pub(super) fn instance_record(&self, ty: Ty<'tcx>) -> Result<InstanceRecord, Refused> {
+        let TyKind::Adt(adt, _) = ty.kind() else {
+            return Ok(InstanceRecord::Unrecorded);
+        };
+        let Some(Ok(handle)) = self
+            .resolver
+            .symbol_of(adt.did())
+            .and_then(|symbol| self.handles.get(&symbol))
+        else {
+            return Ok(InstanceRecord::Unrecorded);
+        };
+        let tcx = self.tcx();
+        let typing = TypingEnv::fully_monomorphized();
+        if handle.instances != InstanceRecord::Unrecorded
+            && handle.copied
+            && !tcx.type_is_copy_modulo_regions(typing, ty)
+            && ty.needs_drop(tcx, typing)
+        {
+            return Err(Refused::of(ty, Some(Why::DroppedUncopied)));
+        }
+        Ok(handle.instances.clone())
     }
 
     /// Whether `ty` is a type whose values stay in an island and that is `Copy`.
@@ -209,12 +236,13 @@ impl<'tcx> Direction<'tcx> for Giving {
         walked: &mut Walked,
     ) -> Result<Option<Given>, Refused> {
         if crosser.handle(ty, walked) {
+            let record = crosser.instance_record(ty)?;
             // In a struct or an enum it is written by that one's codec, through its own.
             if matches!(crosser.behind, Behind::Moved | Behind::Shown) {
                 crosser.value(ty, walked, Ways::Given)?;
                 return Ok(Some(Shape::Part(GivenPart::Held)));
             }
-            return Ok(Some(Given::HANDLE));
+            return Ok(Some(Shape::Part(GivenPart::Handle(record))));
         }
         if let TyKind::Ref(_, borrowed, mutability) = ty.kind() {
             return if mutability.is_mut() {

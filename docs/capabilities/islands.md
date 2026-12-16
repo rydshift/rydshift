@@ -26,6 +26,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_files` | held | held | not held | not held |
 | `fixtures_islands::island_floats` | held | held | not held | not held |
 | `fixtures_islands::island_forced` | held | held | not held | not held |
+| `fixtures_islands::island_generic_handles` | held | held | not held | not held |
 | `fixtures_islands::island_generics` | held | held | not held | not held |
 | `fixtures_islands::island_given_handles` | held | held | not held | not held |
 | `fixtures_islands::island_handles` | held | held | not held | not held |
@@ -94,6 +95,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_environment` | held | held | not held | not held |
 | `testground_islands::crossed_errors` | held | held | not held | not held |
 | `testground_islands::crossed_failures` | held | held | not held | not held |
+| `testground_islands::crossed_generic_handles` | held | held | not held | not held |
 | `testground_islands::crossed_generics` | held | held | not held | not held |
 | `testground_islands::crossed_given_handles` | held | held | not held | not held |
 | `testground_islands::crossed_hashed` | held | held | not held | not held |

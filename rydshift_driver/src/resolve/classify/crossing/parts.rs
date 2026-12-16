@@ -51,14 +51,16 @@ impl<'tcx> Direction<'tcx> for Taking {
         ty: Ty<'tcx>,
         walked: &mut Walked,
     ) -> Result<Option<Taken>, Refused> {
-        Ok(crosser.handle(ty, walked).then(|| {
-            // A value of a `Copy` type is copied out, as the program still holds its own.
-            Shape::Part(if crosser.copied(ty) {
-                TakenPart::Copied
-            } else {
-                TakenPart::Moved
-            })
-        }))
+        if !crosser.handle(ty, walked) {
+            return Ok(None);
+        }
+        let record = crosser.instance_record(ty)?;
+        // A value of a `Copy` type is copied out, as the program still holds its own.
+        Ok(Some(Shape::Part(if crosser.copied(ty) {
+            TakenPart::Copied(record)
+        } else {
+            TakenPart::Moved(record)
+        })))
     }
 
     fn bytes(

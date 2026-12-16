@@ -77,6 +77,7 @@ pub(in crate::resolve) fn instances(
 /// `ty`, of a function's own parameters, at `arguments`, those of an instance rustc made of it.
 fn at_instance<'tcx>(
     resolver: &Resolver<'tcx>,
+    def: LocalDefId,
     ty: Ty<'tcx>,
     arguments: GenericArgsRef<'tcx>,
 ) -> Ty<'tcx> {

@@ -185,12 +185,18 @@ when it ends in a panic, parameter by parameter and in each the last read first,
 was read after what it borrows (`Held::give_back`). The host reads each into the place that was lent
 before the panic goes on (`Island.sendChanging`, `island/changing.ts`, `IslandChanging.swift`). What is
 lent to change for `'static` does not cross (`Why::Static`): the function may keep it past the call,
-and the program would not see what it changes then. A struct, an enum or a union with a need of its own keeps its
-values in the island when it is generic over no type or constant (a lifetime is no matter), or
-over types only, each with a default, that no field holds a value of and no destructor of its own
-reads, as clap's `Error<F>` names its formatter by a marker alone (`holds_values`), and declared
-in a module. Such a type's values are laid out and dropped alike whatever it is generic over, so
-its exports name it at its defaults, and a copy of one inside what is lent is read at any of them.
+and the program would not see what it changes then. A struct, an enum or a union with a need of its own, declared in
+a module, keeps its values in the island. One generic over no type or constant (a lifetime is no
+matter), or over types only, each with a default, that no field holds a value of and no destructor
+of its own reads, as clap's `Error<F>` names its formatter by a marker alone, lays out and drops
+its values alike whatever it is generic over (`instances_alike`), so its exports name it at its
+defaults, and a copy of one inside what is lent is read at any of them. A value of any other
+records, as the island gives it, how its instance drops and copies it (`handle::give_instanced`),
+in the wire of the crate that declares the type (`InstanceRecord`), and the type's one drop
+export and one copy export go through that record. Where such a type is `Copy` at some instance it
+has a copy export, and the program frees each of its values when nothing reaches it, so a value
+of an instance with drop glue that is not `Copy` would be dropped late: it does not cross
+(`Why::DroppedUncopied`).
 The generated code holds each by a handle (`Representation::Opaque`,
 `Island.handle`), and the island drops it through a drop export when the generated code lets go
 of it (`Island.release`), running its destructor there. A value of a `Copy` type is copied in the

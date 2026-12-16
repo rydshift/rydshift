@@ -37,11 +37,14 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::uninit_slots` | held | held | not held | not held |
 | `fixtures::unread_requirements` | held | held | not held | not held |
 | `fixtures::unsafe_cells` | held | held | not held | not held |
+| `fixtures::unsized_measures` | held | held | not held | not held |
 | `fixtures::usize_limits` | held | held | not held | not held |
 | `testground::borrows_disjoint` | held | held | not held | not held |
 | `testground::deep_bits` | held | held | not held | not held |
 | `testground::layout_generics` | held | held | not held | not held |
 | `testground::layouts` | held | held | not held | not held |
+| `testground::layouts_framed` | held | held | not held | not held |
+| `testground::measures_unsized` | held | held | not held | not held |
 | `testground::object_layouts` | held | held | not held | not held |
 | `testground::places_replaced` | held | held | not held | not held |
 | `testground::pointers` | held | held | not held | not held |

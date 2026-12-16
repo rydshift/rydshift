@@ -4,6 +4,7 @@
 use super::super::codecs_module;
 use super::record;
 use crate::adt::Pointer;
+use crate::island::classification::handles::Instances;
 use crate::island::classification::records::{
     Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
@@ -112,6 +113,7 @@ fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_crosses_at_any_o
         lifetimes: 0,
         value: KeptValue::Changing,
         pointer: Pointer::Thin,
+        instances: Instances::Alike,
     };
     let written = codecs_module(&[&failure]);
     for expected in [

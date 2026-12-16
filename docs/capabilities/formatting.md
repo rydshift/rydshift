@@ -21,6 +21,7 @@
 | `fixtures::radix_formatting` | held | held | not held | not held |
 | `fixtures::slice_writer` | held | held | not held | not held |
 | `fixtures::std_format_objects` | held | held | not held | not held |
+| `fixtures::std_small_values` | held | held | not held | not held |
 | `fixtures::wide_derives` | held | held | not held | not held |
 | `fixtures::writer_limits` | held | held | not held | not held |
 | `testground::addresses_of_owners` | held | held | not held | not held |
@@ -29,4 +30,5 @@
 | `testground::formatter_output` | held | held | not held | not held |
 | `testground::lent_writers` | held | held | not held | not held |
 | `testground::runs_debugged` | held | held | not held | not held |
+| `testground::small_std_values` | held | held | not held | not held |
 | `testground::writers` | held | held | not held | not held |

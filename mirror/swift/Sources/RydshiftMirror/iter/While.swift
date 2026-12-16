@@ -112,7 +112,7 @@ public final class SkipWhileIter<Item>: Iter<Item> {
     override func nextImpl() throws(Panic) -> Item? {
         let predicate = sited(self.predicate, located, at: StdLocations.current.iterators.skipWhileNextCalled)
         // As Rust's: the source's `find` of the first item not skipped.
-        try source.find({ (item: Item) throws(Panic) in
+        return try source.find({ (item: Item) throws(Panic) in
             if skipped { return true }
             if try predicate(item) { return false }
             skipped = true

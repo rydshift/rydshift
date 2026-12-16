@@ -129,6 +129,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::AssertMatch
                             | StdConstructor::RangeFull
                             | StdConstructor::FpCategory(_)
+                            | StdConstructor::IntErrorKind(_)
                             | StdConstructor::Delimiter(_)
                             | StdConstructor::Spacing(_)),
                         ) => Pattern::StdAdt {
@@ -210,6 +211,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                             | StdConstructor::MulticastScope(_)
                             | StdConstructor::IoErrorKind(_)
                             | StdConstructor::FpCategory(_)
+                            | StdConstructor::IntErrorKind(_)
                             | StdConstructor::Delimiter(_)
                             | StdConstructor::Spacing(_),
                         )

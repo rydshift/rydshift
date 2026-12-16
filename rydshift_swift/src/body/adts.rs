@@ -4,7 +4,8 @@
 mod fields;
 mod path_patterns;
 pub(super) mod process_output;
-pub(super) mod standard;
+pub(crate) mod standard;
+mod standard_patterns;
 mod standard_names;
 
 use std::borrow::Cow;

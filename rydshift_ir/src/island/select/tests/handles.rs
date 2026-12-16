@@ -6,7 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
 use crate::adt::{Opaque, Pointer};
 use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
-use crate::island::classification::handles::{HandleHosting, HandleType};
+use crate::island::classification::handles::{
+    HandleHosting, HandleType, InstanceRecord, Instances,
+};
 use crate::island::classification::refusals::{CannotCross, Uncrossed, Why};
 use crate::island::classification::{Candidate, Classification, Owner, Reach};
 use crate::island::manifest::Position;
@@ -58,6 +60,7 @@ fn buffers() -> Classification {
                 exposed: false,
                 copied: false,
                 pointer: Pointer::Thin,
+                instances: InstanceRecord::Unrecorded,
             }),
         )]),
         representations: BTreeMap::from([(
@@ -94,6 +97,7 @@ fn what_reaches_the_representation_of_a_kept_type_is_set_aside_with_it() {
                 drop: Some("rydshift:lib:fixture:drop:2".to_owned()),
                 copy: None,
                 pointer: Pointer::Thin,
+                instances: Instances::Alike,
             }
         )])
     );
@@ -155,6 +159,7 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
                 exposed: true,
                 copied: false,
                 pointer: Pointer::Thin,
+                instances: InstanceRecord::Unrecorded,
             }),
         )]),
         session: analysed(),
@@ -172,6 +177,7 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
                 drop: Some(release),
                 copy: None,
                 pointer: Pointer::Thin,
+                instances: Instances::Alike,
             }
         )])
     );
@@ -199,6 +205,7 @@ fn a_kept_type_no_island_gives_a_value_of_has_nothing_to_drop() {
                 drop: None,
                 copy: None,
                 pointer: Pointer::Thin,
+                instances: Instances::Alike,
             }
         )])
     );
@@ -436,6 +443,7 @@ fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
             exposed: true,
             copied: false,
             pointer: Pointer::Thin,
+            instances: InstanceRecord::Unrecorded,
         }),
     )]);
     let selection = select(&seeded, &enabled(), &symbols());
@@ -443,7 +451,7 @@ fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
     assert!(selection.set_aside.contains(&symbol_id(2)));
     assert!(selection.opaque.contains_key(&symbol_id(2)));
     // One that cannot be held by a handle is not seeded again, and keeps its values translated.
-    seeded.handles = BTreeMap::from([(symbol_id(2), Err(Why::Generic))]);
+    seeded.handles = BTreeMap::from([(symbol_id(2), Err(Why::Local))]);
     let selection = select(&seeded, &enabled(), &symbols());
     assert!(selection.seeds.is_empty());
     assert!(!selection.set_aside.contains(&symbol_id(2)));

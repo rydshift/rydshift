@@ -170,8 +170,17 @@ pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: boo
 /// the value where it is kept, let go of without its destructor where it is lent; read of what the
 /// host gives up, it is moved out of there. One generic over types no field reads crosses at any
 /// of them.
-pub(super) fn kept_codec(record: &Record, lifetimes: usize, value: KeptValue) -> String {
+pub(super) fn kept_codec(
+    record: &Record,
+    lifetimes: usize,
+    value: KeptValue,
+    instances: Instances,
+) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
+    let give = match instances {
+        Instances::Alike => "give",
+        Instances::Each => "give_instanced",
+    };
     let (declared, kept, required) = if record.parameters.is_empty() {
         // A lifetime is elided, not left out: a crate may deny paths that hide one.
         let kept = if lifetimes == 0 {
@@ -192,7 +201,7 @@ pub(super) fn kept_codec(record: &Record, lifetimes: usize, value: KeptValue) ->
     let (encoded, read) = match value {
         KeptValue::Copy => (
             format!(
-                "{wire}::handle::give(unsafe {{ crate::__rydshift_extern_core::ptr::read(self) }})"
+                "{wire}::handle::{give}(unsafe {{ crate::__rydshift_extern_core::ptr::read(self) }})"
             ),
             format!("unsafe {{ {wire}::handle::copied(address) }}"),
         ),
@@ -226,6 +235,6 @@ pub(super) fn kept_codec(record: &Record, lifetimes: usize, value: KeptValue) ->
         true,
     );
     format!(
-        "{lending} impl{declared} {wire}::Encode for {kept}{required} {{ fn encode(&self, {written} {{ {wire}::Encode::encode(&{encoded}, output) }} }} impl{declared} {wire}::Give for {kept}{required} {{ fn give(self, {written} {{ {wire}::Encode::encode(&{wire}::handle::give(self), output) }} }} impl{declared} {wire}::Decode for {kept}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok({read}) }}{kept_where} }} impl{declared} {wire}::Forget for {kept}{required} {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }}{walked} }} "
+        "{lending} impl{declared} {wire}::Encode for {kept}{required} {{ fn encode(&self, {written} {{ {wire}::Encode::encode(&{encoded}, output) }} }} impl{declared} {wire}::Give for {kept}{required} {{ fn give(self, {written} {{ {wire}::Encode::encode(&{wire}::handle::{give}(self), output) }} }} impl{declared} {wire}::Decode for {kept}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok({read}) }}{kept_where} }} impl{declared} {wire}::Forget for {kept}{required} {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }}{walked} }} "
     )
 }

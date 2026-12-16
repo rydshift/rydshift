@@ -23,6 +23,7 @@
 use crate::__rydshift_extern_core::{any::TypeId, marker::PhantomData, mem, ptr};
 use crate::__rydshift_extern_std::cell::{Cell, RefCell};
 use crate::__rydshift_extern_std::collections::BTreeMap;
+use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
 use crate::__rydshift_extern_std::{thread_local, vec::Vec};
 
 use super::handle::{self, Address, Placed};

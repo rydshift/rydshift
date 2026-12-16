@@ -1,6 +1,7 @@
 //! What an export writes of what an island function gave back, as its crossing says.
 
 use super::super::classification::crossing::{Given, GivenPart};
+use super::super::classification::handles::InstanceRecord;
 use super::super::classification::shape::Shape;
 use super::WIRE_MODULE;
 
@@ -48,7 +49,13 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
     match given {
         Shape::Part(GivenPart::Encoded | GivenPart::Held) => given_value(value),
         Shape::Part(GivenPart::ShownError) => encode(&format!("{wire}::error::show({value})")),
-        Shape::Part(GivenPart::Handle) => encode(&format!("{wire}::handle::give({value})")),
+        Shape::Part(GivenPart::Handle(InstanceRecord::Unrecorded)) => {
+            encode(&format!("{wire}::handle::give({value})"))
+        }
+        Shape::Part(GivenPart::Handle(InstanceRecord::Wire(host))) => encode(&format!(
+            "{}::handle::give_instanced({value})",
+            recording_wire(host.as_deref())
+        )),
         Shape::Part(GivenPart::Shown) => encode(&format!("{wire}::handle::show({value})")),
         Shape::Part(GivenPart::ShownElements) => {
             encode(&format!("{wire}::handle::show_elements({value})"))
@@ -126,8 +133,14 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
         }
         // A boxed value the island keeps stays in its box, which may hold what only a pointer
         // knows the size of.
-        Shape::Box(inner) if **inner == Given::HANDLE => {
-            encode(&format!("{wire}::handle::give_boxed({value})"))
+        Shape::Box(inner) if let Shape::Part(GivenPart::Handle(record)) = &**inner => {
+            encode(&match record {
+                InstanceRecord::Unrecorded => format!("{wire}::handle::give_boxed({value})"),
+                InstanceRecord::Wire(host) => format!(
+                    "{}::handle::give_boxed_instanced({value})",
+                    recording_wire(host.as_deref())
+                ),
+            })
         }
         Shape::Box(inner) => format!(
             "{{ let given{depth} = *{value}; {}}} ",
@@ -150,4 +163,10 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
         // The program takes back the value the proxy holds by its entry.
         Shape::Part(GivenPart::Proxy { .. }) => encode(&format!("{value}.0.given_entry()")),
     }
+}
+
+/// The wire a value records its instance in: that of the crate `host` that declares its type, or
+/// this crate's.
+fn recording_wire(host: Option<&str>) -> String {
+    host.map_or_else(|| format!("crate::{WIRE_MODULE}"), super::bridged::host_wire)
 }

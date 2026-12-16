@@ -21,6 +21,7 @@ mod composer;
 mod held;
 mod kinds;
 mod known;
+mod measure;
 mod required;
 mod tabled;
 

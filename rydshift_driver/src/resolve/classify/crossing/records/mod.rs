@@ -18,7 +18,7 @@ use super::super::linked_place::linked_root;
 use super::lending::Behind;
 use super::lived::run_lived;
 use super::normalized::field_type;
-use super::{Crosser, Refused, Walked, holds_values};
+use super::{Crosser, Refused, Walked};
 use named::sealed;
 
 mod borrowing;
@@ -65,12 +65,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         Ok(field_names(tcx, variant))
     }
 
-    /// The struct or enum of the crate `adt` is, when a handle could hold its values: one whose
-    /// values are alike whatever it is generic over (`holds_values`), declared in a module.
+    /// The struct or enum of the crate `adt` is, when a handle could hold its values: one
+    /// declared in a module.
     pub(super) fn holdable(&self, adt: AdtDef<'tcx>) -> Option<SymbolId> {
         let tcx = self.tcx();
         let local = adt.did().as_local()?;
-        (holds_values(tcx, local) && tcx.def_kind(tcx.local_parent(local)) == DefKind::Mod)
+        (tcx.def_kind(tcx.local_parent(local)) == DefKind::Mod)
             .then(|| self.resolver.symbol_of(adt.did()))
             .flatten()
     }

@@ -306,7 +306,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | NumFunction::Ascii(_)
                 | NumFunction::TryFrom
                 | NumFunction::TryInto
-                | NumFunction::NonZero(_),
+                | NumFunction::NonZero(_)
+                | NumFunction::ParseIntErrorKind,
             ) => Vec::new(),
             StdItem::Ops(_) => self.call_proofs(def_id, generic_args, span),
             StdItem::Mem(MemFunction::Take) => generic_args

@@ -58,12 +58,12 @@ pub(super) fn is_generic(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
     false
 }
 
-/// Whether the values of `def`, a struct, enum or union, could stay in the island held by
-/// handles: one generic over no type or constant, or over types only, each with a default, of
-/// which no field holds a value and no destructor of its own reads anything, as clap's
-/// `Error<F>` names its formatter by a marker alone. Its values are laid out and dropped alike
-/// whatever those types are, so each export names it at its defaults.
-pub(super) fn holds_values(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
+/// Whether the values of `def`, a struct, enum or union held by handles, are laid out and
+/// dropped alike at every instance: one generic over no type or constant, or over types only,
+/// each with a default, of which no field holds a value and no destructor of its own reads
+/// anything, as clap's `Error<F>` names its formatter by a marker alone. Each export names it at
+/// its defaults; the values of any other record their instances.
+pub(super) fn instances_alike(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
     if !is_generic(tcx, def) {
         return true;
     }

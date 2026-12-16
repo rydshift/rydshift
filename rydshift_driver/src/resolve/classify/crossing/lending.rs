@@ -291,6 +291,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         {
             return crossed;
         }
+        let instances = self.instance_record(ty)?;
         let key = RecordKey {
             symbol,
             writer: self.writer.clone(),
@@ -361,6 +362,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     } else {
                         Pointer::Wide
                     },
+                    instances: instances.instances(),
                 },
                 uses: BTreeSet::new(),
             },

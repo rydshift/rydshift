@@ -18,8 +18,12 @@ use super::homes::{self, Home};
 use super::{Decode, Encode, Handing, Input, Malformed, TooLong, cells, kept};
 
 mod extent;
+mod instances;
 
 pub use self::extent::Extent;
+pub use self::instances::{
+    copy_instanced, give_boxed_instanced, give_instanced, release_instanced,
+};
 
 /// Where a value the host holds is in the island's memory.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

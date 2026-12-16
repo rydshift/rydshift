@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 use super::super::{codecs_module, record_injections};
 use super::{place, record};
 use crate::adt::Pointer;
+use crate::island::classification::handles::Instances;
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
     Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
@@ -335,6 +336,7 @@ fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
             lifetimes: 1,
             value,
             pointer,
+            instances: Instances::Alike,
         },
         uses: BTreeSet::new(),
     };

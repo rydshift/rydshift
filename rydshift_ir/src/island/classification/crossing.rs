@@ -1,5 +1,6 @@
 //! How the values of a function cross to an island and back.
 
+use super::handles::InstanceRecord;
 use super::shape::{Part, Shape};
 use crate::island::home::{Convention, DirectParam, Scalar};
 
@@ -104,8 +105,9 @@ pub enum GivenPart {
     /// A reference to an error trait object, kept as where it is for the host to format and ask
     /// for its source.
     ShownError,
-    /// A value the island keeps, written as the handle the host holds it by from then on.
-    Handle,
+    /// A value the island keeps, written as the handle the host holds it by from then on,
+    /// having recorded its instance where its type's are recorded.
+    Handle(InstanceRecord),
     /// As bytes, through its codec, by value, with each value the island keeps in it written as
     /// the handle the host holds it by from then on.
     Held,
@@ -126,7 +128,7 @@ impl Part for GivenPart {
 pub type Given = Shape<GivenPart>;
 
 impl Given {
-    pub const HANDLE: Given = Shape::Part(GivenPart::Handle);
+    pub const HANDLE: Given = Shape::Part(GivenPart::Handle(InstanceRecord::Unrecorded));
 }
 
 /// How an export reads a part of a value the function is handed, or is lent to change.
@@ -137,11 +139,12 @@ pub enum TakenPart {
     /// From its bytes, through its codec, with each value the island keeps in it by the handle
     /// the host gives up.
     Held,
-    /// A value the island keeps, by the handle the host gives up.
-    Moved,
+    /// A value the island keeps, by the handle the host gives up. What is left of it is given
+    /// back recording its instance as the record says.
+    Moved(InstanceRecord),
     /// A value the island keeps of a type that is `Copy`, copied out of where the host keeps
     /// holding it.
-    Copied,
+    Copied(InstanceRecord),
 }
 
 impl Part for TakenPart {
@@ -157,7 +160,9 @@ impl Taken {
         self.map(&|part| match part {
             TakenPart::Encoded => GivenPart::Encoded,
             TakenPart::Held => GivenPart::Held,
-            TakenPart::Moved | TakenPart::Copied => GivenPart::Handle,
+            TakenPart::Moved(record) | TakenPart::Copied(record) => {
+                GivenPart::Handle(record.clone())
+            }
         })
     }
 }

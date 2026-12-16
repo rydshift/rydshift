@@ -238,6 +238,7 @@ impl CannotCross {
     pub fn seed(&self) -> Option<SymbolId> {
         match self {
             CannotCross::Parameter { ty, .. } | CannotCross::Output { ty } => ty.seed,
+            CannotCross::Translated { ty, .. } => Some(*ty),
             CannotCross::NotAFunction
             | CannotCross::RequiredMethod
             | CannotCross::Generic
@@ -252,8 +253,6 @@ impl CannotCross {
             | CannotCross::ModuleFileShared
             | CannotCross::CodeAfterModule
             | CannotCross::ImplFromMacro
-            | CannotCross::TrackCaller
-            | CannotCross::Translated { .. }
             | CannotCross::Width { .. }
             | CannotCross::Unproxied { .. }
             | CannotCross::Unnamed { .. } => None,
@@ -298,12 +297,11 @@ impl fmt::Display for CannotCross {
                 "the closing brace of the module it is declared in has code after it on the same line",
             ),
             CannotCross::ImplFromMacro => formatter.write_str("its impl is written by a macro"),
-            CannotCross::TrackCaller => formatter.write_str("it is `#[track_caller]`"),
             CannotCross::Parameter { name, ty } => {
                 write!(formatter, "its parameter `{name}` is {ty}")
             }
             CannotCross::Output { ty } => write!(formatter, "it returns {ty}"),
-            CannotCross::Translated { name } => write!(
+            CannotCross::Translated { name, .. } => write!(
                 formatter,
                 "a `{name}` it takes or gives would stay in the island, and translated code has values of its own of that type"
             ),
@@ -347,7 +345,6 @@ pub struct Uncrossed {
 /// What keeps a type of the crate from crossing as bytes.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Why {
-    Generic,
     /// It is declared in a function, where nothing outside can name it.
     Local,
     /// Its half of the codec has nowhere to be written.
@@ -375,13 +372,19 @@ pub enum Why {
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
+    /// A value of it stays in an island and has drop glue at this instance, while its type is
+    /// `Copy` at others, whose values the program frees when nothing reaches them: one of this
+    /// instance would be dropped then too, not where Rust drops it.
+    DroppedUncopied,
 }
 
 impl fmt::Display for Why {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Why::Generic => formatter.write_str("is generic"),
             Why::Local => formatter.write_str("is declared in a function"),
+            Why::DroppedUncopied => formatter.write_str(
+                "stays in the island and is dropped where Rust drops it, while the values of its type's `Copy` instances are freed when nothing reaches them",
+            ),
             Why::Unplaced(reason) => write!(formatter, "has nowhere for its codec: {reason}"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
             Why::Held => formatter.write_str(

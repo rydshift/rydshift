@@ -59,8 +59,9 @@ pub fn codecs_module(records: &[&Record]) -> String {
                 lifetimes,
                 value,
                 pointer: Pointer::Thin,
+                instances,
             } => {
-                source.push_str(&kept_codec(record, *lifetimes, *value));
+                source.push_str(&kept_codec(record, *lifetimes, *value, *instances));
             }
             RecordCodec::Kept {
                 pointer: Pointer::Wide,

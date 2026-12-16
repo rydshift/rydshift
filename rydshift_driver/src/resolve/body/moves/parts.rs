@@ -127,6 +127,7 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::MulticastScope(_)
                 | StdConstructor::IoErrorKind(_)
                 | StdConstructor::FpCategory(_)
+                | StdConstructor::IntErrorKind(_)
                 | StdConstructor::Delimiter(_)
                 | StdConstructor::Spacing(_)
                 | StdConstructor::Process(_) => None,

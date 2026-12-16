@@ -26,6 +26,7 @@ pub mod island_failures;
 pub mod island_files;
 pub mod island_floats;
 pub mod island_forced;
+pub mod island_generic_handles;
 pub mod island_generics;
 pub mod island_given_handles;
 pub mod island_handles;

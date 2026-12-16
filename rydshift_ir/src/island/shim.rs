@@ -338,34 +338,6 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         export = exported.export,
         function = exported.function,
         types = proxies::types_read(exported.proxies),
-    )
-}
-
-/// The export that drops a value of the type `released` names, which the host held by a
-/// handle and lets go. A destructor that panics unwinds inside the island, like any.
-fn release_export(released: &Released<'_>) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    // A lifetime is elided, not left out: a crate may deny paths that hide one.
-    let lifetimes = if released.lifetimes == 0 {
-        String::new()
-    } else {
-        format!("<{}>", vec!["'_"; released.lifetimes].join(", "))
-    };
-    let (params, placed) = match released.pointer {
-        Pointer::Thin => (
-            "address: usize",
-            format!("{wire}::handle::Placed::at({wire}::handle::Address(address))"),
-        ),
-        Pointer::Wide => (
-            "address: usize, extent: usize",
-            format!("{wire}::handle::Placed::of_words(address, extent)"),
-        ),
-    };
-    let release = format!(
-        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({params}) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release_placed::<super::{name}{lifetimes}>({placed}) }}) }}",
-        export = released.export,
-        function = released.function,
-        name = released.name,
     );
     let Some(copied) = &released.copied else {
         return release;

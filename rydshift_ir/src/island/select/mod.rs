@@ -12,7 +12,7 @@ mod shared;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::classification::handles::HandleHosting;
+use super::classification::handles::{HandleHosting, Instances};
 use super::classification::refusals::CannotCross;
 use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach};
 use super::manifest::IslandBuild;
@@ -401,16 +401,19 @@ pub fn select(
                                 .copied
                                 .then(|| copy_export(&classification.session, *adt)),
                             pointer: handle.pointer,
+                            instances: handle.instances.instances(),
                         },
                         HandleHosting::Local { .. } => Opaque {
                             drop: None,
                             copy: None,
                             pointer: handle.pointer,
+                            instances: handle.instances.instances(),
                         },
                         HandleHosting::Dependency { release, copy } => Opaque {
                             drop: release.clone(),
                             copy: copy.clone(),
                             pointer: handle.pointer,
+                            instances: handle.instances.instances(),
                         },
                     },
                     // Generated code holds no value of a type refused as one an island keeps.
@@ -418,6 +421,7 @@ pub fn select(
                         drop: None,
                         copy: None,
                         pointer: Pointer::Thin,
+                        instances: Instances::Alike,
                     },
                 };
                 (*adt, exports)

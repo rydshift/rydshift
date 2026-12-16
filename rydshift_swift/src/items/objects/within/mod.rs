@@ -29,7 +29,8 @@ pub(crate) enum Unsizing<'made> {
     },
     /// A `dyn Iterator`, by the proofs of the iterator traits.
     Iterator(&'made [Proof]),
-    Future(&'made Proof),
+    /// A `dyn Future`, by the proof of `Future` and the layout of what it is made of.
+    Future(&'made Proof, &'made SwiftExpression),
     Function(StdTrait),
     /// An object, as one of the supertrait `steps` lead to; `viewed` is the object past a view of
     /// the value as one of them.

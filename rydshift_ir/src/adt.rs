@@ -55,6 +55,9 @@ pub struct Opaque {
     pub copy: Option<String>,
     /// How a pointer to a value of the type reaches it, and so what its handle holds.
     pub pointer: Pointer,
+    /// Whether each instance of the type lays out and drops its values as its own, so that each
+    /// value records its instance where it is given.
+    pub instances: crate::island::classification::handles::Instances,
 }
 
 /// How a pointer reaches a value.

@@ -120,13 +120,18 @@ impl Record {
                     lifetimes,
                     value,
                     pointer,
+                    instances,
                 },
                 RecordCodec::Kept {
                     lifetimes: others,
                     value: others_value,
                     pointer: others_pointer,
+                    instances: others_instances,
                 },
-            ) if lifetimes == others && value == others_value && pointer == others_pointer => {}
+            ) if lifetimes == others
+                && value == others_value
+                && pointer == others_pointer
+                && instances == others_instances => {}
             (
                 RecordCodec::Fields { .. } | RecordCodec::Bridged { .. } | RecordCodec::Kept { .. },
                 _,
@@ -160,6 +165,8 @@ pub enum RecordCodec {
         lifetimes: usize,
         value: KeptValue,
         pointer: Pointer,
+        /// Whether each value given records the instance of the type it is.
+        instances: Instances,
     },
 }
 

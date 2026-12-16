@@ -9,29 +9,59 @@ use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{GenericArgs, GenericParamDefKind, TyCtxt, TyKind, TypingEnv};
 use rydshift_ir::adt::{Pointer, Representation};
 use rydshift_ir::island::classification::Owner;
-use rydshift_ir::island::classification::handles::{HandleHosting, HandleType};
+use rydshift_ir::island::classification::homes::Relay;
+use rydshift_ir::island::classification::handles::{
+    HandleHosting, HandleType, InstanceRecord, Instances,
+};
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 
-use super::crossing::holds_values;
+use super::crossing::instances_alike;
 use super::crossing::records::named::sealed;
-use super::home::place;
+use super::home::block::{block_place, in_body};
+use super::home::place::relayed;
 use crate::resolve::Resolver;
 
 /// What the struct, enum or union `def` is when its values stay in an island, or why it
-/// cannot be one whose values do.
+/// cannot be one whose values do. One whose instances lay out or drop their values each as
+/// its own has each value record its instance, which its drop and copy exports go through.
 fn handle_type(
     tcx: TyCtxt<'_>,
     def: LocalDefId,
     shared: &BTreeSet<PathBuf>,
 ) -> Result<HandleType, Why> {
-    if !holds_values(tcx, def) {
-        return Err(Why::Generic);
-    }
     let module = tcx.local_parent(def);
     if tcx.def_kind(module) != DefKind::Mod {
         return Err(Why::Local);
+    };
+    let hosting = HandleHosting::Local {
+        place,
+        relay,
+        lifetimes: tcx
+            .generics_of(def)
+            .own_params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamDefKind::Lifetime))
+            .count(),
+    };
+    let name = tcx.item_ident(def).to_string();
+    let exposed = tcx.effective_visibilities(()).is_reachable(def);
+    if !instances_alike(tcx, def) {
+        let typing = TypingEnv::non_body_analysis(tcx, def);
+        let ty = tcx.type_of(def).instantiate_identity().skip_normalization();
+        return Ok(HandleType {
+            copied: has_copy(tcx, def),
+            pointer: if ty.is_sized(tcx, typing) {
+                Pointer::Thin
+            } else {
+                Pointer::Wide
+            },
+            name,
+            hosting,
+            exposed,
+            instances: InstanceRecord::Wire(None),
+        });
     }
     // At the defaults of what it is generic over, as each export names it.
     let defaults = GenericArgs::for_item(tcx, def.to_def_id(), |param, earlier| match param.kind {
@@ -58,17 +88,23 @@ fn handle_type(
         } else {
             Pointer::Wide
         },
-        name: tcx.item_ident(def).to_string(),
-        hosting: HandleHosting::Local {
-            place: place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
-            lifetimes: tcx
-                .generics_of(def)
-                .own_params
-                .iter()
-                .filter(|param| matches!(param.kind, GenericParamDefKind::Lifetime))
-                .count(),
-        },
-        exposed: tcx.effective_visibilities(()).is_reachable(def),
+        name,
+        hosting,
+        exposed,
+        instances: InstanceRecord::Unrecorded,
+    })
+}
+
+/// Whether some instance of `def` is `Copy`: a copy the host makes of a value of one is a value
+/// of its own, and Rust copies a value of no other.
+fn has_copy(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
+    tcx.lang_items().copy_trait().is_some_and(|copy| {
+        tcx.all_impls(copy).any(|implementation| {
+            matches!(
+                tcx.type_of(implementation).instantiate_identity().skip_normalization().kind(),
+                TyKind::Adt(adt, _) if adt.did() == def.to_def_id()
+            )
+        })
     })
 }
 
@@ -108,6 +144,10 @@ fn dependency_handle_types(resolver: &Resolver<'_>) -> Vec<(SymbolId, Result<Han
                     exposed: adt.reachable,
                     copied: opaque.copy.is_some(),
                     pointer: opaque.pointer,
+                    instances: match opaque.instances {
+                        Instances::Alike => InstanceRecord::Unrecorded,
+                        Instances::Each => InstanceRecord::Wire(Some(linked.name.clone())),
+                    },
                 }),
             ))
         })

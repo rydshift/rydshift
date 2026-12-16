@@ -208,7 +208,8 @@ pub(super) fn expr_is_nothrow(
                 CallItem::Function(symbol) => nothrow.contains(symbol),
                 CallItem::Std(StdItem::Hint(HintFunction::BlackBox | HintFunction::SpinLoop))
                 | CallItem::Std(StdItem::Range(RangeFunction::Inclusive))
-                | CallItem::Std(StdItem::Num(NumFunction::Ascii(_))) => true,
+                | CallItem::Std(StdItem::Num(NumFunction::Ascii(_)))
+                | CallItem::Std(StdItem::Num(NumFunction::ParseIntErrorKind)) => true,
                 CallItem::Std(StdItem::Num(NumFunction::Method(numeric, method))) => {
                     let effective = match numeric {
                         Numeric::Int(_) if !overflow.checks() => {
