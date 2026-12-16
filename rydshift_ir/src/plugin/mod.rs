@@ -128,11 +128,18 @@ impl Reported {
     }
 }
 
-/// What a back end reports, kept to be answered with.
+/// What a back end reports, kept to be answered with, or reported once it is known to stand.
 #[derive(Default)]
-struct Kept(RefCell<Vec<Reported>>);
+pub struct Kept(RefCell<Vec<Reported>>);
 
 impl Kept {
+    /// Reports what was kept through `diagnostics`.
+    pub fn replay(self, diagnostics: &dyn Diagnostics) {
+        for report in self.0.into_inner() {
+            report.replay(diagnostics);
+        }
+    }
+
     fn has_errors(&self) -> bool {
         self.0
             .borrow()
@@ -168,9 +175,14 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
                 restore_bodies,
                 output_dir,
             } = *generate;
+            let back_end_name = back_end.capabilities()?.name;
             match &links {
                 Some(links) => {
                     krate.relink(links, &linked)?;
+                    for linked in &mut krate.linked {
+                        linked.addressed =
+                            crate::link::read_addressed(links, linked.key, &back_end_name)?;
+                    }
                     if restore_bodies {
                         crate::link::restore_bodies_for(
                             links,
@@ -189,7 +201,13 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
                 }
             }
             let kept = Kept::default();
+            let key = krate.key;
             let mut generated = back_end.transpile_crate(krate, &kept, &items)?;
+            if let Some(links) = &links
+                && !kept.has_errors()
+            {
+                crate::link::write_addressed(links, key, &back_end_name, &generated.addressed)?;
+            }
             if let Some(dir) = output_dir
                 && !kept.has_errors()
             {

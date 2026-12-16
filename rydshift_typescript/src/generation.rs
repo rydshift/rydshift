@@ -132,8 +132,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         statements
     }
 
+    /// `expression`'s value: an addressed reference stored as its `Ref` is read as the value it
+    /// refers to (`expressions/addressed.rs`).
     pub(crate) fn compile_expr(&self, expression: &Expression) -> JsExpression<'a> {
-        self.expression(expression)
+        let value = self.expression(expression);
+        self.read_addressed(expression, value)
     }
 
     pub(crate) fn compile_type(&self, ty: &Type) -> TSType<'a> {

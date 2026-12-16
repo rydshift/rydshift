@@ -78,67 +78,7 @@ impl Codegen for Swift {
         diagnostics: &dyn Diagnostics,
         items: &Items,
     ) -> Result<GeneratedCrate, String> {
-        let program = SwiftProgram::of(&krate.program)?;
-        let changes = assigned::changed_locals(&krate, items);
-        let index = CrateIndex::of(&krate)?;
-        let main_actor = MainActorItems::of(&krate)?;
-        let decisions: FxHashMap<SymbolId, &Decided> = krate.decisions.items().collect();
-        let nothrow = nothrow::infer(&krate, &index, &decisions, items);
-        let context = CrateContext {
-            program,
-            krate: &krate,
-            index: &index,
-            diagnostics,
-            items,
-            changes: &changes,
-            main_actor: &main_actor,
-            decisions,
-            nothrow,
-            addresses: RefCell::new(rydshift_ir::places::Addresses::default()),
-        };
-        let reached: Vec<&Vec<String>> = krate
-            .modules
-            .iter()
-            .filter(|module| {
-                matches!(items, Items::All)
-                    || module
-                        .items
-                        .iter()
-                        .any(|item| items.includes(item.symbol()))
-            })
-            .map(|module| &module.path)
-            .collect();
-        // A module's file declares it in its parent, so each module above one generated is
-        // generated too, empty where nothing of it is reached.
-        let declared: BTreeSet<&[String]> = reached
-            .iter()
-            .flat_map(|path| (0..=path.len()).filter_map(|length| path.get(..length)))
-            .collect();
-        let mut files: Vec<OutputFile> = krate
-            .modules
-            .iter()
-            .filter(|module| declared.contains(module.path.as_slice()))
-            .filter(|module| !reexports::is_within_another_path(&krate, &module.path))
-            .filter_map(|module| SwiftCodegen::new(&context, module).generate())
-            .collect();
-        context
-            .addresses
-            .borrow()
-            .check(diagnostics, body::place_addresses::UNPLACED);
-        files.extend(island::header::header_files(&krate)?);
-        // A program that aborts on a panic links the runtime written for it, which its output
-        // names for what builds it.
-        match krate.program.panics {
-            Panics::Throw => {}
-            Panics::Abort | Panics::ImmediateAbort => files.push(OutputFile {
-                path: PathBuf::from(paths::RUNTIME_FILE),
-                code: format!("{}\n", paths::ABORTING_RUNTIME),
-            }),
-        }
-        Ok(GeneratedCrate {
-            files,
-            island_file: paths::island_file(&krate),
-        })
+        crate_generation::generated(&krate, diagnostics, items)
     }
 }
 
@@ -161,6 +101,9 @@ pub(crate) struct CrateContext<'ir> {
     /// The pointers made of places Swift cannot name, and what those whose addresses are read
     /// point at.
     pub(crate) addresses: RefCell<rydshift_ir::places::Addresses>,
+    /// The types shared references to keep the place they were made of
+    /// (`body/addressed_references.rs`).
+    pub(crate) addressed: &'ir CrateAddresses,
 }
 
 /// The code generator of one module.

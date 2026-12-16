@@ -69,14 +69,14 @@ impl<'a> TsCodegen<'_, 'a> {
             fields
                 .iter()
                 .map(|(_, value)| {
-                    let compiled = self.compile_expr(value);
+                    let compiled = self.compile_held(value);
                     let name = self.spill("field", compiled, &value.ty);
                     self.js.ident(&name)
                 })
                 .collect()
         } else {
             let expressions: Vec<&Expression> = fields.iter().map(|(_, value)| value).collect();
-            self.operands(&expressions)
+            self.held_operands(&expressions)
         };
         let base = base.map(|base| {
             let compiled = self.compile_expr(base);

@@ -84,8 +84,23 @@ impl SwiftCodegen<'_> {
                         self.context.addresses.borrow_mut().read(pointee);
                         "DynamicReferenced"
                     }
-                    // A shared reference to a value Swift holds by value is a copy of it.
-                    Some(Addressing::Erased | Addressing::Valued) | None => {
+                    // A reference to a value Swift holds by value has the address of the place it
+                    // was made of where it keeps it (`body/addressed_references.rs`, a `&mut`'s
+                    // `MutRef` placed where it is made); one that does not is made so by
+                    // generating the crate again.
+                    Some(Addressing::Valued) => {
+                        let placed = match ty {
+                            Type::Reference { mutable: true, .. } => self.addressed_pointee(pointee),
+                            _ => self.addressed_reference(ty),
+                        };
+                        if !placed {
+                            let mut addresses = self.context.addresses.borrow_mut();
+                            addresses.read(pointee);
+                            addresses.unplaced(pointee.as_ref().clone(), span);
+                        }
+                        "ValuedReferenced"
+                    }
+                    Some(Addressing::Erased) | None => {
                         self.error(span, VALUE_ADDRESS);
                         return None;
                     }

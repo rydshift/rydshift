@@ -384,6 +384,9 @@ pub struct Linked {
     pub units: Vec<reach::ReachUnit>,
     pub capacity: capacity::CapacityReads,
     pub digests: Vec<(SymbolId, host::swift::isolation::BodyDigest)>,
+    /// The types shared references to are addressed in its code, as the back end generating the
+    /// crate that links it generated it (`places::Addressed`).
+    pub addressed: places::Addressed,
 }
 
 impl Linked {

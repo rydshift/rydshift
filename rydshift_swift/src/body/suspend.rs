@@ -348,9 +348,12 @@ impl<'ir> Lowering<'ir, '_> {
         let owned = vec![(context.local, self.local(context.local, context.span)?)];
         let mut lowered = bound;
         // What follows its value never runs: it returns, or never ends.
+        // A closure, or the body a future polls, gives what it returns as its value.
+        let returns_addressed = std::mem::replace(&mut self.returns_addressed, false);
         let _ = self.owning(owned, machine.span, &mut lowered, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });
+        self.returns_addressed = returns_addressed;
         let polled = SwiftExpression::name(&machine.resumed)
             .member("polled")
             .call(Vec::new())

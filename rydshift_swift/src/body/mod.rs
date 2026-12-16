@@ -6,6 +6,7 @@
 //! what it lowered, a `return`, a `break` or a panic, so nothing after it is written.
 
 mod addressed;
+mod addressed_references;
 pub(crate) mod adts;
 mod arrays;
 mod blocks;
@@ -16,6 +17,7 @@ mod closures;
 mod coercions;
 pub(crate) mod expressions;
 mod flow;
+mod framed;
 mod lending;
 mod literals;
 pub(crate) mod locations;
@@ -160,6 +162,12 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The storage of the body's variables pointers are made of places of, and the places its
     /// reference locals refer to.
     place_addresses: place_addresses::PlaceAddresses,
+    /// The locals that keep addressed references (`addressed_references.rs`).
+    kept_references: std::cell::RefCell<rydshift_ir::places::KeptReferences>,
+    /// Whether the function being lowered gives an addressed reference as its `MutRef`.
+    pub(crate) returns_addressed: bool,
+    /// The operands of the call being lowered handed as addressed references' `MutRef`s.
+    pub(crate) kept_operands: Vec<&'ir rydshift_ir::expression::Expression>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -197,6 +205,9 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             passed_objects: BTreeSet::new(),
             struct_crossings: Vec::new(),
             place_addresses,
+            kept_references: std::cell::RefCell::default(),
+            returns_addressed: false,
+            kept_operands: Vec::new(),
         }
     }
 

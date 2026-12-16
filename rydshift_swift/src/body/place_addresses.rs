@@ -4,9 +4,10 @@
 //! place out at, in the storage a pointer it is read through keeps, or in that of the place a
 //! reference local of the body was made of (`rydshift_ir::places`).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use rydshift_ir::body::Body;
+use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
@@ -129,6 +130,13 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(SwiftExpression::name(name))
             }
             PlaceRoot::Referred(inner) => {
+                // A reference local that keeps the place it was made of says where it lies.
+                if let Some(local) = referring_local(inner)
+                    && self.holds_addressed_local(local)
+                    && let Type::Reference { pointee, .. } = &inner.ty
+                {
+                    return self.addressed_place(local, pointee, inner.span);
+                }
                 if let Some(local) = pointer_local(inner) {
                     let name = self.locals.get(&local)?;
                     return Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]));

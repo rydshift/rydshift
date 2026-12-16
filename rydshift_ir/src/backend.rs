@@ -268,6 +268,9 @@ pub struct GeneratedCrate {
     pub files: Vec<OutputFile>,
     /// Where the island of the crate goes, relative to the output directory, when it has one.
     pub island_file: PathBuf,
+    /// The types shared references to are addressed in the crate's code
+    /// (`places::Addressed`), which code of crates that link it hands its functions so.
+    pub addressed: crate::places::Addressed,
 }
 
 /// An output language: a resolved crate in, source files out. A back end in another process is

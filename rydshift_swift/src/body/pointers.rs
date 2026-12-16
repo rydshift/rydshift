@@ -5,6 +5,7 @@
 use rydshift_ir::coercion::{NullCheck, NullMade};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;

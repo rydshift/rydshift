@@ -378,6 +378,7 @@ impl Library {
                 units: self.units,
                 capacity: self.capacity,
                 digests: self.digests,
+                addressed: crate::places::Addressed::default(),
             },
             symbols: self.symbols,
             keys: self.keys,

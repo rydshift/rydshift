@@ -205,7 +205,17 @@ impl<'ir> Lowering<'ir, '_> {
         let passed: Vec<bool> = (0..arguments.len())
             .map(|position| member_place(self.module.context, function, position).is_some())
             .collect();
-        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        // An addressed reference a function of a module or of a type's own impl takes is handed
+        // as its `MutRef`.
+        self.kept_operands = arguments
+            .iter()
+            .zip(function.parameter_types())
+            .filter(|(_, ty)| self.module.addressed_parameter(function, ty))
+            .map(|(argument, _)| argument)
+            .collect();
+        let passed_arguments = self.passed_arguments(&passed, arguments, span, out);
+        self.kept_operands.clear();
+        let mut passed_arguments = passed_arguments?;
         let values = &mut passed_arguments.values;
         self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {

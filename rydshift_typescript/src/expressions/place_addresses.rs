@@ -114,6 +114,29 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     fn root_address(&self, root: &PlaceRoot<'_>) -> Option<JsExpression<'a>> {
+        // A reference local that keeps the place it was made of says where that place lies.
+        if let PlaceRoot::Referred(inner) = root
+            && let Some(local) = referring_local(inner)
+            && self.holds_addressed(inner)
+            && let Type::Reference { pointee, .. } = &inner.ty
+        {
+            return self.addressed_place(local, pointee, inner.span);
+        }
+        // A mutable reference to a value the crate reads the addresses of is placed where it is
+        // made, so a local that holds one says where its place lies.
+        if let PlaceRoot::Referred(inner) = root
+            && let Some(local) = referring_local(inner)
+            && let Type::Reference {
+                mutable: true,
+                pointee,
+            } = &inner.ty
+            && self.addressed_mutable_pointee(pointee)
+        {
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "placeOf"),
+                [self.js.ident(&self.local_name(local)?)],
+            ));
+        }
         let addresses = self.place_addresses.borrow();
         match root {
             PlaceRoot::Variable(local) => Some(self.js.ident(addresses.storage.get(local)?)),

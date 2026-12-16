@@ -228,6 +228,20 @@ impl<'ir> Lowering<'ir, '_> {
         match (pattern, initializer, otherwise) {
             (
                 Pattern::Binding {
+                    local,
+                    read: BindingRead::Move | BindingRead::Copy { .. },
+                },
+                _,
+                None,
+            ) if self
+                .body
+                .local(*local)
+                .is_some_and(|declared| self.module.addressed_reference(&declared.ty)) =>
+            {
+                self.addressed_binding(*local, initializer, out)
+            }
+            (
+                Pattern::Binding {
                     read: BindingRead::Mutable | BindingRead::Relocated(_),
                     ..
                 },

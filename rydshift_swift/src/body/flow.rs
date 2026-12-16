@@ -1,5 +1,6 @@
 //! Where control goes: blocks' values, `if`s, loops, `break`s, `return`s and assignments.
 
+use rydshift_ir::places::Keeping;
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::operator::BinaryOp;
@@ -9,6 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::adts::VariantOf;
 use super::expressions::{holds_value, single, tuple_field};
+use super::references::without_copy;
 use super::{Dest, Lowering, Target};
 use crate::calls::indexing::{Access, IndexSite};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -138,6 +140,19 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 None
             }
+            // A local that keeps an addressed reference is given the `MutRef` of its new place.
+            ExpressionKind::Assign { target, value }
+                if let ExpressionKind::Local(local) = &without_copy(unscoped(target)).kind
+                    && self.holds_addressed(unscoped(target)) =>
+            {
+                let kept = self.addressed(value, Keeping::Local(*local), out)?;
+                let name = self.local(*local, span)?;
+                out.push(Statement::Assign {
+                    target: SwiftExpression::Name(name),
+                    value: kept,
+                });
+                self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
+            }
             ExpressionKind::Assign { target, value } => {
                 // Rust evaluates what is assigned before the place it goes to.
                 let value = self.value(value, out)?;
@@ -243,7 +258,11 @@ impl<'ir> Lowering<'ir, '_> {
             | ExpressionKind::Range { .. }
             | ExpressionKind::FormatArguments { .. }
             | ExpressionKind::IntegerCrossing { .. } => {
-                let value = self.value(expression, out);
+                let value = if matches!(dest, Dest::Return) && self.returns_addressed {
+                    self.addressed(expression, Keeping::Elsewhere, out)
+                } else {
+                    self.value(expression, out)
+                };
                 if matches!(expression.ty, Type::Never) {
                     if let Some(value) = value {
                         out.push(Statement::Expression(value));
@@ -438,39 +457,6 @@ impl<'ir> Lowering<'ir, '_> {
         let name = self.declare(local, span);
         let ty = self.ty(&value.ty, span)?;
         Some((name, ty, held))
-    }
-
-    /// `target op= value`: `value` first, then the place it combines into.
-    pub(crate) fn compound_assign(
-        &mut self,
-        op: BinaryOp,
-        target: &'ir Expression,
-        value: &'ir Expression,
-        caller: Option<rydshift_ir::symbol::CallerLocation>,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let value = self.value(value, out)?;
-        let value = if self.settled(&value) {
-            value
-        } else {
-            self.spill(value, out)
-        };
-        let place = self.place(target, out)?;
-        // `String += &str` pushes the text onto the string, which changes in place and panics as
-        // a growth past `isize::MAX` bytes does.
-        if op == BinaryOp::Add && matches!(target.ty, Type::Std(StdType::String, _)) {
-            out.push(Statement::Expression(
-                place.member("pushStr").call(vec![value]).tried(),
-            ));
-            return Some(());
-        }
-        let combined = self.combine(op, place.clone(), value, &target.ty, caller, span)?;
-        out.push(Statement::Assign {
-            target: place,
-            value: combined,
-        });
-        Some(())
     }
 }
 

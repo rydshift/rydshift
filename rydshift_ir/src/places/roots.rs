@@ -120,8 +120,27 @@ impl AddressedPlaces {
     pub fn of(body: &Body) -> Self {
         let mut storage: BTreeMap<LocalId, u64> = BTreeMap::new();
         let mut referring = BTreeSet::new();
+        let mut temporaries: BTreeMap<BorrowSite, u64> = BTreeMap::new();
         let mut initialized: Vec<(LocalId, Option<LocalId>, Option<LocalId>)> = Vec::new();
         visit_expression(&body.value, &mut |expression| match &expression.kind {
+            ExpressionKind::Borrow { mutable, place }
+                if if *mutable {
+                    addressed_mutably(&place.ty)
+                } else {
+                    addressed(&place.ty)
+                } =>
+            {
+                let size = body.borrow_within(expression.span).map_or(0, |within| within.size);
+                if temporary(place) {
+                    let held = temporaries.entry(BorrowSite::of(expression)).or_insert(0);
+                    *held = (*held).max(size);
+                } else if let Some(local) = borrowed_variable(expression) {
+                    let held = storage.entry(local).or_insert(0);
+                    *held = (*held).max(size);
+                } else if let Some(local) = borrowed_through(expression) {
+                    referring.insert(local);
+                }
+            }
             ExpressionKind::Coerce { kind, operand } => {
                 let size = match kind {
                     CoercionKind::ReferencePointer { within, .. } => {

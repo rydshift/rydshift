@@ -441,6 +441,8 @@ impl<'ir> Lowering<'ir, '_> {
             None
         };
         // What follows its value never runs: it returns, or never ends.
+        // A closure, or the body a future polls, gives what it returns as its value.
+        let returns_addressed = std::mem::replace(&mut self.returns_addressed, false);
         let _ = self.owning_layers(layers, span, &mut statements, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });

@@ -20,6 +20,40 @@ use super::super::runtime::methods::StrMethod;
 use super::super::runtime::methods::member_case;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// `value`, the argument `argument` a placeholder writes through `bound`: where it writes an
+    /// addressed reference's address, the `Ref` that keeps it (`expressions/addressed.rs`), made
+    /// again of the reference `format_args!` borrowed where reading it again is reading a place.
+    fn pointer_argument(
+        &self,
+        value: JsExpression<'a>,
+        bound: &Proof,
+        argument: Option<&Expression>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let formatted = &bound.trait_ref.self_ty;
+        if bound.trait_ref.trait_id != TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer))
+            || !self.addressed_reference(formatted)
+        {
+            return value;
+        }
+        let Type::Reference { pointee, .. } = formatted else {
+            return value;
+        };
+        let reference = self
+            .body
+            .get()
+            .zip(argument)
+            .and_then(|(body, argument)| formatted_reference(body, argument));
+        if let Some(reference) = reference
+            && reference.ty == *formatted
+            && read_again(reference)
+        {
+            return self.compile_addressed(reference, Keeping::Elsewhere);
+        }
+        self.unplaced(pointee, span);
+        value
+    }
+
     pub(super) fn format_std_call(
         &self,
         function: FmtFunction,
@@ -42,6 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(formatter) = self.fmt_formatter(bound, span) else {
                     return js.undefined();
                 };
+                let value = self.pointer_argument(value, bound, arguments.first().copied(), span);
                 self.fmt_call(FmtMethod::Arg, vec![value, formatter])
             }
             FmtFunction::ArgumentCount => self.fmt_call(FmtMethod::Count, values.collect()),

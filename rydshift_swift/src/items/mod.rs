@@ -277,7 +277,13 @@ impl<'ir> SwiftCodegen<'ir> {
         // Each parameter, and what its pattern binds, is owned by the body.
         let mut layers = Vec::new();
         for (position, param) in params.iter().enumerate() {
-            let ty = self.swift_type(&param.ty, Some(param.span))?;
+            let ty = match &param.ty {
+                Type::Reference { pointee, .. } if self.addressed_parameter(function, &param.ty) => {
+                    lowering.hold_addressed(param.local);
+                    self.addressed_type(pointee, param.span)?
+                }
+                _ => self.swift_type(&param.ty, Some(param.span))?,
+            };
             // A parameter is a constant in Swift: one Rust changes is copied into a variable.
             let bound = lowering.bound_param(param)?;
             // A `&mut` the call only passes is the caller's place, `inout`: the body reaches a
@@ -373,7 +379,15 @@ impl<'ir> SwiftCodegen<'ir> {
         let Signature {
             name, witnesses, ..
         } = signature;
-        let output = self.swift_type(&function.output, span)?;
+        let output = match &function.output {
+            Type::Reference { pointee, .. }
+                if self.addressed_parameter(function, &function.output) =>
+            {
+                lowering.returns_addressed = true;
+                self.addressed_type(pointee, place)?
+            }
+            _ => self.swift_type(&function.output, span)?,
+        };
         lowering.set_machine_scope(MachineScope {
             generics: witnesses.generics.clone(),
             requirements: witnesses.requirements.clone(),

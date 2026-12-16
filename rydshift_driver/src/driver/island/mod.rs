@@ -8,6 +8,7 @@ mod coherence;
 mod copies;
 mod dep_info;
 mod exports;
+mod externs;
 pub(in crate::driver) mod file;
 mod panics;
 mod patched;

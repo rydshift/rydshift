@@ -68,6 +68,17 @@ extension RawPointers {
         }
     }
 
+    /// `fmt::Pointer` of a shared reference to a value Swift holds by value that keeps the
+    /// place it was made of: where that place lies.
+    public enum ValuedReferenced<Element>: PointerWitness {
+        public typealias Value = MutRef<Element>
+
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            guard let placed = value.placeAddress else { unaddressed() }
+            return try formatter.pointer(placed.address)
+        }
+    }
+
     /// `fmt::Pointer` of a reference to a value an island keeps: the island's address of it.
     public enum KeptReferenced<Element: IslandPlaced>: PointerWitness {
         public typealias Value = Element

@@ -2,12 +2,13 @@
 //! session reads: those the analysis read, or, for a package the island compiles a copy of
 //! (`copies.rs`), the copy's.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::manifest::{Hosted, Injection, Manifest, Position, SourceFile};
 use rydshift_ir::island::shim::rooted::{reached_crates, standard_names};
+use rydshift_ir::island::shim::trampolines::expanded;
 use rydshift_ir::island::shim::{payloads_module, record_injections, wire_files, wire_module};
 
 use super::copies::{copied_position, is_copy};

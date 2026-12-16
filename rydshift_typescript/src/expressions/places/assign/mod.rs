@@ -11,6 +11,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
+use rydshift_ir::places::Keeping;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::{ReferenceField, std_field_member};
@@ -216,11 +217,26 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn assign(&self, target: &Expression, value: &Expression, span: SpanId) {
         let js = &self.js;
         let value_ty = value.ty.clone();
-        let compiled = self.compile_expr(value);
         let target = if let ExpressionKind::Copy { operand: inner, .. } = &target.kind {
             inner.as_ref()
         } else {
             target
+        };
+        // A local that keeps an addressed reference is given the `Ref` of its new place.
+        if let ExpressionKind::Local(local) = &target.kind
+            && self.holds_addressed(target)
+        {
+            let kept = self.compile_addressed(value, Keeping::Local(*local));
+            if let Some(name) = self.local_name(*local) {
+                self.push(js.expr_stmt(js.assign(js.target_ident(&name), kept)));
+            }
+            return;
+        }
+        // A place that holds an addressed reference holds its `Ref`.
+        let compiled = if self.holds_addressed(target) {
+            self.compile_held(value)
+        } else {
+            self.compile_expr(value)
         };
         let value = self.evaluated_first(compiled, target, &value_ty);
         if self.needs_drop(&target.ty) {

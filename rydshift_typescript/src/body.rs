@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::drops::DropFlagState;
+use rydshift_ir::places::Keeping;
 use super::expressions::properties::is_inert;
 use super::names::value_case;
 
@@ -23,6 +24,9 @@ pub enum Dest {
     Assign(String),
     /// Out of the function.
     Return,
+    /// Into a variable that is already declared, as the `Ref` of an addressed reference kept
+    /// where the `Keeping` says (`expressions/addressed.rs`).
+    Addressed(String, Keeping),
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -88,7 +92,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.push(js.expr_stmt(value));
                 }
             }
-            Dest::Assign(name) => {
+            Dest::Assign(name) | Dest::Addressed(name, _) => {
                 self.push(js.expr_stmt(js.assign(js.target_ident(name), value)));
             }
             Dest::Return => {
@@ -234,7 +238,13 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::StdField { .. }
             | ExpressionKind::FormatArguments { .. }
             | ExpressionKind::IntegerCrossing { .. } => {
-                let value = self.compile_expr(expression);
+                let value = match dest {
+                    Dest::Addressed(_, keeping) => self.compile_addressed(expression, *keeping),
+                    Dest::Return if self.returns_addressed.get() => {
+                        self.compile_addressed(expression, Keeping::Elsewhere)
+                    }
+                    Dest::Discard | Dest::Assign(_) | Dest::Return => self.compile_expr(expression),
+                };
                 self.deliver(dest, value, &expression.ty);
             }
         }
@@ -360,7 +370,14 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error_unplaced("rydshift: a `let` of a local its body does not declare");
             return;
         };
-        let value = initializer.map(|initializer| self.compile_expr(initializer));
+        let addressed = self.addressed_reference(&declared.ty);
+        let value = initializer.map(|initializer| {
+            if addressed {
+                self.compile_addressed(initializer, Keeping::Local(local))
+            } else {
+                self.compile_expr(initializer)
+            }
+        });
         let flag_state = if value.is_some() {
             DropFlagState::Live
         } else {
@@ -378,12 +395,11 @@ impl<'a> TsCodegen<'_, 'a> {
             self.extended_local(local, &name, value, scope, 1);
             return;
         }
-        let declaration = self.js.let_decl(
-            &name,
-            Some(self.compile_type(&declared.ty)),
-            value,
-            constant,
-        );
+        let ty = match &declared.ty {
+            Type::Reference { pointee, .. } if addressed => self.addressed_type(pointee),
+            ty => self.compile_type(ty),
+        };
+        let declaration = self.js.let_decl(&name, Some(ty), value, constant);
         self.push(declaration);
         if let Some(flag) = self.register_drop_flag(local, flag_state) {
             self.push(flag);

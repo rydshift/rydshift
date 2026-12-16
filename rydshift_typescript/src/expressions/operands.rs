@@ -6,6 +6,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
+use rydshift_ir::places::Keeping;
 use super::super::runtime::RuntimeValue;
 use super::properties::{is_constant, is_total, is_total_statement};
 
@@ -13,15 +14,51 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The values of several operands, evaluated left to right. An operand that owns a value
     /// with drop glue has it dropped when a later operand panics or leaves the function.
     pub fn operands(&self, expressions: &[&Expression]) -> Vec<JsExpression<'a>> {
+        self.operands_keeping(expressions, &[])
+    }
+
+    /// The values of operands a value is made of, which holds each addressed reference among
+    /// them as its `Ref` (`addressed`).
+    pub fn held_operands(&self, expressions: &[&Expression]) -> Vec<JsExpression<'a>> {
+        let kept: Vec<bool> = expressions
+            .iter()
+            .map(|expression| self.addressed_reference(&expression.ty))
+            .collect();
+        self.operands_keeping(expressions, &kept)
+    }
+
+    /// `expression` as a value is made of it: an addressed reference as its `Ref`.
+    pub(crate) fn compile_held(&self, expression: &Expression) -> JsExpression<'a> {
+        if self.addressed_reference(&expression.ty) {
+            self.compile_addressed(expression, Keeping::Elsewhere)
+        } else {
+            self.compile_expr(expression)
+        }
+    }
+
+    /// The same, where each operand `kept` marks is an addressed reference handed as its `Ref`
+    /// (`addressed`).
+    pub fn operands_keeping(
+        &self,
+        expressions: &[&Expression],
+        kept: &[bool],
+    ) -> Vec<JsExpression<'a>> {
         let mut values: Vec<JsExpression<'a>> = Vec::new();
         for (position, expression) in expressions.iter().enumerate() {
             let mut value = None;
+            let compiled = || {
+                if kept.get(position).copied().unwrap_or(false) {
+                    self.compile_addressed(expression, Keeping::Elsewhere)
+                } else {
+                    self.compile_expr(expression)
+                }
+            };
             // A range of `usize` is the program's wherever it is written, as the runtime reads one
             // only through the narrowing of the program's (`runtime_index`).
             let statements = if usize_range(&expression.ty) {
-                self.as_program(|| self.collect(|| value = Some(self.compile_expr(expression))))
+                self.as_program(|| self.collect(|| value = Some(compiled())))
             } else {
-                self.collect(|| value = Some(self.compile_expr(expression)))
+                self.collect(|| value = Some(compiled()))
             };
             self.emit_between(expressions, &mut values, statements);
             let value = match value {
@@ -47,7 +84,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             }
             let mut later_values = Vec::new();
-            let later_statements = self.collect(|| later_values = self.operands(later));
+            let later_kept = kept.get(position.saturating_add(1)..).unwrap_or_default();
+            let later_statements =
+                self.collect(|| later_values = self.operands_keeping(later, later_kept));
             let complete = later_statements.iter().all(is_total_statement)
                 && later_values.iter().all(is_total);
             if complete {

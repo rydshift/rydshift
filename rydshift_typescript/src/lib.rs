@@ -5,6 +5,7 @@ mod awaits;
 mod body;
 mod calls;
 mod capabilities;
+mod crate_generation;
 pub mod conformance;
 mod decisions;
 mod drops;
@@ -43,9 +44,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use decisions::{ItemDecisions, TsProgram};
 use drops::temporaries::{Holder, TemporaryFrame};
-use host::worker_modules;
 use index::CrateIndex;
-use island::{has_island, island_loader};
 use js::Js;
 use kernels::KernelUse;
 use names::NameScope;
@@ -53,12 +52,10 @@ use naming::Naming;
 use naming::records::RecordForm;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::Statement;
-use paths::module_file;
 use runtime::RuntimeValue;
 use runtime::types::RuntimeType;
 use rydshift_ir::backend::{
-    BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
-    Package,
+    BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, Package,
 };
 use rydshift_ir::body::{Body, PartStep};
 use rydshift_ir::call::{Proof, TraitId};
@@ -110,57 +107,17 @@ impl Codegen for TypeScript {
         let modules: Vec<&Module> = krate.all_modules()?.collect();
         let naming = Naming::of(krate, &modules);
         let index = CrateIndex::of(&modules);
-        let context = CrateContext {
+        let lowered = crate_generation::Lowered {
             krate,
             program: &program,
             decisions: &decisions,
             naming: &naming,
             index: &index,
-            diagnostics,
             items,
-            function_values: host::functions::crate_function_values(&index, krate, items),
-            kernels: KernelUse::new(self.islands),
-            addresses: RefCell::default(),
+            islands: self.islands,
+            island_file,
         };
-        let mut files: Vec<OutputFile> = krate
-            .modules
-            .iter()
-            .filter(|module| {
-                module
-                    .items
-                    .iter()
-                    .any(|item| items.includes(item.symbol()))
-                    || matches!(items, Items::All)
-            })
-            .filter_map(|module| {
-                let allocator = Allocator::default();
-                let codegen = TsCodegen::new(&context, module, &allocator);
-                let program = codegen.generate_module();
-                // A module with something that could not be generated gets no file.
-                (!codegen.failed.get()).then(|| OutputFile {
-                    path: module_file(krate, module),
-                    code: oxc_codegen::Codegen::new().build(&program).code,
-                })
-            })
-            .collect();
-        context
-            .addresses
-            .borrow()
-            .check(diagnostics, expressions::place_addresses::UNPLACED);
-        if has_island(krate) {
-            files.push(island_loader(krate, &program));
-        }
-        let tabled = tabled_layouts::tabled_layouts_module(&context);
-        files.extend(std_locations::std_locations_module(
-            krate,
-            &program,
-            tabled.is_some(),
-        )?);
-        files.extend(tabled);
-        files.extend(worker_modules(&context));
-        files.extend(host::functions::registrations_module(&context));
-        context.kernels.note_ported(diagnostics);
-        Ok(GeneratedCrate { files, island_file })
+        crate_generation::generated(&lowered, diagnostics)
     }
 }
 
@@ -188,6 +145,8 @@ struct CrateContext<'ir> {
     /// The pointers made of places that cannot be named, and what those whose addresses are read
     /// point at.
     addresses: RefCell<rydshift_ir::places::Addresses>,
+    /// The types shared references to are addressed (`crate_generation.rs`).
+    addressed: &'ir rydshift_ir::places::CrateAddresses,
 }
 
 /// The parameter that carries a bound's record.
@@ -214,6 +173,8 @@ pub struct TsCodegen<'ir, 'a> {
     function_values: &'ir [SymbolId],
     kernels: &'ir KernelUse,
     addresses: &'ir RefCell<rydshift_ir::places::Addresses>,
+    /// What `CrateContext::addressed` holds.
+    addressed: &'ir rydshift_ir::places::CrateAddresses,
     /// The storage of the body being generated (`expressions/place_addresses.rs`).
     place_addresses: RefCell<expressions::place_addresses::PlaceAddresses>,
     /// Whether anything in this module could not be generated.
@@ -405,7 +366,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             function_values: &context.function_values,
             kernels: &context.kernels,
             addresses: &context.addresses,
+            addressed: context.addressed,
             place_addresses: RefCell::default(),
+            addressed_locals: RefCell::default(),
+            returns_addressed: Cell::new(false),
+            fed_items: RefCell::new(None),
+            valued_locals: RefCell::new(Vec::new()),
             failed: Cell::new(false),
             js: Js::new(allocator),
             runtime_values: RefCell::default(),

@@ -37,7 +37,43 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(record("PointerClone"));
         }
         let pointee = match pointer {
-            // A shared reference to a value held by value is a copy of it, which has no address.
+            // A shared reference to a value held by value has the address of the place it was
+            // made of where it keeps it (`addressed.rs`); one that does not is made so by
+            // generating the crate again.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if self.held_by_value(pointee)
+                && !matches!(
+                    pointee.as_ref(),
+                    Type::TraitObject(_) | Type::Str | Type::Slice(_)
+                ) =>
+            {
+                if !self.addressed_reference(pointer) {
+                    self.address_read(pointee);
+                    self.unplaced(pointee, span);
+                }
+                pointee.as_ref()
+            }
+            // A mutable reference to a value held by value is a `Ref` made for the borrow, placed
+            // where the crate reads such addresses (`addressed.rs`); one that is not is made so
+            // by generating the crate again.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if self.held_by_value(pointee)
+                && !matches!(
+                    pointee.as_ref(),
+                    Type::TraitObject(_) | Type::Str | Type::Slice(_)
+                ) =>
+            {
+                self.address_read(pointee);
+                if !self.addressed_mutable_pointee(pointee) {
+                    self.unplaced(pointee, span);
+                }
+                pointee.as_ref()
+            }
+            // Text is a string, which has no address. A slice lies where its elements do.
             Type::Reference { pointee, .. }
                 if self.held_by_value(pointee)
                     && !matches!(pointee.as_ref(), Type::TraitObject(_)) =>

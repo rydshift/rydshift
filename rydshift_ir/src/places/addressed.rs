@@ -1,0 +1,117 @@
+//! The types whose shared references a crate keeps as the places they were made of, and what each
+//! crate whose functions its code calls keeps of those it takes and gives.
+
+use std::collections::BTreeMap;
+
+use crate::item::Function;
+use crate::symbol::CrateKey;
+use crate::types::Type;
+use crate::{Crate, Origin};
+
+/// The types a crate holds a shared reference to as the place it was made of, with that place's
+/// address, where TypeScript or Swift hold a value of the type by value: those whose addresses the
+/// crate reads through a pointer made of such a reference. A crate is generated again with the
+/// types a generation refused added, until none is.
+#[derive(serde::Serialize, serde::Deserialize, Default, Clone, PartialEq, Eq, Debug)]
+pub struct Addressed(Vec<Type>);
+
+impl Addressed {
+    /// Whether a shared reference to `pointee` is addressed.
+    pub fn holds(&self, pointee: &Type) -> bool {
+        self.0.contains(pointee)
+    }
+
+    /// This set with every type of `other`.
+    pub fn joined(&self, other: &Addressed) -> Addressed {
+        self.grown(other.0.clone()).unwrap_or_else(|| self.clone())
+    }
+
+    /// Each type of the set.
+    pub fn types(&self) -> &[Type] {
+        &self.0
+    }
+
+    /// This set with the types of `refused`, where it adds any.
+    pub fn grown(&self, refused: Vec<Type>) -> Option<Addressed> {
+        let mut grown = self.clone();
+        for ty in refused {
+            if !grown.0.contains(&ty) {
+                grown.0.push(ty);
+            }
+        }
+        (grown.0.len() > self.0.len()).then_some(grown)
+    }
+}
+
+/// What a crate keeps of shared references, and what each crate it links does of those its
+/// functions take and give: code calls another crate's function as that crate generated it.
+#[derive(Clone, Debug)]
+pub struct CrateAddresses {
+    /// What the crate's own code keeps, which every crate it links keeps of its own.
+    own: Addressed,
+    key: CrateKey,
+    /// Whether code another crate generated apart from it calls its functions, as a published
+    /// translation's: those take and give values.
+    published: bool,
+    /// What each crate it links keeps; none for a published one.
+    linked: BTreeMap<CrateKey, Option<Addressed>>,
+}
+
+impl CrateAddresses {
+    /// What `krate` keeps before its generation refuses any: what the crates it links keep.
+    pub fn of(krate: &Crate) -> CrateAddresses {
+        let linked: BTreeMap<CrateKey, Option<Addressed>> = krate
+            .linked
+            .iter()
+            .map(|linked| {
+                let kept = (!published(&linked.origin)).then(|| linked.addressed.clone());
+                (linked.key, kept)
+            })
+            .collect();
+        let own = linked
+            .values()
+            .flatten()
+            .fold(Addressed::default(), |joined, kept| joined.joined(kept));
+        CrateAddresses {
+            own,
+            key: krate.key,
+            published: published(&krate.origin),
+            linked,
+        }
+    }
+
+    /// What the crate's own code keeps.
+    pub fn own(&self) -> &Addressed {
+        &self.own
+    }
+
+    /// These with the crate's own grown by `refused`, where that adds any.
+    pub fn grown(&self, refused: Vec<Type>) -> Option<CrateAddresses> {
+        let own = self.own.grown(refused)?;
+        Some(CrateAddresses {
+            own,
+            ..self.clone()
+        })
+    }
+
+    /// Whether `function` takes and gives a shared reference to `pointee` as the place it was
+    /// made of, as the crate that generated it keeps them.
+    pub fn signature_holds(&self, function: &Function, pointee: &Type) -> bool {
+        if function.symbol.krate == self.key {
+            !(self.published && function.reachable) && self.own.holds(pointee)
+        } else {
+            self.linked
+                .get(&function.symbol.krate)
+                .and_then(Option::as_ref)
+                .is_some_and(|kept| kept.holds(pointee))
+        }
+    }
+}
+
+/// Whether code generated apart from a crate of `origin` calls its functions.
+fn published(origin: &Origin) -> bool {
+    match origin {
+        Origin::Published(_) | Origin::Package { published: Some(_) } => true,
+        Origin::Package { published: None } | Origin::Dependency { .. } => false,
+    }
+}

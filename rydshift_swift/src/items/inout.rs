@@ -109,11 +109,12 @@ pub(crate) fn passed_directly(pointee: &Type) -> bool {
 /// closure's `MutRef` of a `&mut`: the place the reference reaches, where the function takes it
 /// `inout`, and the reference itself otherwise.
 pub(crate) fn handed(
+    context: &CrateContext<'_>,
     function: &Function,
     position: usize,
     value: SwiftExpression,
 ) -> SwiftExpression {
-    if passed_place(function, position).is_some() {
+    if passed_place(context, function, position).is_some() {
         SwiftExpression::InOut(Box::new(value.member("value")))
     } else {
         value
@@ -122,6 +123,6 @@ pub(crate) fn handed(
 
 /// Whether `function` takes any parameter `inout`, so a value of it is a closure that hands it
 /// each place.
-pub(crate) fn takes_inout(function: &Function) -> bool {
-    (0..function.lending.len()).any(|position| passed_place(function, position).is_some())
+pub(crate) fn takes_inout(context: &CrateContext<'_>, function: &Function) -> bool {
+    (0..function.lending.len()).any(|position| passed_place(context, function, position).is_some())
 }

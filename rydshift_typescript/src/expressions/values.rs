@@ -124,7 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let fields: Vec<&Expression> = fields.iter().collect();
-        let literal = js.array(self.operands(&fields));
+        let literal = js.array(self.held_operands(&fields));
         // Keeps the literal a tuple where TypeScript would infer an array.
         JsExpression::new_ts_satisfies_expression(
             SPAN,
@@ -143,7 +143,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let elements: Vec<&Expression> = elements.iter().collect();
         JsExpression::new_ts_satisfies_expression(
             SPAN,
-            js.array(self.operands(&elements)),
+            js.array(self.held_operands(&elements)),
             self.compile_type(&expression.ty),
             js,
         )
@@ -161,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && bound_parts.is_empty()
             && self.is_js_immutable(&value.ty)
         {
-            let compiled = self.compile_expr(value);
+            let compiled = self.compile_held(value);
             let length = self
                 .array_length(length, expression.span)
                 .unwrap_or_else(|| self.js.number(0.0));
@@ -179,14 +179,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let (statements, element) = match each {
             RepeatedValue::Evaluated => {
                 let mut element = None;
-                let statements = self.collect(|| element = Some(self.compile_expr(value)));
+                let statements = self.collect(|| element = Some(self.compile_held(value)));
                 let Some(element) = element else {
                     return self.rejected(expression.span, "rydshift: a repeated value is missing");
                 };
                 (statements, element)
             }
             RepeatedValue::Copied => {
-                let compiled = self.compile_expr(value);
+                let compiled = self.compile_held(value);
                 let name = self.spill("repeat", compiled, &value.ty);
                 let copy = self.copy_value(
                     self.js.ident(&name),
@@ -254,7 +254,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let field_refs: Vec<&Expression> = fields.iter().collect();
-        let values = self.operands(&field_refs);
+        let values = self.held_operands(&field_refs);
         match constructor {
             StdConstructor::OptionNone => js.null(),
             StdConstructor::OptionSome => js.call(self.runtime(RuntimeValue::Some), values),

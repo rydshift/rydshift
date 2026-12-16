@@ -1,0 +1,468 @@
+//! Shared references to values TypeScript holds by value, where the crate reads the addresses of
+//! pointers to them (`rydshift_ir::places::Addressed`). Such a reference is the `Ref` of the place
+//! it was made of, with that place's address, wherever its type is written, as a `&mut` of a value
+//! held by value is; where it is read as a value, its `Ref` is read.
+//!
+//! Code that holds it as the value, a trait's method or generic code, takes and gives the value,
+//! and a reference made of no place the back end names, such as a pattern's `ref` binding, is a
+//! `Ref` of no address. Each local that may hold one is followed to where its place is read or it
+//! is handed on, and a pointer made there is refused as one made of an unnamed place is. What the
+//! standard library's getters give lies where the driver lays out their elements.
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::CallItem;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::item::{Code, Function, Item};
+use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::places::{Keeping, KeptReferences};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::mem::MemFunction;
+use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
+use rydshift_ir::types::Type;
+
+pub(crate) mod given;
+pub(crate) mod signatures;
+
+use signatures::Slot;
+
+use super::super::TsCodegen;
+use super::super::body::Dest;
+use super::super::runtime::RuntimeValue;
+use super::super::runtime::javascript::ReferenceField;
+use super::access::without_copy;
+
+/// A box of `held`.
+fn boxed(held: &Type) -> Type {
+    Type::Std(StdType::Box, vec![held.clone()].into())
+}
+
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// Whether a shared reference to `pointee` keeps the place it was made of.
+    pub(crate) fn addressed_pointee(&self, pointee: &Type) -> bool {
+        !matches!(pointee, Type::Str | Type::Slice(_) | Type::TraitObject(_))
+            && self.addressed.own().holds(pointee)
+            && self.held_by_value(pointee)
+    }
+
+    /// Whether a mutable reference to `pointee`, the `Ref` made for the borrow, keeps where the
+    /// place it was made of lies: where TypeScript holds `pointee` by value and the crate reads
+    /// the address of a pointer to one.
+    pub(crate) fn addressed_mutable_pointee(&self, pointee: &Type) -> bool {
+        self.addressed_pointee(pointee)
+    }
+
+    /// `made`, the `Ref` of the mutable borrow `borrow` of `place`, placed where that place lies
+    /// where the reference keeps it, and refused where the place cannot be named.
+    pub(crate) fn placed_mutable_borrow(
+        &self,
+        made: JsExpression<'a>,
+        borrow: &Expression,
+        place: &Expression,
+    ) -> JsExpression<'a> {
+        if !self.addressed_mutable_pointee(&place.ty) {
+            return made;
+        }
+        // A reborrow `&mut *reference` is the `Ref` it borrows again, placed where that was.
+        if let ExpressionKind::Deref(inner) = &without_copy(place).kind
+            && matches!(inner.ty, Type::Reference { mutable: true, .. })
+        {
+            return made;
+        }
+        let within = self
+            .body
+            .get()
+            .and_then(|body| body.borrow_within(borrow.span));
+        match self.borrowed_address(borrow, place, within) {
+            Some(lying) => self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "placed"),
+                [made, lying],
+            ),
+            None => match self.element_size(place) {
+                Some(size) => self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "laidOutElement"),
+                    [made, size],
+                ),
+                None => {
+                    self.unplaced(&place.ty, borrow.span);
+                    made
+                }
+            },
+        }
+    }
+
+    /// Whether what `item` gives is made by borrows of this generation of the crate, which places
+    /// them: a function of the crate's own, with no parameter its result is generic over, and a
+    /// raw pointer's `as_ref`.
+    pub(crate) fn places_its_borrows(&self, item: &CallItem) -> bool {
+        match item {
+            CallItem::Function(symbol) => {
+                symbol.krate == self.krate.key
+                    && self
+                        .index
+                        .function(*symbol)
+                        .is_some_and(|callee| !callee.function.output.mentions_parameters())
+            }
+            // A raw pointer's `as_ref` gives the `Ref` the pointer is, placed where it was made.
+            CallItem::Std(StdItem::Mem(MemFunction::PointerAsRef)) => true,
+            CallItem::TraitMethod { .. } | CallItem::Std(_) | CallItem::Host(_) => false,
+        }
+    }
+
+    /// Whether a box of `held` is a cell, which has an address of its own: where TypeScript holds
+    /// `held` by value and the crate reads the address of such a box. Generic code holds a box as
+    /// its value, whatever it holds.
+    pub(crate) fn celled_box(&self, held: &Type) -> bool {
+        !matches!(
+            held,
+            Type::Str
+                | Type::Slice(_)
+                | Type::TraitObject(_)
+                | Type::Function { .. }
+                | Type::Parameter(_)
+                | Type::Projection { .. }
+        ) && self.held_by_value(held)
+            && self.addressed.own().holds(&boxed(held))
+    }
+
+    /// Whether `ty` is a box that is a cell.
+    pub(crate) fn celled_box_type(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Std(StdType::Box, held) if held.first().is_some_and(|held| self.celled_box(held)))
+    }
+
+    /// Whether the crate reads the address of any box, which its boxes are made to have.
+    pub(crate) fn reads_box_addresses(&self) -> bool {
+        self.addressed
+            .own()
+            .types()
+            .iter()
+            .any(|ty| matches!(ty, Type::Std(StdType::Box, _)))
+    }
+
+    /// `Box::new(value)`, of a value of `held` and of the layout `layouts` hands: in a crate that
+    /// reads the addresses of boxes, a cell where it is one, and of a zero-sized value at its
+    /// alignment.
+    pub(crate) fn made_box(
+        &self,
+        value: JsExpression<'a>,
+        held: &Type,
+        layouts: Option<LayoutSite>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if !self.reads_box_addresses() {
+            return value;
+        }
+        let celled = self.celled_box(held);
+        let object = !self.held_by_value(held) || matches!(held, Type::Function { .. });
+        let Some(layout) = layouts.and_then(|site| self.krate.known_layout(site)) else {
+            // Generic code is handed no layout of what it boxes.
+            self.unplaced(&boxed(held), span);
+            return value;
+        };
+        let align = self.js.bigint(&layout.memory.align.to_string());
+        match (layout.memory.size == 0, celled, object) {
+            (true, true, _) => self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "danglingCell"),
+                [value, align],
+            ),
+            (true, false, true) => self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "danglingObject"),
+                [value, align],
+            ),
+            (false, true, _) => self.js.call(self.runtime(RuntimeValue::CellRef), [value]),
+            (true | false, false, _) => value,
+        }
+    }
+
+    /// Whether `ty` is an addressed reference.
+    pub(crate) fn addressed_reference(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Reference { mutable: false, pointee } if self.addressed_pointee(pointee))
+    }
+
+    /// Starts the addressed locals of a body: none.
+    pub(crate) fn start_addressed_locals(&self) {
+        *self.addressed_locals.borrow_mut() = KeptReferences::default();
+        self.valued_locals.borrow_mut().clear();
+        self.returns_addressed.set(false);
+    }
+
+    /// Whether `function`, called directly, is handed and gives addressed references as `Ref`s:
+    /// a function of a module or of a type's own impl, which no trait's method stands for that
+    /// code holding the trait's parameters calls.
+    pub(crate) fn addresses_signature(&self, function: &Function) -> bool {
+        let own = match self.index.item_of(function.symbol) {
+            Some(Item::Function(_)) => true,
+            Some(Item::Impl(implementation)) => implementation.trait_ref.is_none(),
+            Some(Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) | Item::Trait(_)) | None => {
+                false
+            }
+        };
+        own && matches!(function.code, Code::Body { .. } | Code::Declared { .. })
+    }
+
+    /// Whether the parameter of `function` of type `ty` is an addressed reference it is handed.
+    pub(crate) fn addressed_parameter(&self, function: &Function, ty: &Type) -> bool {
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = ty
+        {
+            self.addresses_signature(function)
+                && self.addressed_reference(ty)
+                && self.addressed.signature_holds(function, pointee)
+        } else {
+            false
+        }
+    }
+
+    /// Whether `expression`, an addressed reference, is compiled as its `Ref`: everything of its
+    /// type is, but a borrow, which `compile_addressed` places, what code that holds it as the
+    /// value gives (`given.rs`), and a value a block or a branch delivers.
+    pub(crate) fn holds_addressed(&self, expression: &Expression) -> bool {
+        if !self.addressed_reference(&expression.ty) {
+            return false;
+        }
+        let inner = without_copy(expression);
+        if let ExpressionKind::Local(local) = &inner.kind {
+            return !self.valued_locals.borrow().contains(local);
+        }
+        if let ExpressionKind::Scope { value, .. } | ExpressionKind::Temporary { value, .. } =
+            &inner.kind
+        {
+            return self.holds_addressed(value);
+        }
+        if let ExpressionKind::Call { call, arguments } = &inner.kind {
+            return self.gives_ref(call, arguments, &inner.ty, inner.span);
+        }
+        // A place is held where it lies, and what a callable gives is as its signature holds it.
+        matches!(
+            inner.kind,
+            ExpressionKind::Index { .. }
+                | ExpressionKind::Field { .. }
+                | ExpressionKind::TupleField { .. }
+                | ExpressionKind::StdField { .. }
+                | ExpressionKind::Deref(_)
+                | ExpressionKind::Try { .. }
+                | ExpressionKind::CallValue { .. }
+        )
+    }
+
+    /// `value`, `expression` compiled as it is stored, read as the value it refers to where it is
+    /// an addressed reference's `Ref`.
+    pub(crate) fn read_addressed(
+        &self,
+        expression: &Expression,
+        value: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        if self.holds_addressed(expression) {
+            self.js.member(value, ReferenceField::Value.as_str())
+        } else {
+            value
+        }
+    }
+
+    /// `expression`, an addressed reference, as the `Ref` kept where `keeping` says.
+    pub(crate) fn compile_addressed(
+        &self,
+        expression: &Expression,
+        keeping: Keeping,
+    ) -> JsExpression<'a> {
+        let Type::Reference { pointee, .. } = &expression.ty else {
+            return self.compile_expr(expression);
+        };
+        let pointee = pointee.as_ref().clone();
+        let inner = without_copy(expression);
+        if self.holds_addressed(inner) {
+            let raw = self.expression(inner);
+            if let ExpressionKind::Local(local) = &inner.kind {
+                match keeping {
+                    Keeping::Local(to) => self.copy_addressed(*local, to),
+                    Keeping::Elsewhere => self.use_addressed(*local, &pointee, expression.span),
+                }
+            }
+            return raw;
+        }
+        if let ExpressionKind::Borrow {
+            mutable: false,
+            place,
+        } = &inner.kind
+        {
+            // `&*r` of a reference `r` that keeps its place is `r`.
+            if let ExpressionKind::Deref(referent) = &without_copy(place).kind
+                && self.addressed_reference(&referent.ty)
+            {
+                return self.compile_addressed(referent, keeping);
+            }
+            let within = self
+                .body
+                .get()
+                .and_then(|body| body.borrow_within(inner.span));
+            let lying = self.borrowed_address(inner, place, within);
+            if lying.is_none()
+                && let Some(placed) = self.placed_element(place, inner.span)
+            {
+                return placed;
+            }
+            let value = self.compile_expr(place);
+            let fixed = self
+                .js
+                .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value]);
+            return match lying {
+                Some(lying) => self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "placed"),
+                    [fixed, lying],
+                ),
+                None => self.unplaced_addressed(fixed, &pointee, keeping, expression.span),
+            };
+        }
+        // What a block-like expression gives is delivered to a `Ref` local in each of its arms.
+        if matches!(
+            inner.kind,
+            ExpressionKind::Block(_)
+                | ExpressionKind::Scope { .. }
+                | ExpressionKind::If { .. }
+                | ExpressionKind::Match { .. }
+                | ExpressionKind::Labelled { .. }
+                | ExpressionKind::Loop { .. }
+        ) {
+            let name = self.temp("addressed");
+            self.push(self.js.let_decl(
+                &name,
+                Some(self.addressed_type(&pointee)),
+                None,
+                false,
+            ));
+            self.expression_into(expression, &Dest::Addressed(name.clone(), keeping));
+            return self.js.ident(&name);
+        }
+        let value = self.compile_expr(expression);
+        let fixed = self
+            .js
+            .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value]);
+        self.unplaced_addressed(fixed, &pointee, keeping, expression.span)
+    }
+
+    /// The type of an addressed reference to `pointee`: the `Ref` of its place.
+    pub(crate) fn addressed_type(&self, pointee: &Type) -> oxc_ast::ast::TSType<'a> {
+        self.runtime_type_with_arguments(
+            super::super::runtime::types::RuntimeType::Ref,
+            vec![self.compile_type(pointee)],
+        )
+    }
+
+    /// `made`, a `Ref` of no address, kept where `keeping` says: a local that holds it is followed,
+    /// and one handed elsewhere is refused where the crate reads such addresses.
+    fn unplaced_addressed(
+        &self,
+        made: JsExpression<'a>,
+        pointee: &Type,
+        keeping: Keeping,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        match keeping {
+            Keeping::Local(local) => self.taint_addressed(local),
+            Keeping::Elsewhere => self.unplaced(pointee, span),
+        }
+        made
+    }
+
+    /// `to` is given the reference `from` holds.
+    fn copy_addressed(&self, from: LocalId, to: LocalId) {
+        let refused = self.addressed_locals.borrow_mut().copied(from, to);
+        for (pointee, span) in refused {
+            self.unplaced(&pointee, span);
+        }
+    }
+
+    /// The place `local` refers to is read, or `local` is handed on, at `span`.
+    pub(crate) fn use_addressed(&self, local: LocalId, pointee: &Type, span: SpanId) {
+        let refused = self.addressed_locals.borrow_mut().used(local, pointee, span);
+        if refused {
+            self.unplaced(pointee, span);
+        }
+    }
+
+    /// `local`, of an addressed reference, holds the value it refers to, which has no place the
+    /// back end names: a `Ref` made of it is followed to where its place is read.
+    pub(crate) fn value_addressed(&self, local: LocalId) {
+        let mut valued = self.valued_locals.borrow_mut();
+        if !valued.contains(&local) {
+            valued.push(local);
+        }
+    }
+
+    /// `local` may hold a reference of no address.
+    pub(crate) fn taint_addressed(&self, local: LocalId) {
+        let refused = self.addressed_locals.borrow_mut().unplaced_in(local);
+        for (pointee, span) in refused {
+            self.unplaced(&pointee, span);
+        }
+    }
+
+    /// Where the place the addressed reference local `local` refers to lies, read at `span`.
+    pub(crate) fn addressed_place(
+        &self,
+        local: LocalId,
+        pointee: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let name = self.local_name(local)?;
+        self.use_addressed(local, pointee, span);
+        Some(self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "placeOf"),
+            [self.js.ident(&name)],
+        ))
+    }
+
+    /// The function `symbol` as a value, which code calls with addressed references as their
+    /// `Ref`s or, as the standard library and generic code do, as their values: one it takes as
+    /// the value is read through, and one it takes as its `Ref` is made one, of no address, unless
+    /// the standard call it is handed to feeds it the `Ref`s of what its receiver yields. One it
+    /// gives as the value is made a `Ref` of no address.
+    pub(crate) fn function_as_value(
+        &self,
+        value: JsExpression<'a>,
+        symbol: SymbolId,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(callee) = self.index.function(symbol) else {
+            return value;
+        };
+        let fed = self.fed_items.borrow().clone();
+        let (mut valued, mut refs) = (Vec::new(), Vec::new());
+        for (position, ty) in callee.function.parameter_types().iter().enumerate() {
+            let Type::Reference { pointee, .. } = ty.as_ref() else {
+                continue;
+            };
+            if !self.addressed_reference(ty) {
+                continue;
+            }
+            let at = self.js.number(crate::index_number(position));
+            if !self.signature_ref(callee.function, Slot::Parameter(position), ty) {
+                valued.push(at);
+            } else if fed.as_ref() != Some(ty.as_ref()) {
+                self.unplaced(pointee, span);
+                refs.push(at);
+            }
+        }
+        let output = &callee.function.output;
+        let returns = self.addressed_reference(output)
+            && !self.signature_ref(callee.function, Slot::Output, output);
+        if let (true, Type::Reference { pointee, .. }) = (returns, output) {
+            self.unplaced(pointee, span);
+        }
+        if valued.is_empty() && refs.is_empty() && !returns {
+            return value;
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "adapted"),
+            [
+                value,
+                self.js.array(valued),
+                self.js.array(refs),
+                self.js.bool(returns),
+            ],
+        )
+    }
+}
+

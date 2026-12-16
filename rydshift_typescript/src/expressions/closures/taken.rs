@@ -41,20 +41,25 @@ impl<'a> TsCodegen<'_, 'a> {
             caller: call.caller,
             span,
         };
-        if self.takes_either(value) {
-            return self.hoisted_value(span, ty, || {
+        let made = if self.takes_either(value) {
+            self.hoisted_value(span, ty, || {
                 self.taking_either(self.function_value(call, ty, span), value)
-            });
-        }
-        // The function itself is registered by its key; a function that hands it what it is
-        // called at is the same function wherever code of no type parameters makes it.
-        let named = matches!(call.item, CallItem::Function(symbol)
-            if plain_function(self.index, symbol))
-            && call.caller != Some(CallerLocation::Handed);
-        if named {
-            self.function_value(call, ty, span)
+            })
         } else {
-            self.hoisted_value(span, ty, || self.function_value(call, ty, span))
+            // The function itself is registered by its key; a function that hands it what it is
+            // called at is the same function wherever code of no type parameters makes it.
+            let named = matches!(call.item, CallItem::Function(symbol)
+                if plain_function(self.index, symbol))
+                && call.caller != Some(CallerLocation::Handed);
+            if named {
+                self.function_value(call, ty, span)
+            } else {
+                self.hoisted_value(span, ty, || self.function_value(call, ty, span))
+            }
+        };
+        match &call.item {
+            CallItem::Function(symbol) => self.function_as_value(made, *symbol, span),
+            CallItem::TraitMethod { .. } | CallItem::Std(_) | CallItem::Host(_) => made,
         }
     }
 

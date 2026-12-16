@@ -38,6 +38,7 @@ use rydshift_ir::types::{
 use super::TsCodegen;
 use super::body::Dest;
 use super::body::diverges;
+use super::expressions::addressed::signatures::Slot;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::value_case;
 use super::runtime::RuntimeValue;
@@ -308,23 +309,39 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         );
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
-            .map(|param| {
+            .enumerate()
+            .map(|(position, param)| {
                 let wanted = function_body
                     .local(param.local)
                     .map_or_else(|| "_".to_string(), |local| value_case(&local.name));
+                let ty = match &param.ty {
+                    Type::Reference { pointee, .. }
+                        if self.signature_ref(function, Slot::Parameter(position), &param.ty) =>
+                    {
+                        self.addressed_type(pointee)
+                    }
+                    // An addressed reference its callers hand as the value.
+                    Type::Reference {
+                        mutable: false,
+                        pointee,
+                    } if self.addressed_pointee(pointee) => {
+                        self.value_addressed(param.local);
+                        self.compile_type(pointee)
+                    }
+                    _ if self.hasher_parameter(&param.ty, parent, &function.generics) => {
+                        self.runtime_type(RuntimeType::Hasher)
+                    }
+                    _ => self.receiver_type(&param.ty, &param.ty),
+                };
                 JsParam {
                     name: self.bind_local(param.local, &wanted),
-                    ty: Some(
-                        if self.hasher_parameter(&param.ty, parent, &function.generics) {
-                            self.runtime_type(RuntimeType::Hasher)
-                        } else {
-                            self.receiver_type(&param.ty, &param.ty)
-                        },
-                    ),
+                    ty: Some(ty),
                     optional: false,
                 }
             })
             .collect();
+        let returns_addressed = self.signature_ref(function, Slot::Output, &function.output);
+        self.returns_addressed.set(returns_addressed);
         self.generic_params(function, parent, &mut params);
         // What a callback writes is no value of the function's output.
         let made = matches!(returned, FunctionBody::Made(_));
@@ -372,6 +389,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             params,
             return_type: if made {
                 self.js.ty_unknown()
+            } else if let Type::Reference { pointee, .. } = &function.output
+                && returns_addressed
+            {
+                self.addressed_type(pointee)
+            } else if let Type::Reference { pointee, .. } = &function.output
+                && self.addressed_reference(&function.output)
+            {
+                // What its callers take as the value.
+                self.compile_type(pointee)
             } else if self.hasher_parameter(&function.output, parent, &function.generics) {
                 self.runtime_type(RuntimeType::Hasher)
             } else {

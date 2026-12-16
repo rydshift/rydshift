@@ -26,7 +26,9 @@ pub(super) fn holds_value(ty: &Type) -> bool {
 
 impl<'ir> Lowering<'ir, '_> {
     /// `expression` as a Swift value, after the statements its evaluation needs.
-    pub(crate) fn value(
+    /// `expression`'s value as it is stored: an addressed reference's `MutRef` where it is kept
+    /// as one (`addressed_references.rs`).
+    pub(crate) fn stored_value(
         &mut self,
         expression: &'ir Expression,
         out: &mut Vec<Statement>,

@@ -92,8 +92,17 @@ addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*con
 `Unaddressed` of a slice or a string), and one with an address is compared, ordered, hashed, written
 by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an `AtomicPtr`, through
 `RawPointers.Thin` of its kind, a wide one by its metadata after its address; a `{:p}` of a
-reference to one is `RawPointers.Referenced`, `KeptReferenced` or `DynamicReferenced`, and of a
-shared reference to a value Swift holds by value, which is a copy of it, is refused at its span. A
+reference to one is `RawPointers.Referenced`, `KeptReferenced` or `DynamicReferenced`. A shared
+reference to a value Swift holds by value is a copy of it, except where the crate reads the address
+of a pointer to its type: the crate is generated again with that type addressed
+(`rydshift_ir::places::Addressed`), and a shared reference to it a local, a function's parameter or
+its result keeps is the `RawPointers.fixed(_:at:)` `MutRef` of the place it was made of, read as the
+value everywhere else and handed on as itself, which `{:p}` writes through `ValuedReferenced`
+(`body/addressed_references.rs`). A function of a module or of a type's own impl takes and gives
+them so, as the crate that generated it keeps them, and one of a published translation that another
+crate reaches takes and gives values; as a value, the function is wrapped to take and give values.
+One that keeps no place, as one the standard library gives or a closure is handed, is refused where
+the address of its place is read. A
 pointer to a value an island keeps or to one Swift holds by value erased to `*const ()` is a
 `RawPointers.Placement`, the pointer beside its address. An `AtomicPtr` is
 the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries the driver's

@@ -2,7 +2,7 @@
 //! of a type parameter.
 
 use rydshift_ir::expression::Expression;
-use rydshift_ir::item::{Code, Function};
+use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

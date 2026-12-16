@@ -116,9 +116,21 @@ impl<'ir> Lowering<'ir, '_> {
         call: Option<&'ir Call>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        // A function that keeps addressed references is handed and gives them as their values by
+        // code calling it as a value: those it is handed have no address.
+        let addressed_output = self
+            .module
+            .addressed_parameter(function, &function.output);
+        let addressed_params: Vec<bool> = function
+            .parameter_types()
+            .iter()
+            .map(|ty| self.module.addressed_parameter(function, ty))
+            .collect();
+        let addresses = addressed_output || addressed_params.contains(&true);
         if !function.caller.tracks()
-            && !takes_inout(function)
+            && !takes_inout(self.module.context, function)
             && !self.module.context.main_actor.runs_on_main(function.symbol)
+            && !addresses
         {
             let params: Vec<Type> = function
                 .parameter_types()
@@ -138,7 +150,19 @@ impl<'ir> Lowering<'ir, '_> {
         for (position, ty) in function.parameter_types().into_iter().enumerate() {
             let name = self.fresh("argument");
             params.push((name.clone(), self.ty(&ty, span)?));
-            arguments.push(handed(function, position, SwiftExpression::Name(name)));
+            let argument = match ty.as_ref() {
+                Type::Reference { pointee, .. }
+                    if addressed_params.get(position).copied().unwrap_or(false) =>
+                {
+                    self.unplaced(pointee, span);
+                    Runtime::RawPointers
+                        .value()
+                        .member("fixed")
+                        .call(vec![SwiftExpression::Name(name)])
+                }
+                _ => SwiftExpression::Name(name),
+            };
+            arguments.push(handed(self.module.context, function, position, argument));
         }
         if function.caller.tracks() {
             let Some(call) = call else {
@@ -167,7 +191,11 @@ impl<'ir> Lowering<'ir, '_> {
             params,
             throws: Some(panics()),
             output: self.ty(&function.output, span)?,
-            body: vec![Statement::Return(Some(callee.call(arguments).tried()))],
+            body: vec![Statement::Return(Some(if addressed_output {
+                callee.call(arguments).member("value").tried()
+            } else {
+                callee.call(arguments).tried()
+            }))],
         })
     }
 }

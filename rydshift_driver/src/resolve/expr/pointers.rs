@@ -199,7 +199,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         borrow: Ty<'tcx>,
         span: Span,
     ) -> Expression {
-        Expression {
+        let borrowed = Expression {
             kind: ExpressionKind::Borrow {
                 mutable,
                 place: Box::new(self.place_operand(place)),
