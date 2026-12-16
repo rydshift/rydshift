@@ -11,7 +11,7 @@ use rydshift_ir::island::shim::rooted::{reached_crates, standard_names};
 use rydshift_ir::island::shim::{payloads_module, record_injections, wire_files, wire_module};
 
 use super::copies::{copied_position, is_copy};
-use super::session::source_files;
+use super::externs::reached_library;
 use super::{DEPENDENCIES, HOSTED, OWN, read_json};
 use crate::driver::freshness::DRIVER_SOURCES;
 use crate::driver::messages::resolved;
@@ -247,21 +247,47 @@ fn rooted_names(injections: &mut Vec<Injection>, root: &Path) {
 }
 
 /// The arguments that have rustc find each crate `injections` name that cargo names to it in `args`
-/// only as a dependency's dependency: one whose types a dependency re-exports.
-pub(super) fn reached(args: &[String], injections: &[Injection]) -> Vec<String> {
+/// only as a dependency's dependency, one whose types a dependency re-exports: the library the
+/// dependencies were compiled against, or, where no record says, wherever dependencies are.
+pub(super) fn reached(args: &[String], injections: &[Injection]) -> Result<Vec<String>, String> {
     let given: BTreeSet<&str> = values(args, "--extern")
         .map(|given| given.split_once('=').map_or(given, |(name, _)| name))
         .map(|name| name.rsplit(':').next().unwrap_or(name))
         .chain(["core", "std"])
         .collect();
     let named = reached_crates(injections.iter().map(|injection| injection.source.as_str()));
-    if named.is_subset(&given) {
-        return Vec::new();
+    let mut reached = Vec::new();
+    let mut searched = false;
+    for krate in named.difference(&given) {
+        match reached_library(args, krate)? {
+            Some(library) => {
+                reached.extend(["--extern".to_owned(), format!("{krate}={}", library.display())]);
+            }
+            None if !searched => {
+                searched = true;
+                reached.extend(
+                    values(args, "-L")
+                        .filter_map(|searched| searched.strip_prefix("dependency="))
+                        .flat_map(|directory| ["-L".to_owned(), format!("crate={directory}")]),
+                );
+            }
+            None => {}
+        }
     }
-    values(args, "-L")
-        .filter_map(|searched| searched.strip_prefix("dependency="))
-        .flat_map(|directory| ["-L".to_owned(), format!("crate={directory}")])
-        .collect()
+    Ok(reached)
+}
+
+/// The files of Rust source among `args`.
+pub(super) fn source_files(args: &[String]) -> impl Iterator<Item = &Path> {
+    args.iter()
+        .map(Path::new)
+        .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
+}
+
+/// The crate's root as rustc is given it among `args`: the file that resolves to `root`.
+pub(super) fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
+    source_files(args)
+        .find(|path| std::fs::canonicalize(path).is_ok_and(|resolved| resolved == root))
 }
 
 /// Every value rustc is given for `flag` among `args`.
@@ -383,8 +409,11 @@ mod tests {
             position: Position::End,
             source: format!("impl crate::__rydshift_extern_{krate}::Codec for u8 {{}}"),
         };
-        assert!(reached(&args, &[naming("facade"), naming("core")]).is_empty());
-        assert_eq!(reached(&args, &[naming("base")]), ["-L", "crate=deps"]);
+        assert_eq!(reached(&args, &[naming("facade"), naming("core")]), Ok(Vec::new()));
+        assert_eq!(
+            reached(&args, &[naming("base")]),
+            Ok(["-L", "crate=deps"].map(str::to_owned).to_vec())
+        );
     }
 
     #[test]

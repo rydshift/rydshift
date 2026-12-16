@@ -250,6 +250,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         .to_owned();
     let name = unit_name(unit, &crate_name);
     let found = role_of(rustc_args).and_then(|role| {
+        externs::record(rustc_args)?;
         let written = find_written(manifests, role, &name, rustc_args)?;
         record_written(manifests, role, &name, rustc_args)?;
         Ok(written)
@@ -366,7 +367,13 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     // What is written into the crate names the standard library, which a crate without it does
     // not declare.
     args.extend(["--extern".to_string(), "std".to_string()]);
-    args.extend(reached(&args, &injections));
+    match reached(&args, &injections) {
+        Ok(reached) => args.extend(reached),
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    }
     // The island compiles the code the analysis read.
     let platforms = match island_platforms() {
         Ok(platforms) => platforms,

@@ -1,7 +1,7 @@
 //! The Rust written into a crate with islands, as text.
 
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use super::{Declaring, Exported, codecs_module, exports_module};
 use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend};
