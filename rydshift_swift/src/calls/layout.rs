@@ -36,6 +36,10 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some(usize(value.member(member)))
             }
+            LayoutFunction::FromSizeAlign => {
+                let values = self.operands(arguments.iter(), out)?;
+                Some(rust_layout().member("fromSizeAlign").call(values))
+            }
             LayoutFunction::Enclosing => {
                 let values = self.operands(arguments.iter(), out)?;
                 Some(rust_layout().member("enclosing").call(values))
@@ -134,6 +138,7 @@ impl<'ir> Lowering<'ir, '_> {
                     | LayoutFunction::Size
                     | LayoutFunction::Align
                     | LayoutFunction::Enclosing
+                    | LayoutFunction::FromSizeAlign
                     | LayoutFunction::SizeOfVal
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::ForValue
@@ -159,7 +164,12 @@ impl<'ir> Lowering<'ir, '_> {
         };
         Some(match argument.ty.peel_references() {
             Type::Slice(_) => Some(usize(self.one(arguments, span, out)?.member("count"))),
-            Type::Str => Some(self.one(arguments, span, out)?.member("len")),
+            // Operating-system text, a path and a C string, nul and all, are vectors of bytes.
+            Type::Str
+            | Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _)
+            | Type::Std(StdType::CStr(CStrType::CStr), _) => {
+                Some(self.one(arguments, span, out)?.member("len"))
+            }
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -197,6 +207,7 @@ fn measured(function: LayoutFunction, layout: SwiftExpression) -> SwiftExpressio
         | LayoutFunction::Size
         | LayoutFunction::Align
         | LayoutFunction::Enclosing
+        | LayoutFunction::FromSizeAlign
         | LayoutFunction::TypeName
         | LayoutFunction::TypeNameOfVal => layout,
     }

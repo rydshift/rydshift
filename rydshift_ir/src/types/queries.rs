@@ -198,6 +198,7 @@ fn naming_count(std_type: StdType) -> usize {
         | StdType::DecodeUtf16Error
         | StdType::Utf8Chunk
         | StdType::FpCategory
+        | StdType::IntErrorKind
         | StdType::Ordering
         | StdType::TypeId
         | StdType::Discriminant
@@ -235,6 +236,7 @@ fn naming_count(std_type: StdType) -> usize {
         | StdType::FmtError
         | StdType::Formatter
         | StdType::Layout
+        | StdType::LayoutError
         | StdType::DebugStruct
         | StdType::DebugTuple
         | StdType::DebugList

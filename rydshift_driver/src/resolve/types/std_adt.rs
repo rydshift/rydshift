@@ -139,6 +139,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::DecodeUtf16Error
                     | StdType::Utf8Chunk
                     | StdType::FpCategory
+                    | StdType::IntErrorKind
                     | StdType::Ordering
                     | StdType::TypeId
                     | StdType::Assume
@@ -174,6 +175,7 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::FmtError
                     | StdType::Formatter
                     | StdType::Layout
+                    | StdType::LayoutError
                     | StdType::DebugStruct
                     | StdType::DebugTuple
                     | StdType::DebugList

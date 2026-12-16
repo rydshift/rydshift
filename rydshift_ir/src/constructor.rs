@@ -12,7 +12,7 @@ use super::std_item::{EntryVariant, StdType};
 
 pub mod kinds;
 
-use kinds::{Delimiter, FpCategory, IoErrorKind, MulticastScope, Spacing};
+use kinds::{Delimiter, FpCategory, IntErrorKind, IoErrorKind, MulticastScope, Spacing};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum StdConstructor {
@@ -55,6 +55,8 @@ pub enum StdConstructor {
     IoErrorKind(IoErrorKind),
     /// A variant of `num::FpCategory`, held by its name.
     FpCategory(FpCategory),
+    /// A variant of `num::IntErrorKind`, held by its name.
+    IntErrorKind(IntErrorKind),
     /// A variant of `net::Ipv6MulticastScope`, held by its discriminant.
     MulticastScope(MulticastScope),
     /// A variant of `proc_macro::Delimiter` and of `proc_macro::Spacing`, held by its name.
@@ -111,6 +113,9 @@ impl StdConstructor {
         }
         if ty == StdType::FpCategory {
             return FpCategory::parse(variant).map(Self::FpCategory);
+        }
+        if ty == StdType::IntErrorKind {
+            return IntErrorKind::parse(variant).map(Self::IntErrorKind);
         }
         if ty == StdType::ProcMacro(ProcMacroType::Delimiter) {
             return Delimiter::parse(variant).map(Self::Delimiter);

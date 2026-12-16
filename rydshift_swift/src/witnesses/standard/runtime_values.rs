@@ -116,11 +116,22 @@ impl SwiftCodegen<'_> {
                 Witnessed::Clone | Witnessed::Copy => {
                     Some(copied(Runtime::Layout(LayoutName::RustLayout)))
                 }
-                Witnessed::Format(FmtTrait::Debug) => {
+                Witnessed::Format(FmtTrait::Debug) | Witnessed::PartialEq | Witnessed::Hash => {
                     Some(member(Runtime::Layout(LayoutName::RustLayout)))
                 }
                 Witnessed::Format(_)
-                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hasher => absent(),
+            },
+            RuntimeValueKind::LayoutError => match witnessed {
+                Witnessed::Clone | Witnessed::Copy => {
+                    Some(Runtime::Copied.ty(vec![crate::swift::Type::unit()]))
+                }
+                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display) | Witnessed::PartialEq => {
+                    Some(member(Runtime::Layout(LayoutName::LayoutError)))
+                }
+                Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
@@ -152,6 +163,7 @@ pub(super) enum RuntimeValueKind {
     Context,
     ContextBuilder,
     Layout,
+    LayoutError,
 }
 
 impl RuntimeValueKind {
@@ -178,6 +190,8 @@ impl RuntimeValueKind {
             Some(Self::ContextBuilder)
         } else if *std_type == StdType::Layout {
             Some(Self::Layout)
+        } else if *std_type == StdType::LayoutError {
+            Some(Self::LayoutError)
         } else {
             None
         }

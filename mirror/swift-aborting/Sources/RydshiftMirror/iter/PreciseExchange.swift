@@ -60,6 +60,7 @@ extension FilterIter {
         swapHeld(with: other)
         Swift.swap(&source, &other.source)
         Swift.swap(&predicate, &other.predicate)
+        Swift.swap(&located, &other.located)
         Swift.swap(&remaking, &other.remaking)
     }
 }
@@ -75,6 +76,7 @@ extension FilterMapIter {
         swapHeld(with: other)
         Swift.swap(&source, &other.source)
         Swift.swap(&mapper, &other.mapper)
+        Swift.swap(&located, &other.located)
         Swift.swap(&remaking, &other.remaking)
     }
 }
@@ -132,6 +134,7 @@ extension TakeWhileIter {
         swapHeld(with: other)
         Swift.swap(&source, &other.source)
         Swift.swap(&predicate, &other.predicate)
+        Swift.swap(&located, &other.located)
         Swift.swap(&remaking, &other.remaking)
         Swift.swap(&finished, &other.finished)
     }
@@ -148,6 +151,7 @@ extension SkipWhileIter {
         swapHeld(with: other)
         Swift.swap(&source, &other.source)
         Swift.swap(&predicate, &other.predicate)
+        Swift.swap(&located, &other.located)
         Swift.swap(&remaking, &other.remaking)
         Swift.swap(&skipped, &other.skipped)
     }
@@ -194,6 +198,7 @@ extension InspectIter {
         swapHeld(with: other)
         Swift.swap(&source, &other.source)
         Swift.swap(&inspector, &other.inspector)
+        Swift.swap(&located, &other.located)
         Swift.swap(&remaking, &other.remaking)
     }
 }

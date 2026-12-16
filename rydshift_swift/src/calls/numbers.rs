@@ -12,6 +12,7 @@ use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
+use super::library::called::{Called, Panics};
 use crate::body::Lowering;
 use crate::calls::net::net_runtime_of;
 use crate::runtime::{CText, Runtime};
@@ -72,6 +73,13 @@ impl<'ir> Lowering<'ir, '_> {
             NumFunction::NonZero(function) => {
                 self.non_zero_call(function, arguments, output, span, out)
             }
+            NumFunction::ParseIntErrorKind => self.runtime_call(
+                Called::Made(Runtime::ParseIntError, "kindOf"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
             NumFunction::TryFrom | NumFunction::TryInto => {
                 let source = arguments.first().map(|argument| &argument.ty)?;
                 let value = self.one(arguments, span, out)?;

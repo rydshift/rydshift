@@ -6,6 +6,7 @@ use std::rc::Rc;
 use super::record_caught;
 
 mod adapters;
+mod called;
 mod collected;
 mod consumed;
 mod consumers;
@@ -26,7 +27,7 @@ pub(super) const UNREACHABLE: &[&str] = &["iteratorCountAdd", "iteratorPositionA
 
 /// The oracle field of an iterators site.
 pub(super) fn field(name: &str) -> Option<&'static str> {
-    same_named_fields!("iterators", name;
+    called::field(name).or_else(|| same_named_fields!("iterators", name;
         "integerSumI8Overflow", "integerSumI16Overflow", "integerSumI32Overflow",
         "integerSumI64Overflow", "integerSumI128Overflow", "integerSumIsizeOverflow",
         "integerSumU8Overflow", "integerSumU16Overflow", "integerSumU32Overflow",
@@ -146,7 +147,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "extendOneExtend", "extendOneUncheckedExtendOne", "partitionExtendOneLeft", "partitionExtendOneRight", "tupleExtendOne",
         "tupleExtendReserve", "singleExtendExtend", "singleExtendOne", "singleExtendReserve",
         "singleFromIterExtend",
-    )
+    ))
 }
 
 fn record_clone<I: Clone>(name: &str, make: impl FnOnce(&Rc<RefCell<u8>>) -> I) -> io::Result<()> {
@@ -437,6 +438,7 @@ pub(super) fn record_cases() -> io::Result<()> {
     for_eached::record_for_each_sites()?;
     adapters::record_adapter_sites()?;
     record_clone_sites()?;
+    called::record_called_sites()?;
     collected::record_collected_sites()?;
     collected::record_extension_sites()?;
     record_cycle_sites()?;

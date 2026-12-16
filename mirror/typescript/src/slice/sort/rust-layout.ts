@@ -179,6 +179,21 @@ export function queriedArray<L extends RustLayout>(
 	return { ok: true, value: { size: layoutSize(bytes), align: element.align } };
 }
 
+/**
+ * `Layout::from_size_align`: the layout of `size` bytes aligned to `align`, or its zero-sized
+ * error where `align` is no power of two or `size` rounded up to it passes `isize::MAX`.
+ */
+export function fromSizeAlign(
+	size: number | bigint,
+	align: number | bigint,
+): { readonly ok: true; readonly value: RustLayout } | { readonly ok: false; readonly error: undefined } {
+	const exactAlign = BigInt(align);
+	if (exactAlign === 0n || (exactAlign & (exactAlign - 1n)) !== 0n) return { ok: false, error: undefined };
+	const exactBytes = BigInt(size);
+	if (exactBytes > (1n << 63n) - exactAlign) return { ok: false, error: undefined };
+	return { ok: true, value: { size: layoutSize(exactBytes), align: Number(exactAlign) } };
+}
+
 /** `[element; count]`. */
 export function arrayLayout<L extends RustLayout>(element: L, count: LayoutSize): RustLayout {
 	return rustLayout(

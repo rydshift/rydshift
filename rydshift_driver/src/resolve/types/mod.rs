@@ -320,14 +320,6 @@ impl<'tcx> Resolver<'tcx> {
             TyKind::Adt(adt, args) if self.is_user(adt.did()) => {
                 self.user_adt_type(*adt, args, ty, span)
             }
-            // `LayoutError` is a private-field zero-sized error. Its only observable value is
-            // represented exactly by unit inside the translated `Result`.
-            TyKind::Adt(adt, _)
-                if super::paths::std_path(self.tcx, adt.did())
-                    == "core::alloc::layout::LayoutError" =>
-            {
-                Type::Unit
-            }
             TyKind::Adt(adt, args) if !self.is_user(adt.did()) => {
                 self.std_adt_type(adt, args, ty, span)
             }

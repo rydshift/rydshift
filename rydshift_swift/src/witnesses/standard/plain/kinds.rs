@@ -23,7 +23,7 @@ pub(in crate::witnesses::standard) enum Plain {
     /// ordered and hashed by where `ErrorKind` declares it.
     IoErrorKind,
     /// An enum with no fields held as its variant's name, which its derives write, copy and
-    /// compare: an `FpCategory`, a `Delimiter`, a `Spacing`.
+    /// compare: an `FpCategory`, an `IntErrorKind`, a `Delimiter`, a `Spacing`.
     NamedVariant,
     /// A `Discriminant`, its discriminant's: compared, hashed and formatted as it.
     Discriminant,
@@ -157,6 +157,7 @@ impl Plain {
             (StdType::Ordering, Plain::Ordering),
             (StdType::IoErrorKind, Plain::IoErrorKind),
             (StdType::FpCategory, Plain::NamedVariant),
+            (StdType::IntErrorKind, Plain::NamedVariant),
             (
                 StdType::ProcMacro(ProcMacroType::Delimiter),
                 Plain::NamedVariant,
@@ -327,6 +328,10 @@ impl Plain {
                     &[DEBUG, DISPLAY, Witnessed::Clone, Witnessed::PartialEq],
                 ),
             ),
+            (StdType::Stdout, library(Runtime::Stdout, &[DEBUG])),
+            (StdType::StdoutLock, library(Runtime::StdoutLock, &[DEBUG])),
+            (StdType::Stderr, library(Runtime::Stderr, &[DEBUG])),
+            (StdType::StderrLock, library(Runtime::StderrLock, &[DEBUG])),
             (
                 StdType::Stdin,
                 library(Runtime::Reading(Reading::Stdin), &[DEBUG]),

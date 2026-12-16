@@ -291,6 +291,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
                     | StdConstructor::FpCategory(_)
+                    | StdConstructor::IntErrorKind(_)
                     | StdConstructor::Delimiter(_)
                     | StdConstructor::Spacing(_) => {
                         return self
@@ -305,6 +306,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::IoErrorKind(kind) => js.string(kind.name()),
             StdConstructor::FpCategory(category) => js.string(category.name()),
+            StdConstructor::IntErrorKind(kind) => js.string(kind.name()),
             StdConstructor::Delimiter(delimiter) => js.string(delimiter.name()),
             StdConstructor::Spacing(spacing) => js.string(spacing.name()),
             StdConstructor::MulticastScope(scope) => js.number(f64::from(scope.discriminant())),

@@ -310,7 +310,9 @@ extension FilterIter {
                     FilterIter(source, remaking.cloned()).dropsAs(value)
                 }
             }
-            return FilterIter(source, value.predicate).dropsAs(value)
+            let made = FilterIter(source, value.predicate)
+            made.located = value.located
+            return made.dropsAs(value)
         }
     }
 }
@@ -328,7 +330,9 @@ extension FilterMapIter {
                     FilterMapIter(source, remaking.cloned()).dropsAs(value)
                 }
             }
-            return FilterMapIter(source, value.mapper).dropsAs(value)
+            let made = FilterMapIter(source, value.mapper)
+            made.located = value.located
+            return made.dropsAs(value)
         }
     }
 }
@@ -346,7 +350,9 @@ extension MapWhileIter {
                     MapWhileIter(source, calling: value.calling, remaking.cloned()).dropsAs(value)
                 }
             }
-            return MapWhileIter(source, calling: value.calling, value.mapper).dropsAs(value)
+            let made = MapWhileIter(source, calling: value.calling, value.mapper)
+            made.located = value.located
+            return made.dropsAs(value)
         }
     }
 }
@@ -363,7 +369,9 @@ extension InspectIter {
                     InspectIter(source, remaking.cloned()).dropsAs(value)
                 }
             }
-            return InspectIter(source, value.inspector).dropsAs(value)
+            let made = InspectIter(source, value.inspector)
+            made.located = value.located
+            return made.dropsAs(value)
         }
     }
 }
@@ -385,6 +393,7 @@ extension TakeWhileIter {
                 made = TakeWhileIter(source, value.predicate)
             }
             made.finished = value.finished
+            made.located = value.located
             return made.dropsAs(value)
         }
     }
@@ -407,6 +416,7 @@ extension SkipWhileIter {
                 made = SkipWhileIter(source, value.predicate)
             }
             made.skipped = value.skipped
+            made.located = value.located
             return made.dropsAs(value)
         }
     }

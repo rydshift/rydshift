@@ -118,6 +118,14 @@ public struct RustLayout: Equatable, Sendable {
             uninhabited: element.uninhabited && count != 0))
     }
 
+    /// `Layout::from_size_align`: the layout of `size` bytes aligned to `align`, or its error where
+    /// `align` is no power of two or `size` rounded up to it passes `isize::MAX`.
+    public static func fromSizeAlign(_ size: Swift.UInt, _ align: Swift.UInt) -> RustResult<RustLayout, Void> {
+        guard align != 0 && align & (align - 1) == 0 else { return .err(()) }
+        guard size <= Swift.UInt(Swift.Int.max) - (align - 1) else { return .err(()) }
+        return .ok(RustLayout(size: Swift.Int(size), align: Swift.Int(align)))
+    }
+
     /// `Layout::for_value` of a slice or text: `count` elements of `element`'s layout.
     public static func unsized(_ element: RustLayout, _ count: Swift.UInt) -> RustLayout {
         RustLayout(size: element.size * Swift.Int(count), align: element.align)

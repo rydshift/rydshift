@@ -197,6 +197,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Std(
                 StdType::Ordering
                 | StdType::Alignment
+                // A layout is a size and an alignment, which nothing changes.
+                | StdType::Layout
+                | StdType::LayoutError
                 | StdType::FmtArgument
                 | StdType::ExitCode
                 | StdType::Utf8Error
@@ -216,6 +219,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::CStr(CStrType::FromBytesUntilNulError)
                 // An enum held as its variant's name is text, which nothing changes.
                 | StdType::FpCategory
+                | StdType::IntErrorKind
                 | StdType::IoErrorKind
                 | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
                 _,
@@ -272,6 +276,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Std(
                 StdType::Ordering
                 | StdType::Alignment
+                // A layout is a size and an alignment, which nothing changes.
+                | StdType::Layout
+                | StdType::LayoutError
                 | StdType::FmtArgument
                 | StdType::ExitCode
                 | StdType::Utf8Error
@@ -288,6 +295,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::FmtError
                 | StdType::CStr(CStrType::FromBytesUntilNulError)
                 | StdType::FpCategory
+                | StdType::IntErrorKind
                 | StdType::IoErrorKind
                 | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
                 _,

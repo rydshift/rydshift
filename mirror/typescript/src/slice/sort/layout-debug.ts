@@ -1,5 +1,6 @@
-// `Debug` of `alloc::Layout`, which Rust derives: its size, and its alignment as `Alignment`
-// writes one, the power of two beside its exponent.
+// `Debug`, `PartialEq` and `Hash` of `alloc::Layout`, which Rust derives: its size, and its
+// alignment, which `Debug` writes as `Alignment` does, the power of two beside its exponent. And
+// those of `LayoutError`, which holds nothing.
 
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
 import { type FmtResult, writeStr } from "../../fmt/fmt.ts";
@@ -31,3 +32,37 @@ export const DebugLayout: Debug<RustLayout> = {
 			),
 		),
 };
+
+/** `PartialEq` and `Eq` of a `Layout`, which Rust derives over its size and its alignment. */
+export const PartialEqLayout: PartialEq<RustLayout> = {
+	isEq: true,
+	eq: (left, right) => exactSize(left.size) === exactSize(right.size) && left.align === right.align,
+};
+
+/** `Clone` of a `Layout`, a size and an alignment that nothing changes: the layout itself. */
+export const CloneLayout: Clone<RustLayout> = { clone: (layout) => layout };
+
+/** `Hash` of a `Layout`: its size, then its alignment, which hashes as the `usize` it is. */
+export const HashLayout: Hash<RustLayout> = {
+	hash: (value, state) => {
+		writeUsize(state, value.size);
+		writeUsize(state, value.align);
+		return undefined;
+	},
+};
+
+/** `LayoutError`'s derived `Debug`, which writes its name. */
+export const DebugLayoutError: Debug<undefined> = {
+	fmt: (_error, formatter) => writeStr(formatter, "LayoutError"),
+};
+
+/** `LayoutError`'s `Display`, which writes its message unpadded. */
+export const DisplayLayoutError: Display<undefined> = {
+	fmt: (_error, formatter) => writeStr(formatter, "invalid parameters to Layout::from_size_align"),
+};
+
+/** `LayoutError`'s derived `Clone`, of a value that holds nothing. */
+export const CloneLayoutError: Clone<undefined> = { clone: () => undefined };
+
+/** `LayoutError`'s derived `PartialEq` and `Eq`: every one is equal. */
+export const PartialEqLayoutError: PartialEq<undefined> = { isEq: true, eq: () => true };

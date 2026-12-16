@@ -6,6 +6,11 @@ public struct ParseIntError: Equatable {
         self.kind = kind
     }
 
+    /// `ParseIntError::kind`: why the text was no integer, held by the variant's name.
+    public static func kindOf(_ error: ParseIntError) -> Swift.String {
+        error.kind.name.description
+    }
+
     /// As its derive writes it: a struct of the kind.
     public enum Debug: DebugWitness {
         public typealias Value = ParseIntError

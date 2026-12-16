@@ -7,8 +7,10 @@ use std::collections::BTreeMap;
 use super::symbol::{CrateKey, SymbolId};
 use super::types::IntType;
 
+pub mod measure;
 pub mod recipe;
 
+use measure::UnsizedMeasure;
 use recipe::{LayoutRecipe, MemoryLayout};
 
 /// What Rust's sorts read of the type they sort, which decides how they compare: its size in
@@ -27,6 +29,9 @@ pub struct TypeLayout {
     pub identity: super::call::TypeIdentity,
     /// How `mem::discriminant` reads this type. A non-enum has the single `u8` value zero.
     pub discriminant: DiscriminantLayout,
+    /// How a value of this type, unsized, is measured, where it is one: `memory` is then the
+    /// layout of what lies before its unsized part.
+    pub measure: Option<UnsizedMeasure>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]

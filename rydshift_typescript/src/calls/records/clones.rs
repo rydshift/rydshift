@@ -246,6 +246,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::DecodeUtf16Error
                 | StdType::Utf8Chunk
                 | StdType::FpCategory
+                | StdType::IntErrorKind
                 | StdType::Ordering
                 | StdType::TypeId
                 | StdType::Discriminant
@@ -269,6 +270,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::FmtError
                 | StdType::Formatter
                 | StdType::Layout
+                | StdType::LayoutError
                 | StdType::DebugStruct
                 | StdType::DebugTuple
                 | StdType::DebugList

@@ -115,3 +115,13 @@ const encoder = new TextEncoder();
 export function writeStdout(text: string): Result<undefined, IoError> {
 	return StdoutWrite.writeAll(undefined, Array.from(encoder.encode(text)));
 }
+
+/** `Debug` of a stream or its lock: its name, and nothing of what it shares or holds. */
+function named(name: string): Debug<unknown> {
+	return { fmt: (_stream, formatter) => finishNonExhaustiveDebugStruct(debugStruct(formatter, name)) };
+}
+
+export const DebugStdout: Debug<unknown> = named("Stdout");
+export const DebugStdoutLock: Debug<unknown> = named("StdoutLock");
+export const DebugStderr: Debug<unknown> = named("Stderr");
+export const DebugStderrLock: Debug<unknown> = named("StderrLock");

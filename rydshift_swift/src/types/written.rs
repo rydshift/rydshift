@@ -167,9 +167,11 @@ impl SwiftCodegen<'_> {
                 .take(1)
                 .map(|argument| self.swift_type(argument, span))
                 .collect::<Option<_>>()?),
-            Type::Std(StdType::IoErrorKind | StdType::FpCategory, _) => {
+            Type::Std(StdType::IoErrorKind | StdType::FpCategory | StdType::IntErrorKind, _) => {
                 SwiftType::named("Swift", &["String"])
             }
+            // A `LayoutError` holds nothing.
+            Type::Std(StdType::LayoutError, _) => SwiftType::unit(),
             Type::Std(StdType::Assume, _) => SwiftType::Tuple(
                 std::iter::repeat_n(SwiftType::named("Swift", &["Bool"]), 4).collect(),
             ),

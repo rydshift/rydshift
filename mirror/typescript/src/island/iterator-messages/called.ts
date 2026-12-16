@@ -2,7 +2,7 @@
 // message: its own state, the function by the codec its type has (a function by its key, a
 // closure by its definition and what it captured), then its source. Each is the one adapter of
 // its kind among the iterators an `Items` may be made by (`stepped_items.rs`).
-import { mapTracked } from "../../iter/adapters.ts";
+import { tracking } from "../../lang/tracked.ts";
 import {
 	cloneFilter,
 	cloneFilterMap,
@@ -177,7 +177,7 @@ export function mapped<S, T>(
 			if (readFlag(reader)) {
 				if (tracked === undefined) return panic("rydshift: a worker's message holds a map by a function that tracks its caller, of a type that does not");
 				const made = tracked.decode(reader);
-				return mapTracked(wire.decode(reader), made);
+				return new MapIter(wire.decode(reader), tracking(made));
 			}
 			const made = mapper.decode(reader);
 			return new MapIter(wire.decode(reader), made);

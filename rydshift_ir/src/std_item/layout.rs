@@ -12,6 +12,9 @@ parsed_items! {
         NeedsDrop = "core::mem::needs_drop" | "core::intrinsics::needs_drop",
         New = "core::alloc::layout::Layout::new",
         Array = "core::alloc::layout::Layout::array",
+        /// A layout of the size and alignment it is handed, or `LayoutError` where the alignment
+        /// is no power of two or the size rounded up to it passes `isize::MAX`.
+        FromSizeAlign = "core::alloc::layout::Layout::from_size_align",
         Size = "core::alloc::layout::Layout::size",
         Align = "core::alloc::layout::Layout::align",
         /// The layout of what it is handed a reference to: of what a trait object was made of, a

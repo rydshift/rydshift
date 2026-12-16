@@ -167,6 +167,8 @@ pub enum StdType {
     Utf8Chunk,
     /// `num::FpCategory`, held by its variant's name.
     FpCategory,
+    /// `num::IntErrorKind`, why text is no integer, held by its variant's name.
+    IntErrorKind,
     Ordering,
     /// `fmt::Alignment`.
     Alignment,
@@ -209,6 +211,8 @@ pub enum StdType {
     Formatter,
     /// `alloc::Layout`, held as its size and alignment.
     Layout,
+    /// `alloc::LayoutError`, which holds nothing: held as unit.
+    LayoutError,
     /// The builders a `Formatter` gives for writing a value's `Debug` by its parts.
     DebugStruct,
     DebugTuple,

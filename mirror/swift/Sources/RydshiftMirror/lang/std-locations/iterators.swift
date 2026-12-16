@@ -469,6 +469,76 @@ public struct IteratorsLocations: Sendable {
     public let copiedCountSource: Location
     public let copiedLastSource: Location
     public let boxLastSource: Location
+    public let filterNextCalled: Location
+    public let filterNextBackCalled: Location
+    public let filterFoldCalled: Location
+    public let filterRfoldCalled: Location
+    public let filterTryFoldCalled: Location
+    public let filterTryRfoldCalled: Location
+    public let filterCountCalled: Location
+    public let filterMapNextCalled: Location
+    public let filterMapNextBackCalled: Location
+    public let filterMapFoldCalled: Location
+    public let filterMapRfoldCalled: Location
+    public let filterMapTryFoldCalled: Location
+    public let filterMapTryRfoldCalled: Location
+    public let inspectNextCalled: Location
+    public let inspectNextBackCalled: Location
+    public let inspectFoldCalled: Location
+    public let inspectRfoldCalled: Location
+    public let inspectTryFoldCalled: Location
+    public let inspectTryRfoldCalled: Location
+    public let takeWhileNextCalled: Location
+    public let takeWhileTryFoldCalled: Location
+    public let skipWhileNextCalled: Location
+    public let mapWhileNextCalled: Location
+    public let mapWhileTryFoldCalled: Location
+    public let scanNextCalled: Location
+    public let scanTryFoldCalled: Location
+    public let repeatWithNextCalled: Location
+    public let repeatWithTryFoldCalled: Location
+    public let fromFnNextCalled: Location
+    public let successorsNextCalled: Location
+    public let onceWithNextCalled: Location
+    public let sliceSplitNextCalled: Location
+    public let sliceSplitNextBackCalled: Location
+    public let sliceSplitInclusiveNextCalled: Location
+    public let sliceSplitInclusiveNextBackCalled: Location
+    public let sliceSplitMutNextCalled: Location
+    public let sliceSplitMutNextBackCalled: Location
+    public let sliceSplitInclusiveMutNextCalled: Location
+    public let sliceSplitInclusiveMutNextBackCalled: Location
+    public let chunkByNextCalled: Location
+    public let chunkByNextBackCalled: Location
+    public let chunkByMutNextCalled: Location
+    public let chunkByMutNextBackCalled: Location
+    public let binarySearchByLoopCalled: Location
+    public let binarySearchByEndCalled: Location
+    public let dequeBinarySearchByBackCalled: Location
+    public let dedupByFirstCalled: Location
+    public let dedupByRestCalled: Location
+    public let dequeRetainMutFrontCalled: Location
+    public let dequeRetainMutBackCalled: Location
+    public let chainFoldFirstCalled: Location
+    public let chainRfoldFirstCalled: Location
+    public let arrayFoldCalled: Location
+    public let arrayRfoldCalled: Location
+    public let copiedFoldCalled: Location
+    public let copiedRfoldCalled: Location
+    public let sortByKeyLeftCalled: Location
+    public let sortByKeyRightCalled: Location
+    public let sortUnstableByKeyLeftCalled: Location
+    public let sortUnstableByKeyRightCalled: Location
+    public let selectNthUnstableByKeyLeftCalled: Location
+    public let selectNthUnstableByKeyRightCalled: Location
+    public let strPatternPredicateCalled: Location
+    public let threadSpawnCalled: Location
+    public let vecExtractIfNextCalled: Location
+    public let linkedListExtractIfNextCalled: Location
+    public let hashMapExtractIfNextCalled: Location
+    public let hashSetExtractIfNextCalled: Location
+    public let btreeMapExtractIfNextCalled: Location
+    public let btreeSetExtractIfNextCalled: Location
 
     public init(
         integerSumI8Overflow: Location,
@@ -937,7 +1007,77 @@ public struct IteratorsLocations: Sendable {
         peekableLastSource: Location,
         copiedCountSource: Location,
         copiedLastSource: Location,
-        boxLastSource: Location
+        boxLastSource: Location,
+        filterNextCalled: Location,
+        filterNextBackCalled: Location,
+        filterFoldCalled: Location,
+        filterRfoldCalled: Location,
+        filterTryFoldCalled: Location,
+        filterTryRfoldCalled: Location,
+        filterCountCalled: Location,
+        filterMapNextCalled: Location,
+        filterMapNextBackCalled: Location,
+        filterMapFoldCalled: Location,
+        filterMapRfoldCalled: Location,
+        filterMapTryFoldCalled: Location,
+        filterMapTryRfoldCalled: Location,
+        inspectNextCalled: Location,
+        inspectNextBackCalled: Location,
+        inspectFoldCalled: Location,
+        inspectRfoldCalled: Location,
+        inspectTryFoldCalled: Location,
+        inspectTryRfoldCalled: Location,
+        takeWhileNextCalled: Location,
+        takeWhileTryFoldCalled: Location,
+        skipWhileNextCalled: Location,
+        mapWhileNextCalled: Location,
+        mapWhileTryFoldCalled: Location,
+        scanNextCalled: Location,
+        scanTryFoldCalled: Location,
+        repeatWithNextCalled: Location,
+        repeatWithTryFoldCalled: Location,
+        fromFnNextCalled: Location,
+        successorsNextCalled: Location,
+        onceWithNextCalled: Location,
+        sliceSplitNextCalled: Location,
+        sliceSplitNextBackCalled: Location,
+        sliceSplitInclusiveNextCalled: Location,
+        sliceSplitInclusiveNextBackCalled: Location,
+        sliceSplitMutNextCalled: Location,
+        sliceSplitMutNextBackCalled: Location,
+        sliceSplitInclusiveMutNextCalled: Location,
+        sliceSplitInclusiveMutNextBackCalled: Location,
+        chunkByNextCalled: Location,
+        chunkByNextBackCalled: Location,
+        chunkByMutNextCalled: Location,
+        chunkByMutNextBackCalled: Location,
+        binarySearchByLoopCalled: Location,
+        binarySearchByEndCalled: Location,
+        dequeBinarySearchByBackCalled: Location,
+        dedupByFirstCalled: Location,
+        dedupByRestCalled: Location,
+        dequeRetainMutFrontCalled: Location,
+        dequeRetainMutBackCalled: Location,
+        chainFoldFirstCalled: Location,
+        chainRfoldFirstCalled: Location,
+        arrayFoldCalled: Location,
+        arrayRfoldCalled: Location,
+        copiedFoldCalled: Location,
+        copiedRfoldCalled: Location,
+        sortByKeyLeftCalled: Location,
+        sortByKeyRightCalled: Location,
+        sortUnstableByKeyLeftCalled: Location,
+        sortUnstableByKeyRightCalled: Location,
+        selectNthUnstableByKeyLeftCalled: Location,
+        selectNthUnstableByKeyRightCalled: Location,
+        strPatternPredicateCalled: Location,
+        threadSpawnCalled: Location,
+        vecExtractIfNextCalled: Location,
+        linkedListExtractIfNextCalled: Location,
+        hashMapExtractIfNextCalled: Location,
+        hashSetExtractIfNextCalled: Location,
+        btreeMapExtractIfNextCalled: Location,
+        btreeSetExtractIfNextCalled: Location
     ) {
         self.integerSumI8Overflow = integerSumI8Overflow
         self.integerSumI16Overflow = integerSumI16Overflow
@@ -1406,5 +1546,75 @@ public struct IteratorsLocations: Sendable {
         self.copiedCountSource = copiedCountSource
         self.copiedLastSource = copiedLastSource
         self.boxLastSource = boxLastSource
+        self.filterNextCalled = filterNextCalled
+        self.filterNextBackCalled = filterNextBackCalled
+        self.filterFoldCalled = filterFoldCalled
+        self.filterRfoldCalled = filterRfoldCalled
+        self.filterTryFoldCalled = filterTryFoldCalled
+        self.filterTryRfoldCalled = filterTryRfoldCalled
+        self.filterCountCalled = filterCountCalled
+        self.filterMapNextCalled = filterMapNextCalled
+        self.filterMapNextBackCalled = filterMapNextBackCalled
+        self.filterMapFoldCalled = filterMapFoldCalled
+        self.filterMapRfoldCalled = filterMapRfoldCalled
+        self.filterMapTryFoldCalled = filterMapTryFoldCalled
+        self.filterMapTryRfoldCalled = filterMapTryRfoldCalled
+        self.inspectNextCalled = inspectNextCalled
+        self.inspectNextBackCalled = inspectNextBackCalled
+        self.inspectFoldCalled = inspectFoldCalled
+        self.inspectRfoldCalled = inspectRfoldCalled
+        self.inspectTryFoldCalled = inspectTryFoldCalled
+        self.inspectTryRfoldCalled = inspectTryRfoldCalled
+        self.takeWhileNextCalled = takeWhileNextCalled
+        self.takeWhileTryFoldCalled = takeWhileTryFoldCalled
+        self.skipWhileNextCalled = skipWhileNextCalled
+        self.mapWhileNextCalled = mapWhileNextCalled
+        self.mapWhileTryFoldCalled = mapWhileTryFoldCalled
+        self.scanNextCalled = scanNextCalled
+        self.scanTryFoldCalled = scanTryFoldCalled
+        self.repeatWithNextCalled = repeatWithNextCalled
+        self.repeatWithTryFoldCalled = repeatWithTryFoldCalled
+        self.fromFnNextCalled = fromFnNextCalled
+        self.successorsNextCalled = successorsNextCalled
+        self.onceWithNextCalled = onceWithNextCalled
+        self.sliceSplitNextCalled = sliceSplitNextCalled
+        self.sliceSplitNextBackCalled = sliceSplitNextBackCalled
+        self.sliceSplitInclusiveNextCalled = sliceSplitInclusiveNextCalled
+        self.sliceSplitInclusiveNextBackCalled = sliceSplitInclusiveNextBackCalled
+        self.sliceSplitMutNextCalled = sliceSplitMutNextCalled
+        self.sliceSplitMutNextBackCalled = sliceSplitMutNextBackCalled
+        self.sliceSplitInclusiveMutNextCalled = sliceSplitInclusiveMutNextCalled
+        self.sliceSplitInclusiveMutNextBackCalled = sliceSplitInclusiveMutNextBackCalled
+        self.chunkByNextCalled = chunkByNextCalled
+        self.chunkByNextBackCalled = chunkByNextBackCalled
+        self.chunkByMutNextCalled = chunkByMutNextCalled
+        self.chunkByMutNextBackCalled = chunkByMutNextBackCalled
+        self.binarySearchByLoopCalled = binarySearchByLoopCalled
+        self.binarySearchByEndCalled = binarySearchByEndCalled
+        self.dequeBinarySearchByBackCalled = dequeBinarySearchByBackCalled
+        self.dedupByFirstCalled = dedupByFirstCalled
+        self.dedupByRestCalled = dedupByRestCalled
+        self.dequeRetainMutFrontCalled = dequeRetainMutFrontCalled
+        self.dequeRetainMutBackCalled = dequeRetainMutBackCalled
+        self.chainFoldFirstCalled = chainFoldFirstCalled
+        self.chainRfoldFirstCalled = chainRfoldFirstCalled
+        self.arrayFoldCalled = arrayFoldCalled
+        self.arrayRfoldCalled = arrayRfoldCalled
+        self.copiedFoldCalled = copiedFoldCalled
+        self.copiedRfoldCalled = copiedRfoldCalled
+        self.sortByKeyLeftCalled = sortByKeyLeftCalled
+        self.sortByKeyRightCalled = sortByKeyRightCalled
+        self.sortUnstableByKeyLeftCalled = sortUnstableByKeyLeftCalled
+        self.sortUnstableByKeyRightCalled = sortUnstableByKeyRightCalled
+        self.selectNthUnstableByKeyLeftCalled = selectNthUnstableByKeyLeftCalled
+        self.selectNthUnstableByKeyRightCalled = selectNthUnstableByKeyRightCalled
+        self.strPatternPredicateCalled = strPatternPredicateCalled
+        self.threadSpawnCalled = threadSpawnCalled
+        self.vecExtractIfNextCalled = vecExtractIfNextCalled
+        self.linkedListExtractIfNextCalled = linkedListExtractIfNextCalled
+        self.hashMapExtractIfNextCalled = hashMapExtractIfNextCalled
+        self.hashSetExtractIfNextCalled = hashSetExtractIfNextCalled
+        self.btreeMapExtractIfNextCalled = btreeMapExtractIfNextCalled
+        self.btreeSetExtractIfNextCalled = btreeSetExtractIfNextCalled
     }
 }

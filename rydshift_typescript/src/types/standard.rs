@@ -24,7 +24,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::String, _) if self.holds_string_objects() => {
                 self.runtime_type(RuntimeType::RustString)
             }
-            Type::Std(StdType::String | StdType::TypeId | StdType::FpCategory, _) => js.ty_string(),
+            Type::Std(
+                StdType::String | StdType::TypeId | StdType::FpCategory | StdType::IntErrorKind,
+                _,
+            ) => js.ty_string(),
             Type::Std(StdType::Path(path), _) => self.path_type(*path),
             Type::Std(StdType::CStr(text), _) => self.c_str_type(*text),
             Type::Std(StdType::Fs(fs), _) => self.fs_type(*fs),
@@ -40,9 +43,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_boolean(),
             ]),
             // A handle of a standard stream, and its lock, hold nothing: the runtime has one
-            // of each stream, and one buffer of standard input.
+            // of each stream, and one buffer of standard input. Nor does a `LayoutError`.
             Type::Std(
                 StdType::PhantomData
+                | StdType::LayoutError
                 | StdType::Stdout
                 | StdType::StdoutLock
                 | StdType::Stderr

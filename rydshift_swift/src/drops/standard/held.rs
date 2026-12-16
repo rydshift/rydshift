@@ -219,6 +219,7 @@ impl Held {
             | StdType::DecodeUtf16Error
             | StdType::Utf8Chunk
             | StdType::FpCategory
+            | StdType::IntErrorKind
             | StdType::ProcMacro(_)
             | StdType::Once
             | StdType::OnceState
@@ -244,6 +245,7 @@ impl Held {
             | StdType::FmtError
             | StdType::Formatter
             | StdType::Layout
+            | StdType::LayoutError
             | StdType::DebugStruct
             | StdType::DebugTuple
             | StdType::DebugList

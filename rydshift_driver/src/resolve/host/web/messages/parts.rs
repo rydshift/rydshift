@@ -76,6 +76,7 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::FromUtf8Error
         | StdType::ExitCode
         | StdType::FpCategory
+        | StdType::IntErrorKind
         | StdType::TypeId
         | StdType::AssertKind
         | StdType::Alignment
@@ -98,6 +99,7 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Stdin
         | StdType::PanicLocation
         | StdType::Layout
+        | StdType::LayoutError
         | StdType::Discriminant
         | StdType::SeekFrom
         | StdType::IoEmpty

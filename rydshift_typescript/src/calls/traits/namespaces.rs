@@ -114,6 +114,7 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::DecodeUtf16Error
         | StdType::Utf8Chunk
         | StdType::FpCategory
+        | StdType::IntErrorKind
         | StdType::Ordering
         | StdType::TypeId
         | StdType::Discriminant
@@ -140,6 +141,7 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::FmtError
         | StdType::Formatter
         | StdType::Layout
+        | StdType::LayoutError
         | StdType::DebugStruct
         | StdType::DebugTuple
         | StdType::DebugList

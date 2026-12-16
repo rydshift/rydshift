@@ -362,6 +362,13 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return self.fixed_trait_record(member, ty);
         }
+        // A standard stream's `Debug` and its lock's write their names.
+        if formatting == FmtTrait::Debug
+            && let Type::Std(stream, _) = ty.peel_references()
+            && let Some(name) = stream_debug(*stream)
+        {
+            return Some(self.runtime_member(RuntimeValue::Io, name));
+        }
         // A `Layout`'s `Debug` writes its alignment as `Alignment` does.
         if matches!(ty.peel_references(), Type::Std(StdType::Layout, _))
             && formatting == FmtTrait::Debug
@@ -396,4 +403,16 @@ impl ExitCodeRecord {
             Self::Debug => "Debug",
         }
     }
+}
+
+/// The runtime's `Debug` of an output stream or its lock.
+fn stream_debug(stream: StdType) -> Option<&'static str> {
+    [
+        (StdType::Stdout, "DebugStdout"),
+        (StdType::StdoutLock, "DebugStdoutLock"),
+        (StdType::Stderr, "DebugStderr"),
+        (StdType::StderrLock, "DebugStderrLock"),
+    ]
+    .into_iter()
+    .find_map(|(held, name)| (held == stream).then_some(name))
 }

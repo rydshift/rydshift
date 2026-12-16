@@ -375,6 +375,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Num(NumFunction::NonZero(function)) => {
                 self.non_zero_call(function, arguments, output, span, values)
             }
+            StdItem::Num(NumFunction::ParseIntErrorKind) => self
+                .js
+                .call(self.runtime_member(RuntimeValue::ParseIntError, "kind"), values),
             StdItem::Ops(function) => {
                 self.ops_call(function, call, arguments, output, values, span)
             }

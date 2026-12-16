@@ -49,6 +49,43 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return Some(record);
         }
+        // A layout compares and hashes by its size and its alignment, and is its own clone.
+        if matches!(ty.peel_references(), Type::Std(StdType::Layout, _)) {
+            let own = [
+                (TraitRecordMember::PartialEq, "PartialEqLayout"),
+                (TraitRecordMember::Hash, "HashLayout"),
+                (TraitRecordMember::Debug, "DebugLayout"),
+                (TraitRecordMember::Clone, "CloneLayout"),
+            ]
+            .into_iter()
+            .find_map(|(owned, name)| (owned == member).then_some(name));
+            return Some(match own {
+                Some(own) => self.runtime_member(RuntimeValue::Layouts, own),
+                None => self.runtime_member(RuntimeValue::Str, TraitRecordMember::Clone.as_str()),
+            });
+        }
+        // A `LayoutError` holds nothing: it writes its name and its message, every one is equal,
+        // and it is its own clone.
+        if matches!(ty.peel_references(), Type::Std(StdType::LayoutError, _)) {
+            let own = [
+                (TraitRecordMember::PartialEq, "PartialEqLayoutError"),
+                (TraitRecordMember::Debug, "DebugLayoutError"),
+                (TraitRecordMember::Display, "DisplayLayoutError"),
+                (TraitRecordMember::Clone, "CloneLayoutError"),
+            ]
+            .into_iter()
+            .find_map(|(owned, name)| (owned == member).then_some(name));
+            return Some(match own {
+                Some(own) => self.runtime_member(RuntimeValue::Layouts, own),
+                None => self.runtime_member(RuntimeValue::Str, TraitRecordMember::Clone.as_str()),
+            });
+        }
+        // An `IntErrorKind` hashes its discriminant, and is otherwise an enum held by its name.
+        if member == TraitRecordMember::Hash
+            && matches!(ty.peel_references(), Type::Std(StdType::IntErrorKind, _))
+        {
+            return Some(self.runtime_member(RuntimeValue::ParseIntError, "HashIntErrorKind"));
+        }
         if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _)) {
             return Some(self.runtime_member(RuntimeValue::Discriminant, member.as_str()));
         }
@@ -294,6 +331,7 @@ pub(crate) fn held_by_name(ty: &Type) -> bool {
         ty,
         Type::Std(
             StdType::FpCategory
+                | StdType::IntErrorKind
                 | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
             _
         )

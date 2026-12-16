@@ -80,10 +80,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             )
         ) {
             // A slice's or text's size is its length times its element's, whose layout is
-            // handed in its place.
+            // handed in its place. Operating-system text, a path and a C string end in bytes.
             let unsized_element = |ty: Ty<'tcx>| match ty.kind() {
                 TyKind::Slice(element) => *element,
                 TyKind::Str => tcx.types.u8,
+                TyKind::Adt(adt, _) if BYTE_TEXTS.contains(&std_path(tcx, adt.did()).as_str()) => {
+                    tcx.types.u8
+                }
                 _ => ty,
             };
             return generic_args.types().next().map(|ty| {
@@ -276,3 +279,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .flatten()
     }
 }
+
+/// The standard library's unsized types that are their bytes and nothing before them.
+pub(in crate::resolve) const BYTE_TEXTS: [&str; 3] = [
+    "std::path::Path",
+    "std::ffi::os_str::OsStr",
+    "core::ffi::c_str::CStr",
+];

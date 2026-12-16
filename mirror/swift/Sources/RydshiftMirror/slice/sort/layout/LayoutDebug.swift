@@ -1,5 +1,5 @@
-// `Debug` of `alloc::Layout`, which Rust derives: its size, and its alignment as `Alignment`
-// writes one, the power of two beside its exponent.
+// `Debug`, `PartialEq` and `Hash` of `alloc::Layout`, which Rust derives: its size, and its
+// alignment, which `Debug` writes as `Alignment` does, the power of two beside its exponent.
 
 extension RustLayout {
     public enum Debug: DebugWitness {
@@ -33,6 +33,31 @@ extension RustLayout {
                 return .err(error)
             }
             return try formatter.writeStr(Str(")"))
+        }
+    }
+}
+
+/// The alignment hashes as the `usize` it is.
+extension RustLayout {
+    public enum PartialEq: PartialEqWitness {
+        public typealias Value = RustLayout
+        public typealias Other = RustLayout
+
+        public static var isEq: Swift.Bool { true }
+
+        public static func eq(_ value: RustLayout, _ other: RustLayout, at location: Location) throws(Panic) -> Swift.Bool {
+            value.size == other.size && value.align == other.align
+        }
+    }
+
+    public enum Hash: HashWitness {
+        public typealias Value = RustLayout
+
+        public static func hash<State, Hashing: HasherWitness>(
+            _ value: RustLayout, _ state: MutRef<State>, _ hashing: Hashing.Type
+        ) throws(Panic) where Hashing.Value == State {
+            try Hashing.writeUsize(state, Swift.UInt(value.size))
+            try Hashing.writeUsize(state, Swift.UInt(value.align))
         }
     }
 }

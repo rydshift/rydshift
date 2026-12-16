@@ -144,6 +144,15 @@ impl SwiftCodegen<'_> {
                     Runtime::Primitive,
                     vec![self.swift_type(ty, Some(span))?],
                 )),
+                // `IntErrorKind` alone of these derives `Hash`, which writes its discriminant.
+                Witnessed::Hash
+                    if matches!(ty.peel_references(), Type::Std(StdType::IntErrorKind, _)) =>
+                {
+                    Some(
+                        runtime_type(Runtime::NamedVariant, Vec::new())
+                            .member("IntErrorKindHash", Vec::new()),
+                    )
+                }
                 Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord

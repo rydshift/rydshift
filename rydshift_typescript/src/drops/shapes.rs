@@ -127,6 +127,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::DecodeUtf16Error
         | StdType::Utf8Chunk
         | StdType::FpCategory
+        | StdType::IntErrorKind
         | StdType::Ordering
         | StdType::IoErrorKind
         | StdType::SeekFrom
@@ -159,6 +160,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::FmtError
         | StdType::Formatter
         | StdType::Layout
+        | StdType::LayoutError
         | StdType::DebugStruct
         | StdType::DebugTuple
         | StdType::DebugList

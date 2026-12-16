@@ -1,4 +1,5 @@
-import type { Debug, Display, FromStr } from "../../lang/traits.ts";
+import type { Debug, Display, FromStr, Hash } from "../../lang/traits.ts";
+import { writeIsize } from "../../hash/hash.ts";
 import type { Integer } from "./spec.ts";
 import type { Result } from "../../result/result.ts";
 import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
@@ -35,6 +36,20 @@ export const DisplayParseIntError: Display<ParseIntError> = {
 const DebugIntErrorKind: Debug<ParseIntErrorKind> = {
   fmt: (kind, formatter) => writeStrFormatter(formatter, kind),
 };
+
+/** `ParseIntError::kind`: why the text was no integer, by the variant's name. */
+export function kindOf(error: ParseIntError): ParseIntErrorKind {
+  return error.kind;
+}
+
+/** The variants of `IntErrorKind` in the order Rust declares them. */
+const INT_ERROR_KINDS: readonly string[] = ["Empty", "InvalidDigit", "PosOverflow", "NegOverflow", "Zero", "NotAPowerOfTwo"];
+
+/** `IntErrorKind`'s derived `Hash`, which writes its discriminant as an `isize`. */
+export const HashIntErrorKind = {
+  hash: (kind: string, state) => writeIsize(state, INT_ERROR_KINDS.indexOf(kind)),
+  primitiveKey: true,
+} satisfies Hash<string> & { primitiveKey: true };
 
 export const DebugParseIntError: Debug<ParseIntError> = {
   fmt: (value, formatter) =>

@@ -68,7 +68,7 @@ enum Step<'tcx> {
 
 /// What lies around an unsized tail: each type's prefix, outermost first, how each step from a
 /// type reaches inward, and the tail.
-pub(super) struct Enclosed<'tcx> {
+pub(in crate::resolve) struct Enclosed<'tcx> {
     prefixes: Vec<Prefix>,
     steps: Vec<(Ty<'tcx>, Step<'tcx>)>,
     tail: Ty<'tcx>,
@@ -81,7 +81,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &self,
         pointee: Ty<'tcx>,
     ) -> Result<Option<Enclosed<'tcx>>, &'static str> {
-        let tcx = self.resolver.tcx;
+        enclosed_in(self.resolver.tcx, self.typing_env, pointee)
+    }
+}
+
+/// What lies around the unsized tail of `pointee` in `typing_env`, as `BodyResolver::enclosed`.
+pub(in crate::resolve) fn enclosed_in<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    typing_env: TypingEnv<'tcx>,
+    pointee: Ty<'tcx>,
+) -> Result<Option<Enclosed<'tcx>>, &'static str> {
+    {
         let mut prefixes = Vec::new();
         let mut steps = Vec::new();
         let mut current = pointee;
@@ -180,7 +190,53 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             tail: current,
         }))
     }
+}
 
+impl<'tcx> Enclosed<'tcx> {
+    /// The tail, which the measure reads the unsized part of.
+    pub(in crate::resolve) const fn tail(&self) -> Ty<'tcx> {
+        self.tail
+    }
+
+    /// How generic code measures a value of the type around the tail, whose unsized part is
+    /// `tail`: the steps inward, each struct of the program's by the symbol `symbol_of` gives.
+    pub(in crate::resolve) fn measure(
+        &self,
+        tail: UnsizedTail,
+        symbol_of: impl Fn(DefId) -> Option<SymbolId>,
+    ) -> Option<UnsizedMeasure> {
+        let steps = self
+            .steps
+            .iter()
+            .map(|(holder, step)| match step {
+                Step::Field { field, .. } => match holder.kind() {
+                    TyKind::Adt(adt, _) => Some(TailStep::Field {
+                        symbol: symbol_of(adt.did())?,
+                        field: *field,
+                    }),
+                    _ => Some(TailStep::Tuple(*field)),
+                },
+                Step::Std { field, .. } => Some(TailStep::Std(*field)),
+            })
+            .collect::<Option<Vec<_>>>()?;
+        let prefixes = self
+            .prefixes
+            .iter()
+            .map(|prefix| TailPrefix {
+                offset: prefix.offset,
+                align: prefix.align,
+                packed: prefix.packed,
+            })
+            .collect();
+        Some(UnsizedMeasure {
+            steps,
+            prefixes,
+            tail,
+        })
+    }
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The call of `measured` on the value the one operand refers to: the layout of its tail, laid
     /// after each prefix around it, innermost first.
     pub(super) fn enclosed_layout(

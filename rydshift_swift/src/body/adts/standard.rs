@@ -183,6 +183,7 @@ impl<'ir> Lowering<'ir, '_> {
             ),
             StdConstructor::IoErrorKind(kind) => Some(variant_name(kind.name())),
             StdConstructor::FpCategory(category) => Some(variant_name(category.name())),
+            StdConstructor::IntErrorKind(kind) => Some(variant_name(kind.name())),
             StdConstructor::Delimiter(delimiter) => Some(variant_name(delimiter.name())),
             StdConstructor::Spacing(spacing) => Some(variant_name(spacing.name())),
             StdConstructor::MulticastScope(scope) => Some(multicast_scope(*scope)),
@@ -483,7 +484,7 @@ fn field_of(
 /// The member of the runtime's type that holds `field`: a wrapper's value, or a range's end. A
 /// `Wrapping` or a `Saturating` has none: Swift holds it as the integer it holds, and a
 /// `MaybeUninit` as an optional.
-pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str> {
+pub(crate) fn std_field_member(field: StdField) -> Option<&'static str> {
     match field {
         StdField::RangeStart => Some("start"),
         StdField::RangeEnd => Some("end"),

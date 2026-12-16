@@ -198,7 +198,7 @@ pub(super) enum Value {
     Location,
     Layout,
     ExitCode,
-    /// Held as its text: an `FpCategory`, a `TypeId`.
+    /// Held as its text: an `FpCategory`, an `IntErrorKind`, a `TypeId`.
     Text,
     AssertKind,
     Alignment,
@@ -208,7 +208,7 @@ pub(super) enum Value {
     AtomicOrdering,
     /// An `Ipv6MulticastScope`, the discriminant it is.
     MulticastScope,
-    /// A handle of a standard stream, which holds nothing.
+    /// A handle of a standard stream, or a `LayoutError`, which holds nothing.
     Stream,
     SeekFrom,
     IoEmpty,

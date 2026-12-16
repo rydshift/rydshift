@@ -274,6 +274,7 @@ impl Untranslated {
             | StdType::DecodeUtf16Error
             | StdType::Utf8Chunk
             | StdType::FpCategory
+            | StdType::IntErrorKind
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind
@@ -305,6 +306,7 @@ impl Untranslated {
             | StdType::FmtError
             | StdType::Formatter
             | StdType::Layout
+            | StdType::LayoutError
             | StdType::DebugStruct
             | StdType::DebugTuple
             | StdType::DebugList

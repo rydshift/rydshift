@@ -43,6 +43,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.held_layout_size(self.js.member(layout, member))
             }
+            LayoutFunction::FromSizeAlign => {
+                let (Some(size), Some(align)) = (values.next(), values.next()) else {
+                    return self.rejected(
+                        span,
+                        "rydshift: Layout::from_size_align without its size and alignment",
+                    );
+                };
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Layouts, "fromSizeAlign"),
+                    [size, align],
+                )
+            }
             LayoutFunction::Enclosing => {
                 let (Some(tail), Some(offset), Some(align), Some(packed)) =
                     (values.next(), values.next(), values.next(), values.next())
@@ -166,6 +178,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     LayoutFunction::Size
                     | LayoutFunction::Align
                     | LayoutFunction::Enclosing
+                    | LayoutFunction::FromSizeAlign
                     | LayoutFunction::SizeOfVal
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::ForValue => {
@@ -192,6 +205,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | LayoutFunction::Size
             | LayoutFunction::Align
             | LayoutFunction::Enclosing
+            | LayoutFunction::FromSizeAlign
             | LayoutFunction::TypeName
             | LayoutFunction::TypeNameOfVal => self.js.call(
                 self.runtime_member(RuntimeValue::Layouts, "queriedLayout"),
@@ -202,11 +216,13 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 /// The runtime namespace whose `len` gives the length, in elements, of a value of `ty`, where it
-/// is a slice or text.
+/// is a slice or text: operating-system text, a path and a C string, nul and all, are bytes.
 fn unsized_namespace(ty: &Type) -> Option<RuntimeValue> {
     match ty {
         Type::Slice(_) => Some(RuntimeValue::Vec),
         Type::Str => Some(RuntimeValue::Str),
+        Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _)
+        | Type::Std(StdType::CStr(CStrType::CStr), _) => Some(RuntimeValue::OsStr),
         Type::Unit
         | Type::Never
         | Type::Bool

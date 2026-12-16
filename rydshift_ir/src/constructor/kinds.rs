@@ -124,6 +124,43 @@ impl FpCategory {
     }
 }
 
+/// Why text is no integer: a variant of `num::IntErrorKind`, in the order Rust declares them,
+/// which its derived `Hash` writes.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum IntErrorKind {
+    Empty,
+    InvalidDigit,
+    PosOverflow,
+    NegOverflow,
+    Zero,
+    NotAPowerOfTwo,
+}
+
+impl IntErrorKind {
+    pub fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "Empty" => Self::Empty,
+            "InvalidDigit" => Self::InvalidDigit,
+            "PosOverflow" => Self::PosOverflow,
+            "NegOverflow" => Self::NegOverflow,
+            "Zero" => Self::Zero,
+            "NotAPowerOfTwo" => Self::NotAPowerOfTwo,
+            _ => return None,
+        })
+    }
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Empty => "Empty",
+            Self::InvalidDigit => "InvalidDigit",
+            Self::PosOverflow => "PosOverflow",
+            Self::NegOverflow => "NegOverflow",
+            Self::Zero => "Zero",
+            Self::NotAPowerOfTwo => "NotAPowerOfTwo",
+        }
+    }
+}
+
 /// A stable kind of I/O error.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IoErrorKind {

@@ -52,6 +52,10 @@ impl PlaceAddresses {
                 (local, (names.fresh(&format!("{wanted}Address")), size))
             })
             .collect();
+        let temporaries = temporaries
+            .into_iter()
+            .map(|(site, size)| (site, (names.fresh("temporaryAddress"), size)))
+            .collect();
         PlaceAddresses {
             storage,
             referring,

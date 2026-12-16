@@ -230,6 +230,8 @@ pub enum NumFunction {
     TryInto,
     /// A function of `NonZero`, which a back end holds as its integer.
     NonZero(NonZeroFunction),
+    /// `ParseIntError::kind`: why the text was no integer, an `IntErrorKind` held by its name.
+    ParseIntErrorKind,
 }
 
 impl NumFunction {
@@ -241,6 +243,7 @@ impl NumFunction {
             "core::convert::From::from" => return Some(Self::From),
             "core::convert::TryFrom::try_from" => return Some(Self::TryFrom),
             "core::convert::TryInto::try_into" => return Some(Self::TryInto),
+            "core::num::error::ParseIntError::kind" => return Some(Self::ParseIntErrorKind),
             _ => {}
         }
         let (owner, method) = path.strip_prefix("core::num::")?.split_once("::")?;

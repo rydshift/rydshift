@@ -1,7 +1,6 @@
 // The `Iter` namespace: exactly the functions generated code reaches through it.
 export {
 	map,
-	mapTracked,
 	filter,
 	filterMap,
 	enumerate,

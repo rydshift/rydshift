@@ -345,6 +345,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::DecodeUtf16Error
         | StdType::Utf8Chunk
         | StdType::FpCategory
+        | StdType::IntErrorKind
         | StdType::Once
         | StdType::OnceState
         | StdType::ProcMacro(
@@ -380,6 +381,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::FmtError
         | StdType::Formatter
         | StdType::Layout
+        | StdType::LayoutError
         | StdType::DebugStruct
         | StdType::DebugTuple
         | StdType::DebugList

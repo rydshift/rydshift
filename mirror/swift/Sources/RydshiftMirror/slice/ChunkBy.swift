@@ -25,8 +25,9 @@ public final class ChunkBy<Held, Piece>: Iter<Piece> {
 
     override func nextImpl() throws(Panic) -> Piece? {
         guard start < end else { return nil }
+        let called = lending == .shared ? StdLocations.current.iterators.chunkByNextCalled : StdLocations.current.iterators.chunkByMutNextCalled
         var length = 1
-        while start + length < end, try joins.call(element(start + length - 1), element(start + length)) {
+        while start + length < end, try joins.call(element(start + length - 1), element(start + length), at: called) {
             length += 1
         }
         let run = piece(start, start + length)
@@ -36,8 +37,9 @@ public final class ChunkBy<Held, Piece>: Iter<Piece> {
 
     override func nextBackImpl() throws(Panic) -> Piece? {
         guard start < end else { return nil }
+        let called = lending == .shared ? StdLocations.current.iterators.chunkByNextBackCalled : StdLocations.current.iterators.chunkByMutNextBackCalled
         var length = 1
-        while end - length > start, try joins.call(element(end - length - 1), element(end - length)) {
+        while end - length > start, try joins.call(element(end - length - 1), element(end - length), at: called) {
             length += 1
         }
         let run = piece(end - length, end)
