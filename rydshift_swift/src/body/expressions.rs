@@ -98,7 +98,10 @@ impl<'ir> Lowering<'ir, '_> {
                 caller,
             } => self.own_caller(|lowering| lowering.unary(*op, operand, *caller, span, out)),
             ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs, out),
-            ExpressionKind::Call { call, arguments } => self.call(call, arguments, expression, out),
+            ExpressionKind::Call { call, arguments } => {
+                let called = self.call(call, arguments, expression, out)?;
+                self.framed_call(called, expression)
+            }
             ExpressionKind::Tuple(parts) => {
                 let values = self.operands(parts.iter(), out)?;
                 Some(match values.as_slice() {

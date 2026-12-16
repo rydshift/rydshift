@@ -10,7 +10,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::expressions::program_callables::references::FieldPlace;
-use crate::index::CrateIndex;
 use crate::js::Param as JsParam;
 use crate::place::nullish::may_be_nullish;
 use crate::runtime::RuntimeValue;

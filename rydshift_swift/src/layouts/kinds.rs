@@ -271,6 +271,7 @@ impl SwiftCodegen<'_> {
         known
             .chain(composed)
             .chain(self.tabled_declarations())
+            .chain(self.framed_declarations())
             .collect()
     }
 }

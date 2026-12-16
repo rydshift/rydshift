@@ -42,6 +42,7 @@ use rydshift_ir::backend::{
 };
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::host::swift::isolation::MainActorItems;
+use rydshift_ir::places::CrateAddresses;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::translation::Panics;
@@ -200,6 +201,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The template and the number of atoms of each layout the module looks up in the program's
     /// table (`ArgumentLayout::Tabled`), whose enum it declares once.
     pub(crate) tabled_layouts: RefCell<Vec<(rydshift_ir::call::TypeIdentity, usize)>>,
+    /// The method and the position of each layout the module reads from the frame of the call
+    /// it runs under (`ArgumentLayout::Framed`), whose enum it declares once.
+    pub(crate) framed_layouts: RefCell<Vec<(SymbolId, usize)>>,
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
@@ -291,6 +295,7 @@ impl<'ir> SwiftCodegen<'ir> {
             known_layouts: RefCell::new(Vec::new()),
             composed_layouts: RefCell::new(Vec::new()),
             tabled_layouts: RefCell::new(Vec::new()),
+            framed_layouts: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
             called_views: RefCell::new(Vec::new()),
             program_makers: RefCell::new(Vec::new()),

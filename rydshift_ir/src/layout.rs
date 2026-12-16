@@ -67,6 +67,13 @@ pub enum ArgumentLayout {
     /// another knows all of, a method's of an impl's and its own both, which no layout of its
     /// parts composes, as that of a projection.
     Tabled(Box<ComposedIdentity>),
+    /// One of the layouts of the own type parameters of `member`, a method of the program's impl
+    /// of another crate's trait, by position, which the call the method is reached under hands
+    /// while it runs (`body::Framing`): that crate's own calls of the method hand none.
+    Framed {
+        member: crate::symbol::SymbolId,
+        position: usize,
+    },
     /// A layout nothing can hand on: only a hash map reads one there, to grow, and it grows as
     /// for entries of four bytes or more.
     Unknown,
@@ -74,6 +81,11 @@ pub enum ArgumentLayout {
     /// hands for a requirement of an impl it does not select, whose bounds that call does not
     /// meet. Only that impl's members read it, so nothing does.
     Unread,
+}
+
+/// The key a frame names `member` by, the same at the call that hands it and in the method.
+pub fn frame_key(member: crate::symbol::SymbolId) -> String {
+    format!("{:016x}:{}", member.krate.0, member.index)
 }
 
 /// A layout composed of what the item knows and is handed, and where generic code may read the
@@ -157,6 +169,10 @@ pub struct Layouts {
     /// neither the impl's record nor a call of the trait's method hands whole.
     #[serde(with = "pairs", default)]
     pub tabled_codecs: BTreeMap<SymbolId, Vec<(super::types::Type, ComposedIdentity)>>,
+    /// The methods that read layouts from the frame of the call they run under
+    /// (`ArgumentLayout::Framed`): a call frames what it hands only these.
+    #[serde(default)]
+    pub framed: Vec<SymbolId>,
 }
 
 /// The codec a call hands its callee for one of its type parameters: of the type the call puts

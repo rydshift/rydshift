@@ -265,6 +265,7 @@ impl<'tcx> Resolver<'tcx> {
         for record in &records {
             self.member_sites(record, &needs, &requirements, &mut layouts);
         }
+        layouts.framed = self.caches.framed_members.take().into_iter().collect();
         self.reject_unhanded(&records, &needs, &requirements);
         let codec_needs = self.settle_codecs(
             &demands,

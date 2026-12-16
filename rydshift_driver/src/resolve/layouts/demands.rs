@@ -58,6 +58,17 @@ impl<'tcx> Resolver<'tcx> {
         self.demand(owner, span, DemandKind::Standard(vec![ty]), NeedKind::Whole)
     }
 
+    /// Records the layouts of `types`, the own type parameters of a method the call at `span`
+    /// reaches, which it hands the method whole while it runs (`calls/framings.rs`).
+    pub(in crate::resolve) fn framing_site(
+        &self,
+        owner: DefId,
+        span: Span,
+        types: Vec<Ty<'tcx>>,
+    ) -> LayoutSite {
+        self.demand(owner, span, DemandKind::Standard(types), NeedKind::Whole)
+    }
+
     fn demand(
         &self,
         owner: DefId,

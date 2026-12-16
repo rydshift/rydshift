@@ -397,6 +397,7 @@ impl<'a> TsCodegen<'_, 'a> {
         });
         statements
             .extend(self.bind_parameters(params, || self.expression_into(body, &Dest::Return)));
+        self.returns_addressed.set(returns_addressed);
         self.resumed_caller.set(outer);
         let statements = if finally.is_empty() {
             statements

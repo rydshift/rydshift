@@ -174,6 +174,7 @@ pub mod keys;
 pub mod kit;
 pub mod layout_generics;
 pub mod layouts;
+pub mod layouts_framed;
 pub mod lazy_values;
 pub mod lent_callables;
 pub mod lent_closures;

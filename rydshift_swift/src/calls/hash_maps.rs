@@ -191,7 +191,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A `&mut` of a value that is an object is the object.
             (Hashed::Map, CollectionOperation::ExtractIf) => called(
-                if objects { "extractIfValue" } else { "extractIf" },
+                if objects {
+                    "extractIfValue"
+                } else {
+                    "extractIf"
+                },
                 values.collect(),
             ),
             (Hashed::Set, CollectionOperation::ExtractIf) => called("extractIf", values.collect()),
@@ -423,7 +427,8 @@ impl<'ir> Lowering<'ir, '_> {
                 layout @ (ArgumentLayout::Need(_)
                 | ArgumentLayout::Requirement(_)
                 | ArgumentLayout::Composed(_)
-                | ArgumentLayout::Tabled(_)),
+                | ArgumentLayout::Tabled(_)
+                | ArgumentLayout::Framed { .. }),
             ) => Some(
                 SwiftExpression::TypeName(self.module.growth_kind(layout, span)?)
                     .member("itemSize"),

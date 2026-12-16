@@ -152,6 +152,9 @@ final class ThreadState: @unchecked Sendable {
     /// The destructor of each value with glue it has made, in the order it made them.
     private var destructors: [() -> Void] = []
     var inHook = false
+    /// The layouts each call the thread is in hands the program's methods the code it calls
+    /// reaches (`LayoutFrames`), innermost last.
+    var layoutFrames: [[Swift.String: [TabledLayout?]]] = []
     /// The keys of the crates whose island support knows what this thread is called.
     var namedIslands: Set<String> = []
     /// How deep the thread is in calls into an island, which a panic raised formatting an error

@@ -150,6 +150,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `Layouts.unread`: what is handed for a type that does not exist at the site, whose
     /// fields nothing reads.
+    /// The layout a frame hands for a type parameter no type of the calling code gives.
+    pub(crate) fn unframed_layout(&self) -> JsExpression<'a> {
+        self.runtime_member(RuntimeValue::Layouts, "unframed")
+    }
+
     pub(super) fn unread_layout(&self) -> JsExpression<'a> {
         self.runtime_member(RuntimeValue::Layouts, Composer::Unread.as_str())
     }

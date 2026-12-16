@@ -164,6 +164,7 @@ pub(super) fn canonical(recipe: &LayoutRecipe, atoms: &mut Vec<ArgumentLayout>) 
             | ArgumentLayout::Need(_)
             | ArgumentLayout::Requirement(_)
             | ArgumentLayout::Tabled(_)
+            | ArgumentLayout::Framed { .. }
             | ArgumentLayout::Unknown
             | ArgumentLayout::Unread),
         ) => LayoutRecipe::Part(ArgumentLayout::Need(atom_position(layout, atoms))),
@@ -284,6 +285,7 @@ impl Composer<'_, '_> {
                 | ArgumentLayout::Requirement(_)
                 | ArgumentLayout::Composed(_)
                 | ArgumentLayout::Tabled(_)
+                | ArgumentLayout::Framed { .. }
                 | ArgumentLayout::Unknown
                 | ArgumentLayout::Unread,
             ) => {

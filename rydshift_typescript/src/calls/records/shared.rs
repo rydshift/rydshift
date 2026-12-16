@@ -74,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     ArgumentLayout::Need(_)
                     | ArgumentLayout::Requirement(_)
+                    | ArgumentLayout::Framed { .. }
                     | ArgumentLayout::Composed(_)
                     | ArgumentLayout::Tabled(_) => false,
                 })

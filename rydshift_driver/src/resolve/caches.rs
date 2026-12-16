@@ -9,7 +9,7 @@ use std::rc::Rc;
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::{CrateNum, DefId, LocalDefId};
-use rustc_middle::ty::{self, GenericArgsRef, TraitRef, Ty, TypingEnv};
+use rustc_middle::ty::{self, GenericArgsRef, Instance, TraitRef, Ty, TypingEnv};
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::layout::TypeLayout;
@@ -205,6 +205,12 @@ pub(super) struct ResolverCaches<'tcx> {
     pub(super) mir_projections: RefCell<FxHashMap<DefId, MirProjectionList<'tcx>>>,
     /// Memoized `only_the_island_runs(implementation)`, which the items set aside decide.
     pub(super) island_only_impls: RefCell<FxHashMap<DefId, bool>>,
+    /// The crate's methods each instance reaches through other crates' code
+    /// (`calls/framings.rs`).
+    pub(super) framed_reached: RefCell<FxHashMap<Instance<'tcx>, Rc<Vec<(DefId, Vec<Ty<'tcx>>)>>>>,
+    /// The methods whose own type parameters' layouts the calls they run under hand
+    /// (`ArgumentLayout::Framed`).
+    pub(super) framed_members: RefCell<std::collections::BTreeSet<SymbolId>>,
     /// Keeps the thread-local `SessionCaches` alive for this `Resolver`.
     _session: SessionGuard,
 }
@@ -227,6 +233,8 @@ impl<'tcx> ResolverCaches<'tcx> {
             mono_by_root: OnceCell::new(),
             mir_projections: RefCell::default(),
             island_only_impls: RefCell::default(),
+            framed_reached: RefCell::default(),
+            framed_members: RefCell::default(),
             _session: SessionGuard::enter(),
         }
     }

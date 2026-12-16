@@ -143,6 +143,7 @@ function unreadable(message: string): SortLayout {
  * What a call hands for a requirement of an impl it does not select, a type that does not exist where it is handed: only
  * that impl's members read it, so nothing does.
  */
+export const unframed: SortLayout = unreadable("rydshift: the layout of a type parameter the calling code gives no type of was read");
 export const unread: SortLayout = unreadable("rydshift: the layout of a type a call hands only for an impl it does not select was read");
 
 /** A tuple of `parts`, whose last may be unsized, named as rustc names a tuple. */

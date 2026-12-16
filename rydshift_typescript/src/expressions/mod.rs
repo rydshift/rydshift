@@ -1,6 +1,9 @@
 //! Expressions.
 
-mod access;
+pub(crate) mod access;
+pub(crate) mod addressed;
+mod borrowed_cells;
+mod framed;
 mod arguments;
 mod array_casts;
 mod c_str_conversions;
@@ -15,6 +18,7 @@ pub(crate) mod construction;
 mod conversions;
 mod crossings;
 mod dereferences;
+mod function_values;
 mod held_casts;
 mod literals;
 pub(super) mod numeric;
@@ -252,7 +256,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.pattern_expression_condition(pattern, scrutinee)
             }
             ExpressionKind::Call { call, arguments } => {
-                self.call_expression(call, arguments, &expression.ty, expression.span)
+                let called = self.call_expression(call, arguments, &expression.ty, expression.span);
+                self.framed_call(called, expression.span)
             }
             ExpressionKind::CallValue {
                 callee,

@@ -108,6 +108,13 @@ impl<'a> TsCodegen<'_, 'a> {
             ArgumentLayout::Known(known) => self.known_layout(known, span)?,
             ArgumentLayout::Need(index) => self.js.ident(&Positional::Layout.name(*index)),
             ArgumentLayout::Requirement(index) => self.js.ident(&Positional::Required.name(*index)),
+            ArgumentLayout::Framed { member, position } => self.js.call(
+                self.runtime_member(RuntimeValue::Layouts, "framed"),
+                vec![
+                    self.js.string(&rydshift_ir::layout::frame_key(*member)),
+                    self.js.number(f64::from(u32::try_from(*position).ok()?)),
+                ],
+            ),
             ArgumentLayout::Unknown => self.js.undefined(),
             ArgumentLayout::Unread => self.unread_layout(),
             ArgumentLayout::Composed(composed) => self.identified_layout(composed, span)?,

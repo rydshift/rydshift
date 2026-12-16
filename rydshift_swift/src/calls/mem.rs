@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Cast, Expression as SwiftExpression, Literal, Statement};
 use crate::types::{mutable_reference_is_object, replaceable};
 
 /// What a place is replaced with: the value given, or the default of its type.

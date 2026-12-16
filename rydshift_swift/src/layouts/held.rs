@@ -51,6 +51,12 @@ impl SwiftCodegen<'_> {
                         wanted: Wanted::Always,
                     });
             }
+            ArgumentLayout::Framed { member, position } => {
+                return Some(Held::Composed {
+                    kind: self.framed_layout_kind(*member, *position),
+                    wanted: Wanted::Always,
+                });
+            }
             ArgumentLayout::Unknown => return Some(Held::Unknown),
             ArgumentLayout::Unread => return Some(Held::Unread),
             ArgumentLayout::Requirement(position) => {

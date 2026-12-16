@@ -220,7 +220,14 @@ impl<'tcx> Resolver<'tcx> {
                             .unwrap_or(ArgumentLayout::Unknown),
                         None => self
                             .required_position(member.function, need, requirements)
-                            .map_or(ArgumentLayout::Unknown, ArgumentLayout::Requirement),
+                            .map(ArgumentLayout::Requirement)
+                            // Only a hash map's growth reads what may be missing.
+                            .or_else(|| {
+                                (need.kind != NeedKind::Soft)
+                                    .then(|| self.framed_position(member.function, need.ty))
+                                    .flatten()
+                            })
+                            .unwrap_or(ArgumentLayout::Unknown),
                     }
                 })
                 .collect();
@@ -256,6 +263,7 @@ impl<'tcx> Resolver<'tcx> {
                 } else {
                     self.required_position(function, need, requirements)
                         .map(ArgumentLayout::Requirement)
+                        .or_else(|| self.framed_position(function, *parameter))
                 }
             })
             .collect::<Option<Vec<_>>>();
@@ -264,26 +272,40 @@ impl<'tcx> Resolver<'tcx> {
                 self.tabled_layout(function, ty, parameters, layouts),
             )),
             None => {
-                // The standard library's own calls of its trait's method hand none of what the
-                // method's own type parameters are, which a value keyed by one of them needs.
-                let foreign = self
-                    .tcx
-                    .associated_item(function)
-                    .trait_item_def_id()
-                    .is_some_and(|method| !method.is_local());
-                let message = if foreign {
-                    format!(
-                        "rydshift: a standard trait's method of the program's impl keys a value by `{ty}`, of its own type parameters, whose layout the standard library's own calls of the method hand none of"
-                    )
-                } else {
-                    format!(
-                        "rydshift: what keys the layout of `{ty}` in the program's table is not handed"
-                    )
-                };
+                // Another crate's calls of its trait's method hand what the method's own type
+                // parameters are from the frame of the call it runs under (`framed_position`).
+                let message = format!(
+                    "rydshift: what keys the layout of `{ty}` in the program's table is not handed"
+                );
                 self.error_in(function, span, message);
                 ArgumentLayout::Unknown
             }
         }
+    }
+
+    /// Where `parameter`, an own type parameter of `function`, a method of the crate's impl of
+    /// another crate's trait, is among those the call it is reached under hands it while it runs
+    /// (`calls/framings.rs`): that crate's own calls of the method hand none.
+    fn framed_position(&self, function: DefId, parameter: Ty<'tcx>) -> Option<ArgumentLayout> {
+        let tcx = self.tcx;
+        let foreign = tcx
+            .associated_item(function)
+            .trait_item_def_id()
+            .is_some_and(|method| !method.is_local());
+        let rustc_middle::ty::TyKind::Param(param) = parameter.kind() else {
+            return None;
+        };
+        if !foreign {
+            return None;
+        }
+        let member = self.symbol_of(function)?;
+        self.caches.framed_members.borrow_mut().insert(member);
+        tcx.generics_of(function)
+            .own_params
+            .iter()
+            .filter(|own| matches!(own.kind, rustc_middle::ty::GenericParamDefKind::Type { .. }))
+            .position(|own| own.index == param.index)
+            .map(|position| ArgumentLayout::Framed { member, position })
     }
 
     /// The position of `need`, one of `function`'s built from its own type parameters, among

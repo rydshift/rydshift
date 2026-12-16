@@ -56,7 +56,15 @@ call that selects another impl names a type that does not exist: the call hands 
 `ArgumentLayout::Unread`, the table holds no instance of it, and its lookup fails only where it
 is read, which only that impl's members do. A trait other crates may
 implement has every call of a method hand the identities of the method's own type parameters,
-whatever an impl of another crate's needs. A back end that composes layouts
+whatever an impl of another crate's needs. Another crate's calls of its own trait's method hand
+none of what a local impl's method needs of the method's own type parameters, as the standard
+library's `count` calling a program's `fold`: the method reads those from the frame of the call it
+runs under (`ArgumentLayout::Framed`, `Layouts.framed`, `LayoutFrames.framed`). Each call of the
+program hands, while it runs, the layouts of the own type parameters of each such method the code
+it calls reaches, as rustc's monomorphization lists that code's items to the first of the crate's
+own (`resolve/calls/framings.rs`, `Body::framings`); a call in generic code hands, for each, the
+type of its own that every instance makes the one it reaches the method at, and a layout that
+fails where it is read where none does. A back end that composes layouts
 (`LayoutHanding::Composed`, both in the repository) is handed only those of atoms, the
 parameters and projections a type holds, and composes the rest of them
 (`ArgumentLayout::Composed`, `resolve/layouts/composed.rs`), so a function that calls itself at

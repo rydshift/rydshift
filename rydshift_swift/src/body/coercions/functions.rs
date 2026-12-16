@@ -10,7 +10,7 @@ use crate::body::Lowering;
 use crate::items::objects::upcast::function_behind;
 use crate::items::objects::within::Unsizing;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
     /// A box of, or a shared reference to, a function value as one of a `dyn Fn…`: the runtime's
