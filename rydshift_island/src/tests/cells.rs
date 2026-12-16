@@ -5,7 +5,7 @@ use std::{string::String, vec::Vec};
 
 use super::wire::{decoded, encoded};
 use crate::wire::cells::{answer_cell, answer_news};
-use crate::wire::lend::{Held, Lent};
+use crate::wire::lend::{Held, Homes, Lent};
 use crate::wire::{Encode, Fault, Give, Input, Malformed};
 
 pub fn bytes(parts: &[&[u8]]) -> Vec<u8> {

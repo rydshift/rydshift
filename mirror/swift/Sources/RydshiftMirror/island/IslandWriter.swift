@@ -5,6 +5,9 @@ public struct IslandWriter {
     private(set) var bytes: [UInt8] = []
     /// How deep the values being written are lent for the call by shared references.
     var lending = 0
+    /// The island of the cell whose value is being written, and whether the cell moves: a mutable
+    /// reference within it crosses as the place it refers to (`IslandChanging.swift`).
+    var cell: (entries: IslandEntries, moving: Swift.Bool)?
     /// The link of the allocation the island then shares that what is being written is in.
     var sharing: UInt64?
     /// Whether what is written was lent and is the island's from now on: the references in it are

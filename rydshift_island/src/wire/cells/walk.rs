@@ -154,7 +154,7 @@ impl Walker {
         let guards = unsafe { borrow(ptr::from_ref(cell).cast(), borrows) };
         with_cells(|cells| {
             if let Some(entry) = cells.entries.get_mut(&number) {
-                entry.guards = guards;
+                entry.hold(number, guards);
             }
         });
     }
@@ -165,24 +165,24 @@ pub struct Reading(pub(super) usize);
 
 impl Reading {
     pub fn begin() -> Self {
-        Reading(with_cells(|cells| cells.read.len()))
+        Reading(with_local(|local| local.read.len()))
     }
 
     /// Whether any cell was read.
     pub fn any(&self) -> bool {
-        with_cells(|cells| cells.read.len() > self.0)
+        with_local(|local| local.read.len() > self.0)
     }
 
     /// The numbers of the cells read.
     pub fn taken(self) -> Vec<u64> {
-        with_cells(|cells| cells.read.split_off(self.0.min(cells.read.len())))
+        with_local(|local| local.read.split_off(self.0.min(local.read.len())))
     }
 
     /// The numbers of the cells read, and what is lent already of type `Value` with them in it.
     /// A cell lent alone before the value that holds it has no place in that value.
     pub fn found<Value>(self) -> Result<(Vec<u64>, Option<*const Value>), Malformed> {
+        let numbers = with_local(|local| local.read.split_off(self.0.min(local.read.len())));
         with_cells(|cells| {
-            let numbers = cells.read.split_off(self.0.min(cells.read.len()));
             let placed = |number: &u64| cells.entries.get(number).is_some_and(|it| it.at.is_some());
             let Some(first) = numbers.first() else {
                 return Ok((numbers, None));

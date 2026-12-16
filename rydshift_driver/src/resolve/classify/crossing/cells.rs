@@ -1,6 +1,6 @@
-//! A `Cell` or a `RefCell` that crosses: moved as what it holds, and where the program goes on
-//! holding it as one cell both sides reach by its number, whose value is in the island meanwhile
-//! (`wire/cells.rs` of the island's codec). A struct or an enum whose values the island could keep
+//! A cell that crosses, a `Cell`, a `RefCell`, a `OnceCell`, a `OnceLock`, a lock or an atomic:
+//! moved as what it holds, and where the program goes on holding it as one cell both sides reach
+//! by its number, whose value is in the island meanwhile (`wire/cells.rs` of the island's codec). A struct or an enum whose values the island could keep
 //! whole is kept there instead, where each read of a cell in it asks nothing of the other side.
 
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind, TypingEnv};
@@ -11,8 +11,8 @@ use super::lending::Behind;
 use super::{Crosser, Refused, Walked};
 
 impl<'tcx> Crosser<'_, 'tcx> {
-    /// Checks that `ty`, a `Cell` or a `RefCell` of `arguments`, crosses: what it holds is read
-    /// and written on each side, however the cell itself crosses.
+    /// Checks that `ty`, a cell of `arguments`, crosses: what it holds is read and written on each
+    /// side, however the cell itself crosses.
     pub(super) fn cell(
         &mut self,
         ty: Ty<'tcx>,
@@ -22,6 +22,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let Some(held) = arguments.types().next() else {
             return Err(Refused::of(ty, None));
         };
+        // An atomic of a pointer holds an address of one side's, which the other cannot reach.
+        if self.std_type(ty) == Some(StdType::Atomic)
+            && !matches!(held.kind(), TyKind::Bool | TyKind::Int(_) | TyKind::Uint(_))
+        {
+            return Err(Refused::of(ty, None));
+        }
         // The cells another crate's codec numbers are not this crate's to ask for.
         if self.keepable > 0 || self.writer != Writer::Own {
             return Err(Refused::of(ty, None));
@@ -34,9 +40,27 @@ impl<'tcx> Crosser<'_, 'tcx> {
         walked_held
     }
 
+    /// Whether `ty` is a cell, a lock or an atomic, which crosses by its number where the program
+    /// goes on holding it.
+    pub(super) fn is_cell(&self, ty: Ty<'tcx>) -> bool {
+        matches!(
+            self.std_type(ty),
+            Some(
+                StdType::Cell
+                    | StdType::RefCell
+                    | StdType::OnceCell
+                    | StdType::OnceLock
+                    | StdType::Mutex
+                    | StdType::RwLock
+                    | StdType::Atomic
+            )
+        )
+    }
+
     /// Checks that `ty`, a reference to `borrowed` a cell holds, crosses as a copy of what it
     /// refers to, which the side that reads it keeps for the rest of the run: how long the cell
-    /// holds it is known of neither side.
+    /// holds it is known of neither side. What changes through it does so in cells that cross,
+    /// which the copy is lent for the rest of the run, one cell both sides reach.
     pub(super) fn borrowed_in_cell(
         &mut self,
         ty: Ty<'tcx>,
@@ -47,10 +71,35 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let shared = self.holds_within(borrowed, &mut Vec::new(), &|part| {
             matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
         });
-        if shared || self.holds_kept(borrowed) || !borrowed.is_freeze(self.tcx(), env) {
+        let celled = self.holds_within(borrowed, &mut Vec::new(), &|part| self.is_cell(part));
+        if shared || self.holds_kept(borrowed) || !(celled || borrowed.is_freeze(self.tcx(), env)) {
             return Err(Refused::of(ty, None));
         }
         self.addressed(ty, borrowed)?;
+        self.referred_in_cell(borrowed, walked)
+    }
+
+    /// Checks that `ty`, a mutable reference to `borrowed` a cell holds, crosses as the place it
+    /// refers to: a number each side keeps it by, and what is there, which the other side puts
+    /// back in the place as the cell's value comes back (`cells/referred.rs` of the codec).
+    pub(super) fn changed_in_cell(
+        &mut self,
+        ty: Ty<'tcx>,
+        borrowed: Ty<'tcx>,
+        walked: &mut Walked,
+    ) -> Result<(), Refused> {
+        let shared = self.holds_within(borrowed, &mut Vec::new(), &|part| {
+            matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
+        });
+        if shared || self.holds_kept(borrowed) {
+            return Err(Refused::of(ty, None));
+        }
+        self.addressed(ty, borrowed)?;
+        self.referred_in_cell(borrowed, walked)
+    }
+
+    /// Checks what a reference a cell holds refers to, which crosses by value.
+    fn referred_in_cell(&mut self, borrowed: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
         match borrowed.kind() {
             TyKind::Str => Ok(()),
             TyKind::Slice(element) => self.value(*element, walked, Ways::Both),

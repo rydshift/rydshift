@@ -16,6 +16,11 @@
 //! Once the loan of a cell is over, what it holds goes home: it is written among the news the host
 //! reads after the call (`answer_news`), and the cell is the program's own again.
 //!
+//! An atomic, a lock or a `OnceLock` is one cell the same way, which another thread may reach
+//! meanwhile: what a number names is the island's whatever thread asks, and the borrows a thread
+//! holds of one, such as the guard of a lock, are that thread's own (`Celled::SHARED`). It goes
+//! home once no call that reaches it is running (`loans.rs`).
+//!
 //! A value the island keeps that may change through a shared reference is numbered the same way,
 //! by its address: the host's address leads to where it is as long as what holds it is here
 //! (`homes.rs`), and it goes back home with what the function left of it.
@@ -26,16 +31,25 @@ use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
 use crate::__rydshift_extern_std::{thread_local, vec::Vec};
 
-use super::handle::{self, Address, Placed};
 use super::homes::{Home, Leaving};
 use super::shared::is_showing;
 use super::{Decode, Encode, Fault, Forget, Give, Input, Malformed, TooLong};
 
 mod acts;
+mod atomics;
+mod foreign;
+pub mod homeward;
+pub(super) mod kept;
 mod kinds;
+mod loans;
+mod locks;
+mod once;
+pub mod referred;
 mod walk;
 
 use self::acts::{Act, Celled, Guard};
+use self::loans::Orphan;
+pub use self::loans::{Sent, send_home};
 pub use self::walk::{Reading, Walker, place, place_elements};
 
 /// The numbers the program gives have this bit clear, and those the island gives have it set.
@@ -99,20 +113,31 @@ struct Entry {
     kind: TypeId,
     numbered: Numbered,
     guards: Vec<Guard>,
+    /// Whether another thread may reach it, which holds borrows of its own (`Celled::SHARED`).
+    shared: bool,
     /// The values whose first cell this is, by type: the cell itself, and what holds it.
     holders: Vec<(TypeId, usize)>,
+    /// How many calls of other threads' reach it besides the one that lent it, and what that one
+    /// left to let go of once they are over (`loans.rs`).
+    loans: u32,
+    orphan: Option<Orphan>,
+    /// Where the cell is another crate's island's, the values it is the first cell of there, by
+    /// the bits of their types' identities (`foreign.rs`).
+    foreign: Option<Vec<(u128, usize)>>,
 }
 
 impl Entry {
     fn of<Kind: Celled>(at: Option<usize>) -> Self {
-        Entry::new::<Kind>(
+        let mut entry = Entry::new::<Kind>(
             at,
             Numbered::Cell {
                 act: Kind::act,
                 borrow: Kind::borrowed,
                 go_home: Kind::go_home,
             },
-        )
+        );
+        entry.shared = Kind::SHARED;
+        entry
     }
 
     fn new<Kind>(at: Option<usize>, numbered: Numbered) -> Self {
@@ -125,32 +150,81 @@ impl Entry {
             kind: type_of::<Kind>(),
             numbered,
             guards: Vec::new(),
+            shared: false,
             holders: Vec::new(),
+            loans: 0,
+            orphan: None,
+            foreign: None,
+        }
+    }
+
+    /// The borrows of the cell that the calling thread holds.
+    fn guards(&mut self, number: u64) -> Vec<Guard> {
+        if self.shared {
+            with_local(|local| local.guards.remove(&number).unwrap_or_default())
+        } else {
+            mem::take(&mut self.guards)
+        }
+    }
+
+    /// Keeps `guards` as the borrows of the cell the calling thread holds.
+    fn hold(&mut self, number: u64, guards: Vec<Guard>) {
+        if !self.shared {
+            self.guards = guards;
+        } else if !guards.is_empty() {
+            with_local(|local| local.guards.insert(number, guards));
         }
     }
 }
 
-#[derive(Default)]
 struct Cells {
     entries: BTreeMap<u64, Entry>,
     /// The number of each cell by where it is, as a cell and what it holds may be at one address.
     numbers: BTreeMap<(usize, TypeId), u64>,
+    next: u64,
+}
+
+// SAFETY: an entry is reached through its number, which the program gives only the thread that
+// lent it unless its kind is `Sync` (`Celled::SHARED`), whose borrows stay with the thread that
+// made them (`Local::guards`).
+unsafe impl Send for Cells {}
+
+/// What one thread reads and sends home of the cells, and the borrows it holds of shared ones.
+#[derive(Default)]
+struct Local {
     /// The numbers read of cells whose values are not where they stay yet.
     read: Vec<u64>,
     /// What went home and the host has not read: each a number, then what the cell holds.
     news: Vec<u8>,
-    next: u64,
+    guards: BTreeMap<u64, Vec<Guard>>,
 }
 
+impl Drop for Local {
+    fn drop(&mut self) {
+        // The cell a borrow left as the thread ends was let go of, or is held for good.
+        mem::forget(mem::take(&mut self.guards));
+    }
+}
+
+static CELLS: Mutex<Cells> = Mutex::new(Cells {
+    entries: BTreeMap::new(),
+    numbers: BTreeMap::new(),
+    next: 0,
+});
+
 thread_local! {
-    // A cell is never reached from a thread but its own.
-    static CELLS: RefCell<Cells> = RefCell::new(Cells::default());
+    static LOCAL: RefCell<Local> = RefCell::new(Local::default());
     /// Whether what a cell holds went home, so that letting go of the cell leaves it.
     static EMPTIED: Cell<bool> = const { Cell::new(false) };
 }
 
 fn with_cells<Answer>(body: impl FnOnce(&mut Cells) -> Answer) -> Answer {
-    CELLS.with(|cells| body(&mut cells.borrow_mut()))
+    // What a panic left of the map is whole: no step of it panics halfway.
+    body(&mut CELLS.lock().unwrap_or_else(PoisonError::into_inner))
+}
+
+fn with_local<Answer>(body: impl FnOnce(&mut Local) -> Answer) -> Answer {
+    LOCAL.with(|local| body(&mut local.borrow_mut()))
 }
 
 /// Lets go with `body` of values whose cells hold nothing anymore.
@@ -182,7 +256,7 @@ fn take<Kind: Celled>(
 ) -> Result<Kind, Malformed> {
     let number = u64::decode(input)?;
     if number == 0 {
-        return read(input, Loan::Moved).map(|(cell, _)| cell);
+        return referred::celled(|| read(input, Loan::Moved)).map(|(cell, _)| cell);
     }
     let is_new = bool::decode(input)?;
     let known = with_cells(|cells| {
@@ -192,14 +266,15 @@ fn take<Kind: Celled>(
     let cell = match (is_new, known) {
         (true, None) => {
             let (reading, leaving) = (Reading::begin(), Leaving::begin());
-            let (cell, borrows) = read(input, Loan::Lent)?;
+            let (cell, borrows) = referred::celled(|| read(input, Loan::Lent))?;
+            let inner =
+                with_local(|local| local.read.get(reading.0..).unwrap_or_default().to_vec());
             with_cells(|cells| {
                 let mut entry = Entry::of::<Kind>(None);
                 entry.borrows = borrows;
                 entry.homes = leaving.left();
-                let inner = cells.read.get(reading.0..).unwrap_or_default();
                 entry.inner = inner.len();
-                entry.holds = inner.to_vec();
+                entry.holds = inner;
                 cells.entries.insert(number, entry);
             });
             cell
@@ -208,53 +283,8 @@ fn take<Kind: Celled>(
         (false, Some(at)) => unsafe { ptr::read(ptr::with_exposed_provenance::<Kind>(at)) },
         (true, Some(_)) | (false, None) => return Err(Malformed::Cell),
     };
-    with_cells(|cells| cells.read.push(number));
+    with_local(|local| local.read.push(number));
     Ok(cell)
-}
-
-/// The value the host holds at `address`, as its bits, which may change where what holds it is
-/// until it goes back home.
-///
-/// # Safety
-///
-/// As for `handle::copied`.
-pub(super) unsafe fn read_kept<Value>(address: Address) -> Value {
-    // SAFETY: the caller's promise; a value lent already is where its entry says.
-    let (home, value) = unsafe {
-        (
-            Home::of(Placed::<Value>::at(address)),
-            handle::copied(address),
-        )
-    };
-    let number = wide(address.0) | KEPT_NUMBER;
-    with_cells(|cells| {
-        match cells.entries.get(&number) {
-            Some(_) => mem::forget(home),
-            None => {
-                let entry = Entry::new::<Value>(None, Numbered::Kept(home));
-                cells.entries.insert(number, entry);
-            }
-        }
-        cells.read.push(number);
-    });
-    value
-}
-
-fn wide(address: usize) -> u64 {
-    u64::try_from(address).unwrap_or(u64::MAX)
-}
-
-/// The address the host holds the value of `Value`'s type at `at` by, where it is not home.
-pub(super) fn home_at<Value: ?Sized>(at: usize) -> Option<usize> {
-    with_cells(|cells| {
-        if cells.numbers.is_empty() {
-            return None;
-        }
-        let number = cells.numbers.get(&(at, type_of::<Value>()))?;
-        usize::try_from(number ^ KEPT_NUMBER)
-            .ok()
-            .filter(|_| number & KEPT_NUMBER != 0 && number & ISLAND_NUMBER == 0)
-    })
 }
 
 /// Writes a cell the program goes on sharing as its number, and one that moves through `moved`.
@@ -265,7 +295,7 @@ fn give<Kind: Celled>(
 ) -> Result<(), TooLong> {
     if !is_showing() {
         0_u64.encode(output)?;
-        return moved(output);
+        return referred::celled(|| moved(output));
     }
     let at = ptr::from_ref(cell).expose_provenance();
     let key = (at, type_of::<Kind>());
@@ -289,38 +319,65 @@ pub fn discard<Value: Forget>(value: Value) {
     emptied(|| value.forget());
 }
 
-/// Sends home what the cells of `numbers` hold, and lets go of what they are in with `body`.
-pub fn over<Answer>(numbers: Vec<u64>, body: impl FnOnce() -> Answer) -> Answer {
+/// Sends home what the cells of `numbers` hold, and lets go of what they are in with `body`: once
+/// no other call reaches any of them (`loans.rs`).
+pub fn over(numbers: Vec<u64>, body: impl FnOnce() + 'static) {
     if numbers.is_empty() {
         return body();
     }
-    for number in numbers {
-        let Some(entry) = forgotten(number) else {
-            continue;
-        };
-        // What the cell holds still is the program's, and goes on where the program holds it.
-        mem::forget(entry.homes);
-        let go_home = match entry.numbered {
-            Numbered::Cell { go_home, .. } => go_home,
-            // The loan is over, so nothing reads the value where it was.
-            Numbered::Kept(home) => {
-                home.settle();
-                continue;
-            }
-        };
-        let Some(at) = entry.at else {
-            continue;
-        };
-        let mut written = Vec::new();
-        // SAFETY: the cell is where the walk found it, and its loan is over.
-        let sent = number.encode(&mut written).and_then(|()| unsafe {
-            go_home(ptr::with_exposed_provenance(at), entry.guards, &mut written)
-        });
-        if sent.is_ok() {
-            with_cells(|cells| cells.news.append(&mut written));
-        }
+    send_home(numbers).leave(body);
+}
+
+/// Writes `number`, a place the program lent to change, and what `write` writes of it, among the
+/// news: what borrowed it is gone.
+pub(super) fn went_home(number: u64, write: impl FnOnce(&mut Vec<u8>) -> Result<(), TooLong>) {
+    let mut written = Vec::new();
+    // Written before the news is reached, as what it holds may be cells of its own.
+    match number.encode(&mut written).and_then(|()| write(&mut written)) {
+        Ok(()) => with_local(|local| local.news.append(&mut written)),
+        Err(TooLong(_)) => unwritten_news(),
     }
-    emptied(body)
+}
+
+/// Ends the program where what went home cannot be written among the news: the program would go
+/// on with what the island no longer holds, so nothing may unwind past it.
+fn unwritten_news() -> ! {
+    use crate::__rydshift_extern_std::io::Write;
+    // A report standard error refuses has nowhere else to go.
+    let _unheard = crate::__rydshift_extern_std::io::stderr()
+        .write_all(b"rydshift: what a cell holds is too long to go home\n");
+    crate::__rydshift_extern_std::process::abort()
+}
+
+/// Writes cell `number` and what it holds, which goes home as its loan is over.
+fn sent_home(number: u64, output: &mut Vec<u8>) -> Result<(), TooLong> {
+    let Some(mut entry) = forgotten(number) else {
+        return Ok(());
+    };
+    // Another crate's island keeps it, and sends it home.
+    if entry.foreign.is_some() {
+        return Ok(());
+    }
+    let guards = entry.guards(number);
+    // What the cell holds still is the program's, and goes on where the program holds it.
+    mem::forget(entry.homes);
+    let go_home = match entry.numbered {
+        Numbered::Cell { go_home, .. } => go_home,
+        // The loan is over, so nothing reads the value where it was.
+        Numbered::Kept(home) => {
+            home.settle();
+            return Ok(());
+        }
+    };
+    let Some(at) = entry.at else {
+        return Ok(());
+    };
+    let mut written = Vec::new();
+    number.encode(&mut written)?;
+    // SAFETY: the cell is where the walk found it, and its loan is over.
+    referred::celled(|| unsafe { go_home(ptr::with_exposed_provenance(at), guards, &mut written) })?;
+    output.append(&mut written);
+    Ok(())
 }
 
 /// Takes a cell out of those the program reaches by number.
@@ -338,8 +395,8 @@ fn forgotten(number: u64) -> Option<Entry> {
 pub fn forget_all(numbers: &[u64]) {
     for number in numbers {
         // A borrow the program has still is one it leaked.
-        if let Some(entry) = forgotten(*number) {
-            mem::forget(entry.guards);
+        if let Some(mut entry) = forgotten(*number) {
+            mem::forget(entry.guards(*number));
         }
     }
 }
@@ -355,9 +412,12 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
         let Numbered::Cell { act, .. } = entry.numbered else {
             return None;
         };
-        Some((entry.at?, act, mem::take(&mut entry.guards)))
+        let at = entry.at?;
+        Some((at, act, entry.guards(number)))
     });
     let Some((at, acting, mut guards)) = found else {
+        // The borrows this thread held of a cell that went home are of what is not there.
+        with_local(|local| local.guards.remove(&number)).map(mem::forget);
         false.encode(output)?;
         return Ok(());
     };
@@ -366,7 +426,7 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
         kept_by(number);
     }
     // SAFETY: the cell is where the walk found it, and lives while its entry does.
-    let acted = unsafe {
+    let acted = referred::celled(|| unsafe {
         acting(
             ptr::with_exposed_provenance(at),
             act,
@@ -374,12 +434,16 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
             &mut input,
             output,
         )
-    };
-    with_cells(|cells| {
-        if let Some(entry) = cells.entries.get_mut(&number) {
-            entry.guards = guards;
-        }
     });
+    let kept = with_cells(|cells| match cells.entries.get_mut(&number) {
+        Some(entry) => {
+            entry.hold(number, guards);
+            None
+        }
+        None => Some(guards),
+    });
+    // The cell went home while it was asked of, and what was borrowed of it is gone.
+    kept.map(mem::forget);
     acted?;
     Ok(input.finish()?)
 }
@@ -398,6 +462,7 @@ fn kept_by(number: u64) {
 
 /// What the support's export `cell_news` answers: what went home since the host last asked.
 pub fn answer_news(_input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
-    output.append(&mut with_cells(|cells| mem::take(&mut cells.news)));
+    referred::send_home();
+    output.append(&mut with_local(|local| mem::take(&mut local.news)));
     Ok(())
 }

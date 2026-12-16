@@ -28,7 +28,8 @@ import {
   rangeInclusive,
   refCell,
 } from "../src/island/messages.ts";
-import { finish, Reader, string, type Wire, Writer, written } from "../src/island/wire.ts";
+import { finish, Reader, type Wire, Writer, written } from "../src/island/wire.ts";
+import { string } from "../src/island/text-wire.ts";
 import type { Hash, Ord, PartialEq, PartialOrd } from "../src/lang/traits.ts";
 import { numericInclusive, RangeInclusiveImpl } from "../src/ops/range.ts";
 import { Duration } from "../src/time/duration.ts";

@@ -38,7 +38,15 @@ impl<Value: Encode + Decode + Give> Celled for Cell<Value> {
             | Act::Release
             | Act::Take
             | Act::Put
-            | Act::Keep => {
+            | Act::Keep
+            | Act::Exchange
+            | Act::Lock
+            | Act::Read
+            | Act::Poisoned
+            | Act::ClearPoison
+            | Act::Loan
+            | Act::Unloan
+            | Act::Where => {
                 return Err(Malformed::Cell.into());
             }
         }
@@ -166,7 +174,16 @@ impl<Value: Encode + Decode + Give + Forget> Celled for RefCell<Value> {
             }
             // What is done of the cells in it is done of their numbers.
             Act::Keep => {}
-            Act::Get | Act::Set => return Err(Malformed::Cell.into()),
+            Act::Get
+            | Act::Set
+            | Act::Exchange
+            | Act::Lock
+            | Act::Read
+            | Act::Poisoned
+            | Act::ClearPoison
+            | Act::Loan
+            | Act::Unloan
+            | Act::Where => return Err(Malformed::Cell.into()),
         }
         Ok(())
     }

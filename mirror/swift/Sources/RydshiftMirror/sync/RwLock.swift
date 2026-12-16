@@ -8,14 +8,21 @@ final class RwLockState {
 }
 
 public final class RwLock<Subject> {
-    private var held: Subject
+    /// What it holds itself; none in one of an island's, until its value comes home.
+    private var held: Subject?
     private let place: MutRef<Subject>?
     public internal(set) var value: Subject {
-        get { place?.value ?? held }
+        get {
+            if let place { return place.value }
+            guard let held else { fatalError("rydshift: a lock of an island's was read before its value came home") }
+            return held
+        }
         set {
             if let place { place.value = newValue } else { held = newValue }
         }
     }
+    /// The island its value is in while it is lent to one (`IslandSyncCells.swift`).
+    let linking = IslandLinking<AnyObject>()
     /// What every thread that reads or writes it waits on: who reads it, who writes it, and its
     /// poison flag, under it.
     let state: RwLockState
@@ -40,6 +47,13 @@ public final class RwLock<Subject> {
         self.state = RwLockState()
     }
 
+    /// A lock of an island's, whose value is read from there, or one that moved holding `held`.
+    init(unread held: Subject?) {
+        self.held = held
+        self.place = nil
+        self.state = RwLockState()
+    }
+
     init(placed place: MutRef<Subject>, state: RwLockState) {
         self.held = place.value
         self.place = place
@@ -59,6 +73,7 @@ public final class RwLock<Subject> {
         if held {
             fatalError("rydshift: RwLock::read would deadlock")
         }
+        _ = lockLink?.read(wait: true)
         return reading(caller)
     }
 
@@ -71,6 +86,14 @@ public final class RwLock<Subject> {
             return true
         }
         if !taken { return .err(.wouldBlock) }
+        if lockLink?.read(wait: false) == false {
+            monitor.locked {
+                let left = (readers[caller] ?? 1) - 1
+                readers[caller] = left == 0 ? nil : left
+                monitor.notifyAll()
+            }
+            return .err(.wouldBlock)
+        }
         switch reading(caller) {
         case .ok(let guarded): return .ok(guarded)
         case .err(let poisoned): return .err(.poisoned(poisoned))
@@ -95,6 +118,7 @@ public final class RwLock<Subject> {
         if held {
             fatalError("rydshift: RwLock::write would deadlock")
         }
+        _ = lockLink?.take(wait: true)
         let guarded = RwLockWriteGuard(owner: self, panicking: Panics.panicking)
         return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
     }
@@ -108,17 +132,26 @@ public final class RwLock<Subject> {
             return true
         }
         if !taken { return .err(.wouldBlock) }
+        if lockLink?.take(wait: false) == false {
+            monitor.locked {
+                writer = nil
+                monitor.notifyAll()
+            }
+            return .err(.wouldBlock)
+        }
         let guarded = RwLockWriteGuard(owner: self, panicking: Panics.panicking)
         return isPoisoned ? .err(.poisoned(PoisonError(guarded))) : .ok(guarded)
     }
 
     /// `RwLock::is_poisoned`.
     public var isPoisoned: Swift.Bool {
-        monitor.locked { poison.failed }
+        if let poisoned = lockLink?.poisoned() { return poisoned }
+        return monitor.locked { poison.failed }
     }
 
     /// `RwLock::clear_poison`.
     public func clearPoison() {
+        if lockLink?.clearPoison() == true { return }
         monitor.locked { poison.failed = false }
     }
 
@@ -145,11 +178,19 @@ public final class RwLock<Subject> {
             readers[reader] = left == 0 ? nil : left
             monitor.notifyAll()
         }
+        lockLink?.released()
     }
 
     /// The write given back as `released` drops, the lock poisoned where a panic began to unwind
     /// since the guard was given.
     func endWrite(_ released: RwLockWriteGuard<Subject>) {
+        if let link = lockLink, link.put(poisons: !released.panicking && Panics.panicking) {
+            monitor.locked {
+                writer = nil
+                monitor.notifyAll()
+            }
+            return
+        }
         monitor.locked {
             poison.done(released.panicking)
             writer = nil

@@ -10,7 +10,7 @@
 // of their own, until the last of those borrows is over: the value is the island's cell's then.
 
 /// What the program asks of a cell, as the island's support numbers it.
-private enum IslandCellAct: UInt8 {
+enum IslandCellAct: UInt8 {
     case get = 0
     case set = 1
     case leave = 2
@@ -20,7 +20,20 @@ private enum IslandCellAct: UInt8 {
     case take = 6
     case put = 7
     case keep = 8
+    case exchange = 9
+    case lock = 10
+    case read = 11
+    case poisoned = 12
+    case clearPoison = 13
+    case loan = 14
+    case unloan = 15
+    /// Where the cell is, for another crate's island it is lent to while it is in this one's.
+    case located = 16
 }
+
+/// The number of the next cell the program lends, of any thread's: the island reaches an atomic
+/// or a lock by its number from every thread. 0 is one that moves.
+private let nextCellNumber = Atomic<UInt64>(1)
 
 /// A cell of the program's with a number, whether or not its value is in the island now.
 protocol NumberedCell: AnyObject {
@@ -47,13 +60,16 @@ final class IslandCells {
     private var numbered: [UInt64: Numbered] = [:]
     /// How many numbers there may be before those of cells that are gone are let go of.
     private var kept = 64
-    /// The number of the next cell the program lends; 0 is one that moves.
-    private var next: UInt64 = 1
-    /// The lent cells that have not come home, each with what its number names.
+    /// The lent cells that have not come home, each with what its number names, which another
+    /// thread whose loan of one ends last sends home (`IslandLoans.swift`).
     private var lent: [UInt64: (numbered: any NumberedCell, cell: AnyObject)] = [:]
+    private let lending = Monitor()
+    /// The loans of cells other calls lent that calls of this thread took, by how deep in calls
+    /// into islands each was taken.
+    var loans: [(depth: Swift.Int, end: () -> Void)] = []
 
-    /// The `RefCell`s whose values the program has for as long as it borrows them, by number.
-    fileprivate var borrowed: [UInt64: any BorrowedCell] = [:]
+    /// The cells whose values the program has for as long as it borrows them, by number.
+    var borrowed: [UInt64: any BorrowedCell] = [:]
 
     init(_ entries: IslandEntries) {
         self.entries = entries
@@ -78,21 +94,26 @@ final class IslandCells {
         for borrowed in cells.borrowed.values where borrowed.within == link { borrowed.leave() }
     }
 
-    /// Reads what each island sent home of the cells it was lent on this thread.
+    /// Gives back the loans the call that ended took, and reads what each island sent home of the
+    /// cells it was lent on this thread.
     static func settle() {
-        let islands = ThreadState.current.islandCells
+        let state = ThreadState.current
+        let islands = state.islandCells
         guard !islands.isEmpty else { return }
-        for cells in islands.values { cells.settled() }
+        for cells in islands.values {
+            cells.unloan(from: state.callingIsland)
+            cells.settled()
+        }
     }
 
     /// Reads the news: each cell that came home, and what it holds.
     func settled() {
-        guard !lent.isEmpty else { return }
+        guard !lending.locked({ lent.isEmpty }) else { return }
         answered { () in
             var reader = Island.asked(entries, Island.begin()) { entries.cellNews() }
             while reader.at < reader.bytes.count {
                 let number = reader.number(UInt64.self)
-                guard let home = lent.removeValue(forKey: number) else {
+                guard let home = lending.locked({ lent.removeValue(forKey: number) }) else {
                     fatalError("rydshift: an island sent home a cell the program never lent it")
                 }
                 home.numbered.home(&reader)
@@ -111,23 +132,27 @@ final class IslandCells {
     }
 
     func number() -> UInt64 {
-        defer { next += 1 }
-        return next
+        nextCellNumber.wrappingAdd(1, ordering: .relaxed).oldValue
     }
 
     func lend(_ numbered: any NumberedCell, _ cell: AnyObject, _ number: UInt64) {
-        lent[number] = (numbered, cell)
+        lending.locked { lent[number] = (numbered, cell) }
+    }
+
+    /// Lets go of the number of a cell another thread's call sent home.
+    func unlend(_ number: UInt64) {
+        lending.locked { lent[number] = nil }
     }
 
     /// Lets go of the number of a cell in a value that is the island's from now on.
     func hand(_ number: UInt64) {
         (borrowed[number])?.leave()
-        lent[number] = nil
+        unlend(number)
     }
 
     /// Asks the island `act` of a cell, with what `write` writes, and reads its answer by `read`:
     /// none where the loan ended within the call that is running, and the value came home.
-    fileprivate func acted<Answer>(
+    func acted<Answer>(
         _ number: UInt64, _ act: IslandCellAct, _ write: (inout IslandWriter) -> Void,
         _ read: (inout IslandReader) -> Answer
     ) -> Answer? {
@@ -148,33 +173,41 @@ final class IslandCells {
     }
 
     /// `body`, which runs no code of the program's that panics.
-    fileprivate func answered<Answer>(_ body: () -> Answer) -> Answer {
+    func answered<Answer>(_ body: () -> Answer) -> Answer {
         do {
             return body()
         }
     }
 }
 
-/// What both kinds of cell are to an island.
+/// What every kind of cell is to an island.
 class LinkedSubject<Subject> {
-    let cells: IslandCells
+    /// The cells of the thread that lent it, whose call sends it home (`IslandLoans.swift`).
+    var cells: IslandCells
     let number: UInt64
     let value: IslandCodec<Subject>
     /// Whether the value is in the island now.
     var live = false
+    /// Whether another thread may reach it, which lends it again by a loan of it; and that thread
+    /// lent it.
+    let shared: Swift.Bool
+    var lender = Threads.current().id
+    /// What a thread that finds it gone waits on until it is home.
+    let homing = Monitor()
 
-    init(_ cells: IslandCells, _ number: UInt64, _ value: IslandCodec<Subject>) {
+    init(_ cells: IslandCells, _ number: UInt64, _ value: IslandCodec<Subject>, shared: Swift.Bool = false) {
         self.cells = cells
         self.number = number
         self.value = value
+        self.shared = shared
     }
 
-    fileprivate func act(_ act: IslandCellAct) {
+    func act(_ act: IslandCellAct) {
         _ = cells.acted(
             number, act, { (_: inout IslandWriter) in }, { (_: inout IslandReader) in })
     }
 
-    fileprivate func put(_ act: IslandCellAct, _ held: Subject) -> Swift.Bool {
+    func put(_ act: IslandCellAct, _ held: Subject) -> Swift.Bool {
         let value = self.value
         let written: Void? = cells.acted(
             number, act,
@@ -186,8 +219,9 @@ class LinkedSubject<Subject> {
     /// Whether the value is in an island of other than `cells`: a cell is in one at a time.
     fileprivate func usable(_ cells: IslandCells) -> Swift.Bool {
         if self.cells === cells { return true }
-        if live { fatalError("rydshift: a cell shared with one island's crate crossed to another's") }
-        return false
+        guard homing.locked({ live }) else { return false }
+        if shared, self.cells.entries.key.description == cells.entries.key.description { return true }
+        fatalError("rydshift: a cell that is not `Sync` crossed on a thread other than the one whose island has it")
     }
 }
 
@@ -345,7 +379,7 @@ extension RefCell {
 extension IslandCodecs {
     /// Writes the number of a cell the island then shares with the program, whether that is new to
     /// the island, and what the cell holds where it is.
-    private static func share<Subject>(
+    static func share<Subject>(
         _ writer: inout IslandWriter, _ linked: LinkedSubject<Subject>, _ numbered: any NumberedCell,
         _ cell: AnyObject, _ link: () -> Void,
         _ hold: (inout IslandWriter) -> Void
@@ -356,12 +390,16 @@ extension IslandCodecs {
             return
         }
         writer.parts += 1
+        let current = IslandCells.of(linked.cells.entries)
         // A loan may have ended since the call that is running began.
-        if linked.live && !writer.settled { linked.cells.settled() }
+        if linked.live && !writer.settled && linked.cells === current { linked.cells.settled() }
         writer.settled = true
+        if linked.live && linked.shared { linked.loaned(numbered, current) }
         writer.number(linked.number)
         writer.bool(!linked.live)
         if linked.live { return }
+        linked.cells = current
+        linked.lender = Threads.current().id
         hold(&writer)
         // One in a shared allocation stays linked for as long as the allocation does.
         if writer.sharing == nil { linked.cells.lend(numbered, cell, linked.number) }
@@ -387,7 +425,7 @@ extension IslandCodecs {
     }
 
     /// Whether a cell being written moves with what holds it.
-    private static func isMoving(_ writer: IslandWriter) -> Swift.Bool {
+    static func isMoving(_ writer: IslandWriter) -> Swift.Bool {
         writer.lending == 0 && writer.sharing == nil && !writer.handing
     }
 
@@ -399,7 +437,7 @@ extension IslandCodecs {
             encode: { (held: Cell<Subject>, writer: inout IslandWriter) in
                 if isMoving(writer) {
                     writer.number(UInt64(0))
-                    return value.encode(held.value, &writer)
+                    return movingValue.encode(held.value, &writer)
                 }
                 let cells = IslandCells.of(entries)
                 let linked = held.linked.flatMap { $0.usable(cells) ? $0 : nil }
@@ -426,7 +464,7 @@ extension IslandCodecs {
 
     /// `RefCell<T>`, whose value crosses by `value`.
     public static func refCell<Subject>(
-        _ entries: IslandEntries, _ value: IslandCodec<Subject>
+        _ entries: IslandEntries, _ plain: IslandCodec<Subject>
     ) -> IslandCodec<RefCell<Subject>> {
         let value = celled(entries, plain, moving: false)
         let movingValue = celled(entries, plain, moving: true)
@@ -435,7 +473,7 @@ extension IslandCodecs {
                 if isMoving(writer) {
                     writer.number(UInt64(0))
                     writer.number(Int8(held.borrows.signum()))
-                    return value.encode(held.value, &writer)
+                    return movingValue.encode(held.value, &writer)
                 }
                 let cells = IslandCells.of(entries)
                 let linked = held.linked.flatMap { $0.usable(cells) ? $0 : nil }

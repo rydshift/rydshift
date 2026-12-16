@@ -147,7 +147,10 @@ allocation's value comes back or is let go of (`wire/homes.rs`). Where nothing c
 shared reference, the bits at home are the same value, which the program goes on reading there. One
 that may change has one place at a time, so the program's address leads to where it is from the
 moment it is read until it is home again (`Walker::kept`, `homes::moved`): in a shared allocation
-until the value comes back, and in what is lent for a call until the call is over. An `io::Error`
+until the value comes back, and in what is lent for a call until the call is over. A frame of the
+island outside that call may hold a reference into its home meanwhile, which the program's code
+reaches only in a call out of the island: for each such call the value is copied home, and back
+where it is once the call returns (`homes::Out`), so both places hold what the last one left. An `io::Error`
 whose payload the island keeps is read the same way, as the very error it is (`error::copied`).
 
 A shared allocation behind a shared

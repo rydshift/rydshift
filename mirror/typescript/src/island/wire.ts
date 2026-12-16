@@ -1,3 +1,5 @@
+import { elementParts, type Lent, optionParts, type Parted, resultParts } from "./parts.ts";
+import type { Island } from "./island.ts";
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
@@ -30,6 +32,11 @@ export class Writer {
   length = 0;
   /** How deep the values being written are lent for the call by shared references. */
   lending = 0;
+  /**
+   * The island of the cell whose value is being written, and whether the cell moves: a mutable
+   * reference within it crosses as the place it refers to (`changing.ts`).
+   */
+  cell: { island: Island; moving: boolean } | undefined = undefined;
   /** The link of the allocation the island then shares that what is being written is in. */
   sharing: bigint | undefined = undefined;
   /** How many cells, shared allocations and values the island keeps were written. */
@@ -102,10 +109,46 @@ export class Reader {
   showing = 0;
   /** How many cells, shared allocations and values the island keeps were read. */
   parts = 0;
+  /** The island of the cell whose value is being read. */
+  cell: Island | undefined = undefined;
 
-  constructor(readonly bytes: Uint8Array) {
+  constructor(public bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   }
+}
+
+/**
+ * `value` as the value of a cell of `island` crosses, where the cell moves or not: a mutable
+ * reference within it crosses as the place it refers to (`changing.ts`).
+ */
+export function celled<T, Input>(island: Island, value: Wire<T, Input>, moving: boolean): Wire<T, Input> {
+  return {
+    ...value,
+    encode(writer: Writer, written: Input): undefined {
+      const outer = writer.cell;
+      writer.cell = { island, moving };
+      try {
+        value.encode(writer, written);
+      } finally {
+        writer.cell = outer;
+      }
+    },
+    decode(reader: Reader): T {
+      const outer = reader.cell;
+      reader.cell = island;
+      try {
+        return value.decode(reader);
+      } finally {
+        reader.cell = outer;
+      }
+    },
+  };
+}
+
+/** Reads the rest of what `reader` reads from a copy, as a call into the island may write where it is. */
+export function detach(reader: Reader): undefined {
+  reader.bytes = reader.bytes.slice();
+  reader.view = new DataView(reader.bytes.buffer);
 }
 
 /** Steps over `count` bytes and gives where they start. */

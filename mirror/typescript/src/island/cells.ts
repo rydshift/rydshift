@@ -12,32 +12,42 @@ import { Cell, type CellLink, RefCell } from "../cell/cell.ts";
 import { ask, begin, entryName, type Instance, type Island } from "./island.ts";
 import {
 	finish,
+	celled,
 	moved,
 	type Reader,
 	readI8,
+	readU32,
 	readU64,
 	readU8,
 	type Wire,
 	type Writer,
 	writeI32,
 	writeI8,
+	writeU32,
 	writeU64,
 	writeU8,
 } from "./wire.ts";
 
 /** What the program asks of a cell, as the island's support numbers it. */
-const GET = 0;
-const SET = 1;
-const LEAVE = 2;
-const BORROW = 3;
-const RETAIN = 4;
-const RELEASE = 5;
-const TAKE = 6;
-const PUT = 7;
-const KEEP = 8;
+export const GET = 0;
+export const SET = 1;
+export const LEAVE = 2;
+export const BORROW = 3;
+export const RETAIN = 4;
+export const RELEASE = 5;
+export const TAKE = 6;
+export const PUT = 7;
+export const KEEP = 8;
+export const EXCHANGE = 9;
+export const LOCK = 10;
+export const READ = 11;
+export const POISONED = 12;
+export const CLEAR_POISON = 13;
+/** Where the cell is, for another crate's island it is lent to while it is in this one's. */
+export const WHERE = 16;
 type Act =
 	| typeof GET | typeof SET | typeof LEAVE | typeof BORROW | typeof RETAIN | typeof RELEASE | typeof TAKE | typeof PUT
-	| typeof KEEP;
+	| typeof KEEP | typeof EXCHANGE | typeof LOCK | typeof READ | typeof POISONED | typeof CLEAR_POISON | typeof WHERE;
 
 /** A cell of the program's with a number, whether or not its value is in the island now. */
 export interface Numbered {
@@ -51,8 +61,8 @@ export interface Numbered {
 	home(reader: Reader): undefined;
 }
 
-/** A `RefCell` in an island whose value the program has for as long as it borrows it. */
-interface Borrowed extends Numbered {
+/** A cell in an island whose value the program has for as long as it borrows it. */
+export interface Borrowed extends Numbered {
 	/** The link of the shared allocation it is in, if any. */
 	within: bigint | undefined;
 	/** Gives the island the value of a cell the program leaked its borrow of. */
@@ -60,7 +70,7 @@ interface Borrowed extends Numbered {
 }
 
 /** The cells one island's crate reaches by number. */
-class Cells {
+export class Cells {
 	readonly numbered = new Map<bigint, WeakRef<Numbered>>();
 	/** The number of the next cell the program lends; 0 is one that moves. */
 	next = 1n;
@@ -93,7 +103,7 @@ class Cells {
 
 const CELLS = new WeakMap<Instance, Map<string, Cells>>();
 
-function cellsOf(island: Island): Cells {
+export function cellsOf(island: Island): Cells {
 	let crates = CELLS.get(island.instance);
 	if (crates === undefined) {
 		const made = new Map<string, Cells>();
@@ -113,7 +123,7 @@ function cellsOf(island: Island): Cells {
 }
 
 /** Asks the island `act` of a cell, with what `write` writes, and reads its answer by `read`. */
-function acted<Answer>(
+export function acted<Answer>(
 	cells: Cells,
 	number: bigint,
 	act: Act,
@@ -135,8 +145,8 @@ function acted<Answer>(
 	return { answer };
 }
 
-/** What both kinds of cell are to an island: the number, and whether the value is there now. */
-abstract class Linked<T, Kind extends Cell<T> | RefCell<T>> implements Numbered {
+/** What every kind of cell is to an island: the number, and whether the value is there now. */
+export abstract class Linked<T, Kind extends object> implements Numbered {
 	live = false;
 	loaned = false;
 
@@ -151,9 +161,17 @@ abstract class Linked<T, Kind extends Cell<T> | RefCell<T>> implements Numbered 
 	}
 
 	abstract home(reader: Reader): undefined;
+
+	/** Has the cell ask the island for what it holds. */
+	abstract link(): undefined;
+
+	/** Gives the island the value of a cell the program borrows, which is the island's from now on. */
+	handOver(): undefined {
+		return undefined;
+	}
 }
 
-function nothing(): undefined {
+export function nothing(): undefined {
 	return undefined;
 }
 
@@ -161,25 +179,35 @@ class LinkedCell<T> extends Linked<T, Cell<T>> {
 	/** Has the cell ask the island for its value. */
 	link(): undefined {
 		this.live = true;
-		Object.defineProperty(this.cell, "value", {
-			configurable: true,
-			enumerable: true,
-			get: (): T => {
-				const read = acted(this.cells, this.number, GET, undefined, (reader) => this.value.decode(reader));
-				return read === undefined ? this.cell.value : read.answer;
-			},
-			set: (value: T) => {
-				const written = acted(this.cells, this.number, SET, (writer) => this.value.encode(writer, value), nothing);
-				if (written === undefined) this.cell.value = value;
-			},
-		});
+		linkValue(this, this.cell);
 	}
 
 	home(reader: Reader): undefined {
 		this.live = false;
-		const value = this.value.decode(reader);
-		Object.defineProperty(this.cell, "value", { configurable: true, enumerable: true, writable: true, value });
+		unlinkValue(this.cell, this.value.decode(reader));
 	}
+}
+
+/** Has `cell`'s property `value` read and write what the island holds while `linked` is live. */
+export function linkValue<T>(linked: Linked<T, { value: T }>, cell: { value: T }): undefined {
+	Object.defineProperty(cell, "value", {
+		configurable: true,
+		enumerable: true,
+		get: (): T => {
+			const read = acted(linked.cells, linked.number, GET, undefined, (reader) => linked.value.decode(reader));
+			// The loan ended, and the value came home as the cell's own.
+			return read === undefined ? cell.value : read.answer;
+		},
+		set: (value: T) => {
+			const written = acted(linked.cells, linked.number, SET, (writer) => linked.value.encode(writer, value), nothing);
+			if (written === undefined) cell.value = value;
+		},
+	});
+}
+
+/** Makes `cell`'s property `value` its own again, holding `value`. */
+export function unlinkValue<T>(cell: { value: T }, value: T): undefined {
+	Object.defineProperty(cell, "value", { configurable: true, enumerable: true, writable: true, value });
 }
 
 class LinkedRefCell<T> extends Linked<T, RefCell<T>> implements CellLink, Borrowed {
@@ -243,6 +271,10 @@ class LinkedRefCell<T> extends Linked<T, RefCell<T>> implements CellLink, Borrow
 		acted(this.cells, this.number, KEEP, undefined, nothing);
 	}
 
+	override handOver(): undefined {
+		if (this.cells.borrowed.has(this)) this.leave();
+	}
+
 	leave(): undefined {
 		if (this.lends) return this.keep();
 		this.cells.borrowed.delete(this);
@@ -283,10 +315,10 @@ function stateOf<T>(cell: RefCell<T>): number {
 }
 
 /** Each cell's number with each crate it has crossed to, which it keeps from one loan to the next. */
-const LINKED = new WeakMap<object, Numbered>();
+export const LINKED = new WeakMap<object, Numbered>();
 
 /** What `cell` is to the crate of `cells`, which is the one its value is in while it is in any. */
-function linkedIn(cells: Cells, cell: object): Numbered | undefined {
+export function linkedIn(cells: Cells, cell: object): Numbered | undefined {
 	const linked = LINKED.get(cell);
 	if (linked === undefined || linked.cells === cells) return linked;
 	if (linked.live) throw new Error("a cell shared with one island's crate crossed to another's");
@@ -297,11 +329,11 @@ function linkedIn(cells: Cells, cell: object): Numbered | undefined {
  * Writes `cell` as one the island then shares with the program: its number, whether that is new to
  * the island, and what it holds where it is.
  */
-function share<T, Kind extends Cell<T> | RefCell<T>>(
+export function share<T, Kind extends object>(
 	writer: Writer,
 	cells: Cells,
 	cell: Kind,
-	linked: LinkedCell<T> | LinkedRefCell<T>,
+	linked: Linked<T, Kind>,
 	hold: () => void,
 ): undefined {
 	if (writer.handing) return handed(linked);
@@ -323,9 +355,9 @@ function share<T, Kind extends Cell<T> | RefCell<T>>(
 }
 
 /** Lets go of the number of a cell in a value that is the island's from now on. */
-function handed<T>(linked: LinkedCell<T> | LinkedRefCell<T>): undefined {
+function handed<T, Kind extends object>(linked: Linked<T, Kind>): undefined {
 	if (!linked.live) return;
-	if (linked instanceof LinkedRefCell && linked.cells.borrowed.has(linked)) linked.leave();
+	linked.handOver();
 	linked.live = false;
 	if (!linked.loaned) return;
 	linked.loaned = false;
@@ -344,23 +376,25 @@ function lent<T>(writer: Writer, cell: RefCell<T>, value: Wire<T>): undefined {
 }
 
 /** Whether a cell being written moves with what holds it. */
-function isMoving(writer: Writer): boolean {
+export function isMoving(writer: Writer): boolean {
 	return writer.lending === 0 && writer.sharing === undefined && !writer.handing;
 }
 
-function numberOf(cells: Cells): bigint {
+export function numberOf(cells: Cells): bigint {
 	const number = cells.next;
 	cells.next += 1n;
 	return number;
 }
 
 /** The codec of a `Cell` whose value crosses by `value`. */
-export function cell<T>(island: Island, value: Wire<T>): Wire<Cell<T>> {
+export function cell<T>(island: Island, plain: Wire<T>): Wire<Cell<T>> {
+	const value = celled(island, plain, false);
+	const movingValue = celled(island, plain, true);
 	return {
 		encode(writer, held) {
 			if (isMoving(writer)) {
 				writeU64(writer, 0n);
-				return value.encode(writer, held.value);
+				return movingValue.encode(writer, held.value);
 			}
 			const cells = cellsOf(island);
 			const known = linkedIn(cells, held);
@@ -385,13 +419,15 @@ export function cell<T>(island: Island, value: Wire<T>): Wire<Cell<T>> {
 }
 
 /** The codec of a `RefCell` whose value crosses by `value`. */
-export function refCell<T>(island: Island, value: Wire<T>): Wire<RefCell<T>> {
+export function refCell<T>(island: Island, plain: Wire<T>): Wire<RefCell<T>> {
+	const value = celled(island, plain, false);
+	const movingValue = celled(island, plain, true);
 	return {
 		encode(writer, held) {
 			if (isMoving(writer)) {
 				writeU64(writer, 0n);
 				writeI8(writer, stateOf(held));
-				return value.encode(writer, held.value);
+				return movingValue.encode(writer, held.value);
 			}
 			const cells = cellsOf(island);
 			const known = linkedIn(cells, held);

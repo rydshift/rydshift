@@ -24,6 +24,22 @@ pub enum Act {
     Put,
     /// What the cell holds is the cell's own from now on, whose borrows by the program are over.
     Keep,
+    /// An atomic's value replaced where it is the one the program read, and what it was.
+    Exchange,
+    /// A lock's exclusive borrow, waited for, and the value moved out while it lasts.
+    Lock,
+    /// A lock's shared borrow, waited for, and what it reads.
+    Read,
+    /// Whether a lock is poisoned.
+    Poisoned,
+    ClearPoison,
+    /// One more call reaches a cell another thread may reach, which stays here until it is over.
+    Loan,
+    /// That call is over, and the cell goes home where it was the last.
+    Unloan,
+    /// Where the cell is, and the values it is the first cell of, by type, for another crate's
+    /// island it is lent to while it is here (`cells/foreign.rs`).
+    Where,
 }
 
 impl Decode for Act {
@@ -38,6 +54,14 @@ impl Decode for Act {
             6 => Act::Take,
             7 => Act::Put,
             8 => Act::Keep,
+            9 => Act::Exchange,
+            10 => Act::Lock,
+            11 => Act::Read,
+            12 => Act::Poisoned,
+            13 => Act::ClearPoison,
+            14 => Act::Loan,
+            15 => Act::Unloan,
+            16 => Act::Where,
             _ => return Err(Malformed::Cell),
         })
     }
@@ -71,6 +95,9 @@ impl Drop for Guard {
 
 /// A cell the program reaches by its number, of a type its entry does not name.
 pub trait Celled: Sized {
+    /// Whether another thread may reach the cell, whose borrows are each that thread's own.
+    const SHARED: bool = false;
+
     /// Does what the program asks, with what it wrote, and writes the answer.
     ///
     /// # Safety

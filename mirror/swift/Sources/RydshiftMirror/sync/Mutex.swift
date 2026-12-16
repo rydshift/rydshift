@@ -7,14 +7,21 @@ final class MutexState {
 }
 
 public final class Mutex<Subject> {
-    private var held: Subject
+    /// What it holds itself; none in one of an island's, until its value comes home.
+    private var held: Subject?
     private let place: MutRef<Subject>?
     public internal(set) var value: Subject {
-        get { place?.value ?? held }
+        get {
+            if let place { return place.value }
+            guard let held else { fatalError("rydshift: a lock of an island's was read before its value came home") }
+            return held
+        }
         set {
             if let place { place.value = newValue } else { held = newValue }
         }
     }
+    /// The island its value is in while it is lent to one (`IslandSyncCells.swift`).
+    let linking = IslandLinking<AnyObject>()
     /// What every thread that locks it waits on: who holds it, and its poison flag, under it.
     let state: MutexState
     var monitor: Monitor { state.monitor }
@@ -30,6 +37,13 @@ public final class Mutex<Subject> {
     /// `Mutex::new`.
     public init(_ value: Subject) {
         self.held = value
+        self.place = nil
+        self.state = MutexState()
+    }
+
+    /// A lock of an island's, whose value is read from there, or one that moved holding `held`.
+    init(unread held: Subject?) {
+        self.held = held
         self.place = nil
         self.state = MutexState()
     }
@@ -53,6 +67,8 @@ public final class Mutex<Subject> {
         if held {
             fatalError("rydshift: re-entrant Mutex::lock would deadlock")
         }
+        // The island's threads may hold it too, which it waits for there; a loan over is its own.
+        _ = lockLink?.take(wait: true)
         return guarded()
     }
 
@@ -65,6 +81,13 @@ public final class Mutex<Subject> {
             return true
         }
         if !taken { return .err(.wouldBlock) }
+        if lockLink?.take(wait: false) == false {
+            monitor.locked {
+                holder = nil
+                monitor.notifyAll()
+            }
+            return .err(.wouldBlock)
+        }
         switch guarded() {
         case .ok(let guarded): return .ok(guarded)
         case .err(let poisoned): return .err(.poisoned(poisoned))
@@ -79,17 +102,27 @@ public final class Mutex<Subject> {
 
     /// `Mutex::is_poisoned`.
     public var isPoisoned: Swift.Bool {
-        monitor.locked { poison.failed }
+        if let poisoned = lockLink?.poisoned() { return poisoned }
+        return monitor.locked { poison.failed }
     }
 
     /// `Mutex::clear_poison`.
     public func clearPoison() {
+        if lockLink?.clearPoison() == true { return }
         monitor.locked { poison.failed = false }
     }
 
     /// Gives the lock up as `released` drops, poisoning it where a panic began to unwind since
     /// the guard was given.
     func unlock(_ released: MutexGuard<Subject>) {
+        // The value goes back to the island, which poisons the lock there as it lets go.
+        if let link = lockLink, link.put(poisons: !released.panicking && Panics.panicking) {
+            monitor.locked {
+                holder = nil
+                monitor.notifyAll()
+            }
+            return
+        }
         monitor.locked {
             poison.done(released.panicking)
             holder = nil

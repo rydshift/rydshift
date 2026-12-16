@@ -14,9 +14,17 @@ public protocol RustAtomicValue: AtomicRepresentable, Equatable, Sendable {
     static func atomicCompareExchange(
         _ cell: RustAtomic<Self>, _ expected: Self, _ desired: Self, _ ordering: AtomicOrdering
     ) -> (exchanged: Swift.Bool, original: Self)
+    /// What an atomic of an island's holds until its value is read from there.
+    static var unread: Self { get }
 }
 
-extension Swift.Bool: RustAtomicValue {}
+extension RustAtomicValue where Self: FixedWidthInteger {
+    public static var unread: Self { .zero }
+}
+
+extension Swift.Bool: RustAtomicValue {
+    public static var unread: Swift.Bool { false }
+}
 extension Swift.Int8: RustAtomicValue {}
 extension Swift.UInt8: RustAtomicValue {}
 extension Swift.Int16: RustAtomicValue {}

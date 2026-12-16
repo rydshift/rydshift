@@ -234,6 +234,12 @@ pub(crate) enum Codec {
     Weak,
     Cell,
     RefCell,
+    /// A `OnceCell` or a `OnceLock`, by the kind it is, a lock and an atomic, each one cell the
+    /// program and the island reach by its number.
+    Once,
+    Mutex,
+    RwLock,
+    Atomic,
     /// What a shared reference lends the island for the call, of the codec of what it lends.
     Lending,
     /// A mutable reference inside another value: a `MutRef`, of the codec of what it refers to.
@@ -319,10 +325,15 @@ impl Codec {
             Codec::Weak => "weak",
             Codec::Cell => "cell",
             Codec::RefCell => "refCell",
+            Codec::Once => "once",
+            Codec::Mutex => "mutex",
+            Codec::RwLock => "rwLock",
+            Codec::Atomic => "atomic",
             Codec::Lending => "lending",
             Codec::Changing => "changing",
             Codec::ChangingObject => "changingObject",
             Codec::ChangingSlice => "changingSlice",
+            Codec::Placed => "placed",
             Codec::ChangingHandle => "changingHandle",
             Codec::Range => "range",
             Codec::ValueRange => "valueRange",

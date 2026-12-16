@@ -132,6 +132,18 @@ impl<Value: Give> Give for Option<Value> {
     }
 }
 
+impl<Value: Give> Give for Poll<Value> {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        match self {
+            Self::Ready(value) => {
+                encode_variant(0, output)?;
+                value.give(output)
+            }
+            Self::Pending => encode_variant(1, output),
+        }
+    }
+}
+
 impl<Value: Give, Failure: Give> Give for Result<Value, Failure> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         match self {

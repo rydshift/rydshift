@@ -20,7 +20,15 @@ pub fn holds_shared<'fields>(
         matches!(
             part,
             Type::Std(
-                StdType::Rc | StdType::Weak | StdType::Cell | StdType::RefCell,
+                StdType::Rc
+                    | StdType::Weak
+                    | StdType::Cell
+                    | StdType::RefCell
+                    | StdType::OnceCell
+                    | StdType::OnceLock
+                    | StdType::Mutex
+                    | StdType::RwLock
+                    | StdType::Atomic,
                 _
             )
         )

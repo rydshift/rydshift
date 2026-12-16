@@ -79,7 +79,38 @@ impl<Value: Encode + ?Sized> Encode for &Value {
 
 impl<Value: Encode + ?Sized> Encode for &mut Value {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        if super::cells::referred::in_cell() {
+            return super::cells::referred::write(&**self, output);
+        }
         (**self).encode(output)
+    }
+}
+
+/// A mutable reference is read where a cell holds it alone (`cells/referred.rs`).
+impl<Value: Decode + Encode> Decode for &mut Value {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        if !super::cells::referred::in_cell() {
+            return Err(Malformed::Cell);
+        }
+        super::cells::referred::read(input, Value::decode, Some(super::cells::referred::home_of::<Value>))
+    }
+}
+
+impl<Element: Decode + Encode> Decode for &mut [Element] {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        if !super::cells::referred::in_cell() {
+            return Err(Malformed::Cell);
+        }
+        super::cells::referred::read_slice(input, Element::decode, Some(super::cells::referred::home_of_slice::<Element>))
+    }
+}
+
+impl Decode for &mut str {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        if !super::cells::referred::in_cell() {
+            return Err(Malformed::Cell);
+        }
+        super::cells::referred::read_text(input, Some(super::cells::referred::home_of_text))
     }
 }
 

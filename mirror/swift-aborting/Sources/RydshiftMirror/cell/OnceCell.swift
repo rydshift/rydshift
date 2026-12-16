@@ -60,8 +60,13 @@ public final class OnceCell<Element> {
     /// Where it reads and writes what it holds otherwise: the cell generic code holds as its own
     /// type of another's, whose value the two share (`Crossed.swift`).
     private let place: MutRef<Element?>?
+    /// The island its value is in while it is lent to one (`IslandSyncCells.swift`).
+    let linking = IslandLinking<LinkedOnce<Element>>()
     var slot: Element? {
-        get { place?.value ?? stored }
+        get {
+            if let link = linking.current, case .some(let held) = link.slot() { return held }
+            return place?.value ?? stored
+        }
         set {
             if let place {
                 place.value = newValue
@@ -107,6 +112,7 @@ public final class OnceCell<Element> {
     /// `set`: the value stored where the cell is empty, and given back where it is not.
     public func set(_ value: Element) -> RustResult<(), Element> {
         if slot != nil { return .err(value) }
+        if let link = linking.current, let set = link.set(value) { return set ? .ok(()) : .err(value) }
         slot = value
         return .ok(())
     }
@@ -131,6 +137,14 @@ public final class OnceCell<Element> {
                 Panics.raise(
                     Str("reentrant init"), at: StdLocations.current.library.onceCellReentrantInit)
             }
+        }
+        // A thread of the island's may have set it since, whose value it holds then.
+        if let link = linking.current, let set = link.set(value) {
+            if !set {
+                dropping?(value)
+                if let held = slot { return held }
+            }
+            return value
         }
         slot = value
         return value

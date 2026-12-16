@@ -38,8 +38,15 @@ const EMPTY: Slot<never> = { full: false };
 /** Whether a cell is a `Cell`, of one thread, or a `Lock`, of any. */
 export type Kind = "cell" | "lock";
 
+/** A once cell whose value is in an island, which sets it only where it holds none. */
+export interface OnceLink<T> {
+  set(value: T): boolean;
+}
+
 /** `OnceCell<T>` and `OnceLock<T>`. */
 export class OnceCell<T> {
+  declare link?: OnceLink<T> | undefined;
+
   constructor(public slot: Slot<T>, readonly kind: Kind) {}
 }
 
@@ -87,6 +94,7 @@ export function getMutRef<T>(cell: OnceCell<T>): Option<Ref<T>> {
 /** `set`: the value stored where the cell is empty, and given back where it is not. */
 export function set<T>(cell: OnceCell<T>, value: T): Result<undefined, T> {
   if (cell.slot.full) return err(value);
+  if (cell.link !== undefined) return cell.link.set(value) ? ok(undefined) : err(value);
   cell.slot = { full: true, value };
   return ok(undefined);
 }
@@ -126,6 +134,13 @@ function initialized<T>(
       });
       throw thrown;
     }
+  }
+  const link = cell.link;
+  if (link !== undefined) {
+    // A thread of the island's may have set it since, whose value it holds then.
+    if (!link.set(value) && dropValue !== undefined) dropValue(value);
+    const held = slotOf(cell);
+    if (held.full) return held;
   }
   const slot: { full: true; value: T } = { full: true, value };
   cell.slot = slot;

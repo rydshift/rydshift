@@ -165,7 +165,15 @@ impl SwiftCodegen<'_> {
             },
             // One allocation or cell the program and the island share, reached through its entries.
             Type::Std(
-                linked @ (StdType::Rc | StdType::Weak | StdType::Cell | StdType::RefCell),
+                linked @ (StdType::Rc
+                | StdType::Weak
+                | StdType::Cell
+                | StdType::RefCell
+                | StdType::OnceCell
+                | StdType::OnceLock
+                | StdType::Mutex
+                | StdType::RwLock
+                | StdType::Atomic),
                 arguments,
             ) => match arguments.first() {
                 Some(value) => {
@@ -174,12 +182,41 @@ impl SwiftCodegen<'_> {
                         StdType::Weak => Codec::Weak,
                         StdType::Cell => Codec::Cell,
                         StdType::RefCell => Codec::RefCell,
+                        StdType::OnceCell | StdType::OnceLock => Codec::Once,
+                        StdType::Mutex => Codec::Mutex,
+                        StdType::RwLock => Codec::RwLock,
+                        StdType::Atomic => Codec::Atomic,
                         _ => Codec::Shared,
                     };
-                    Some(
-                        codecs(codec)
-                            .call(vec![self.island_entries(), self.island_codec(value, span)?]),
-                    )
+                    // A mutable reference a cell holds is the cell's to number, wherever the cell
+                    // crosses, and never a place among what the call lent.
+                    let celled = !matches!(linked, StdType::Rc | StdType::Weak | StdType::Atomic);
+                    let outer = celled.then(|| self.answer_lent.replace(None)).flatten();
+                    let held = self.island_codec(value, span);
+                    if celled {
+                        self.answer_lent.replace(outer);
+                    }
+                    let mut arguments = vec![
+                        Argument {
+                            label: None,
+                            value: self.island_entries(),
+                        },
+                        Argument {
+                            label: None,
+                            value: held?,
+                        },
+                    ];
+                    // Which kind of once cell it is, which differs where it is initialized
+                    // from within its own closure.
+                    if let once @ (StdType::OnceCell | StdType::OnceLock) = linked {
+                        arguments.push(Argument {
+                            label: Some("kind".to_owned()),
+                            value: Expression::Implicit(
+                                if *once == StdType::OnceCell { "cell" } else { "lock" }.to_owned(),
+                            ),
+                        });
+                    }
+                    Some(codecs(codec).call_with(arguments))
                 }
                 None => self.uncrossed(span, "a shared allocation or a cell of nothing"),
             },

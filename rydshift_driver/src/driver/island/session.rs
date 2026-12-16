@@ -13,7 +13,7 @@ use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::island::manifest::{Injection, Manifest, SourceFile, Unit, inject, unit_name};
-use rydshift_ir::island::shim::{ISLAND_FEATURES, PROXY_FEATURES};
+use rydshift_ir::island::shim::{ISLAND_FEATURES, PROXY_FEATURES, WIDE_ATOMICS_FEATURE};
 
 use super::super::BINARY_ENV;
 use super::super::callbacks::STABLE_SOLVER;
@@ -346,6 +346,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
             .chain(&PROXY_FEATURES)
             .map(|feature| format!("-Zcrate-attr=feature({feature})")),
     );
+    args.push(format!("-Zcrate-attr={WIDE_ATOMICS_FEATURE}"));
     // What is written into the crate calls the methods of the standard library it implements.
     args.extend(
         manifest

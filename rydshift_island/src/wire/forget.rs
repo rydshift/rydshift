@@ -4,6 +4,7 @@
 //! of the program's at any depth never runs its `Drop`.
 
 use crate::__rydshift_extern_std::ops::Range;
+use crate::__rydshift_extern_std::task::Poll;
 use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
 
 use super::cells::Walker;
@@ -150,6 +151,20 @@ impl<Value: Forget> Forget for Option<Value> {
 
     fn walk(&self, walker: &mut Walker) {
         self.iter().for_each(|value| walker.visit(value));
+    }
+}
+
+impl<Value: Forget> Forget for Poll<Value> {
+    fn forget(self) {
+        if let Self::Ready(value) = self {
+            value.forget();
+        }
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        if let Self::Ready(value) = self {
+            walker.visit(value);
+        }
     }
 }
 

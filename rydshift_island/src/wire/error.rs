@@ -9,7 +9,6 @@
 use crate::__rydshift_extern_core::mem::ManuallyDrop;
 use crate::__rydshift_extern_std::fmt::{self, Debug, Display, Formatter};
 use crate::__rydshift_extern_std::io;
-use crate::__rydshift_extern_std::sync::OnceLock;
 use crate::__rydshift_extern_std::{borrow::ToOwned, error::Error};
 use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, string::String, vec, vec::Vec};
 

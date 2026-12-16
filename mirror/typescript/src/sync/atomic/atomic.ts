@@ -33,7 +33,17 @@ interface AtomicOperations<T> {
 	min(left: T, right: T): T;
 }
 
+/**
+ * An atomic whose value is in an island, which another thread may change between a read and a
+ * write: its value is replaced only where it is still the one read.
+ */
+export interface AtomicLink<T> {
+	exchange(current: T, replacement: T): { readonly exchanged: boolean; readonly value: T };
+}
+
 export class AtomicCell<T> {
+	declare link?: AtomicLink<T> | undefined;
+
 	constructor(public value: T, public readonly operations: AtomicOperations<T>) {}
 }
 
@@ -120,12 +130,14 @@ export function store<T extends AtomicValue>(cell: AtomicCell<T>, value: T, orde
 }
 
 export function swap<T extends AtomicValue>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
-	const previous = cell.value;
-	cell.value = value;
-	return previous;
+	return modify(cell, () => value);
 }
 
 function exchanged<T extends AtomicValue>(cell: AtomicCell<T>, current: T, replacement: T): Result<T, T> {
+	if (cell.link !== undefined) {
+		const exchange = cell.link.exchange(current, replacement);
+		return exchange.exchanged ? ok(exchange.value) : err(exchange.value);
+	}
 	if (cell.value !== current) return err(cell.value);
 	const previous = cell.value;
 	cell.value = replacement;
@@ -148,9 +160,19 @@ export function compareExchangeWeak<T extends AtomicValue>(
 }
 
 function modify<T extends AtomicValue>(cell: AtomicCell<T>, change: (value: T) => T): T {
-	const previous = cell.value;
-	cell.value = change(previous);
-	return previous;
+	const link = cell.link;
+	if (link === undefined) {
+		const previous = cell.value;
+		cell.value = change(previous);
+		return previous;
+	}
+	// One step of the island's: the change of the value read, made where it is still the one there.
+	let previous = cell.value;
+	for (;;) {
+		const exchange = link.exchange(previous, change(previous));
+		if (exchange.exchanged) return previous;
+		previous = exchange.value;
+	}
 }
 
 export function fetchAdd<T extends Integer>(cell: AtomicCell<T>, value: T, _ordering: AtomicOrdering): T {
@@ -195,11 +217,18 @@ export function tryUpdate<T extends AtomicValue>(
 ): Result<T, T> {
 	// The load refuses every ordering the weak exchange after it would, first.
 	checkLoad(fetchOrder);
-	const previous = cell.value;
-	const next = change(previous);
-	if (next === null) return err(previous);
-	cell.value = next;
-	return ok(previous);
+	let previous = cell.value;
+	for (;;) {
+		const next = change(previous);
+		if (next === null) return err(previous);
+		if (cell.link === undefined) {
+			cell.value = next;
+			return ok(previous);
+		}
+		const exchange = cell.link.exchange(previous, next);
+		if (exchange.exchanged) return ok(previous);
+		previous = exchange.value;
+	}
 }
 
 export const fetchUpdate = tryUpdate;

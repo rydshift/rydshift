@@ -136,8 +136,25 @@ export function DisplayMutexGuard<T>(inner: Display<T>): Display<MutexGuard<T>> 
 export function dropMutexGuard<T>(self: MutexGuard<T>): undefined {
 	if (!self.active) return;
 	self.active = false;
-	if (poisons(self.panicking)) self.owner.poisoned = true;
+	const poisoned = poisons(self.panicking);
 	self.owner.locked = false;
+	if (self.owner.link !== undefined) return self.owner.link.put(poisoned);
+	if (poisoned) self.owner.poisoned = true;
+}
+
+/**
+ * A lock whose value is in an island, whose threads may hold it meanwhile: the program takes it
+ * there, with the value and whether it is poisoned, and puts the value back as it lets go.
+ */
+export interface LockLink {
+	/** Takes the lock exclusively, waiting for it or not: false where another holds it. */
+	take(wait: boolean): boolean;
+	/** Reads it, waiting for a write to end or not: false where one prevents it. */
+	read(wait: boolean): boolean;
+	released(): undefined;
+	put(poisons: boolean): undefined;
+	poisoned(): boolean;
+	clearPoison(): undefined;
 }
 
 /** `sync::Mutex<T>`, in a program of one thread: a lock its guard holds until it drops. */
@@ -145,6 +162,7 @@ export class Mutex<T> {
 	locked = false;
 	/** Rust's poison flag. */
 	poisoned = false;
+	declare link?: LockLink | undefined;
 
 	constructor(public value: T) {}
 }
@@ -207,21 +225,23 @@ export function lock<T>(self: Mutex<T>): Result<MutexGuard<T>, PoisonError<Mutex
 	if (self.locked) {
 		return panic("rydshift: re-entrant Mutex::lock would deadlock");
 	}
+	self.link?.take(true);
 	return acquired(self);
 }
 
 /** `Mutex::clear_poison`. */
 export function clearPoison<T>(self: Mutex<T>): undefined {
+	if (self.link !== undefined) return self.link.clearPoison();
 	self.poisoned = false;
 }
 
 /** `Mutex::is_poisoned`: whether a panic poisoned the lock. */
 export function isPoisoned<T>(self: Mutex<T>): boolean {
-	return self.poisoned;
+	return self.link === undefined ? self.poisoned : self.link.poisoned();
 }
 
 export function tryLock<T>(self: Mutex<T>): Result<MutexGuard<T>, TryLockError<MutexGuard<T>>> {
-	if (self.locked) return err({ tag: "WouldBlock" });
+	if (self.locked || self.link?.take(false) === false) return err({ tag: "WouldBlock" });
 	const taken = acquired(self);
 	return taken.ok ? ok(taken.value) : err({ tag: "Poisoned", 0: taken.error });
 }
@@ -255,6 +275,7 @@ export function dropRwLockReadGuard<T>(self: RwLockReadGuard<T>): undefined {
 	if (!self.active) return;
 	self.active = false;
 	if (self.owner.readers > 0) self.owner.readers -= 1;
+	self.owner.link?.released();
 }
 
 /** `sync::RwLockWriteGuard<T>`: the write of an `RwLock`, which its drop gives back. */
@@ -289,8 +310,10 @@ export function DisplayRwLockWriteGuard<T>(inner: Display<T>): Display<RwLockWri
 export function dropRwLockWriteGuard<T>(self: RwLockWriteGuard<T>): undefined {
 	if (!self.active) return;
 	self.active = false;
-	if (poisons(self.panicking)) self.owner.poisoned = true;
+	const poisoned = poisons(self.panicking);
 	self.owner.writing = false;
+	if (self.owner.link !== undefined) return self.owner.link.put(poisoned);
+	if (poisoned) self.owner.poisoned = true;
 }
 
 /**
@@ -301,6 +324,7 @@ export class RwLock<T> {
 	readers = 0;
 	writing = false;
 	poisoned = false;
+	declare link?: LockLink | undefined;
 
 	constructor(public value: T) {}
 }
@@ -335,7 +359,7 @@ function reading<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, PoisonError<RwL
 
 /** `RwLock::try_read`. */
 export function tryRead<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
-	if (self.writing) return err({ tag: "WouldBlock" });
+	if (self.writing || self.link?.read(false) === false) return err({ tag: "WouldBlock" });
 	const taken = reading(self);
 	return taken.ok ? ok(taken.value) : err({ tag: "Poisoned", 0: taken.error });
 }
@@ -346,6 +370,7 @@ export function tryRead<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, TryLockE
  */
 export function read<T>(self: RwLock<T>): Result<RwLockReadGuard<T>, PoisonError<RwLockReadGuard<T>>> {
 	if (self.writing) return panic("rydshift: RwLock::read would deadlock");
+	self.link?.read(true);
 	return reading(self);
 }
 
@@ -354,6 +379,7 @@ export function write<T>(self: RwLock<T>): Result<RwLockWriteGuard<T>, PoisonErr
 	if (self.writing || self.readers !== 0) {
 		return panic("rydshift: RwLock::write would deadlock");
 	}
+	self.link?.take(true);
 	self.writing = true;
 	const guard = new RwLockWriteGuard(self, panicking());
 	return self.poisoned ? err(new PoisonError(guard)) : ok(guard);
@@ -366,7 +392,7 @@ export function readValueRwLock<T>(self: RwLock<T>): T {
 
 /** `RwLock::try_write`. */
 export function tryWrite<T>(self: RwLock<T>): Result<RwLockWriteGuard<T>, TryLockError<RwLockWriteGuard<T>>> {
-	if (self.writing || self.readers !== 0) return err({ tag: "WouldBlock" });
+	if (self.writing || self.readers !== 0 || self.link?.take(false) === false) return err({ tag: "WouldBlock" });
 	self.writing = true;
 	const guard = new RwLockWriteGuard(self, panicking());
 	return self.poisoned ? err({ tag: "Poisoned", 0: new PoisonError(guard) }) : ok(guard);
@@ -374,11 +400,12 @@ export function tryWrite<T>(self: RwLock<T>): Result<RwLockWriteGuard<T>, TryLoc
 
 /** `RwLock::is_poisoned`. */
 export function isPoisonedRwLock<T>(self: RwLock<T>): boolean {
-	return self.poisoned;
+	return self.link === undefined ? self.poisoned : self.link.poisoned();
 }
 
 /** `RwLock::clear_poison`. */
 export function clearPoisonRwLock<T>(self: RwLock<T>): undefined {
+	if (self.link !== undefined) return self.link.clearPoison();
 	self.poisoned = false;
 }
 

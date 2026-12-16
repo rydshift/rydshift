@@ -13,7 +13,7 @@ pub const WIDE_ATOMICS: &str = include_str!("wide_atomics.rs");
 
 /// The features of the standard library the support and the codec take, which every crate an
 /// island is compiled from turns on: the same as this crate's own.
-pub const FEATURES: [&str; 9] = [
+pub const FEATURES: [&str; 11] = [
     "formatting_options",
     "ptr_metadata",
     "binary_heap_from_raw_vec",
@@ -23,7 +23,13 @@ pub const FEATURES: [&str; 9] = [
     "io_error_too_many_open_files",
     "io_error_input_output_error",
     "io_error_uncategorized",
+    "mutex_data_ptr",
+    "rwlock_data_ptr",
 ];
+
+/// The attribute that turns on the atomics of 128 bits, which only a target that has them knows.
+pub const WIDE_ATOMICS_FEATURE: &str =
+    "cfg_attr(target_has_atomic = \"128\", feature(integer_atomics))";
 
 /// The file of the codec's tuples, at whose end the compiler writes `tuple_codec` of each longer
 /// tuple the crate's values hold.

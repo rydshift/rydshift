@@ -94,7 +94,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         }
                         _ => self.lent(argument, walked),
                     }),
-                Some(StdType::Cell | StdType::RefCell) => self.value(ty, walked, Ways::Both),
+                Some(
+                    StdType::Cell
+                    | StdType::RefCell
+                    | StdType::OnceCell
+                    | StdType::OnceLock
+                    | StdType::Mutex
+                    | StdType::RwLock
+                    | StdType::Atomic,
+                ) => self.value(ty, walked, Ways::Both),
                 // Which it is, then what it borrows or owns.
                 Some(StdType::Cow) => {
                     let (borrowed, owned) = self.cow_parts(ty)?;

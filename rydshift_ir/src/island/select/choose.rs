@@ -5,7 +5,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::refusals::CannotCross;
 use super::super::classification::{Audience, Candidate, Classification, Owner, Reach};
-use super::{Entry, Export, Through, follow, instance_export, is_reached, island_export};
+use super::{
+    Entry, Export, InstanceEntry, Through, follow, instance_export, is_reached, island_export,
+};
 use crate::backend::IslandHost;
 use crate::symbol::SymbolId;
 

@@ -1,7 +1,9 @@
 //! What a reference read from the program refers to where nothing says how long the island holds it:
 //! a `&'static str`, a `&'static [&'static str]`, or a reference a cell holds. It is kept for the
 //! rest of the run, once for each type and the bytes it was read of, so what is kept grows with the
-//! values read and not with the reads. Nothing behind one changes, so each reader may share it.
+//! values read and not with the reads. Nothing behind one changes but through cells, so each reader
+//! may share it. One with cells in it is lent them for the rest of the run, and kept once for them,
+//! where they are found again.
 
 use crate::__rydshift_extern_core::any::TypeId;
 use crate::__rydshift_extern_core::{ptr, slice};
@@ -96,7 +98,22 @@ impl<Element: Decode + Forget> Decode for &[Element] {
 
 impl<Value: Decode + Forget> Decode for &Value {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let lent = Reading::begin();
         let (bytes, read) = reading(input, Value::decode)?;
+        let (numbers, found) = lent.found::<Value>()?;
+        if let Some(found) = found {
+            cells::discard(read);
+            // SAFETY: the value is kept where its cells are, for the rest of the run.
+            return Ok(unsafe { &*found });
+        }
+        if !numbers.is_empty() {
+            let kept: *const Value = Box::into_raw(Box::new(read));
+            // SAFETY: the box is kept for the rest of the run, whatever the value borrows, which
+            // is kept as long.
+            let kept = unsafe { &*kept };
+            cells::place(kept, numbers);
+            return Ok(kept);
+        }
         let mut read = Some(read);
         let found = kept::<Value>(bytes, || {
             let value = read.take().ok_or(Malformed::Cell)?;

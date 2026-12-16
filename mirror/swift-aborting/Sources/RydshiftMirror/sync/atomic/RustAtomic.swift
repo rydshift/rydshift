@@ -7,27 +7,52 @@ import Synchronization
 /// gives what the instruction gives, as one atomic step.
 public final class RustAtomic<Element: RustAtomicValue>: Sendable {
     let atomic: Atomic<Element>
+    /// The island its value is in while it is lent to one (`IslandSyncCells.swift`).
+    let linking = IslandLinking<LinkedAtomic<Element>>()
 
     /// `Atomic::new`.
     public init(_ value: Element) {
         atomic = Atomic(value)
     }
 
+    /// The value, from the island it is in where it is lent to one.
+    func loaded(_ ordering: AtomicOrdering) -> Element {
+        if let link = linking.current, let held = link.load() { return held }
+        return Element.atomicLoad(self, ordering)
+    }
+
+    func stored(_ value: Element, _ ordering: AtomicOrdering) {
+        if let link = linking.current, link.store(value) { return }
+        Element.atomicStore(self, value, ordering)
+    }
+
+    func swapped(_ value: Element, _ ordering: AtomicOrdering) -> Element {
+        if linking.current != nil { return modified(ordering) { _ in value } }
+        return Element.atomicSwap(self, value, ordering)
+    }
+
+    func compareExchanged(_ current: Element, _ new: Element, _ ordering: AtomicOrdering)
+        -> (exchanged: Swift.Bool, original: Element)
+    {
+        if let link = linking.current, let exchange = link.exchange(current, new) { return exchange }
+        return Element.atomicCompareExchange(self, current, new, ordering)
+    }
+
     /// `Atomic::load`.
     public func load(_ ordering: AtomicOrdering) -> Element {
         ordering.checkLoad()
-        return Element.atomicLoad(self, ordering)
+        return loaded(ordering)
     }
 
     /// `Atomic::store`.
     public func store(_ value: Element, _ ordering: AtomicOrdering) {
         ordering.checkStore()
-        Element.atomicStore(self, value, ordering)
+        stored(value, ordering)
     }
 
     /// `Atomic::swap`: the value it held.
     public func swap(_ value: Element, _ ordering: AtomicOrdering) -> Element {
-        Element.atomicSwap(self, value, ordering)
+        swapped(value, ordering)
     }
 
     /// `Atomic::compare_exchange`: `Ok` of the value it held where that was `current` and is now
@@ -49,7 +74,7 @@ public final class RustAtomic<Element: RustAtomicValue>: Sendable {
     private func exchanged(_ current: Element, _ new: Element, _ success: AtomicOrdering, _ failure: AtomicOrdering)
         -> RustResult<Element, Element>
     {
-        let exchange = Element.atomicCompareExchange(self, current, new, success.joined(failure))
+        let exchange = compareExchanged(current, new, success.joined(failure))
         return exchange.exchanged ? .ok(exchange.original) : .err(exchange.original)
     }
 
@@ -91,9 +116,9 @@ public final class RustAtomic<Element: RustAtomicValue>: Sendable {
 
     /// The value it held before `change` of it was stored, ordered by `ordering`.
     func modified(_ ordering: AtomicOrdering, _ change: (Element) -> Element) -> Element {
-        var current = Element.atomicLoad(self, .Relaxed)
+        var current = loaded(.Relaxed)
         while true {
-            let exchange = Element.atomicCompareExchange(self, current, change(current), ordering)
+            let exchange = compareExchanged(current, change(current), ordering)
             if exchange.exchanged { return exchange.original }
             current = exchange.original
         }
@@ -102,13 +127,13 @@ public final class RustAtomic<Element: RustAtomicValue>: Sendable {
     /// `Atomic::get_mut`: the value itself, which nothing else reaches while it is borrowed.
     public func getMut() -> MutRef<Element> {
         MutRef(
-            get: { Element.atomicLoad(self, .Relaxed) },
-            set: { (value: Element) in Element.atomicStore(self, value, .Relaxed) })
+            get: { self.loaded(.Relaxed) },
+            set: { (value: Element) in self.stored(value, .Relaxed) })
     }
 
     /// `Atomic::into_inner`.
     public func intoInner() -> Element {
-        Element.atomicLoad(self, .Relaxed)
+        loaded(.Relaxed)
     }
 
     /// The `Debug` of the value it holds, loaded `Relaxed`.
@@ -116,7 +141,7 @@ public final class RustAtomic<Element: RustAtomicValue>: Sendable {
         public typealias Value = RustAtomic<Element>
 
         public static func fmt(_ value: RustAtomic<Element>, _ formatter: Formatter) -> FmtResult {
-            Held.fmt(Element.atomicLoad(value, .Relaxed), formatter)
+            Held.fmt(value.loaded(.Relaxed), formatter)
         }
     }
 
@@ -191,15 +216,15 @@ extension RustAtomic {
     /// `mem::replace` of the atomic a `&mut` is, and an assignment through one: nothing else
     /// reaches either while it is borrowed.
     public func replace(with other: RustAtomic<Element>) -> RustAtomic<Element> {
-        let old = RustAtomic(Element.atomicLoad(self, .Relaxed))
-        Element.atomicStore(self, Element.atomicLoad(other, .Relaxed), .Relaxed)
+        let old = RustAtomic(loaded(.Relaxed))
+        stored(other.loaded(.Relaxed), .Relaxed)
         return old
     }
 
     /// `mem::swap` of two atomics.
     public func swap(with other: RustAtomic<Element>) {
-        let held = Element.atomicLoad(self, .Relaxed)
-        Element.atomicStore(self, Element.atomicLoad(other, .Relaxed), .Relaxed)
-        Element.atomicStore(other, held, .Relaxed)
+        let held = loaded(.Relaxed)
+        stored(other.loaded(.Relaxed), .Relaxed)
+        other.stored(held, .Relaxed)
     }
 }

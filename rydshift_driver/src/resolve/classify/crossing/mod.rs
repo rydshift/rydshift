@@ -392,7 +392,15 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     Some(StdType::Rc | StdType::Weak) => {
                         return self.shared(ty, arguments, walked);
                     }
-                    Some(StdType::Cell | StdType::RefCell) => {
+                    Some(
+                        StdType::Cell
+                        | StdType::RefCell
+                        | StdType::OnceCell
+                        | StdType::OnceLock
+                        | StdType::Mutex
+                        | StdType::RwLock
+                        | StdType::Atomic,
+                    ) => {
                         return self.cell(ty, arguments, walked);
                     }
                     // Beside what it holds, its hasher crosses.
