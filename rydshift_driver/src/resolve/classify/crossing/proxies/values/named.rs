@@ -4,7 +4,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::Clause;
 use rustc_middle::ty::print::PrintTraitRefExt;
-use rustc_middle::ty::{self, Region, Ty, TyCtxt};
+use rustc_middle::ty::{self, Region, Ty, TyCtxt, Visibility};
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 
 use super::super::{path_named, printed};
@@ -12,6 +12,26 @@ use super::mentions::Mentions;
 use super::{Family, key_of, mention_name, value_name};
 
 impl<'tcx> Family<'tcx> {
+    /// The visibility its island values and their functions are written at (`written_visibility`).
+    pub(in super::super) fn visibility(&self, tcx: TyCtxt<'tcx>) -> String {
+        let types = self
+            .nodes
+            .iter()
+            .flat_map(|node| {
+                std::iter::once(node.ty)
+                    .chain(node.traits.iter().flat_map(|bound| {
+                        bound
+                            .skip_binder()
+                            .args
+                            .iter()
+                            .filter_map(|argument| argument.as_type())
+                    }))
+                    .chain(node.fixed.values().copied())
+            })
+            .chain(self.mentioned.iter().copied());
+        written_visibility(tcx, types)
+    }
+
     /// Has each island value of the family borrow for `lifetimes` too, which its bounds may not
     /// name: one that borrows for more is another type.
     pub(in super::super) fn borrowing(&mut self, lifetimes: Vec<Region<'tcx>>) {
