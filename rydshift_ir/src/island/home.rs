@@ -210,7 +210,9 @@ pub enum Reached {
     /// Through one export at host proxies, in bytes: of a generic function, whose type
     /// parameters each stand for a value of the program's.
     Proxies {
-        export: String,
+        export: IslandExport,
+        /// Where the locals of the methods' calls are declared.
+        body: Box<Body>,
         proxied: Box<Proxied>,
     },
     /// Through an export for each instance the program makes of a generic function.
@@ -220,7 +222,8 @@ pub enum Reached {
 /// The instances of a generic island function the program makes, each an export of its own.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Instances {
-    /// Where the locals of the conditions are declared.
+    /// Where the locals of the conditions, and of the calls of the instances' proxies, are
+    /// declared.
     pub body: Body,
     pub each: Vec<Instance>,
 }
@@ -238,14 +241,23 @@ pub struct Instance {
     pub params: Vec<Type>,
     pub output: Type,
     pub export: IslandExport,
+    /// What its proxies call, where the instance is one at its constants alone, each type it is
+    /// generic over a host proxy: one the island cannot name, as a closure's, is among them. Its
+    /// arguments and answer then cross in bytes.
+    pub proxied: Option<Box<Proxied>>,
 }
 
 impl Island {
-    /// What its proxies call, where it is reached at them.
+    /// What its proxies call, where it is reached at them: through its one export, or the first
+    /// instance at them, whose bounds fix what every other's do.
     pub fn proxied(&self) -> Option<&Proxied> {
         match &self.reached {
             Reached::Proxies { proxied, .. } => Some(proxied),
-            Reached::Whole(_) | Reached::Instances(_) => None,
+            Reached::Whole(_) => None,
+            Reached::Instances(instances) => instances
+                .each
+                .iter()
+                .find_map(|instance| instance.proxied.as_deref()),
         }
     }
 
@@ -253,7 +265,7 @@ impl Island {
     pub fn body(&self) -> Option<&Body> {
         match &self.reached {
             Reached::Whole(_) => None,
-            Reached::Proxies { proxied, .. } => Some(&proxied.body),
+            Reached::Proxies { body, .. } => Some(body),
             Reached::Instances(instances) => Some(&instances.body),
         }
     }
@@ -262,13 +274,14 @@ impl Island {
     pub fn expressions(&self) -> Vec<&Expression> {
         match &self.reached {
             Reached::Whole(_) => Vec::new(),
-            Reached::Proxies { proxied, .. } => std::iter::once(&proxied.body.value)
-                .chain(proxied.methods.iter().map(|method| &method.call))
-                .chain(proxied.copies.iter().flatten().map(|copied| &copied.copy))
-                .chain(proxied.replaces.iter().flatten())
+            Reached::Proxies { body, proxied, .. } => std::iter::once(&body.value)
+                .chain(proxied.calls())
                 .collect(),
             Reached::Instances(instances) => std::iter::once(&instances.body.value)
-                .chain(instances.each.iter().map(|instance| &instance.condition))
+                .chain(instances.each.iter().flat_map(|instance| {
+                    std::iter::once(&instance.condition)
+                        .chain(instance.proxied.iter().flat_map(|proxied| proxied.calls()))
+                }))
                 .collect(),
         }
     }
@@ -277,24 +290,18 @@ impl Island {
     pub fn expressions_mut(&mut self) -> Vec<&mut Expression> {
         match &mut self.reached {
             Reached::Whole(_) => Vec::new(),
-            Reached::Proxies { proxied, .. } => std::iter::once(&mut proxied.body.value)
-                .chain(proxied.methods.iter_mut().map(|method| &mut method.call))
-                .chain(
-                    proxied
-                        .copies
-                        .iter_mut()
-                        .flatten()
-                        .map(|copied| &mut copied.copy),
-                )
-                .chain(proxied.replaces.iter_mut().flatten())
+            Reached::Proxies { body, proxied, .. } => std::iter::once(&mut body.value)
+                .chain(proxied.calls_mut())
                 .collect(),
             Reached::Instances(instances) => std::iter::once(&mut instances.body.value)
-                .chain(
-                    instances
-                        .each
-                        .iter_mut()
-                        .map(|instance| &mut instance.condition),
-                )
+                .chain(instances.each.iter_mut().flat_map(|instance| {
+                    std::iter::once(&mut instance.condition).chain(
+                        instance
+                            .proxied
+                            .iter_mut()
+                            .flat_map(|proxied| proxied.calls_mut()),
+                    )
+                }))
                 .collect(),
         }
     }
@@ -304,17 +311,7 @@ impl Island {
     pub fn crossing_types(&self) -> Vec<&Type> {
         match &self.reached {
             Reached::Whole(_) => Vec::new(),
-            Reached::Proxies { proxied, .. } => proxied
-                .methods
-                .iter()
-                .flat_map(|method| {
-                    method
-                        .inputs
-                        .iter()
-                        .map(|(ty, _)| ty)
-                        .chain(std::iter::once(&method.output))
-                })
-                .collect(),
+            Reached::Proxies { proxied, .. } => proxied.crossing_types().collect(),
             Reached::Instances(instances) => instances
                 .each
                 .iter()
@@ -323,6 +320,12 @@ impl Island {
                         .params
                         .iter()
                         .chain(std::iter::once(&instance.output))
+                        .chain(
+                            instance
+                                .proxied
+                                .iter()
+                                .flat_map(|proxied| proxied.crossing_types()),
+                        )
                 })
                 .collect(),
         }
@@ -342,13 +345,42 @@ pub struct Proxied {
     /// A closure for each slot of a sized type that puts a value where a mutable reference says
     /// and gives what was there, as `mem::replace` does.
     pub replaces: Vec<Option<Expression>>,
-    /// Where the locals of the methods' calls are declared.
-    pub body: Body,
     /// Each method a proxy forwards, at the number the island calls it by.
     pub methods: Vec<ProxiedMethod>,
     /// Each type parameter a bound of a type naming none of them fixes, which the island writes
     /// as that type: the records the methods' calls are handed are that type's.
     pub fixed: Vec<FixedParameter>,
+}
+
+impl Proxied {
+    /// Each closure it holds: the methods' calls, the copies and the replacements.
+    pub fn calls(&self) -> impl Iterator<Item = &Expression> {
+        self.methods
+            .iter()
+            .map(|method| &method.call)
+            .chain(self.copies.iter().flatten().map(|copied| &copied.copy))
+            .chain(self.replaces.iter().flatten())
+    }
+
+    /// `calls`, to change.
+    pub fn calls_mut(&mut self) -> impl Iterator<Item = &mut Expression> {
+        self.methods
+            .iter_mut()
+            .map(|method| &mut method.call)
+            .chain(self.copies.iter_mut().flatten().map(|copied| &mut copied.copy))
+            .chain(self.replaces.iter_mut().flatten())
+    }
+
+    /// Each type a value crosses as through a method's call.
+    pub fn crossing_types(&self) -> impl Iterator<Item = &Type> {
+        self.methods.iter().flat_map(|method| {
+            method
+                .inputs
+                .iter()
+                .map(|(ty, _)| ty)
+                .chain(std::iter::once(&method.output))
+        })
+    }
 }
 
 /// How the program copies a value of a slot, whose copies in the island are of one entry.

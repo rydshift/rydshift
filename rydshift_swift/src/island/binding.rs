@@ -11,6 +11,7 @@ mod instances;
 mod lent;
 mod proxied;
 mod slices;
+mod tracked;
 
 use std::collections::BTreeSet;
 
@@ -285,7 +286,13 @@ impl SwiftCodegen<'_> {
         match export.convention {
             Convention::Direct => self.direct_call(&export.name, output, arguments, names, place),
             Convention::Bytes => {
-                self.bytes_call((&export.name, output), arguments, names, place, None)
+                self.bytes_call(
+                    (export, output),
+                    arguments,
+                    names,
+                    place,
+                    None,
+                )
             }
         }
     }

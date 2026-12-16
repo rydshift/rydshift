@@ -90,9 +90,20 @@ pub enum Through {
         /// numbers them: empty where the function is not generic.
         forwarded: Vec<u32>,
     },
-    /// An export for each instance translated code makes of it, by the instance's place among
-    /// those rustc makes of it (`Classification::instances`).
-    Instances(Vec<(usize, Entry)>),
+    /// An export for each instance translated code makes of it.
+    Instances(Vec<InstanceEntry>),
+}
+
+/// The export of one instance of a generic function.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct InstanceEntry {
+    /// The instance's place among those rustc makes of the function
+    /// (`Classification::instances`).
+    pub place: usize,
+    pub entry: Entry,
+    /// The ordinal of each method its proxies forward, where it is an instance at its constants
+    /// alone, each type it is generic over a host proxy.
+    pub forwarded: Option<Vec<u32>>,
 }
 
 /// An export: its name, how its values cross, and the name each parameter was given.

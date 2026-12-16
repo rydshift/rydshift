@@ -5,12 +5,13 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
-    self, EarlyBinder, GenericArg, GenericArgs, GenericArgsRef, Ty, TypingEnv, Unnormalized,
+    self, EarlyBinder, GenericArg, GenericArgs, GenericArgsRef, Ty, TypeVisitableExt, TypingEnv,
+    Unnormalized,
 };
 use rustc_span::Span;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::island::home::{Instance, Instances, IslandExport};
-use rydshift_ir::island::select::Entry;
+use rydshift_ir::island::select::InstanceEntry;
 use rydshift_ir::operator::LogicalOp;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
@@ -25,7 +26,7 @@ use super::site::{CallOperands, CallSite};
 pub(in crate::resolve) fn instances(
     resolver: &Resolver<'_>,
     def: LocalDefId,
-    exported: &[(usize, Entry)],
+    exported: &[InstanceEntry],
 ) -> Option<Instances> {
     let tcx = resolver.tcx;
     let span = tcx.def_span(def);
@@ -37,44 +38,84 @@ pub(in crate::resolve) fn instances(
         tcx.fn_sig(def).instantiate_identity().skip_normalization(),
     );
     let mut each = Vec::new();
-    for (place, entry) in exported {
-        let Some(made) = made.get(*place) else {
+    for exported in exported {
+        let Some(made) = made.get(exported.place) else {
             resolver.error(
                 span,
                 "rydshift: an instance of an island function was chosen that the crate does not make; this is a bug in rydshift",
             );
             return None;
         };
+        // An instance at its constants alone is picked by them, its types left to its proxies.
+        let (at, proxied) = match &exported.forwarded {
+            Some(forwarded) => {
+                let at = constants_of(resolver, def, made.arguments);
+                let Some(proxied) = body.proxied(def, Some(at), forwarded) else {
+                    resolver.error(
+                        span,
+                        "rydshift: an instance of an island function chosen for its proxies has none; this is a bug in rydshift",
+                    );
+                    return None;
+                };
+                (at, Some(proxied))
+            }
+            None => (made.arguments, None),
+        };
         each.push(Instance {
             identity: resolver.instance_identity(def.to_def_id(), made.arguments),
-            condition: body.is_instance(def.to_def_id(), made.arguments, span)?,
-            arguments: made.arguments.types().map(|ty| body.ty(ty, span)).collect(),
+            condition: body.is_instance(def.to_def_id(), at, span)?,
+            arguments: at.types().map(|ty| body.ty(ty, span)).collect(),
             params: signature
                 .inputs()
                 .iter()
-                .map(|input| body.ty(at_instance(resolver, *input, made.arguments), span))
+                .map(|input| body.ty(at_instance(resolver, def, *input, at), span))
                 .collect(),
-            output: body.ty(
-                at_instance(resolver, signature.output(), made.arguments),
-                span,
-            ),
+            output: body.ty(at_instance(resolver, def, signature.output(), at), span),
             export: IslandExport {
-                name: entry.name.clone(),
-                convention: entry.convention,
+                name: exported.entry.name.clone(),
+                convention: exported.entry.convention,
+                order: exported.entry.order.clone(),
+                goes_home: exported.entry.goes_home.clone(),
             },
+            proxied,
         });
     }
     let unit = Expression {
-        kind: ExpressionKind::Tuple(Vec::new()),
+        kind: ExpressionKind::Literal(Literal::Unit),
         ty: Type::Unit,
         span: resolver.span(span),
     };
-    let conditions: Vec<&Expression> = each.iter().map(|instance| &instance.condition).collect();
-    let body = body.finish_reaching(&[], unit, &conditions);
+    // What each forwarding closure moves is recorded with the body's locals it declares.
+    let reaching: Vec<&Expression> = each
+        .iter()
+        .flat_map(|instance| {
+            std::iter::once(&instance.condition)
+                .chain(instance.proxied.iter().flat_map(|proxied| proxied.calls()))
+        })
+        .collect();
+    let body = body.finish_reaching(&[], unit, &reaching);
     Some(Instances { body, each })
 }
 
-/// `ty`, of a function's own parameters, at `arguments`, those of an instance rustc made of it.
+/// The function's own parameters, each constant at its value in `arguments` and every other
+/// parameter itself: the instance at its constants alone.
+fn constants_of<'tcx>(
+    resolver: &Resolver<'tcx>,
+    def: LocalDefId,
+    arguments: GenericArgsRef<'tcx>,
+) -> GenericArgsRef<'tcx> {
+    let tcx = resolver.tcx;
+    let identity = GenericArgs::identity_for_item(tcx, def);
+    tcx.mk_args_from_iter(identity.iter().zip(arguments.iter()).map(|(own, made)| {
+        match own.as_const() {
+            Some(_) => made,
+            None => own,
+        }
+    }))
+}
+
+/// `ty`, of a function's own parameters, at `arguments`, those of an instance rustc made of it or
+/// of one at its constants alone.
 fn at_instance<'tcx>(
     resolver: &Resolver<'tcx>,
     def: LocalDefId,
@@ -85,11 +126,13 @@ fn at_instance<'tcx>(
     let made = EarlyBinder::bind(tcx, ty)
         .instantiate(tcx, arguments)
         .skip_normalization();
-    tcx.try_normalize_erasing_regions(
-        TypingEnv::fully_monomorphized(),
-        Unnormalized::new_wip(made),
-    )
-    .unwrap_or(made)
+    let env = if made.has_param() {
+        TypingEnv::post_analysis(tcx, def)
+    } else {
+        TypingEnv::fully_monomorphized()
+    };
+    tcx.try_normalize_erasing_regions(env, Unnormalized::new_wip(made))
+        .unwrap_or(made)
 }
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -108,8 +151,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         let mut compared = false;
         for (own, made) in parameters.iter().zip(arguments.iter()) {
-            // Nothing tells two lifetimes apart.
-            if own.as_region().is_some() {
+            // Nothing tells two lifetimes apart, and a parameter left itself is whatever it is.
+            if own.as_region().is_some() || own == made {
                 continue;
             }
             let same = self.same_argument(own, made, span)?;

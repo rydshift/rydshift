@@ -8,7 +8,8 @@ use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
 use rustc_middle::ty::{
-    self, AssocItem, AssocKind, AssocTypeData, GenericParamDefKind, ImplTraitInTraitData,
+    self, AssocItem, AssocKind, AssocTypeData, EarlyBinder, GenericArgsRef, GenericParamDefKind,
+    ImplTraitInTraitData,
     PolyTraitRef, Region, Ty, TyCtxt, TypeFoldable, TypeSuperVisitable, TypeVisitable, TypeVisitor,
 };
 use rustc_span::Symbol;
@@ -243,8 +244,13 @@ pub(super) fn is_bound_lifetime(region: Region<'_>) -> bool {
 /// written by, where it is not an `impl Trait` in an argument's place.
 pub(super) type Declared = Vec<(u32, Option<String>)>;
 
-/// The type parameters of `def`, or why one of them has no proxy.
-pub(super) fn declared(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<Declared, CannotCross> {
+/// The type parameters of `def`, or why one of them has no proxy: a constant has none, but
+/// where `at` is an instance at the function's constants, which gives each its value.
+pub(super) fn declared(
+    tcx: TyCtxt<'_>,
+    def: LocalDefId,
+    at: Option<GenericArgsRef<'_>>,
+) -> Result<Declared, CannotCross> {
     let mut declared = Vec::new();
     let mut generics = Some(tcx.generics_of(def));
     let mut chain = Vec::new();
@@ -256,6 +262,7 @@ pub(super) fn declared(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<Declared, Can
         for parameter in &current.own_params {
             match parameter.kind {
                 GenericParamDefKind::Lifetime => {}
+                GenericParamDefKind::Const { .. } if at.is_some() => {}
                 GenericParamDefKind::Const { .. } => {
                     return Err(CannotCross::Unproxied {
                         parameter: parameter.name.to_string(),
@@ -330,14 +337,16 @@ pub(super) fn implemented(tcx: TyCtxt<'_>, def: DefId) -> Result<bool, Unproxied
 }
 
 impl<'tcx> Crosser<'_, 'tcx> {
-    /// The slots of `def` and the proxy of each, or why one of them has none.
+    /// The slots of `def`, at `at` where that is an instance at its constants, and the proxy of
+    /// each, or why one of them has none.
     pub(super) fn proxy_slots(
         &mut self,
         def: LocalDefId,
+        at: Option<GenericArgsRef<'tcx>>,
         walked: &mut Walked,
     ) -> Result<(Slots<'tcx>, Proxies), CannotCross> {
         let tcx = self.tcx();
-        let found = slots(tcx, def)?;
+        let found = slots(tcx, def, at)?;
         let methods = found.methods(tcx);
         let mut index = 0_u32;
         let mut proxied = Vec::new();
@@ -446,4 +455,18 @@ pub(super) fn clauses(tcx: TyCtxt<'_>, def: DefId) -> impl Iterator<Item = ty::C
         .clauses
         .into_iter()
         .map(|clause| clause.skip_normalization())
+}
+
+/// `clauses` of `def`, at `at` where that is an instance at the function's constants.
+pub(super) fn clauses_at<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    def: DefId,
+    at: Option<GenericArgsRef<'tcx>>,
+) -> impl Iterator<Item = ty::Clause<'tcx>> {
+    clauses(tcx, def).map(move |clause| match at {
+        Some(at) => EarlyBinder::bind(tcx, clause)
+            .instantiate(tcx, at)
+            .skip_normalization(),
+        None => clause,
+    })
 }

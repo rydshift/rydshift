@@ -15,7 +15,7 @@ use rustc_type_ir::elaborate::elaborate;
 use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied};
 
 use super::{
-    Declared, clauses, declared, named, names, opaque_refused, opaque_return, path_named,
+    Declared, clauses_at, declared, named, names, opaque_refused, opaque_return, path_named,
     proxied_traits,
 };
 pub(in crate::resolve) use fixed::fixed_parameters;
@@ -89,6 +89,8 @@ pub(in crate::resolve) struct OtherImpl<'tcx> {
 /// The slots of a generic island function.
 pub(in crate::resolve) struct Slots<'tcx> {
     def: LocalDefId,
+    /// The function at its constants, where it is an instance at them.
+    at: Option<GenericArgsRef<'tcx>>,
     declared: Declared,
     /// The function's lifetimes, each by rustc's index and its name.
     lifetimes: Vec<(u32, Symbol)>,
@@ -121,16 +123,18 @@ pub(in crate::resolve) fn lifetime_name(place: usize) -> String {
 /// The clauses each key's bounds hold, which the slots take as they are found.
 type Pending<'tcx> = FxHashMap<Key<'tcx>, Vec<Clause<'tcx>>>;
 
-/// The slots of `def`, or why one of them has no proxy.
+/// The slots of `def`, at `at` where that is an instance at the function's constants alone, or
+/// why one of them has no proxy.
 pub(in crate::resolve) fn slots<'tcx>(
     tcx: TyCtxt<'tcx>,
     def: LocalDefId,
+    at: Option<GenericArgsRef<'tcx>>,
 ) -> Result<Slots<'tcx>, CannotCross> {
-    let declared = declared(tcx, def)?;
+    let declared = declared(tcx, def, at)?;
     let indices: Vec<u32> = declared.iter().map(|(index, _)| *index).collect();
     let mut pending: Pending<'tcx> = FxHashMap::default();
     let mut others = Vec::new();
-    for clause in clauses(tcx, def.to_def_id()) {
+    for clause in clauses_at(tcx, def.to_def_id(), at) {
         let rooted = match clause.kind().skip_binder() {
             ClauseKind::Trait(predicate) if predicate.polarity == ty::ClausePolarity::Positive => {
                 root_of(predicate.self_ty(), &indices).map(|_| predicate.self_ty())
@@ -154,7 +158,7 @@ pub(in crate::resolve) fn slots<'tcx>(
         }
     }
     let parameters = own_params(tcx, def);
-    let fixed_parameters = fixed_parameters(tcx, def, &indices);
+    let fixed_parameters = fixed_parameters(tcx, def, at, &indices);
     let mut found = Slots {
         lifetimes: parameters
             .iter()
@@ -165,6 +169,7 @@ pub(in crate::resolve) fn slots<'tcx>(
         fixed_parameters,
         declared,
         def,
+        at,
     };
     for parameter in parameters.iter().filter(|parameter| {
         matches!(parameter.kind, ty::GenericParamDefKind::Type { .. })
@@ -355,7 +360,7 @@ impl<'tcx> Slots<'tcx> {
         let Some(slot) = self.slots.get(place) else {
             return false;
         };
-        let outlives = clauses(tcx, self.def.to_def_id()).any(|clause| {
+        let outlives = clauses_at(tcx, self.def.to_def_id(), self.at).any(|clause| {
             matches!(clause.kind().skip_binder(), ClauseKind::TypeOutlives(bound)
                 if root_of(bound.0, &[slot.root]).is_some())
         });
@@ -366,10 +371,12 @@ impl<'tcx> Slots<'tcx> {
             };
             self.place(tcx, held).is_some()
         };
+        let signature = match self.at {
+            Some(at) => tcx.fn_sig(self.def).instantiate(tcx, at),
+            None => tcx.fn_sig(self.def).instantiate_identity(),
+        };
         outlives
-            || tcx
-                .fn_sig(self.def)
-                .instantiate_identity()
+            || signature
                 .skip_normalization()
                 .skip_binder()
                 .inputs_and_output
@@ -398,7 +405,7 @@ impl<'tcx> Slots<'tcx> {
     /// The function's bounds, settled: what a family of island values its slots' methods hand
     /// the program may ask of a slot type.
     pub(in crate::resolve) fn bounds(&self, tcx: TyCtxt<'tcx>) -> Vec<Clause<'tcx>> {
-        clauses(tcx, self.def.to_def_id())
+        clauses_at(tcx, self.def.to_def_id(), self.at)
             .map(|clause| self.settle(tcx, clause))
             .collect()
     }

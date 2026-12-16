@@ -167,6 +167,8 @@ final class ThreadState: @unchecked Sendable {
     var proxyLeft: [UInt8] = []
     /// The cells each crate's island reaches on this thread, by the crate's key.
     var islandCells: [String: IslandCells] = [:]
+    /// Where the program called each `#[track_caller]` island function whose call is running.
+    var trackedSites: [Location] = []
 
     init(_ thread: RustThread) {
         self.thread = thread

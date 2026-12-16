@@ -173,6 +173,7 @@ pub fn declare_crate(
         island_values: RefCell::default(),
         attribute_settings: RefCell::default(),
         integer_sites: RefCell::default(),
+        evaluated: RefCell::default(),
         computed: RefCell::default(),
         adt_projections: RefCell::default(),
         adt_contents: RefCell::default(),

@@ -67,7 +67,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let borrowed = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, tcx.types.unit);
         let at = self.resolver.span(span);
         let unit = Expression {
-            kind: ExpressionKind::Tuple(Vec::new()),
+            kind: ExpressionKind::Literal(Literal::Unit),
             ty: Type::Unit,
             span: at,
         };

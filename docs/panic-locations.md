@@ -22,6 +22,13 @@ conformance runner holds each panic's header to Rust's.
   any other shape at location attachment is an internal diagnostic. A call whose lowering does
   not pass the location on is an error at its span (`rydshift_swift/src/calls/mod.rs`). A call that cannot panic, as
   `NonZero`'s `into` gives the integer itself, hands its location to nothing.
+- **A `#[track_caller]` island function.** Its export calls it with
+  `rydshift_island`'s `support::tracked` on the line of the call, and a panic the island's hook
+  locates on that line began where the program called the function. The binding takes its
+  caller's location as any tracked function does and runs the call through the runtime's
+  `Island.tracked`, which keeps that location while the call runs: a native island is told it
+  through the support's `caller_site` and reports the panic there itself, as one that aborts must,
+  and otherwise the island gives the panic no location and the host raises it at the one kept.
 - **A `#[track_caller]` function as a value.** Rust reports the method of the `Fn` trait it is
   called through (`ops/function.rs`'s `call`, `call_mut`, `call_once`, std sites), or its
   definition where it is called through a reification shim. A function's value holds nothing,

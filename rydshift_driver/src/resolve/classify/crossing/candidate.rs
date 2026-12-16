@@ -42,23 +42,29 @@ impl<'tcx> Crosser<'_, 'tcx> {
         def: LocalDefId,
     ) -> Result<Candidate, CannotCross> {
         let outer = self.finding.replace(symbol);
-        let proxied = self.proxied_as_found(def);
+        let proxied = self.proxied_as_found(def, None);
         self.finding = outer;
         proxied
     }
 
-    /// `proxied`, while the families its proxies find are kept as found by it.
-    fn proxied_as_found(&mut self, def: LocalDefId) -> Result<Candidate, CannotCross> {
+    /// `proxied`, at `at` where that is an instance at the function's constants alone, while
+    /// the families its proxies find are kept as found by it.
+    pub(super) fn proxied_as_found(
+        &mut self,
+        def: LocalDefId,
+        at: Option<GenericArgsRef<'tcx>>,
+    ) -> Result<Candidate, CannotCross> {
         self.exportable(def)?;
         let mut walked = Walked::default();
-        let (slots, proxies) = self.proxy_slots(def, &mut walked)?;
-        let mut candidate = self.crossed(def, None, Some(&slots))?;
+        let (slots, proxies) = self.proxy_slots(def, at, &mut walked)?;
+        let mut candidate = self.crossed(def, at, Some(&slots))?;
         candidate.records.extend(walked.records);
         candidate.handles.extend(walked.handles);
         if candidate.pointer_sized.is_none() {
             candidate.pointer_sized = walked.pointer_sized;
         }
-        candidate.home.function = self.instantiated_path(def, &candidate.home.function, &slots)?;
+        candidate.home.function =
+            self.instantiated_path(def, &candidate.home.function, &slots, at)?;
         candidate.proxies = proxies;
         Ok(candidate)
     }
@@ -99,30 +105,41 @@ impl<'tcx> Crosser<'_, 'tcx> {
         def: LocalDefId,
         function: &str,
         slots: &Slots<'tcx>,
+        at: Option<GenericArgsRef<'tcx>>,
     ) -> Result<String, CannotCross> {
         let tcx = self.tcx();
         // The island writes the function of an island value's method at its proxies itself.
         let of_value = tcx
             .opt_local_parent(def)
-            .is_some_and(|parent| is_values_module(tcx, parent));
-        // The type of an `impl Trait` in an argument's place is inferred from the argument.
-        let names: Vec<String> = tcx
-            .generics_of(def)
-            .own_params
-            .iter()
-            .filter(|parameter| {
-                matches!(
-                    parameter.kind,
-                    ty::GenericParamDefKind::Type {
-                        synthetic: false,
-                        ..
+            .is_some_and(|parent| is_values_module(tcx, parent))
+            && registered_key(tcx.item_name(def.to_def_id()).as_str()).is_none();
+        // The type of an `impl Trait` in an argument's place is inferred from the argument, and
+        // each constant of an instance at its constants is its value there.
+        let mut names: Vec<String> = Vec::new();
+        for parameter in &tcx.generics_of(def).own_params {
+            match parameter.kind {
+                ty::GenericParamDefKind::Type {
+                    synthetic: false, ..
+                } => {
+                    let ty = Ty::new_param(tcx, parameter.index, parameter.name);
+                    if slots.place(tcx, ty).is_some() || slots.fixed_parameter(ty).is_some() {
+                        names.push(slots.inferred(tcx, ty));
                     }
-                )
-            })
-            .map(|parameter| Ty::new_param(tcx, parameter.index, parameter.name))
-            .filter(|ty| slots.place(tcx, *ty).is_some() || slots.fixed_parameter(*ty).is_some())
-            .map(|ty| slots.inferred(tcx, ty))
-            .collect();
+                }
+                ty::GenericParamDefKind::Const { .. } => {
+                    let value = usize::try_from(parameter.index)
+                        .ok()
+                        .and_then(|index| at?.get(index).copied())
+                        .ok_or_else(|| CannotCross::Unproxied {
+                            parameter: parameter.name.to_string(),
+                            why: Box::new(Unproxied::Const),
+                        })?;
+                    names.push(format!("{{ {} }}", printed(value)));
+                }
+                ty::GenericParamDefKind::Type { synthetic: true, .. }
+                | ty::GenericParamDefKind::Lifetime => {}
+            }
+        }
         let name = tcx.item_ident(def);
         // A method a trait provides is called as the proxy of the type that implements the
         // trait has it.
@@ -170,8 +187,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
     ) -> Result<Candidate, CannotCross> {
         let tcx = self.tcx();
         let env = match made {
-            Some(_) => TypingEnv::fully_monomorphized(),
-            None => TypingEnv::post_analysis(tcx, def),
+            Some(made) if !made.has_param() => TypingEnv::fully_monomorphized(),
+            Some(_) | None => TypingEnv::post_analysis(tcx, def),
         };
         // The function's own lifetimes stay its own, whatever it is instantiated at.
         let identity = GenericArgs::identity_for_item(tcx, def);

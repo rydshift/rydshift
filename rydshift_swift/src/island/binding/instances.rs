@@ -174,8 +174,16 @@ impl<'ir> SwiftCodegen<'ir> {
             }
             taken.push((ty, own, *lending));
         }
-        let called =
-            self.whole_call(&instance.export, &instance.output, &taken, lowering, place)?;
+        let called = match &instance.proxied {
+            Some(proxied) => self.proxied_call(
+                lowering,
+                (&instance.export, proxied),
+                &instance.output,
+                &taken,
+                place,
+            )?,
+            None => self.whole_call(&instance.export, &instance.output, &taken, lowering, place)?,
+        };
         let same = function.output == instance.output;
         if same && instance.output != Type::Unit {
             body.extend(called);

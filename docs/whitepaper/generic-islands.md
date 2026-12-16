@@ -304,7 +304,11 @@ types a generic island function does not reproduce.
 
 A bound that no proxy can implement is still refused, at its parameter: a trait with an associated
 constant, which an impl states before any value exists and the program's type is not known when
-the island is compiled, and a const parameter, which no value stands for. A parameter bounded by
+the island is compiled, and a const parameter, which no value stands for. A function generic over
+a constant is an export at each instance the program makes of it instead, named at its arguments;
+where the island cannot name one of those, as a closure's type or one a function declares, the
+instance is an export at its constants alone, each type parameter a proxy, and the binding picks it
+by its constants (`Instance::proxied`). A parameter bounded by
 `'static` alone takes a proxy with no impl beyond its auto traits. A proxy is `Send` and `Sync`,
 since the island may move it to a thread; a thread the island spawned that calls one aborts,
 saying why, as one that reaches an error of the program's does (`host-errors.ts`).

@@ -47,7 +47,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             })
             .collect();
         let names: Vec<String> = params.iter().map(|param| param.name.clone()).collect();
-        self.generic_params(function, parent, &mut params);
+        self.proxied_generic_params(function, parent, island.proxied(), &mut params);
         let mut body = Vec::new();
         for instance in &instances.each {
             let mut condition = None;
@@ -78,7 +78,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         function: &Function,
         island: &Island,
         names: &[String],
-        instance: &Instance,
+        instance: &'ir Instance,
         span: SpanId,
     ) -> Vec<Statement<'a>> {
         let mut statements = Vec::new();
@@ -99,34 +99,37 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             statements.push(self.js.let_decl(&own, None, Some(value), true));
             taken.push(own);
         }
-        let arguments = instance
+        let arguments: Vec<(&Type, &str)> = instance
             .params
             .iter()
             .zip(&taken)
-            .map(|(ty, name)| (ty, name.as_str()));
-        if function.output == instance.output {
-            self.whole_call(
-                &instance.export,
+            .map(|(ty, name)| (ty, name.as_str()))
+            .collect();
+        let mut called = match &instance.proxied {
+            Some(proxied) => self.proxied_call(
+                (&instance.export, proxied),
                 &instance.output,
-                arguments,
+                &arguments,
                 span,
-                &mut statements,
-            );
-            if instance.output == Type::Unit {
-                statements.push(self.js.ret(Some(self.js.undefined())));
+            ),
+            None => {
+                let mut called = Vec::new();
+                self.whole_call(
+                    &instance.export,
+                    &instance.output,
+                    arguments.into_iter(),
+                    span,
+                    &mut called,
+                );
+                called
             }
-            return statements;
-        }
-        let mut called = Vec::new();
-        self.whole_call(
-            &instance.export,
-            &instance.output,
-            arguments,
-            span,
-            &mut called,
-        );
+        };
         if instance.output == Type::Unit {
             called.push(self.js.ret(Some(self.js.undefined())));
+        }
+        if function.output == instance.output {
+            statements.extend(called);
+            return statements;
         }
         let answered = self.js.call(self.js.arrow(Vec::new(), None, called), []);
         statements.push(self.js.ret(Some(self.recast(answered, &function.output))));

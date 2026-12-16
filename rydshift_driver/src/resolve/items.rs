@@ -321,7 +321,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         let names = match &export.through {
             Through::Whole { entry, .. } => entry.params.clone(),
             Through::Instances(instances) => match instances.first() {
-                Some((_, entry)) => entry.params.clone(),
+                Some(instance) => instance.entry.params.clone(),
                 None => (0..signature.inputs().len())
                     .map(|index| format!("argument{index}"))
                     .collect(),
@@ -337,8 +337,14 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
             .collect();
         let reached = match &export.through {
             Through::Whole { entry, forwarded } => match proxied(resolver, def_id, forwarded) {
-                Some(proxied) => Reached::Proxies {
-                    export: entry.name.clone(),
+                Some((body, proxied)) => Reached::Proxies {
+                    export: IslandExport {
+                        name: entry.name.clone(),
+                        convention: entry.convention,
+                        order: entry.order.clone(),
+                        goes_home: entry.goes_home.clone(),
+                    },
+                    body,
                     proxied,
                 },
                 None => Reached::Whole(IslandExport {

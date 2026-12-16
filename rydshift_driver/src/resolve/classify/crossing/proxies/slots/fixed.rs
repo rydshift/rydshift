@@ -5,19 +5,21 @@
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{
-    self, Clause, ClauseKind, IsRigid, ParamEnv, Ty, TyCtxt, TypingEnv, TypingMode, Unnormalized,
+    self, Clause, ClauseKind, GenericArgsRef, IsRigid, ParamEnv, Ty, TyCtxt, TypingEnv,
+    TypingMode, Unnormalized,
 };
 
-use super::super::{clauses, names};
+use super::super::{clauses_at, names};
 
 /// Each of `def`'s type parameters among `indices` that a bound of a type naming none of them
 /// fixes, by rustc's index, and the type it fixes it to.
 pub(in crate::resolve) fn fixed_parameters<'tcx>(
     tcx: TyCtxt<'tcx>,
     def: LocalDefId,
+    at: Option<GenericArgsRef<'tcx>>,
     indices: &[u32],
 ) -> FxHashMap<u32, Ty<'tcx>> {
-    let all: Vec<Clause<'tcx>> = clauses(tcx, def.to_def_id()).collect();
+    let all: Vec<Clause<'tcx>> = clauses_at(tcx, def.to_def_id(), at).collect();
     let fixing = |clause: &Clause<'tcx>| match clause.kind().skip_binder() {
         ClauseKind::Projection(predicate) => {
             !names(predicate.projection_term.self_ty(), indices)

@@ -40,8 +40,6 @@ pub enum CannotCross {
     CodeAfterModule,
     /// Its impl is not source the export could name it through.
     ImplFromMacro,
-    /// It asks where it was called from, and the export is nowhere in the program.
-    TrackCaller,
     Parameter {
         name: String,
         ty: Uncrossed,

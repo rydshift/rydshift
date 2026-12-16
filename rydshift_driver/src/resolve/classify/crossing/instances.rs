@@ -8,8 +8,8 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_middle::ty::print::PrintTraitRefExt;
 use rustc_middle::ty::{
-    self, EarlyBinder, GenericArg, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TyKind,
-    TypeVisitableExt, TypingEnv, Unnormalized,
+    self, EarlyBinder, GenericArg, GenericArgs, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt,
+    TyKind, TypeVisitableExt, TypingEnv, Unnormalized,
 };
 use rydshift_ir::island::classification::homes::{Alias, Safety};
 use rydshift_ir::island::classification::refusals::CannotCross;
@@ -49,8 +49,39 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .collect()
     }
 
-    /// What `def` is through an export at `arguments`, or why that instance cannot be one.
+    /// What `def` is through an export at `arguments`, or why that instance cannot be one. Where
+    /// the island cannot name a type of the instance, as a closure's or one a function declares,
+    /// it is an instance at its constants alone, each type a host proxy.
     fn instance(
+        &mut self,
+        def: LocalDefId,
+        arguments: GenericArgsRef<'tcx>,
+    ) -> Result<Candidate, CannotCross> {
+        // An instance at a closure's type, or another the island can never name, is not crossed
+        // as a value of that type: a closure the island takes crosses as a function does.
+        let named = match arguments.types().find_map(never_named) {
+            Some(unnamed) => Err(CannotCross::Unnamed {
+                name: printed(unnamed),
+            }),
+            None => self.named_instance(def, arguments),
+        };
+        match named {
+            Err(CannotCross::Unnamed { .. }) if arguments.types().next().is_some() => {
+                let identity = GenericArgs::identity_for_item(self.tcx(), def);
+                let at = self.tcx().mk_args_from_iter(identity.iter().zip(arguments.iter()).map(
+                    |(own, made)| match own.as_const() {
+                        Some(_) => made,
+                        None => own,
+                    },
+                ));
+                self.proxied_as_found(def, Some(at))
+            }
+            named => named,
+        }
+    }
+
+    /// `instance`, its every argument named as the module its export is written into names it.
+    fn named_instance(
         &mut self,
         def: LocalDefId,
         arguments: GenericArgsRef<'tcx>,

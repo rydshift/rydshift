@@ -11,6 +11,7 @@ mod standard_wire;
 mod stepped_items;
 mod stepped_parts;
 mod stepped_sources;
+mod tracked;
 mod value_wire;
 pub(crate) mod wasm;
 pub(crate) mod wire;
@@ -178,7 +179,14 @@ impl<'a> TsCodegen<'_, 'a> {
         match export.convention {
             Convention::Direct => self.direct_call(&export.name, output, arguments, span, body),
             Convention::Bytes => {
-                self.bytes_call(&export.name, output, arguments, span, body, None);
+                self.bytes_call(
+                    export,
+                    output,
+                    arguments,
+                    span,
+                    body,
+                    None,
+                );
             }
         }
     }

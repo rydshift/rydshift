@@ -133,7 +133,7 @@ impl<'ir> SwiftCodegen<'ir> {
         function: &'ir Function,
         member: Member<'ir>,
         island: &'ir Island,
-        (export, proxied): (&str, &'ir Proxied),
+        (export, body, proxied): (&IslandExport, &'ir Body, &'ir Proxied),
     ) -> Option<Declaration> {
         let (place, rust_name) = self.bound_name(function)?;
         self.import_island()?;
@@ -154,6 +154,58 @@ impl<'ir> SwiftCodegen<'ir> {
                 | Member::TraitImpl { .. } => None,
             },
         });
+        let body = self.proxied_call(
+            &mut lowering,
+            (export, proxied),
+            &function.output,
+            &arguments,
+            place,
+        )?;
+        Some(Declaration::Function(SwiftFunction {
+            name: signature.name,
+            is_static: true,
+            generics: signature.witnesses.generics,
+            params,
+            throws: Some(panics()),
+            output: self.swift_type(&function.output, Some(place))?,
+            requirements: signature.witnesses.requirements,
+            body: Some(body),
+        }))
+    }
+
+    /// The call of `export`, at the proxies `proxied` describes, of `arguments`, which gives an
+    /// `output`: the proxies are made, the export called, and the proxies ended however it ends.
+    pub(super) fn proxied_call(
+        &self,
+        lowering: &mut Lowering<'ir, '_>,
+        (export, proxied): (&IslandExport, &'ir Proxied),
+        output: &Type,
+        arguments: &[(&Type, String, Lending)],
+        place: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let (proxies, mut body) = self.made_proxies(lowering, proxied, place)?;
+        // What the island borrowed ends with the call, however it ends.
+        body.push(Statement::Defer(vec![Statement::Expression(
+            island_member(IslandMember::ProxiesEnd).call(vec![Expression::name(&proxies.proxies)]),
+        )]));
+        body.extend(self.bytes_call(
+            (export, output),
+            arguments,
+            lowering,
+            place,
+            Some(&proxies),
+        )?);
+        Some(body)
+    }
+
+    /// The statements that make the proxies `proxied` describes, each slot's holder and each
+    /// method's forwarding, and the constants that hold them.
+    pub(super) fn made_proxies(
+        &self,
+        lowering: &mut Lowering<'ir, '_>,
+        proxied: &'ir Proxied,
+        place: SpanId,
+    ) -> Option<(CallProxies<'ir>, Vec<Statement>)> {
         let proxies = CallProxies {
             proxied,
             proxies: lowering.fresh("proxies"),
@@ -181,8 +233,7 @@ impl<'ir> SwiftCodegen<'ir> {
         // crashes lowering a typed-throws closure written inside an array literal.
         let mut methods = Vec::new();
         for method in &proxied.methods {
-            let forwarding =
-                self.proxy_forwarding(&mut lowering, method, &proxies, place, &mut body)?;
+            let forwarding = self.proxy_forwarding(lowering, method, &proxies, place, &mut body)?;
             let name = lowering.fresh("method");
             body.push(Statement::Let {
                 name: name.clone(),
@@ -197,27 +248,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 Expression::Array(methods),
             ]),
         ));
-        // What the island borrowed ends with the call, however it ends.
-        body.push(Statement::Defer(vec![Statement::Expression(
-            island_member(IslandMember::ProxiesEnd).call(vec![Expression::name(&proxies.proxies)]),
-        )]));
-        body.extend(self.bytes_call(
-            (export, &function.output),
-            &arguments,
-            &mut lowering,
-            place,
-            Some(&proxies),
-        )?);
-        Some(Declaration::Function(SwiftFunction {
-            name: signature.name,
-            is_static: true,
-            generics: signature.witnesses.generics,
-            params,
-            throws: Some(panics()),
-            output: self.swift_type(&function.output, Some(place))?,
-            requirements: signature.witnesses.requirements,
-            body: Some(body),
-        }))
+        Some((proxies, body))
     }
 
     /// The holder of the values of the slot `slot`, which drops one by its glue.

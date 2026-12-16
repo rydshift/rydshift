@@ -73,7 +73,9 @@ fn exported(crate_facts: &Classification) -> Option<Vec<usize>> {
     let selection = select(crate_facts, &enabled(), &symbols());
     assert_eq!(selection.rejections, Vec::new());
     match &selection.islands.get(&symbol_id(9))?.through {
-        Through::Instances(instances) => Some(instances.iter().map(|(place, _)| *place).collect()),
+        Through::Instances(instances) => {
+            Some(instances.iter().map(|instance| instance.place).collect())
+        }
         Through::Whole { .. } => None,
     }
 }

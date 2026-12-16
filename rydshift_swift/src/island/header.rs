@@ -22,7 +22,7 @@ const HEADER: &str = "island.h";
 /// The support entries of each crate key, each with the C type it gives and its parameters, as
 /// the island's support exports them (`rydshift_ir`'s `shim.rs`). What the support gives may be
 /// null, which the runtime reads as a failure.
-const ENTRIES: [(&str, &str, &str); 25] = [
+const ENTRIES: [(&str, &str, &str); 26] = [
     ("outcome", "uint32_t", "void"),
     ("message", "const uint8_t *_Nullable", "void"),
     ("message_length", "uintptr_t", "void"),
@@ -39,6 +39,8 @@ const ENTRIES: [(&str, &str, &str); 25] = [
     ("name_thread", "void", "void"),
     // Unused here: a native island's main thread is the process's, whose values drop at exit.
     ("end_main_thread", "void", "void"),
+    // Where the program called a `#[track_caller]` function, its file's name written as input.
+    ("caller_site", "void", "uint32_t line, uint32_t column"),
     // An error trait object the island keeps: formatted, its source, description and cause found
     // by bytes, and let go.
     ("error_format", "void", "void"),

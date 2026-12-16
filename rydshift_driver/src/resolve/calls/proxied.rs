@@ -42,17 +42,46 @@ fn closure_type<'tcx>(
     })
 }
 
-/// What the proxies of `def`, a generic island function, call, or nothing where it is not
-/// generic: each method of `forwarded`, by its ordinal, in the order the island numbers them. A
-/// function the classification proxied has every method it forwards.
+/// What the proxies of `def`, a generic island function, call, with where the locals of those
+/// calls are declared, or nothing where it is not generic: each method of `forwarded`, by its
+/// ordinal, in the order the island numbers them. A function the classification proxied has every
+/// method it forwards.
 pub(in crate::resolve) fn proxied<'tcx>(
     resolver: &Resolver<'tcx>,
     def: LocalDefId,
     forwarded: &[u32],
-) -> Option<Box<Proxied>> {
+) -> Option<(Box<Body>, Box<Proxied>)> {
     let tcx = resolver.tcx;
     let span = tcx.def_span(def);
-    let found = match slots(tcx, def) {
+    let (thir, _) = tcx.thir_body(def).ok()?;
+    let thir = thir.borrow();
+    let mut body = BodyResolver::new(resolver, &thir, def.to_def_id());
+    let proxied = body.proxied(def, None, forwarded)?;
+    let unit = Expression {
+        kind: ExpressionKind::Literal(Literal::Unit),
+        ty: Type::Unit,
+        span: resolver.span(span),
+    };
+    // What each forwarding closure moves is recorded with the body's locals it declares.
+    let calls: Vec<&Expression> = proxied.calls().collect();
+    let body = body.finish_reaching(&[], unit, &calls);
+    Some((Box::new(body), proxied))
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// What the proxies of `def` call, at `at` where that is an instance at the function's
+    /// constants alone, with every local those calls declare declared in this body.
+    pub(in crate::resolve) fn proxied(
+        &mut self,
+        def: LocalDefId,
+        at: Option<GenericArgsRef<'tcx>>,
+        forwarded: &[u32],
+    ) -> Option<Box<Proxied>> {
+    let body = self;
+    let resolver = body.resolver;
+    let tcx = resolver.tcx;
+    let span = tcx.def_span(def);
+    let found = match slots(tcx, def, at) {
         Ok(found) => found,
         Err(reason) => {
             resolver.error(
@@ -67,9 +96,6 @@ pub(in crate::resolve) fn proxied<'tcx>(
     if found.slots.is_empty() {
         return None;
     }
-    let (thir, _) = tcx.thir_body(def).ok()?;
-    let thir = thir.borrow();
-    let mut body = BodyResolver::new(resolver, &thir, def.to_def_id());
     let every = found.methods(tcx);
     let home = found.bounds(tcx);
     let place_of = |ty: Ty<'tcx>| found.place(tcx, found.settle(tcx, ty));
@@ -267,11 +293,6 @@ pub(in crate::resolve) fn proxied<'tcx>(
         .iter()
         .map(|slot| body.ty(slot.ty, span))
         .collect();
-    let unit = Expression {
-        kind: ExpressionKind::Tuple(Vec::new()),
-        ty: Type::Unit,
-        span: resolver.span(span),
-    };
     let generics = tcx.generics_of(def);
     let mut fixed: Vec<FixedParameter> = found
         .fixed_parameters()
@@ -309,20 +330,12 @@ pub(in crate::resolve) fn proxied<'tcx>(
             span: resolver.span(span),
         }));
     }
-    // What each forwarding closure moves is recorded with the body's locals it declares.
-    let calls: Vec<&Expression> = methods
-        .iter()
-        .map(|method| &method.call)
-        .chain(copies.iter().flatten().map(|copied| &copied.copy))
-        .chain(replaces.iter().flatten())
-        .collect();
-    let body = body.finish_reaching(&[], unit, &calls);
     Some(Box::new(Proxied {
         slots: slot_tys,
         copies,
         replaces,
-        body,
         methods,
         fixed,
     }))
+    }
 }

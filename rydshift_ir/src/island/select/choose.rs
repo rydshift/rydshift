@@ -224,25 +224,20 @@ pub(super) fn choose<'classification>(
                             convention: candidate.crossing.convention(),
                             params: candidate.names.clone(),
                         },
-                        forwarded: candidate
-                            .proxies
-                            .slots
-                            .iter()
-                            .flat_map(|slot| &slot.implementations)
-                            .flat_map(|implementation| &implementation.methods)
-                            .map(|method| method.ordinal)
-                            .collect(),
+                        forwarded: forwarded(candidate),
                     },
                     Crossed::Instances(instances) => Through::Instances(
                         instances
                             .iter()
-                            .map(|(place, candidate)| {
-                                let entry = Entry {
+                            .map(|(place, candidate)| InstanceEntry {
+                                place: *place,
+                                entry: Entry {
                                     name: instance_export(session, *root, *place),
                                     convention: candidate.crossing.convention(),
                                     params: candidate.names.clone(),
-                                };
-                                (*place, entry)
+                                },
+                                forwarded: (!candidate.proxies.is_empty())
+                                    .then(|| forwarded(candidate)),
                             })
                             .collect(),
                     ),
@@ -262,4 +257,17 @@ pub(super) fn choose<'classification>(
         }
     }
     chosen
+}
+
+/// The ordinal of each method `candidate`'s proxies forward, in the order the island numbers
+/// them.
+fn forwarded(candidate: &Candidate) -> Vec<u32> {
+    candidate
+        .proxies
+        .slots
+        .iter()
+        .flat_map(|slot| &slot.implementations)
+        .flat_map(|implementation| &implementation.methods)
+        .map(|method| method.ordinal)
+        .collect()
 }

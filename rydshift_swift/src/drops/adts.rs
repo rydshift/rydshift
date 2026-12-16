@@ -429,9 +429,7 @@ impl SwiftCodegen<'_> {
             ..
         } = projected;
         params.extend(self.projected_drop_params());
-        Some(Declaration::Function(SwiftFunction {
-            name: DROP.to_owned(),
-            is_static: true,
+        Some(Witnesses {
             generics,
             params,
             throws: Some(panics()),

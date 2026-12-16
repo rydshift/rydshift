@@ -5,7 +5,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::generics::Generics;
-use rydshift_ir::island::home::{Island, Proxied};
+use rydshift_ir::island::home::{Island, IslandExport, Proxied};
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
@@ -102,7 +102,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         function: &'ir Function,
         parent: Option<&Generics>,
         island: &'ir Island,
-        (export, proxied): (&str, &'ir Proxied),
+        (export, body, proxied): (&IslandExport, &'ir Body, &'ir Proxied),
     ) -> JsFunction<'a> {
         let Some(span) = self.symbol_span(function.symbol) else {
             return self.unplaced_binding();
@@ -129,9 +129,35 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }
             })
             .collect();
-        match self.fixed_bounds(function, proxied) {
+        self.proxied_generic_params(function, parent, Some(proxied), &mut params);
+        let arguments: Vec<(&Type, &str)> = island
+            .params
+            .iter()
+            .zip(&params)
+            .map(|(param, bound)| (&param.ty, bound.name.as_str()))
+            .collect();
+        let body =
+            self.proxied_call((export, proxied), &function.output, &arguments, span);
+        JsFunction {
+            type_params: self.generic_type_params(function, parent, unresolved.len()),
+            params,
+            return_type: self.compile_type(&function.output),
+            body,
+        }
+    }
+
+    /// The generic parameters of `function`'s binding, where `proxied` is what its proxies
+    /// call: within the bounds at the types a bound fixes, where one does.
+    pub(super) fn proxied_generic_params(
+        &self,
+        function: &'ir Function,
+        parent: Option<&Generics>,
+        proxied: Option<&Proxied>,
+        params: &mut Vec<JsParam<'a>>,
+    ) {
+        match proxied.and_then(|proxied| self.fixed_bounds(function, proxied)) {
             Some(bounds) => {
-                self.generic_params_bounded(function, parent, &bounds, &mut params);
+                self.generic_params_bounded(function, parent, &bounds, params);
                 // What the forwarding calls is written within the bounds at the fixed types.
                 *self.bounds.borrow_mut() = parent
                     .into_iter()
@@ -140,8 +166,46 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .cloned()
                     .collect();
             }
-            None => self.generic_params(function, parent, &mut params),
+            None => self.generic_params(function, parent, params),
         }
+    }
+
+    /// The call of `export`, at the proxies `proxied` describes, of `arguments`, which gives an
+    /// `output`: the proxies are made, the export called, and the proxies ended however it ends.
+    pub(super) fn proxied_call(
+        &self,
+        (export, proxied): (&IslandExport, &'ir Proxied),
+        output: &Type,
+        arguments: &[(&Type, &str)],
+        span: SpanId,
+    ) -> Vec<Statement<'a>> {
+        let (proxies, mut body) = self.made_proxies(proxied, span);
+        let mut call = Vec::new();
+        self.bytes_call(
+            export,
+            output,
+            arguments.iter().copied(),
+            span,
+            &mut call,
+            Some(&proxies),
+        );
+        body.push(self.js.try_finally(
+            call,
+            vec![self.js.expr_stmt(self.js.call(
+                self.island_member(IslandMember::ProxiesEnd),
+                [self.js.ident(&proxies.proxies)],
+            ))],
+        ));
+        body
+    }
+
+    /// The statements that make the proxies `proxied` describes, each method's forwarding and
+    /// each slot's holder, and the locals that hold them.
+    pub(super) fn made_proxies(
+        &self,
+        proxied: &'ir Proxied,
+        span: SpanId,
+    ) -> (CallProxies<'ir>, Vec<Statement<'a>>) {
         // Each name is taken on its own, as a borrow of the names held for a whole statement
         // would still be held when the next is taken.
         let proxies_name = self.names.borrow_mut().fresh("proxies");
@@ -177,33 +241,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }
             }));
         }
-        let arguments = island
-            .params
-            .iter()
-            .zip(&params)
-            .map(|(param, bound)| (&param.ty, bound.name.as_str()));
-        let mut call = Vec::new();
-        self.bytes_call(
-            export,
-            &function.output,
-            arguments,
-            span,
-            &mut call,
-            Some(&proxies),
-        );
-        body.push(self.js.try_finally(
-            call,
-            vec![self.js.expr_stmt(self.js.call(
-                self.island_member(IslandMember::ProxiesEnd),
-                [self.js.ident(&proxies.proxies)],
-            ))],
-        ));
-        JsFunction {
-            type_params: self.generic_type_params(function, parent, unresolved.len()),
-            params,
-            return_type: self.compile_type(&function.output),
-            body,
-        }
+        (proxies, body)
     }
 
     /// The holder of the values of the slot of `proxied` at `place`: how generated code makes a

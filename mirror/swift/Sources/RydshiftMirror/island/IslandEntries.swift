@@ -3,7 +3,8 @@
 /// location of its panic, the number of the program's panic it unwound through, and
 /// the bytes of a call's arguments and of its answer, and the island's standard output, which
 /// the program writes through once it calls into the island (`Io.route`), what the program
-/// calls the thread that calls, which an island that aborts reports a panic on, the formatting,
+/// calls the thread that calls, which an island that aborts reports a panic on, and where the
+/// program called a `#[track_caller]` function, which it reports such a panic at, the formatting,
 /// the source, the description, the cause and the release of an error trait object it keeps, and
 /// the counts of an allocation it shares with the program (`IslandShared.swift`).
 public struct IslandEntries {
@@ -23,6 +24,7 @@ public struct IslandEntries {
     public let writeOut: @convention(c) () -> Void
     public let flushOut: @convention(c) () -> Void
     public let nameThread: @convention(c) () -> Void
+    public let callerSite: @convention(c) (UInt32, UInt32) -> Void
     public let errorFormat: @convention(c) () -> Void
     public let errorSource: @convention(c) () -> Void
     public let errorDescription: @convention(c) () -> Void
@@ -50,6 +52,7 @@ public struct IslandEntries {
         writeOut: @escaping @convention(c) () -> Void,
         flushOut: @escaping @convention(c) () -> Void,
         nameThread: @escaping @convention(c) () -> Void,
+        callerSite: @escaping @convention(c) (UInt32, UInt32) -> Void,
         errorFormat: @escaping @convention(c) () -> Void,
         errorSource: @escaping @convention(c) () -> Void,
         errorDescription: @escaping @convention(c) () -> Void,
@@ -76,6 +79,7 @@ public struct IslandEntries {
         self.writeOut = writeOut
         self.flushOut = flushOut
         self.nameThread = nameThread
+        self.callerSite = callerSite
         self.errorFormat = errorFormat
         self.errorSource = errorSource
         self.errorDescription = errorDescription

@@ -10,7 +10,7 @@ use crate::backend::{
     LayoutHanding, OptInHint,
 };
 use crate::island::classification::crossing::Crossing;
-use crate::island::classification::homes::{Home, Place, Safety};
+use crate::island::classification::homes::{Home, Located, Place, Safety};
 use crate::island::classification::{
     Audience, Candidate, Classification, Hosting, ItemNeeds, Owner, Session,
 };
@@ -181,6 +181,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
             place: place(file, position),
             function: "super::declared".to_owned(),
             safety: Safety::Safe,
+            located: Located::Own,
         },
         pointer_sized: None,
         records: BTreeSet::new(),

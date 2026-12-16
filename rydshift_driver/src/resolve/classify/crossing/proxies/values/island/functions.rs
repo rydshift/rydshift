@@ -80,7 +80,7 @@ pub(super) fn function_items<'tcx>(
     } = *named;
     let tcx = resolver.tcx;
     let place = value_function.node;
-    let found = slots(tcx, def).map_err(|reason| {
+    let found = slots(tcx, def, None).map_err(|reason| {
         format!("rydshift: the island function of an island value's method has no proxies, as {reason}; this is a bug in rydshift")
     })?;
     let symbol = resolver.symbol_of(def.to_def_id()).ok_or_else(|| {
