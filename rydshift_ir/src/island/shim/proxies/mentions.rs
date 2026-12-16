@@ -132,6 +132,7 @@ fn method_over_mentions(proxies: &Proxies, method: &ProxyMethod) -> ProxyMethod 
             .map(|value| IslandValueParameter {
                 parameter: value.parameter.clone(),
                 island_value: value.island_value.clone(),
+                values: value.values.clone(),
                 mentioned: value
                     .mentioned
                     .iter()

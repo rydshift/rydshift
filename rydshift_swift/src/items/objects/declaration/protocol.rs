@@ -122,9 +122,9 @@ impl<'ir> SwiftCodegen<'ir> {
         for method in &shape.methods {
             if method.bounded {
                 let trait_item = self.context.index.trait_item(shape.symbol)?;
-                members.push(Declaration::Function(
-                    self.bounded_object_requirement(method, trait_item, trait_name, place)?,
-                ));
+                members.push(Declaration::Function(self.bounded_object_requirement(
+                    shape, method, trait_item, trait_name, place,
+                )?));
                 continue;
             }
             let signature = self.vtable_signature(method, shape, opened, Some(place))?;

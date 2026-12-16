@@ -341,6 +341,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 Ok(IslandValueParameter {
                     parameter: value.parameter.clone(),
                     island_value: value.written.clone(),
+                    values: value.values.clone(),
                     mentioned,
                     siblings,
                 })

@@ -3,9 +3,9 @@
 public final class ContextBuilder {
     public var waker: Waker
     public var localWaker: Waker
-    var data: DynAny?
+    var data: MutRef<DynAny>?
 
-    init(_ waker: Waker, local localWaker: Waker, data: DynAny?) {
+    init(_ waker: Waker, local localWaker: Waker, data: MutRef<DynAny>?) {
         self.waker = waker
         self.localWaker = localWaker
         self.data = data
@@ -32,7 +32,7 @@ public final class ContextBuilder {
     }
 
     /// `ContextBuilder::ext`.
-    public func withExt(_ data: DynAny) -> ContextBuilder {
+    public func withExt(_ data: MutRef<DynAny>) -> ContextBuilder {
         ContextBuilder(waker, local: localWaker, data: data)
     }
 
@@ -71,7 +71,7 @@ public final class ContextBuilder {
                 }
                 return try Formatter.debugTuple(
                     field, Str("Some"),
-                    [DynDebug { (inner: Formatter) throws(Panic) in try DynAny.Debug.fmt(data, inner) }])
+                    [DynDebug { (inner: Formatter) throws(Panic) in try DynAny.Debug.fmt(data.value, inner) }])
             }
             return try Formatter.debugStruct(
                 formatter, Str("ContextBuilder"),

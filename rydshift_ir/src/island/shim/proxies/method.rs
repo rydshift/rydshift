@@ -49,7 +49,7 @@ pub(super) fn proxy_method(
             .map_or_else(String::new, |value| {
                 format!(
                     "{}::of::<{}>({})",
-                    values::table_path(&value.island_value),
+                    values::table_path(&value.values, &value.island_value),
                     made_at(value),
                     mentioned_types(value)
                 )
@@ -128,7 +128,7 @@ pub(super) fn proxy_method(
     let bound = |index: usize, value: &IslandValueParameter| {
         format!(
             "let types{index} = {}::bind::<{}>({}); ",
-            values::table_path(&value.island_value),
+            values::table_path(&value.values, &value.island_value),
             made_at(value),
             mentioned_types(value)
         )
@@ -308,7 +308,7 @@ pub(super) fn proxy_method(
     {
         written.push_str(&format!(
             "let types_answered = {}::bind::<{}>({}); ",
-            values::table_path(&value.island_value),
+            values::table_path(&value.values, &value.island_value),
             made_at(value),
             mentioned_types(value)
         ));
@@ -331,7 +331,7 @@ pub(super) fn proxy_method(
                 || (String::new(), String::new()),
                 |value| {
                     (
-                        values::table_path(&value.island_value),
+                        values::table_path(&value.values, &value.island_value),
                         value.parameter.clone(),
                     )
                 },

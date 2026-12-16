@@ -5,6 +5,7 @@ use rydshift_ir::island::classification::refusals::{CannotCross, UnproxiedMethod
 use rydshift_ir::island::shim::values::{AWAITED, MAPPED, MODULE, POLLED, POLLED_OUTPUT, POLLS};
 
 use super::super::super::printed;
+use super::super::super::values::homes::values_of;
 use super::super::super::values::signature::object as reference_split;
 use super::super::Helper;
 use super::super::delegating::{Held, delegating};
@@ -60,14 +61,15 @@ impl<'tcx> Converting<'_, 'tcx> {
                     family,
                     bound,
                 } = pointers(self.resolver, pointer).map_err(|why| self.refused(ty, why))?;
+                let values = values_of(tcx, helper.home);
                 self.helpers.push((key.clone(), helper));
                 self.families.push(family);
                 let name = self.add(&bound, false);
                 let parameter = self.parameter(&name);
                 Ok(Crossed {
                     ty: Ty::new_tup(tcx, &[parameter, tcx.types.u64, tcx.types.u64]),
-                    made: format!("crate::{MODULE}::lent_{key}({value})"),
-                    taken: format!("crate::{MODULE}::pointer_{key}({value})"),
+                    made: format!("{values}::lent_{key}({value})"),
+                    taken: format!("{values}::pointer_{key}({value})"),
                 })
             }
             Form::Opaque(_) => Err(Unwritten::Refused(CannotCross::Async)),
@@ -111,16 +113,18 @@ impl<'tcx> Converting<'_, 'tcx> {
                 let made = if self.implements(ty, parameter, &clauses) {
                     value.to_owned()
                 } else {
-                    let (name, code) = delegating(self.resolver, self.def, object, Held::Boxed)
-                        .map_err(|why| self.refused(ty, why))?;
+                    let (name, code, home) =
+                        delegating(self.resolver, self.def, object, Held::Boxed)
+                            .map_err(|why| self.refused(ty, why))?;
                     self.helpers.push((
                         name.clone(),
                         Helper {
                             program: code,
+                            home,
                             ..Helper::default()
                         },
                     ));
-                    format!("crate::{MODULE}::{name}({value})")
+                    format!("{}::{name}({value})", values_of(tcx, home))
                 };
                 let name = self.add(&bound, false);
                 Ok(Crossed {

@@ -41,6 +41,7 @@ impl<'ir> SwiftCodegen<'ir> {
             if method.bounded {
                 let trait_item = self.context.index.trait_item(shape.symbol)?;
                 members.push(Declaration::Function(self.bounded_conformer_method(
+                    shape,
                     method,
                     trait_item,
                     &trait_name,

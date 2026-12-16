@@ -10,6 +10,8 @@ use super::super::manifest::Injection;
 /// features of the standard library it uses, which the crate is analysed with.
 #[derive(Clone, Default, Debug, PartialEq, Eq)]
 pub struct Families {
+    /// The code of each family written at the crate's root, empty for one written into the
+    /// module that names what it does (`homed_module`), which `adapters` writes.
     pub code: BTreeMap<String, String>,
     pub features: BTreeSet<String>,
     /// The functions that cross by an adapter, which the crate is analysed with too.
@@ -28,10 +30,14 @@ impl Families {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct IslandModule {
     pub source: String,
+    /// The module of island values of each module other than the root that some of their code
+    /// is written into, as it names what only that module can.
+    pub homed: Vec<Injection>,
     pub features: BTreeSet<String>,
 }
 
-/// The module the island values are written in, at the crate's root.
+/// The module the island values are written in, at the crate's root, and in each module whose
+/// code names what only that module can.
 pub const MODULE: &str = "__rydshift_island_values";
 
 /// The island function that drops what the island holds of an island value the program let go
@@ -91,17 +97,30 @@ pub fn table(name: &str) -> String {
     format!("{name}Table")
 }
 
-/// The island's table of the functions of a type, for the island value called `name`, as code
-/// anywhere in the crate names it.
-pub fn table_path(name: &str) -> String {
-    format!("crate::{MODULE}::{}", table(name))
+/// The module of island values written in the module at `module`, as code anywhere that module
+/// is seen names it: `crate` is the root.
+pub fn values_path(module: &str) -> String {
+    format!("{module}::{MODULE}")
+}
+
+/// The island's table of the functions of a type, for the island value called `name`, written
+/// in the module of island values at `values` (`values_path`), as code anywhere names it.
+pub fn table_path(values: &str, name: &str) -> String {
+    format!("{values}::{}", table(name))
+}
+
+/// The module of island values written into another module than the root, of `code`: one line,
+/// as what is written there moves no line of the module's file.
+pub fn homed_module(code: &str) -> String {
+    let code = code.replace('\n', " ");
+    format!("#[doc(hidden)] pub mod {MODULE} {{ {code} }}")
 }
 
 /// The module of island values the program's crate is analysed with, written at the end of its
 /// root: the release function, and the program's code of each family.
 pub fn program_module(families: &Families) -> String {
     let mut text = format!(
-        "\n#[doc(hidden)] pub mod {MODULE} {{ extern crate alloc as {ALLOC}; #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} #[doc(hidden)] pub fn {RENEW}(entry: u64) -> u64 {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} "
+        "\n#[doc(hidden)] pub mod {MODULE} {{ pub(crate) extern crate alloc as {ALLOC}; #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} #[doc(hidden)] pub fn {RENEW}(entry: u64) -> u64 {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} "
     );
     // Each item on a line of its own, as a diagnostic shows the whole line it points into.
     for family in families.code.values() {

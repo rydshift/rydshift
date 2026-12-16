@@ -5,7 +5,7 @@ use rydshift_ir::island::shim::values::{ALLOC, RENEW};
 
 use super::super::signature::Signature;
 use super::super::{Family, mention_name};
-use super::{Reference, ValueReceiver, lifetime_name, value_type};
+use super::{Reference, ValueReceiver, at_root, lifetime_name, value_type};
 
 /// A method of an island value's impl, and the island function it calls.
 pub(super) fn method(
@@ -129,7 +129,8 @@ pub(super) fn method(
             (
                 "(bool, u64)".to_owned(),
                 format!(
-                    "let (same, entry) = {call}; if same {{ {same} }} else {{ {ALLOC}::boxed::Box::leak({ALLOC}::boxed::Box::new({constructor})) }}"
+                    "let (same, entry) = {call}; if same {{ {same} }} else {{ {alloc}::boxed::Box::leak({alloc}::boxed::Box::new({constructor})) }}",
+                    alloc = at_root(ALLOC),
                 ),
             )
         }
@@ -138,8 +139,9 @@ pub(super) fn method(
     let is_copied = |node: usize| family.nodes.get(node).is_some_and(|node| node.copied);
     // What is changed of a copy is that copy's alone: it takes an entry of its own first.
     let mut renewed = String::new();
+    let renew = at_root(RENEW);
     if receiver == ValueReceiver::Mutable && is_copied(node) {
-        renewed.push_str(&format!("self.0 = {RENEW}(self.0); "));
+        renewed.push_str(&format!("self.0 = {renew}(self.0); "));
     }
     for (index, ty) in inputs.iter().enumerate() {
         let is_changed = ty.strip_prefix('&').is_some_and(|referred| {

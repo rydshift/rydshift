@@ -20,6 +20,8 @@ pub(in crate::resolve) struct OwnParameter<'tcx> {
     pub(in crate::resolve) parameter: String,
     /// The name of the island value's type.
     pub(in crate::resolve) written: String,
+    /// The module of island values it is written in (`homes.rs`).
+    pub(in crate::resolve) values: String,
     /// The slot types its family names, in order.
     pub(in crate::resolve) mentioned: Vec<Ty<'tcx>>,
     /// The other own type parameters its family names, in order.

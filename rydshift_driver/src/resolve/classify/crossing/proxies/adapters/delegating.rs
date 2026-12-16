@@ -10,6 +10,7 @@ use rustc_middle::ty::{self, AssocKind, Ty, TyCtxt};
 use rydshift_ir::island::classification::proxies::Arguments;
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 
+use super::super::values::homes::deeper;
 use super::super::values::signature::signature;
 use super::super::values::visible::Visible;
 use super::super::values::written::{declared, value_type};
@@ -81,27 +82,32 @@ fn passed(held: Held, receiver: Receiver) -> Option<String> {
 }
 
 /// The type that holds `object` as `held` says, a trait object a signature of `def` names, by its
-/// name, and its code, or why it has none.
+/// name, and its code and the module it is written in, or why it has none.
 pub(super) fn delegating<'tcx>(
     resolver: &Resolver<'tcx>,
     def: LocalDefId,
     object: Ty<'tcx>,
     held: Held,
-) -> Result<(String, String), UnproxiedMethod> {
+) -> Result<(String, String, Option<LocalDefId>), UnproxiedMethod> {
     let tcx = resolver.tcx;
     let unreadable = || UnproxiedMethod::Unreadable {
         what: printed(tcx.erase_and_anonymize_regions(object)),
     };
-    let visible = Visible::of(tcx);
+    let parameter = Ty::new_param(tcx, u32::MAX, rustc_span::Symbol::intern("__RydshiftHeld"));
+    let clauses = object_clauses(tcx, object, parameter);
+    let home: Vec<ty::Clause<'tcx>> = super::super::clauses(tcx, def.to_def_id()).collect();
+    let mut family = family(tcx, def.to_def_id(), parameter, &clauses, &home)?;
+    resolver.home(&mut family);
+    let home = deeper(tcx, family.home, resolver.home_of(object, []));
+    let visible = match home {
+        Some(module) => Visible::from_module(tcx, module),
+        None => Visible::of(tcx),
+    };
     if let Some(hidden) = visible.unnameable(tcx, object) {
         return Err(UnproxiedMethod::Unnameable {
             ty: path_named(tcx, hidden),
         });
     }
-    let parameter = Ty::new_param(tcx, u32::MAX, rustc_span::Symbol::intern("__RydshiftHeld"));
-    let clauses = object_clauses(tcx, object, parameter);
-    let home: Vec<ty::Clause<'tcx>> = super::super::clauses(tcx, def.to_def_id()).collect();
-    let mut family = family(tcx, def.to_def_id(), parameter, &clauses, &home)?;
     // A trait object says what each associated type is, but for those only a sized type has.
     if family.nodes.len() != 1 {
         return Err(unreadable());
@@ -202,7 +208,7 @@ pub(super) fn delegating<'tcx>(
             declared(&family, &names)
         ));
     }
-    Ok((name, visible.renamed(&text)))
+    Ok((name, visible.renamed(&text), home))
 }
 
 /// `value`, a type with its arguments, at `lifetime` after its own lifetimes.

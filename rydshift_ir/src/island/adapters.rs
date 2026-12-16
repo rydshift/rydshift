@@ -37,9 +37,13 @@ pub enum Adapter {
 }
 
 /// The adapters of a crate, each by a number of its function that every analysis of the crate
-/// gives it.
+/// gives it, and the code of island values written into a module of the crate other than its
+/// root, which names what only that module can.
 #[derive(Clone, Default, PartialEq, Eq, Debug)]
-pub struct Adapters(BTreeMap<u64, Adapter>);
+pub struct Adapters {
+    functions: BTreeMap<u64, Adapter>,
+    placed: Vec<SourceEdit>,
+}
 
 /// An edit of a file that is past the file's end, or within a character of it.
 #[derive(PartialEq, Eq, Debug)]
@@ -53,20 +57,27 @@ fn length(text: &str) -> u64 {
 
 impl Adapters {
     pub fn insert(&mut self, function: u64, adapter: Adapter) {
-        self.0.insert(function, adapter);
+        self.functions.insert(function, adapter);
     }
 
     pub fn get(&self, function: u64) -> Option<&Adapter> {
-        self.0.get(&function)
+        self.functions.get(&function)
     }
 
+    /// Whether no function crosses by an adapter.
     pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
+        self.functions.is_empty()
+    }
+
+    /// Has the crate analysed with `placed`, the code of island values written into modules
+    /// other than its root, in place of what it was.
+    pub fn place(&mut self, placed: Vec<SourceEdit>) {
+        self.placed = placed;
     }
 
     /// The functions the crate is analysed with an adapter of.
     pub fn written(&self) -> impl Iterator<Item = u64> {
-        self.0
+        self.functions
             .iter()
             .filter_map(|(function, adapter)| match adapter {
                 Adapter::Written(_) => Some(*function),
@@ -74,30 +85,26 @@ impl Adapters {
             })
     }
 
-    /// What each edit writes.
-    pub fn texts(&self) -> impl Iterator<Item = &str> {
-        self.0
+    /// Every edit, of every file.
+    fn all(&self) -> impl Iterator<Item = &SourceEdit> {
+        self.functions
             .values()
             .filter_map(|adapter| match adapter {
                 Adapter::Written(edits) => Some(edits),
                 Adapter::Refused(_) => None,
             })
             .flatten()
-            .map(|edit| edit.text.as_str())
+            .chain(&self.placed)
+    }
+
+    /// What each edit writes.
+    pub fn texts(&self) -> impl Iterator<Item = &str> {
+        self.all().map(|edit| edit.text.as_str())
     }
 
     /// The edits of `file`, in the order they are made.
     fn edits<'adapters>(&'adapters self, file: &Path) -> Vec<&'adapters SourceEdit> {
-        let mut edits: Vec<&SourceEdit> = self
-            .0
-            .values()
-            .filter_map(|adapter| match adapter {
-                Adapter::Written(edits) => Some(edits),
-                Adapter::Refused(_) => None,
-            })
-            .flatten()
-            .filter(|edit| edit.file == file)
-            .collect();
+        let mut edits: Vec<&SourceEdit> = self.all().filter(|edit| edit.file == file).collect();
         edits.sort_by_key(|edit| edit.place);
         edits
     }
@@ -215,6 +222,27 @@ mod tests {
         assert_eq!(original(12), 8);
         assert_eq!(original(16), 9);
         assert_eq!(adapters.original(Path::new("b.rs"), 12), 12);
+    }
+
+    #[test]
+    fn placed_code_is_written_with_the_edits_and_counted_by_their_offsets() {
+        let mut adapters = adapters();
+        adapters.place(vec![edit(Place::Byte(6), 0, "[]")]);
+        assert!(!adapters.is_empty());
+        assert_eq!(
+            adapters.applied(Path::new("a.rs"), "0123456789".to_owned()),
+            Ok("01PATTERN5[]678>><9\nmod more {}".to_owned())
+        );
+        assert_eq!(adapters.original(Path::new("a.rs"), 11), 6);
+        assert_eq!(adapters.original(Path::new("a.rs"), 12), 6);
+        assert_eq!(adapters.original(Path::new("a.rs"), 13), 7);
+        let mut only_placed = Adapters::default();
+        only_placed.place(vec![edit(Place::End, 0, "mod placed {}")]);
+        assert!(only_placed.is_empty());
+        assert_eq!(
+            only_placed.texts().collect::<Vec<_>>(),
+            vec!["mod placed {}"]
+        );
     }
 
     #[test]

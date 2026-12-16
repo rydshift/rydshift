@@ -4,12 +4,13 @@
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::print::PrintTraitRefExt;
 use rustc_middle::ty::{self, Ty};
-use rydshift_ir::island::shim::values::{MODULE, support_path, wire_path};
+use rydshift_ir::island::shim::values::{support_path, wire_path};
 use rydshift_ir::island::shim::{proxies_path, slot_types};
 
 use super::super::super::methods::{split_binder, split_tuple};
 use super::super::super::slots::slots;
 use super::super::super::{clauses, printed};
+use super::super::homes::exports_of;
 use super::super::written::{ValueFunction, ValueReceiver};
 use super::super::{MENTION_PREFIX, mention_name};
 use super::{VALUE, Writer};
@@ -89,7 +90,7 @@ pub(super) fn function_items<'tcx>(
         "rydshift: the island function of an island value's method has no symbol; this is a bug in rydshift".to_owned()
     })?;
     let proxies = proxies_path(
-        &format!("crate::{MODULE}"),
+        &exports_of(tcx, writer.family.home),
         &format!("island_{}", symbol.index),
     );
     let with_proxies =

@@ -2,10 +2,10 @@
 
 use rustc_hir::def::DefKind;
 use rustc_middle::ty::{Clause, GenericArg, Region, Ty};
-use rydshift_ir::island::classification::refusals::{CannotCross, UnproxiedMethod};
+use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::shim::values::{AWAITED, MAPPED, MODULE, POLLED, table_path};
 
-use super::super::super::printed;
+use super::super::super::values::homes::values_of;
 use super::super::super::values::{Family, family, is_values_module};
 use super::super::Helper;
 use super::super::delegating::{Held, delegating};
@@ -72,13 +72,14 @@ impl<'tcx> Converting<'_, 'tcx> {
                     family,
                     bound: _,
                 } = pointers(self.resolver, pointer).map_err(|why| self.refused(ty, why))?;
+                let values = values_of(tcx, helper.home);
                 self.helpers.push((key.clone(), helper));
                 let held = self.valued(&family, &[]);
                 self.families.push(family);
                 Ok(Crossed {
                     ty: Ty::new_tup(tcx, &[tcx.types.u64, tcx.types.u64, held]),
-                    made: format!("crate::{MODULE}::pointed_{key}({value})"),
-                    taken: format!("crate::{MODULE}::given_{key}({value})"),
+                    made: format!("{values}::pointed_{key}({value})"),
+                    taken: format!("{values}::given_{key}({value})"),
                 })
             }
         }
@@ -112,16 +113,17 @@ impl<'tcx> Converting<'_, 'tcx> {
                 Holder::Mutable => Held::Mutable,
                 Holder::Boxed => Held::Boxed,
             };
-            let (name, code) = delegating(self.resolver, self.def, object, held)
+            let (name, code, home) = delegating(self.resolver, self.def, object, held)
                 .map_err(|why| self.refused(ty, why))?;
             self.helpers.push((
                 name.clone(),
                 Helper {
                     island: code,
+                    home,
                     ..Helper::default()
                 },
             ));
-            format!("crate::{MODULE}::{name}({value})")
+            format!("{}::{name}({value})", values_of(tcx, home))
         };
         let boxed = format!("{STD}::boxed::Box::new({value})");
         // A reference of an object the island holds lasts as long as the program has it, which

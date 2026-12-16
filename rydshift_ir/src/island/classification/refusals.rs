@@ -142,6 +142,11 @@ pub enum UnproxiedMethod {
     Unnameable {
         ty: String,
     },
+    /// What its island values name is private to `module`, which nothing can be written into.
+    Unhomed {
+        module: String,
+        why: CannotCross,
+    },
     Async,
     /// It returns an `impl Trait`, whose type an impl leaves unnamed and no proxy states.
     Opaque,
@@ -179,6 +184,10 @@ impl fmt::Display for UnproxiedMethod {
                     "names `{ty}`, which no path from the crate's root reaches"
                 )
             }
+            UnproxiedMethod::Unhomed { module, why } => write!(
+                formatter,
+                "names what is private to `{module}`, where the island value's code would be written, but {why}"
+            ),
             UnproxiedMethod::Async => formatter.write_str("is `async`"),
             UnproxiedMethod::Opaque => formatter.write_str(
                 "returns an `impl Trait`, whose type an impl leaves unnamed and no proxy states",

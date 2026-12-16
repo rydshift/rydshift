@@ -121,6 +121,16 @@ method at the island values, which the resolver resolves as it resolves any, so 
 method gets the records of those types. The same code is written into the island's copy of the
 crate, where each island function's body calls the island's half.
 
+A family whose traits, what they are at, or their methods' signatures name what is private to a
+module is written into a module of island values at the end of that module instead: rustc refuses
+any item outside it whose header or bounds name what is private there, however it is reached. Of
+several such modules, each is around the generic function the family is of, so the deepest sees
+all of them; that module's code names what is in the root's module of island values, and what its
+siblings' modules hold, by their paths. Its island functions are exported from the end of the
+module around it, beside that module's own exports. What the program's analysis writes there is
+one line, so no line of the file moves; a module whose end is in no source of its own, as one a
+macro writes, refuses the method.
+
 **The registry.** The island keeps each value it hands the program as an island value in a table
 of the thread, by entry: a pointer to the value and the table of functions of its type, one per
 method of the island value's impls, each instantiated at the island's type and, for a method

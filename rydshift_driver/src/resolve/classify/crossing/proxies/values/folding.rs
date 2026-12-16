@@ -63,7 +63,7 @@ impl<'tcx> TypeFolder<TyCtxt<'tcx>> for Writing<'_, 'tcx> {
                     .saturating_sub(u32::try_from(self.family.nodes.len()).unwrap_or(u32::MAX))
                     .saturating_sub(u32::try_from(self.family.mentioned.len()).unwrap_or(u32::MAX))
                     .saturating_sub(1);
-                let written = sibling_type(self.family, index, place);
+                let written = sibling_type(self.tcx, self.family, index, place);
                 return Ty::new_param(self.tcx, at, Symbol::intern(&written));
             }
             // A slot's type is the family's parameter for it.

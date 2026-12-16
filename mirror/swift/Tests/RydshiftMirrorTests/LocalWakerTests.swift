@@ -24,8 +24,8 @@ private func object(_ identity: TypeId, _ value: UInt32) -> DynAny {
     let waker = Waker.noop
     let context = Context(fromWaker: waker)
     #expect(context.localWaker === waker)
-    let unit = object(unitIdentity, 0)
-    #expect(context.ext(unit: unit).holds(unitIdentity))
+    let unit = MutRef(holding: object(unitIdentity, 0))
+    #expect(context.ext(unit: unit).value.holds(unitIdentity))
 }
 
 @Test func aBuilderMakesAContextOfWhatEachMethodReplaced() {
@@ -33,16 +33,18 @@ private func object(_ identity: TypeId, _ value: UInt32) -> DynAny {
     let local = Waker({ @Sendable () -> Void in })
     let built = ContextBuilder(fromWaker: waker)
         .withLocalWaker(local)
-        .withExt(object(countIdentity, 3))
+        .withExt(MutRef(holding: object(countIdentity, 3)))
         .build()
     #expect(built.waker === waker)
     #expect(built.localWaker === local)
-    #expect(built.ext(unit: object(unitIdentity, 0)).downcastRef(countIdentity, UInt32.self) == 3)
+    #expect(
+        built.ext(unit: MutRef(holding: object(unitIdentity, 0))).value
+            .downcastRef(countIdentity, UInt32.self) == 3)
     let other = Waker({ @Sendable () -> Void in })
     let inner = ContextBuilder(of: built).withWaker(other).build()
     #expect(inner.waker === other)
     #expect(inner.localWaker === local)
-    #expect(inner.ext(unit: object(unitIdentity, 0)).holds(countIdentity))
+    #expect(inner.ext(unit: MutRef(holding: object(unitIdentity, 0))).value.holds(countIdentity))
 }
 
 @Test func aBuilderIsWrittenAsRustDerivesIt() throws {
@@ -53,6 +55,6 @@ private func object(_ identity: TypeId, _ value: UInt32) -> DynAny {
     #expect(
         try debugged(ContextBuilder(fromWaker: waker), ContextBuilder.Debug.self)
             == "ContextBuilder { waker: \(named), local_waker: \(local), ext: None(()), \(markers) }")
-    let withData = ContextBuilder(fromWaker: waker).withExt(object(countIdentity, 5))
+    let withData = ContextBuilder(fromWaker: waker).withExt(MutRef(holding: object(countIdentity, 5)))
     #expect(try debugged(withData, ContextBuilder.Debug.self).contains("ext: Some(Any { .. }),"))
 }

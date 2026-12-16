@@ -73,12 +73,6 @@ pub(super) fn pointers<'tcx>(
     let unreadable = || UnproxiedMethod::Unreadable {
         what: written.clone(),
     };
-    let visible = Visible::of(tcx);
-    if let Some(hidden) = visible.unnameable(tcx, pointer) {
-        return Err(UnproxiedMethod::Unnameable {
-            ty: path_named(tcx, hidden),
-        });
-    }
     let parameter = Ty::new_param(tcx, u32::MAX, Symbol::intern("__RydshiftFunction"));
     let mut clauses = callable(tcx, pointer, parameter).ok_or_else(unreadable)?;
     let bound = clauses_written(tcx, &clauses)
@@ -91,9 +85,18 @@ pub(super) fn pointers<'tcx>(
     let function_trait = tcx.lang_items().fn_trait().ok_or_else(unreadable)?;
     let mut family = family(tcx, function_trait, parameter, &clauses, &[])?;
     family.told_apart(&written);
-    let mut hasher = DefaultHasher::new();
-    written.hash(&mut hasher);
-    let key = format!("{:016x}", hasher.finish());
+    // What makes and takes pointers names the island value's type, so it is written where that is.
+    resolver.home(&mut family);
+    let visible = match family.home {
+        Some(module) => Visible::from_module(tcx, module),
+        None => Visible::of(tcx),
+    };
+    if let Some(hidden) = visible.unnameable(tcx, pointer) {
+        return Err(UnproxiedMethod::Unnameable {
+            ty: path_named(tcx, hidden),
+        });
+    }
+    let key = pointer_key(tcx, pointer);
     let (lifetimes, signature) =
         bound_lifetimes_named(tcx, pointer.fn_sig(tcx)).ok_or_else(unreadable)?;
     let function = Function {
@@ -107,6 +110,7 @@ pub(super) fn pointers<'tcx>(
     let helper = Helper {
         program: visible.renamed(&function.program(&key)),
         island: visible.renamed(&function.island(&key)),
+        home: family.home,
         ..Helper::default()
     };
     Ok(Pointers {

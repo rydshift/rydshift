@@ -64,6 +64,8 @@ pub(in crate::resolve) struct Adapting {
 pub(in crate::resolve) struct Helper {
     pub(in crate::resolve) program: String,
     pub(in crate::resolve) island: String,
+    /// The module its code is written in, where it is not the root (`values/homes.rs`).
+    pub(in crate::resolve) home: Option<LocalDefId>,
     /// The unstable features of the standard library it uses.
     pub(in crate::resolve) features: BTreeSet<String>,
 }

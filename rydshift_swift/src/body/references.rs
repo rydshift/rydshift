@@ -237,7 +237,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The parameter declared the `inout` place itself that `inner` names, through any copy of it.
-    fn inout_reference(&self, inner: &Expression, span: SpanId) -> Option<SwiftExpression> {
+    pub(super) fn inout_reference(&self, inner: &Expression, span: SpanId) -> Option<SwiftExpression> {
         if let ExpressionKind::Copy { operand, .. } = &inner.kind {
             return self.inout_reference(operand, span);
         }

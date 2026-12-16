@@ -59,6 +59,7 @@ pub(super) fn helper() -> (String, Helper) {
             program: source.clone(),
             island: source,
             features: ["waker_fn".to_owned()].into(),
+            home: None,
         },
     )
 }

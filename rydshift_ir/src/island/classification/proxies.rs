@@ -106,6 +106,8 @@ pub struct IslandValueParameter {
     pub parameter: String,
     /// The island value's type, which the driver writes into the crate.
     pub island_value: String,
+    /// The module of island values it is written in, as code anywhere names it (`values_path`).
+    pub values: String,
     /// Each slot's type its family names, in the family's order.
     pub mentioned: Vec<MentionedSlot>,
     /// Each other of the method's own type parameters its family names, as the method declares

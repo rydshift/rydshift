@@ -7,11 +7,16 @@ use std::collections::BTreeMap;
 
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeFoldable, TypeVisitableExt};
+use rydshift_ir::island::classification::homes::Place;
+use rydshift_ir::island::manifest::Injection;
 use rydshift_ir::island::shim::values::{
-    IslandModule, MODULE, RELEASE, RENEW, support_path, table, wire_path,
+    IslandModule, MODULE, RELEASE, RENEW, homed_module, support_path, table, wire_path,
 };
 
-use super::super::printed;
+use super::super::{path_named, printed};
+use super::homes::values_of;
+use super::visible::Visible;
+use crate::resolve::classify::home::place::module_end;
 use super::super::slots::lifetime_name;
 use super::written::ValueReceiver;
 use super::{Associated, Family, mention_name};
@@ -243,11 +248,14 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
     }
     let defs = functions(tcx);
     let wire = wire_path();
-    let mut text = format!(
+    let mut root = format!(
         "#[doc(hidden)] pub mod {MODULE} {{ #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ {wire}::island_values::release(entry) }} #[doc(hidden)] pub fn {RENEW}(entry: u64) -> u64 {{ {wire}::island_values::renew(entry) }}\n"
     );
+    // What names what is private to a module is written into a module of island values there.
+    let mut homed: BTreeMap<String, (LocalDefId, String)> = BTreeMap::new();
     let mut counter = 0_usize;
     for helper in values.adapting.helpers.values() {
+        let text = written_in(tcx, &mut root, &mut homed, helper.home);
         text.push_str(&helper.island);
         text.push('\n');
     }
@@ -418,13 +426,47 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
             text.push('\n');
         }
     }
-    text.push('}');
+    root.push('}');
     let source = match &values.visible {
-        Some(visible) => visible.renamed(&text),
-        None => text,
+        Some(visible) => visible.renamed(&root),
+        None => root,
     };
+    let homes: Vec<LocalDefId> = homed.values().map(|(home, _)| *home).collect();
+    let mut injections = Vec::new();
+    for (home, text) in homed.into_values() {
+        let renamed = match values.visible_in(Some(home)) {
+            Some(visible) => visible.renamed(&text),
+            None => Visible::from_module(tcx, home).renamed(&text),
+        };
+        // The module sees the root's island values and those of each module around it, which
+        // its siblings' code is written in.
+        let seen: String = std::iter::once(None)
+            .chain(
+                homes
+                    .iter()
+                    .filter(|other| **other != home && tcx.is_descendant_of(home.to_def_id(), other.to_def_id()))
+                    .map(|other| Some(*other)),
+            )
+            .map(|other| format!("use {}::*; ", values_of(tcx, other)))
+            .collect();
+        match module_end(tcx, home) {
+            Ok(Place { file, position }) => injections.push(Injection {
+                file,
+                position,
+                source: homed_module(&format!("{seen}{renamed}")),
+            }),
+            Err(why) => resolver.error_island(
+                tcx.def_span(home),
+                format!(
+                    "rydshift: the island values of `{}` cannot be written there, as {why}; this is a bug in rydshift",
+                    path_named(tcx, home.to_def_id())
+                ),
+            ),
+        }
+    }
     Some(IslandModule {
         source,
+        homed: injections,
         features: values.kept_features(),
     })
 }

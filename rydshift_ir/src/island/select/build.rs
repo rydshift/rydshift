@@ -238,6 +238,7 @@ pub(super) fn build<'selection>(
             position: Position::IslandValuesModule,
             source: module.source.clone(),
         });
+        injections.extend(module.homed.iter().cloned());
     }
     // Whatever is set aside is compiled into the island, so one item with threads is enough
     // for every thread of it to share its memory.

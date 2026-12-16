@@ -35,6 +35,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_signatures` | held | held | not held | not held |
 | `fail::island_statics` | held | n/a | n/a | n/a |
 | `fail::island_target_cfg` | held | n/a | n/a | n/a |
+| `fail::island_unhomed` | held | held | not held | not held |
 | `fail::island_unproxied` | held | held | not held | not held |
 | `fail::link_opaque_fields` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |

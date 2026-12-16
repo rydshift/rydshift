@@ -319,7 +319,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let function = if method.bounded {
                 let trait_item = self.context.index.trait_item(shape.symbol)?;
                 let bounded =
-                    self.bounded_object_requirement(method, trait_item, &trait_name, span)?;
+                    self.bounded_object_requirement(shape, method, trait_item, &trait_name, span)?;
                 self.crossed_bounded(&met, bounded, declared)?
             } else {
                 self.crossed_method(&met, declared)?

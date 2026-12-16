@@ -21,6 +21,8 @@ use super::values::{OwnParameter, key_of};
 pub(super) struct IslandNode<'tcx> {
     ty: Ty<'tcx>,
     name: String,
+    /// The module of island values its family is written in.
+    values: String,
     /// The number of lifetimes its family is generic over.
     lifetimes: usize,
 }
@@ -34,11 +36,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let registry = self.resolver.island_values.borrow();
         island_values
             .iter()
-            .filter_map(|value| registry.families.get(&value.written))
-            .flat_map(|family| {
+            .filter_map(|value| Some((registry.families.get(&value.written)?, &value.values)))
+            .flat_map(|(family, values)| {
                 family.nodes.iter().map(|node| IslandNode {
                     ty: node.ty,
                     name: node.name.clone(),
+                    values: values.clone(),
                     lifetimes: family.lifetimes.len(),
                 })
             })
@@ -75,7 +78,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 format!("<{}>", vec!["'_"; node.lifetimes].join(", "))
             };
             return Ok(Kept::IslandValue {
-                table: format!("{}{lifetimes}", table_path(&node.name)),
+                table: format!("{}{lifetimes}", table_path(&node.values, &node.name)),
                 ty: slots.written(tcx, ty),
             });
         }

@@ -4,9 +4,11 @@
 //! `size_of_val` lays it.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, Ty, TyKind, Unnormalized};
+use rustc_middle::ty::{GenericArgsRef, Ty, TyCtxt, TyKind, TypingEnv, Unnormalized};
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, StdField};
+use rydshift_ir::layout::measure::{TailPrefix, TailStep, UnsizedMeasure, UnsizedTail};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::layout::LayoutFunction;
@@ -43,6 +45,7 @@ impl Measured {
             | LayoutFunction::Size
             | LayoutFunction::Align
             | LayoutFunction::Enclosing
+            | LayoutFunction::FromSizeAlign
             | LayoutFunction::TypeName
             | LayoutFunction::TypeNameOfVal => None,
         }

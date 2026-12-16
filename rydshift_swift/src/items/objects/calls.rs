@@ -307,7 +307,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The object of the supertrait `steps` reach from `object`'s trait, of `base`, a trait
     /// object of it: each holds its supertraits'.
-    pub(super) fn supertrait_object(
+    pub(crate) fn supertrait_object(
         &mut self,
         base: SwiftExpression,
         object: &TraitObject,

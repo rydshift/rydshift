@@ -24,6 +24,7 @@ use super::{
 mod associated;
 mod folding;
 mod found;
+pub(in crate::resolve) mod homes;
 pub(in crate::resolve) mod island;
 mod mentions;
 mod named;
@@ -83,23 +84,35 @@ pub(in crate::resolve) struct Family<'tcx> {
     /// Whether the program may hold a value of the parameter past the call that hands it one, as
     /// its bounds have it outlive something.
     pub(super) outlasts: bool,
+    /// The module its code is written in, where it is not the root (`homes.rs`), which a
+    /// classification gives it as it keeps it.
+    pub(in crate::resolve) home: Option<LocalDefId>,
 }
 
 /// What the name of every island value starts with, before the hash of its key.
 pub(super) const VALUE_PREFIX: &str = "__RydshiftIslandValue";
 
-/// Whether `module` is the module of island values the driver writes at the crate's root.
+/// Whether `module` is a module of island values the driver writes: at the crate's root, or in
+/// the module whose private items its code names (`homes.rs`).
 pub(in crate::resolve) fn is_values_module(tcx: TyCtxt<'_>, module: LocalDefId) -> bool {
     is_values_module_of_any(tcx, module.to_def_id())
 }
 
-/// Whether `module`, of this crate or of one it links, is its crate's module of island values.
+/// Whether `module`, of this crate or of one it links, is one of its crate's modules of island
+/// values.
 pub(in crate::resolve) fn is_values_module_of_any(tcx: TyCtxt<'_>, module: DefId) -> bool {
     tcx.def_kind(module) == DefKind::Mod
-        && tcx.opt_parent(module).is_some_and(DefId::is_crate_root)
         && tcx
             .opt_item_name(module)
             .is_some_and(|name| name.as_str() == MODULE)
+}
+
+/// Whether `module` is a module of island values written in another module than the root.
+pub(in crate::resolve) fn is_homed_values_module(tcx: TyCtxt<'_>, module: LocalDefId) -> bool {
+    is_values_module(tcx, module)
+        && tcx
+            .opt_local_parent(module)
+            .is_some_and(|parent| parent != rustc_hir::def_id::CRATE_DEF_ID)
 }
 
 /// The name of the island value `key` names.
@@ -198,6 +211,7 @@ pub(super) fn family_within<'tcx>(
             matches!(clause.kind().skip_binder(), ClauseKind::TypeOutlives(bound)
                 if rooted(bound.0, parameter))
         }),
+        home: None,
     };
     let mut keys = vec![key_of(tcx, parameter)];
     let mut at = 0;

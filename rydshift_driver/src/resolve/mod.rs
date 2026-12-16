@@ -494,6 +494,6 @@ impl Resolver<'_> {
 
     /// What the crate is analysed again with.
     pub fn analysed_next(&self, exported: &BTreeSet<SymbolId>) -> Families {
-        self.island_values.borrow().analysed_next(exported)
+        self.island_values.borrow().analysed_next(self, exported)
     }
 }

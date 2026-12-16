@@ -14,3 +14,4 @@ export {
 } from "../ref-record.ts";
 export { bufRead, bufReadAlone, fmtWrite, ioRead, ioWrite, seek } from "../../io/places.ts";
 export { future, pinnedFuture } from "../../future/places.ts";
+export { borrowedHasher } from "../../hash/forwarding.ts";

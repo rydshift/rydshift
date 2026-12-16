@@ -179,7 +179,7 @@ fn retype_throws(throws: &mut Option<Throws>, retype: Retype<'_>) {
     }
 }
 
-fn retype_function(function: &mut Function, retype: Retype<'_>) {
+pub(crate) fn retype_function(function: &mut Function, retype: Retype<'_>) {
     retype_generics(&mut function.generics, retype);
     retype_params(&mut function.params, retype);
     retype_throws(&mut function.throws, retype);

@@ -10,11 +10,12 @@ use rustc_middle::ty::{self, AssocKind, Ty, TyCtxt};
 use rustc_span::Symbol;
 use rydshift_ir::island::classification::refusals::{Unproxied, UnproxiedMethod};
 use rydshift_ir::island::shim::PROXY_FEATURES;
-use rydshift_ir::island::shim::values::RELEASE;
+use rydshift_ir::island::shim::values::{RELEASE, values_path};
 
 use super::super::{
     idle, impl_lifetimes_named, names_unstable, opaque_return, path_named, printed,
 };
+use super::homes::values_of;
 use super::signature::signature;
 use super::visible::Visible;
 use super::{Associated, Family, VALUE_PREFIX, mention_name};
@@ -87,9 +88,21 @@ pub(in super::super) fn value_type(family: &Family<'_>, node: usize) -> String {
     format!("{name}{}", declared(family, &[]))
 }
 
+/// `name`, an item of the module of island values at the crate's root, as code in any module of
+/// island values names it.
+pub(super) fn at_root(name: &str) -> String {
+    format!("{}::{name}", values_path("crate"))
+}
+
 /// The island value at `place` of the sibling at `index` of the family, as a type is written in
-/// its code: at the family's names for the sibling's lifetimes and slot types.
-pub(super) fn sibling_type(family: &Family<'_>, index: usize, place: usize) -> String {
+/// its code: at the family's names for the sibling's lifetimes and slot types, through the module
+/// the sibling's code is written in.
+pub(super) fn sibling_type(
+    tcx: TyCtxt<'_>,
+    family: &Family<'_>,
+    index: usize,
+    place: usize,
+) -> String {
     let Some(sibling) = family.siblings.get(index) else {
         return String::new();
     };
@@ -218,8 +231,9 @@ pub(super) fn program<'tcx>(
                 )
             } else {
                 format!(
-                    "impl{} crate::__rydshift_extern_core::ops::Drop for {value} {{ fn drop(&mut self) {{ {RELEASE}(self.0) }} }}",
-                    declared(family, &[])
+                    "impl{} crate::__rydshift_extern_core::ops::Drop for {value} {{ fn drop(&mut self) {{ {release}(self.0) }} }}",
+                    declared(family, &[]),
+                    release = at_root(RELEASE),
                 )
             },
         ));
