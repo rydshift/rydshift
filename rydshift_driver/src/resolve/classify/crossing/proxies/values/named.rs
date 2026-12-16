@@ -221,3 +221,50 @@ impl<'tcx> Family<'tcx> {
         Ok(own)
     }
 }
+
+/// The visibility what names `types` is written at: that of the least visible type of the crate's
+/// among them, which an impl of a more visible type may not name. A type is named only where it is
+/// visible, so each restriction holds the module that names it, and the narrowest is within the
+/// others.
+pub(in super::super) fn written_visibility<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    types: impl Iterator<Item = Ty<'tcx>>,
+) -> String {
+    visibility_within(tcx, narrowest_module(tcx, types))
+}
+
+/// The module the least visible type or trait of the crate's that `types` name is visible in, or
+/// none where each is public.
+pub(in super::super) fn narrowest_module<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    types: impl Iterator<Item = Ty<'tcx>>,
+) -> Option<DefId> {
+    types
+        .flat_map(|ty| ty.walk().filter_map(|part| part.as_type()))
+        .filter_map(|part| match part.kind() {
+            ty::Adt(adt, _) => Some(adt.did()),
+            ty::Dynamic(predicates, _) => predicates.principal_def_id(),
+            _ => None,
+        })
+        .filter(|named| named.is_local())
+        .filter_map(|named| match tcx.visibility(named) {
+            Visibility::Public => None,
+            Visibility::Restricted(module) => Some(module.to_def_id()),
+        })
+        .reduce(|narrowest, module| {
+            if tcx.is_descendant_of(module, narrowest) {
+                module
+            } else {
+                narrowest
+            }
+        })
+}
+
+/// The visibility of what is visible within the module `narrowest`, or everywhere.
+pub(in super::super) fn visibility_within(tcx: TyCtxt<'_>, narrowest: Option<DefId>) -> String {
+    match narrowest {
+        None => "pub".to_owned(),
+        Some(module) if module.is_crate_root() => "pub(crate)".to_owned(),
+        Some(module) => format!("pub(in {})", path_named(tcx, module)),
+    }
+}
