@@ -459,6 +459,7 @@ fn main() -> io::Result<()> {
             slices::slice_extend_from_slice_clone,
         ),
         ("sliceFillCloneFrom", slices::slice_fill_clone_from),
+        ("sliceCloneIntoElement", slices::slice_clone_into_element),
         (
             "sliceJoinSeparatorClone",
             slices::slice_join_separator_clone,

@@ -46,6 +46,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `fixtures::try_reserve` | held | held | not held | not held |
 | `fixtures::vec_extract_if` | held | held | not held | not held |
 | `fixtures::vec_slices` | held | held | not held | not held |
+| `testground::collections_extracted` | held | held | not held | not held |
 | `testground::collections_tour` | held | held | not held | not held |
 | `testground::hash_tables` | held | held | not held | not held |
 | `testground::hashing` | held | held | not held | not held |
@@ -69,4 +70,5 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `testground::trees` | held | held | not held | not held |
 | `testground::tries` | held | held | not held | not held |
 | `testground::vector_capacities` | held | held | not held | not held |
+| `testground::vectors_extracted` | held | held | not held | not held |
 | `testground::windows_arrays` | held | held | not held | not held |

@@ -7,6 +7,7 @@ Expressions, operators, constants, modules, enums and the values they make. What
 | `fixtures::assignment_operations` | held | held | not held | not held |
 | `fixtures::assignment_order` | held | held | not held | not held |
 | `fixtures::cloned_conversions` | held | held | not held | not held |
+| `fixtures::cloned_into` | held | held | not held | not held |
 | `fixtures::comparison_order` | held | held | not held | not held |
 | `fixtures::comparison_semantics` | held | held | not held | not held |
 | `fixtures::const_arguments` | held | held | not held | not held |
@@ -61,6 +62,7 @@ Expressions, operators, constants, modules, enums and the values they make. What
 | `testground::basics` | held | held | not held | not held |
 | `testground::broadcast_dimensions` | held | held | not held | not held |
 | `testground::clones` | held | held | not held | not held |
+| `testground::clones_into` | held | held | not held | not held |
 | `testground::comparisons` | held | held | not held | not held |
 | `testground::consumed` | held | held | not held | not held |
 | `testground::copies` | held | held | not held | not held |

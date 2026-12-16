@@ -149,10 +149,21 @@ fn non_zero_sites() -> io::Result<()> {
     site("fnOnceCallOnce", 8, 1, || called_by_fn_once(tracked_value))?;
     // A borrow of a tracked closure reports the line of the borrow's impl that forwards the call.
     site("fnRefCall", 8, 1, || called_by_fn(&tracked_closure()))?;
-    site("fnRefCallMut", 8, 1, || called_by_fn_mut(&tracked_closure()))?;
-    site("fnRefCallOnce", 8, 1, || called_by_fn_once(&tracked_closure()))?;
-    site("fnMutRefCallMut", 8, 1, || called_by_fn_mut(&mut tracked_closure()))?;
-    site("fnMutRefCallOnce", 8, 1, || called_by_fn_once(&mut tracked_closure()))?;
+    site(
+        "fnRefCallMut",
+        8,
+        1,
+        || called_by_fn_mut(&tracked_closure()),
+    )?;
+    site("fnRefCallOnce", 8, 1, || {
+        called_by_fn_once(&tracked_closure())
+    })?;
+    site("fnMutRefCallMut", 8, 1, || {
+        called_by_fn_mut(&mut tracked_closure())
+    })?;
+    site("fnMutRefCallOnce", 8, 1, || {
+        called_by_fn_once(&mut tracked_closure())
+    })?;
     // `AssertUnwindSafe`'s `FnOnce` calls what it holds on a line of its own.
     site("assertUnwindSafeCallOnce", 8, 1, || {
         called_by_fn_once(std::panic::AssertUnwindSafe(tracked_closure()));
@@ -295,6 +306,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "nonZeroNegI16Overflow", "nonZeroNegI32Overflow", "nonZeroNegI64Overflow",
         "nonZeroNegI128Overflow", "nonZeroNegIsizeOverflow", "floatClampF32", "floatClampF64",
         "closureCloneCapture", "boolClamp", "futurePinPoll", "tryIntoTryFrom", "tryFromInto", "fnCall", "fnMutCallMut", "fnOnceCallOnce",
+        "fnRefCall", "fnRefCallMut", "fnRefCallOnce", "fnMutRefCallMut", "fnMutRefCallOnce",
+        "assertUnwindSafeCallOnce",
         "pinMapUnchecked", "pinMapUncheckedMut",
         "iteratorMaxByKeyCompare", "iteratorMinByKeyCompare", "integerFromStrRadixI8",
         "integerFromStrRadixI16", "integerFromStrRadixI32", "integerFromStrRadixI64",
@@ -305,7 +318,9 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "lazyLockPoisoned", "lazyCellForceCalled", "lazyCellForceMutCalled", "lazyLockForceCalled",
         "lazyLockForceMutCalled", "onceWaitPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
         "cursorCloneFromInner",
-        "cursorEqInner", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
+        "cursorEqInner", "toOwnedCloneIntoValue", "cloneFromClone",
+        "optionCloneFromValue", "resultCloneFromOk", "resultCloneFromErr", "reverseCloneFromValue",
+        "boxCloneFromValue", "boxSliceCloneFromElement", "arrayCloneFromElement", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
         "envRemoveVar", "commandStdinInto", "commandStdoutInto", "commandStderrInto", "fileFromRawFd", "descriptorFromRawFd",
         "procMacroBridge", "procMacroPunctNew", "procMacroLiteralF32Unsuffixed",
         "procMacroLiteralF32Suffixed", "procMacroLiteralF64Unsuffixed",

@@ -40,5 +40,6 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `testground_dependent::reached` | held | held | not held | not held |
 | `testground_dependent::reexports_beside` | held | held | not held | not held |
 | `testground_dependent::relays_beside` | held | held | not held | not held |
+| `testground_islands_released::cells_lent_beside` | held | held | not held | not held |
 | `testground_islands_released::published` | held | held | not held | not held |
 | `testground_islands_released::released_beside` | held | held | not held | not held |

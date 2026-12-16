@@ -497,6 +497,7 @@ pub mod capacity_requests;
 pub mod clone_drops;
 pub mod clone_panics;
 pub mod cloned_conversions;
+pub mod cloned_into;
 pub mod closure_containers;
 pub mod collect_fallible;
 pub mod collect_shunted;

@@ -22,8 +22,8 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_config_crate` | held | held | not held | not held |
 | `fail::island_config_no_opt_in` | held | held | not held | not held |
 | `fail::island_config_paths` | held | held | not held | not held |
+| `fail::island_dropped_uncopied` | held | held | not held | not held |
 | `fail::island_errors` | held | held | not held | not held |
-| `fail::island_handles` | held | held | not held | not held |
 | `fail::island_helpers` | held | held | not held | not held |
 | `fail::island_host_import` | held | n/a | n/a | n/a |
 | `fail::island_native_asm` | held | n/a | n/a | n/a |
@@ -57,7 +57,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::text_addresses` | held | n/a | n/a | n/a |
 | `fail::threads` | held | n/a | n/a | n/a |
 | `fail::track_caller_closure_function_pointer` | held | held | not held | not held |
-| `fail::tracked_library_calls` | held | held | not held | not held |
 | `fail::relayed_elsewhere` | held | held | not held | not held |
 | `fail::trait_object_limits` | held | held | not held | not held |
 | `fail::translate_attributes` | held | n/a | n/a | n/a |
@@ -65,6 +64,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::translation_config_paths` | held | n/a | n/a | n/a |
 | `fail::transmute` | held | n/a | n/a | n/a |
 | `fail::type_error` | held | held | not held | not held |
+| `fail::typescript_root_directory` | held | n/a | n/a | n/a |
 | `fail::typescript_threads` | held | n/a | n/a | n/a |
 | `fail::union` | held | n/a | n/a | n/a |
 | `fail::workers` | held | n/a | n/a | n/a |

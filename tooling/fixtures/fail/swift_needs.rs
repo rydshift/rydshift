@@ -4,11 +4,11 @@
 
 use std::simd::u32x4;
 
-pub fn first(values: &[u32]) -> u32 {
-    let start = values.as_ptr();
+pub fn first(values: &[u32]) -> u16 {
+    let start = values.as_ptr() as *const u16;
     //~^ ERROR rydshift: the Swift back end cannot translate this Rust (memory accesses through raw pointers)
     //~^^ HELP set `islands = true` in rydshift.toml, or pass `--islands`
-    // SAFETY: the slice is not empty where this is called.
+    // SAFETY: the slice is not empty where this is called, and a `u32`'s bytes hold two `u16`s.
     unsafe { *start }
 }
 

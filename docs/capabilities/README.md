@@ -41,10 +41,10 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Async](async.md) | 22 of 22 | 22 of 22 | 0 of 22 | 0 of 22 |
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
 | [Closures and function values](closures.md) | 40 of 40 | 40 of 40 | 0 of 40 | 0 of 40 |
-| [Collections and slices](collections.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
-| [Crates, dependencies and layouts](crates.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
+| [Collections and slices](collections.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
+| [Crates, dependencies and layouts](crates.md) | 39 of 39 | 39 of 39 | 0 of 39 | 0 of 39 |
 | [Drops and ownership](drops.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
-| [Expressions, items and values](language.md) | 76 of 76 | 76 of 76 | 0 of 76 | 0 of 76 |
+| [Expressions, items and values](language.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Files, processes, I/O and the environment](system.md) | 33 of 33 | 33 of 33 | 0 of 33 | 0 of 33 |
 | [Formatting](formatting.md) | 28 of 28 | 28 of 28 | 0 of 28 | 0 of 28 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
@@ -54,7 +54,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
-| [Rejections](rejections.md) | 46 of 46 | 38 of 38 | 0 of 21 | 0 of 21 |
+| [Rejections](rejections.md) | 47 of 47 | 38 of 38 | 0 of 21 | 0 of 21 |
 | [Text](text.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |

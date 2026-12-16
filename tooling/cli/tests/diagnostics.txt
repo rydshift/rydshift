@@ -187,6 +187,7 @@ internal: rydshift: an index generic code is handed, without its `SliceIndex`
 internal: rydshift: an index of a type generic code is handed, without its `SliceIndex` record
 internal: rydshift: an instance of an island function was chosen that the crate does not make; this is a bug in rydshift
 internal: rydshift: an island function chosen for its proxies has none, as {reason}
+internal: rydshift: an instance of an island function chosen for its proxies has none; this is a bug in rydshift
 internal: rydshift: offset_of without a field
 internal: rydshift: offset_of without a variant
 internal: rydshift: a wrapper of an integer without the integer it holds
@@ -238,6 +239,8 @@ internal: rydshift: Clone value is not generated
 internal: rydshift: a waker of an `Arc` without its `Wake`
 internal: rydshift: a `Wake` method call bypassed witness dispatch
 internal: rydshift: Context::waker without a context
+internal: rydshift: ContextBuilder::from without a context
+internal: rydshift: a context's method without a context
 internal: rydshift: Default without its selected impl
 internal: rydshift: From conversion without an argument
 internal: rydshift: From parameter has no proof
@@ -548,6 +551,7 @@ internal: rydshift: mutable borrow of an unbound local
 internal: rydshift: mutable dereference without a value
 internal: rydshift: no implementation satisfies `{selected}`
 internal: rydshift: no layout of `{ty}` to hand on
+internal: rydshift: no layout of `{element}` to hand on
 internal: rydshift: non-Ordering constructor used as Ordering
 internal: rydshift: non-ordering comparison used as PartialOrd
 internal: rydshift: non-range item used as a range comparison
