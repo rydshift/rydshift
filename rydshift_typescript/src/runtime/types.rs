@@ -187,6 +187,8 @@ runtime_names! {
         Cow => "CowType",
         Atomic => "AtomicType",
         AtomicOrdering => "AtomicOrderingType",
+        ProxySlot => "ProxySlotType",
+        ObjectShares => "ObjectSharesType",
         RangeBounds => "RangeBounds",
         RangeBoundsRecord => "RangeBoundsRecord",
         SliceIndexRecord => "SliceIndexRecord",

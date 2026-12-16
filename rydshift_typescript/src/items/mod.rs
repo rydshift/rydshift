@@ -254,9 +254,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let outer = self.island_signature.replace(true);
                 let binding = match &island.reached {
                     Reached::Whole(export) => self.island_binding(function, island, export),
-                    Reached::Proxies { export, proxied } => {
-                        self.proxied_binding(function, parent, island, (export, proxied))
+                    Reached::Proxies { body, proxied, .. }
+                        if self.makes_object_holder(function) =>
+                    {
+                        self.object_holder_binding(function, parent, island, (body, proxied))
                     }
+                    Reached::Proxies {
+                        export,
+                        body,
+                        proxied,
+                    } => self.proxied_binding(function, parent, island, (export, body, proxied)),
                     Reached::Instances(instances) => {
                         self.instances_binding(function, parent, island, instances)
                     }

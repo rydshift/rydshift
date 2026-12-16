@@ -256,6 +256,22 @@ pub fn lend_mut<Kind: Table, Value: ?Sized>(value: &mut Value, table: Kind) -> L
     ))
 }
 
+/// Shows the program `value`, a shared allocation's, which it holds until it lets go of the entry.
+///
+/// # Safety
+///
+/// The value lives at least until the entry is released: `objects.rs` releases it before the
+/// allocation frees it.
+pub unsafe fn show<Kind: Table, Value: ?Sized>(value: &Value, table: Kind) -> u64 {
+    let address = std::ptr::from_ref(value).cast_mut();
+    enter(table, address, Held::Shown, free_lent::<Kind, Value>, (None, None))
+}
+
+/// Whether the table still holds `entry`.
+pub fn holds(entry: u64) -> bool {
+    VALUES.with_borrow(|values| values.entries.contains_key(&entry))
+}
+
 /// Gives `value` to the program, which holds it until it drops it or gives it back.
 pub fn give<Kind: Table, Value>(value: Value, table: Kind) -> u64 {
     let address = Box::into_raw(Box::new(value));
@@ -263,7 +279,8 @@ pub fn give<Kind: Table, Value>(value: Value, table: Kind) -> u64 {
         Copies::None => (Held::Owned, None),
         Copies::ForCall | Copies::ForRun => (Held::Copied, Some(copy_of::<Kind, Value>)),
     };
-    enter(table, address, held, free_owned::<Kind, Value>, copy)
+    let housing = Some(Housing::of::<Kind, Value>());
+    enter(table, address, held, free_owned::<Kind, Value>, (copy, housing))
 }
 
 /// The address of what the table holds at `entry`, where it holds a value of type `Value` held

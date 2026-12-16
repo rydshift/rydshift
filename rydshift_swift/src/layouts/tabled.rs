@@ -3,7 +3,7 @@
 
 use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::layout::ComposedIdentity;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::Wanted;
 use super::composer::part_name;
@@ -11,7 +11,7 @@ use super::kinds::{IdentityMember, LayoutMembers, layout_enum, part_generics};
 use crate::SwiftCodegen;
 use crate::paths;
 use crate::runtime::{LayoutName, Runtime};
-use crate::swift::{Declaration, Expression, Type};
+use crate::swift::{Declaration, Expression, Literal, Type};
 use crate::witnesses::names::type_id_value;
 
 /// The name of the module's enum of the layout it looks up at `index`.

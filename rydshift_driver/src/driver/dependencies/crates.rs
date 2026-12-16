@@ -109,6 +109,7 @@ pub(super) fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, S
         island: IslandHome::None,
         island_payloads: Vec::new(),
         island_proofs: Vec::new(),
+        island_objects: Vec::new(),
         kind: CrateKind::Library,
         decisions,
         program,

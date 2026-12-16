@@ -305,6 +305,7 @@ impl<'tcx> Selected<'tcx> {
         } else {
             resolution.krate.island_payloads.clear();
             resolution.krate.island_proofs.clear();
+            resolution.krate.island_objects.clear();
         }
         Resolved {
             tcx,

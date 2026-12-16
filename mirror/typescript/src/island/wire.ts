@@ -17,6 +17,11 @@ import type { Slice } from "../vec/indexing.ts";
  */
 export interface Wire<T, Input = T> extends Encoder<Input>, Parted {
   decode(reader: Reader): T;
+  /**
+   * Lets go of what the program handed the island of the value of the shared allocation `link`
+   * names, as the allocation's last strong reference is let go of.
+   */
+  letGo?(link: bigint): undefined;
 }
 
 

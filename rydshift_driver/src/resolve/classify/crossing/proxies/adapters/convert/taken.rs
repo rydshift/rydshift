@@ -51,6 +51,7 @@ impl<'tcx> Converting<'_, 'tcx> {
                 })
             }
             Form::Object { holder, object } => self.object_taken(ty, holder, object, value),
+            Form::SharedObject(object) => self.shared_object(ty, object, value),
             Form::Future { holder, future } => self.future_taken(ty, holder, future, value),
             Form::Pointer(pointer) => {
                 let Pointers {

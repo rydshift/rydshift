@@ -60,6 +60,7 @@ impl StdIterator {
             | Self::Utf8Chunks
             | Self::ChunkBy
             | Self::ChunkByMut
+            | Self::Extracting(_)
             | Self::OnceWith
             | Self::RepeatWith
             | Self::PathComponents
@@ -116,6 +117,7 @@ impl StdIterator {
             | Self::SlicePiecesMut
             | Self::ChunkBy
             | Self::ChunkByMut
+            | Self::Extracting(_)
             // A hash set's set operation: its elements, and what builds the hasher it finds by.
             | Self::HashSetDifference
             | Self::HashSetIntersection
@@ -230,6 +232,7 @@ impl StdIterator {
             | Self::Utf8Chunks
             | Self::CStrBytes
             | Self::ChunkByMut
+            | Self::Extracting(_)
             | Self::PathComponents
             | Self::PathIter
             | Self::PathAncestors

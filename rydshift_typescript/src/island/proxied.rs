@@ -108,7 +108,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let Some(span) = self.symbol_span(function.symbol) else {
             return self.unplaced_binding();
         };
-        self.start_body(&proxied.body);
+        self.start_body(body);
         let unresolved = self.enter_generics(
             function,
             parent,

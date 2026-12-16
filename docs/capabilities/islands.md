@@ -7,6 +7,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::bin::island_binary` | held | held | not held | not held |
 | `fixtures_islands::bin::island_binary_exit` | held | held | not held | not held |
 | `fixtures_islands::bin::island_binary_panic` | held | held | not held | not held |
+| `fixtures_islands::island_adapted` | held | held | not held | not held |
 | `fixtures_islands::island_addresses` | held | held | not held | not held |
 | `fixtures_islands::island_borrowing_records` | held | held | not held | not held |
 | `fixtures_islands::island_borrows` | held | held | not held | not held |
@@ -40,6 +41,8 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_helpers` | held | held | not held | not held |
 | `fixtures_islands::island_hosted` | held | held | not held | not held |
 | `fixtures_islands::island_impl_handles` | held | held | not held | not held |
+| `fixtures_islands::island_in_bodies` | held | held | not held | not held |
+| `fixtures_islands::island_kept_proxies` | held | held | not held | not held |
 | `fixtures_islands::island_kept_references` | held | held | not held | not held |
 | `fixtures_islands::island_layouts` | held | held | not held | not held |
 | `fixtures_islands::island_lent_beside` | held | held | not held | not held |
@@ -58,6 +61,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_output` | held | held | not held | not held |
 | `fixtures_islands::island_panics` | held | held | not held | not held |
 | `fixtures_islands::island_paths` | held | held | not held | not held |
+| `fixtures_islands::island_placed` | held | held | not held | not held |
 | `fixtures_islands::island_places` | held | held | not held | not held |
 | `fixtures_islands::island_pointer_sized` | held | held | not held | not held |
 | `fixtures_islands::island_processes` | held | held | not held | not held |
@@ -70,11 +74,14 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_sealed_records` | held | held | not held | not held |
 | `fixtures_islands::island_sequences` | held | held | not held | not held |
 | `fixtures_islands::island_shared` | held | held | not held | not held |
+| `fixtures_islands::island_shared_objects` | held | held | not held | not held |
+| `fixtures_islands::island_shared_receivers` | held | held | not held | not held |
 | `fixtures_islands::island_slices` | held | held | not held | not held |
 | `fixtures_islands::island_sockets` | held | held | not held | not held |
-| `fixtures_islands::island_system` | held | held | not held | not held |
 | `fixtures_islands::island_statics` | held | held | not held | not held |
 | `fixtures_islands::island_structs` | held | held | not held | not held |
+| `fixtures_islands::island_sync_cells` | held | held | not held | not held |
+| `fixtures_islands::island_system` | held | held | not held | not held |
 | `fixtures_islands::island_taken_handles` | held | held | not held | not held |
 | `fixtures_islands::island_text` | held | held | not held | not held |
 | `fixtures_islands::island_thread_locals` | held | held | not held | not held |

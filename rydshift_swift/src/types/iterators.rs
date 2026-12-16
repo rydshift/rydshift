@@ -208,6 +208,7 @@ fn precise_iterator_class(kind: StdIterator, arguments: &[Type]) -> Option<Itera
         | StdIterator::CStrBytes
         | StdIterator::ChunkBy
         | StdIterator::ChunkByMut
+        | StdIterator::Extracting(_)
         | StdIterator::OnceWith
         | StdIterator::RepeatWith => None,
     }

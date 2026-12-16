@@ -69,6 +69,9 @@ pub(super) enum Form<'tcx> {
         holder: FutureHolder,
         future: Ty<'tcx>,
     },
+    /// A trait object in an allocation both sides share, an `Rc`'s or an `Arc`'s, or a weak
+    /// reference to one, which crosses as itself (`objects.rs`).
+    SharedObject(Ty<'tcx>),
     /// An `impl Trait` given back that is no future.
     Opaque(Ty<'tcx>),
     /// A function pointer.
@@ -291,6 +294,15 @@ fn form_within<'tcx>(
                     holder: FutureHolder::Boxed,
                     future: first,
                 });
+            }
+            if matches!(
+                std_type_of(tcx, ty),
+                Some(StdType::Rc | StdType::Weak)
+            ) && is_object(tcx, first)
+                && !is_error(tcx, first)
+                && !is_future_object(tcx, first)
+            {
+                return Some(Form::SharedObject(first));
             }
             if adt.is_box() && is_object(tcx, first) {
                 return (!is_error(tcx, first)).then_some(Form::Object {

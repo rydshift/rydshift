@@ -227,6 +227,8 @@ pub(crate) enum Codec {
     FromUtf8Error,
     /// A reference to an error trait object the island gives back, of its entries.
     ErrorObject,
+    /// A trait object in an allocation the program shares with the island.
+    Object,
     /// `Rc` or `Arc`, an allocation the program shares with the island, of its entries and the
     /// codec of its value.
     Shared,
@@ -321,6 +323,7 @@ impl Codec {
             Codec::IoError => "ioError",
             Codec::FromUtf8Error => "fromUtf8Error",
             Codec::ErrorObject => "errorObject",
+            Codec::Object => "object",
             Codec::Shared => "shared",
             Codec::Weak => "weak",
             Codec::Cell => "cell",
@@ -393,6 +396,10 @@ pub(crate) enum IslandType {
     ProxyCall,
     /// The program's implementation of one method a proxy forwards.
     ProxyMethod,
+    /// The holder of the values of one slot of a generic export.
+    ProxySlot,
+    /// Buffers of vectored io the island lends the program to read into.
+    LentIoSlices,
 }
 
 impl IslandType {
@@ -418,6 +425,8 @@ impl IslandType {
             IslandType::Writer => "IslandWriter",
             IslandType::ProxyCall => "ProxyCall",
             IslandType::ProxyMethod => "ProxyMethod",
+            IslandType::ProxySlot => "ProxySlot",
+            IslandType::LentIoSlices => "LentIoSlices",
         }
     }
 }

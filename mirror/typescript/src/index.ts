@@ -292,6 +292,8 @@ export {
 export type { MutexType, MutexGuardType, OnceStateType, OnceType, PoisonErrorType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, TryLockErrorType } from "./sync/index.ts";
 export { Atomic, AtomicOrdering } from "./sync/atomic/index.ts";
 export type { AtomicType, AtomicOrderingType } from "./sync/atomic/index.ts";
+export type { ProxySlot as ProxySlotType } from "./island/proxy-slots.ts";
+export type { ObjectShares as ObjectSharesType } from "./island/objects.ts";
 export { AccessError, LocalKey, Thread } from "./thread/index.ts";
 export type { AccessErrorType, LocalKeyType } from "./thread/index.ts";
 

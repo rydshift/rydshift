@@ -10,7 +10,7 @@ use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;

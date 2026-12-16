@@ -11,7 +11,8 @@ use crate::backend::Items;
 use crate::call::CallItem;
 use crate::held::HeldItems;
 use crate::host::web::workers::{ClosureInstances, ValueInstances};
-use crate::item::{Item, Trait};
+use crate::island::home::SharedObject;
+use crate::item::{Code, Item, Trait};
 use crate::references::bounds::generics_symbols;
 use crate::references::calls::call_symbols;
 use crate::references::shapes::type_symbols;
@@ -151,12 +152,27 @@ pub fn reach_units(item: &Item) -> Vec<ReachUnit> {
 }
 
 /// The units of `modules`, which a crate that links theirs reads in place of their bodies, as
-/// `held` kept them of the bodies written out.
-pub fn units(modules: &[Module], held: &HeldItems) -> Vec<ReachUnit> {
+/// `held` kept them of the bodies written out. An island function's codecs make the trait objects
+/// whose allocations cross, `objects`, by their functions.
+pub fn units(modules: &[Module], held: &HeldItems, objects: &[SharedObject]) -> Vec<ReachUnit> {
     modules
         .iter()
         .flat_map(|module| &module.items)
-        .flat_map(|item| held.units_of(item))
+        .flat_map(|item| {
+            let mut units = held.units_of(item);
+            if let Item::Function(function) = item
+                && matches!(function.code, Code::Island(_))
+            {
+                for unit in &mut units {
+                    unit.uses.extend(
+                        objects
+                            .iter()
+                            .flat_map(|object| [object.shares, object.registers, object.holds]),
+                    );
+                }
+            }
+            units
+        })
         .collect()
 }
 

@@ -170,6 +170,10 @@ pub enum IslandMember {
     /// text that is not UTF-8, that cross to an island.
     IslandIoError,
     IslandErrorObject,
+    /// The codec of a trait object in an allocation the program shares with an island, and what
+    /// the program's function of the trait object makes it of.
+    IslandObject,
+    ObjectShares,
     IslandFromUtf8Error,
     /// The codecs of an `Rc` or an `Arc` the program shares with an island, of a weak reference
     /// to what either holds and of a cell both reach, and the codec of what a shared reference

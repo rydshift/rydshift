@@ -90,7 +90,11 @@ impl Resolved<'_> {
             plain_values: &self.krate.plain_values,
             closure_instances: &self.krate.closure_instances,
             value_instances: &self.krate.value_instances,
-            units: rydshift_ir::reach::units(&self.krate.modules, &self.krate.held),
+            units: rydshift_ir::reach::units(
+                &self.krate.modules,
+                &self.krate.held,
+                &self.krate.island_objects,
+            ),
             capacity: self.krate.capacity,
             digests: rydshift_ir::host::swift::isolation::digests(&self.krate),
             bound: rydshift_ir::host::swift::isolation::bound_types(&self.krate)

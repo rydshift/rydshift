@@ -37,3 +37,4 @@ export {
 	PartialEqLinkedList as PartialEq,
 	PartialOrdLinkedList as PartialOrd,
 } from "../records.ts";
+export { extractIf, extractIfValue } from "../extract-if.ts";

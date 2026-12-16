@@ -24,7 +24,7 @@ import type { HashDrain } from "./hash-map/drain.ts";
 import type { MapHalf } from "./map-half.ts";
 
 /** `(key, value)`, as a tuple writes itself. */
-function pairOf<K, V>(key: Debug<K>, value: Debug<V>): Debug<readonly [K, V]> {
+export function pairOf<K, V>(key: Debug<K>, value: Debug<V>): Debug<readonly [K, V]> {
 	return {
 		fmt: ([held, paired], formatter) =>
 			finishDebugTuple(fieldDebugTuple(fieldDebugTuple(debugTuple(formatter, ""), held, key), paired, value)),

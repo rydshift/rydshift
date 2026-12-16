@@ -82,6 +82,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::Iterated(
             StdIterator::SlicePiecesMut
             | StdIterator::ChunkByMut
+            | StdIterator::Extracting(_)
             | StdIterator::Draining(_)
             | StdIterator::HashDrain
             | StdIterator::ReadDir

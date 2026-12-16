@@ -57,18 +57,22 @@ final class IslandLink: @unchecked Sendable {
     let id: UInt64
     /// Reads the value over the program's copy, which the allocation of the link holds.
     private let adopt: (inout IslandReader) -> Void
+    /// What the value's codec lets go of as the last strong reference is let go of.
+    private let letGo: ((UInt64) -> Void)?
     private let state: Synchronization.Mutex<IslandShareState>
     /// Whether the program asked whether the allocation is one it lent from another crate's island.
     let checked = Synchronization.Atomic<Swift.Bool>(false)
 
     init(
         entries: IslandEntries, id: UInt64, held: Swift.Bool,
-        adopt: @escaping (inout IslandReader) -> Void
+        adopt: @escaping (inout IslandReader) -> Void,
+        letGo: ((UInt64) -> Void)?
     ) {
         self.entries = entries
         key = entries.key.description
         self.id = id
         self.adopt = adopt
+        self.letGo = letGo
         state = Synchronization.Mutex(IslandShareState(held: held, hasParts: false))
     }
 
@@ -96,6 +100,7 @@ final class IslandLink: @unchecked Sendable {
             (reader: inout IslandReader) in
             let last = reader.tag(of: "whether a reference was the last")
             if last && returns { adopt(&reader) }
+            if last && change == .releaseStrong { letGo?(id) }
             return last
         }
     }
@@ -212,7 +217,8 @@ final class IslandLink: @unchecked Sendable {
         if let link = counts.shared { return (link.of(entries), nil) }
         let key = entries.key.description
         let made = IslandLink(
-            entries: entries, id: IslandLinks.next(key), held: true, adopt: adopting(allocation, value))
+            entries: entries, id: IslandLinks.next(key), held: true, adopt: adopting(allocation, value),
+            letGo: value.letGo)
         let held = made.state.withLock { (_: inout IslandShareState) -> IslandShareCounts? in
             let isFirst = counts.link.withLock { (link: inout IslandLink?) -> Swift.Bool in
                 guard link == nil else { return false }
@@ -317,7 +323,7 @@ extension IslandCodecs {
                 adopt: { (reader: inout IslandReader) in
                     let read = value.decode(&reader)
                     (reached.allocation as? RcAllocation<Element>)?.value = read
-                })
+                }, letGo: value.letGo)
             let made = RcAllocation<Element>(unread: RcCounts(linked: link, strong: 0))
             reached.allocation = made
             return typed(IslandLinks.named(key, id, reached))

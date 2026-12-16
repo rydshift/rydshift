@@ -10,6 +10,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `fixtures::btree_order` | held | held | not held | not held |
 | `fixtures::build_hasher_associated` | held | held | not held | not held |
 | `fixtures::capacity_requests` | held | held | not held | not held |
+| `fixtures::collections_extract_if` | held | held | not held | not held |
 | `fixtures::collection_hashes` | held | held | not held | not held |
 | `fixtures::collection_keys` | held | held | not held | not held |
 | `fixtures::collection_option_values` | held | held | not held | not held |

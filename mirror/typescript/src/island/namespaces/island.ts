@@ -16,6 +16,7 @@ export {
   proxyShared,
   proxyTypes,
 } from "../proxies.ts";
+export { islandObject, objectShares } from "../objects.ts";
 export {
   closureMade,
   dynObject,

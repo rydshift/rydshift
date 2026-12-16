@@ -78,3 +78,4 @@ export {
 } from "../records.ts";
 export { WIDE, NEON, GENERIC, GENERIC_NARROW } from "../raw/group.ts";
 export { extend, extendReserve } from "../extend.ts";
+export { extractIf, extractIfValue } from "../extract-if.ts";

@@ -11,6 +11,7 @@ use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::Why;
 
 use super::lending::Behind;
+use super::proxies::adapters::objects::shares_object;
 use super::{Crosser, Refused, Walked, is_global_allocator};
 
 impl<'tcx> Crosser<'_, 'tcx> {
@@ -44,6 +45,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     self.kept_codec(held, *adt, walked)
                 }
                 _ => Err(Refused::of(ty, Some(Why::Held))),
+            };
+        }
+        // A trait object crosses as the program's entry or the island's, which the crate is
+        // analysed with the proxy and the island value of.
+        if matches!(held.kind(), TyKind::Dynamic(..)) {
+            return if shares_object(tcx, held) {
+                Ok(())
+            } else {
+                Err(Refused::of(ty, None))
             };
         }
         // Each side reads the value as the other first shares it, so it crosses both ways,

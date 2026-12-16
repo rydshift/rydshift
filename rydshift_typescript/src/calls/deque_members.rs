@@ -10,6 +10,7 @@ pub(super) fn deque_object_member(operation: CollectionOperation) -> Option<&'st
         CollectionOperation::FrontMut => "front",
         CollectionOperation::BackMut => "back",
         CollectionOperation::RetainMut => "retain",
+        CollectionOperation::ExtractIf => "extractIfValue",
         CollectionOperation::RangeMut => "range",
         CollectionOperation::PopFrontIf => "popFrontIfHeld",
         CollectionOperation::PopBackIf => "popBackIfHeld",

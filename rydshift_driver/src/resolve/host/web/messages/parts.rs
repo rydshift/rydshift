@@ -201,6 +201,7 @@ pub(super) fn parts(standard: StdType) -> Parts {
             )
             | StdIterator::SlicePiecesMut
             | StdIterator::ChunkByMut
+            | StdIterator::Extracting(_)
             | StdIterator::Draining(
                 Drainer::Vec | Drainer::String | Drainer::VecDeque | Drainer::BinaryHeap,
             )

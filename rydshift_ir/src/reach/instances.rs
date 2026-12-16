@@ -27,6 +27,7 @@ impl Generated<'_> {
                     return Some(UnitIndex::of(Cow::Owned(units(
                         &krate.modules,
                         &krate.held,
+                        &krate.island_objects,
                     ))));
                 }
                 krate

@@ -13,7 +13,7 @@ use oxc_span::SPAN;
 use rydshift_ir::adt::Representation;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{Ty, Type};
+use rydshift_ir::types::{ObjectBinding, Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;

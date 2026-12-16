@@ -179,6 +179,8 @@ pub struct Crate {
     /// How the keys and elements of the collections that cross to the crate's island hash and
     /// compare, and what builds its maps' hashers, where each does.
     pub island_proofs: Vec<call::Proof>,
+    /// Each trait object whose `Rc`s and `Arc`s cross to the crate's island.
+    pub island_objects: Vec<island::home::SharedObject>,
     pub kind: CrateKind,
     /// What its items are translated with, of what a scope narrower than the build decides.
     pub decisions: Decisions,

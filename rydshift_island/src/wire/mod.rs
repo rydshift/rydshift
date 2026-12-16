@@ -48,6 +48,7 @@ pub mod lent_out;
 pub mod lent_parts;
 pub mod located;
 pub mod messages;
+pub mod objects;
 #[cfg(rydshift_tables)]
 pub mod ordered;
 pub mod ordering;

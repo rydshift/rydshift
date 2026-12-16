@@ -65,7 +65,7 @@ pub(crate) fn decoded(codec: Expression, reader: &str) -> Expression {
 
 impl SwiftCodegen<'_> {
     /// Reports that a value of `what` crosses to an island where it has no codec.
-    fn uncrossed<T>(&self, span: SpanId, what: &str) -> Option<T> {
+    pub(crate) fn uncrossed<T>(&self, span: SpanId, what: &str) -> Option<T> {
         self.error(
             span,
             format!("rydshift: {what} was selected to cross to an island, and has no codec"),
@@ -120,6 +120,8 @@ impl SwiftCodegen<'_> {
                 self.import_island()?;
                 Some(codecs(Codec::ErrorObject).call(vec![self.island_entries()]))
             }
+            // A trait object in an allocation shared with the island is an object of either side.
+            Type::TraitObject(_) => self.shared_object_codec(ty, span),
             // A slice of values that stay in the island is lent where they are, however it is
             // borrowed.
             Type::Reference { pointee, .. } if self.kept_elements(pointee) => {
@@ -289,7 +291,6 @@ impl SwiftCodegen<'_> {
                 ..
             }
             | Type::Function { .. }
-            | Type::TraitObject(_)
             | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
             Type::Std(standard, arguments) => self
                 .collection_codec(*standard, arguments, span)

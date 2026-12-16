@@ -83,6 +83,7 @@ impl StdIterator {
             | Self::CStrBytes
             | Self::ChunkBy
             | Self::ChunkByMut
+            | Self::Extracting(_)
             | Self::OnceWith
             | Self::RepeatWith
             | Self::PathComponents

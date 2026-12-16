@@ -9,7 +9,7 @@ use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::capacity::CapacityReads;
 use rydshift_ir::decisions::Decisions;
 use rydshift_ir::host::web::workers::ClosureInstances;
-use rydshift_ir::island::home::IslandHome;
+use rydshift_ir::island::home::{IslandHome, SharedObject};
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
 use rydshift_ir::reach::instances::retain_generated_instances;
@@ -18,6 +18,10 @@ use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
 
 use super::body::proofs::bounds::termination;
+use super::classify::crossing::proxies::adapters::objects::{
+    HOLDS_PREFIX, SHARES_PREFIX, registered_key,
+};
+use super::classify::crossing::proxies::values::is_values_module;
 use super::declared::module_path;
 use super::deferred::Errors;
 use super::layouts::add_entry;
@@ -120,6 +124,7 @@ pub fn resolve_crate<'tcx>(
     let linked_value_instances = resolver.linked_value_instances();
     let island_payloads = resolver.island_payloads(payloads);
     let island_proofs = resolver.island_proofs.take().proofs;
+    let island_objects = shared_objects(&resolver);
     let settled = resolver.settle_layouts();
     resolver.refuse_late_closures(&closure_instances, &linked_closure_instances);
     let identities = resolver.settle_identities();
@@ -180,6 +185,7 @@ pub fn resolve_crate<'tcx>(
         island: IslandHome::None,
         island_payloads,
         island_proofs,
+        island_objects,
         kind,
         decisions,
         program,
@@ -224,4 +230,42 @@ pub fn resolve_crate<'tcx>(
         krate,
         spans,
     }
+}
+
+/// Each trait object whose allocations cross to the crate's island (`adapters/objects.rs`), in
+/// the order of their keys.
+fn shared_objects(resolver: &Resolver<'_>) -> Vec<SharedObject> {
+    let tcx = resolver.tcx;
+    let mut shares: BTreeMap<String, SymbolId> = BTreeMap::new();
+    let mut registers: BTreeMap<String, SymbolId> = BTreeMap::new();
+    let mut holds: BTreeMap<String, SymbolId> = BTreeMap::new();
+    for def in tcx.hir_crate_items(()).definitions() {
+        let in_values = tcx
+            .opt_local_parent(def)
+            .is_some_and(|parent| is_values_module(tcx, parent));
+        if !in_values || tcx.def_kind(def) != rustc_hir::def::DefKind::Fn {
+            continue;
+        }
+        let name = tcx.item_name(def.to_def_id()).to_string();
+        let Some(symbol) = resolver.symbol_of(def.to_def_id()) else {
+            continue;
+        };
+        if let Some(key) = name.strip_prefix(SHARES_PREFIX) {
+            shares.insert(key.to_owned(), symbol);
+        } else if let Some(key) = registered_key(&name) {
+            registers.insert(key.to_owned(), symbol);
+        } else if let Some(key) = name.strip_prefix(HOLDS_PREFIX) {
+            holds.insert(key.to_owned(), symbol);
+        }
+    }
+    shares
+        .into_iter()
+        .filter_map(|(key, shares)| {
+            Some(SharedObject {
+                shares,
+                registers: *registers.get(&key)?,
+                holds: *holds.get(&key)?,
+            })
+        })
+        .collect()
 }

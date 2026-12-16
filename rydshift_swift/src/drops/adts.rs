@@ -432,8 +432,8 @@ impl SwiftCodegen<'_> {
         Some(Witnesses {
             generics,
             requirements,
-            body: Some(statements),
-        }))
+            params,
+        })
     }
 
     /// The `_drop` of a type whose values stay in an island: the island drops the value whose

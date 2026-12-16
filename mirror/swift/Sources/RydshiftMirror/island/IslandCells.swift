@@ -8,6 +8,8 @@
 // A `RefCell` lent while the program borrows it lends what it holds as it is, its cells by numbers
 // of their own, until the last of those borrows is over: the value is the island's cell's then.
 
+import Synchronization
+
 /// What the program asks of a cell, as the island's support numbers it.
 enum IslandCellAct: UInt8 {
     case get = 0

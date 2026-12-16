@@ -35,6 +35,7 @@ mod delegating;
 mod edits;
 pub(in crate::resolve) mod functions;
 mod halves;
+pub(in crate::resolve) mod objects;
 mod polls;
 mod runtime;
 mod shapes;
@@ -54,6 +55,8 @@ pub(in crate::resolve) struct Adapting {
     /// The families the adapters make island values of, which the program is analysed with
     /// whatever it calls.
     pub(in crate::resolve) families: BTreeSet<String>,
+    /// The trait objects whose allocations cross, by their keys (`objects.rs`).
+    pub(in crate::resolve) objects: BTreeMap<String, objects::SharedObject>,
 }
 
 /// Code of the module of island values an adapter stands on.

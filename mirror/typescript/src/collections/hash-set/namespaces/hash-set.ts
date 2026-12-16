@@ -13,6 +13,7 @@ export {
 	iter,
 	intoIter,
 	drain,
+	extractIf,
 	retain,
 	extend,
 	union,

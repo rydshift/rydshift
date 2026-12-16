@@ -53,7 +53,7 @@ export function elements<T>(list: LinkedList<T>): T[] {
 	return Array.from(list);
 }
 
-function place<T>(node: ListNode<T>): Ref<T> {
+export function place<T>(node: ListNode<T>): Ref<T> {
 	return ref(() => node.element, (value: T) => {
 		node.element = value;
 	});

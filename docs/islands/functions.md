@@ -129,6 +129,22 @@ allocations in the value are parts of the island's copy from then on (`hasParts`
 with the last strong reference, where the program let go of it, or where the program is to change
 the value, which parts the allocation from the island first (`sever`).
 
+An `Rc<dyn Trait>` or an `Arc<dyn Trait>` of a `'static` trait object is one allocation too, whose
+value is an object of either side's (`wire/objects.rs`, `island/objects.ts`,
+`IslandObjects.swift`). For each such trait object the driver writes two functions into the
+crate's values module (`adapters/objects.rs`): an island function generic over the object,
+which the program generates as the maker of a holder of its objects, and whose proxy is what the
+island holds them as; and a function of the program's that makes the object of the island value
+the program holds an object of the island's as. Both sides hold the allocation at the trait
+object, so a link is read at one type. The program writes its object as an entry of the holder,
+for as long as the island holds the allocation; the island reads it into an allocation of its
+proxy, which it marks as one of the program's. The island writes an allocation it marked as the
+proxy's entry, and any other as an entry of an island value that does not own the object
+(`Held::Shown`), whose stand-in the program holds. The side that made the object drops it: the
+island lets go of a proxy without dropping the program's object, which the program drops with the
+allocation, and lets go of the entry it showed of an object of its own once the allocation is
+freed. An object that borrows for a lifetime of its own does not cross this way yet.
+
 A `Cell` or a `RefCell` crosses by value as what it holds and how it is borrowed. Lent, or in a
 shared allocation, it is one cell whose value is in the island, under a number (`wire/cells.rs`,
 `island/cells.ts`, `IslandCells.swift`): the program's own cell asks the island for each read,

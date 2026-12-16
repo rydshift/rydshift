@@ -122,6 +122,7 @@ class IslandLink<T> implements Link<T> {
 		return this.asked("shared_hold", [change, returns ? 1 : 0], (reader) => {
 			const last = readU8(reader) === 1;
 			if (last && returns) allocation.value = this.value.decode(reader);
+			if (last && change === RELEASE_STRONG) this.value.letGo?.(this.id);
 			return last;
 		});
 	}

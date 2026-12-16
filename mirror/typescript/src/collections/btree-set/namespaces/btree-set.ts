@@ -13,6 +13,7 @@ export {
 	dropOrder,
 	iter,
 	drain,
+	extractIf,
 	retain,
 	extend,
 	range,

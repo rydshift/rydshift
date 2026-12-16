@@ -76,3 +76,4 @@ export {
 	DefaultBTreeMap as Default,
 } from "../records.ts";
 export { from } from "../building.ts";
+export { extractIf, extractIfValue } from "../extract-if.ts";

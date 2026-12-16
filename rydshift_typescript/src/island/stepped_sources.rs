@@ -461,6 +461,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // What borrows mutably, drains or holds an operating system's handle is no message's.
             StdIterator::SlicePiecesMut
             | StdIterator::ChunkByMut
+            | StdIterator::Extracting(_)
             | StdIterator::Draining(_)
             | StdIterator::HashDrain
             | StdIterator::ReadDir

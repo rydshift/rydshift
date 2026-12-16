@@ -4,8 +4,9 @@
 //! program's implementation of each method a proxy forwards (`docs/whitepaper/generic-islands.md`,
 //! `IslandProxies.swift`).
 
-use rydshift_ir::island::home::{Island, Proxied, SlotCopy};
-use rydshift_ir::item::Function;
+use rydshift_ir::body::Body;
+use rydshift_ir::island::home::{Island, IslandExport, Proxied, SlotCopy};
+use rydshift_ir::item::{Function, Lending};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -33,7 +34,7 @@ fn inout(name: Expression) -> Expression {
 pub(in crate::island) struct CallProxies<'p> {
     proxied: &'p Proxied,
     proxies: String,
-    holders: Vec<String>,
+    pub(super) holders: Vec<String>,
 }
 
 impl CallProxies<'_> {
@@ -139,7 +140,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (place, rust_name) = self.bound_name(function)?;
         self.import_island()?;
         let (mut signature, mut lowering) =
-            self.member_signature(function, member, rust_name, place, &proxied.body)?;
+            self.member_signature(function, member, rust_name, place, body)?;
         let (mut params, arguments) =
             self.binding_params(function, island, &mut lowering, place)?;
         self.trailing_params(function, member, &mut signature, &mut params);

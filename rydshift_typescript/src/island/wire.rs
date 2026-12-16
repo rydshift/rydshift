@@ -3,6 +3,7 @@
 //! tuple, a struct or an enum the codec written out in place over the codecs of its parts.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
+use oxc_span::SPAN;
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{ConstArgument, Proof, TraitId};
 use rydshift_ir::island::home::Scalar;
@@ -15,6 +16,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::island_codecs::{CodecMethod, codec};
+use super::super::runtime::types::RuntimeType;
 
 pub(crate) mod records;
 
@@ -231,6 +233,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.island_member(IslandMember::IslandErrorObject),
                     [self.island_instance()],
                 )
+            }
+            // A trait object in an allocation shared with the island is an object of either side.
+            Type::TraitObject(_) if matches!(crossing, Crossing::Island) => {
+                self.shared_object_wire(ty, span)
             }
             // A trait object crosses as the key of the place it was made at, then its value.
             Type::TraitObject(_) if matches!(crossing, Crossing::Message(_)) => self.js.call_typed(

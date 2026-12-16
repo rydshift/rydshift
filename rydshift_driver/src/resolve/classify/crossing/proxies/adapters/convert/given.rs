@@ -52,6 +52,7 @@ impl<'tcx> Converting<'_, 'tcx> {
                 })
             }
             Form::Object { holder, object } => self.object_given(ty, holder, object, value),
+            Form::SharedObject(object) => self.shared_object(ty, object, value),
             Form::Opaque(opaque) => {
                 let parameter = self.next_given();
                 let mut clauses = opaque_clauses(tcx, opaque, parameter);
@@ -83,7 +84,7 @@ impl<'tcx> Converting<'_, 'tcx> {
         }
     }
 
-    fn next_given(&mut self) -> Ty<'tcx> {
+    pub(in super::super) fn next_given(&mut self) -> Ty<'tcx> {
         let name = format!("__RydshiftGiven{}", self.given);
         self.given = self.given.saturating_add(1);
         self.parameter(&name)
@@ -212,7 +213,7 @@ impl<'tcx> Converting<'_, 'tcx> {
 
     /// The island value of `clauses`, what is known of `parameter`, which `ty` crosses as and
     /// which may hold what `lifetimes` borrow.
-    fn island_value(
+    pub(in super::super) fn island_value(
         &mut self,
         ty: Ty<'tcx>,
         parameter: Ty<'tcx>,
@@ -238,7 +239,8 @@ impl<'tcx> Converting<'_, 'tcx> {
             .collect();
         let value = IslandValue {
             ty: self.valued(&family, &arguments),
-            table: table_path(family.root()),
+            table: table_path(&values_of(tcx, family.home), family.root()),
+            family: family.root().to_owned(),
         };
         self.families.push(family);
         Ok(value)
@@ -273,12 +275,18 @@ impl<'tcx> Converting<'_, 'tcx> {
 }
 
 /// The island value a value of the island's is given as.
-struct IslandValue<'tcx> {
-    ty: Ty<'tcx>,
+pub(in super::super) struct IslandValue<'tcx> {
+    pub(in super::super) ty: Ty<'tcx>,
     table: String,
+    family: String,
 }
 
 impl IslandValue<'_> {
+    /// The name of its family.
+    pub(in super::super) fn family(&self) -> &str {
+        &self.family
+    }
+
     /// `value`, of the island's, given to the program.
     fn given(&self, value: &str) -> String {
         format!("{}::given({value})", self.table)

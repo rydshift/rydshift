@@ -73,6 +73,8 @@ pub(super) struct Converting<'resolver, 'tcx> {
     pub(super) added: Vec<Added>,
     pub(super) helpers: Vec<(String, Helper)>,
     pub(super) families: Vec<Family<'tcx>>,
+    /// The trait objects whose allocations cross, by their keys.
+    pub(super) objects: Vec<(String, super::objects::SharedObject)>,
     /// Whether an island value an adapter gives has no type in the crate yet.
     pub(super) later: bool,
     given: usize,
@@ -91,13 +93,14 @@ impl<'resolver, 'tcx> Converting<'resolver, 'tcx> {
             added: Vec::new(),
             helpers: Vec::new(),
             families: Vec::new(),
+            objects: Vec::new(),
             later: false,
             given: 0,
             declared,
         }
     }
 
-    fn tcx(&self) -> TyCtxt<'tcx> {
+    pub(super) fn tcx(&self) -> TyCtxt<'tcx> {
         self.resolver.tcx
     }
 
@@ -201,7 +204,7 @@ impl<'resolver, 'tcx> Converting<'resolver, 'tcx> {
         }
     }
 
-    fn refused(&self, ty: Ty<'tcx>, why: UnproxiedMethod) -> Unwritten {
+    pub(super) fn refused(&self, ty: Ty<'tcx>, why: UnproxiedMethod) -> Unwritten {
         let method = self.def.to_def_id();
         Unwritten::Refused(CannotCross::Unproxied {
             parameter: printed(self.tcx().erase_and_anonymize_regions(ty)),

@@ -326,6 +326,7 @@ impl SwiftCodegen<'_> {
             | StdIterator::CStrBytes
             | StdIterator::ChunkBy
             | StdIterator::ChunkByMut
+            | StdIterator::Extracting(_)
             | StdIterator::OnceWith
             | StdIterator::RepeatWith
             | StdIterator::PathComponents

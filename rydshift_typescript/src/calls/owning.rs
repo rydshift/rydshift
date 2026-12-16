@@ -15,6 +15,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::types::RuntimeType;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::records::RecordParameter;

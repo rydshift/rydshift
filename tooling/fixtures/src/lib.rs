@@ -134,6 +134,7 @@ pub mod child_processes;
 pub mod cleanup_temporaries;
 pub mod collection_drops;
 pub mod collections;
+pub mod collections_extract_if;
 pub mod control_flow;
 pub mod custom_try;
 pub mod default_iterators;
