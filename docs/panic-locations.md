@@ -65,9 +65,20 @@ conformance runner holds each panic's header to Rust's.
   Generic code does not know that what it is handed tracks its caller, so where the library calls
   one it hands on is found from each call of the crate's that hands it one
   (`resolve/calls/relayed/`), and written at that code's own call of the library. A borrow of one
-  always calls it from the borrow's own impl, so it is handed as a closure that says so, as is one
-  handed to another crate's generic code, which is translated on its own; an error where either is
-  called from more than one place, or another crate's code takes it from a field.
+  always calls it from the borrow's own impl, so it is handed as a closure that says so; an error
+  where it is called from more than one place.
+  Another crate's generic code is translated without knowing what is handed to it, so it tells
+  each callable of a type parameter the lines itself: its own calls hand theirs, and where it hands
+  one to the library it marks it with the line the library calls it from
+  (`CoercionKind::Located`), or coerces it by `Tracking` where the runtime sites each call.
+  TypeScript marks a tracked closure where it is made (`Closure.tracked`), so the runtime's
+  `located` and its sited functions tell it from a callable that tracks nothing, which they hand
+  as it is; Swift's generic code already hands every callable of a type parameter both locations.
+  A borrow handed to another crate's code is handed as a tracked closure that reports the line of
+  the borrow's impl of whichever function trait it is called through, which it reads from the
+  trait line it is handed (`CallerLocation::Forwarded`, the runtimes' `forwarded`, and the
+  oracle's `fnRefCall` to `fnMutRefCallOnce`). Only a library's call from no one place that the
+  runtime sites, as a sort's of its comparator, is an error.
   Each method of an iterator's `map` hands the closure the core source line the location oracle
   recorded for it (`mapClosureCall`, `mapFoldClosureCall`, `mapTryFoldClosureCall`,
   `mapItemClosureCall`), matching the call Rust performs inside the adapter; the runtime's map

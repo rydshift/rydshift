@@ -73,6 +73,11 @@ pub enum CallerLocation {
     Inherited,
     /// The location handed to a tracked callable value when it is eventually called.
     Handed,
+    /// The line of the impl of the function traits for a borrow, `&F` where `shared` and
+    /// `&mut F` otherwise, that forwards the call the enclosing tracked closure is told it is
+    /// called through: a borrow of a closure that tracks its caller, which generic code of
+    /// another crate's calls through whichever trait it names.
+    Forwarded { shared: bool },
     /// A site of the standard library's own, which reports where Rust's does: a check inside the
     /// library that the IR writes in the program, as `NonZero`'s negation calls the integer's.
     Std(StdPanicSite),

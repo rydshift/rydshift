@@ -147,6 +147,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The name of the location the code being lowered was handed: the function's, or that of
     /// the `#[track_caller]` closure it is the body of.
     pub(crate) caller: String,
+    /// The name of the line of the function trait's method the `#[track_caller]` closure being
+    /// lowered is called through, where it is the body of one.
+    pub(crate) trait_caller: Option<String>,
     machine_scope: Option<MachineScope>,
     /// The variables a call hands `inout` an object of the runtime's in, which the call may hand
     /// a temporary of its own in their place instead.
@@ -189,6 +192,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             alternatives: BTreeMap::new(),
             caller_consumed: false,
             caller: locations::CALLER.to_owned(),
+            trait_caller: None,
             machine_scope: None,
             passed_objects: BTreeSet::new(),
             struct_crossings: Vec::new(),

@@ -2,9 +2,10 @@
 //! it out, which a back end holding that storage by value gives the pointer an address by.
 
 use rustc_abi::{FieldIdx, VariantIdx};
+use rustc_ast::LitKind;
 use rustc_middle::thir::{ExprId, ExprKind};
-use rustc_middle::ty::Ty;
 use rustc_middle::ty::layout::LayoutCx;
+use rustc_middle::ty::{Ty, TyKind};
 use rydshift_ir::coercion::PlaceWithin;
 
 use super::super::body::BodyResolver;

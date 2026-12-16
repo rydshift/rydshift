@@ -104,3 +104,16 @@ extension Location {
     public typealias Clone = Copied<Location>
     public typealias Copy = Copied<Location>
 }
+
+extension Location {
+    /// The line of the impl of the function traits for a borrow, `&F` where `shared` and `&mut F`
+    /// otherwise, that forwards a call made through the trait method whose line is `through`:
+    /// where a borrow of a closure that tracks its caller reports it is called.
+    public static func forwarded(_ through: Location, shared: Swift.Bool) -> Location {
+        let library = StdLocations.current.library
+        if through == library.fnCall { return library.fnRefCall }
+        if through == library.fnMutCallMut { return shared ? library.fnRefCallMut : library.fnMutRefCallMut }
+        if through == library.fnOnceCallOnce { return shared ? library.fnRefCallOnce : library.fnMutRefCallOnce }
+        fatalError("rydshift: a borrow of a tracked closure called through no function trait")
+    }
+}

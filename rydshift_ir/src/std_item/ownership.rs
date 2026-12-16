@@ -144,6 +144,7 @@ impl CellFunction {
             | Self::RefCellTake
             | Self::RefMutMap
             | Self::CellGetMut
+            | Self::CellFromMut
             | Self::MutexGetMut
             | Self::RwLockGetMut
             | Self::RefDeref

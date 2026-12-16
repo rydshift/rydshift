@@ -3,11 +3,12 @@
 //! dropped where Rust drops the closure: as the adapter that holds it drops, once the method
 //! it is handed to returns or panics, or, for one called by value, as that call ends.
 
-use rydshift_ir::expression::Expression;
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_sites::LibrarySite;
-use rydshift_ir::symbol::{SpanId, StdPanicSite};
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
@@ -16,6 +17,18 @@ use crate::drops::drop_each;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+
+/// Which line of the library's a closure it is handed is told it is called from.
+#[derive(Clone, Copy)]
+enum Sited {
+    /// Each of its calls' own, which the runtime hands.
+    EachCall,
+    /// The one line it calls a callable of a type parameter from, and the line of the function
+    /// trait's method it calls it through, as generic code marks it.
+    At(CallerLocation, CallerLocation),
+    /// None that a closure reads: what it takes is a function's, which reads the trait's line.
+    Unread,
+}
 
 /// How the library calls a closure it is handed.
 #[derive(Clone, Copy)]
@@ -61,8 +74,19 @@ impl<'ir> Lowering<'ir, '_> {
             if receiver || stored.contains(&argument.ty) {
                 continue;
             }
-            // An adapter keeps a remade closure as its `Owning`, so its `Clone` can rebuild it.
+            // The library hands it the line of each of its calls, which the closure written takes,
+            // or the one line generic code marks a callable of a type parameter with.
+            let sited = if tracking(argument) || function == Some(IterFunction::Map) {
+                Sited::EachCall
+            } else if let Some((caller, trait_caller)) = located(argument) {
+                Sited::At(caller, trait_caller)
+            } else {
+                Sited::Unread
+            };
+            // An adapter keeps a remade closure as its `Owning`, so its `Clone` can rebuild it:
+            // `map` its located one too.
             if function.is_some_and(keeps_remade)
+                && (!tracking(argument) || function == Some(IterFunction::Map))
                 && matches!(
                     &argument.ty,
                     Type::Function {
@@ -120,7 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         owning: SwiftExpression,
         ty: &Type,
-        library_function: Option<IterFunction>,
+        sited: Sited,
         called: Called,
         span: SpanId,
     ) -> Option<SwiftExpression> {
@@ -193,7 +217,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         value: SwiftExpression,
         ty: &Type,
-        library_function: Option<IterFunction>,
+        sited: Sited,
         called: Called,
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -241,25 +265,30 @@ impl<'ir> Lowering<'ir, '_> {
     /// closure written takes them, as `taken`.
     fn library_locations(
         &mut self,
-        function: Option<IterFunction>,
+        sited: Sited,
         called: Called,
         taken: &mut Vec<(String, SwiftType)>,
-    ) -> [SwiftExpression; 2] {
-        if function == Some(IterFunction::Map) {
-            return ["caller", "trait_caller"].map(|name| {
-                let name = self.fresh(name);
-                taken.push((name.clone(), Runtime::Location.ty(Vec::new())));
-                SwiftExpression::Name(name)
-            });
-        }
+        span: SpanId,
+    ) -> Option<[SwiftExpression; 2]> {
         let site = match called {
             Called::ByReference => LibrarySite::FnMutCallMut,
             Called::ByValue => LibrarySite::FnOnceCallOnce,
         };
-        [
-            Runtime::Location.value().member("libraryCall"),
-            std_location(StdPanicSite::Library(site)),
-        ]
+        match sited {
+            Sited::EachCall => Some(["caller", "trait_caller"].map(|name| {
+                let name = self.fresh(name);
+                taken.push((name.clone(), Runtime::Location.ty(Vec::new())));
+                SwiftExpression::Name(name)
+            })),
+            Sited::At(caller, trait_caller) => Some([
+                self.caller_location(caller, span)?,
+                self.caller_location(trait_caller, span)?,
+            ]),
+            Sited::Unread => Some([
+                Runtime::Location.value().member("libraryCall"),
+                std_location(StdPanicSite::Library(site)),
+            ]),
+        }
     }
 
     /// `made`, of `output`, then the drop of each of `dropped` once it is made, and as it panics.
@@ -346,5 +375,33 @@ pub(super) fn made_of_closure(function: IterFunction) -> bool {
     matches!(
         function,
         IterFunction::FromFn | IterFunction::OnceWith | IterFunction::RepeatWith
+    )
+}
+
+/// The one line of the library's that generic code marks `argument`, a callable of a type
+/// parameter, as called from.
+const fn located(argument: &Expression) -> Option<(CallerLocation, CallerLocation)> {
+    if let ExpressionKind::Coerce {
+        kind: CoercionKind::Located {
+            caller,
+            trait_caller,
+        },
+        ..
+    } = &argument.kind
+    {
+        Some((*caller, *trait_caller))
+    } else {
+        None
+    }
+}
+
+/// Whether `argument` is a callable the runtime hands the line of each of the library's calls of.
+pub(crate) const fn tracking(argument: &Expression) -> bool {
+    matches!(
+        argument.kind,
+        ExpressionKind::Coerce {
+            kind: CoercionKind::Tracking,
+            ..
+        }
     )
 }

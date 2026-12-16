@@ -1,7 +1,8 @@
 //! `str`'s methods of a pattern, each the runtime's `Str`'s of its name, handed the pattern as a
 //! `StrPattern`: a `char`, text, any of an array or a slice of `char`s, or a closure of a `char`.
 
-use rydshift_ir::expression::Expression;
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};

@@ -78,6 +78,14 @@ pub enum ClosureMethod {
     Remade,
     /// A vector moved into generic code that takes its elements as functions, each made one.
     CallablesOf,
+    /// A closure that tracks its caller, handed where the library calls it from several lines.
+    Tracking,
+    /// A callable of a type parameter, handed where the library calls it from one line.
+    Located,
+    /// A closure that tracks its caller, marked as one where it is made.
+    Tracked,
+    /// The line of a borrow's impl of the function traits, by the trait a call goes through.
+    Forwarded,
     /// The function made of a value of the program's, which carries the value, and the value it
     /// carries, which what generic code gives back is again.
     Callable,
@@ -136,6 +144,10 @@ impl ClosureMethod {
             Self::Drop => "drop",
             Self::Remade => "remade",
             Self::CallablesOf => "callablesOf",
+            Self::Tracking => "tracking",
+            Self::Located => "located",
+            Self::Tracked => "tracked",
+            Self::Forwarded => "forwarded",
             Self::Callable => "callable",
             Self::Borrowed => "borrowed",
             Self::HeldBy => "heldBy",

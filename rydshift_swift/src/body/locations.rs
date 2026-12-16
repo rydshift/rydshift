@@ -44,6 +44,31 @@ impl Lowering<'_, '_> {
             CallerLocation::At(location) => self.panic_location(location, span),
             CallerLocation::Inherited => Some(Expression::name(&self.caller)),
             CallerLocation::Handed => Some(Expression::name(&self.caller)),
+            // Read from the trait line the enclosing tracked closure is handed.
+            CallerLocation::Forwarded { shared } => {
+                let Some(trait_caller) = self.trait_caller.clone() else {
+                    self.module.error(
+                        span,
+                        "rydshift: a borrow's forwarded location outside a `#[track_caller]` closure",
+                    );
+                    return None;
+                };
+                Some(
+                    Runtime::Location
+                        .value()
+                        .member("forwarded")
+                        .call_with(vec![
+                            Argument {
+                                label: None,
+                                value: Expression::name(&trait_caller),
+                            },
+                            Argument {
+                                label: Some("shared".to_owned()),
+                                value: Expression::Literal(Literal::Bool(shared)),
+                            },
+                        ]),
+                )
+            }
             CallerLocation::Std(site) => Some(std_location(site)),
             CallerLocation::Unlocated { definition } => self.panic_location(definition, span),
         }

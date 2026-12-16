@@ -9,6 +9,7 @@ struct Config {
 }
 
 pub fn main() {
+    borrowed_cells();
     let boxed = Box::new(Config {
         name: "boxed".to_string(),
         level: 1,
@@ -126,4 +127,30 @@ pub fn main() {
         *optional.unwrap().lock().unwrap(),
         *resulted.unwrap_err().lock().unwrap()
     );
+}
+
+/// Cells over places a `&mut` reaches, which every write through the cell changes: a number, a
+/// struct and the elements of a slice.
+fn borrowed_cells() {
+    let mut count = 3u32;
+    let counter = Cell::from_mut(&mut count);
+    counter.set(counter.get() * 7);
+    let read = counter.get();
+    println!("from_mut {read} {count}");
+    let mut config = Config {
+        name: "placed".to_owned(),
+        level: 1,
+    };
+    let held = Cell::from_mut(&mut config);
+    held.set(Config {
+        name: "set".to_owned(),
+        level: 2,
+    });
+    let taken = held.take();
+    println!("{taken:?} {config:?}");
+    let mut numbers = [1u16, 2, 3];
+    let elements: &Cell<[u16]> = Cell::from_mut(&mut numbers[..]);
+    println!("{}", std::mem::size_of_val(elements));
+    numbers[0] = 4;
+    println!("{numbers:?}");
 }

@@ -11,16 +11,20 @@ use rustc_span::Span;
 use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::symbol::{CallerLocation, SpanId};
+use rydshift_ir::symbol::CallerLocation;
 use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type, Tys};
 
 use super::super::body::{BodyResolver, FnTrait};
 use super::super::selection::select_impl;
 use super::called::trait_site;
+use super::each_call::tracking;
 use super::library_sites::{CalledAt, Handing};
-use super::pointers::pointer_function;
 use super::site::{CallOperands, CallSite};
+
+pub(super) mod lent;
+
+use lent::{lend_called, located, reach_inner_borrow, unit_at};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Each of `arguments`, the operands of `site`, a call of the standard item `def_id` at
@@ -93,6 +97,36 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 if let Some(mutability) = borrowed {
                     lend_called(argument, mutability);
                 }
+                // A trait object of a function trait calls the closure it holds through its
+                // vtable, whose shim is handed the line of the object trait's method.
+                let object = match revealed.kind() {
+                    TyKind::Adt(adt, boxed) if adt.is_box() => boxed.type_at(0),
+                    _ => revealed,
+                };
+                if let TyKind::Dynamic(predicates, ..) = object.kind()
+                    && let Some(kind) = predicates
+                        .principal_def_id()
+                        .and_then(|principal| self.fn_trait(principal))
+                {
+                    located(argument, trait_site(kind), kind);
+                    continue;
+                }
+                // A callable of a type parameter may be a closure that tracks its caller, which
+                // another crate hands this code: it is told the line the library calls it from.
+                if matches!(revealed.kind(), TyKind::Param(_)) {
+                    let handing = Handing {
+                        function: (def_id, generic_args),
+                        operand: normalized(operand),
+                        bound: (*through, *taken),
+                        from: self.caller(site.fn_span),
+                    };
+                    match self.resolver.library_call_of(revealed, handing, typing_env) {
+                        Some(CalledAt::EachCall) => tracking(argument),
+                        Some(CalledAt::Place(caller)) => located(argument, caller, *through),
+                        // A crate that hands this code such a closure refuses it.
+                        None => {}
+                    }
+                }
                 continue;
             }
             let called_at = if tracked {
@@ -119,6 +153,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     if let Some(mutability) = borrowed {
                         lend_called(argument, mutability);
                     }
+                    tracking(argument);
                     continue;
                 }
                 Some(called_at)
@@ -134,6 +169,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 (*through, *taken, called_at),
                 site.span,
             );
+            if called_at == Some(CalledAt::EachCall) {
+                tracking(argument);
+            }
         }
     }
 
@@ -358,10 +396,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             } else {
                 Cloning::Shares
             },
-            caller: if called_at == Some(CalledAt::EachCall) {
-                CallerTracking::Tracked
-            } else {
-                CallerTracking::Own
+            // One that is told where each call is, or what trait it is called through, takes the
+            // locations itself.
+            caller: match called_at {
+                Some(
+                    CalledAt::EachCall | CalledAt::Place(CallerLocation::Forwarded { .. }),
+                ) => CallerTracking::Tracked,
+                Some(CalledAt::Place(
+                    CallerLocation::At(_)
+                    | CallerLocation::Inherited
+                    | CallerLocation::Handed
+                    | CallerLocation::Std(_)
+                    | CallerLocation::Unlocated { .. },
+                ))
+                | None => CallerTracking::Own,
             },
         };
         Expression {
@@ -380,105 +428,5 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty,
             span: at,
         }
-    }
-}
-
-/// `argument`, a borrow of a callable or of another borrow of one, as the innermost borrow.
-fn reach_inner_borrow(argument: &mut Expression) {
-    while let Type::Reference { pointee: outer, .. } = &argument.ty
-        && let Type::Reference { mutable, pointee } = &**outer
-    {
-        let (mutable, inner, held) = (*mutable, (**outer).clone(), (**pointee).clone());
-        let span = argument.span;
-        let dereferenced = |operand: Expression, ty: Type| Expression {
-            kind: ExpressionKind::Deref(Box::new(operand)),
-            ty,
-            span,
-        };
-        let borrow = std::mem::replace(argument, unit_at(span));
-        *argument = Expression {
-            kind: ExpressionKind::Borrow {
-                mutable,
-                place: Box::new(dereferenced(dereferenced(borrow, inner.clone()), held)),
-            },
-            ty: inner,
-            span,
-        };
-    }
-}
-
-/// `argument`, a borrow of a callable the standard library calls, as the library is lent it: a
-/// function pointer as the function it holds, and a `&mut` of any other as a shared borrow of it.
-/// The library only calls it, and nothing else writes the place while it is borrowed.
-fn lend_called(argument: &mut Expression, mutability: ty::Mutability) {
-    let pointer = matches!(&argument.ty, Type::Reference { pointee, .. }
-        if matches!(**pointee, Type::Function { captures: Captures::Pointer, .. }));
-    if !pointer && mutability == ty::Mutability::Not {
-        return;
-    }
-    let span = argument.span;
-    let borrow = std::mem::replace(argument, unit_at(span));
-    let place = if let ExpressionKind::Borrow { place, .. } = borrow.kind {
-        place
-    } else if let Type::Reference { pointee, .. } = &borrow.ty {
-        let held = (**pointee).clone();
-        Box::new(Expression {
-            kind: ExpressionKind::Deref(Box::new(borrow)),
-            ty: held,
-            span,
-        })
-    } else {
-        // A borrow of a trait object is the object.
-        Box::new(borrow)
-    };
-    let place = reborrowed_place(place);
-    if pointer {
-        *argument = pointer_function(Expression {
-            ty: place.ty.clone(),
-            kind: ExpressionKind::Copy {
-                operand: place,
-                bound_parts: Vec::new(),
-            },
-            span,
-        });
-        return;
-    }
-    *argument = Expression {
-        ty: Type::Reference {
-            mutable: false,
-            pointee: IrTy::new(place.ty.clone()),
-        },
-        kind: ExpressionKind::Borrow {
-            mutable: false,
-            place,
-        },
-        span,
-    };
-}
-
-/// `place`, or the place borrowed where it is what a borrow written there is dereferenced to.
-fn reborrowed_place(mut place: Box<Expression>) -> Box<Expression> {
-    loop {
-        let Expression { kind, ty, span } = *place;
-        let ExpressionKind::Deref(reference) = kind else {
-            return Box::new(Expression { kind, ty, span });
-        };
-        let ExpressionKind::Borrow { place: inner, .. } = reference.kind else {
-            return Box::new(Expression {
-                kind: ExpressionKind::Deref(reference),
-                ty,
-                span,
-            });
-        };
-        place = inner;
-    }
-}
-
-/// What stands for an operand while it is made another.
-const fn unit_at(span: SpanId) -> Expression {
-    Expression {
-        kind: ExpressionKind::Tuple(Vec::new()),
-        ty: Type::Unit,
-        span,
     }
 }

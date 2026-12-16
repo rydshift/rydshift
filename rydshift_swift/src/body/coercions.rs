@@ -254,6 +254,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A function pointer is handed as the function it holds.
             CoercionKind::PointerFunction => Some(self.value(operand, out)?.member("function")),
+            // What takes it is chosen by its type, which takes where it is called, and the line the
+            // library calls it from is handed where it is handed.
+            CoercionKind::Tracking | CoercionKind::Located { .. } => self.value(operand, out),
             // Rust reifies only what owns nothing.
             CoercionKind::ReifyFunctionPointer { .. }
             | CoercionKind::ClosureFunctionPointer { .. } => {

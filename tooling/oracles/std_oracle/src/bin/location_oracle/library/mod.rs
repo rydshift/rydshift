@@ -145,6 +145,16 @@ fn non_zero_sites() -> io::Result<()> {
     site("fnCall", 8, 1, || called_by_fn(tracked_value))?;
     site("fnMutCallMut", 8, 1, || called_by_fn_mut(tracked_value))?;
     site("fnOnceCallOnce", 8, 1, || called_by_fn_once(tracked_value))?;
+    // A borrow of a tracked closure reports the line of the borrow's impl that forwards the call.
+    site("fnRefCall", 8, 1, || called_by_fn(&tracked_closure()))?;
+    site("fnRefCallMut", 8, 1, || called_by_fn_mut(&tracked_closure()))?;
+    site("fnRefCallOnce", 8, 1, || called_by_fn_once(&tracked_closure()))?;
+    site("fnMutRefCallMut", 8, 1, || called_by_fn_mut(&mut tracked_closure()))?;
+    site("fnMutRefCallOnce", 8, 1, || called_by_fn_once(&mut tracked_closure()))?;
+    // `AssertUnwindSafe`'s `FnOnce` calls what it holds on a line of its own.
+    site("assertUnwindSafeCallOnce", 8, 1, || {
+        called_by_fn_once(std::panic::AssertUnwindSafe(tracked_closure()));
+    })?;
     // A tracked closure a pin's `map_unchecked` calls reports the line it is called on there.
     site("pinMapUnchecked", 8, 1, || {
         let value = 0_u8;
@@ -313,4 +323,10 @@ fn called_by_fn_mut(mut called: impl FnMut()) {
 
 fn called_by_fn_once(called: impl FnOnce()) {
     called();
+}
+
+/// A closure that tracks its caller, which reports where it is called.
+fn tracked_closure() -> impl Fn() {
+    #[track_caller]
+    || tracked_value()
 }

@@ -1,7 +1,9 @@
 //! A `#[track_caller]` closure the program's generic code is handed. Where the standard library
 //! calls one that code hands on is found by what the crate calls the code with, as generic code
 //! alone does not say which of its callables tracks its caller; and a borrow of one reports the
-//! line of the borrow's own impl that calls it, whoever calls the borrow.
+//! line of the borrow's own impl that calls it, whoever calls the borrow. Another crate's generic
+//! code hands each callable of a type parameter the line it is called from itself, which only a
+//! library's call from no one line is beyond.
 
 use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def::DefKind;
@@ -27,16 +29,9 @@ pub(in crate::resolve) struct Relayed {
     /// Where the operand at this position of the call at this span is called: one generic code
     /// hands the standard library, or a borrow of a closure handed to generic code.
     places: FxHashMap<(Span, usize), CalledAt>,
-    /// The calls that hand generic code a closure that cannot be told where it is called.
-    refused: FxHashMap<Span, Refusal>,
-}
-
-#[derive(Clone, Copy)]
-enum Refusal {
-    /// It is called from several places, or after the call of the library that takes it.
-    NoOnePlace,
-    /// The generic code is another crate's, which is translated without knowing of the closure.
-    Elsewhere,
+    /// The calls that hand generic code a closure that cannot be told where it is called: from
+    /// several places, or after the call of the library that takes it.
+    refused: FxHashSet<Span>,
 }
 
 /// A call of a body generic code's closure reaches, at what it reaches it with.
@@ -61,16 +56,11 @@ impl<'tcx> Resolver<'tcx> {
     /// Reports the call at `span`, whose function is named at `fn_span`, where generic code cannot
     /// tell the closure it is handed where it is called.
     pub(super) fn refuse_relayed(&self, fn_span: Span, span: Span) {
-        match self.relayed().refused.get(&fn_span) {
-            Some(Refusal::NoOnePlace) => self.error(
+        if self.relayed().refused.contains(&fn_span) {
+            self.error(
                 span,
                 "rydshift: the standard library calls this `#[track_caller]` closure from no one place",
-            ),
-            Some(Refusal::Elsewhere) => self.error(
-                span,
-                "rydshift: another crate hands this `#[track_caller]` closure to the standard library",
-            ),
-            None => {}
+            );
         }
     }
 
@@ -134,27 +124,25 @@ impl<'tcx> Resolver<'tcx> {
                     arguments,
                     next: Some(next),
                 };
-                let refusal = if self.lend(closure, &reached, typing_env, relayed) {
-                    None
-                } else {
-                    self.relay(closure, next, typing_env, relayed)
-                };
-                if let Some(refusal) = refusal {
-                    relayed.refused.insert(call.fn_span, refusal);
+                let refused = !self.lend(closure, &reached, typing_env, relayed)
+                    && self.relay(closure, next, typing_env, relayed);
+                if refused {
+                    relayed.refused.insert(call.fn_span);
                 }
             }
         }
     }
 
     /// Finds where the standard library calls `closure`, which `first` and what it calls hand it.
+    /// Whether that is from no one place.
     fn relay(
         &self,
         closure: Ty<'tcx>,
         first: Instance<'tcx>,
         typing_env: TypingEnv<'tcx>,
         relayed: &mut Relayed,
-    ) -> Option<Refusal> {
-        let mut refusal = None;
+    ) -> bool {
+        let mut refused = false;
         self.reach(closure, first, typing_env, &mut |reached| {
             if reached.next.is_some() {
                 return !self.lend(closure, reached, typing_env, relayed);
@@ -163,18 +151,17 @@ impl<'tcx> Resolver<'tcx> {
                 let key = (reached.call.fn_span, position);
                 let known = relayed.places.get(&key).copied();
                 match place {
-                    Some(_) if !reached.within.def_id().is_local() => {
-                        refusal = Some(Refusal::Elsewhere);
-                    }
+                    // Another crate's generic code hands the closure that line itself.
+                    Some(_) if !reached.within.def_id().is_local() => {}
                     Some(place) if known.is_none_or(|known| known == place) => {
                         relayed.places.insert(key, place);
                     }
-                    Some(_) | None => refusal = Some(Refusal::NoOnePlace),
+                    Some(_) | None => refused = true,
                 }
             }
             false
         });
-        refusal
+        refused
     }
 
     /// Where the call `reached` hands generic code, as a callable, a borrow of `closure`, or the
@@ -209,6 +196,7 @@ impl<'tcx> Resolver<'tcx> {
         }
         let mut places: Vec<Option<CalledAt>> = Vec::new();
         let mut handed_on = false;
+        let mut unplaced = false;
         self.reach(closure, next, typing_env, &mut |inner| {
             // A call of the closure itself reaches its body, which hands it to nothing.
             let called = self.called_place(closure, inner, typing_env);
@@ -216,6 +204,12 @@ impl<'tcx> Resolver<'tcx> {
                 return true;
             }
             let handed = self.handed_places(closure, inner, typing_env);
+            // Another crate's generic code hands the closure the line of each of its own calls,
+            // and of each of the library's that calls it from one.
+            if !inner.within.def_id().is_local() {
+                unplaced |= handed.iter().any(|(_, place)| place.is_none());
+                return false;
+            }
             handed_on |= !handed.is_empty();
             for place in called
                 .into_iter()
@@ -228,6 +222,27 @@ impl<'tcx> Resolver<'tcx> {
             }
             false
         });
+        let fn_span = reached.call.fn_span;
+        if unplaced {
+            relayed.refused.insert(fn_span);
+            return true;
+        }
+        // Another crate's code calls a borrow through whichever function trait it names, and the
+        // borrow reports the line of its own impl of that trait.
+        if elsewhere {
+            for position in &lent {
+                if let Some(TyKind::Ref(_, _, mutability)) =
+                    reached.operands.get(*position).map(|operand| operand.kind())
+                {
+                    let shared = !mutability.is_mut();
+                    relayed.places.insert(
+                        (fn_span, *position),
+                        CalledAt::Place(CallerLocation::Forwarded { shared }),
+                    );
+                }
+            }
+            return true;
+        }
         // Generic code that only calls a closure says where itself.
         let by_value = lent
             .iter()
@@ -235,7 +250,6 @@ impl<'tcx> Resolver<'tcx> {
         if by_value && !handed_on {
             return true;
         }
-        let fn_span = reached.call.fn_span;
         match places.as_slice() {
             // Nothing calls it.
             [] => {}
@@ -252,7 +266,7 @@ impl<'tcx> Resolver<'tcx> {
                     .extend(lent.iter().map(|position| ((fn_span, *position), *place)));
             }
             [Some(_) | None] | [_, _, ..] => {
-                relayed.refused.insert(fn_span, Refusal::NoOnePlace);
+                relayed.refused.insert(fn_span);
             }
         }
         true
@@ -273,6 +287,7 @@ impl<'tcx> Resolver<'tcx> {
             CalledAt::Place(
                 CallerLocation::At(_)
                 | CallerLocation::Handed
+                | CallerLocation::Forwarded { .. }
                 | CallerLocation::Std(_)
                 | CallerLocation::Unlocated { .. },
             )

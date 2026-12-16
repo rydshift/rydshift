@@ -12,9 +12,14 @@ use rydshift_ir::std_sites::{self, SiteFile};
 use rydshift_ir::symbol::{CallerLocation, PanicLocation, SpanId, StdPanicSite};
 
 use super::TsCodegen;
+
+/// The parameter a tracked closure takes the line of the function trait's method it is called
+/// through in, after the location it is called from.
+pub(crate) const TRAIT_CALLER: &str = "traitCaller";
 use super::js::Param as JsParam;
 use super::names::Positional;
 use super::runtime::RuntimeValue;
+use super::runtime::dynamic::ClosureMethod;
 use super::runtime::methods::FutureMethod;
 use super::runtime::types::RuntimeType;
 
@@ -130,6 +135,11 @@ impl<'a> TsCodegen<'_, 'a> {
             )),
             CallerLocation::Inherited => Some(self.js.ident(&caller_parameter())),
             CallerLocation::Handed => Some(self.js.ident(&caller_parameter())),
+            // Read from the trait line the enclosing tracked closure is handed.
+            CallerLocation::Forwarded { shared } => Some(self.js.call(
+                self.runtime_member(RuntimeValue::Closure, ClosureMethod::Forwarded.as_str()),
+                [self.js.ident(TRAIT_CALLER), self.js.bool(shared)],
+            )),
             CallerLocation::Std(site) => Some(self.std_location(site)),
             CallerLocation::Unlocated { definition } => self.location_value(definition, span),
         }

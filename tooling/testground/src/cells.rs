@@ -2,8 +2,9 @@
 //! fixtures::thread_locals, fixtures::unsafe_cells.
 //! Interior and shared state: `RefCell` guards releasing their borrow where they drop (a local at
 //! the end of its scope, a temporary at the end of its statement or condition, through `drop`);
-//! the methods of `Cell` and `RefCell`, `RefMut::map` and their comparisons; `Rc` and `Arc`
-//! through `get_mut`, `make_mut` and `into_inner`; a box moved out of; `Mutex` and `RwLock` of
+//! the methods of `Cell` and `RefCell`, `RefMut::map` and their comparisons; cells made over
+//! what a `&mut` reaches; `Rc` and `Arc` through `get_mut`, `make_mut` and `into_inner`; a box
+//! moved out of; `Mutex` and `RwLock` of
 //! values and of slices, as places replaced and inside options and results; `static mut` places
 //! written from two modules; `thread_local!` keys, made by their initializers when first read,
 //! through each of their methods; and `UnsafeCell` through its safe methods, its `Debug`, its
@@ -326,6 +327,32 @@ impl Named for Loud {
     }
 }
 
+/// Cells over places a `&mut` reaches, which every write through the cell changes: a number, a
+/// struct and the elements of a slice.
+fn borrowed_cells() {
+    let mut count = 3u32;
+    let counter = Cell::from_mut(&mut count);
+    counter.set(counter.get() * 7);
+    let read = counter.get();
+    println!("from_mut {read} {count}");
+    let mut config = Config {
+        name: "placed".to_owned(),
+        level: 1,
+    };
+    let held = Cell::from_mut(&mut config);
+    held.set(Config {
+        name: "set".to_owned(),
+        level: 2,
+    });
+    let taken = held.take();
+    println!("{taken:?} {config:?}");
+    let mut numbers = [1u16, 2, 3];
+    let elements: &Cell<[u16]> = Cell::from_mut(&mut numbers[..]);
+    println!("{}", std::mem::size_of_val(elements));
+    numbers[0] = 4;
+    println!("{numbers:?}");
+}
+
 fn unsafe_cells() {
     let mut cell = UnsafeCell::new(41_u8);
     *cell.get_mut() += 1;
@@ -353,6 +380,7 @@ fn unsafe_cells() {
 
 pub fn main() {
     unsafe_cells();
+    borrowed_cells();
     guards();
     counted();
     locks();

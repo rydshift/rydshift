@@ -27,6 +27,12 @@ pub fn defaulted<Call: FnOnce() -> u32>(call: Call) -> u32 {
     None.unwrap_or_else(call)
 }
 
+/// Hands `call` to the standard library, which calls it from the iterator it makes, after the
+/// call that takes it returns.
+pub fn counted<Call: FnMut() -> Option<u8>>(call: Call) -> usize {
+    std::iter::from_fn(call).count()
+}
+
 /// Calls the borrow it is handed as often as it likes, and lends it on.
 pub fn borrowed<Call: Fn(u8) -> u32>(call: Call) -> u32 {
     Some(3).map(&call).unwrap_or_default() + Some(4).map(&call).unwrap_or_default()

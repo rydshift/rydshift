@@ -51,6 +51,8 @@ pub(super) fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References
         | CoercionKind::Relocated(_)
         | CoercionKind::UnsafeFunctionPointer
         | CoercionKind::PointerFunction
+        | CoercionKind::Tracking
+        | CoercionKind::Located { .. }
         | CoercionKind::FunctionTraitObject { .. } => {}
     }
 }

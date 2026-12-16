@@ -787,7 +787,6 @@ internal: rydshift: a callable type parameter reached body lowering without bein
 internal: rydshift: a float literal reached Swift lowering with a non-float type
 internal: rydshift: a scalar literal reached Swift lowering with a mismatched type
 internal: rydshift: an `if let` condition reached value lowering after pattern lowering
-internal: rydshift: a direct mutable slice borrow reached value lowering after lending
 internal: rydshift: mutable slice lowering received a type other than a vector, array or slice
 internal: rydshift: built-in dereference lowering received neither a reference, box nor trait object
 internal: rydshift: built-in dereference assignment received neither a reference nor box
@@ -935,6 +934,10 @@ internal: rydshift: an unzip without a pair item
 internal: rydshift: a gathering output without its `Default` impl
 internal: rydshift: a gathering output without its `Extend` impl
 internal: rydshift: the `Debug` of a `PeekMut` without its element's
+internal: rydshift: a slice's mutable runs whose item is no `&mut [T]`
+internal: rydshift: a borrow's forwarded location outside a `#[track_caller]` closure
+internal: rydshift: the `Debug` of a slice's mutable runs without the layout of its elements
+internal: rydshift: the `Debug` of a slice's mutable runs without its elements'
 internal: rydshift: a trait object leaves a vtable-associated type open
 internal: rydshift: a `Box<dyn Error>` conversion without its `Error` proof
 internal: rydshift: `Any::type_id` dispatched through another standard trait's vtable

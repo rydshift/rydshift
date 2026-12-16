@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { Formatter, toString as toStringFormatter, writeStrFormatter } from "../src/fmt/fmt.ts";
 import { unwrapSome } from "../src/option/option.ts";
 import { cell } from "../src/lang/ref.ts";
+import { len } from "../src/vec/basics.ts";
+import { sliceMut } from "../src/vec/indexing.ts";
 import type { Clone, Debug, Default } from "../src/lang/traits.ts";
 import {
 	BorrowRef,
@@ -27,6 +29,7 @@ import {
 	replaceCell,
 	replaceWithRef as replaceWithRefRefCell,
 	set as setCell,
+	fromMutCell,
 	swapCell,
 	swapRefCell,
 	takeCell,
@@ -345,4 +348,60 @@ describe("a mutable guard mapped across a value and an object", () => {
     dropBorrowRefMut(items);
     expect(borrowRefCell(owner).v).toEqual([1, 2, 3]);
   });
+});
+
+describe("Cell::get_mut", () => {
+	it("reaches the value of a cell, or of the place that holds one", () => {
+		const held = newCell(3);
+		expect(getMutCell(held)).toBe(3);
+		const place = cell(newCell(4));
+		getMutRefCell(place).v = 8;
+		expect(getCell(place.v)).toBe(8);
+	});
+});
+
+describe("Cell::from_mut", () => {
+	it("reads and writes the place a reference object reaches", () => {
+		const place = cell(4);
+		const made = fromMutCell(place);
+		expect(getCell(made)).toBe(4);
+		setCell(made, 9);
+		expect(place.v).toBe(9);
+		place.v = 2;
+		expect(getCell(made)).toBe(2);
+	});
+
+	it("replaces an object in place, keeping it the one the borrow reached", () => {
+		const point = { x: 1, y: 2 };
+		const made = fromMutCell(point);
+		expect(made.value).toBe(point);
+		setCell(made, { x: 5, y: 6 });
+		expect(point).toEqual({ x: 5, y: 6 });
+		expect(made.value).toBe(point);
+	});
+
+	it("takes an object out to one of its own, leaving the default in the borrowed one", () => {
+		const point = { x: 1, y: 2 };
+		const made = fromMutCell(point);
+		setCell(made, { x: 5, y: 6 });
+		const taken = takeCell(made, { default: () => ({ x: 0, y: 0 }) });
+		expect(taken).toEqual({ x: 5, y: 6 });
+		expect(taken).not.toBe(point);
+		expect(point).toEqual({ x: 0, y: 0 });
+	});
+
+	it("swaps two borrowed objects, each keeping its own identity", () => {
+		const left = { x: 1 };
+		const right = { x: 2 };
+		swapCell(fromMutCell(left), fromMutCell(right));
+		expect([left.x, right.x]).toEqual([2, 1]);
+	});
+
+	it("holds a slice as the run the borrow lends, so a write to the slice is seen", () => {
+		const numbers = [1, 2, 3];
+		const made = fromMutCell(sliceMut(numbers, 0, 3));
+		expect(len(made.value)).toBe(3);
+		numbers[0] = 4;
+		expect([...made.value]).toEqual([4, 2, 3]);
+	});
 });

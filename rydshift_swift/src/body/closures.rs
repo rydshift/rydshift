@@ -430,9 +430,13 @@ impl<'ir> Lowering<'ir, '_> {
         // body reads as its caller's.
         let outer = if tracked {
             let name = self.fresh(CALLER);
+            let trait_caller = self.fresh("trait_caller");
             swift_params.push((name.clone(), Runtime::Location.ty(Vec::new())));
-            swift_params.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
-            Some(std::mem::replace(&mut self.caller, name))
+            swift_params.push((trait_caller.clone(), Runtime::Location.ty(Vec::new())));
+            Some((
+                std::mem::replace(&mut self.caller, name),
+                self.trait_caller.replace(trait_caller),
+            ))
         } else {
             None
         };
@@ -440,8 +444,10 @@ impl<'ir> Lowering<'ir, '_> {
         let _ = self.owning_layers(layers, span, &mut statements, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });
-        if let Some(outer) = outer {
-            self.caller = outer;
+        self.returns_addressed = returns_addressed;
+        if let Some((caller, trait_caller)) = outer {
+            self.caller = caller;
+            self.trait_caller = trait_caller;
         }
         Some(SwiftExpression::Closure {
             params: swift_params,

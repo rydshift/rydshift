@@ -18,6 +18,7 @@ use rydshift_ir::types::{Ty, Type, Tys};
 
 use super::super::body::Dest;
 use super::super::js::Param as JsParam;
+use super::super::locations::TRAIT_CALLER;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::ClosureMethod;
@@ -169,6 +170,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments,
                 )
             }
+        };
+        // Marked, so that generic code of another crate's hands it the lines the library calls it
+        // from, which code of this crate's hands it itself.
+        let function = if tracks {
+            js.call(
+                self.runtime_member(RuntimeValue::Closure, ClosureMethod::Tracked.as_str()),
+                [function],
+            )
+        } else {
+            function
         };
         let function = if owned.is_empty() || matches!(kind, ClosureKind::Coroutine { .. }) {
             function
@@ -366,7 +377,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if tracks {
             emitted.push(self.caller_param());
             let mut trait_caller = self.caller_param();
-            trait_caller.name = "traitCaller".to_owned();
+            trait_caller.name = TRAIT_CALLER.to_owned();
             emitted.push(trait_caller);
         }
         // A `#[track_caller]` async body's caller is where the poll resuming it was called; a

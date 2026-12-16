@@ -7,7 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::sync::SyncFunction;
 use rydshift_ir::std_item::thread::ThreadFunction;
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::{Captures, ObjectBinding, Type};
 
 mod rejected;
 

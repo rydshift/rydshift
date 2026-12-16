@@ -1,7 +1,7 @@
 //! What a type's glue depends on: whether it has a glue function, and the types and
 //! parameters it mentions that only its user can drop.
 
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::{Captures, ObjectBinding, Type};
 
 use crate::drops::shapes::{StdDrop, std_drop};
 

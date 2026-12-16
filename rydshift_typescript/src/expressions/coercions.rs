@@ -16,7 +16,7 @@ use super::super::TsCodegen;
 use super::super::calls::records::supertraits::declared;
 use super::super::host::worker::spawned;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
+use super::super::runtime::dynamic::{ClosureMethod, DynDrop, DynField, DynMade};
 use super::super::runtime::vec::VecMethod;
 
 pub(crate) mod copies;
@@ -133,6 +133,34 @@ impl<'a> TsCodegen<'_, 'a> {
             return self
                 .iterated_value(value, proof, extensions, expression.span)
                 .unwrap_or_else(|| self.js.undefined());
+        }
+        // The runtime hands it the line of each of the library's calls. A callable of a type
+        // parameter is marked already where it tracks its caller, as the runtime tells.
+        if let CoercionKind::Tracking = kind {
+            if matches!(operand.ty, Type::Parameter(_)) {
+                return value;
+            }
+            return js.call(
+                self.runtime_member(RuntimeValue::Closure, ClosureMethod::Tracking.as_str()),
+                [value],
+            );
+        }
+        // One that tracks its caller is handed the line the library calls it from.
+        if let CoercionKind::Located {
+            caller,
+            trait_caller,
+        } = kind
+        {
+            let (Some(caller), Some(trait_caller)) = (
+                self.caller_location(*caller, expression.span),
+                self.caller_location(*trait_caller, expression.span),
+            ) else {
+                return value;
+            };
+            return js.call(
+                self.runtime_member(RuntimeValue::Closure, ClosureMethod::Located.as_str()),
+                [value, caller, trait_caller],
+            );
         }
         if let CoercionKind::RangeBounds { proof } = kind {
             let held = self.consumed_range(value, &operand.ty);

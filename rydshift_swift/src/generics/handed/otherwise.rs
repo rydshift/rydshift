@@ -2,7 +2,7 @@
 //! the call instantiates it at, which is what crosses the call.
 
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::{Captures, Type};
+use rydshift_ir::types::{Captures, ObjectBinding, Type};
 
 use super::super::callables::erased_by;
 use super::super::crossed::adapters::stepped_range;
@@ -117,7 +117,7 @@ impl SwiftCodegen<'_> {
             // iterator's of what it yields.
             Type::TraitObject(object) => object
                 .types()
-                .chain(object.associated.iter().map(|(_, bound)| bound))
+                .chain(object.associated.iter().flat_map(ObjectBinding::types))
                 .any(otherwise),
             // A value of an associated type generic over parameters of its own, which the callee
             // holds as `Any`, the caller holds as the type the impl gives where the call knows it.

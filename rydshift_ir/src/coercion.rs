@@ -64,6 +64,18 @@ pub enum CoercionKind {
     /// A function pointer handed where the standard library takes a callable, which calls the
     /// function it holds: that function.
     PointerFunction,
+    /// A closure that tracks its caller, or a callable that hands its caller on to one, handed
+    /// where the standard library calls it from more than one of its lines: the runtime hands it
+    /// the line of each call, as Rust's calls it there.
+    Tracking,
+    /// A callable of a type parameter generic code hands where the standard library calls it
+    /// from one line, `caller`, through the function trait whose method's line is
+    /// `trait_caller`: a closure that tracks its caller, which another crate may hand this code,
+    /// is handed those, and any other callable is handed as it is.
+    Located {
+        caller: CallerLocation,
+        trait_caller: CallerLocation,
+    },
     FunctionTraitObject {
         trait_id: super::std_item::StdTrait,
     },
