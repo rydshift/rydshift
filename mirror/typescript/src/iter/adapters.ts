@@ -2,11 +2,9 @@ import type { Clone } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
-import { crossed } from "../lang/closure.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { CYCLE_NEW_CLONE, STEP_BY_ZERO } from "../lang/std-locations.ts";
-import type { Location } from "../lang/location.ts";
-import { ByRefIter, ChainIter, ClonedIter, CopiedIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access, tracking } from "./iter.ts";
+import { ByRefIter, ChainIter, ClonedIter, CopiedIter, CycleIter, EnumerateIter, FilterIter, FilterMapIter, FlatMapIter, FlattenIter, FuseIter, InspectIter, Iter, MapIter, MapWhileIter, Peekable, RevIter, ScanIter, SkipIter, SkipWhileIter, StepByIter, TakeIter, TakeWhileIter, ZipIter, isDoubleEnded, type DoubleEndedIter, type FuseEnd, type Holds, type Access } from "./iter.ts";
 import { from } from "./sources.ts";
 
 /** An iterable the runtime iterates as it is. */

@@ -5,7 +5,8 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use super::homes::Place;
+use super::handles::Instances;
+use super::homes::{Place, Relay};
 use crate::adt::Pointer;
 use crate::symbol::SymbolId;
 
@@ -57,6 +58,8 @@ pub struct Record {
     pub lasting: bool,
     /// The end of the module the codec is written into.
     pub place: Place,
+    /// How the exports of a payload of the type reach a module that names them.
+    pub relay: Relay,
     pub codec: RecordCodec,
     /// The records the codec reaches through the fields of the type, each written with it.
     pub uses: BTreeSet<RecordKey>,

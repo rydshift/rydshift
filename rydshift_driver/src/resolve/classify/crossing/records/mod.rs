@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use rustc_hir::def::{CtorKind, DefKind};
 use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_middle::ty::{AdtDef, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, VariantDef};
-use rydshift_ir::island::classification::homes::Place;
+use rydshift_ir::island::classification::homes::{Place, Relay};
 use rydshift_ir::island::classification::records::{
     Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordParameter, RecordShape, Ways,
     Writer,
@@ -34,6 +34,7 @@ pub(super) struct Named {
     bounds: Vec<String>,
     through: Vec<String>,
     pub(super) place: Place,
+    pub(super) relay: Relay,
 }
 
 /// The crates of the standard library, whose types cross only as the codec knows them.
@@ -209,6 +210,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 run_lived: BTreeSet::new(),
                 lasting: false,
                 place: named.place,
+                relay: named.relay,
                 codec: RecordCodec::Fields {
                     shape: shape?,
                     crossing: RecordCrossing::Bytes { ways },
@@ -399,6 +401,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 run_lived: run_held,
                 lasting,
                 place: named.place,
+                relay: named.relay,
                 codec: RecordCodec::Fields {
                     shape: shape?,
                     crossing: RecordCrossing::Borrowing {

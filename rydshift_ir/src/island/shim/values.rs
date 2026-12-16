@@ -4,6 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::adapters::Adapters;
+use super::super::manifest::Injection;
 
 /// The program's code of a crate's island values, by the family it is of, and the unstable
 /// features of the standard library it uses, which the crate is analysed with.

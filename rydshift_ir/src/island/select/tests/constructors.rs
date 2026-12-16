@@ -56,6 +56,7 @@ fn failures(kept: bool) -> Classification {
             Ok(HandleType {
                 name: "Failure".to_owned(),
                 hosting: HandleHosting::Local {
+                    relay: Default::default(),
                     place: place("failures.rs", Position::Brace(80)),
                     lifetimes: 0,
                 },

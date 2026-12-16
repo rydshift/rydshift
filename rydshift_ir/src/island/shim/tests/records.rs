@@ -80,6 +80,7 @@ fn a_struct_of_positions_and_one_of_nothing() {
 #[test]
 fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
     let reading = Record {
+        relay: Default::default(),
         name: "crate::__rydshift_extern_dependency::Reading".to_owned(),
         parameters: vec![
             RecordParameter::Type {
@@ -324,6 +325,7 @@ fn the_codecs_of_one_module_are_written_together_before_its_end() {
 #[test]
 fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
     let kept = |value: KeptValue, pointer: Pointer| Record {
+        relay: Default::default(),
         name: "super::Words".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),

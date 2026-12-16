@@ -177,6 +177,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
         names: vec!["value".to_owned()],
         crossing,
         home: Home {
+            relay: Default::default(),
             place: place(file, position),
             function: "super::declared".to_owned(),
             safety: Safety::Safe,

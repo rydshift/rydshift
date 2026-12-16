@@ -65,6 +65,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             aliases: Default::default(),
             home: Home {
                 place: place(tcx, module, self.shared).ok()?,
+                relay: Relay::default(),
                 function: format!(
                     "(|{}| {path} {{ {} }})",
                     names.join(", "),

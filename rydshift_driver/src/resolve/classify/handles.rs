@@ -32,7 +32,13 @@ fn handle_type(
     shared: &BTreeSet<PathBuf>,
 ) -> Result<HandleType, Why> {
     let module = tcx.local_parent(def);
-    if tcx.def_kind(module) != DefKind::Mod {
+    let unplaced = |reason| Why::Unplaced(Box::new(reason));
+    // A type a body declares is released among the items of its block.
+    let (place, relay) = if tcx.def_kind(module) == DefKind::Mod {
+        relayed(tcx, module, shared).map_err(unplaced)?
+    } else if in_body(tcx, module) {
+        (block_place(tcx, def).map_err(unplaced)?, Relay::default())
+    } else {
         return Err(Why::Local);
     };
     let hosting = HandleHosting::Local {

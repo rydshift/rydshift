@@ -20,6 +20,27 @@ public enum Island {
         return export()
     }
 
+    /// Runs `call`, the call of an island function that tracks its caller, which the program made
+    /// at `at`: a panic the island locates at its own call of the function began there. An island
+    /// that aborts reports the panic itself, so it is told where that is.
+    public static func tracked<Answer>(
+        _ entries: IslandEntries, _ at: Location, _ call: () -> Answer
+    ) -> Answer {
+        let state = ThreadState.current
+        state.trackedSites.append(at)
+        defer { state.trackedSites.removeLast() }
+        if case .libraryCall = at.source {} else {
+            let file = at.fileBytes
+            if let start = entries.input(Swift.UInt(file.count)) {
+                file.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<UInt8>) in
+                    if let base = buffer.baseAddress { start.update(from: base, count: buffer.count) }
+                }
+                entries.callerSite(at.lineNumber, at.columnNumber)
+            }
+        }
+        return call()
+    }
+
     /// What the arguments of a call that crosses as bytes are written into.
     public static func begin() -> IslandWriter {
         IslandWriter()
@@ -197,8 +218,13 @@ public enum Island {
         fatalError("rydshift: the island could not do what a call needs of it: \(text)")
     }
 
-    /// Where the panic that ended the island's last call began, as the island reports it.
+    /// Where the panic that ended the island's last call began, as the island reports it. It gives
+    /// none for one located at its call of a `#[track_caller]` function, which began where the
+    /// program called that function.
     static func location(_ entries: IslandEntries) -> Location {
+        if entries.locationFile() == nil, let site = ThreadState.current.trackedSites.last {
+            return site
+        }
         let file = copied(entries.locationFile(), entries.locationFileLength(), "a file")
         return Location(received: file, line: entries.locationLine(), column: entries.locationColumn())
     }

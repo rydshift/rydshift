@@ -12,6 +12,7 @@ use crate::island::classification::records::{
 #[test]
 fn a_linked_type_only_its_crate_can_build_crosses_through_that_crates_codec() {
     let error = Record {
+        relay: Default::default(),
         name: "crate::__rydshift_extern_parser::Error".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
@@ -40,6 +41,7 @@ fn a_linked_type_only_its_crate_can_build_crosses_through_that_crates_codec() {
 fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crates_codec_of_itself()
 {
     let listed = Record {
+        relay: Default::default(),
         name: "crate::__rydshift_extern_syn::punctuated::Punctuated".to_owned(),
         parameters: vec![
             RecordParameter::Type {
@@ -84,6 +86,7 @@ fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crate
 fn a_type_holding_one_only_its_crate_can_build_requires_the_codec_of_that() {
     let polygon = "crate::__rydshift_extern_shapes::Polygon<T>";
     let geometry = Record {
+        relay: Default::default(),
         name: "crate::__rydshift_extern_shapes::Geometry".to_owned(),
         parameters: vec![RecordParameter::Type {
             name: "T".to_owned(),

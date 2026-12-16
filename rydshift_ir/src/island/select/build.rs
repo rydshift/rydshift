@@ -5,12 +5,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use super::super::classification::handles::HandleHosting;
-use super::super::classification::homes::{Alias, Place};
+use super::super::classification::homes::{Alias, Place, Relay};
 use super::super::classification::records::{Record, RecordKey, Writer};
 use super::super::classification::{Candidate, Classification};
 use super::super::manifest::{Hosted, Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
-    Copied, Exported, Released, entries_module, exports_module, payload_module, payloads_module,
+    Copied, Declaring, Exported, Released, entries_module, exports_module, payload_module,
+    payloads_module,
     support_module, wire_module,
 };
 use crate::adt::Opaque;
@@ -83,7 +84,7 @@ pub(super) fn build<'selection>(
     opaque: &'selection BTreeMap<SymbolId, Opaque>,
 ) -> IslandBuild {
     let session = &classification.session;
-    let mut modules: BTreeMap<&Place, Written<'_>> = BTreeMap::new();
+    let mut modules: BTreeMap<(&Place, &Relay), Written<'_>> = BTreeMap::new();
     let mut crossing: Vec<&RecordKey> = Vec::new();
     for Exporting {
         name,
@@ -92,7 +93,7 @@ pub(super) fn build<'selection>(
     } in islands
     {
         modules
-            .entry(&candidate.home.place)
+            .entry((&candidate.home.place, &candidate.home.relay))
             .or_default()
             .functions
             .push(Exported {
@@ -109,11 +110,15 @@ pub(super) fn build<'selection>(
     for (symbol, exports) in opaque {
         if let (Some(export), Some(Ok(handle))) =
             (&exports.drop, classification.handles.get(symbol))
-            && let HandleHosting::Local { place, lifetimes } = &handle.hosting
+            && let HandleHosting::Local {
+                place,
+                relay,
+                lifetimes,
+            } = &handle.hosting
         {
             released.push(export.clone());
             released.extend(exports.copy.clone());
-            modules.entry(place).or_default().released.push(Released {
+            modules.entry((place, relay)).or_default().released.push(Released {
                 export,
                 function: format!("drop_{}", symbol.index),
                 name: &handle.name,
@@ -126,16 +131,40 @@ pub(super) fn build<'selection>(
             });
         }
     }
-    let mut injections: Vec<Injection> = modules
-        .into_iter()
-        .map(|(place, written)| Injection {
+    // The exports of a module whose source others have too are each relayed through a group of
+    // modules of their own.
+    let mut groups = 0_usize..;
+    let mut injections = Vec::new();
+    for ((place, relay), written) in modules {
+        let group = groups.next().unwrap_or_default();
+        let declaring = match place.position {
+            Position::Block(_) => Declaring::block(),
+            Position::Brace(_)
+            | Position::After(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues
+                if !relay.0.is_empty() =>
+            {
+                Declaring::copied(format!("__rydshift_copied_{group}"))
+            }
+            Position::Brace(_)
+            | Position::After(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues => Declaring::named(),
+        };
+        injections.push(Injection {
             file: place.file.clone(),
             position: place.position,
-            source: classification
-                .renamed
-                .applied(&exports_module(&written.functions, &written.released)),
-        })
-        .collect();
+            source: classification.renamed.applied(&exports_module(
+                &written.functions,
+                &written.released,
+                &declaring,
+            )),
+        });
+        injections.extend(declaring.relays(relay, group));
+    }
     let aliases: BTreeSet<&Alias> = islands
         .iter()
         .flat_map(|export| &export.candidate.aliases)
@@ -154,13 +183,34 @@ pub(super) fn build<'selection>(
     for (symbol, identity) in &classification.payloads {
         if let Some((_, record)) = records.iter().find(|(written, _)| written == symbol) {
             payloads.push((*symbol, *identity));
+            let group = groups.next().unwrap_or_default();
+            let declaring = match record.place.position {
+                Position::Block(_) => Declaring::block(),
+                Position::Brace(_)
+                | Position::After(_)
+                | Position::End
+                | Position::IslandValuesModule
+                | Position::IslandValues
+                    if !record.relay.0.is_empty() =>
+                {
+                    Declaring::copied(format!("__rydshift_payload_{identity}"))
+                }
+                Position::Brace(_)
+                | Position::After(_)
+                | Position::End
+                | Position::IslandValuesModule
+                | Position::IslandValues => Declaring::named(),
+            };
             injections.push(Injection {
                 file: record.place.file.clone(),
                 position: record.place.position,
-                source: classification
-                    .renamed
-                    .applied(&payload_module(record, *identity)),
+                source: classification.renamed.applied(&payload_module(
+                    record,
+                    *identity,
+                    &declaring,
+                )),
             });
+            injections.extend(declaring.relays(&record.relay, group));
         }
     }
     let key = crate_key(session.unit, &session.identity);

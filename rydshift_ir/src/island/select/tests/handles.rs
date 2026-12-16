@@ -54,6 +54,7 @@ fn buffers() -> Classification {
             Ok(HandleType {
                 name: "Buffer".to_owned(),
                 hosting: HandleHosting::Local {
+                    relay: Default::default(),
                     place: place("buffers.rs", Position::Brace(80)),
                     lifetimes: 0,
                 },
@@ -437,6 +438,7 @@ fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
         Ok(HandleType {
             name: "Metadata".to_owned(),
             hosting: HandleHosting::Local {
+                relay: Default::default(),
                 place: place("metadata.rs", Position::End),
                 lifetimes: 1,
             },

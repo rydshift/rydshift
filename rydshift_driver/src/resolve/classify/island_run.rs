@@ -5,10 +5,11 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def_id::LocalDefId;
 use rydshift_ir::island::classification::refusals::CannotCross;
-use rydshift_ir::island::classification::{Candidate, Instantiated, Owner, Reach};
+use rydshift_ir::island::classification::{Audience, Candidate, Instantiated, Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
 
 use super::crossing::Crosser;
+use super::crossing::proxies::values::is_values_module;
 use crate::resolve::Resolver;
 
 impl Resolver<'_> {

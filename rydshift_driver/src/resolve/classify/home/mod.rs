@@ -5,22 +5,24 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
+use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_hir::intravisit::HirTyCtxt;
 use rustc_hir::{Impl, ItemKind, QPath};
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
 use rustc_middle::ty::{TraitRef, Ty, TyCtxt, TyKind};
-use rustc_span::def_id::LocalModId;
-use rustc_span::{BytePos, FileName, Span};
-use rydshift_ir::island::classification::homes::{Home, Place, Safety};
+use rustc_span::{FileName, Span};
+use rydshift_ir::island::classification::homes::{Home, Located, Relay, Safety};
 use rydshift_ir::island::classification::refusals::CannotCross;
-use rydshift_ir::island::manifest::Position;
 use rydshift_ir::island::shim::rooted::rooted;
 
-use super::crossing::proxies::values::is_values_module;
 use super::crossing::proxies::values::visible::Visible;
 use crate::resolve::paths::std_path;
+use block::{block_place, in_body};
+use place::{relayed, written_around};
+
+pub(super) mod block;
+pub(super) mod place;
 
 /// The file `span` is written in, as it is found on disk.
 pub(in crate::resolve) fn file_of(tcx: TyCtxt<'_>, span: Span) -> Option<PathBuf> {
@@ -30,89 +32,6 @@ pub(in crate::resolve) fn file_of(tcx: TyCtxt<'_>, span: Span) -> Option<PathBuf
     };
     // A file that cannot be found again is no place to write an export.
     std::fs::canonicalize(name.local_path()?).ok()
-}
-
-/// The end of the module `module` as a place in its source, or why nothing can be written
-/// there.
-fn module_end(tcx: TyCtxt<'_>, module: LocalDefId) -> Result<Place, CannotCross> {
-    let (contents, declaration) = tcx.hir_get_module(LocalModId::new_unchecked(module));
-    let inner = contents.spans.inner_span;
-    if inner.from_expansion() || declaration.from_expansion() {
-        return Err(CannotCross::ModuleFromMacro);
-    }
-    let file = file_of(tcx, inner).ok_or(CannotCross::ModuleWithoutFile)?;
-    // The island values are written into the island's crate as a module of their own, which
-    // what names their items is written into.
-    if is_values_module(tcx, module) {
-        return Ok(Place {
-            file,
-            position: Position::IslandValues,
-        });
-    }
-    // A module written between braces is inside its own declaration; one with a file of its
-    // own, as the crate's root is, ends where the file does.
-    if module == CRATE_DEF_ID || !declaration.contains(inner) {
-        return Ok(Place {
-            file,
-            position: Position::End,
-        });
-    }
-    // The contents of a module between braces end with the brace that closes it.
-    let brace = BytePos(inner.hi().0.saturating_sub(1));
-    let source = tcx.sess.source_map().lookup_source_file(brace);
-    let text = source.src.as_ref().ok_or(CannotCross::ModuleWithoutFile)?;
-    let start = usize::try_from(source.relative_position(brace).0)
-        .ok()
-        .ok_or(CannotCross::ModuleWithoutFile)?;
-    let closing = text.get(start..).ok_or(CannotCross::ModuleFromMacro)?;
-    let after = closing
-        .strip_prefix('}')
-        .ok_or(CannotCross::ModuleFromMacro)?;
-    let rest_of_line = after.lines().next().unwrap_or_default().trim_start();
-    if !rest_of_line.is_empty() && !rest_of_line.starts_with("//") {
-        return Err(CannotCross::CodeAfterModule);
-    }
-    Ok(Place {
-        file,
-        position: Position::Brace(u64::from(source.original_relative_byte_pos(brace).0)),
-    })
-}
-
-/// The source file of the crate's root module.
-pub(super) fn root_file(tcx: TyCtxt<'_>) -> Option<PathBuf> {
-    module_end(tcx, CRATE_DEF_ID).ok().map(|end| end.file)
-}
-
-/// The files that are the source of more than one module. What is written at the end of
-/// such a file is written into each of those modules.
-pub(super) fn shared_files(tcx: TyCtxt<'_>, modules: &[LocalDefId]) -> BTreeSet<PathBuf> {
-    let mut seen = BTreeSet::new();
-    let mut shared = BTreeSet::new();
-    for module in modules {
-        if let Ok(Place {
-            file,
-            position: Position::End,
-        }) = module_end(tcx, *module)
-            && !seen.insert(file.clone())
-        {
-            shared.insert(file);
-        }
-    }
-    shared
-}
-
-/// Where what must name the items of `module` is written: the end of the module, unless
-/// its file is another module's source too.
-pub(super) fn place(
-    tcx: TyCtxt<'_>,
-    module: LocalDefId,
-    shared: &BTreeSet<PathBuf>,
-) -> Result<Place, CannotCross> {
-    let end = module_end(tcx, module)?;
-    if end.position == Position::End && shared.contains(&end.file) {
-        return Err(CannotCross::ModuleFileShared);
-    }
-    Ok(end)
 }
 
 /// A path as the module of an impl writes it, for the module of that module's exports, which
@@ -338,15 +257,24 @@ fn implemented<'tcx>(
 /// other crate, where every item that names can be named from the impl's module, by its own path
 /// or by one it is re-exported at.
 fn typed_implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
+    let module = tcx
+        .parent_module_from_def_id(implementation)
+        .to_local_def_id();
+    typed_implementor_from(tcx, implementation, module)
+}
+
+/// The type and the trait of an impl as rustc prints them, named from `module`.
+fn typed_implementor_from(
+    tcx: TyCtxt<'_>,
+    implementation: LocalDefId,
+    module: LocalDefId,
+) -> Result<String, CannotCross> {
     let mentioned = implemented(tcx, implementation, Parameters::Unnamed)?;
     let (implemented, of_trait) = mentioned.types;
     let named = with_no_trimmed_paths!(with_crate_prefix!(match of_trait {
         Some(trait_ref) => format!("<{implemented} as {}>", trait_ref.print_only_trait_path()),
         None => format!("<{implemented}>"),
     }));
-    let module = tcx
-        .parent_module_from_def_id(implementation)
-        .to_local_def_id();
     mentioned.named_from(tcx, module, &named)
 }
 
@@ -433,6 +361,30 @@ pub(super) fn home(
 ) -> Result<Home, CannotCross> {
     let name = tcx.item_ident(def);
     let parent = tcx.local_parent(def);
+    let located = if tcx
+        .codegen_fn_attrs(def)
+        .flags
+        .contains(CodegenFnAttrFlags::TRACK_CALLER)
+    {
+        Located::Caller
+    } else {
+        Located::Own
+    };
+    let safety = if tcx.fn_sig(def).skip_binder().safety().is_unsafe() {
+        Safety::Unsafe
+    } else {
+        Safety::Safe
+    };
+    // What a body declares is named among the items of its block, where they all see each other.
+    let in_block = |item: LocalDefId, function: String| -> Result<Home, CannotCross> {
+        Ok(Home {
+            located,
+            place: block_place(tcx, item)?,
+            relay: Relay::default(),
+            function,
+            safety,
+        })
+    };
     let (module, function) = match tcx.def_kind(parent) {
         DefKind::Mod => (parent, format!("super::{name}")),
         DefKind::Impl { .. } if tcx.def_kind(tcx.local_parent(parent)) == DefKind::Mod => (
@@ -447,27 +399,71 @@ pub(super) fn home(
         ),
         // An impl inside an item, as the `const _` a derive wraps one in, is named from the
         // module around that item by its types, which its header may name otherwise there.
-        DefKind::Impl { .. } => (
-            tcx.parent_module_from_def_id(parent).to_local_def_id(),
-            format!("{}::{name}", typed_implementor(tcx, parent)?),
-        ),
+        DefKind::Impl { .. } => match typed_implementor(tcx, parent) {
+            Ok(implementor) => (
+                tcx.parent_module_from_def_id(parent).to_local_def_id(),
+                format!("{implementor}::{name}"),
+            ),
+            // One that names what its body alone declares is named there as it is written.
+            Err(_) if in_body(tcx, tcx.local_parent(parent)) => {
+                return in_block(parent, format!("{}::{name}", implementor_in_place(tcx, parent)?));
+            }
+            Err(refused) => return Err(refused),
+        },
+        _ if in_body(tcx, parent) => return in_block(def, name.to_string()),
         _ => return Err(CannotCross::OutsideModule),
     };
-    if tcx
-        .codegen_fn_attrs(def)
-        .flags
-        .contains(CodegenFnAttrFlags::TRACK_CALLER)
-    {
-        return Err(CannotCross::TrackCaller);
-    }
+    let (place, relay, function) = match relayed(tcx, module, shared) {
+        Ok((place, relay)) => (place, relay, function),
+        // A module a macro writes has no source to write into: the export is written into the
+        // nearest module around it that has, where that can name the function.
+        Err(CannotCross::ModuleFromMacro) => {
+            let (around, path, place, relay) = written_around(tcx, module, shared)?;
+            if !nameable(tcx, def.to_def_id(), around) {
+                return Err(CannotCross::ModuleFromMacro);
+            }
+            let function = match tcx.def_kind(parent) {
+                DefKind::Impl { .. } => format!(
+                    "{}::{name}",
+                    typed_implementor_from(tcx, parent, around)?
+                ),
+                _ => format!("super::{}::{}", path.join("::"), function.trim_start_matches("super::")),
+            };
+            (place, relay, function)
+        }
+        Err(other) => return Err(other),
+    };
     Ok(Home {
-        place: place(tcx, module, shared)?,
+        located,
+        place,
+        relay,
         function,
-        safety: if tcx.fn_sig(def).skip_binder().safety().is_unsafe() {
-            Safety::Unsafe
-        } else {
-            Safety::Safe
-        },
+        safety,
+    })
+}
+
+/// The type and the trait of an impl a block declares, as its header writes them there.
+fn implementor_in_place(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
+    let ItemKind::Impl(header) = &tcx.hir_expect_item(implementation).kind else {
+        return Err(CannotCross::OutsideModule);
+    };
+    let snippet = |span: Span| {
+        if span.from_expansion() {
+            return Err(CannotCross::ImplFromMacro);
+        }
+        tcx.sess
+            .source_map()
+            .span_to_snippet(span)
+            .map(|written| inferred(written.trim()))
+            .map_err(|_| CannotCross::ImplFromMacro)
+    };
+    let implementor = snippet(header.self_ty.span)?;
+    Ok(match header.of_trait {
+        Some(of_trait) => format!(
+            "<{implementor} as {}>",
+            snippet(of_trait.trait_ref.path.span)?
+        ),
+        None => format!("<{implementor}>"),
     })
 }
 

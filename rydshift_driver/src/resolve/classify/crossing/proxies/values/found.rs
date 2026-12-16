@@ -2,7 +2,14 @@
 //! again with where it was not.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
 
+use rustc_data_structures::fx::FxHashMap;
+use rustc_hir::def::DefKind;
+use rustc_hir::def_id::LocalDefId;
+use rustc_middle::ty::TyCtxt;
+use rydshift_ir::island::adapters::{self, SourceEdit};
+use rydshift_ir::island::classification::homes::Place;
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::symbol::SymbolId;

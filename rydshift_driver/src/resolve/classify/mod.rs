@@ -39,7 +39,7 @@ use forced::forced_items;
 use foreign::foreign_imports;
 use found::Found;
 use handles::{destroyed_types, implemented, sealed_types};
-use home::{place, root_file, shared_files};
+use home::place::{place, root_file, shared_files};
 use layout::layout_facts;
 use scan::scan_body;
 pub use scanned::ScannedCrate;

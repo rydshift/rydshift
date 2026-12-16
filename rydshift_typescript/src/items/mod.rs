@@ -262,7 +262,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     }
                 };
                 self.island_signature.set(outer);
-                return binding;
+                return self.tracked_binding(function, binding);
             }
             Code::Declared { .. } => {
                 self.error_unplaced("rydshift: a function of a linked crate declared without its body; this is a bug in rydshift");

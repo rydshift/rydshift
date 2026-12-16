@@ -14,15 +14,36 @@ pub struct Place {
     pub position: Position,
 }
 
+/// The modules around one whose source is another module's too, out to the nearest whose source
+/// is its own, each by its end and its name for the module inside it. What the copied module
+/// exports is declared there with no name, as every copy declares it, and handed out through
+/// these to the last, which names it. Empty for a module whose source is its own.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Debug,
+)]
+pub struct Relay(pub Vec<(Place, String)>);
+
 /// Where the export of an island function is written, and how it names the function.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Home {
     /// The end of the module the function is declared in.
     pub place: Place,
+    pub relay: Relay,
     /// The function as what is written there names it: through the module for a function
     /// of the module, and through its impl for a method.
     pub function: String,
     pub safety: Safety,
+    pub located: Located,
+}
+
+/// Where a panic of the function is reported to have begun.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Located {
+    /// Where it began, in the function or past it.
+    Own,
+    /// Where it was called from, as `#[track_caller]` says: the export calls it, so the program
+    /// raises a panic located at that call where it called the export.
+    Caller,
 }
 
 /// A name the crate's root gives one of its types that the module an export is written into cannot

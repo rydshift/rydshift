@@ -1,7 +1,7 @@
 //! The payloads of `io::Error` that cross as their values: each type's functions beside its
 //! codec, exported by names its identity makes, and the crate's table, which declares them.
 
-use super::super::{payload_module, payloads_module};
+use super::super::{Declaring, payload_module, payloads_module};
 use super::record;
 use crate::call::TypeIdentity;
 use crate::island::classification::records::{Fields, RecordShape};
@@ -9,7 +9,7 @@ use crate::island::classification::records::{Fields, RecordShape};
 #[test]
 fn a_payloads_functions_are_exported_by_its_identity_beside_its_codec() {
     let loud = record("Loud", RecordShape::Struct(Fields::Tuple(1)));
-    let written = payload_module(&loud, TypeIdentity(0xab));
+    let written = payload_module(&loud, TypeIdentity(0xab), &Declaring::named());
     let name = "__rydshift_payload_000000000000000000000000000000ab";
     assert!(written.starts_with(&format!("mod {name} {{ ")), "{written}");
     for function in ["is", "decode", "give", "forget"] {

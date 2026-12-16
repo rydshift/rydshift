@@ -85,35 +85,19 @@ pub struct Exported<'island> {
     pub proxies: &'island Proxies,
 }
 
-/// A type whose values stay in the island, and the export that drops one the host lets go.
-pub struct Released<'island> {
-    pub export: &'island str,
-    /// The name of the function that is exported, which is unique in its module.
-    pub function: String,
-    /// The type as its module names it.
-    pub name: &'island str,
-    /// How many lifetimes the type is generic over.
-    pub lifetimes: usize,
-    /// The export that copies a value of the type, which is `Copy`.
-    pub copied: Option<Copied<'island>>,
-    /// How a pointer reaches a value of the type: the host hands back the metadata of a wide
-    /// one beside the address.
-    pub pointer: Pointer,
-}
-
-/// The export that copies a value of a type that is `Copy` into a box of its own.
-pub struct Copied<'island> {
-    pub export: &'island str,
-    /// The name of the function that is exported, which is unique in its module.
-    pub function: String,
-}
-
 /// The call of the function with `arguments`, from the module of its exports.
 fn call(home: &Home, arguments: &[String]) -> String {
     let call = format!("{}({})", home.function, arguments.join(", "));
-    match home.safety {
+    let call = match home.safety {
         Safety::Safe => call,
         Safety::Unsafe => format!("unsafe {{ {call} }}"),
+    };
+    match home.located {
+        Located::Own => call,
+        // Said where the call is, on its line: a panic located on that line is the caller's.
+        Located::Caller => format!(
+            "{{ crate::{SUPPORT_MODULE}::tracked(crate::__rydshift_extern_core::panic::Location::caller()); {call} }}"
+        ),
     }
 }
 
@@ -168,8 +152,8 @@ fn direct_param(index: usize, param: DirectParam) -> (String, Option<String>) {
 /// elements are and how many.
 fn direct_export(
     exported: &Exported<'_>,
-    params: &[DirectParam],
-    output: Option<Scalar>,
+    (params, output): (&[DirectParam], Option<Scalar>),
+    declaring: &Declaring,
 ) -> String {
     let mut declared = Vec::new();
     let mut made = String::new();
@@ -186,18 +170,27 @@ fn direct_export(
     // A value the function takes back may borrow what its call keeps, as long as it lives.
     let body =
         format!("{{ let _kept = crate::{WIRE_MODULE}::kept::Frame::enter(); {made}{call} }}");
-    format!(
-        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {body}) }}",
-        export = exported.export,
-        function = exported.function,
-        declared = declared.join(", "),
+    declaring.function(
+        Signature {
+            export: exported.export.to_owned(),
+            visibility: "pub ",
+            abi: "extern \"C\" ",
+            function: exported.function.clone(),
+            params: declared,
+            output,
+        },
+        &format!("{{ crate::{SUPPORT_MODULE}::guarded(|| {body}) }}"),
     )
 }
 
 /// The export of a function whose values cross as bytes: it reads each argument into a
 /// value it holds, hands the function those or lends them, and writes what the function
 /// gives back, after whatever the function was lent to change.
-fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> String {
+fn bytes_export(
+    exported: &Exported<'_>,
+    (params, output): (&[Lend], &Given),
+    declaring: &Declaring,
+) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let mut held = String::new();
     let mut arguments = Vec::new();
@@ -333,45 +326,53 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             format!("use self::{module}::*; "),
         )
     };
-    format!(
-        "{items}#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}() {{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
-        export = exported.export,
-        function = exported.function,
+    let body = format!(
+        "{{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
         types = proxies::types_read(exported.proxies),
     );
-    let Some(copied) = &released.copied else {
-        return release;
-    };
-    // A copy is the value's bytes in a box of their own; making one runs nothing that panics.
-    // It keeps what the value it copies keeps.
-    format!(
-        "{release} #[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) -> usize {{ crate::{SUPPORT_MODULE}::guarded(|| {{ let _kept = {wire}::kept::Frame::enter(); unsafe {{ {wire}::handle::give(*{wire}::handle::borrow::<super::{name}{lifetimes}>({wire}::handle::Address(address))) }}.0 }}) }}",
-        export = copied.export,
-        function = copied.function,
-        name = released.name,
-    )
+    let declared = declaring.function(
+        Signature {
+            export: exported.export.to_owned(),
+            visibility: "pub ",
+            abi: "extern \"C\" ",
+            function: exported.function.clone(),
+            params: Vec::new(),
+            output: String::new(),
+        },
+        &body,
+    );
+    format!("{items}{declared}")
 }
 
 /// What is written into one module for its island functions and its types that stay in the
 /// island: the exports of those functions, and the exports that drop values of those types. It
 /// is one line, so that it can be written before the module's closing brace without moving
 /// anything to another line.
-pub fn exports_module(functions: &[Exported<'_>], released: &[Released<'_>]) -> String {
+pub fn exports_module(
+    functions: &[Exported<'_>],
+    released: &[Released<'_>],
+    declaring: &Declaring,
+) -> String {
     // An impl names its type and its trait as its module does, and so does the export of a
     // method of it: everything the module can name is named here the same way.
-    let mut source = format!("mod {EXPORTS_MODULE} {{ use super::*; ");
+    let (opened, closed) = declaring.opened(EXPORTS_MODULE);
+    let mut source = format!("{opened}{}", declaring.glob());
     for exported in functions {
         source.push_str(&match exported.crossing {
-            Crossing::Direct { params, output } => direct_export(exported, params, *output),
-            Crossing::Bytes { params, output } => bytes_export(exported, params, output),
+            Crossing::Direct { params, output } => {
+                direct_export(exported, (params, *output), declaring)
+            }
+            Crossing::Bytes { params, output } => {
+                bytes_export(exported, (params, output), declaring)
+            }
         });
         source.push(' ');
     }
     for type_released in released {
-        source.push_str(&release_export(type_released));
+        source.push_str(&release_export(type_released, declaring));
         source.push(' ');
     }
-    source.push('}');
+    source.push_str(closed);
     source
 }
 
@@ -383,6 +384,8 @@ mod lent;
 mod payloads;
 mod proxies;
 mod records;
+mod relays;
+mod released;
 pub mod rooted;
 mod taking;
 pub mod values;
@@ -393,5 +396,9 @@ pub use proxies::{proxies_path, slot_types};
 mod tests;
 
 pub use codecs::{codecs_module, record_injections};
+pub use relays::Declaring;
+pub use released::{Copied, Released};
+use released::release_export;
+use relays::Signature;
 pub use entries::{entries_module, entry_exports};
 pub use payloads::{payload_module, payloads_module};

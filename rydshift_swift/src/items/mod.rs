@@ -230,7 +230,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 };
                 self.island_signature.set(outer);
-                return binding;
+                return self.tracked_binding(function, member, binding?);
             }
             Code::Declared { .. } => {
                 self.error_unplaced(

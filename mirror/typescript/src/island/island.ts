@@ -10,6 +10,7 @@ import { startSystem, type System } from "./system/client.ts";
 import { control, streamsOf } from "./threads.ts";
 import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
 import { thrownBy } from "./proxies.ts";
+import { trackedSite } from "./tracked.ts";
 import { Reader, Writer, written } from "./wire.ts";
 
 // How a call into an island ended, as the `outcome` of the island's support says it.
@@ -258,7 +259,10 @@ function message(island: Island): string {
 	return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
 }
 
-/** Where the island's last panic began, as its hook kept it: nothing where Rust gave none. */
+/**
+ * Where the island's last panic began, as its hook kept it. It gives none for one located at its
+ * call of a `#[track_caller]` function, which began where the program called that function.
+ */
 function panicLocation(island: Island): Location | undefined {
 	const pointer: unknown = entry(island, LOCATION_FILE)();
 	const length: unknown = entry(island, LOCATION_FILE_LENGTH)();
@@ -267,7 +271,7 @@ function panicLocation(island: Island): Location | undefined {
 	if (typeof pointer !== "bigint" || typeof length !== "bigint" || typeof line !== "number" || typeof column !== "number") {
 		throw new Error("the island gave no location for a call that panicked");
 	}
-	if (pointer === 0n) return undefined;
+	if (pointer === 0n) return trackedSite();
 	const file = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes(island.instance.memory, place(pointer), place(length)));
 	return at(file, line, column);
 }

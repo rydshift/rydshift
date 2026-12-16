@@ -5,6 +5,7 @@ mod assigned;
 mod body;
 mod calls;
 mod capabilities;
+mod crate_generation;
 pub mod conformance;
 mod decisions;
 mod drops;
@@ -28,7 +29,6 @@ mod witnesses;
 
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
-use std::path::PathBuf;
 
 use rustc_hash::{FxHashMap, FxHashSet};
 

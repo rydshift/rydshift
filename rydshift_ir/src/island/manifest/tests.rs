@@ -21,6 +21,7 @@ fn symbol(index: usize) -> SymbolId {
 /// record of the symbol `uses`.
 fn note(codec: RecordCodec, uses: usize) -> Record {
     Record {
+        relay: Default::default(),
         name: "super::Note".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
@@ -197,5 +198,43 @@ fn a_brace_inside_a_character_of_several_bytes_is_refused() {
     assert_eq!(
         inject(text, &[injection(Position::Brace(4), "x")]),
         Err(Misplaced::Brace { offset: 4 })
+    );
+}
+
+#[test]
+fn source_after_an_item_is_written_where_its_line_ends_but_for_a_comment() {
+    let text = "mod a {\n    fn f() {} // f\n} fn after() {}\n".to_owned();
+    assert_eq!(
+        inject(text, &[injection(Position::After(21), " mod added {}")]),
+        Ok("mod a {\n    fn f() {} mod added {} // f\n} fn after() {}\n".to_owned())
+    );
+}
+
+#[test]
+fn a_byte_with_code_after_it_on_its_line_is_refused_as_an_item_s_end() {
+    let text = "mod a { fn f() {} } fn after() {}\n".to_owned();
+    assert_eq!(
+        inject(text.clone(), &[injection(Position::After(17), "x")]),
+        Err(Misplaced::After { offset: 17 })
+    );
+    assert_eq!(
+        inject(text, &[injection(Position::After(900), "x")]),
+        Err(Misplaced::After { offset: 900 })
+    );
+}
+
+#[test]
+fn source_in_a_block_is_written_where_a_statement_s_line_ends() {
+    let text = "fn f() {\n    struct Local;\n    let _ = 1;\n}\n".to_owned();
+    let at = text.find("Local;").map_or(0, |at| at + "Local;".len());
+    assert_eq!(
+        inject(
+            text,
+            &[injection(
+                Position::Block(u64::try_from(at).unwrap_or_default()),
+                " const _: () = {};"
+            )]
+        ),
+        Ok("fn f() {\n    struct Local; const _: () = {};\n    let _ = 1;\n}\n".to_owned())
     );
 }

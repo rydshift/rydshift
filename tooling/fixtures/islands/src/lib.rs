@@ -38,6 +38,8 @@ pub mod island_impl_handles;
 pub mod island_kept_references;
 pub mod island_layouts;
 pub mod island_lent_to_methods;
+pub mod island_numbering;
+pub mod island_placed;
 pub mod island_linked_records;
 pub mod island_marked;
 pub mod island_methods;

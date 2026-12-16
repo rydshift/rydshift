@@ -7,7 +7,7 @@ use super::{ENTRIES_MODULE, SUPPORT_MODULE};
 
 /// What the host reaches of the support: the name of each function, which is also the name
 /// of its export after the crate's key, its parameters and what it gives back.
-const ENTRIES: [(&str, &str, &str); 15] = [
+const ENTRIES: [(&str, &str, &str); 16] = [
     ("outcome", "", "u32"),
     ("message", "", "*const u8"),
     ("message_length", "", "usize"),
@@ -23,6 +23,7 @@ const ENTRIES: [(&str, &str, &str); 15] = [
     ("flush_out", "", "()"),
     ("name_thread", "", "()"),
     ("end_main_thread", "", "()"),
+    ("caller_site", "line: u32, column: u32", "()"),
 ];
 
 /// What the host reaches of an error trait object the island keeps, through the codec: the
@@ -102,7 +103,13 @@ pub fn entry_exports(key: &str) -> Vec<String> {
 pub fn entries_module(key: &str) -> String {
     let mut source = format!("mod {ENTRIES_MODULE} {{ ");
     for (name, params, output) in ENTRIES {
-        let arguments = params.split(':').next().unwrap_or_default();
+        let arguments: Vec<&str> = params
+            .split(',')
+            .filter_map(|param| param.split(':').next())
+            .map(str::trim)
+            .filter(|name| !name.is_empty())
+            .collect();
+        let arguments = arguments.join(", ");
         source.push_str(&format!(
             "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {name}({params}) -> {output} {{ crate::{SUPPORT_MODULE}::{name}({arguments}) }} ",
             export = export_name(key, name),

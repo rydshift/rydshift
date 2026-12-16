@@ -261,6 +261,7 @@ fn a_declaration_that_is_no_item_goes_into_the_island_unreported() {
 /// A record of plain data named `name`, declared at the end of `file`, whose codec reaches `uses`.
 fn plain(name: &str, file: &str, uses: &[RecordKey]) -> Record {
     Record {
+        relay: Default::default(),
         name: name.to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),

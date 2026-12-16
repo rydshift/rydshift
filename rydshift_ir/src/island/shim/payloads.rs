@@ -20,19 +20,57 @@ fn exported(identity: TypeIdentity, function: &str) -> String {
 
 /// How the island reads, gives back and lets go of a payload of `record`'s type, whose identity
 /// is `identity`: a module beside the type's codec, as `record.name` names the type from there.
-pub fn payload_module(record: &Record, identity: TypeIdentity) -> String {
+pub fn payload_module(record: &Record, identity: TypeIdentity, declaring: &Declaring) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let ty = &record.name;
     let boxed = format!("{wire}::payload::Boxed");
-    let [is, decode, give, forget] = FUNCTIONS.map(|function| exported(identity, function));
-    format!(
-        "mod __rydshift_payload_{identity} {{ \
-         #[unsafe(export_name = \"{is}\")] fn is(payload: &(dyn crate::__rydshift_extern_std::error::Error + 'static)) -> bool {{ payload.is::<{ty}>() }} \
-         #[unsafe(export_name = \"{decode}\")] fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<{boxed}, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok(crate::__rydshift_extern_std::boxed::Box::new(<{ty} as {wire}::Decode>::decode(input)?)) }} \
-         #[unsafe(export_name = \"{give}\")] fn give(payload: {boxed}, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong>, {boxed}> {{ payload.downcast::<{ty}>().map(|value| {wire}::Give::give(*value, output)) }} \
-         #[unsafe(export_name = \"{forget}\")] fn forget(payload: {boxed}) -> crate::__rydshift_extern_core::result::Result<(), {boxed}> {{ payload.downcast::<{ty}>().map(|value| {wire}::Forget::forget(*value)) }} \
-         }}"
-    )
+    let core = "crate::__rydshift_extern_core";
+    let declared = |function: &str, params: &[String], output: String, body: String| {
+        declaring.function(
+            Signature {
+                export: exported(identity, function),
+                visibility: "",
+                abi: "",
+                function: function.to_owned(),
+                params: params.to_vec(),
+                output,
+            },
+            &body,
+        )
+    };
+    let functions = [
+        declared(
+            "is",
+            &["payload: &(dyn crate::__rydshift_extern_std::error::Error + 'static)".to_owned()],
+            " -> bool".to_owned(),
+            format!("{{ payload.is::<{ty}>() }}"),
+        ),
+        declared(
+            "decode",
+            &[format!("input: &mut {wire}::Input<'_>")],
+            format!(" -> {core}::result::Result<{boxed}, {wire}::Malformed>"),
+            format!(
+                "{{ {core}::result::Result::Ok(crate::__rydshift_extern_std::boxed::Box::new(<{ty} as {wire}::Decode>::decode(input)?)) }}"
+            ),
+        ),
+        declared(
+            "give",
+            &[
+                format!("payload: {boxed}"),
+                "output: &mut crate::__rydshift_extern_std::vec::Vec<u8>".to_owned(),
+            ],
+            format!(" -> {core}::result::Result<{core}::result::Result<(), {wire}::TooLong>, {boxed}>"),
+            format!("{{ payload.downcast::<{ty}>().map(|value| {wire}::Give::give(*value, output)) }}"),
+        ),
+        declared(
+            "forget",
+            &[format!("payload: {boxed}")],
+            format!(" -> {core}::result::Result<(), {boxed}>"),
+            format!("{{ payload.downcast::<{ty}>().map(|value| {wire}::Forget::forget(*value)) }}"),
+        ),
+    ];
+    let (opened, closed) = declaring.opened(&format!("__rydshift_payload_{identity}"));
+    format!("{opened}{} {closed}", functions.join(" "))
 }
 
 /// The table of the payloads of the types `identities` name, which a crate's root holds: empty in

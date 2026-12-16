@@ -16,7 +16,7 @@
 use crate::__rydshift_extern_std::cell::{Cell, RefCell};
 use crate::__rydshift_extern_std::fmt::Display;
 use crate::__rydshift_extern_std::io::Write;
-use crate::__rydshift_extern_std::panic::{self, AssertUnwindSafe, PanicHookInfo};
+use crate::__rydshift_extern_std::panic::{self, AssertUnwindSafe, Location, PanicHookInfo};
 use crate::__rydshift_extern_std::sync::Once;
 use crate::__rydshift_extern_std::{any::Any, borrow::ToOwned, string::ToString};
 use crate::__rydshift_extern_std::{boxed::Box, format, string::String, thread_local, vec::Vec};
@@ -57,6 +57,7 @@ struct CallerThread {
 }
 
 /// An owned copy of the location the panic hook is lent.
+#[derive(Clone)]
 struct PanicLocation {
     file: String,
     line: u32,
@@ -74,6 +75,12 @@ thread_local! {
     static CALLED: Cell<bool> = const { Cell::new(false) };
     /// The location of the latest panic begun during the current call.
     static PANIC_LOCATION: RefCell<Option<PanicLocation>> = const { RefCell::new(None) };
+    /// Where the current call's export calls a `#[track_caller]` function, on its line.
+    static TRACKED: Cell<Option<&'static Location<'static>>> = const { Cell::new(None) };
+    /// Where the program called the function of the next call, which a native host says.
+    static CALLER_SITE: RefCell<Option<PanicLocation>> = const { RefCell::new(None) };
+    /// The same, of the current call.
+    static CURRENT_SITE: RefCell<Option<PanicLocation>> = const { RefCell::new(None) };
     /// What the host calls the thread, which std, never having started it, does not know.
     static CALLER_THREAD: RefCell<Option<CallerThread>> = const { RefCell::new(None) };
     /// The program's panic unwinding through the island, by the host's number for it, and
@@ -100,7 +107,7 @@ fn hook(
             let named = CALLER_THREAD.with(|slot| {
                 slot.borrow()
                     .as_ref()
-                    .is_some_and(|thread| reported(info, thread))
+                    .is_some_and(|thread| reported(info, located(info).as_ref(), thread))
             });
             if !named {
                 report(info);
@@ -108,11 +115,7 @@ fn hook(
         } else if !CALLED.get() {
             report(info);
         } else {
-            let location = info.location().map(|location| PanicLocation {
-                file: location.file().to_owned(),
-                line: location.line(),
-                column: location.column(),
-            });
+            let location = located(info);
             PANIC_LOCATION.with(|slot| slot.replace(location));
             if cfg!(panic = "abort") {
                 let location = PANIC_LOCATION.take();
@@ -127,11 +130,33 @@ fn hook(
     }
 }
 
-/// Writes what Rust's default hook writes of the panic `info` describes, on the thread the host
-/// calls `thread`, and the note on backtraces, which a process that aborts writes once. False
-/// where the panic has no location, which the default hook then reports.
-fn reported(info: &PanicHookInfo<'_>, thread: &CallerThread) -> bool {
-    let Some(location) = info.location() else {
+/// Where the panic `info` describes began. One located on the line where the export calls a
+/// `#[track_caller]` function is the caller's: where the host said the program called it, or
+/// none, and the host raises the panic where the program called.
+fn located(info: &PanicHookInfo<'_>) -> Option<PanicLocation> {
+    let location = info.location()?;
+    if TRACKED
+        .get()
+        .is_some_and(|site| site.file() == location.file() && site.line() == location.line())
+    {
+        return CURRENT_SITE.with(|slot| slot.borrow().clone());
+    }
+    Some(PanicLocation {
+        file: location.file().to_owned(),
+        line: location.line(),
+        column: location.column(),
+    })
+}
+
+/// Writes what Rust's default hook writes of the panic `info` describes, begun at `location`, on
+/// the thread the host calls `thread`, and the note on backtraces, which a process that aborts
+/// writes once. False where the panic has no location, which the default hook then reports.
+fn reported(
+    info: &PanicHookInfo<'_>,
+    location: Option<&PanicLocation>,
+    thread: &CallerThread,
+) -> bool {
+    let Some(location) = location else {
         return false;
     };
     // A report standard error refuses has nowhere else to go, as the default hook's has not.
@@ -140,9 +165,9 @@ fn reported(info: &PanicHookInfo<'_>, thread: &CallerThread) -> bool {
         "\nthread '{}' ({}) panicked at {}:{}:{}:\n{}\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
         thread.name,
         thread.id,
-        location.file(),
-        location.line(),
-        location.column(),
+        location.file,
+        location.line,
+        location.column,
         message_of(info.payload()),
     );
     true
@@ -179,8 +204,12 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     OUTCOME.with(|slot| slot.replace(Outcome::Returned));
     PANIC_LOCATION.with(|slot| slot.replace(None));
     let called = CALLED.replace(true);
+    let tracked = TRACKED.replace(None);
+    let site = CURRENT_SITE.replace(CALLER_SITE.take());
     let result = panic::catch_unwind(AssertUnwindSafe(body));
     CALLED.set(called);
+    TRACKED.set(tracked);
+    CURRENT_SITE.replace(site);
     let (value, ended) = match result {
         Ok(value) => (value, Outcome::Returned),
         Err(payload)
@@ -224,6 +253,22 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     };
     OUTCOME.with(|slot| slot.replace(outcome));
     value
+}
+
+/// Says where the export calls a `#[track_caller]` function: `site` is on the call's line.
+pub fn tracked(site: &'static Location<'static>) {
+    TRACKED.set(Some(site));
+}
+
+/// Keeps where the program calls the function of its next call, at `line` and `column` of the
+/// file whose name the host wrote as the input, for a panic located at that call to report.
+pub fn caller_site(line: u32, column: u32) {
+    // A name that is not UTF-8, which no Rust file's is, leaves the site unknown, and the host
+    // raises the panic where the program called, as it would at the site.
+    let file = INPUT.with(|input| String::from_utf8(input.borrow().clone()).ok());
+    CALLER_SITE.with(|slot| {
+        slot.replace(file.map(|file| PanicLocation { file, line, column }));
+    });
 }
 
 /// Where a panic's payload is, which tells one apart from another.

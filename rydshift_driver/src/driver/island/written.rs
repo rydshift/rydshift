@@ -279,11 +279,19 @@ impl Moved {
             .into_iter()
             .map(|injection| {
                 let position = match injection.position {
-                    Position::Brace(offset) => {
+                    Position::Brace(offset) | Position::After(offset) | Position::Block(offset) => {
                         let text = std::fs::read_to_string(&injection.file).map_err(|error| {
                             format!("cannot read {}: {error}", injection.file.display())
                         })?;
-                        Position::Brace(copied_position(&text, offset))
+                        let copied = copied_position(&text, offset);
+                        match injection.position {
+                            Position::After(_) => Position::After(copied),
+                            Position::Block(_) => Position::Block(copied),
+                            Position::Brace(_)
+                            | Position::End
+                            | Position::IslandValuesModule
+                            | Position::IslandValues => Position::Brace(copied),
+                        }
                     }
                     Position::End | Position::IslandValuesModule | Position::IslandValues => {
                         injection.position

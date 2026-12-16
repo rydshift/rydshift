@@ -186,27 +186,33 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         swift_params.extend(self.projected_drop_params());
         if function.caller.tracks() {
-            let label = match member {
-                Member::TraitImpl {
-                    trait_id: TraitId::Std(_),
-                    ..
-                } => Some("at".to_owned()),
-                Member::Module
-                | Member::Inherent(_)
-                | Member::Platform(_)
-                | Member::TraitImpl {
-                    trait_id: TraitId::User(_),
-                    ..
-                }
-                | Member::TraitDefault(_) => None,
-            };
-            swift_params.push(Param {
-                escaping: true,
-                label,
-                name: CALLER.to_owned(),
-                ty: Runtime::Location.ty(Vec::new()),
-                inout: false,
-            });
+            swift_params.push(caller_param(member));
         }
+    }
+}
+
+/// The parameter a `#[track_caller]` function of `member` takes where it is called by: labeled as
+/// the runtime's protocols label it in an impl of a standard trait.
+pub(crate) fn caller_param(member: Member<'_>) -> Param {
+    let label = match member {
+        Member::TraitImpl {
+            trait_id: TraitId::Std(_),
+            ..
+        } => Some("at".to_owned()),
+        Member::Module
+        | Member::Inherent(_)
+        | Member::Platform(_)
+        | Member::TraitImpl {
+            trait_id: TraitId::User(_),
+            ..
+        }
+        | Member::TraitDefault(_) => None,
+    };
+    Param {
+        escaping: true,
+        label,
+        name: CALLER.to_owned(),
+        ty: Runtime::Location.ty(Vec::new()),
+        inout: false,
     }
 }

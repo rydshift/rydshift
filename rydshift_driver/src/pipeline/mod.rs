@@ -230,7 +230,9 @@ impl<'tcx> Classified<'tcx> {
         // What is written into a file is written into it as it is on disk.
         if let Some(build) = &mut selection.build {
             for injection in &mut build.injections {
-                if let Position::Brace(at) = &mut injection.position {
+                if let Position::Brace(at) | Position::After(at) | Position::Block(at) =
+                    &mut injection.position
+                {
                     *at = self.resolver.byte_on_disk(&injection.file, *at);
                 }
             }

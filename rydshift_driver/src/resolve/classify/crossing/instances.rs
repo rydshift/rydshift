@@ -16,7 +16,7 @@ use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::classification::{Candidate, Instantiated};
 use rydshift_ir::island::renamed::Renamed;
 
-use super::super::home::place;
+use super::super::home::place::place;
 use super::Crosser;
 use super::proxies::values::visible::Visible;
 use super::proxies::{path_named, printed};

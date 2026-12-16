@@ -5,12 +5,13 @@ use std::collections::BTreeMap;
 
 use super::super::classification::homes::Place;
 use super::super::classification::records::{Record, RecordCodec, RecordCrossing};
-use super::super::manifest::Injection;
+use super::super::manifest::{Injection, Position};
 use super::bridged::{bridged_impls, host_wire, relayed_impls};
 use super::lent::{kept_codec, lent_codec, lent_forgetting};
 use super::records::{
     borrowing_giving, record_decoding, record_encoding, record_forgetting, record_giving,
 };
+use super::relays::Declaring;
 use super::wide::wide_codec;
 use super::{CODECS_MODULE, WIRE_MODULE};
 use crate::adt::Pointer;
@@ -18,7 +19,21 @@ use crate::adt::Pointer;
 /// The codecs of the structs and enums written into one module, in one line as the exports
 /// are: each half its type crosses by.
 pub fn codecs_module(records: &[&Record]) -> String {
-    let mut source = format!("mod {CODECS_MODULE} {{ ");
+    // The records of one call are written at one place, which inside a function's body is among
+    // the items of a block.
+    let declaring = match records.first().map(|record| record.place.position) {
+        Some(Position::Block(_)) => Declaring::block(),
+        Some(
+            Position::Brace(_)
+            | Position::After(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues,
+        )
+        | None => Declaring::named(),
+    };
+    let (opened, closed) = declaring.opened(CODECS_MODULE);
+    let mut source = opened;
     for record in records {
         let gives = record.crossing().ways().gives();
         let lends = record.crossing().ways().lends();
@@ -78,7 +93,7 @@ pub fn codecs_module(records: &[&Record]) -> String {
         source.push_str(&relayed_impls(record));
         source.push(' ');
     }
-    source.push('}');
+    source.push_str(closed);
     source
 }
 

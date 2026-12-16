@@ -15,7 +15,7 @@ use rustc_middle::ty::{
     AdtDef, Clause, ClauseKind, GenericArgs, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt,
     TyKind,
 };
-use rydshift_ir::island::classification::homes::Place;
+use rydshift_ir::island::classification::homes::{Place, Relay};
 use rydshift_ir::island::classification::records::{
     Record, RecordCodec, RecordKey, RecordParameter, Ways, Writer,
 };
@@ -23,7 +23,8 @@ use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::island::manifest::Position;
 use rydshift_ir::island::shim::rooted::rooted;
 
-use super::super::super::home::place;
+use super::super::super::home::block::{block_place, in_body};
+use super::super::super::home::place::{place, relayed};
 use super::super::super::linked_place::linked_place;
 use super::super::{Crosser, Refused, Walked};
 use super::through::Required;
@@ -87,6 +88,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 run_lived: BTreeSet::new(),
                 lasting: false,
                 place,
+                relay: Relay::default(),
                 codec: RecordCodec::Bridged { host, ways },
                 uses,
             },
@@ -160,6 +162,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             bounds,
             through,
             place,
+            relay: Relay::default(),
         })
     }
 
@@ -178,17 +181,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let module = tcx.local_parent(local);
         if tcx.def_kind(module) != DefKind::Mod {
             return Err(refused(Why::Local));
-        }
-        let place = place(tcx, module, self.shared)
-            .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
+        };
         let Required { read, through } = self.required_of(adt);
         let (parameters, bounds) = generic_parts(tcx, adt.did(), &read);
         Ok(Named {
-            name: format!("super::{}", tcx.item_ident(local)),
+            name: format!("{beside}{}", tcx.item_ident(local)),
             parameters,
             bounds,
             through,
             place,
+            relay,
         })
     }
 
@@ -211,6 +213,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             bounds: Vec::new(),
             through: Vec::new(),
             place,
+            relay: Relay::default(),
         })
     }
 
@@ -235,6 +238,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             bounds,
             through,
             place,
+            relay: Relay::default(),
         })
     }
 }

@@ -54,6 +54,13 @@ pub enum Position {
     /// At this byte of the file as it is on disk: the brace that closes a module written
     /// between braces.
     Brace(u64),
+    /// At this byte of the file as it is on disk, after which its line holds nothing but blank
+    /// space and a comment: the end of an item of a module written between braces, or of its
+    /// opening brace, where the module's closing brace has code after it on its line.
+    After(u64),
+    /// The same, inside the body of a function: the end of an item or a statement of a block, where
+    /// what is written is written as the block's own items.
+    Block(u64),
     /// After everything else in the file.
     End,
     /// The module of the crate's island values, after everything else in the crate's root
@@ -86,6 +93,8 @@ pub struct SourceFile {
 pub enum Misplaced {
     /// The byte does not close a module: the file is not the one that was analysed.
     Brace { offset: u64 },
+    /// The byte has more than blank space and a comment after it on its line.
+    After { offset: u64 },
     /// Source written into the module of island values, which the file is not given.
     IslandValues,
 }
@@ -96,6 +105,10 @@ impl fmt::Display for Misplaced {
             Misplaced::Brace { offset } => write!(
                 formatter,
                 "byte {offset} does not close a module, so the file changed after it was analysed"
+            ),
+            Misplaced::After { offset } => write!(
+                formatter,
+                "byte {offset} does not end an item's line, so the file changed after it was analysed"
             ),
             Misplaced::IslandValues => formatter.write_str(
                 "source is written into the module of island values of a file that is not given that module; this is a bug in rydshift",
@@ -108,25 +121,47 @@ impl fmt::Display for Misplaced {
 /// across a line: what follows a module's closing brace keeps its line, and only the brace
 /// itself moves along its own.
 pub fn inject(mut text: String, injections: &[Injection]) -> Result<String, Misplaced> {
-    // What is written before one brace is written there together, in the order it is given.
-    let mut braces: BTreeMap<u64, String> = BTreeMap::new();
+    // What is written at one byte is written there together, in the order it is given.
+    let mut bytes: BTreeMap<u64, (Position, String)> = BTreeMap::new();
     for injection in injections {
         match injection.position {
-            Position::Brace(offset) => braces
+            Position::Brace(offset) | Position::After(offset) | Position::Block(offset) => bytes
                 .entry(offset)
-                .or_default()
+                .or_insert_with(|| (injection.position, String::new()))
+                .1
                 .push_str(&injection.source),
             Position::End | Position::IslandValuesModule | Position::IslandValues => {}
         }
     }
     // From the last to the first, so that an offset is still where it was when it is used.
-    for (offset, source) in braces.into_iter().rev() {
-        let index = usize::try_from(offset)
+    for (offset, (position, source)) in bytes.into_iter().rev() {
+        let misplaced = match position {
+            Position::After(_) | Position::Block(_) => Misplaced::After { offset },
+            Position::Brace(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues => Misplaced::Brace { offset },
+        };
+        let Some(rest) = usize::try_from(offset)
             .ok()
-            .ok_or(Misplaced::Brace { offset })?;
-        if text.as_bytes().get(index) != Some(&b'}') {
-            return Err(Misplaced::Brace { offset });
+            .and_then(|index| text.get(index..))
+        else {
+            return Err(misplaced);
+        };
+        let placed = match position {
+            Position::After(_) | Position::Block(_) => {
+                let line = rest.lines().next().unwrap_or_default().trim_start();
+                line.is_empty() || line.starts_with("//")
+            }
+            Position::Brace(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues => rest.starts_with('}'),
+        };
+        if !placed {
+            return Err(misplaced);
         }
+        let index = text.len().saturating_sub(rest.len());
         text.insert_str(index, &source);
     }
     let inside: String = injections
@@ -146,7 +181,10 @@ pub fn inject(mut text: String, injections: &[Injection]) -> Result<String, Misp
                 placed_inside = true;
                 module
             }
-            Position::Brace(_) | Position::IslandValues => continue,
+            Position::Brace(_)
+            | Position::After(_)
+            | Position::Block(_)
+            | Position::IslandValues => continue,
         };
         // The file may end in a comment with no line break after it.
         text.push('\n');

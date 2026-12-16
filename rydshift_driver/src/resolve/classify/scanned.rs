@@ -22,7 +22,7 @@ use super::crossing::Crosser;
 use super::crossing::proxies::values::anchored;
 use super::found::Found;
 use super::handles::{dependency_kept, destructors, handle_types, holding_types, trait_impls};
-use super::home::place;
+use super::home::place::place;
 use super::island_run::{Known, find_island_run};
 use super::scan::Built;
 use crate::resolve::Resolver;

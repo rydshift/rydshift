@@ -7,8 +7,9 @@ use std::{borrow::ToOwned, cell::Cell};
 use std::{boxed::Box, string::String, thread_local, vec::Vec};
 
 use crate::support::{
-    FAILED, PANICKED, RETURNED, answered, guarded, input, location_column, location_file,
-    location_file_length, location_line, message, message_length, outcome, output, output_length,
+    FAILED, PANICKED, RETURNED, answered, caller_site, guarded, input, location_column,
+    location_file, location_file_length, location_line, message, message_length, outcome, output,
+    output_length, tracked,
 };
 
 thread_local! {
@@ -77,6 +78,42 @@ fn a_panic_keeps_the_location_the_hook_reports() {
     assert_eq!(panic_file(), Ok(file!().to_owned()));
     assert_eq!(location_line(), expected_line);
     assert_eq!(location_column(), 22);
+}
+
+#[track_caller]
+fn checked(value: u32) -> u32 {
+    assert!(value < 10, "too large");
+    value
+}
+
+/// Panics where it is, whoever calls it.
+fn own(value: u32) -> u32 {
+    assert!(value < 10, "own");
+    value
+}
+
+#[test]
+fn a_panic_at_a_tracked_call_is_located_where_the_host_says_the_program_called() {
+    // As an export writes it: the site and the call on one line.
+    guarded(|| (tracked(panic::Location::caller()), checked(black_box(12))).1);
+    assert_eq!(ended(), panicked("too large"));
+    assert_eq!(panic_file(), Ok(String::new()));
+    assert_eq!(location_line(), 0);
+    let file = b"src/main.rs";
+    // SAFETY: the island hands room for this many bytes, which nothing else writes before the
+    // site is read.
+    unsafe { std::ptr::copy_nonoverlapping(file.as_ptr(), input(file.len()), file.len()) };
+    caller_site(7, 13);
+    guarded(|| (tracked(panic::Location::caller()), checked(black_box(12))).1);
+    assert_eq!(panic_file(), Ok("src/main.rs".to_owned()));
+    assert_eq!((location_line(), location_column()), (7, 13));
+    // A panic past the tracked call keeps its own location, and the next call has no site.
+    let tracked_line = line!() + 1;
+    guarded(|| (tracked(panic::Location::caller()), own(black_box(12))).1);
+    assert_eq!(panic_file(), Ok(file!().to_owned()));
+    assert!(location_line() != 0 && location_line() != tracked_line);
+    guarded(|| (tracked(panic::Location::caller()), checked(black_box(12))).1);
+    assert_eq!(location_line(), 0);
 }
 
 #[test]

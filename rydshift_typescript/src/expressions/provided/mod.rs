@@ -17,6 +17,8 @@ use self::fallbacks::{FALLBACKS, RUNTIME_CARRIED, Through};
 use super::super::TsCodegen;
 use super::super::names::value_case;
 use crate::calls::records::members::runtime_dictionary;
+use crate::runtime::RuntimeValue;
+use crate::runtime::dynamic::ClosureMethod;
 
 /// A call through a bound of a provided method, as each branch of it lowers it.
 #[derive(Clone, Copy)]

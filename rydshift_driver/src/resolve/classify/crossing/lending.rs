@@ -343,6 +343,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 run_lived: BTreeSet::new(),
                 lasting: false,
                 place,
+                relay: Default::default(),
                 codec: RecordCodec::Kept {
                     lifetimes,
                     value: if self.copied(ty) {

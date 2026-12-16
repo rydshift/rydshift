@@ -6,7 +6,7 @@ use rydshift_ir::island::home::Scalar;
 /// The label of each support entry `IslandEntries` is made of, and the name the island's support
 /// exports it under (`rydshift_ir`'s `shim/entries.rs`). A native island's main thread is the
 /// process's, so `end_main_thread` is none of them.
-pub(crate) const ENTRY_LABELS: [(&str, &str); 24] = [
+pub(crate) const ENTRY_LABELS: [(&str, &str); 25] = [
     ("outcome", "outcome"),
     ("message", "message"),
     ("messageLength", "message_length"),
@@ -21,6 +21,7 @@ pub(crate) const ENTRY_LABELS: [(&str, &str); 24] = [
     ("writeOut", "write_out"),
     ("flushOut", "flush_out"),
     ("nameThread", "name_thread"),
+    ("callerSite", "caller_site"),
     ("errorFormat", "error_format"),
     ("errorSource", "error_source"),
     ("errorDescription", "error_description"),
@@ -38,6 +39,8 @@ pub(crate) const ENTRY_LABELS: [(&str, &str); 24] = [
 pub(crate) enum IslandMember {
     /// `Island.call`: a call whose values each cross as themselves.
     Call,
+    /// `Island.tracked`: the call of a function that tracks its caller, at the program's call.
+    Tracked,
     /// `Island.begin`: the writer of a call's arguments.
     Begin,
     /// `Island.send`: a call whose values cross as bytes.
@@ -113,6 +116,7 @@ impl IslandMember {
     pub(crate) const fn as_str(self) -> &'static str {
         match self {
             IslandMember::Call => "call",
+            IslandMember::Tracked => "tracked",
             IslandMember::Begin => "begin",
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
