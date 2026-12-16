@@ -319,6 +319,7 @@ impl Runtime {
             Runtime::VecGrowth => "VecGrowth",
             Runtime::PhantomData => "PhantomData",
             Runtime::OwnedSlice => "OwnedSlice",
+            Runtime::OwnedCopies => "OwnedCopies",
             Runtime::OwnedClone => "OwnedClone",
             Runtime::Cow => "Cow",
             Runtime::CrossedConformer => "CrossedConformer",

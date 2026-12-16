@@ -50,6 +50,92 @@ impl<'a> TsCodegen<'_, 'a> {
         })
     }
 
+    /// A call of `clone_into`, through the impl's record: the standard library's made here, which
+    /// writes its own, and any other's, which writes its own where it has one.
+    pub(super) fn cloned_into_call(
+        &self,
+        proof: &Proof,
+        arguments: &[&Expression],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let record = if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin) {
+            self.owned_record(proof, span)
+        } else {
+            self.trait_record(proof, span)
+        };
+        let Some(record) = record else {
+            return self.js.undefined();
+        };
+        let mut operands = vec![record];
+        operands.extend(self.operands(arguments));
+        self.js.call(
+            self.runtime_member(RuntimeValue::Cow, TraitMethod::CloneInto.as_str()),
+            operands,
+        )
+    }
+
+    /// The `clone_into` of a standard impl of `ToOwned`, where it writes its own: text, a slice,
+    /// operating-system text and a path, and a value `Clone` makes. A `CStr`'s is the provided one.
+    fn standard_clone_into(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        let self_ty = &bound.trait_ref.self_ty;
+        let value = self.js.ident(RecordParameter::Value.as_str());
+        let target = self.js.ident(CLONE_TARGET);
+        let (function, operands) = match self_ty {
+            Type::Str if self.holds_string_objects() => ("cloneIntoString", vec![value, target]),
+            Type::Str => ("cloneIntoText", vec![value, target]),
+            Type::Std(StdType::Path(path), _) if path.is_text() => {
+                ("cloneIntoBytes", vec![value, target])
+            }
+            Type::Std(StdType::CStr(CStrType::CStr), _) => return None,
+            _ => {
+                let clone = bound
+                    .nested
+                    .iter()
+                    .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone))?;
+                // Elements that are `TrivialClone` are copied, as the library's specialization does.
+                if let Type::Slice(element) = self_ty
+                    && self.trivially_clone(element)
+                {
+                    let mut operands = vec![value, target];
+                    operands.extend(self.copy_function(element, &[], span));
+                    return Some(self.clone_into_member(bound, "copyIntoSlice", operands));
+                }
+                let record = self.trait_record(clone, span)?;
+                let (function, dropped) = match self_ty {
+                    Type::Slice(element) => ("cloneIntoSlice", element.as_ref()),
+                    _ => ("cloneIntoValue", self_ty),
+                };
+                let mut operands = vec![record, value, target];
+                operands.extend(self.drop_function(dropped));
+                (function, operands)
+            }
+        };
+        Some(self.clone_into_member(bound, function, operands))
+    }
+
+    /// The `cloneInto` member of a standard record: `function` of the runtime's `Cow`, called
+    /// with `operands`, which name the value and the place.
+    fn clone_into_member(
+        &self,
+        bound: &Proof,
+        function: &str,
+        operands: Vec<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let owned = owned_type(&bound.trait_ref.self_ty);
+        let place = JsParam {
+            name: CLONE_TARGET.to_string(),
+            ty: Some(self.runtime_type_with_arguments(
+                RuntimeType::Ref,
+                vec![self.generic_argument_type(&owned)],
+            )),
+            optional: false,
+        };
+        self.js.arrow_expr(
+            vec![self.value_parameter(bound), place],
+            self.js.call(self.runtime_member(RuntimeValue::Cow, function), operands),
+        )
+    }
+
     /// The record of the standard impl of `ToString`.
     pub(crate) fn text_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
@@ -70,6 +156,9 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitMethod::ToOwned.as_str().to_string(),
             self.js.arrow_expr(vec![self.value_parameter(bound)], owned),
         )];
+        if let Some(cloned_into) = self.standard_clone_into(bound, span) {
+            members.push((TraitMethod::CloneInto.as_str().to_string(), cloned_into));
+        }
         let glue = self.drop_function(&made);
         let member =
             self.associated_drop_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned));
@@ -236,6 +325,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 }
+
+/// The parameter of a `clone_into` the place it clones into.
+const CLONE_TARGET: &str = "target";
 
 /// What the standard impl of `ToOwned` for `self_ty` makes.
 fn owned_type(self_ty: &Type) -> Type {

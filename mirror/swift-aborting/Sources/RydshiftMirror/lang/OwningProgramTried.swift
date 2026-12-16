@@ -49,6 +49,15 @@ public struct ProgramToOwnedSelf<Own: ToOwnedWitness, Held: ProgramHolder>: ToOw
     public static func borrow(_ owned: Held) -> Held {
         owned
     }
+
+    public static func cloneInto(
+        _ value: Held, _ target: MutRef<Held>, _ dropping: ((Held) -> Void)?
+    ) {
+        let held = target.value
+        Own.cloneInto(
+            value.programValue(Own.Value.self), held.programPlace(Own.Owned.self),
+            programDroppingOwned(held, dropping))
+    }
 }
 
 /// What drops a value `value`'s holder makes the function of with `dropping`, where it drops one.
@@ -80,6 +89,12 @@ public struct ProgramToOwned<Own: ToOwnedWitness, Making: ProgramMaking>: ToOwne
 
     public static func borrow(_ owned: Owned) -> Making.Held {
         Making.made(Own.borrow(owned))
+    }
+
+    public static func cloneInto(
+        _ value: Making.Held, _ target: MutRef<Owned>, _ dropping: ((Owned) -> Void)?
+    ) {
+        Own.cloneInto(value.programValue(Own.Value.self), target, dropping)
     }
 }
 

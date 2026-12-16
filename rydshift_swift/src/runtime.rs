@@ -341,6 +341,7 @@ pub(crate) enum Runtime {
     CrossedObject,
     OwnedClone,
     OwnedSlice,
+    OwnedCopies,
     PhantomData,
     TypeName,
     StaticStrIdentity,

@@ -81,6 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::ToString
             | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::CloneInto
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
             | StdTraitMethodName::Description

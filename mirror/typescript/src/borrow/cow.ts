@@ -23,10 +23,12 @@ export type Cow<B, O> = { tag: "Borrowed"; 0: B } | { tag: "Owned"; 0: O };
 
 /**
  * The record of `ToOwned` of `B`, whose owned form is `O`, with the `Borrow` of `O` as a `B`,
- * which `ToOwned` asks of what it makes, and the glue that drops one.
+ * which `ToOwned` asks of what it makes, and the glue that drops one. `cloneInto` is the impl's
+ * own, where it writes one; the place is a reference, or the object a value held as one is.
  */
 export interface ToOwned<B, O> {
 	toOwned(value: B): O;
+	cloneInto?(value: B, target: O | Ref<O>): undefined;
 	readonly owned_0: { borrow(owned: O): B };
 	readonly Owned_drop?: ((value: O) => void) | undefined;
 }

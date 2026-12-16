@@ -78,7 +78,9 @@ pub(super) fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str>
         | StdTraitMethodName::Hash
         | StdTraitMethodName::Format(_)
         | StdTraitMethodName::TypeId
-        | StdTraitMethodName::Hasher(_) => return None,
+        | StdTraitMethodName::Hasher(_)
+        // `clone_into` hands the witness the place and what drops it (`std_clone_into`).
+        | StdTraitMethodName::CloneInto => return None,
     })
 }
 
@@ -129,6 +131,7 @@ pub(super) fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::View(_)
         | StdTraitMethodName::ToString
         | StdTraitMethodName::ToOwned
+        | StdTraitMethodName::CloneInto
         | StdTraitMethodName::TypeId
         | StdTraitMethodName::Source
         | StdTraitMethodName::Description

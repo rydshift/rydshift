@@ -59,6 +59,54 @@ fn to_owned_adapter(value: SwiftType, owned: SwiftType) -> Declaration {
     })
 }
 
+/// The `ToOwnedWitness` requirement `cloneInto`, of an impl that writes its own: the impl's
+/// method, handed the place as it takes it, which drops what it writes over itself.
+fn clone_into_adapter(value: SwiftType, owned: SwiftType, in_place: bool) -> Declaration {
+    let place = Runtime::MutRef.ty(vec![owned.clone()]);
+    let dropping = SwiftType::Function {
+        params: vec![owned],
+        throws: Some(Box::new(panic_type())),
+        output: Box::new(SwiftType::unit()),
+    };
+    let target = if in_place {
+        Expression::name("target").member("value")
+    } else {
+        Expression::name("target")
+    };
+    let param = |name: &str, ty: SwiftType| Param {
+        escaping: true,
+        label: None,
+        name: name.to_owned(),
+        ty,
+        inout: false,
+    };
+    Declaration::Function(SwiftFunction {
+        name: "cloneInto".to_owned(),
+        is_static: true,
+        generics: Vec::new(),
+        params: vec![
+            param("value", value),
+            param("target", place),
+            param(
+                "_dropping",
+                SwiftType::Named {
+                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                    arguments: vec![dropping],
+                },
+            ),
+        ],
+        throws: Some(panics()),
+        output: SwiftType::unit(),
+        requirements: Vec::new(),
+        body: Some(vec![Statement::Expression(
+            Expression::TypeName(SwiftType::Conforming)
+                .member("cloneInto")
+                .call(vec![Expression::name("value"), target])
+                .tried(),
+        )]),
+    })
+}
+
 impl SwiftCodegen<'_> {
     /// What a crate impl of a standard trait names beside its Rust methods.
     pub(crate) fn library_members(
@@ -175,6 +223,16 @@ impl SwiftCodegen<'_> {
                 let owned_ty = self.swift_type(&owned.ty, Some(place))?;
                 let mut made = alias(StdAssociatedType::Owned.as_str(), &owned.ty)?;
                 made.push(to_owned_adapter(value_ty.clone(), owned_ty.clone()));
+                // An impl without its own `clone_into` has the protocol's, Rust's provided one.
+                if implementation.functions.iter().any(|function| {
+                    self.symbol_name(function.symbol).as_deref() == Some("clone_into")
+                }) {
+                    made.push(clone_into_adapter(
+                        value_ty.clone(),
+                        owned_ty.clone(),
+                        changed_in_place(&owned.ty),
+                    ));
+                }
                 made.push(Declaration::Function(SwiftFunction {
                     name: "borrow".to_owned(),
                     is_static: true,

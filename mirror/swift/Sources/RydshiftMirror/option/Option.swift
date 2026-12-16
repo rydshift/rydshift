@@ -22,6 +22,25 @@ public enum Option<Subject> {
             return try Element.clone(
                 payload, at: StdLocations.current.library.optionCloneValue)
         }
+
+        public static func cloneFrom(_ value: inout Subject?, _ source: Subject?, at location: Location) throws(Panic) {
+            try cloneFrom(&value, source, dropping: nil, at: location)
+        }
+
+        public static func cloneFrom(
+            _ value: inout Subject?, _ source: Subject?, dropping: ((Subject?) throws(Panic) -> Void)?,
+            at location: Location
+        ) throws(Panic) {
+            if var payload = value, let from = source {
+                defer { value = payload }
+                try Element.cloneFrom(&payload, from, at: StdLocations.current.library.optionCloneFromValue)
+                return
+            }
+            let made = try clone(source, at: location)
+            let replaced = value
+            value = made
+            try dropping?(replaced)
+        }
     }
 
     /// `None`.

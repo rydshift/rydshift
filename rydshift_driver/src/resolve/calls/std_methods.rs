@@ -170,6 +170,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::ToString
             | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::CloneInto
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend
@@ -256,6 +257,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::View(_)
                 | StdTraitMethodName::ToString
                 | StdTraitMethodName::ToOwned
+                | StdTraitMethodName::CloneInto
                 | StdTraitMethodName::Sum
                 | StdTraitMethodName::Product
                 | StdTraitMethodName::Extend

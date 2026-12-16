@@ -78,6 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             StdTraitMethodName::ToString => self.std_to_string(call, arguments, span, out),
             StdTraitMethodName::ToOwned => self.std_to_owned(call, arguments, span, out),
+            StdTraitMethodName::CloneInto => self.std_clone_into(call, arguments, span, out),
             // A pin of a `&mut` is the reference: what it pins is read through it, and a `&mut` of
             // the pin is a reference to the reference, whose value is the one the pin is.
             StdTraitMethodName::Deref

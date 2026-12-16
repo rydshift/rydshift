@@ -135,6 +135,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
+            StdTraitMethodName::CloneInto => {
+                return self.cloned_into_call(proof, arguments, span);
+            }
             StdTraitMethodName::TypeId => return self.type_id_call(proof, arguments, span),
             StdTraitMethodName::Hash => return self.hash_call(proofs, arguments, span),
             StdTraitMethodName::RangeBounds(method) => {
@@ -222,6 +225,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::View(view) => TraitMethod::of_view(view).as_str(),
                 StdTraitMethodName::ToString => TraitMethod::ToString.as_str(),
                 StdTraitMethodName::ToOwned => TraitMethod::ToOwned.as_str(),
+                StdTraitMethodName::CloneInto => TraitMethod::CloneInto.as_str(),
                 StdTraitMethodName::Sum => TraitMethod::Sum.as_str(),
                 StdTraitMethodName::Product => TraitMethod::Product.as_str(),
                 StdTraitMethodName::Extend => TraitMethod::Extend.as_str(),
@@ -393,6 +397,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::ToString
             | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::CloneInto
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend

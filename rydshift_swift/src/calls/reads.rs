@@ -116,6 +116,7 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::FromStr
             | StdTraitMethodName::ToString
             | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::CloneInto
             | StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::Index

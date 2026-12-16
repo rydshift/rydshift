@@ -14,5 +14,13 @@ extension Str {
         }
 
         public static func borrow(_ owned: RustString) -> Str { owned.str }
+
+        /// The string cleared and the text pushed onto it, keeping its room.
+        public static func cloneInto(
+            _ value: Str, _ target: MutRef<RustString>, _ dropping: ((RustString) -> Void)?
+        ) {
+            target.value.clear()
+            target.value.pushStr(value)
+        }
     }
 }

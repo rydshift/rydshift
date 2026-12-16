@@ -7,6 +7,7 @@ pub(crate) mod associated;
 mod atomics;
 mod c_strs;
 pub(crate) mod calls;
+mod clones;
 mod collections;
 mod conversion_members;
 mod conversions;
@@ -327,49 +328,8 @@ impl SwiftCodegen<'_> {
                         ),
                     );
                 };
-                // A vector's `Clone` drops what it cloned as a later clone panics.
-                if witnessed == Witnessed::Clone
-                    && let Type::Std(StdType::Vec, arguments) = &proof.trait_ref.self_ty
-                    && let Some(element) = arguments.first()
-                    && self.has_glue(element, span)?
-                {
-                    let Some(cloning) = proof.nested.first() else {
-                        self.error(span, "rydshift: a vector's Clone proof lacks its element's");
-                        return None;
-                    };
-                    return Some(
-                        self.swift_type(&proof.trait_ref.self_ty, Some(span))?
-                            .member(
-                                "CloneDropping",
-                                vec![
-                                    self.witness_type(cloning, span)?,
-                                    self.drop_glue_type(element, span)?,
-                                ],
-                            ),
-                    );
-                }
-                // A boxed slice's `Clone` is `to_vec` of its elements, boxed.
-                if witnessed == Witnessed::Clone
-                    && let Type::Std(StdType::Box, arguments) = &proof.trait_ref.self_ty
-                    && let Some(Type::Slice(element)) = arguments.first()
-                {
-                    let Some(cloning) = proof.nested.first() else {
-                        self.error(
-                            span,
-                            "rydshift: a boxed slice's Clone proof lacks its element's",
-                        );
-                        return None;
-                    };
-                    let boxed = self.swift_type(&proof.trait_ref.self_ty, Some(span))?;
-                    let cloning = self.witness_type(cloning, span)?;
-                    return Some(if self.has_glue(element, span)? {
-                        boxed.member(
-                            "SliceCloneDropping",
-                            vec![cloning, self.drop_glue_type(element, span)?],
-                        )
-                    } else {
-                        boxed.member("SliceClone", vec![cloning])
-                    });
+                if witnessed == Witnessed::Clone {
+                    return self.standard_clone_witness(proof, span);
                 }
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
             }

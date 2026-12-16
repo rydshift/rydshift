@@ -298,6 +298,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::View(_)
                 | StdTraitMethodName::ToString
                 | StdTraitMethodName::ToOwned
+                | StdTraitMethodName::CloneInto
                 | StdTraitMethodName::Sum
                 | StdTraitMethodName::Product
                 | StdTraitMethodName::Extend

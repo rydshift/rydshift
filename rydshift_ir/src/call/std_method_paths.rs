@@ -116,6 +116,10 @@ impl StdTraitMethod {
                 trait_id: StdTrait::ToOwned,
                 method: StdTraitMethodName::ToOwned,
             },
+            "alloc::borrow::ToOwned::clone_into" => Self {
+                trait_id: StdTrait::ToOwned,
+                method: StdTraitMethodName::CloneInto,
+            },
             "core::fmt::Debug::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Debug),
                 method: StdTraitMethodName::Format(FmtTrait::Debug),

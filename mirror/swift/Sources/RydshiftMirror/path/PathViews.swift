@@ -26,6 +26,13 @@ extension OsStrs {
     public enum ToOwned: ToOwnedWitness {
         public static func toOwned(_ value: Vec<UInt8>) throws(Panic) -> Vec<UInt8> { OsStrs.toOsString(value) }
         public static func borrow(_ owned: Vec<UInt8>) throws(Panic) -> Vec<UInt8> { owned }
+
+        /// The buffer cleared and the bytes pushed onto it, keeping its room.
+        public static func cloneInto(
+            _ value: Vec<UInt8>, _ target: MutRef<Vec<UInt8>>, _ dropping: ((Vec<UInt8>) throws(Panic) -> Void)?
+        ) throws(Panic) {
+            try OsStrs.cloneInto(value, target.value)
+        }
     }
 }
 

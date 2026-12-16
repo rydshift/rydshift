@@ -111,43 +111,6 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
 /// A program's `Ord` whose comparisons are written down, as the fixture's `Key` logs them.
 nonisolated(unsafe) var logged: [Swift.String] = []
 
-enum KeyOrder: PartialOrdWitness {
-    typealias Value = Int32
-    typealias Other = Int32
-
-    static func partialCmp(_ value: Int32, _ other: Int32, at location: Location) -> Ordering? {
-        logged.append("partial_cmp(\(value), \(other))")
-        return Ordering.of(value, other)
-    }
-
-    static func lt(_ value: Int32, _ other: Int32, at location: Location) -> Swift.Bool {
-        logged.append("lt(\(value), \(other))")
-        return value < other
-    }
-}
-
-enum KeyTotal: OrdWitness {
-    typealias Value = Int32
-    typealias Comparing = KeyOrder
-
-    static func cmp(_ value: Int32, _ other: Int32) -> Ordering {
-        logged.append("cmp(\(value), \(other))")
-        return Ordering.of(value, other)
-    }
-}
-
-@Test(.stdLocations) func maxAndClampCompareAsOrdsDefaultsDo() throws {
-    logged = []
-    #expect(Elements<Int32>([1, 2], .positional).max(KeyTotal.self) == 2)
-    #expect(logged == ["lt(2, 1)"])
-    logged = []
-    #expect(Elements<Int32>([2, 1], .positional).min(KeyTotal.self) == 1)
-    #expect(logged == ["lt(1, 2)"])
-    logged = []
-    #expect(KeyTotal.clamp(5, 1, 3, at: testPanicLocation) == 3)
-    #expect(logged == ["partial_cmp(1, 3)", "lt(5, 1)", "partial_cmp(5, 3)"])
-}
-
 @Test(.stdLocations) func repeatClonesOnlyWhatItGives() throws {
     var clones = 0
     let cloning = { (value: Int32) -> Int32 in

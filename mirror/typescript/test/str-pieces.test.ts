@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Str, Vec } from "../src/index.ts";
+import { numericRange } from "../src/ops/range.ts";
+import { ref } from "../src/lang/ref.ts";
 
 describe("a slice of one value, and the text characters have left", () => {
   it("makes a slice of the value a borrow reaches", () => {

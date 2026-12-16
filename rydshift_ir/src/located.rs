@@ -70,6 +70,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::View(_)
             | StdTraitMethodName::ToString
             | StdTraitMethodName::ToOwned
+            | StdTraitMethodName::CloneInto
             | StdTraitMethodName::Sum
             | StdTraitMethodName::Product
             | StdTraitMethodName::Extend

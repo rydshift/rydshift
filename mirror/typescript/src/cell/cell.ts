@@ -4,7 +4,7 @@ import { forwardPartialOrd } from "../cmp/cmp.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/result.ts";
 import type { Ordering } from "../cmp/cmp.ts";
-import { ref, REF_BRAND, type Ref } from "../lang/ref.ts";
+import { assignThrough, deref, ref, REF_BRAND, type Ref } from "../lang/ref.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";
@@ -16,6 +16,8 @@ import {
   REF_CELL_TAKE,
 } from "../lang/std-locations.ts";
 import type { Glue } from "../lang/closure.ts";
+import type { SliceMut } from "../vec/slice-mut.ts";
+import { replaceThrough } from "../mem/mem.ts";
 import {
   type BorrowOwner,
   BorrowRef,

@@ -24,6 +24,7 @@ pub(super) fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::View(_)
         | StdTraitMethodName::ToString
         | StdTraitMethodName::ToOwned
+        | StdTraitMethodName::CloneInto
         | StdTraitMethodName::Sum
         | StdTraitMethodName::Product
         | StdTraitMethodName::Extend

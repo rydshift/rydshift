@@ -20,3 +20,12 @@ export {
 	Default,
 	PartialEqText,
 } from "../cow.ts";
+export {
+	cloneInto,
+	cloneIntoValue,
+	cloneIntoSlice,
+	copyIntoSlice,
+	cloneIntoString,
+	cloneIntoText,
+	cloneIntoBytes,
+} from "../clone-into.ts";

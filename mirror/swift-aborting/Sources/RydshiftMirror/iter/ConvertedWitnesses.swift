@@ -50,6 +50,22 @@ public enum ConvertedToOwned<SourceToOwned: ToOwnedWitness, Value>: ToOwnedWitne
         return CrossedViews.converted(SourceToOwned.toOwned(source, crossedDropping), as: Value.self)
     }
 
+    public static func cloneInto(
+        _ value: Value, _ target: MutRef<Value>, _ dropping: ((Value) -> Void)?
+    ) {
+        let place = MutRef<SourceToOwned.Owned>(
+            get: { CrossedViews.converted(target.value, as: SourceToOwned.Owned.self) },
+            set: { (owned: SourceToOwned.Owned) in target.value = CrossedViews.converted(owned, as: Value.self) })
+        var crossedDropping: ((SourceToOwned.Owned) -> Void)? = nil
+        if let dropping {
+            crossedDropping = { (owned: SourceToOwned.Owned) -> Void in
+                dropping(CrossedViews.converted(owned, as: Value.self))
+            }
+        }
+        SourceToOwned.cloneInto(
+            CrossedViews.converted(value, as: SourceToOwned.Value.self), place, crossedDropping)
+    }
+
     public static func borrow(_ owned: Value) -> Value { owned }
 }
 

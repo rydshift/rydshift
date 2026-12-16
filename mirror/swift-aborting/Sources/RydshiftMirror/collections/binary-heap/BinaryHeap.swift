@@ -339,7 +339,8 @@ extension BinaryHeap {
             let common = Swift.min(value.data.elements.count, source.data.elements.count)
             for index in 0..<common {
                 Element.cloneFrom(
-                    &value.data.elements[index], source.data.elements[index], at: location)
+                    &value.data.elements[index], source.data.elements[index],
+                    at: StdLocations.current.slices.sliceCloneIntoElement)
             }
             if value.data.elements.count > common {
                 let removed = Array(value.data.elements[common...])

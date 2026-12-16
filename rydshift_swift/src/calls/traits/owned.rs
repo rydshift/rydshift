@@ -124,4 +124,53 @@ impl<'ir> Lowering<'ir, '_> {
                 .tried(),
         )
     }
+
+    /// A call of `ToOwned::clone_into` of `arguments`, the value and the place it is cloned into,
+    /// through the impl's witness, which is handed the place and what drops what it writes over.
+    pub(super) fn std_clone_into(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (Some(proof), [value, target]) = (call.proofs.first(), arguments) else {
+            self.module.error(
+                span,
+                "rydshift: a call of `ToOwned::clone_into` without its impl or its operands",
+            );
+            return None;
+        };
+        let Type::Reference { pointee: owned, .. } = &target.ty else {
+            self.module.error(
+                span,
+                "rydshift: `ToOwned::clone_into` of no place to clone into",
+            );
+            return None;
+        };
+        let witness = self.module.owned_witness(proof, span)?;
+        let mut values = self.operands([value, target].into_iter(), out)?.into_iter();
+        let (Some(value), Some(target)) = (values.next(), values.next()) else {
+            self.module.error(
+                span,
+                "rydshift: a call of `ToOwned::clone_into` without its operands",
+            );
+            return None;
+        };
+        // A `&mut` of an object of the runtime's that changes in place is the object.
+        let place = if changed_in_place(owned) {
+            Runtime::MutRef.value().member("of").call(vec![target])
+        } else {
+            target
+        };
+        let dropping = self
+            .glue_drop(owned, span)?
+            .unwrap_or(SwiftExpression::Literal(Literal::Nil));
+        Some(
+            SwiftExpression::TypeName(witness)
+                .member("cloneInto")
+                .call(vec![value, place, dropping])
+                .tried(),
+        )
+    }
 }

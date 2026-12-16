@@ -25,6 +25,25 @@ extension Vec {
         public static func clone(_ value: Vec<Held>, at location: Location) throws(Panic) -> Vec<Held> {
             try Vec.cloned(value.elements, Element.self, value.growth)
         }
+
+        /// Rust's, `clone_into` of the source's elements.
+        public static func cloneFrom(_ value: inout Vec<Held>, _ source: Vec<Held>, at location: Location) throws(Panic) {
+            try value.clonedInto(source.elements[...], Element.self)
+        }
+    }
+
+    /// `Clone` of a vector of elements that are `Copy`: its `clone_from` the library's
+    /// specialization, which copies rather than clones.
+    public enum CloneCopies<Element: CloneWitness>: CloneWitness where Element.Value == Held {
+        public typealias Value = Vec<Held>
+
+        public static func clone(_ value: Vec<Held>, at location: Location) throws(Panic) -> Vec<Held> {
+            try Vec.cloned(value.elements, Element.self, value.growth)
+        }
+
+        public static func cloneFrom(_ value: inout Vec<Held>, _ source: Vec<Held>, at location: Location) throws(Panic) {
+            try value.copiedInto(source.elements[...])
+        }
     }
 
     /// `Clone` handed through generic code where elements have glue. A clone that panics drops
@@ -36,6 +55,13 @@ extension Vec {
         public static func clone(_ value: Vec<Held>, at location: Location) throws(Panic) -> Vec<Held> {
             try Vec.cloned(value.elements, Element.self, value.growth) {
                 (element: Held) throws(Panic) in
+                try Glue.drop(element)
+            }
+        }
+
+        /// Rust's, `clone_into` of the source's elements, the cut ones dropped.
+        public static func cloneFrom(_ value: inout Vec<Held>, _ source: Vec<Held>, at location: Location) throws(Panic) {
+            try value.clonedInto(source.elements[...], Element.self) { (element: Held) throws(Panic) in
                 try Glue.drop(element)
             }
         }
