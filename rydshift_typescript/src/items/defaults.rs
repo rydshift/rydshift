@@ -15,11 +15,9 @@ use rydshift_ir::types::Type;
 
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::island::IslandMember;
-use super::super::runtime::javascript::{ArrayMember, ResultField};
-use super::super::runtime::methods::{StrMethod, TupleMethod};
+use super::super::runtime::methods::StrMethod;
 use super::super::runtime::records::RefRecordMethod;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
+use super::super::runtime::trait_records::TraitMethod;
 use super::super::types::is_bigint;
 use super::super::TsCodegen;
 

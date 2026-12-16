@@ -11,7 +11,8 @@ use rydshift_ir::symbol::CallerLocation;
 
 use super::super::Resolver;
 use super::super::body::FnTrait;
-use super::super::paths::std_path;
+use super::super::paths::std_key;
+use super::each_call::sites_each_call;
 
 /// A function of the library, and the location it was handed where it tracks its caller.
 type Reached<'tcx> = (Instance<'tcx>, Option<CallerLocation>);

@@ -25,6 +25,7 @@ pub(super) mod coroutine;
 mod iterator_items;
 pub(super) mod projected;
 mod std_adt;
+mod std_iterators;
 
 impl<'tcx> Resolver<'tcx> {
     /// The IR type of `ty`. `span` is where an unsupported type is reported.

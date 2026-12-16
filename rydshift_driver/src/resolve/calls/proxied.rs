@@ -253,9 +253,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     } else {
                         Borrowed::Shared
                     },
+                    within,
                 })
             }
-            _ => None,
+            Some(_) | None => None,
         };
         let answered = match (
             island_values

@@ -4,6 +4,7 @@ mod c_text;
 pub(crate) mod cancellation;
 mod concurrency;
 mod conversion;
+mod fs;
 pub(crate) mod island;
 mod layouts;
 mod lending;
@@ -22,6 +23,7 @@ use rydshift_ir::std_item::process::ProcessType;
 pub(crate) use c_text::CText;
 pub(crate) use concurrency::Concurrency;
 pub(crate) use conversion::Conversion;
+pub(crate) use fs::FsName;
 pub(crate) use island::IslandType;
 pub(crate) use layouts::LayoutName;
 pub(crate) use lending::LendingName;
@@ -170,17 +172,7 @@ pub(crate) enum Runtime {
     ExpandError,
     /// What writes an enum the runtime holds as its variant's name.
     NamedVariant,
-    Fs,
-    FsFile,
-    FsOpenOptions,
-    FsMetadata,
-    FsFileType,
-    FsPermissions,
-    FsDirEntry,
-    FsReadDir,
-    FsDirBuilder,
-    FsFileTimes,
-    FsTryLockError,
+    Fs(FsName),
     /// `std::process`'s types, and the descriptors a pipe or the program holds.
     ProcessHeld(ProcessType),
     Descriptors(Descriptors),

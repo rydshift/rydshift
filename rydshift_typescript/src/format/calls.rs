@@ -1,7 +1,7 @@
 //! Formatting calls dispatched from the standard-call entry point.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::places::{Keeping, formatted_reference, read_again};
 use rydshift_ir::std_item::StdTrait;

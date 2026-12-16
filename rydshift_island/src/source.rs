@@ -58,6 +58,7 @@ pub const WIRE: [(&str, &str); 45] = [
     ("composed.rs", include_str!("wire/composed.rs")),
     ("duration.rs", include_str!("wire/duration.rs")),
     ("error.rs", include_str!("wire/error.rs")),
+    ("error/host.rs", include_str!("wire/error/host.rs")),
     ("exit_code.rs", include_str!("wire/exit_code.rs")),
     ("forget.rs", include_str!("wire/forget.rs")),
     ("format.rs", include_str!("wire/format.rs")),

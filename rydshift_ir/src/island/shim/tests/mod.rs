@@ -3,12 +3,9 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use super::{
-    Exported, codecs_module, entries_module, entry_exports, exports_module, support_module,
-    wire_files, wire_module,
-};
+use super::{Declaring, Exported, codecs_module, exports_module};
 use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend};
-use crate::island::classification::homes::{Home, Place, Safety};
+use crate::island::classification::homes::{Home, Located, Place, Relay, Safety};
 use crate::island::classification::proxies::Proxies;
 use crate::island::classification::records::{
     Fields, Record, RecordCodec, RecordCrossing, RecordShape, Ways,
@@ -37,6 +34,7 @@ fn home(function: &str, safety: Safety) -> Home {
         place: place(),
         function: function.to_owned(),
         safety,
+        located: Located::Own,
     }
 }
 
@@ -47,6 +45,7 @@ mod payloads;
 mod proxies;
 mod records;
 mod rooted;
+mod sources;
 
 fn record(name: &str, shape: RecordShape) -> Record {
     Record {

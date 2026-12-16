@@ -3,7 +3,7 @@
 use super::super::super::runtime_type;
 use super::runtime_named;
 use crate::SwiftCodegen;
-use crate::runtime::{CommandIterator, Runtime};
+use crate::runtime::{CommandIterator, FsName, Runtime};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::iterator_type::{Drainer, Extractor, Lender, Owner, StdIterator};
@@ -219,8 +219,8 @@ impl SwiftCodegen<'_> {
                 runtime_named("HashExtractIf", vec![item.clone()]).member("Debug", Vec::new()),
             ),
             // A map's peeks at a pair, a set's at an element.
-            StdIterator::Extracting(Extractor::BTreeMap) => erased(
-                runtime_named("BTreeExtractIf", vec![item.clone()]).member(
+            StdIterator::Extracting(Extractor::BTreeMap) => {
+                erased(runtime_named("BTreeExtractIf", vec![item.clone()]).member(
                     "Debug",
                     vec![runtime_named(
                         "PairDebug",
@@ -229,8 +229,8 @@ impl SwiftCodegen<'_> {
                             self.debug_part(proof, 1, span)?,
                         ],
                     )],
-                ),
-            ),
+                ))
+            }
             StdIterator::Extracting(Extractor::BTreeSet) => erased(
                 runtime_named("BTreeExtractIf", vec![item.clone()])
                     .member("Debug", vec![self.debug_part(proof, 0, span)?]),
@@ -267,9 +267,9 @@ impl SwiftCodegen<'_> {
             StdIterator::SplitPaths => {
                 Some(runtime_type(Runtime::SplitPaths, Vec::new()).member("Debug", Vec::new()))
             }
-            StdIterator::ReadDir => {
-                Some(runtime_type(Runtime::FsReadDir, Vec::new()).member("Debug", Vec::new()))
-            }
+            StdIterator::ReadDir => Some(
+                runtime_type(Runtime::Fs(FsName::ReadDir), Vec::new()).member("Debug", Vec::new()),
+            ),
             StdIterator::CommandArgs => Some(
                 runtime_type(Runtime::CommandIterator(CommandIterator::Args), Vec::new())
                     .member("Debug", Vec::new()),

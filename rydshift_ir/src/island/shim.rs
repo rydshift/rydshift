@@ -6,13 +6,14 @@ use std::path::Path;
 
 use rydshift_island::source;
 
-use super::classification::crossing::{Access, Borrowed, Crossing, Given, HeldFor, Lend};
-use super::classification::homes::{Home, Safety};
+use super::classification::crossing::{
+    Access, Borrowed, Crossing, Given, GivenPart, HeldFor, Lend,
+};
+use super::classification::homes::{Home, Located, Safety};
 use super::classification::proxies::Proxies;
 use super::manifest::SourceFile;
-use crate::adt::Pointer;
-use crate::island::home::{DirectParam, Scalar};
-use giving::give;
+use crate::island::home::{DirectParam, ReadOrder, Scalar};
+use giving::{LENT_PLACES, give};
 use taking::take;
 
 pub use rydshift_island::source::LONGEST_TUPLE;
@@ -33,7 +34,10 @@ const CODECS_MODULE: &str = "__rydshift_codecs";
 /// What the exports stand on, as a module of the crate.
 /// The features of the standard library every crate an island is compiled from turns on, for
 /// what is written into it.
-pub const ISLAND_FEATURES: [&str; 9] = source::FEATURES;
+pub const ISLAND_FEATURES: [&str; 11] = source::FEATURES;
+
+/// The attribute of the atomics of 128 bits, on a target that has them.
+pub const WIDE_ATOMICS_FEATURE: &str = source::WIDE_ATOMICS_FEATURE;
 
 /// The features the proxies of a generic export take: a proxy of a function trait implements it
 /// as any trait is implemented.
@@ -462,8 +466,8 @@ mod records;
 mod relays;
 mod released;
 pub mod rooted;
-pub mod trampolines;
 mod taking;
+pub mod trampolines;
 pub mod values;
 mod wide;
 
@@ -472,9 +476,9 @@ pub use proxies::{proxies_path, slot_types};
 mod tests;
 
 pub use codecs::{codecs_module, record_injections};
-pub use relays::Declaring;
-pub use released::{Copied, Released};
-use released::release_export;
-use relays::Signature;
 pub use entries::{entries_module, entry_exports};
 pub use payloads::{payload_module, payloads_module};
+pub use relays::Declaring;
+use relays::Signature;
+use released::release_export;
+pub use released::{Copied, Released};

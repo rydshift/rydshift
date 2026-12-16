@@ -5,20 +5,16 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{
-    FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, TypingEnv, UintTy,
-};
-use rydshift_ir::backend::{IslandCrossing, IslandMemory};
+use rustc_middle::ty::{GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, TypingEnv, UintTy};
+use rydshift_ir::backend::IslandCrossing;
 use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::island::classification::handles::HandleType;
 use rydshift_ir::island::classification::records::{Record, RecordKey, Ways, Writer};
 use rydshift_ir::island::classification::refusals::{Uncrossed, Why};
-use rydshift_ir::island::home::{DirectParam, Scalar};
 use rydshift_ir::island::shim::LONGEST_TUPLE;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{FloatType, IntType};
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;

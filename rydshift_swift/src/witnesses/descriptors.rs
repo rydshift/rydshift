@@ -13,14 +13,16 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::{Descriptors, Runtime};
+use crate::runtime::{Descriptors, FsName, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types::mutable_reference_is_object;
 
 /// The runtime's type of what holds a descriptor, where `ty` is one.
 pub(crate) fn holder_type(ty: &Type) -> Option<SwiftType> {
     match ty {
-        Type::Std(StdType::Fs(FsType::File), _) => Some(runtime_type(Runtime::FsFile, Vec::new())),
+        Type::Std(StdType::Fs(FsType::File), _) => {
+            Some(runtime_type(Runtime::Fs(FsName::File), Vec::new()))
+        }
         Type::Std(StdType::Process(process), _) if process.is_descriptor() => {
             Some(runtime_type(Runtime::ProcessHeld(*process), Vec::new()))
         }

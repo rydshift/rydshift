@@ -5,6 +5,7 @@
 
 use super::super::classification::records::Record;
 use super::WIRE_MODULE;
+use super::relays::{Declaring, Signature};
 use crate::call::TypeIdentity;
 
 /// The module of the table every crate the island holds has, which the codec reads.
@@ -59,8 +60,12 @@ pub fn payload_module(record: &Record, identity: TypeIdentity, declaring: &Decla
                 format!("payload: {boxed}"),
                 "output: &mut crate::__rydshift_extern_std::vec::Vec<u8>".to_owned(),
             ],
-            format!(" -> {core}::result::Result<{core}::result::Result<(), {wire}::TooLong>, {boxed}>"),
-            format!("{{ payload.downcast::<{ty}>().map(|value| {wire}::Give::give(*value, output)) }}"),
+            format!(
+                " -> {core}::result::Result<{core}::result::Result<(), {wire}::TooLong>, {boxed}>"
+            ),
+            format!(
+                "{{ payload.downcast::<{ty}>().map(|value| {wire}::Give::give(*value, output)) }}"
+            ),
         ),
         declared(
             "forget",

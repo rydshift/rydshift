@@ -1,6 +1,6 @@
 //! `Vec`, and what `vec!` is made of.
 
-use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::StdType;
@@ -327,43 +327,26 @@ impl<'ir> Lowering<'ir, '_> {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
                         if elements.first().is_some_and(changed_in_place))
                 });
-                let Some(proof) = call
-                    .proofs
-                    .iter()
-                    .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq))
-                else {
+                if !arguments.get(1).is_some_and(|range| slice_bounds(&range.ty)) {
                     self.module.error(
                         span,
-                        "rydshift: a dedup without the `PartialEq` it compares by",
+                        "rydshift: a resolved vector drain range was not normalized to slice bounds",
                     );
                     return None;
-                };
-                let witness = self.module.witness_type(proof, span)?;
-                let vector = receiver()?;
-                let method = if function == VecFunction::Dedup {
-                    "dedup"
-                } else if objects {
-                    "dedupByKeyValue"
-                } else {
-                    "dedupByKey"
-                };
-                // The keys `dedup_by_key` makes are dropped as Rust's temporaries are.
-                let key_drop = match arguments.get(1).map(|keyer| &keyer.ty) {
-                    Some(Type::Function { output, .. }) if function == VecFunction::DedupByKey => {
-                        self.glue_drop(output, span)?
-                    }
-                    Some(_) | None => None,
-                };
-                let mut handed: Vec<SwiftExpression> = values.collect();
-                handed.push(SwiftExpression::Metatype(witness));
-                match (element_drop, key_drop) {
-                    (dropping, Some(dropping_key)) => {
-                        handed.push(dropping.unwrap_or(SwiftExpression::Literal(Literal::Nil)));
-                        handed.push(dropping_key);
-                    }
-                    (dropping, None) => handed.extend(dropping),
                 }
-                vector.member(method).call(handed).tried()
+                let vector = receiver()?;
+                let method = if changed { "extractIfValue" } else { "extractIf" };
+                vector.member(method).call(values.collect()).tried()
+            }
+            VecFunction::Dedup | VecFunction::DedupByKey => {
+                let vector = receiver()?;
+                let deduping = Deduping {
+                    function,
+                    vector,
+                    handed: values.collect(),
+                    element_drop,
+                };
+                self.deduped(deduping, call, arguments, span)?
             }
             VecFunction::Retain => {
                 let vector = receiver()?;

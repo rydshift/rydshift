@@ -9,7 +9,7 @@ use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::types::IntType;
 
 use super::super::integer;
-use crate::runtime::{CText, Runtime};
+use crate::runtime::{CText, FsName, Runtime};
 use crate::swift::Type as SwiftType;
 
 /// Operating-system text and a path are the runtime's vector of their bytes, and what a path is
@@ -46,15 +46,15 @@ pub(super) fn c_text_type(text: CStrType) -> SwiftType {
 
 pub(super) fn fs_type(fs: FsType) -> SwiftType {
     match fs {
-        FsType::File => Runtime::FsFile.ty(Vec::new()),
-        FsType::OpenOptions => Runtime::FsOpenOptions.ty(Vec::new()),
-        FsType::Metadata => Runtime::FsMetadata.ty(Vec::new()),
-        FsType::FileType => Runtime::FsFileType.ty(Vec::new()),
-        FsType::Permissions => Runtime::FsPermissions.ty(Vec::new()),
-        FsType::DirEntry => Runtime::FsDirEntry.ty(Vec::new()),
-        FsType::DirBuilder => Runtime::FsDirBuilder.ty(Vec::new()),
-        FsType::FileTimes => Runtime::FsFileTimes.ty(Vec::new()),
-        FsType::TryLockError => Runtime::FsTryLockError.ty(Vec::new()),
+        FsType::File => Runtime::Fs(FsName::File).ty(Vec::new()),
+        FsType::OpenOptions => Runtime::Fs(FsName::OpenOptions).ty(Vec::new()),
+        FsType::Metadata => Runtime::Fs(FsName::Metadata).ty(Vec::new()),
+        FsType::FileType => Runtime::Fs(FsName::FileType).ty(Vec::new()),
+        FsType::Permissions => Runtime::Fs(FsName::Permissions).ty(Vec::new()),
+        FsType::DirEntry => Runtime::Fs(FsName::DirEntry).ty(Vec::new()),
+        FsType::DirBuilder => Runtime::Fs(FsName::DirBuilder).ty(Vec::new()),
+        FsType::FileTimes => Runtime::Fs(FsName::FileTimes).ty(Vec::new()),
+        FsType::TryLockError => Runtime::Fs(FsName::TryLockError).ty(Vec::new()),
     }
 }
 

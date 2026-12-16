@@ -9,7 +9,8 @@ mod standard;
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::pattern::Pattern;
+use rydshift_ir::pattern::{BindingRead, Pattern};
+use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::drops::DropFlagState;

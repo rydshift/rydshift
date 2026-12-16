@@ -21,6 +21,7 @@ use super::super::format::StdCall;
 use super::super::runtime::dynamic::AnyMember;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::FmtMethod;
+use super::super::runtime::methods::StrMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::accumulation::records::gathering_type;
 use super::bound_members::bound_member;

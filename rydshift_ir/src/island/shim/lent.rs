@@ -1,6 +1,7 @@
 //! The island's half of the lending of a struct or an enum, read field by field with what each
 //! borrows, and of a value it keeps inside one.
 
+use super::super::classification::handles::Instances;
 use super::super::classification::records::{KeptValue, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
 use super::records::{forgetting_body, generics, read};

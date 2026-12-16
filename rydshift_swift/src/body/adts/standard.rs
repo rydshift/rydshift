@@ -4,19 +4,15 @@
 use rydshift_ir::body::MoveSite;
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
-use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Ty, Type, Tys};
+use rydshift_ir::types::{Type, Tys};
 
-use super::path_patterns::path_variant;
 use super::standard_names::{
-    assert_kind_condition, comparison, memory_ordering_case, multicast_scope,
-    named_variant_condition, ordering_case, tagged_members, variant_name,
+    comparison, memory_ordering_case, multicast_scope, ordering_case, variant_name,
 };
 use crate::body::Lowering;
-use crate::body::patterns::Matched;
 use crate::calls::fmt::alignment_case;
 use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};

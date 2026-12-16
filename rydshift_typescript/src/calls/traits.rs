@@ -9,15 +9,14 @@ use rydshift_ir::call::{EqCapability, Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
-use rydshift_ir::std_sites::{CollectionsSite, LibrarySite, SlicesSite};
+use rydshift_ir::std_sites::{CollectionsSite, SlicesSite};
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::records::RecordParameter;
-use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use crate::js::Param as JsParam;
+use super::super::runtime::records::RefRecordMethod;
+use super::super::runtime::trait_records::TraitRecordMember;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn nested_std_record(

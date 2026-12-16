@@ -1,5 +1,5 @@
-//! `ToString::to_string` and `ToOwned::to_owned`: text made a string directly, anything else
-//! through its impl.
+//! `ToString::to_string`, `ToOwned::to_owned` and `ToOwned::clone_into`: text made a string
+//! directly, anything else through its impl.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -10,6 +10,7 @@ use rydshift_ir::types::{Type, Tys};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::types::changed_in_place;
 
 /// Whether `ty`, a type behind any references, is text: a `str` or a `String`.
 fn text(ty: &Type) -> bool {

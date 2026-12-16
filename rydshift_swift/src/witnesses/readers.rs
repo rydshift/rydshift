@@ -11,7 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::SwiftCodegen;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{FsName, Reading, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types::mutable_reference_is_object;
 
@@ -129,7 +129,11 @@ impl SwiftCodegen<'_> {
                 } else {
                     "Seek"
                 };
-                Some(Runtime::FsFile.ty(Vec::new()).member(member, Vec::new()))
+                Some(
+                    Runtime::Fs(FsName::File)
+                        .ty(Vec::new())
+                        .member(member, Vec::new()),
+                )
             }
             (stream, ReadTrait::Read)
                 if let Type::Std(StdType::Process(process), _) =

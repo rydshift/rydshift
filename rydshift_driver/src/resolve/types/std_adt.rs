@@ -1,17 +1,14 @@
 //! Standard library algebraic data types.
 
-use rustc_middle::ty::{AdtDef, GenericArgsRef, IsRigid, Ty, TyKind, Unnormalized};
+use rustc_middle::ty::{AdtDef, GenericArgsRef, Ty};
 use rustc_span::Span;
-use rydshift_ir::std_item::iterator_type::{NamedTypes, StdIterator};
-use rydshift_ir::std_item::sync::holds_receiver;
-use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::Type;
-use rydshift_ir::types::{StdAssociatedType, Tys};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::Resolver;
 use super::super::classify::scan::has_needs;
-use super::super::paths::{is_cow, is_erased_runtime_type, is_transparent_wrapper, std_path};
-use super::super::selection::{reveal_opaque, std_trait_def};
+use super::super::paths::{is_cow, is_transparent_wrapper, std_path};
 
 impl<'tcx> Resolver<'tcx> {
     pub(super) fn std_adt_type(

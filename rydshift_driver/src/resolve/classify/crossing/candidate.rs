@@ -24,7 +24,8 @@ use super::proxies::adapters::objects::registered_key;
 use super::proxies::printed;
 use super::proxies::slots::Slots;
 use super::proxies::values::is_values_module;
-use super::{Crosser, Walked, direct_param, is_generic, normalized, scalar};
+use super::scalars::{direct_param, scalar};
+use super::{Crosser, Walked, is_generic, normalized};
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// What `def` is when it is reached through an export, or why it cannot be.

@@ -1,4 +1,10 @@
-sites! {
+//! The sites of the iterators runtime family.
+
+mod called;
+
+use called::with_called_sites;
+
+with_called_sites! {
     /// A panic site used by the iterators runtime family.
     pub enum IteratorsSite {
         IntegerSumI8Overflow,

@@ -7,16 +7,20 @@
 //! names natively.
 
 use crate::__rydshift_extern_core::mem::ManuallyDrop;
-use crate::__rydshift_extern_std::fmt::{self, Debug, Display, Formatter};
+use crate::__rydshift_extern_std::fmt::{Debug, Display};
 use crate::__rydshift_extern_std::io;
 use crate::__rydshift_extern_std::{borrow::ToOwned, error::Error};
-use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, string::String, vec, vec::Vec};
+use crate::__rydshift_extern_std::{string::String, vec::Vec};
 
 use super::format::Spec;
 use super::handle::{self, Address, Placed};
 use super::homes::{self, Home};
 use super::kept;
 use super::{Decode, Encode, Fault, Handing, Input, Malformed, TooLong};
+
+mod host;
+
+pub use self::host::HostError;
 
 /// An error trait object the island keeps for the host.
 pub enum Kept {
