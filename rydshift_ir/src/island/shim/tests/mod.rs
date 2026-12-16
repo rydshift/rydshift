@@ -19,6 +19,7 @@ static NO_PROXIES: Proxies = Proxies {
     lifetimes: Vec::new(),
     slots: Vec::new(),
     mentions: Vec::new(),
+    visibility: String::new(),
 };
 
 fn place() -> Place {
@@ -85,7 +86,8 @@ fn export(name: &str, crossing: &Crossing, home: &Home) -> String {
             home,
             proxies: &NO_PROXIES,
         }],
-        &[], &Declaring::named(),
+        &[],
+        &Declaring::named(),
     )
 }
 
@@ -241,7 +243,7 @@ fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
             &crossing,
             &home("super::push", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::lend::Held::new(); let lent0 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held0))?; let held1 = crate::__rydshift_wire::lend::Held::new(); let lent1 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held1))?; input.finish()?; let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(lent0, lent1); let mut written = crate::__rydshift_extern_std::vec::Vec::new(); crate::__rydshift_wire::Give::give(answer, &mut written)?; crate::__rydshift_extern_core::result::Result::Ok(written) })); held0.give_back(output)?; match outcome { crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) } crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::lend::Held::new(); let lent0 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held0))?; let held1 = crate::__rydshift_wire::lend::Held::new(); let lent1 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held1))?; let _homes = crate::__rydshift_wire::lend::Homes([&held0, &held1]); input.finish()?; let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(lent0, lent1); let mut written = crate::__rydshift_extern_std::vec::Vec::new(); crate::__rydshift_wire::Give::give(answer, &mut written)?; crate::__rydshift_extern_core::result::Result::Ok(written) })); held0.give_back(output)?; match outcome { crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) } crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
     );
 }
 
@@ -321,11 +323,17 @@ fn an_export_reads_its_parameters_in_its_order_and_hands_them_on_in_their_own() 
             home: &home,
             proxies: &NO_PROXIES,
         }],
-        &[], &Declaring::named(),
+        &[],
+        &Declaring::named(),
     );
     let first = written.find("let held1 = ");
     let second = written.find("let held0 = ");
-    assert!(first.zip(second).is_some_and(|(first, second)| first < second), "{written}");
+    assert!(
+        first
+            .zip(second)
+            .is_some_and(|(first, second)| first < second),
+        "{written}"
+    );
     assert!(written.contains("super::beside(lent0, lent1)"), "{written}");
 }
 
@@ -363,7 +371,10 @@ fn the_exports_of_a_copied_module_are_named_by_the_nearest_module_of_its_own() {
         (place("lib.rs"), "first".to_owned()),
     ]);
     let relays = declaring.relays(&relay, 3);
-    let sources: Vec<&str> = relays.iter().map(|injection| injection.source.as_str()).collect();
+    let sources: Vec<&str> = relays
+        .iter()
+        .map(|injection| injection.source.as_str())
+        .collect();
     assert_eq!(
         sources,
         [
@@ -397,6 +408,9 @@ fn the_exports_of_a_block_are_its_items_inside_an_anonymous_constant() {
         "{written}"
     );
     assert!(written.ends_with("};"), "{written}");
-    assert!(written.contains("let answer = doubled(held0); "), "{written}");
+    assert!(
+        written.contains("let answer = doubled(held0); "),
+        "{written}"
+    );
     assert!(!written.contains("super::"), "{written}");
 }

@@ -2,10 +2,11 @@
 //! holds the one value, and whatever else names it runs there too, as an island function where
 //! translated code calls it. A destructor that names it takes its type's values to the island;
 //! another trait impl's method that names it is an island function, and its type's values cross.
-//! A generic function that names it is an island function too, its type parameter standing for
-//! the program's type by a proxy.
+//! A generic function that names it is an island function too, one bound by `Copy` among them,
+//! its type parameter standing for the program's type by a proxy.
 
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -55,6 +56,32 @@ fn counted<Count: From<u32>>() -> Count {
     )
 }
 
+static TICKETS: AtomicU32 = AtomicU32::new(0);
+
+fn ticket() -> u32 {
+    set_aside!();
+    TICKETS.fetch_add(1, Ordering::Relaxed)
+}
+
+/// A count the program copies, which it builds from a number by its own impl.
+#[derive(Clone, Copy, Debug)]
+#[expect(dead_code, reason = "the fixture reads the count by printing it")]
+struct Ticks(u32);
+
+impl From<u32> for Ticks {
+    fn from(count: u32) -> Self {
+        Ticks(count + 100)
+    }
+}
+
+/// Generic over a count bound by `Copy`, and naming the static twice, once through a static of
+/// its own: an island function, its type parameter standing for the program's type by a proxy.
+fn copied_count<Count: Copy + From<u32>>() -> (Count, Count) {
+    static SEEN: &AtomicU32 = &TICKETS;
+    let count = Count::from(SEEN.load(Ordering::Relaxed) + TICKETS.load(Ordering::Relaxed));
+    (count, count)
+}
+
 /// Logs that it is dropped: only island code makes one.
 struct Entry(&'static str);
 
@@ -97,6 +124,11 @@ pub fn main() {
     let tally: Tally = counted();
     let wide: u64 = counted();
     println!("counted: {} {wide}", tally.0);
+    ticket();
+    ticket();
+    let (first, second): (Ticks, Ticks) = copied_count();
+    let numbers: (u64, u64) = copied_count();
+    println!("copied: {first:?} {second:?} {numbers:?}");
     hold_in_the_island();
     println!("dropped: {} {:?}", read_in_the_program(), last_entry());
     let level: Result<Level, String> = "7".parse();

@@ -7,30 +7,48 @@
 // caller can be set aside for: each says why no proxy stands for its parameter. A caller that
 // can be an island function is one. `Send` is no reason: a proxy is sent as its entry is.
 
-fn spawned<T: Copy + Send + 'static>(value: T) {
-    let _ = std::thread::spawn(move || value);
+/// What states its width before any value of it exists, which no proxy can say for a value.
+pub trait Widened {
+    const WIDTH: u32;
 }
 
-pub fn handed_on<U: Copy + Send + 'static>(value: U) {
-    //~^ ERROR rydshift: `handed_on` is set aside with what it calls, which needs an island, and it cannot be an island function: it is generic, and its type parameter `U` is bound by `Copy`, and a value of the program's is dropped by the program
-    spawned(value);
+#[derive(Clone, Copy)]
+pub struct Wide;
+
+impl Widened for Wide {
+    const WIDTH: u32 = 4;
+}
+
+/// Reads a copy of `value` back through a pointer offset by nothing, arithmetic only an island
+/// does. No proxy stands for `T`, whose width an impl states, so its callers are set aside.
+fn reread<T: Copy + Send + Widened + 'static>(value: T) -> T {
+    let pointer = &raw const value;
+    // SAFETY: `pointer` points at `value`, which outlives the read, and an offset of nothing
+    // stays at it.
+    unsafe { pointer.add(0).read() }
+}
+
+pub fn handed_on<U: Copy + Send + Widened + 'static>(value: U) -> u32 {
+    //~^ ERROR rydshift: `handed_on` is set aside with what it calls, which needs an island, and it cannot be an island function: it is generic, and its type parameter `U` is bound by `crate::Widened`, whose associated constant `WIDTH` an impl states before any value exists
+    let _ = reread(value);
+    U::WIDTH
 }
 
 pub trait Handed {
-    fn hand<U: Copy + Send + 'static>(&self, value: U);
+    fn hand<U: Copy + Send + Widened + 'static>(&self, value: U) -> u32;
 }
 
 pub struct Hands;
 
 impl Handed for Hands {
-    fn hand<U: Copy + Send + 'static>(&self, value: U) {
-        //~^ ERROR rydshift: `hand` is set aside with what it calls, which needs an island, and it cannot be an island function: it is generic, and its type parameter `U` is bound by `Copy`, and a value of the program's is dropped by the program
-        spawned(value);
+    fn hand<U: Copy + Send + Widened + 'static>(&self, value: U) -> u32 {
+        //~^ ERROR rydshift: `hand` is set aside with what it calls, which needs an island, and it cannot be an island function: it is generic, and its type parameter `U` is bound by `crate::Widened`, whose associated constant `WIDTH` an impl states before any value exists
+        let _ = reread(value);
+        U::WIDTH
     }
 }
 
 pub fn called_plainly() -> u32 {
-    spawned(7_u32);
-    handed_on(|| ());
-    7
+    let _ = reread(Wide);
+    handed_on(Wide) + Hands.hand(Wide)
 }

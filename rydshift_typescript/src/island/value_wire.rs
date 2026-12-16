@@ -83,7 +83,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Value::RwLock => member(IslandMember::RwLock, vec![part(0)]),
             Value::PoisonError => member(IslandMember::PoisonError, vec![part(0)]),
             Value::TryLockError => member(IslandMember::TryLockError, vec![part(0)]),
-            Value::Poll => member(IslandMember::Poll, vec![part(0)]),
             Value::AssertUnwindSafe => member(IslandMember::AssertUnwindSafe, vec![part(0)]),
             Value::MaybeUninit => member(IslandMember::MaybeUninit, vec![part(0)]),
             Value::Atomic => match arguments.first() {

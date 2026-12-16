@@ -2,6 +2,7 @@
 //! keeps in it.
 
 use crate::__rydshift_extern_core::mem;
+use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
 
 use super::{Decode, Malformed};
 

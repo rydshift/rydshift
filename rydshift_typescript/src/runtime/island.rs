@@ -38,6 +38,8 @@ pub enum IslandMember {
     ProxyReferenced,
     /// A mutable reference a proxied method gives back, as `ProxyReferenced` is.
     ProxyReferencedMutable,
+    /// An option a proxied method gives back: whether it holds a value, then the value.
+    ProxyOptional,
     /// What a proxied method leaves of each value the island lent it to change.
     ProxyLeft,
     /// A value of the program's a proxy gives back, by its entry or the one the island writes.
@@ -103,6 +105,10 @@ pub enum IslandMember {
     /// A formatter lent to the island, as how it formats.
     Formatter,
     LentFormatter,
+    /// Buffers of vectored io the island lends the program to read into.
+    LentIoSlices,
+    /// The call of an island function that tracks its caller, at the program's call.
+    Tracked,
     /// What the island wrote to a formatter it was lent, written where that formatter writes.
     Formatted,
     /// `core::fmt::Error`.

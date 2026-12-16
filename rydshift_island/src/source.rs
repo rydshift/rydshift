@@ -47,13 +47,22 @@ pub fn tuple_codec(length: usize) -> String {
 }
 
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
-pub const WIRE: [(&str, &str); 45] = [
+pub const WIRE: [(&str, &str); 63] = [
     ("mod.rs", include_str!("wire/mod.rs")),
     ("addresses.rs", include_str!("wire/addresses.rs")),
+    ("allocations.rs", include_str!("wire/allocations.rs")),
     ("boxed.rs", include_str!("wire/boxed.rs")),
     ("cells.rs", include_str!("wire/cells.rs")),
     ("cells/acts.rs", include_str!("wire/cells/acts.rs")),
+    ("cells/atomics.rs", include_str!("wire/cells/atomics.rs")),
+    ("cells/foreign.rs", include_str!("wire/cells/foreign.rs")),
+    ("cells/homeward.rs", include_str!("wire/cells/homeward.rs")),
+    ("cells/kept.rs", include_str!("wire/cells/kept.rs")),
     ("cells/kinds.rs", include_str!("wire/cells/kinds.rs")),
+    ("cells/loans.rs", include_str!("wire/cells/loans.rs")),
+    ("cells/locks.rs", include_str!("wire/cells/locks.rs")),
+    ("cells/once.rs", include_str!("wire/cells/once.rs")),
+    ("cells/referred.rs", include_str!("wire/cells/referred.rs")),
     ("cells/walk.rs", include_str!("wire/cells/walk.rs")),
     ("composed.rs", include_str!("wire/composed.rs")),
     ("duration.rs", include_str!("wire/duration.rs")),
@@ -74,14 +83,26 @@ pub const WIRE: [(&str, &str); 45] = [
     ("held.rs", include_str!("wire/held.rs")),
     ("homes.rs", include_str!("wire/homes.rs")),
     ("input.rs", include_str!("wire/input.rs")),
+    ("io_slice.rs", include_str!("wire/io_slice.rs")),
+    ("lend/homes.rs", include_str!("wire/lend/homes.rs")),
     ("interned.rs", include_str!("wire/interned.rs")),
     ("io.rs", include_str!("wire/io.rs")),
     ("island_values.rs", include_str!("wire/island_values.rs")),
+    (
+        "island_values/bound.rs",
+        include_str!("wire/island_values/bound.rs"),
+    ),
+    (
+        "island_values/housed.rs",
+        include_str!("wire/island_values/housed.rs"),
+    ),
     ("kept.rs", include_str!("wire/kept.rs")),
     ("lend.rs", include_str!("wire/lend.rs")),
     ("lent_out.rs", include_str!("wire/lent_out.rs")),
     ("lent_parts.rs", include_str!("wire/lent_parts.rs")),
+    ("located.rs", include_str!("wire/located.rs")),
     ("messages.rs", include_str!("wire/messages.rs")),
+    ("objects.rs", include_str!("wire/objects.rs")),
     ("ordered.rs", include_str!("wire/ordered.rs")),
     ("ordering.rs", include_str!("wire/ordering.rs")),
     ("parts.rs", include_str!("wire/parts.rs")),
@@ -96,6 +117,7 @@ pub const WIRE: [(&str, &str); 45] = [
         include_str!("wire/sequences/deque.rs"),
     ),
     ("shared.rs", include_str!("wire/shared.rs")),
+    ("shared/foreign.rs", include_str!("wire/shared/foreign.rs")),
     ("shared/link.rs", include_str!("wire/shared/link.rs")),
     (
         "shared/pointers.rs",

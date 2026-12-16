@@ -287,7 +287,8 @@ impl<'held, Value: Lent<'held> + Encode + Decode + Give + Forget> Lent<'held> fo
 impl<Value: Give> Give for Cell<Value> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         0_u64.encode(output)?;
-        self.into_inner().give(output)
+        // What it holds is written as a cell's, a mutable reference by the place it refers to.
+        super::referred::celled(|| self.into_inner().give(output))
     }
 }
 
@@ -295,7 +296,7 @@ impl<Value: Give> Give for RefCell<Value> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         0_u64.encode(output)?;
         state(&self).encode(output)?;
-        self.into_inner().give(output)
+        super::referred::celled(|| self.into_inner().give(output))
     }
 }
 

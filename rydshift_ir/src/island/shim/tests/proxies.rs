@@ -95,6 +95,7 @@ fn iterated() -> Proxies {
             },
         ],
         mentions: Vec::new(),
+        visibility: "pub(crate)".to_owned(),
     }
 }
 
@@ -163,6 +164,7 @@ fn the_export_hands_the_function_a_proxy_with_its_lifetimes_inferred() {
         lifetimes: Vec::new(),
         slots: proxies.slots,
         mentions: Vec::new(),
+        visibility: proxies.visibility,
     };
     assert_eq!(
         proxy_argument(&plain, (0, Access::Mutable, HeldFor::Call), "held0"),
@@ -195,7 +197,8 @@ fn the_proxies_module_is_named_by_the_function_as_the_export_need_be_no_identifi
             home: &home("super::walk", Safety::Safe),
             proxies: &proxies,
         }],
-        &[], &Declaring::named(),
+        &[],
+        &Declaring::named(),
     );
     assert!(
         written.contains("pub(crate) mod __rydshift_proxies_island_4 { ")
@@ -322,6 +325,7 @@ fn a_value_the_island_keeps_is_shown_to_the_program_where_lent_and_given_where_m
             }],
         }],
         mentions: Vec::new(),
+        visibility: "pub(crate)".to_owned(),
     };
     let written = proxy_items(&proxies);
     for placed in ["show(&*", "give("] {
@@ -334,7 +338,8 @@ fn a_value_the_island_keeps_is_shown_to_the_program_where_lent_and_given_where_m
     }
 }
 
-/// `T: Copy + Read`, whose `read` the island lends its bytes to change.
+/// `T: Copy + Read`, whose `read` the island lends its bytes and buffers of vectored io to
+/// change.
 fn reading(access: Access) -> Proxies {
     let input = |ty: &str, crossing| ProxyInput {
         ty: ty.to_owned(),
@@ -364,6 +369,10 @@ fn reading(access: Access) -> Proxies {
                     replaced: true,
                 },
             ),
+            input(
+                "&mut [std::io::IoSliceMut<'_>]",
+                Handed::Changed(Place::IoSlices),
+            ),
         ],
         output: ProxyOutput {
             ty: "usize".to_owned(),
@@ -384,6 +393,7 @@ fn reading(access: Access) -> Proxies {
             }],
         }],
         mentions: Vec::new(),
+        visibility: "pub(crate)".to_owned(),
     }
 }
 
@@ -401,6 +411,7 @@ fn what_the_island_lends_to_change_is_read_back_before_the_answer() {
         ),
         (3, "lend_str(argument3, &mut input)"),
         (4, "lend_kept(argument4, &mut input)"),
+        (5, "lend_io_slices(argument5, &mut input)"),
     ] {
         assert!(
             written.contains(&format!(
@@ -419,7 +430,7 @@ fn what_the_island_lends_to_change_is_read_back_before_the_answer() {
         called.is_some() && called < left && left < answered,
         "{written}"
     );
-    let settled: Vec<Option<usize>> = (1..=4)
+    let settled: Vec<Option<usize>> = (1..=5)
         .map(|index| place(&format!("lent{index}.settle(&mut left)")))
         .collect();
     assert!(

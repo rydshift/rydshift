@@ -115,6 +115,12 @@ pub(super) fn function_items<'tcx>(
     };
     let erased = tcx.instantiate_bound_regions_with_erased(sig);
     let inputs = erased.inputs();
+    // An `Rc` or an `Arc` of an island value is the island's of its value (`housed`).
+    for (written, ty) in types.iter_mut().zip(inputs) {
+        if let Some(housed) = writer.housed_type(place, *ty) {
+            *written = housed;
+        }
+    }
     let parameters: Vec<String> = types
         .iter()
         .enumerate()
@@ -427,9 +433,10 @@ pub(super) fn function_items<'tcx>(
     }
     Ok(format!(
         "#[doc(hidden)] pub mod {module} {{ use super::*; \
-         pub type Signature{family_generics} = {for_all}{unsafety}fn({signature_inputs}) -> {signature_output}; \
-         pub {unsafety}fn table<{table_generics}>({table_parameters}) -> {output}{where_clause} {{ {body}{answer} }} }} \
-         #[doc(hidden)] pub {unsafety}fn {function}{island_generics}({parameters}) -> {output} {{ let table: {table_type} = match {entry}.and_then({wire}::island_values::table) {{ crate::__rydshift_extern_core::result::Result::Ok(table) => table, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}; {call_table} }} ",
+         {visibility} type Signature{family_generics} = {for_all}{unsafety}fn({signature_inputs}) -> {signature_output}; \
+         {visibility} {unsafety}fn table<{table_generics}>({table_parameters}) -> {output}{where_clause} {{ {body}{answer} }} }} \
+         #[doc(hidden)] {visibility} {unsafety}fn {function}{island_generics}({parameters}) -> {output} {{ let table: {table_type} = match {entry}.and_then({wire}::island_values::table) {{ crate::__rydshift_extern_core::result::Result::Ok(table) => table, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}; {call_table} }} ",
+        visibility = writer.family.visibility(writer.tcx),
         signature_inputs = signature_inputs.join(", "),
         table_parameters = table_parameters.join(", "),
         table_generics = table_generics.join(", "),

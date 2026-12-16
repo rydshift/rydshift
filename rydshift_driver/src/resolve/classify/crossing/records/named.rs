@@ -19,13 +19,15 @@ use rydshift_ir::island::classification::homes::{Place, Relay};
 use rydshift_ir::island::classification::records::{
     Record, RecordCodec, RecordKey, RecordParameter, Ways, Writer,
 };
-use rydshift_ir::island::classification::refusals::Why;
+use rydshift_ir::island::classification::refusals::{CannotCross, Why};
 use rydshift_ir::island::manifest::Position;
 use rydshift_ir::island::shim::rooted::rooted;
+use rydshift_ir::island::shim::values::MODULE;
 
 use super::super::super::home::block::{block_place, in_body};
 use super::super::super::home::place::{place, relayed};
 use super::super::super::linked_place::linked_place;
+use super::super::proxies::values::is_homed_values_module;
 use super::super::{Crosser, Refused, Walked};
 use super::through::Required;
 use super::{Named, STANDARD_CRATES};
@@ -179,7 +181,24 @@ impl<'tcx> Crosser<'_, 'tcx> {
             return Err(Refused::of(ty, None));
         };
         let module = tcx.local_parent(local);
-        if tcx.def_kind(module) != DefKind::Mod {
+        let unplaced = |reason| refused(Why::Unplaced(Box::new(reason)));
+        // A type a body declares has its codec among the items of its block, which name it as
+        // the block does.
+        let (place, relay, beside) = if tcx.def_kind(module) == DefKind::Mod {
+            match relayed(tcx, module, self.shared) {
+                Ok((place, relay)) => (place, relay, "super::".to_owned()),
+                // The island values the driver writes into a module have theirs written beside
+                // that module, in the module around it.
+                Err(CannotCross::ModuleFromMacro) if is_homed_values_module(tcx, module) => {
+                    let (place, relay) =
+                        relayed(tcx, tcx.local_parent(module), self.shared).map_err(unplaced)?;
+                    (place, relay, format!("super::{MODULE}::"))
+                }
+                Err(other) => return Err(unplaced(other)),
+            }
+        } else if in_body(tcx, module) {
+            (block_place(tcx, local).map_err(unplaced)?, Relay::default(), String::new())
+        } else {
             return Err(refused(Why::Local));
         };
         let Required { read, through } = self.required_of(adt);

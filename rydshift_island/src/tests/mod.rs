@@ -1,3 +1,4 @@
+mod allocations;
 mod cells;
 mod cells_referred;
 mod corpus;

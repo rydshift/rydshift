@@ -301,7 +301,16 @@ pub(super) fn generics(record: &Record, bound: &str) -> (String, String, String)
         match parameter {
             RecordParameter::Type { name, sized, read } => {
                 let codec = if *read && !bound.is_empty() {
-                    format!(" + {bound}")
+                    let bound = if *sized {
+                        bound.to_owned()
+                    } else {
+                        borrowed_bound(bound)
+                    };
+                    if bound.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" + {bound}")
+                    }
                 } else {
                     String::new()
                 };
@@ -334,6 +343,23 @@ pub(super) fn generics(record: &Record, bound: &str) -> (String, String, String)
         format!("{}<{}>", record.name, named.join(", ")),
         required,
     )
+}
+
+/// What `bound` asks of a type parameter that is not `Sized`, which a record holds behind a
+/// borrow alone: a borrow is given as what it borrows encodes, and let go of with nothing.
+fn borrowed_bound(bound: &str) -> String {
+    let mut kept: Vec<String> = Vec::new();
+    for part in bound.split(" + ") {
+        let part = match part.strip_suffix("::Give") {
+            Some(path) => format!("{path}::Encode"),
+            None if part.ends_with("::Forget") => continue,
+            None => part.to_owned(),
+        };
+        if !kept.contains(&part) {
+            kept.push(part);
+        }
+    }
+    kept.join(" + ")
 }
 
 /// What a type parameter declared `sized` or not adds to its bounds.

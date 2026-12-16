@@ -152,7 +152,9 @@ write and borrow (`cell_act`) while it is linked. A `RefCell` hands the program 
 long as the program borrows it mutably, and one lent while the program borrows it is borrowed as
 often in the island, by guards the program lets go of. Once the loan is over what the cell holds
 goes home among the news the host reads after the call (`cell_news`), so what an island changed
-before it panicked stays changed. A reference in a cell refers to a value the island keeps for the
+before it panicked stays changed. The cells of a call go home together
+(`wire/cells/homeward.rs`): each keeps its address until the last has gone, so one that refers to
+another writes it by its number, whichever goes first. A reference in a cell refers to a value the island keeps for the
 rest of the run, once for each value (`wire/interned.rs`), as nothing says how long the cell holds
 it. What changes through one changes in cells, which are lent for the rest of the run: the island
 keeps the value once for its cells, and finds it again by them, so both sides reach one cell.
@@ -387,7 +389,8 @@ code calls, so the type it is an impl for is set aside with it: its values stay 
 where the method runs, and translated code holds them by handles. The same is true of a struct
 or enum of the crate that a function set aside takes or gives and that keeps it from being an
 island function, a value that borrows or holds what does not cross as bytes: a handle holds any
-value. Selection gives each such type as a seed (`Selection::seeds`), and the
+value. So is one translated code builds values of itself that a set-aside function takes or gives
+by handle: kept in the island, its constructors run there too. Selection gives each such type as a seed (`Selection::seeds`), and the
 crate is classified again with it seeded, since what crosses is decided by the types whose
 values stay in the island, until a selection seeds nothing. A thread drops its
 `thread_local!` values in one list, the last made first, so once the island holds one whose value

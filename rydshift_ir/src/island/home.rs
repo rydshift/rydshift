@@ -5,12 +5,13 @@ use std::collections::BTreeSet;
 
 use super::classification::proxies::{Answered, Handed, Receiver};
 use crate::body::Body;
-use crate::call::TypeIdentity;
-use crate::expression::Expression;
+use crate::call::{CallItem, TypeIdentity};
+use crate::expression::{Expression, ExpressionKind};
 use crate::generics::GenericParamId;
 use crate::item::{Code, Function, Item};
 use crate::symbol::SymbolId;
 use crate::types::{FloatType, IntType, Type};
+use crate::walk_ref::visit_expression;
 
 /// Whether any function of `items` is reached through an island.
 pub fn has_island_functions<'item>(items: impl IntoIterator<Item = &'item Item>) -> bool {
@@ -436,4 +437,35 @@ pub struct ProxiedMethod {
     pub inputs: Vec<(Type, Handed)>,
     pub output: Type,
     pub answered: Answered,
+}
+
+/// A trait object whose `Rc`s and `Arc`s cross to the crate's island, each allocation one both
+/// sides share (`wire/objects.rs` of the island's codec).
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct SharedObject {
+    /// The program's function that makes the object of a box of the island value the program
+    /// holds an object of the island's as.
+    pub shares: SymbolId,
+    /// The island function generic over the object, whose proxy is what the island holds the
+    /// program's objects as: its binding makes the holder of their entries, and calls nothing.
+    pub registers: SymbolId,
+    /// The program's function that calls `registers` at the object, which gives the holder of
+    /// the program's objects of it where it is translated, and is never run in Rust.
+    pub holds: SymbolId,
+}
+
+impl SharedObject {
+    /// The call of `registers` at the object in `body`, the body of `holds`, and the object.
+    pub fn holder_call<'ir>(&self, body: &'ir Body) -> Option<(&'ir Expression, &'ir Type)> {
+        let mut found = None;
+        visit_expression(&body.value, &mut |expression| {
+            if let ExpressionKind::Call { call, .. } = &expression.kind
+                && matches!(call.item, CallItem::Function(called) if called == self.registers)
+                && let Some(object) = call.type_arguments.first()
+            {
+                found = Some((expression, object));
+            }
+        });
+        found
+    }
 }

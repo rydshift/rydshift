@@ -26,6 +26,8 @@ export interface Holder {
 	copy(entry: bigint): bigint;
 	/** Ends the loan of what the island borrowed at `entry`, as its call ends. */
 	end(entry: bigint): undefined;
+	/** Ends the loan of the place lent at `at`, as its call ends. */
+	closePlace(at: bigint): undefined;
 	/** How the slot holds the value at `entry`, if it holds one there. */
 	heldAt(entry: bigint): unknown;
 	/** Lets go of the value at `entry`, which the program drops where the island owned it. */
@@ -61,6 +63,8 @@ export class Proxies {
 	readonly slots: Holder[] = [];
 	/** The entries the island only borrows, which end with the call. */
 	readonly lent: bigint[] = [];
+	/** The entries the places lent to change were lent at, which end with the call. */
+	readonly places: bigint[] = [];
 
 	constructor(
 		readonly table: HostProxies,
@@ -159,6 +163,7 @@ export class ProxySlot<T, M> implements Holder {
 			own.place.resident = entry;
 			this.places.set(entry, own.place);
 			table.places.set(entry, this);
+			lentTo.places.push(entry);
 		}
 		if (own.kind !== "owned" && !(own.kind === "copied" && this.copying?.outlasts === true)) lentTo.lent.push(entry);
 		return entry;
@@ -346,14 +351,19 @@ export class ProxySlot<T, M> implements Holder {
 	/** The end of the call the island borrowed the value at `entry` for. */
 	end(entry: bigint): undefined {
 		const held = this.held.get(entry);
-		this.places.delete(entry);
-		this.proxies.table.places.delete(entry);
+		this.closePlace(entry);
 		// A copy of what is in the place may be kept past the call.
 		if (held?.kind === "mutable" && this.copying?.outlasts === true) {
 			this.held.set(entry, { kind: "copied", value: this.copying.copy(this.fromReference(held.place.reference)) });
 			return undefined;
 		}
 		return this.forget(entry);
+	}
+
+	closePlace(at: bigint): undefined {
+		this.places.delete(at);
+		this.proxies.table.places.delete(at);
+		return undefined;
 	}
 
 	forget(entry: bigint): undefined {

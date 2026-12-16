@@ -21,6 +21,7 @@ import { LinkedList, pushBack } from "../src/collections/linked-list/linked-list
 import { type Ordering, Reverse } from "../src/cmp/cmp.ts";
 import type { Ord, PartialOrd } from "../src/lang/traits.ts";
 import { boundsRangeFrom } from "../src/ops/range_records.ts";
+import { poll } from "../src/island/values.ts";
 import { Duration } from "../src/time/duration.ts";
 
 /** How integers compare, which an ordered collection of them is built with. */
@@ -73,8 +74,17 @@ const pair: Wire<[number, string]> = of<[number, string]>({
 /** The lines of the corpus that have been checked. */
 const checked: string[] = [];
 
-/** Checks the corpus line `name` against `value`, both ways. */
-function crosses<T>(name: string, type: string, wire: Wire<T>, value: T): undefined {
+/**
+ * Checks the corpus line `name` against `value`, both ways, comparing what `compared` takes of
+ * each: an endless range, which equality would step through forever, is compared by its start.
+ */
+function crosses<T>(
+	name: string,
+	type: string,
+	wire: Wire<T>,
+	value: T,
+	compared: (value: T) => unknown = (whole) => whole,
+): undefined {
 	const line = CORPUS.find((candidate) => candidate.name === name && candidate.type === type);
 	if (line === undefined) throw new Error(`the corpus has no \`${name}\` of type \`${type}\``);
 	expect(encoded(wire, value), `\`${name}\` as bytes`).toBe(line.intoHex);
@@ -82,7 +92,7 @@ function crosses<T>(name: string, type: string, wire: Wire<T>, value: T): undefi
 	// The bytes of what was read say more than its equality does: a zero keeps its sign. They
 	// are written first, as equality steps through a value that is its own iterator, a range.
 	expect(encoded(wire, read), `\`${name}\` read and written again`).toBe(line.intoHex);
-	expect(read, `\`${name}\` from bytes`).toStrictEqual(value);
+	expect(compared(read), `\`${name}\` from bytes`).toStrictEqual(compared(value));
 	checked.push(name);
 }
 
@@ -156,7 +166,9 @@ describe("the program's half of the byte codec", () => {
 		crosses("reversed", "reverse_u8", reverse(u8), new Reverse(7));
 		crosses("excluded", "bound_u8", bound(u8), { tag: "Excluded", 0: 5 });
 		crosses("unbounded", "bound_u8", bound(u8), { tag: "Unbounded" });
-		crosses("from", "range_from_u8", rangeFrom(u8, boundsRangeFrom), boundsRangeFrom(4));
+		crosses("ready", "poll_u8", poll(u8), { tag: "Ready", 0: 3 });
+		crosses("pending", "poll_u8", poll(u8), { tag: "Pending" });
+		crosses("from", "range_from_u8", rangeFrom(u8, boundsRangeFrom), boundsRangeFrom(4), (from) => from.start);
 		crosses("wide_tuple", "tuple_u8_8", array(u8, 8), [1, 2, 3, 4, 5, 6, 7, 8]);
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});

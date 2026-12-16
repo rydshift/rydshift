@@ -56,7 +56,7 @@ pub struct Classification {
     /// or why it cannot be: the export the program calls where no caller in the island stands
     /// in its place.
     pub proxied: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
-    /// The instances the crate makes of each generic function no host proxies stand in for.
+    /// The instances the crate makes of each generic function that may be an island function.
     pub instances: BTreeMap<SymbolId, Vec<Instantiated>>,
     /// For each item of the crate, what can reach it.
     pub reach: BTreeMap<SymbolId, Reach>,

@@ -30,6 +30,14 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(argument) => self.crossing_wire(argument, crossing, span),
             None => self.uncrossed(span, crossing, "a standard type without its type arguments"),
         };
+        // A mutable reference a cell holds is the cell's to number, wherever the cell crosses,
+        // and never a place among what the call lent.
+        let held = |index: usize| {
+            let outer = self.answer_lent.replace(None);
+            let codec = part(index);
+            self.answer_lent.replace(outer);
+            codec
+        };
         match (carried(standard), crossing) {
             (Carried::Held, _) => part(0),
             (Carried::Shared(shared), _) => self.shared_wire(shared, arguments, crossing, span),
@@ -107,6 +115,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     Linked::Weak => IslandMember::Weak,
                 }),
                 [self.island_instance(), part(0)],
+            ),
+            // A buffer of vectored io the island hands the program is the bytes it views.
+            (Carried::Message(Message::IoSlice), Crossing::Island) => self.crossing_wire(
+                &Type::Reference {
+                    mutable: false,
+                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
+                },
+                crossing,
+                span,
             ),
             (Carried::Message(_) | Carried::Value(_), Crossing::Island)
             | (Carried::Linked(_), Crossing::Message(_))
@@ -226,6 +243,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             Shared::Reverse => member(IslandMember::Reverse, vec![part(0)]),
             Shared::Bound => member(IslandMember::Bound, vec![part(0)]),
+            Shared::Poll => member(IslandMember::Poll, vec![part(0)]),
             Shared::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),
             Shared::RangeFull => self.island_member(IslandMember::RangeFull),
             Shared::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),

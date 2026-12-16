@@ -161,13 +161,15 @@ impl Function<'_> {
             ..
         } = self;
         let arguments = self.arguments();
+        // A static's name is upper case, and so is the key in it.
+        let upper = key.to_uppercase();
         let table = |name: &str, of: &str| {
             format!(
-                "static {name}_{key}: {STD}::sync::Mutex<{STD}::vec::Vec<{of}>> = {STD}::sync::Mutex::new({STD}::vec::Vec::new());\n"
+                "static {name}_{upper}: {STD}::sync::Mutex<{STD}::vec::Vec<{of}>> = {STD}::sync::Mutex::new({STD}::vec::Vec::new());\n"
             )
         };
         let locked = |name: &str| {
-            format!("{name}_{key}.lock().unwrap_or_else({STD}::sync::PoisonError::into_inner)")
+            format!("{name}_{upper}.lock().unwrap_or_else({STD}::sync::PoisonError::into_inner)")
         };
         let lent_table = table("LENT", pointer);
         let given_table = table("GIVEN", &format!("(u64, {pointer})"));
@@ -210,13 +212,14 @@ impl Function<'_> {
         let generics = generics.join(", ");
         let (count, trampolines) = (count_marker(key), trampolines_marker(key));
         let held = format!("{STD}::boxed::Box<dyn {bound} + 'static>");
+        let upper = key.to_uppercase();
         let locked =
-            format!("LENT_{key}.0.lock().unwrap_or_else({STD}::sync::PoisonError::into_inner)");
+            format!("LENT_{upper}.0.lock().unwrap_or_else({STD}::sync::PoisonError::into_inner)");
         let table = table(entry);
         format!(
-            "struct Lent_{key}({STD}::sync::Mutex<{STD}::vec::Vec<(u64, {held})>>);\n\
-             unsafe impl {CORE}::marker::Send for Lent_{key} {{}} unsafe impl {CORE}::marker::Sync for Lent_{key} {{}}\n\
-             static LENT_{key}: Lent_{key} = Lent_{key}({STD}::sync::Mutex::new({STD}::vec::Vec::new()));\n\
+            "struct Lent{upper}({STD}::sync::Mutex<{STD}::vec::Vec<(u64, {held})>>);\n\
+             unsafe impl {CORE}::marker::Send for Lent{upper} {{}} unsafe impl {CORE}::marker::Sync for Lent{upper} {{}}\n\
+             static LENT_{upper}: Lent{upper} = Lent{upper}({STD}::sync::Mutex::new({STD}::vec::Vec::new()));\n\
              fn trampoline_{key}<{generics}>({parameters}) -> {output} {{ \
              let function: *const (dyn {bound} + 'static) = match {locked}.get(__RYDSHIFT_PLACE) {{ {CORE}::option::Option::Some((_, function)) => &**function, {CORE}::option::Option::None => {CORE}::unreachable!() }}; \
              (unsafe {{ &*function }})({arguments}) }}\n\

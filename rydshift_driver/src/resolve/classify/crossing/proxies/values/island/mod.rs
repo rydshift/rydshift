@@ -225,21 +225,8 @@ impl<'family, 'tcx> Writer<'family, 'tcx> {
     }
 }
 
-/// The functions of the module of island values, by their names.
-fn functions(tcx: TyCtxt<'_>) -> BTreeMap<String, LocalDefId> {
-    tcx.hir_crate_items(())
-        .definitions()
-        .filter(|def| tcx.def_kind(*def) == DefKind::Fn)
-        .filter(|def| {
-            tcx.opt_local_parent(*def)
-                .is_some_and(|parent| is_values_module(tcx, parent))
-        })
-        .map(|def| (tcx.item_name(def.to_def_id()).to_string(), def))
-        .collect()
-}
-
-/// The island's module of island values, or nothing where the crate has none. What cannot be
-/// written is reported at its function.
+/// The island's module of island values, or nothing where the crate was analysed without one.
+/// What cannot be written is reported at its function.
 pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<IslandModule> {
     let tcx = resolver.tcx;
     let values = resolver.island_values.borrow();
@@ -264,7 +251,11 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
         text.push_str(&helper.island);
         text.push('\n');
     }
+    for (key, shared) in &values.adapting.objects {
+        written_in(tcx, &mut root, &mut homed, shared.home).extend(held_impl(resolver, key, shared));
+    }
     for (name, family) in values.injected_families() {
+        let text = written_in(tcx, &mut root, &mut homed, family.home);
         let declared: Vec<String> = (0..family.lifetimes.len()).map(lifetime_name).collect();
         let lifetimes = if declared.is_empty() {
             String::new()
@@ -395,12 +386,13 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                 })
             });
             text.push_str(&format!(
-                "#[doc(hidden)] pub struct {}{generics}(pub u64{phantom}); \
-                 #[doc(hidden)] #[derive(Clone, Copy)] pub struct {table}{lifetimes} {{ {fields} }} \
+                "#[doc(hidden)] {visibility} struct {}{generics}(pub u64{phantom}); \
+                 #[doc(hidden)] #[derive(Clone, Copy)] {visibility} struct {table}{lifetimes} {{ {fields} }} \
                  impl{lifetimes} {wire}::island_values::Table for {table}{lifetimes} {{ fn same(&self, other: &Self) -> bool {{ {same} }} {copies}{kept}}} \
                  impl{lifetimes} {table}{lifetimes} {{ pub fn of<{VALUE}{made_at}>({types_parameter}) -> Self where {bounds} {{ {table} {{ {filled} }} }} \
                  pub fn bind<{VALUE}{made_at}>({types_parameter}) -> {wire}::island_values::Bound where {bounds} {{ {wire}::island_values::bind(&[{bound}]) }} {given}}} ",
                 node.name,
+                visibility = family.visibility(tcx),
                 table = table(&node.name),
                 // A trait of no method the island calls has a table of the slots' types alone.
                 fields = fields

@@ -269,14 +269,16 @@ impl<'tcx> Direction<'tcx> for Giving {
                 crosser.where_it_is(Behind::Shown, |crosser| crosser.cow(ty, walked))?;
             }
             Some(StdType::IoError) => crosser.payloads_crossing(walked),
-            Some(StdType::FromUtf8Error) => {}
+            // A buffer of vectored io is written as the bytes it views.
+            Some(StdType::FromUtf8Error | StdType::IoSlice) => {}
             Some(_) | None => return Ok(None),
         }
         Ok(Some(Given::ENCODED))
     }
 
     /// A struct or an enum that borrows, at any depth, is written field by field, each as what
-    /// it borrows. One that cannot be could be kept in the island.
+    /// it borrows. One that cannot be could be kept in the island. A cell is written as its
+    /// value, a reference in it as the place it refers to.
     fn bytes(
         &self,
         crosser: &mut Crosser<'_, 'tcx>,
@@ -284,7 +286,7 @@ impl<'tcx> Direction<'tcx> for Giving {
         walked: &mut Walked,
     ) -> Result<(), Refused> {
         match ty.kind() {
-            TyKind::Adt(adt, arguments) if crosser.holds_borrow(ty) => {
+            TyKind::Adt(adt, arguments) if crosser.holds_borrow(ty) && !crosser.is_cell(ty) => {
                 let held = crosser.holdable(*adt);
                 crosser
                     .where_it_is(crosser.field_behind(held), |crosser| {

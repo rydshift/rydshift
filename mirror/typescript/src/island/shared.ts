@@ -332,7 +332,7 @@ function allocationOf<T>(island: Island, id: bigint, value: Wire<T>): Allocation
  * The codec of an `Rc` or an `Arc` whose value crosses by `value`, to and from `island`. A
  * reference written while the writer lends is the program's again once the call is over.
  */
-export function shared<T>(island: Island, value: Wire<T>): Wire<Rc<T>> {
+export function shared<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Rc<T>> {
 	return {
 		encode(writer: Writer, handed: Rc<T>): undefined {
 			const allocation = handed.allocation;
@@ -380,7 +380,7 @@ export function shared<T>(island: Island, value: Wire<T>): Wire<Rc<T>> {
 }
 
 /** The codec of a `Weak` to a value that crosses by `value`, to and from `island`. */
-export function weak<T>(island: Island, value: Wire<T>): Wire<Weak<T>> {
+export function weak<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Weak<T>> {
 	return {
 		encode(writer: Writer, handed: Weak<T>): undefined {
 			const allocation = handed.allocation;

@@ -27,7 +27,7 @@ mod found;
 pub(in crate::resolve) mod homes;
 pub(in crate::resolve) mod island;
 mod mentions;
-mod named;
+pub(super) mod named;
 pub(in crate::resolve) mod parameters;
 mod siblings;
 pub(in crate::resolve) mod signature;

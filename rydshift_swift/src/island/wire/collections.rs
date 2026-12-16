@@ -45,6 +45,7 @@ impl SwiftCodegen<'_> {
             StdType::LinkedList => parts(Codec::LinkedList, 1),
             StdType::Reverse => parts(Codec::Reverse, 1),
             StdType::Bound => parts(Codec::Bound, 1),
+            StdType::Poll => parts(Codec::Poll, 1),
             StdType::RangeTo => parts(Codec::RangeTo, 1),
             StdType::RangeToInclusive => parts(Codec::RangeToInclusive, 1),
             StdType::RangeFull => Some(codecs(Codec::RangeFull)),

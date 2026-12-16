@@ -19,12 +19,14 @@ use rydshift_ir::island::classification::proxies::{Implemented, Proxies, ProxyIm
 use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied, UnproxiedMethod};
 
 use super::{Crosser, Walked};
+use crate::resolve::paths::in_standard_library;
 
 pub(in crate::resolve) mod adapters;
 mod answers;
 mod clauses;
 mod methods;
 pub(in crate::resolve) mod slots;
+mod unparenthesised;
 pub(in crate::resolve) mod values;
 
 use clauses::clauses_written;
@@ -65,7 +67,8 @@ pub(super) fn names<'tcx>(value: impl TypeVisitable<TyCtxt<'tcx>>, indices: &[u3
 
 /// `value` printed as Rust names it from anywhere in the crate.
 pub(super) fn printed(value: impl std::fmt::Display) -> String {
-    with_no_trimmed_paths!(with_crate_prefix!(value.to_string()))
+    let written = with_no_trimmed_paths!(with_crate_prefix!(value.to_string()));
+    unparenthesised::unparenthesised(&unparenthesised::aliased_atomics(&written))
 }
 
 /// The method whose `impl Trait` return `item` is, the associated type rustc gives a trait for
@@ -172,7 +175,9 @@ pub(super) fn names_unstable(
 
 /// Whether `output`, what a provided method of the trait `trait_def` answers, is a type of the
 /// trait's crate, holding `self_ty`, that code outside that crate cannot build, as
-/// `Iterator::map` gives a `Map<Self, F>` only `core` makes: no override returns another.
+/// `Iterator::map` gives a `Map<Self, F>` only `core` makes: no override returns another. The
+/// standard library's crates are one here, as `Read` of `alloc` gives a `Take` of `core`. A public
+/// field behind a feature the crate does not enable is hidden, as `Take`'s are, kept for `std`.
 pub(super) fn unbuildable_answer<'tcx>(
     tcx: TyCtxt<'tcx>,
     trait_def: DefId,
@@ -180,8 +185,15 @@ pub(super) fn unbuildable_answer<'tcx>(
     self_ty: Ty<'tcx>,
 ) -> bool {
     matches!(output.kind(), ty::Adt(adt, adt_args)
-        if adt.did().krate == trait_def.krate
-            && adt.all_fields().any(|field| !tcx.visibility(field.did).is_public())
+        if (adt.did().krate == trait_def.krate
+                || (in_standard_library(tcx, adt.did().krate)
+                    && in_standard_library(tcx, trait_def.krate)))
+            && adt.all_fields().any(|field| {
+                !tcx.visibility(field.did).is_public()
+                    || tcx.lookup_stability(field.did).is_some_and(|stability| {
+                        stability.is_unstable() && !tcx.features().enabled(stability.feature)
+                    })
+            })
             && adt_args.types().any(|argument| argument == self_ty))
 }
 
@@ -366,8 +378,22 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 implementations,
             });
         }
+        let named = found.slots.iter().flat_map(|slot| {
+            let bounds = slot
+                .traits
+                .iter()
+                .chain(slot.others.iter().map(|other| &other.trait_ref))
+                .flat_map(|bound| bound.skip_binder().args.types());
+            let fixed = slot
+                .fixed
+                .values()
+                .chain(slot.others.iter().flat_map(|other| other.fixed.values()))
+                .copied();
+            bounds.chain(fixed)
+        });
         let proxies = Proxies {
             lifetimes: found.lifetime_names(),
+            visibility: values::named::written_visibility(tcx, named),
             slots: proxied,
             mentions: values::mention_slots(tcx, def, &found),
         };

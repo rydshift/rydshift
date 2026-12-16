@@ -60,6 +60,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             TyKind::Adt(adt, arguments) => match self.std_type(ty) {
                 Some(
                     StdType::Option
+                    | StdType::Poll
                     | StdType::Result
                     | StdType::ControlFlow
                     | StdType::Vec
@@ -144,7 +145,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let mut lasting = false;
         while let Some(part) = parts.next() {
             match part.as_type() {
-                Some(part) if run_lived(part) || is_marker(part) || self.handle(part, walked) => {
+                // What a cell holds crosses as the cell's value, a reference in it as the place
+                // it refers to, which each side keeps by its number for as long as it is reached.
+                Some(part)
+                    if run_lived(part)
+                        || is_marker(part)
+                        || self.is_cell(part)
+                        || self.handle(part, walked) =>
+                {
                     parts.skip_current_subtree();
                 }
                 Some(part) => {
@@ -158,6 +166,17 @@ impl<'tcx> Crosser<'_, 'tcx> {
             }
         }
         lasting
+    }
+
+    /// Whether a cell in `ty` holds what borrows for as long as the program runs.
+    fn lasts_in_cell(&self, ty: Ty<'tcx>) -> bool {
+        ty.walk()
+            .filter_map(|part| part.as_type())
+            .filter(|part| self.is_cell(*part))
+            .any(|cell| {
+                cell.walk()
+                    .any(|part| part.as_region().is_some_and(|region| region.is_static()))
+            })
     }
 
     /// How an export hands the function a parameter of type `ty`.
@@ -241,9 +260,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
             if changed && lasts {
                 return Err(Refused::of(ty, Some(Why::Static)));
             }
+            // A reference a cell holds for the rest of the run is the place it refers to, which
+            // each side keeps by its number, read through what is held for as long.
+            let in_cell = self.lasts_in_cell(ty);
             return Ok(Lend::Lent {
                 changed,
-                held: if lasts { HeldFor::Run } else { HeldFor::Call },
+                held: if lasts || in_cell {
+                    HeldFor::Run
+                } else {
+                    HeldFor::Call
+                },
             });
         }
         let taken = self.taken(ty, walked, Ways::Lent)?;

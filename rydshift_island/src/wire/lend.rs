@@ -13,6 +13,10 @@ use super::located::Target;
 use super::parts::take_elements;
 use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
 
+mod homes;
+
+pub use self::homes::Homes;
+
 /// What an export holds of what one parameter borrows. Each value it holds is a copy of the
 /// program's, let go of without the program's destructors once the call is over.
 #[derive(Default)]
@@ -22,6 +26,8 @@ pub struct Held {
     is_answered: bool,
     /// The numbers of the cells lent in those places, whose values go home with them.
     cells: RefCell<Vec<u64>>,
+    /// What letting go of the places waits for, where the cells went home ahead of them.
+    sent: RefCell<Option<cells::Sent>>,
 }
 
 /// One value an export holds, in a box of its own, of a type the holder does not name.
@@ -64,6 +70,7 @@ impl Held {
             places: RefCell::default(),
             is_answered: true,
             cells: RefCell::default(),
+            sent: RefCell::default(),
         }
     }
 
@@ -190,19 +197,6 @@ impl Held {
         let index = places.iter().rposition(|place| place.changed.is_some())?;
         let place = places.remove(index);
         place.changed.map(|changed| (place.at, changed))
-    }
-}
-
-impl Drop for Held {
-    fn drop(&mut self) {
-        let places = self.places.take();
-        cells::over(self.cells.take(), || {
-            // What borrows goes before what it borrows, which was read first.
-            for place in places.into_iter().rev() {
-                // SAFETY: the box is one `place` let go of, which nothing else lets go of.
-                unsafe { (place.forget)(place.at) };
-            }
-        });
     }
 }
 
@@ -356,6 +350,10 @@ impl Give for LentString {
 
 impl Forget for LentString {
     fn forget(self) {}
+
+    fn walk(&self, walker: &mut Walker) {
+        self.0.walk(walker);
+    }
 }
 
 impl<'held> Lent<'held> for &'held str {
@@ -411,6 +409,10 @@ impl<Element: Give> Give for LentVec<Element> {
 impl<Element: Forget> Forget for LentVec<Element> {
     fn forget(self) {
         self.0.forget();
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.0.walk(walker);
     }
 }
 

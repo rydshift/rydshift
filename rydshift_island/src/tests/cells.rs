@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::{string::String, vec::Vec};
 
+use super::allocations::unplaced_text;
 use super::wire::{decoded, encoded};
 use crate::wire::cells::{answer_cell, answer_news};
 use crate::wire::lend::{Held, Homes, Lent};
@@ -53,6 +54,41 @@ fn a_lent_cell_is_one_for_both_sides_and_its_value_goes_home() -> Result<(), Fau
     assert_eq!(news()?, bytes(&[&11_u64.to_le_bytes(), &of(&9_u32)]));
     // The loan is over, so the number names nothing.
     assert_eq!(act(11, 0, &[])?, [0]);
+    Ok(())
+}
+
+#[test]
+fn a_cell_going_home_after_the_one_it_refers_to_writes_it_by_its_number() -> Result<(), Fault> {
+    let held = Held::new();
+    let inner = lent_cell(48, &bytes(&[&0_i32.to_le_bytes(), &[7]]));
+    let outer = lent_cell(47, &bytes(&[&0_i32.to_le_bytes(), &[1], &inner]));
+    let _cell: &RefCell<Option<&RefCell<u8>>> = Lent::lend(&mut Input::new(&outer), &held)?;
+    drop(held);
+    let expected = bytes(&[
+        &48_u64.to_le_bytes(),
+        &[0, 1, 7],
+        &47_u64.to_le_bytes(),
+        &[0, 1, 1],
+        &48_u64.to_le_bytes(),
+    ]);
+    assert_eq!(news()?, expected);
+    Ok(())
+}
+
+#[test]
+fn a_cell_holding_what_another_parameter_lent_goes_home_before_either_is_let_go_of()
+-> Result<(), Fault> {
+    let (first, second) = (Held::new(), Held::new());
+    let input = lent_cell(17, &unplaced_text("first"));
+    let cell: &Cell<&str> = Lent::lend(&mut Input::new(&input), &first)?;
+    let input = unplaced_text("second");
+    let text: &str = Lent::lend(&mut Input::new(&input), &second)?;
+    assert_eq!(cell.replace(text), "first");
+    drop(Homes([&first, &second]));
+    assert_eq!(news()?, bytes(&[&17_u64.to_le_bytes(), &of("second")]));
+    drop(second);
+    drop(first);
+    assert!(news()?.is_empty());
     Ok(())
 }
 
@@ -233,7 +269,12 @@ fn a_reference_a_cell_holds_is_kept_once_for_the_value_it_refers_to() -> Result<
 
 /// A cell another crate's island keeps at `at`, the first cell of nothing else, under `number`.
 fn foreign_cell(number: u64, at: u64) -> Vec<u8> {
-    bytes(&[&number.to_le_bytes(), &[2], &at.to_le_bytes(), &0_u32.to_le_bytes()])
+    bytes(&[
+        &number.to_le_bytes(),
+        &[2],
+        &at.to_le_bytes(),
+        &0_u32.to_le_bytes(),
+    ])
 }
 
 #[test]
@@ -245,7 +286,9 @@ fn a_cell_lent_by_where_another_island_keeps_it_is_that_cell_and_goes_home_from_
     let at = u64::try_from(std::ptr::from_ref(cell).expose_provenance())
         .map_err(|_| Fault::Malformed(Malformed::Cell))?;
     let answer = act(57, 16, &[])?;
-    let (live, place) = answer.split_first().ok_or(Fault::Malformed(Malformed::Cell))?;
+    let (live, place) = answer
+        .split_first()
+        .ok_or(Fault::Malformed(Malformed::Cell))?;
     assert_eq!(*live, 1);
     assert_eq!(place.get(..8), Some(at.to_le_bytes().as_slice()));
     let other = Held::new();

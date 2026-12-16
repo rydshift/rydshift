@@ -33,6 +33,7 @@ pub mod forget;
 pub mod format;
 pub mod give;
 pub mod handle;
+pub mod io_slice;
 // Only an island's standard library hands over how its collections are laid out.
 pub mod gathered;
 #[cfg(rydshift_tables)]
@@ -126,6 +127,9 @@ pub enum Malformed {
     Nanoseconds(u32),
     /// What the program left of a slice or a text it was lent to change is of another length.
     Length,
+    /// A buffer of vectored io the program left views bytes past the end of the buffer it names,
+    /// or bytes another views too.
+    View,
 }
 
 impl Malformed {
@@ -157,6 +161,7 @@ impl Malformed {
             Malformed::Cell => (20, 0),
             Malformed::Length => (22, 0),
             Malformed::Absent => (21, 0),
+            Malformed::View => (23, 0),
         }
     }
 
@@ -189,6 +194,7 @@ impl Malformed {
             20 => Malformed::Cell,
             22 => Malformed::Length,
             21 => Malformed::Absent,
+            23 => Malformed::View,
             _ => unknown,
         }
     }
@@ -242,6 +248,9 @@ impl fmt::Display for Malformed {
             ),
             Malformed::Cell => formatter.write_str(
                 "a cell is not lent under its number, or was lent alone before the value that holds it",
+            ),
+            Malformed::View => formatter.write_str(
+                "a buffer of vectored io views bytes past its buffer's end, or bytes another views",
             ),
             Malformed::Nanoseconds(count) => write!(
                 formatter,

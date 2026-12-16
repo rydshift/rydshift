@@ -102,7 +102,10 @@ impl Found<'_, '_> {
                     named.extend(self.required.answered_by(tcx, implementation, bound));
                     true
                 }
-                None => true,
+                None => {
+                    named.extend(self.implementors(def));
+                    true
+                }
             },
             DefKind::AssocConst => matches!(
                 tcx.def_kind(tcx.local_parent(def)),
@@ -166,6 +169,26 @@ impl Found<'_, '_> {
     }
 
     /// Of a method of a trait's impl, the trait. `None` for a method of a type's own impl.
+    /// The methods of the crate's impls that implement `def`, a method a trait declares: an impl
+    /// translated code reaches declares it among the trait's requirements, which it implements.
+    fn implementors(&self, def: LocalDefId) -> Vec<Owner> {
+        let tcx = self.resolver.tcx;
+        let declaring = tcx.local_parent(def);
+        if tcx.def_kind(declaring) != DefKind::Trait {
+            return Vec::new();
+        }
+        tcx.local_trait_impls(declaring)
+            .iter()
+            .filter_map(|implementation| {
+                tcx.impl_item_implementor_ids(implementation.to_def_id())
+                    .get(&def.to_def_id())
+                    .copied()
+            })
+            .filter_map(|implementor| self.resolver.symbol_of(implementor))
+            .map(Owner::Item)
+            .collect()
+    }
+
     fn implemented(&self, def: LocalDefId) -> Option<Implemented> {
         let tcx = self.resolver.tcx;
         let implementation = tcx.local_parent(def);

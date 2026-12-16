@@ -222,7 +222,7 @@ fn without_islands_nothing_is_kept_and_the_need_is_the_error() {
 }
 
 #[test]
-fn a_value_of_a_translated_type_does_not_stay_in_the_island() {
+fn a_translated_type_a_function_takes_by_handle_is_seeded_and_then_kept() {
     let mut crate_facts = buffers();
     // The type's own need is one the back end expresses, so it is translated; the function
     // that would take it by handle is set aside for another. A raw pointer would not do: a type
@@ -244,10 +244,20 @@ fn a_value_of_a_translated_type_does_not_stay_in_the_island() {
         [format!(
             "rydshift: `transmute` calls need an island, and `item4` cannot be one: {}",
             CannotCross::Translated {
-                name: "Buffer".to_owned()
+                name: "Buffer".to_owned(),
+                ty: symbol_id(2),
             }
         )]
     );
+    assert_eq!(selection.seeds, ids(&[2]));
+    // Seeded, every value of the type stays in the island, and the function takes it there.
+    crate_facts.seeded = ids(&[2]);
+    let selection = select(&crate_facts, &capabilities, &symbols());
+    assert!(selection.seeds.is_empty());
+    assert!(selection.set_aside.contains(&symbol_id(2)));
+    assert!(selection.opaque.contains_key(&symbol_id(2)));
+    assert!(selection.islands.contains_key(&symbol_id(4)));
+    assert!(selection.rejections.is_empty());
 }
 
 /// `buffers`, where `item7` is the method of a trait's impl for the type, which has a need of

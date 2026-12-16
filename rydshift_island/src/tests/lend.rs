@@ -4,6 +4,7 @@
 use std::borrow::Cow;
 use std::{borrow::ToOwned, boxed::Box, string::String, vec, vec::Vec};
 
+use super::allocations::unplaced_text;
 use super::wire::encoded;
 use crate::wire::forget::Forget;
 use crate::wire::lend::{Held, Lent};
@@ -30,7 +31,7 @@ fn left(held: &Held) -> Result<Vec<u8>, TooLong> {
 #[test]
 fn what_a_reference_refers_to_is_held_for_the_call() {
     let held = Held::new();
-    assert_eq!(lent(&[2, 0, 0, 0, 0xC3, 0xA9], &held), Ok("\u{e9}"));
+    assert_eq!(lent(&unplaced_text("\u{e9}"), &held), Ok("\u{e9}"));
     assert_eq!(
         lent(&[2, 0, 0, 0, 1, 0, 2, 1], &held),
         Ok([1_u16, 258].as_slice())
@@ -38,7 +39,7 @@ fn what_a_reference_refers_to_is_held_for_the_call() {
     assert_eq!(lent(&[7, 0], &held), Ok(&7_u16));
     assert_eq!(lent(&[7, 0], &held), Ok(&&7_u16));
     assert_eq!(
-        lent::<&str>(&[1, 0, 0, 0, 0xFF], &held),
+        lent::<&str>(&[&[0][..], &[1, 0, 0, 0, 0xFF]].concat(), &held),
         Err(Malformed::Text)
     );
 }
@@ -46,7 +47,7 @@ fn what_a_reference_refers_to_is_held_for_the_call() {
 #[test]
 fn every_container_of_borrows_is_made_around_them() {
     let held = Held::new();
-    let letter = |letter: u8| [1, 0, 0, 0, letter];
+    let letter = |letter: u8| unplaced_text(&String::from(char::from(letter)));
     assert_eq!(lent(&[0], &held), Ok(None::<&str>));
     assert_eq!(
         lent(&[&[1][..], &letter(b'a')].concat(), &held),
@@ -97,7 +98,7 @@ fn every_container_of_borrows_is_made_around_them() {
 #[test]
 fn what_is_owned_beside_a_borrow_is_the_functions_own() {
     let held = Held::new();
-    let bytes = [&text_owned("mine")[..], &[1, 0, 0, 0, b'k']].concat();
+    let bytes = [text_owned("mine"), unplaced_text("k")].concat();
     let pair: Result<(String, &str), Malformed> = lent(&bytes, &held);
     assert_eq!(pair, Ok(("mine".to_owned(), "k")));
 }
@@ -156,7 +157,9 @@ fn a_struct_or_an_enum_is_lent_field_by_field() {
     let held = Held::new();
     let bytes = [
         &1_u32.to_le_bytes()[..],
-        &[1, 0, 0, 0, b'n', 1, 0, 0, 0, b'r', 2, 0, 0, 0, 3, 4, 9],
+        &[
+            0, 1, 0, 0, 0, b'n', 0, 1, 0, 0, 0, b'r', 2, 0, 0, 0, 3, 4, 9,
+        ],
     ]
     .concat();
     assert_eq!(
@@ -175,7 +178,7 @@ fn a_struct_or_an_enum_is_lent_field_by_field() {
         lent::<Shape<'_>>(&[2, 0, 0, 0], &held),
         Err(Malformed::Variant(2))
     );
-    let referenced: Result<&Rules<'_>, Malformed> = lent(&[0, 0, 0, 0, 0, 0, 0, 0, 5], &held);
+    let referenced: Result<&Rules<'_>, Malformed> = lent(&[0, 0, 0, 0, 0, 0, 0, 0, 0, 5], &held);
     assert_eq!(referenced.map(|rules| rules.limit), Ok(5));
 }
 
@@ -196,24 +199,24 @@ fn what_is_lent_to_change_is_given_back_as_the_function_left_it() {
 fn each_change_in_a_container_is_given_back_last_read_first() {
     let held = Held::new();
     type Parts<'held> = (Option<&'held mut u8>, &'held mut str, Option<&'held mut u8>);
-    let parts: Result<Parts<'_>, Malformed> = lent(&[1, 5, 2, 0, 0, 0, b'h', b'i', 0], &held);
+    let parts: Result<Parts<'_>, Malformed> = lent(&[1, 5, 0, 2, 0, 0, 0, b'h', b'i', 0], &held);
     let Ok((Some(number), text, None)) = parts else {
         panic!("the parts were not read");
     };
     *number = 6;
     text.make_ascii_uppercase();
-    assert_eq!(left(&held), Ok(vec![2, 0, 0, 0, b'H', b'I', 6]));
+    assert_eq!(left(&held), Ok(vec![0, 2, 0, 0, 0, b'H', b'I', 6]));
 }
 
 #[test]
 fn what_a_changed_value_borrows_is_held_until_it_is_given_back() {
     let held = Held::new();
-    let word: &mut &str = match lent(&[2, 0, 0, 0, b'o', b'k'], &held) {
+    let word: &mut &str = match lent(&unplaced_text("ok"), &held) {
         Ok(word) => word,
         Err(malformed) => panic!("{malformed}"),
     };
     *word = word.get(1..).unwrap_or_default();
-    assert_eq!(left(&held), Ok(vec![1, 0, 0, 0, b'k']));
+    assert_eq!(left(&held), Ok(vec![0, 1, 0, 0, 0, b'k']));
 }
 
 #[test]

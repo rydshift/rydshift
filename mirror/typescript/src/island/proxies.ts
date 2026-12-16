@@ -8,6 +8,7 @@
 
 import { abort, writeStderr } from "../io/io.ts";
 import { RustPanic } from "../lang/panic.ts";
+import { type Option, type Present, unwrapUnchecked } from "../option/option.ts";
 import { bool, u64 } from "./codec.ts";
 import type { Island } from "./island.ts";
 import { buffer, bytes, place } from "./memory.ts";
@@ -75,6 +76,13 @@ export function proxyReferencedMutable<T, M>(slot: ProxySlot<T, M>, writer: Writ
 	return undefined;
 }
 
+/** Answers an option a proxied method gave: whether it holds a value, then the value as `write` writes it. */
+export function proxyOptional<T>(writer: Writer, answer: Option<T>, write: (value: Present<T>) => undefined): undefined {
+	bool.encode(writer, answer !== null);
+	if (answer !== null) write(unwrapUnchecked<T>(answer));
+	return undefined;
+}
+
 /** The entry `at` names: itself, or the next the island wrote. */
 function entryAt(at: bigint | Reader): bigint {
 	return typeof at === "bigint" ? at : u64.decode(at);
@@ -118,6 +126,9 @@ export function proxyLeft(proxies: Proxies, write: (writer: Writer) => void): un
 export function proxiesEnd(proxies: Proxies): undefined {
 	for (const entry of proxies.lent) proxies.table.entries.get(entry)?.holder.end(entry);
 	proxies.lent.length = 0;
+	// A place ends with its call, whatever became of the entry it was lent at.
+	for (const at of proxies.places) proxies.table.places.get(at)?.closePlace(at);
+	proxies.places.length = 0;
 	return undefined;
 }
 

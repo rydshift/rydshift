@@ -36,6 +36,7 @@ impl Decode for Following {
 macro_rules! weak {
     ($module:ident, $pointer:ident, $dead:ident) => {
         mod $module {
+            use crate::__rydshift_extern_std::convert::TryFrom;
             use crate::__rydshift_extern_std::$module::{Weak, $pointer as Pointer};
             use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 

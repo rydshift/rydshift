@@ -21,6 +21,9 @@ pub struct Proxies {
     /// generic over them, so that its table calls the method at the island value's own, which
     /// the call that gave it holds. Empty for any other function.
     pub mentions: Vec<usize>,
+    /// The visibility each proxy is written at: that of the least visible type of the program's
+    /// its impls name, which an impl of a more visible type may not name.
+    pub visibility: String,
 }
 
 impl Proxies {
@@ -206,6 +209,9 @@ pub enum Place {
     Whole,
     Elements,
     Text,
+    /// Buffers of vectored io, as `Read::read_vectored` is handed them: the program writes
+    /// their bytes and may change what each views among them.
+    IoSlices,
 }
 
 /// What a proxy's method gives back.
@@ -276,6 +282,19 @@ pub enum Answered {
     /// A reference to a value of the slot at this place, as `Iterator::by_ref` gives: the
     /// program answers whether it is to the value the method is called on, which the island
     /// gives back as the reference it called the method by, or else lends the value as a new
-    /// entry of the call, which the island keeps a proxy of for the call.
-    Referenced { slot: usize, borrowed: Borrowed },
+    /// entry of the call, which the island keeps a proxy of for the call. `within` says whether
+    /// the reference is the answer or what an `Option` holds.
+    Referenced {
+        slot: usize,
+        borrowed: Borrowed,
+        within: ReferenceIn,
+    },
+}
+
+/// Where a referenced answer's reference is: the answer itself, or the value of an `Option`,
+/// which the program writes as whether there is one before it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ReferenceIn {
+    Answer,
+    Option,
 }

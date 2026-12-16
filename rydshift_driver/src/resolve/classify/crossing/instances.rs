@@ -206,8 +206,9 @@ impl<'tcx> Naming<'_, '_, 'tcx> {
             Safety::Safe => "",
             Safety::Unsafe => "unsafe ",
         };
+        // A coercion, as a cast infers nothing of the types it is to from the function.
         Ok(format!(
-            "({path} as {safety}fn({}) -> _)",
+            "({{ let instance: {safety}fn({}) -> _ = {path}; instance }})",
             inputs.join(", ")
         ))
     }
@@ -379,4 +380,19 @@ where
         Unnormalized::new_wip(made),
     )
     .unwrap_or(made)
+}
+
+/// The first type in `ty` that no module could name, whatever it reaches: a closure's, a
+/// coroutine's or a function item's.
+fn never_named(ty: Ty<'_>) -> Option<Ty<'_>> {
+    ty.walk().filter_map(|part| part.as_type()).find(|part| {
+        matches!(
+            part.kind(),
+            TyKind::Closure(..)
+                | TyKind::CoroutineClosure(..)
+                | TyKind::Coroutine(..)
+                | TyKind::CoroutineWitness(..)
+                | TyKind::FnDef(..)
+        )
+    })
 }

@@ -123,10 +123,19 @@ fn a_generic_caller_other_crates_instantiate_is_set_aside_with_it() {
     assert_eq!(selection.rejections, Vec::new());
     assert!(selection.set_aside.contains(&symbol_id(6)));
     assert!(selection.instantiated.contains(&symbol_id(6)));
-    // The package's own program instantiates nothing.
+    // A package's program may call it at constants the crate makes no instance of what it calls
+    // at, which no island has: it is refused, as what it calls would be.
     crate_facts.session.audience = Audience::Program;
     let package = select(&crate_facts, &enabled(), &symbols());
-    assert!(!package.set_aside.contains(&symbol_id(6)));
+    assert!(!package.instantiated.contains(&symbol_id(6)));
+    assert_eq!(
+        package
+            .rejections
+            .iter()
+            .map(|rejection| rejection.owner)
+            .collect::<Vec<_>>(),
+        vec![Owner::Item(symbol_id(6))]
+    );
 }
 
 #[test]

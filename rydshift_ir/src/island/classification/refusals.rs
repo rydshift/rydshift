@@ -55,9 +55,10 @@ pub enum CannotCross {
         ty: Uncrossed,
     },
     /// A value it takes or gives would stay in the island, and its type is one translated
-    /// code builds values of itself.
+    /// code builds values of itself. Seeded, the type keeps every value in the island.
     Translated {
         name: String,
+        ty: SymbolId,
     },
     /// A value as wide as a pointer, where the island's pointers are not as wide as the ones
     /// the crate was analysed with.

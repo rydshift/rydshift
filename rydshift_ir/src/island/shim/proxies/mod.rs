@@ -140,7 +140,8 @@ pub(super) fn proxy_items(proxies: &Proxies) -> String {
             ("Held", released, "self.0.moved()".to_owned(), "")
         };
         items.push_str(&format!(
-            "{layout}pub(crate) struct {name}{declared}(pub(crate) {wire}::proxy::{hold}{phantom}); {released}"
+            "{layout}{visibility} struct {name}{declared}(pub(crate) {wire}::proxy::{hold}{phantom}); {released}",
+            visibility = proxies.visibility
         ));
         // A value of the slot inside another crosses as its entry: lent where it is written,
         // given up where it is given, and owned where it is read. One inside a copy of what the

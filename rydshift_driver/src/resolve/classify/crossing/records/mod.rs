@@ -207,7 +207,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 bounds: named.bounds,
                 through: named.through,
                 relays: BTreeSet::new(),
-                run_lived: BTreeSet::new(),
+                run_lived: run_lived_fields(tcx, adt, arguments),
                 lasting: false,
                 place: named.place,
                 relay: named.relay,
@@ -429,4 +429,25 @@ fn field_names(tcx: TyCtxt<'_>, variant: &VariantDef) -> Fields {
                 .collect(),
         ),
     }
+}
+
+/// The fields of `adt` at `arguments` that borrow text the island keeps for the rest of the run,
+/// each by the place of its variant and its own, which are read whole rather than lent.
+fn run_lived_fields<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    adt: AdtDef<'tcx>,
+    arguments: GenericArgsRef<'tcx>,
+) -> BTreeSet<(usize, usize)> {
+    adt.variants()
+        .iter()
+        .enumerate()
+        .flat_map(|(position, variant)| {
+            variant
+                .fields
+                .iter()
+                .enumerate()
+                .filter(move |(_, field)| run_lived(field_type(tcx, field, arguments)))
+                .map(move |(index, _)| (position, index))
+        })
+        .collect()
 }

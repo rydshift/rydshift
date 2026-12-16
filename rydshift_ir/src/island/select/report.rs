@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::refusals::CannotCross;
-use super::super::classification::{Classification, ItemNeeds, Owner, Reach};
+use super::super::classification::{Audience, Classification, ItemNeeds, Owner, Reach};
 use super::Rejection;
 use super::kept::representation_rejections;
 use crate::backend::{Capabilities, IslandSupport};
@@ -58,10 +58,13 @@ fn reached_from(
         Some(Owner::Module(_)) => {
             Some("a module reaches it outside any item, and is translated".to_owned())
         }
-        None => public.then(|| {
-            "another crate reaches it as a public item of this one, and instantiates nothing in \
-             this crate's island"
-                .to_owned()
+        None => public.then(|| match classification.session.audience {
+            Audience::Program => "the package's program reaches it as a public item, at what \
+                                   no code of the crate instantiates it at"
+                .to_owned(),
+            Audience::Crates => "another crate reaches it as a public item of this one, and \
+                                  instantiates nothing in this crate's island"
+                .to_owned(),
         }),
     }
 }

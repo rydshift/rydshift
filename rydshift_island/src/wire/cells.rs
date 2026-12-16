@@ -392,7 +392,12 @@ fn sent_home(number: u64, output: &mut Vec<u8>) -> Result<(), TooLong> {
 fn forgotten(number: u64) -> Option<Entry> {
     with_cells(|cells| {
         let entry = cells.entries.remove(&number)?;
-        if let Some(at) = entry.at {
+        // Another number may name what is there: one another crate's island lent this one.
+        if let Some(at) = entry
+            .at
+            .filter(|at| cells.numbers.get(&(*at, entry.kind)) == Some(&number))
+            .filter(|at| !homeward::deferred((*at, entry.kind), number))
+        {
             cells.numbers.remove(&(at, entry.kind));
         }
         Some(entry)

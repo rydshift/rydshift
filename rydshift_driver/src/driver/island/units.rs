@@ -2,7 +2,8 @@
 //! written into it now. Cargo sees nothing of that, so each crate's session says beside the unit
 //! what it wrote: a unit whose crate would have something else written into it is removed, to be
 //! compiled again, and every other stays. A unit is known to the packages that link it by its
-//! features, as packages of one build may have the same crate with others.
+//! features, as packages of one build may have the same crate with others, and one compiled for a
+//! package of another build with features none of this build's has is that build's.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -25,24 +26,35 @@ struct Record {
     features: BTreeSet<String>,
     /// The hash of what was written into it, where something was.
     written: Option<u64>,
+    /// The package whose island compiled it.
+    #[serde(default)]
+    island: Option<String>,
 }
 
 /// How an island of a package has a crate it links compiled.
 pub(super) struct Expected<'build> {
     /// The package, where the crate is its own.
     pub package: Option<&'build str>,
+    /// The package whose island links it.
+    pub island: &'build str,
     pub linked: &'build Artifact,
     pub written: Option<u64>,
 }
 
-/// Says beside the unit that the crate of `rustc_args` is compiled with what hashes to `written`.
-pub(super) fn record(rustc_args: &[String], written: Option<u64>) -> Result<(), String> {
+/// Says beside the unit that the crate of `rustc_args` is compiled into the island of the package
+/// `island` with what hashes to `written`.
+pub(super) fn record(
+    rustc_args: &[String],
+    written: Option<u64>,
+    island: Option<&str>,
+) -> Result<(), String> {
     let Some(out_dir) = value_of(rustc_args, "--out-dir") else {
         return Ok(());
     };
     let record = Record {
         features: features(rustc_args).into_iter().collect(),
         written,
+        island: island.map(str::to_owned),
     };
     write_json(unit_of(Path::new(out_dir))?, RECORD, &record)
 }
@@ -70,7 +82,8 @@ pub(super) fn forget_changed(kept: &Path, expected: &[Expected<'_>]) -> Result<(
 
 /// Whether `unit`, compiled as `record` says, is as the packages that link it expect: those that
 /// have it with its features, or where an island's target gives it others than the analysis's,
-/// any that has the crate.
+/// any that has the crate. A unit with features none has, compiled for a package outside the
+/// build, is that package's.
 fn is_as_expected(unit: &Kept, record: Option<&Record>, expected: &[Expected<'_>]) -> bool {
     let package = unit.marked.then_some(unit.package.as_str());
     let of_crate = || {
@@ -90,6 +103,12 @@ fn is_as_expected(unit: &Kept, record: Option<&Record>, expected: &[Expected<'_>
         of_crate()
             .filter(is_alike)
             .any(|expected| expected.written == record.written)
+    } else if record
+        .island
+        .as_deref()
+        .is_some_and(|island| expected.iter().all(|expected| expected.island != island))
+    {
+        true
     } else {
         of_crate().any(|expected| expected.written == record.written)
     }
@@ -153,16 +172,19 @@ mod tests {
         let expected = [
             Expected {
                 package: None,
+                island: "app",
                 linked: &doubled,
                 written: Some(1),
             },
             Expected {
                 package: None,
+                island: "app",
                 linked: &tripled,
                 written: None,
             },
             Expected {
                 package: Some("app"),
+                island: "app",
                 linked: &own,
                 written: Some(3),
             },
@@ -173,12 +195,16 @@ mod tests {
             name: name.to_owned(),
             marked,
         };
-        let is_kept = |unit: &Kept, enabled: &[&str], written: Option<u64>| {
+        let compiled_for = |island: &str, unit: &Kept, enabled: &[&str], written: Option<u64>| {
             let record = Record {
                 features: features(enabled),
                 written,
+                island: Some(island.to_owned()),
             };
             is_as_expected(unit, Some(&record), &expected)
+        };
+        let is_kept = |unit: &Kept, enabled: &[&str], written: Option<u64>| {
+            compiled_for("app", unit, enabled, written)
         };
         let low = unit("lib-low", "low", false);
         assert!(is_kept(&low, &["doubled"], Some(1)));
@@ -195,5 +221,9 @@ mod tests {
         assert!(is_kept(&unit("lib-app", "app", false), &[], None));
         // What no package of the build links is another build's.
         assert!(is_kept(&unit("lib-other", "other", false), &[], Some(9)));
+        // As is a crate the build links with features no package of it has, which the island of a
+        // package outside it compiled.
+        assert!(compiled_for("base", &low, &["tripled"], Some(7)));
+        assert!(!compiled_for("app", &low, &["tripled"], Some(7)));
     }
 }

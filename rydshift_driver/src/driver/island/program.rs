@@ -66,6 +66,7 @@ impl Program<'_> {
             .map(|(role, package, linked)| {
                 Ok(Expected {
                     package,
+                    island: self.cargo.package,
                     linked,
                     written: written_hash(&manifests, role, &linked.name, &linked.root, &sessions)?,
                 })

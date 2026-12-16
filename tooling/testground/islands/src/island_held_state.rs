@@ -2,8 +2,8 @@
 //! fixtures_islands::island_capacities.
 //! State an island holds: a static named by island code and translated code alike, which the
 //! island holds once, so whatever names it runs there, a destructor naming it included, and a
-//! trait impl's method, whose type's values cross, and a generic function, its type parameter
-//! standing for the program's type by a proxy;
+//! trait impl's method, whose type's values cross, and generic functions, one bound by `Copy`
+//! among them, each type parameter standing for the program's type by a proxy;
 //! `thread_local!` values with destructors made by island code and by code that is translated
 //! otherwise, in turn, which the thread drops in one list, the last made first, so the island
 //! holds every key and runs what names them; and the capacities of vectors and
@@ -11,6 +11,7 @@
 
 use crate::aside::set_aside;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 static LOG: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
@@ -46,6 +47,32 @@ fn counted<Count: From<u32>>() -> Count {
         LOG.lock()
             .map_or(0, |log| u32::try_from(log.len()).unwrap_or(u32::MAX)),
     )
+}
+
+static TICKETS: AtomicU32 = AtomicU32::new(0);
+
+fn ticket() -> u32 {
+    set_aside!();
+    TICKETS.fetch_add(1, Ordering::Relaxed)
+}
+
+/// A count the program copies, which it builds from a number by its own impl.
+#[derive(Clone, Copy, Debug)]
+#[expect(dead_code, reason = "the case reads the count by printing it")]
+struct Ticks(u32);
+
+impl From<u32> for Ticks {
+    fn from(count: u32) -> Self {
+        Ticks(count + 100)
+    }
+}
+
+/// Generic over a count bound by `Copy`, and naming the static twice, once through a static of
+/// its own: an island function, its type parameter standing for the program's type by a proxy.
+fn copied_count<Count: Copy + From<u32>>() -> (Count, Count) {
+    static SEEN: &AtomicU32 = &TICKETS;
+    let count = Count::from(SEEN.load(Ordering::Relaxed) + TICKETS.load(Ordering::Relaxed));
+    (count, count)
 }
 
 /// Logs that it is dropped: only island code makes one.
@@ -142,6 +169,11 @@ pub fn main() {
     let tally: Tally = counted();
     let wide: u64 = counted();
     println!("counted: {} {wide}", tally.0);
+    ticket();
+    ticket();
+    let (first, second): (Ticks, Ticks) = copied_count();
+    let numbers: (u64, u64) = copied_count();
+    println!("copied: {first:?} {second:?} {numbers:?}");
     log_in_the_island("first");
     log_in_the_island("second");
     println!("{:?}", logged());

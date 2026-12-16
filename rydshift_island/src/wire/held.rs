@@ -1,6 +1,7 @@
 //! The value of an allocation the program and the island share, as it crosses: read, written,
 //! and let go of without the program's destructors (`shared.rs`).
 
+use crate::__rydshift_extern_std::convert::TryFrom;
 use super::cells;
 use super::forget::Forget;
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
@@ -256,7 +257,7 @@ impl<Element: Decode + Encode + Give + Forget> Unsized for [Element] {
 
     unsafe fn write_into(at: *const [Element], read: Box<[Element]>) {
         let start = at.cast::<Element>().cast_mut();
-        for (index, element) in read.into_iter().enumerate() {
+        for (index, element) in read.into_vec().into_iter().enumerate() {
             // SAFETY: the caller says `at` has room for as many elements as were read.
             unsafe { ptr::write(start.add(index), element) };
         }

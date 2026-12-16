@@ -9,7 +9,11 @@ use super::{Slots, lifetime_name, proxy_name};
 impl<'tcx> Slots<'tcx> {
     /// The proxy of the slot at `place` as the export names its type, with its lifetimes.
     pub(in crate::resolve) fn proxy(&self, place: usize) -> String {
-        let lifetimes = self.lifetime_names();
+        let lifetimes = if self.lasts(place) {
+            vec!["'static".to_owned(); self.lifetimes.len()]
+        } else {
+            self.lifetime_names()
+        };
         if lifetimes.is_empty() {
             proxy_name(place)
         } else {
@@ -23,9 +27,15 @@ impl<'tcx> Slots<'tcx> {
         if self.lifetimes.is_empty() {
             proxy_name(place)
         } else {
-            let elided = vec!["'_"; self.lifetimes.len()];
+            let lifetime = if self.lasts(place) { "'static" } else { "'_" };
+            let elided = vec![lifetime; self.lifetimes.len()];
             format!("{}<{}>", proxy_name(place), elided.join(", "))
         }
+    }
+
+    /// Whether the proxy of the slot at `place` outlives `'static`, as a bound has the slot do.
+    fn lasts(&self, place: usize) -> bool {
+        self.slots.get(place).is_some_and(|slot| slot.lasting)
     }
 
     /// The function's lifetimes as every proxy names them.

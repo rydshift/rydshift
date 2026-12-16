@@ -4,33 +4,11 @@
 // function with a value that crosses none of those ways, or one that cannot be reached through
 // an export at all, has its need reported with why.
 
-use std::cell::Cell;
-use std::fmt::Debug;
 use std::ptr::NonNull;
 
 pub fn generic_over_a_constant<const N: usize>() -> u32 {
     std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
     //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `generic_over_a_constant` cannot be one: it is generic
-}
-
-pub async fn asynchronous() -> u32 {
-    std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `asynchronous` cannot be one: it is `async`
-}
-
-pub fn takes_a_function(apply: fn(u32) -> u32) -> u32 {
-    apply(std::ptr::null::<u8>().wrapping_add(0).is_null() as u32)
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_function` cannot be one: its parameter `apply` is a `fn(u32) -> u32`
-}
-
-pub fn takes_a_trait_object(shown: &dyn Debug) -> u32 {
-    format!("{shown:?}").len() as u32 + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_trait_object` cannot be one: its parameter `shown` is a `&dyn std::fmt::Debug`, and a `dyn std::fmt::Debug` does not cross
-}
-
-pub fn takes_a_cell(cell: &Cell<u32>) -> u32 {
-    cell.get() + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_cell` cannot be one: its parameter `cell` is a `&std::cell::Cell<u32>`, and a `std::cell::Cell<u32>` does not cross
 }
 
 pub fn gives_a_mutable_borrow(count: &u32) -> Option<&mut u32> {

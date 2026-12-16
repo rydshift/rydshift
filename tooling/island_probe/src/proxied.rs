@@ -89,6 +89,10 @@ impl wire::proxy::Proxy for Proxy {
     fn of(held: wire::proxy::Held) -> Self {
         Proxy(held)
     }
+
+    fn types() -> u64 {
+        TYPES.get()[0]
+    }
 }
 
 impl Drop for Proxy {

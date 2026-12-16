@@ -42,7 +42,18 @@ impl<'tcx> Writer<'_, 'tcx> {
         if let Some(index) = mention_of(ty) {
             return Some(rehomed("rehome", index, &format!("&{value}")));
         }
+        if let Some((housed, function)) = self.housed(place, ty) {
+            return Some(format!(
+                "match {wire}::island_values::{function}::<{}>({value}) {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}",
+                housed.island
+            ));
+        }
         match ty.kind() {
+            // A box of what holds island values is a box of the island's values.
+            ty::Adt(adt, arguments) if adt.is_box() => {
+                let boxed = self.taken(place, arguments.type_at(0), &format!("(*{value})"), false)?;
+                Some(format!("crate::__rydshift_extern_std::boxed::Box::new({boxed})"))
+            }
             // A slice of island values is lent as the values side by side (`Gathered`).
             ty::Ref(_, held, mutability)
                 if top
@@ -86,6 +97,34 @@ impl<'tcx> Writer<'_, 'tcx> {
                 self.taken(place, part, inner, false)
             }),
         }
+    }
+
+    /// The island value an `Rc` or an `Arc` of type `ty` holds, which the island takes as one of
+    /// `dyn Valued` (`wire/island_values/housed.rs`), and the function that makes it the island
+    /// value's own.
+    pub(super) fn housed(&self, place: usize, ty: Ty<'tcx>) -> Option<(Valued, &'static str)> {
+        let ty::Adt(adt, arguments) = ty.kind() else {
+            return None;
+        };
+        let function = if self.tcx.is_diagnostic_item(sym::Rc, adt.did()) {
+            "housed_rc"
+        } else if self.tcx.is_diagnostic_item(sym::Arc, adt.did()) {
+            "housed_arc"
+        } else {
+            return None;
+        };
+        Some((self.valued(place, arguments.type_at(0))?, function))
+    }
+
+    /// The type the island's half takes a value of `ty` as, where it is not the program's: an
+    /// `Rc` or an `Arc` of an island value is one of `dyn Valued`.
+    pub(super) fn housed_type(&self, place: usize, ty: Ty<'tcx>) -> Option<String> {
+        let (_, function) = self.housed(place, ty)?;
+        let pointer = if function == "housed_rc" { "rc::Rc" } else { "sync::Arc" };
+        Some(format!(
+            "crate::__rydshift_extern_std::{pointer}<dyn {}::island_values::Valued>",
+            wire_path()
+        ))
     }
 
     /// `value`, of type `ty` as the program is given it, made of the island's: each value of an

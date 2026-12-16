@@ -220,8 +220,9 @@ pub(super) fn program<'tcx>(
     for (place, node) in family.nodes.iter().enumerate() {
         let value = value_type(family, place);
         text.push_str(&format!(
-            "#[doc(hidden)] pub struct {}{declared}(pub u64{phantom}); {held} ",
+            "#[doc(hidden)] {visibility} struct {}{declared}(pub u64{phantom}); {held} ",
             node.name,
+            visibility = family.visibility(tcx),
             declared = declared(family, &[]),
             // Copies are of one entry, which the island lets go of.
             held = if node.copied {
@@ -343,6 +344,7 @@ pub(super) fn program<'tcx>(
                             receiver,
                             answers_reference.zip(constructor),
                             &signature,
+                            &family.visibility(tcx),
                         );
                         items.push_str(&method_text);
                         text.push_str(&function_text);

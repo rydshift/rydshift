@@ -38,7 +38,7 @@ pub(super) struct Known<'known> {
 }
 
 /// What generic functions are as exports: at host proxies, and at each instance the crate makes of
-/// one no proxy can stand in for.
+/// one.
 #[derive(Default)]
 pub(super) struct Generics {
     pub(super) proxied: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
@@ -48,24 +48,35 @@ pub(super) struct Generics {
 impl Generics {
     /// Finds what the generic function `def` is, where it is not found yet, and whether it can be
     /// an export.
-    pub(super) fn find(
+    pub(super) fn find<'tcx>(
         &mut self,
-        crosser: &mut Crosser<'_, '_>,
+        resolver: &Resolver<'tcx>,
+        crosser: &mut Crosser<'_, 'tcx>,
         symbol: SymbolId,
         def: LocalDefId,
     ) -> bool {
         let proxied = self
             .proxied
             .entry(symbol)
-            .or_insert_with(|| crosser.proxied(symbol, def));
-        if proxied.is_ok() {
+            .or_insert_with(|| crosser.proxied(symbol, def))
+            .is_ok();
+        // The instances the package's code makes are the export where its program can call it at
+        // no other, even where proxies could stand in (`select/choose.rs`); but the code the driver
+        // writes for island values names the proxies of its own functions.
+        let tcx = resolver.tcx;
+        let written = tcx
+            .opt_local_parent(def)
+            .is_some_and(|parent| is_values_module(tcx, parent));
+        if proxied && (written || resolver.audience() == Audience::Crates) {
             return true;
         }
-        self.instances
+        let instanced = self
+            .instances
             .entry(symbol)
             .or_insert_with(|| crosser.instances(def))
             .iter()
-            .all(|instance| instance.candidate.is_ok())
+            .all(|instance| instance.candidate.is_ok());
+        proxied || instanced
     }
 }
 
@@ -86,7 +97,7 @@ pub(super) fn find_island_run<'tcx>(
             continue;
         }
         let exported = match (known.candidates.get(&symbol), known.generic.get(&symbol)) {
-            (Some(Err(CannotCross::Generic)), Some(def)) => generics.find(crosser, symbol, *def),
+            (Some(Err(CannotCross::Generic)), Some(def)) => generics.find(resolver, crosser, symbol, *def),
             (Some(candidate), _) => candidate.is_ok(),
             (None, _) => continue,
         };

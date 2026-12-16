@@ -114,7 +114,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
         at: Option<GenericArgsRef<'tcx>>,
     ) -> Result<String, CannotCross> {
         let tcx = self.tcx();
-        // The island writes the function of an island value's method at its proxies itself.
+        // The island writes the function of an island value's method at its proxies itself; the
+        // island function of a shared trait object is called at its proxy, which nothing it is
+        // handed names.
         let of_value = tcx
             .opt_local_parent(def)
             .is_some_and(|parent| is_values_module(tcx, parent))

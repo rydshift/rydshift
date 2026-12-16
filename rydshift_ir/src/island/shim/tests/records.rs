@@ -289,11 +289,11 @@ fn an_enum_that_borrows_generic_over_a_type_given_back_names_its_lifetimes_as_de
     );
     let written = codecs_module(&[&reference]);
     assert!(
-        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + crate::__rydshift_wire::Give + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Encode for super::Reference<'b, 'c, T> {"),
+        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Encode for super::Reference<'b, 'c, T> {"),
         "{written}"
     );
     assert!(
-        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + crate::__rydshift_wire::Give + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Give for super::Reference<'b, 'c, T> { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value {"),
+        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Give for super::Reference<'b, 'c, T> { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value {"),
         "{written}"
     );
     assert!(!written.contains("__rydshiftr"), "{written}");

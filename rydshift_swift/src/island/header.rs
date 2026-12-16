@@ -117,6 +117,7 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
                     drop,
                     copy,
                     pointer,
+                    ..
                 }) = &adt.representation
                 {
                     // The drop of a value only a pointer knows the size of takes its metadata.

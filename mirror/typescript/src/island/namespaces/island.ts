@@ -11,6 +11,7 @@ export {
   proxyOwned,
   proxySlot,
   proxyRead,
+  proxyOptional,
   proxyReferenced,
   proxyReferencedMutable,
   proxyShared,

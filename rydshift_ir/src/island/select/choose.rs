@@ -35,7 +35,10 @@ fn refusal(
             Some(Ok(handle)) => handle.name.clone(),
             Some(Err(_)) | None => format!("the type {}", translated.index),
         };
-        return Some(CannotCross::Translated { name });
+        return Some(CannotCross::Translated {
+            name,
+            ty: *translated,
+        });
     }
     let analysed = session.pointer_width;
     let island = host.target.pointer_width;
@@ -109,12 +112,12 @@ impl Chosen<'_> {
     }
 }
 
-/// What `root` is as an island, or why it cannot be one. A generic function is one at host
-/// proxies where the program calls it (`Classification::proxied`), or, where no proxy can stand
-/// in for what it is generic over, at each instance translated code makes of it
-/// (`Classification::instances`), but where the crates that link it reach it as a dependency's
-/// public function, each from its own island, which instantiates it at the types it names
-/// (`instantiated`).
+/// What `root` is as an island, or why it cannot be one. A generic function of the package's
+/// crate is one at each instance translated code makes of it (`Classification::instances`), where
+/// the program can call it at no other; else at host proxies where the program calls it (`Classification::proxied`),
+/// and where no proxy can stand in for what it is generic over, at those instances. Where the
+/// crates that link it reach it as a dependency's public function, each does from its own island,
+/// which instantiates it at the types it names (`instantiated`).
 pub(super) fn crossed<'classification>(
     classification: &'classification Classification,
     root: SymbolId,
@@ -126,7 +129,21 @@ pub(super) fn crossed<'classification>(
             if !instantiated_by_crates(classification, root, set_aside) =>
         {
             match classification.proxied.get(&root) {
-                Some(Ok(candidate)) => Ok(Crossed::Whole(candidate)),
+                // An instance the crate makes is of the types its other functions take, which a
+                // value made through proxies is not: proxies stand in where the program may call
+                // it at what the crate makes no instance at, or where an instance cannot cross.
+                // An adapter calls its island function at proxies, and the crates that link a
+                // dependency instantiate its functions at what it cannot see.
+                Some(Ok(candidate))
+                    if classification.adapting.contains(&root)
+                        || classification.session.audience == Audience::Crates =>
+                {
+                    Ok(Crossed::Whole(candidate))
+                }
+                Some(Ok(candidate)) => Ok(
+                    at_instances(classification, root, set_aside, &CannotCross::Generic)
+                        .unwrap_or(Crossed::Whole(candidate)),
+                ),
                 Some(Err(reason)) => at_instances(classification, root, set_aside, reason),
                 None => Err(CannotCross::Generic),
             }
@@ -162,17 +179,41 @@ fn at_instances<'classification>(
         })
         .collect::<Result<Vec<_>, _>>()
         .and_then(|exported| {
-            // The program calls a package's own function at types and constants no code of the
-            // crate says.
-            let unknown = exported.is_empty()
-                && classification.session.audience == Audience::Program
-                && matches!(classification.reach.get(&root), Some(Reach::Public(_)));
+            // The program may call it at types and constants no code of the crate says.
+            let unknown = classification.session.audience == Audience::Program
+                && instantiated_unseen(classification, root, &mut BTreeSet::new());
             if unknown {
                 Err(refused.clone())
             } else {
                 Ok(Crossed::Instances(exported))
             }
         })
+}
+
+/// Whether the program may instantiate `function`, a generic function, at arguments the crate
+/// makes no instance at: it is a public function of the package or a trait's method, or a generic
+/// function that names it is.
+fn instantiated_unseen(
+    classification: &Classification,
+    function: SymbolId,
+    seen: &mut BTreeSet<SymbolId>,
+) -> bool {
+    if !seen.insert(function) {
+        return false;
+    }
+    match classification.reach.get(&function) {
+        Some(Reach::Public(_) | Reach::Everywhere) => true,
+        Some(Reach::Named(owners)) => owners.iter().any(|owner| match owner {
+            Owner::Item(caller) => {
+                matches!(
+                    classification.candidates.get(caller),
+                    Some(Err(CannotCross::Generic))
+                ) && instantiated_unseen(classification, *caller, seen)
+            }
+            Owner::Module(_) => false,
+        }),
+        None => false,
+    }
 }
 
 /// Whether the crates that link this one reach `root`, a dependency's public function, each

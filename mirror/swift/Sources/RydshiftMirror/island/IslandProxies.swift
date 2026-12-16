@@ -218,6 +218,23 @@ extension Island {
         proxyMutable(slot, &writer, answer)
     }
 
+    /// Answers an option of a reference the program's method gave to a value of `slot`: whether
+    /// it holds one, then the reference as `proxyReferenced` answers it.
+    public static func proxyReferencedOptional<Element>(
+        _ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ answer: Element?, _ receiver: Element?
+    ) {
+        writer.bool(answer != nil)
+        if let answer { proxyReferenced(slot, &writer, answer, receiver) }
+    }
+
+    /// Answers an option of a mutable reference, as `proxyReferencedOptional` does.
+    public static func proxyReferencedMutableOptional<Element>(
+        _ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ answer: MutRef<Element>?
+    ) {
+        writer.bool(answer != nil)
+        if let answer { proxyReferencedMutable(slot, &writer, answer) }
+    }
+
     /// The value at the entry the island wrote next, which it gives back: it holds it no longer.
     public static func proxyMoved<Element>(_ slot: ProxySlot<Element>, _ reader: inout IslandReader) throws(Panic) -> Element {
         proxyMoved(slot, try reader.number(UInt64.self))

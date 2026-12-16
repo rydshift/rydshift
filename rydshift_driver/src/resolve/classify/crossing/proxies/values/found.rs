@@ -131,11 +131,13 @@ impl<'tcx> IslandValues<'tcx> {
             .collect()
     }
 
-    /// Whether the crate was analysed with all it needs where `exported` are the island's exports.
+    /// Whether the crate was analysed with exactly what it needs where `exported` are the island's exports.
     pub(in crate::resolve) fn settled(&self, exported: &BTreeSet<SymbolId>) -> bool {
-        self.needed(exported)
-            .iter()
-            .all(|name| self.injected.contains(*name))
+        // Code an earlier analysis needed and this one found no longer needs leaves functions in
+        // the crate the island no longer writes: the crate is analysed again without it.
+        let needed = self.needed(exported);
+        needed.len() == self.injected.len()
+            && needed.iter().all(|name| self.injected.contains(*name))
     }
 
     /// What the crate is analysed with again: the program's code of all it needs, and the adapters

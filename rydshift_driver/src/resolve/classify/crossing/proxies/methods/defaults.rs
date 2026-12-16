@@ -12,6 +12,7 @@ use super::super::slots::Slots;
 use super::super::{idle, names, names_unstable, unbuildable_answer};
 use super::{Numbered, method_args};
 use crate::resolve::classify::bounds::only_an_island_meets;
+use crate::resolve::paths::in_standard_library;
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Whether the proxy leaves the method `def` of `trait_ref` to the trait's default. One whose
@@ -25,7 +26,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// override that returns, so the default is what returns. So is one that is unstable, or
     /// names what is (`names_unstable`, `docs/whitepaper/generic-islands.md`). A bound that only an
     /// island's impl meets is one no translated code has: where no impl of the program's overrides
-    /// the method, the default, run in the island, is what Rust runs.
+    /// the method, the default, run in the island, is what Rust runs. So is one that takes a
+    /// `fmt::Arguments`, which holds the caller's formatting and never crosses.
     pub(super) fn left_to_default(
         &self,
         def: DefId,
@@ -41,6 +43,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
             return true;
         }
         if idle(tcx, def) || names_unstable(tcx, def, |feature| self.resolver.enables(feature)) {
+            return true;
+        }
+        if takes_arguments(tcx, def) && !overridden(tcx, trait_ref.def_id, def) {
             return true;
         }
         let (args, _) = method_args(tcx, def, trait_ref, Numbered::Proxy);
@@ -151,16 +156,24 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 }
 
+/// Whether the method `def` takes a `fmt::Arguments`.
+fn takes_arguments(tcx: TyCtxt<'_>, def: DefId) -> bool {
+    tcx.fn_sig(def)
+        .skip_binder()
+        .skip_binder()
+        .inputs()
+        .iter()
+        .any(|input| match input.kind() {
+            ty::Adt(adt, _) => tcx.is_lang_item(adt.did(), LangItem::FormatArguments),
+            _ => false,
+        })
+}
+
 /// Whether an impl of `declaring` outside the standard library, whose own overrides compute what
 /// the defaults do, overrides its method `def`.
 fn overridden(tcx: TyCtxt<'_>, declaring: DefId, def: DefId) -> bool {
-    let standard = [
-        rustc_span::sym::core,
-        rustc_span::sym::alloc,
-        rustc_span::sym::std,
-    ];
     tcx.all_impls(declaring)
-        .filter(|implementation| !standard.contains(&tcx.crate_name(implementation.krate)))
+        .filter(|implementation| !in_standard_library(tcx, implementation.krate))
         .any(|implementation| {
             tcx.associated_item_def_ids(implementation)
                 .iter()

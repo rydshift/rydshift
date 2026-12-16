@@ -105,6 +105,11 @@ pub(crate) enum IslandMember {
     ProxyReferenced,
     /// `Island.proxyReferencedMutable`: a mutable one, as `ProxyReferenced` is.
     ProxyReferencedMutable,
+    /// An option of a reference a proxied method gives back: whether it holds one, then the
+    /// reference.
+    ProxyReferencedOptional,
+    /// An option of a mutable reference, as `ProxyReferencedOptional` is.
+    ProxyReferencedMutableOptional,
     /// `Island.proxyLeaving`: a proxied method's call, with what it leaves of each value the
     /// island lent it to change.
     ProxyLeaving,
@@ -155,6 +160,8 @@ impl IslandMember {
             IslandMember::ProxyMutable => "proxyMutable",
             IslandMember::ProxyReferenced => "proxyReferenced",
             IslandMember::ProxyReferencedMutable => "proxyReferencedMutable",
+            IslandMember::ProxyReferencedOptional => "proxyReferencedOptional",
+            IslandMember::ProxyReferencedMutableOptional => "proxyReferencedMutableOptional",
             IslandMember::ProxyLeaving => "proxyLeaving",
             IslandMember::ProxyMoved => "proxyMoved",
             IslandMember::ProxyRead => "proxyRead",
@@ -215,6 +222,8 @@ pub(crate) enum Codec {
     Reverse,
     /// `ops::Bound`, of the codec of its end.
     Bound,
+    /// `task::Poll`, of the codec of what is ready.
+    Poll,
     /// `RandomState`, its keys.
     RandomState,
     /// `&OsStr` or `&Path`, the runtime's vector of its bytes, as its bytes.
@@ -317,6 +326,7 @@ impl Codec {
             Codec::BinaryHeap => "binaryHeap",
             Codec::Reverse => "reverse",
             Codec::Bound => "bound",
+            Codec::Poll => "poll",
             Codec::RandomState => "randomState",
             Codec::OsBytes => "osBytes",
             Codec::Cow => "cow",

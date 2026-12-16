@@ -153,6 +153,38 @@ extension IslandCodecs {
             decode: { (reader: inout IslandReader) -> Payload? in
                 guard reader.tag(of: "an Option") else { return .none }
                 return .some(payload.decode(&reader))
+            },
+            parts: IslandParts.fields { (place: IslandPlace, _: Swift.Int) -> IslandPlace? in
+                guard place.held(Payload?.self) != nil else { return nil }
+                return IslandParts.field(
+                    place, payload,
+                    get: { (option: Payload?) -> Payload in
+                        guard let held = option else { fatalError("rydshift: an option the island's place names holds nothing") }
+                        return held
+                    },
+                    set: { (_: Payload?, left: Payload) -> Payload? in .some(left) })
+            })
+    }
+
+    /// `task::Poll<T>`, in the order of its variants: what is ready, then that it is pending.
+    public static func poll<Held>(_ held: IslandCodec<Held>) -> IslandCodec<Poll<Held>> {
+        IslandCodec(
+            encode: { (value: Poll<Held>, writer: inout IslandWriter) in
+                switch value {
+                case .ready(let ready):
+                    writer.variant(0)
+                    held.encode(ready, &writer)
+                case .pending:
+                    writer.variant(1)
+                }
+            },
+            decode: { (reader: inout IslandReader) -> Poll<Held> in
+                switch reader.variant() {
+                case 0: return .ready(held.decode(&reader))
+                case 1: return .pending
+                case let variant:
+                    fatalError("rydshift: the variant \(variant) of the island's answer names no case of a Poll")
+                }
             })
     }
 

@@ -374,7 +374,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                         | StdType::Reverse
                         | StdType::Wrapping
                         | StdType::Saturating
-                        | StdType::NonZero,
+                        | StdType::NonZero
+                        | StdType::Poll,
                     ) => (1, false),
                     Some(StdType::Result | StdType::ControlFlow) => (2, false),
                     Some(
@@ -410,6 +411,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     ) => {
                         return Ok(());
                     }
+                    // A buffer of vectored io the island hands the program is the bytes it views,
+                    // which the program reads into its own; none is read back as one.
+                    Some(StdType::IoSlice) if ways == Ways::Given => return Ok(()),
                     // A linked crate's own type crosses field by field.
                     None => return self.record(ty, *adt, arguments, walked, ways),
                     Some(_) => return Err(Refused::of(ty, None)),

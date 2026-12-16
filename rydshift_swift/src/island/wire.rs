@@ -8,7 +8,7 @@ mod collections;
 mod parts;
 mod records;
 
-use rydshift_ir::types::Tys;
+use rydshift_ir::types::{Ty, Tys};
 use std::collections::BTreeSet;
 
 use rydshift_ir::call::TraitId;
@@ -144,6 +144,11 @@ impl SwiftCodegen<'_> {
                 mutable: false,
                 pointee,
             } => self.island_codec(pointee, span),
+            // An answer that refers into what the call lent to change is where it refers.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if let Some(placed) = self.placed_codec(pointee, span) => Some(placed),
             Type::Reference {
                 mutable: true,
                 pointee,
@@ -215,7 +220,12 @@ impl SwiftCodegen<'_> {
                         arguments.push(Argument {
                             label: Some("kind".to_owned()),
                             value: Expression::Implicit(
-                                if *once == StdType::OnceCell { "cell" } else { "lock" }.to_owned(),
+                                if *once == StdType::OnceCell {
+                                    "cell"
+                                } else {
+                                    "lock"
+                                }
+                                .to_owned(),
                             ),
                         });
                     }
@@ -234,6 +244,14 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Ordering, _) => Some(codecs(Codec::Ordering)),
             Type::Std(StdType::ExitCode, _) => Some(codecs(Codec::ExitCode)),
             Type::Std(StdType::Duration, _) => Some(codecs(Codec::Duration)),
+            // A buffer of vectored io the island hands the program is the bytes it views.
+            Type::Std(StdType::IoSlice, _) => self.island_codec(
+                &Type::Reference {
+                    mutable: false,
+                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
+                },
+                span,
+            ),
             Type::Std(StdType::IpAddr, _) => Some(codecs(Codec::IpAddr)),
             Type::Std(StdType::Ipv4Addr, _) => Some(codecs(Codec::Ipv4Addr)),
             Type::Std(StdType::Ipv6Addr, _) => Some(codecs(Codec::Ipv6Addr)),

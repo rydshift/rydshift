@@ -71,6 +71,11 @@ pub extern "C" fn end_main_thread() {
     super::support::end_main_thread();
 }
 
+#[unsafe(export_name = "rydshift:probe:caller_site")]
+pub extern "C" fn caller_site(line: u32, column: u32) {
+    super::support::caller_site(line, column);
+}
+
 #[unsafe(export_name = "rydshift:probe:program_panic")]
 pub extern "C" fn program_panic() -> u64 {
     super::support::program_panic()

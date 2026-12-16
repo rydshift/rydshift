@@ -43,6 +43,7 @@ pub(super) enum Shared {
     BinaryHeap,
     Reverse,
     Bound,
+    Poll,
     BuildHasherDefault,
     RangeFull,
     RangeInclusive,
@@ -188,7 +189,6 @@ pub(super) enum Value {
     FromUtf8Error,
     AddrParseError,
     TryReserveError,
-    Poll,
     Atomic,
     AssertUnwindSafe,
     /// A `ToLowercase` or a `ToUppercase`.

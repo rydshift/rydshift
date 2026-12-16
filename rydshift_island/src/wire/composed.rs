@@ -2,6 +2,7 @@
 //! are.
 
 use crate::__rydshift_extern_std::ops::ControlFlow;
+use crate::__rydshift_extern_std::task::Poll;
 use crate::__rydshift_extern_std::{borrow::ToOwned, vec::Vec};
 
 use super::cells::Walker;
@@ -67,6 +68,29 @@ impl<Broken: Encode, Continued: Encode> Encode for ControlFlow<Broken, Continued
 impl<Broken: Decode, Continued: Decode> Decode for ControlFlow<Broken, Continued> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         take_control_flow(input, Broken::decode, Continued::decode)
+    }
+}
+
+/// A `Poll` in the order of its variants: what is ready, then that it is pending.
+impl<Value: Encode> Encode for Poll<Value> {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        match self {
+            Poll::Ready(value) => {
+                encode_variant(0, output)?;
+                value.encode(output)
+            }
+            Poll::Pending => encode_variant(1, output),
+        }
+    }
+}
+
+impl<Value: Decode> Decode for Poll<Value> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        match decode_variant(input)? {
+            0 => Value::decode(input).map(Poll::Ready),
+            1 => Ok(Poll::Pending),
+            variant => Err(Malformed::Variant(variant)),
+        }
     }
 }
 

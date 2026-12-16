@@ -91,7 +91,7 @@ fn what_holds_errors_gives_each_as_an_error_is_given() {
         io::Error::from_raw_os_error(4),
     ]);
     assert_eq!(
-        errors.get(..4 + 1 + 12),
+        errors.get(..4 + 1 + 13),
         Some(&[vec![2, 0, 0, 0], tagged(1, &[&text("TimedOut")]),].concat()[..])
     );
 }

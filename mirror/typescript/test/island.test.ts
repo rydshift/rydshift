@@ -83,6 +83,15 @@ describe("an island", () => {
 		);
 	});
 
+	it("leaves a panic begun at a tracked call where the program called, which the island does not know", async () => {
+		const island = await probe();
+		expect(call(island, "probe_tracked", 4)).toBe(4);
+		const panic = thrown(() => call(island, "probe_tracked", 12));
+		expect(panic).toBeInstanceOf(RustPanic);
+		expect(panic).toHaveProperty("message", "12 is too large");
+		expect(panic).toHaveProperty("location", undefined);
+	});
+
 	it("writes where the program writes, in the order things were written", async () => {
 		const island = await probe();
 		const streams = written(() => {

@@ -8,6 +8,7 @@ use std::ops::Bound;
 use std::os::unix::ffi::OsStringExt;
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::task::Poll;
 use std::time::Duration;
 use std::{borrow::Cow, borrow::ToOwned};
 use std::{boxed::Box, string::String, vec, vec::Vec};
@@ -189,6 +190,8 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
     crosses(seen, "reversed", "reverse_u8", std::cmp::Reverse(7_u8));
     crosses(seen, "excluded", "bound_u8", Bound::Excluded(5_u8));
     crosses(seen, "unbounded", "bound_u8", Bound::<u8>::Unbounded);
+    crosses(seen, "ready", "poll_u8", Poll::Ready(3_u8));
+    crosses(seen, "pending", "poll_u8", Poll::<u8>::Pending);
     crosses(seen, "from", "range_from_u8", 4_u8..);
     let list = LinkedList::from([1_u8, 2]);
     crosses(seen, "list", "linked_list_u8", list);

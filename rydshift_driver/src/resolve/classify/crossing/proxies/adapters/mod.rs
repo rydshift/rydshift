@@ -23,6 +23,7 @@ use rydshift_ir::island::shim::values::{
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::super::home::file_of;
+use super::printed;
 use super::values::is_values_module_of_any;
 use crate::resolve::Resolver;
 use convert::Unwritten;
@@ -279,6 +280,18 @@ impl Resolver<'_> {
         place: &dyn Fn(LocalDefId) -> Result<Place, CannotCross>,
     ) {
         let tcx = self.tcx;
+        // A trait object an earlier analysis shared crosses as itself, by no adapter.
+        for (shares, object) in objects::shares_functions(tcx) {
+            if let Err(reason) = halves::object_found(self, shares, object) {
+                self.error_island(
+                    tcx.def_span(shares),
+                    format!(
+                        "rydshift: the trait object `{}` an earlier analysis shared cannot be found again, as {reason}; this is a bug in rydshift",
+                        printed(object)
+                    ),
+                );
+            }
+        }
         let written: BTreeSet<u64> = self
             .island_values
             .borrow()

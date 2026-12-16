@@ -11,8 +11,7 @@ use super::super::classification::{Candidate, Classification};
 use super::super::manifest::{Hosted, Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
     Copied, Declaring, Exported, Released, entries_module, exports_module, payload_module,
-    payloads_module,
-    support_module, wire_module,
+    payloads_module, support_module, wire_module,
 };
 use crate::adt::Opaque;
 use crate::backend::IslandHost;
@@ -119,17 +118,22 @@ pub(super) fn build<'selection>(
         {
             released.push(export.clone());
             released.extend(exports.copy.clone());
-            modules.entry((place, relay)).or_default().released.push(Released {
-                export,
-                function: format!("drop_{}", symbol.index),
-                name: &handle.name,
-                lifetimes: *lifetimes,
-                copied: exports.copy.as_deref().map(|export| Copied {
+            modules
+                .entry((place, relay))
+                .or_default()
+                .released
+                .push(Released {
                     export,
-                    function: format!("copy_{}", symbol.index),
-                }),
-                pointer: handle.pointer,
-            });
+                    function: format!("drop_{}", symbol.index),
+                    name: &handle.name,
+                    lifetimes: *lifetimes,
+                    copied: exports.copy.as_deref().map(|export| Copied {
+                        export,
+                        function: format!("copy_{}", symbol.index),
+                    }),
+                    pointer: handle.pointer,
+                    instances: handle.instances.instances(),
+                });
         }
     }
     // The exports of a module whose source others have too are each relayed through a group of
@@ -205,11 +209,9 @@ pub(super) fn build<'selection>(
             injections.push(Injection {
                 file: record.place.file.clone(),
                 position: record.place.position,
-                source: classification.renamed.applied(&payload_module(
-                    record,
-                    *identity,
-                    &declaring,
-                )),
+                source: classification
+                    .renamed
+                    .applied(&payload_module(record, *identity, &declaring)),
             });
             injections.extend(declaring.relays(&record.relay, group));
         }

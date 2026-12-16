@@ -2,6 +2,7 @@
 // its channel and waits on the channel for the answer. The program's thread starts the worker as
 // the island is made, and the island's threads reach it by the name it is given.
 
+import { hostFs } from "../../fs/host.ts";
 import { beforeProcessEnds } from "../../io/io.ts";
 import { type NodeWorker, workerThreads } from "./node.ts";
 import { ASKED, type Asked, type Call, channel, ERRNO, FAILED, LENGTH, STATE } from "./protocol.ts";
@@ -50,7 +51,12 @@ export class System {
 function startWorker(): NodeWorker | undefined {
 	const threads = workerThreads();
 	if (threads === undefined) return undefined;
-	const worker = new threads.Worker(new URL("./worker.js", import.meta.url));
+	const module = new URL("./worker.js", import.meta.url);
+	// A worker whose module is not there never answers, and the thread that asks it waits forever.
+	if (module.protocol === "file:" && hostFs()?.existsSync(module) === false) {
+		throw new Error(`the worker of the island's descriptors has no module at ${module.href}`);
+	}
+	const worker = new threads.Worker(module);
 	worker.unref();
 	return worker;
 }

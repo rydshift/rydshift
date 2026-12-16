@@ -8,6 +8,7 @@ use rustc_span::{DUMMY_SP, Span};
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::item::StdItem;
 
+use crate::resolve::calls::reference_pointers::REFERENCE_POINTERS;
 use crate::resolve::paths::std_key;
 
 /// The needs of having a value of type `ty`: what the type is made of, through its type
@@ -66,7 +67,8 @@ pub(in crate::resolve) fn static_mut_place(
 
 /// The need of calling the standard function `function`, at `path`, for what it does through a
 /// raw pointer: one whose signature has a raw pointer reaches memory through it, unless it is an
-/// item the back ends know, as the operations on a pointer at a whole value are.
+/// item the back ends know, as the operations on a pointer at a whole value are, or one the driver
+/// writes as a coercion.
 pub(super) fn pointer_function_need(tcx: TyCtxt<'_>, function: DefId, path: &str) -> Option<Need> {
     // An `AtomicPtr`'s `fetch_*` other than `fetch_update` changes the address it holds, under
     // the name an integer atomic's has.
@@ -77,6 +79,7 @@ pub(super) fn pointer_function_need(tcx: TyCtxt<'_>, function: DefId, path: &str
         tcx.crate_name(function.krate).as_str(),
         "core" | "alloc" | "std"
     ) || (StdItem::parse(path).is_some() && !arithmetic)
+        || REFERENCE_POINTERS.contains(&path)
     {
         return None;
     }

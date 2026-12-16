@@ -307,6 +307,13 @@ pub fn main() {
     println!("{:?}", poured(&mut drip("poured out"), &mut target).ok());
     println!("{}", String::from_utf8_lossy(&target));
     println!("{}", filled(&mut Pen(0)));
+    println!("{:?}", spread(&mut Spread(0)).ok());
+    println!("{:?}", spread(&mut &b"vectored"[..]).ok());
+    println!("{:?}", spread(&mut drip("ab")).ok());
+    let mut kept = Gathered(Vec::new());
+    println!("{:?} {:?}", gathered(&mut kept).ok(), kept.0);
+    let mut bytes = Vec::new();
+    println!("{:?} {:?}", gathered(&mut bytes).ok(), bytes);
 }
 
 pub fn panic_case_after_a_number_is_changed() {

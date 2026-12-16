@@ -33,8 +33,8 @@ pub(super) fn take(taken: &Taken, input: &str, depth: usize) -> String {
         Shape::Part(TakenPart::Held) => {
             format!("{wire}::Input::giving_up({input}, {wire}::Decode::decode)?")
         }
-        Shape::Part(TakenPart::Moved) => format!("unsafe {{ {wire}::handle::take({read}) }}"),
-        Shape::Part(TakenPart::Copied) => {
+        Shape::Part(TakenPart::Moved(_)) => format!("unsafe {{ {wire}::handle::take({read}) }}"),
+        Shape::Part(TakenPart::Copied(_)) => {
             format!("*unsafe {{ {wire}::handle::borrow_placed({read}) }}")
         }
         Shape::Option(inner) => through("parts::take_option", inner),
@@ -52,7 +52,7 @@ pub(super) fn take(taken: &Taken, input: &str, depth: usize) -> String {
         Shape::Vec(inner) => through("parts::take_vec", inner),
         // A boxed value the island keeps is in its box, which may hold what only a pointer knows
         // the size of.
-        Shape::Box(inner) if **inner == Shape::Part(TakenPart::Moved) => {
+        Shape::Box(inner) if matches!(**inner, Shape::Part(TakenPart::Moved(_))) => {
             format!("unsafe {{ {wire}::handle::take_boxed({read}) }}")
         }
         Shape::Box(inner) => format!(

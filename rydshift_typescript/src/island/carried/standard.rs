@@ -241,7 +241,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::AddrParseError => Carried::Value(Value::AddrParseError),
         StdType::Ipv6MulticastScope => Carried::Value(Value::MulticastScope),
         StdType::TryReserveError => Carried::Value(Value::TryReserveError),
-        StdType::Poll => Carried::Value(Value::Poll),
+        StdType::Poll => Carried::Shared(Shared::Poll),
         StdType::Atomic => Carried::Value(Value::Atomic),
         StdType::AssertUnwindSafe => Carried::Value(Value::AssertUnwindSafe),
         StdType::MaybeUninit => Carried::Value(Value::MaybeUninit),

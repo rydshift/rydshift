@@ -450,20 +450,8 @@ fn record_written(
         &resolved(given)?,
         &sessions(&platforms),
     )?;
-    record(rustc_args, written)
-}
-
-/// The files of Rust source among `args`.
-pub(super) fn source_files(args: &[String]) -> impl Iterator<Item = &Path> {
-    args.iter()
-        .map(Path::new)
-        .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
-}
-
-/// The crate's root as rustc is given it among `args`: the file that resolves to `root`.
-pub(super) fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
-    source_files(args)
-        .find(|path| std::fs::canonicalize(path).is_ok_and(|resolved| resolved == root))
+    let island = manifests.file_name().and_then(|island| island.to_str());
+    record(rustc_args, written, island)
 }
 
 /// Compiles the binary the build asks of as the crate type of its island, into the file the

@@ -76,6 +76,9 @@ pub(in crate::resolve) struct Slot<'tcx> {
     pub(in crate::resolve) free: FxHashMap<DefId, usize>,
     /// Each trait the island implements for a type of no slot, at arguments that name its proxy.
     pub(in crate::resolve) others: Vec<OtherImpl<'tcx>>,
+    /// Whether a bound has it outlive `'static`, which its proxy then does, at `'static` for
+    /// each of the function's lifetimes.
+    lasting: bool,
 }
 
 /// A trait the function's bounds require of a type of no slot at arguments that name a slot, as
@@ -186,6 +189,7 @@ pub(in crate::resolve) fn slots<'tcx>(
             fixed: FxHashMap::default(),
             free: FxHashMap::default(),
             others: Vec::new(),
+            lasting: false,
         });
     }
     let mut at = 0;
@@ -279,6 +283,7 @@ pub(in crate::resolve) fn slots<'tcx>(
                     fixed: FxHashMap::default(),
                     free: FxHashMap::default(),
                     others: Vec::new(),
+                    lasting: false,
                 });
             }
         }
@@ -303,6 +308,13 @@ pub(in crate::resolve) fn slots<'tcx>(
         .collect();
     for (slot, fixed) in found.slots.iter_mut().zip(settled) {
         slot.fixed = fixed;
+    }
+    let instance = found.at;
+    for slot in &mut found.slots {
+        slot.lasting = clauses_at(tcx, def.to_def_id(), instance).any(|clause| {
+            matches!(clause.kind().skip_binder(), ClauseKind::TypeOutlives(bound)
+                if bound.1.is_static() && root_of(bound.0, &[slot.root]).is_some())
+        });
     }
     found.take_others(tcx, others)?;
     Ok(found)

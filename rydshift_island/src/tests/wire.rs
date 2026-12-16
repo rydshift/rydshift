@@ -95,7 +95,7 @@ fn bytes_that_end_early_or_run_on_are_refused() {
     assert_eq!(decoded::<(u8, u16)>(&[1, 2]), Err(Malformed::Truncated));
     // A text of five bytes with three behind its length.
     assert_eq!(
-        decoded::<String>(&[5, 0, 0, 0, b'a', b'b', b'c']),
+        decoded::<String>(&[0, 5, 0, 0, 0, b'a', b'b', b'c']),
         Err(Malformed::Truncated)
     );
 }
@@ -112,7 +112,7 @@ fn bytes_that_are_no_value_of_the_type_are_refused() {
         Err(Malformed::Char(0x11_0000))
     );
     assert_eq!(
-        decoded::<String>(&[2, 0, 0, 0, 0xC3, 0x28]),
+        decoded::<String>(&[0, 2, 0, 0, 0, 0xC3, 0x28]),
         Err(Malformed::Text)
     );
     assert_eq!(decoded::<Option<u8>>(&[2, 0]), Err(Malformed::Tag(2)));
@@ -130,7 +130,10 @@ fn a_length_the_bytes_do_not_have_is_refused_without_room_being_made_for_it() {
     assert_eq!(decoded::<Vec<u8>>(&bytes), Err(Malformed::Truncated));
     assert_eq!(decoded::<Vec<u64>>(&bytes), Err(Malformed::Truncated));
     assert_eq!(decoded::<Vec<String>>(&bytes), Err(Malformed::Truncated));
-    assert_eq!(decoded::<String>(&bytes), Err(Malformed::Truncated));
+    assert_eq!(
+        decoded::<String>(&[&[0][..], &bytes].concat()),
+        Err(Malformed::Truncated)
+    );
 }
 
 #[test]
@@ -225,7 +228,7 @@ fn everything(sequence: &mut Sequence) -> Everything {
 
 #[test]
 fn owned_values_keep_the_capacity_the_host_wrote() {
-    let text = decoded::<String>(&[3, 0, 0, 0, b'a', b'b', b'c', 12, 0, 0, 0, 0, 0, 0, 0]);
+    let text = decoded::<String>(&[0, 3, 0, 0, 0, b'a', b'b', b'c', 12, 0, 0, 0, 0, 0, 0, 0]);
     assert_eq!(text.as_ref().map(String::capacity), Ok(12));
 
     let numbers = decoded::<Vec<u16>>(&[
@@ -244,7 +247,7 @@ fn owned_values_keep_the_capacity_the_host_wrote() {
 #[test]
 fn malformed_owned_capacities_are_refused() {
     assert_eq!(
-        decoded::<String>(&[2, 0, 0, 0, b'a', b'b', 1, 0, 0, 0, 0, 0, 0, 0]),
+        decoded::<String>(&[0, 2, 0, 0, 0, b'a', b'b', 1, 0, 0, 0, 0, 0, 0, 0]),
         Err(Malformed::Capacity)
     );
     assert_eq!(
@@ -265,7 +268,8 @@ fn malformed_owned_capacities_are_refused() {
     // A capacity that fits the address space but that no allocator gives is refused, not
     // a reason to abort.
     let unallocatable = u64::try_from(isize::MAX.unsigned_abs() / 4).unwrap_or(u64::MAX);
-    let mut text = vec![0, 0, 0, 0];
+    // Text in no copy, of no bytes.
+    let mut text = vec![0, 0, 0, 0, 0];
     text.extend(unallocatable.to_le_bytes());
     assert_eq!(decoded::<String>(&text), Err(Malformed::Capacity));
     let mut numbers = vec![0, 0, 0, 0];
@@ -318,13 +322,14 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Cell,
         Malformed::Length,
         Malformed::Table,
+        Malformed::View,
     ];
     for fault in faults {
         let (kind, detail) = fault.parts();
         assert_eq!(Malformed::from_parts(kind, detail), fault);
     }
     // A kind this codec has no case for, or a number its case cannot hold, is kept as unknown.
-    assert_eq!(Malformed::from_parts(23, 0), Malformed::Unknown(23));
+    assert_eq!(Malformed::from_parts(24, 0), Malformed::Unknown(24));
     assert_eq!(Malformed::from_parts(2, 256), Malformed::Unknown(2));
     assert_eq!(Malformed::from_parts(6, u64::MAX), Malformed::Unknown(6));
 }
@@ -340,7 +345,7 @@ fn another_crates_codec_reads_on_from_what_is_left() -> Result<(), Malformed> {
 
 #[test]
 fn text_that_lives_for_the_run_is_kept_once_for_each_text() {
-    let bytes = [&3_u32.to_le_bytes()[..], b"key"].concat();
+    let bytes = [&[0][..], &3_u32.to_le_bytes(), b"key"].concat();
     let first: &'static str = decoded(&bytes).expect("the text decodes");
     let again: &'static str = decoded(&bytes).expect("the text decodes again");
     assert_eq!(first, "key");
@@ -348,11 +353,11 @@ fn text_that_lives_for_the_run_is_kept_once_for_each_text() {
         std::ptr::eq(first, again),
         "a text read again borrows the one kept"
     );
-    let other: &'static str =
-        decoded(&[&5_u32.to_le_bytes()[..], b"value"].concat()).expect("another text decodes");
+    let other: &'static str = decoded(&[&[0][..], &5_u32.to_le_bytes(), b"value"].concat())
+        .expect("another text decodes");
     assert_eq!(other, "value");
     assert_eq!(
-        decoded::<&'static str>(&[&1_u32.to_le_bytes()[..], &[0xff]].concat()),
+        decoded::<&'static str>(&[&[0][..], &1_u32.to_le_bytes(), &[0xff]].concat()),
         Err(Malformed::Text)
     );
 }
@@ -361,7 +366,7 @@ fn text_that_lives_for_the_run_is_kept_once_for_each_text() {
 fn a_list_of_texts_that_lives_for_the_run_is_kept_once_for_each_list() {
     let text = |value: &str| {
         let length = u32::try_from(value.len()).unwrap_or(u32::MAX);
-        [&length.to_le_bytes()[..], value.as_bytes()].concat()
+        [&[0][..], &length.to_le_bytes(), value.as_bytes()].concat()
     };
     let bytes = [&2_u32.to_le_bytes()[..], &text("first"), &text("second")].concat();
     let first: &'static [&'static str] = decoded(&bytes).expect("the list decodes");

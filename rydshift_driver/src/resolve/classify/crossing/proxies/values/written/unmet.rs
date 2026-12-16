@@ -10,6 +10,7 @@ use super::super::super::unbuildable_answer;
 use super::super::{Associated, Family, key_of};
 use crate::resolve::Resolver;
 use crate::resolve::classify::bounds::only_an_island_meets;
+use crate::resolve::paths::in_standard_library;
 use crate::resolve::selection::holds;
 
 /// Whether `method` of `trait_ref` answers a type of the trait's crate, holding the island value,
@@ -243,12 +244,7 @@ fn unmet_by<'tcx>(tcx: TyCtxt<'tcx>, family: &Family<'tcx>, clause: ty::Clause<'
             });
         }
         (None, None) => {
-            let standard = [
-                rustc_span::sym::core,
-                rustc_span::sym::alloc,
-                rustc_span::sym::std,
-            ]
-            .contains(&tcx.crate_name(required.krate));
+            let standard = in_standard_library(tcx, required.krate);
             let ty::Tuple(fields) = *ty.kind() else {
                 return false;
             };

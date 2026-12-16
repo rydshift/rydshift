@@ -5,7 +5,9 @@
 
 use rustc_middle::ty::{Ty, TyCtxt, TyKind, TypeVisitableExt};
 use rydshift_ir::island::classification::crossing::Borrowed;
-use rydshift_ir::island::classification::proxies::{Answered, Kept, Lasting, Place};
+use rydshift_ir::island::classification::proxies::{
+    Answered, Kept, Lasting, Place, ReferenceIn,
+};
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 use rydshift_ir::island::shim::values::table_path;
@@ -200,8 +202,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if let Some(slot) = slots.place(tcx, output) {
             return Ok((Answered::Proxy { slot }, None));
         }
-        // A reference to a value of a slot is to the receiver, or lent as an entry of the call.
-        if let TyKind::Ref(region, held, mutability) = output.kind()
+        // A reference to a value of a slot is to the receiver, or lent as an entry of the call,
+        // and so is the one an option holds.
+        let (referred, within) = match output.kind() {
+            TyKind::Adt(_, arguments) if self.std_type(output) == Some(StdType::Option) => {
+                (arguments.types().next(), ReferenceIn::Option)
+            }
+            _ => (Some(output), ReferenceIn::Answer),
+        };
+        if let Some(referred) = referred
+            && let TyKind::Ref(region, held, mutability) = referred.kind()
             && !region.is_static()
             && let Some(slot) = slots.place(tcx, *held)
         {
@@ -210,7 +220,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
             } else {
                 Borrowed::Shared
             };
-            return Ok((Answered::Referenced { slot, borrowed }, None));
+            let answered = Answered::Referenced {
+                slot,
+                borrowed,
+                within,
+            };
+            return Ok((answered, None));
         }
         let nodes = self.island_nodes(island_values);
         let settled = slots.settle(tcx, output);
@@ -239,6 +254,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
     ) -> Result<(Place, Option<Kept>), Refused> {
         let (place, held) = match ty.kind() {
             TyKind::Str => return Ok((Place::Text, None)),
+            // Each buffer is lent with its bytes, and what it views among them comes back.
+            TyKind::Slice(element) if self.std_type(*element) == Some(StdType::IoSliceMut) => {
+                return Ok((Place::IoSlices, None));
+            }
             TyKind::Slice(element) => (Place::Elements, *element),
             _ => (Place::Whole, ty),
         };

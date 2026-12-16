@@ -4,7 +4,9 @@
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
-use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
+use rydshift_ir::island::classification::proxies::{
+    Answered, Handed, Place, ReferenceIn, Receiver,
+};
 use rydshift_ir::island::home::ProxiedMethod;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -97,6 +99,25 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         // What the first argument is bound to, which a reference given back may be to.
         let mut receiver_name = None;
         for (index, (ty, handed)) in method.inputs.iter().enumerate() {
+            // Buffers of vectored io are read into views the program is handed, and written back
+            // with what each views.
+            if *handed == Handed::Changed(Place::IoSlices) {
+                let name = self.names.borrow_mut().fresh(&format!("argument{index}"));
+                let codec = || self.island_member(IslandMember::LentIoSlices);
+                statements.push(self.js.let_decl(
+                    &name,
+                    None,
+                    Some(self.codec_call(codec(), CodecMethod::Decode, [self.js.ident(&input)])),
+                    true,
+                ));
+                arguments.push(self.js.ident(&name));
+                left.push(self.js.expr_stmt(self.codec_call(
+                    codec(),
+                    CodecMethod::Encode,
+                    [self.js.ident(&leaving), self.js.ident(&name)],
+                )));
+                continue;
+            }
             if handed.left() {
                 let name = self.names.borrow_mut().fresh(&format!("argument{index}"));
                 let (declared, argument, write) =
@@ -199,7 +220,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }
             // The receiver is what the reference may be to, where it is the slot's value
             // borrowed as the reference is.
-            Answered::Referenced { slot, borrowed } => {
+            Answered::Referenced {
+                slot,
+                borrowed,
+                within,
+            } => {
                 let Some(holder) = proxies.holders.get(*slot) else {
                     return self.rejected(
                         span,
@@ -226,15 +251,27 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     Borrowed::Shared => IslandMember::ProxyReferenced,
                     Borrowed::Mutable => IslandMember::ProxyReferencedMutable,
                 };
-                self.js.call(
-                    self.island_member(member),
-                    [
-                        self.js.ident(holder),
-                        self.js.ident(&output),
-                        given,
-                        receiver,
-                    ],
-                )
+                let referenced = |answer: JsExpression<'a>| {
+                    self.js.call(
+                        self.island_member(member),
+                        [self.js.ident(holder), self.js.ident(&output), answer, receiver],
+                    )
+                };
+                match within {
+                    ReferenceIn::Answer => referenced(given),
+                    // An option's reference follows whether there is one.
+                    ReferenceIn::Option => self.js.call(
+                        self.island_member(IslandMember::ProxyOptional),
+                        [
+                            self.js.ident(&output),
+                            given,
+                            self.js.arrow_expr(
+                                vec![untyped("referred")],
+                                referenced(self.js.ident("referred")),
+                            ),
+                        ],
+                    ),
+                }
             }
         };
         let written = self.js.expr_stmt(written);

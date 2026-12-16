@@ -3,7 +3,9 @@
 //! island lent it to change.
 
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
-use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
+use rydshift_ir::island::classification::proxies::{
+    Answered, Handed, Place, Receiver, ReferenceIn,
+};
 use rydshift_ir::island::home::ProxiedMethod;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -87,6 +89,29 @@ impl<'ir> SwiftCodegen<'ir> {
         // What the first argument is bound to, which a reference given back may be to.
         let mut receiver_name = None;
         for (index, (ty, handed)) in method.inputs.iter().enumerate() {
+            // Buffers of vectored io are read into views the program is handed, and written back
+            // with what each views.
+            if *handed == Handed::Changed(Place::IoSlices) {
+                let name = lowering.fresh(&format!("argument{index}"));
+                statements.push(Statement::Let {
+                    name: name.clone(),
+                    ty: None,
+                    value: Some(
+                        Runtime::Island(IslandType::LentIoSlices)
+                            .value()
+                            .call_labelled("reading", inout(input()))
+                            .tried(),
+                    ),
+                });
+                arguments.push(Expression::name(&name).member("views"));
+                left.push(Statement::Expression(
+                    Expression::name(&name)
+                        .member("encode")
+                        .call(vec![inout(Expression::name(&call).member("left"))])
+                        .tried(),
+                ));
+                continue;
+            }
             if handed.left() {
                 let name = lowering.fresh(&format!("argument{index}"));
                 let (value, write) = self.moved_to_change(proxies, ty, (&name, &call), place)?;
@@ -173,69 +198,90 @@ impl<'ir> SwiftCodegen<'ir> {
         ));
         let given = Expression::Name(calling).call(arguments).tried();
         let output = inout(Expression::name(&call).member("output"));
-        let written =
-            match &method.answered {
-                // Each value of a slot the answer holds is kept as a new entry, and each island
-                // value is the record of its entry.
-                Answered::Decoded => self
-                    .slot_codec(proxies, SLOT_MOVING, &method.output, place)?
-                    .member(IslandMember::Encode.as_str())
-                    .call(vec![given, output])
-                    .tried(),
-                Answered::IslandValue { .. } => self
-                    .island_codec(&method.output, place)?
-                    .member(IslandMember::Encode.as_str())
-                    .call(vec![given, output])
-                    .tried(),
-                Answered::Proxy { slot } => {
-                    let Some(holder) = proxies.holders.get(*slot) else {
-                        self.error(
+        let written = match &method.answered {
+            // Each value of a slot the answer holds is kept as a new entry, and each island
+            // value is the record of its entry.
+            Answered::Decoded => self
+                .slot_codec(proxies, SLOT_MOVING, &method.output, place)?
+                .member(IslandMember::Encode.as_str())
+                .call(vec![given, output])
+                .tried(),
+            Answered::IslandValue { .. } => self
+                .island_codec(&method.output, place)?
+                .member(IslandMember::Encode.as_str())
+                .call(vec![given, output])
+                .tried(),
+            Answered::Proxy { slot } => {
+                let Some(holder) = proxies.holders.get(*slot) else {
+                    self.error(
                         place,
                         "rydshift: a proxy gives back a value of a slot the function does not have",
                     );
-                        return None;
-                    };
-                    island_member(IslandMember::ProxyOwned).call(vec![
+                    return None;
+                };
+                island_member(IslandMember::ProxyOwned).call(vec![
+                    Expression::name(holder),
+                    output,
+                    given,
+                ])
+            }
+            // The receiver is what the reference may be to, where it is the slot's value
+            // borrowed as the reference is.
+            Answered::Referenced {
+                slot,
+                borrowed,
+                within,
+            } => {
+                let Some(holder) = proxies.holders.get(*slot) else {
+                    self.error(
+                        place,
+                        "rydshift: a proxy gives back a value of a slot the function does not have",
+                    );
+                    return None;
+                };
+                let wanted = match borrowed {
+                    Borrowed::Shared => Access::Shared,
+                    Borrowed::Mutable => Access::Mutable,
+                };
+                let receiver = match (
+                    method.receiver,
+                    method.inputs.first(),
+                    receiver_name.as_ref(),
+                ) {
+                    (
+                        Receiver::Taken,
+                        Some((_, Handed::Proxy { slot: at, access })),
+                        Some(name),
+                    ) if at == slot && *access == wanted => Expression::name(name),
+                    _ => Expression::Literal(Literal::Nil),
+                };
+                // A mutable reference has no identity to tell the receiver by. An option's
+                // reference follows whether there is one.
+                let member = match (borrowed, within) {
+                    (Borrowed::Shared, ReferenceIn::Answer) => IslandMember::ProxyReferenced,
+                    (Borrowed::Shared, ReferenceIn::Option) => {
+                        IslandMember::ProxyReferencedOptional
+                    }
+                    (Borrowed::Mutable, ReferenceIn::Answer) => {
+                        IslandMember::ProxyReferencedMutable
+                    }
+                    (Borrowed::Mutable, ReferenceIn::Option) => {
+                        IslandMember::ProxyReferencedMutableOptional
+                    }
+                };
+                match borrowed {
+                    Borrowed::Shared => island_member(member).call(vec![
                         Expression::name(holder),
                         output,
                         given,
-                    ])
-                }
-                // The receiver is what the reference may be to, where it is the slot's value
-                // borrowed as the reference is.
-                Answered::Referenced { slot, borrowed } => {
-                    let Some(holder) = proxies.holders.get(*slot) else {
-                        self.error(
-                        place,
-                        "rydshift: a proxy gives back a value of a slot the function does not have",
-                    );
-                        return None;
-                    };
-                    let wanted = match borrowed {
-                        Borrowed::Shared => Access::Shared,
-                        Borrowed::Mutable => Access::Mutable,
-                    };
-                    let receiver = match (
-                        method.receiver,
-                        method.inputs.first(),
-                        receiver_name.as_ref(),
-                    ) {
-                        (
-                            Receiver::Taken,
-                            Some((_, Handed::Proxy { slot: at, access })),
-                            Some(name),
-                        ) if at == slot && *access == wanted => Expression::name(name),
-                        _ => Expression::Literal(Literal::Nil),
-                    };
-                    // A mutable reference has no identity to tell the receiver by.
-                    match borrowed {
-                        Borrowed::Shared => island_member(IslandMember::ProxyReferenced)
-                            .call(vec![Expression::name(holder), output, given, receiver]),
-                        Borrowed::Mutable => island_member(IslandMember::ProxyReferencedMutable)
-                            .call(vec![Expression::name(holder), output, given]),
+                        receiver,
+                    ]),
+                    Borrowed::Mutable => {
+                        island_member(member).call(vec![Expression::name(holder), output, given])
                     }
                 }
-            };
+            }
+        };
         let written = Statement::Expression(written);
         if left.is_empty() {
             statements.push(written);

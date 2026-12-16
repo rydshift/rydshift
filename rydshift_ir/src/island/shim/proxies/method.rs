@@ -5,7 +5,7 @@ use super::super::super::classification::crossing::{Access, Borrowed};
 use super::super::super::classification::homes::Safety;
 use super::super::super::classification::proxies::{
     Answered, Arguments, Handed, IslandValueParameter, Kept, Place, Proxies, ProxyInput,
-    ProxyMethod, Receiver,
+    ProxyMethod, Receiver, ReferenceIn,
 };
 use super::super::{SUPPORT_MODULE, WIRE_MODULE, values};
 use super::generics::{Within, copied, made};
@@ -342,7 +342,14 @@ pub(super) fn proxy_method(
         }
         // The receiver, given back as the method was called by it, or a value the call lends,
         // whose proxy the island keeps for the call.
-        (Answered::Referenced { slot, borrowed }, _) => {
+        (
+            Answered::Referenced {
+                slot,
+                borrowed,
+                within: reference_in,
+            },
+            _,
+        ) => {
             let receiver = names.first().filter(|_| {
                 method.receiver == Receiver::Taken
                     && method.inputs.first().is_some_and(|input| matches!(input.crossing, Handed::Proxy { slot: at, access } if at == *slot && (access == Access::Mutable || *borrowed == Borrowed::Shared)))
@@ -374,9 +381,16 @@ pub(super) fn proxy_method(
                 Borrowed::Shared => (lent, ""),
                 Borrowed::Mutable => (format!("{wire}::places::Watched::of({lent})"), ".lend()"),
             };
-            format!(
+            let referenced = format!(
                 "match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(true) => {same}, crate::__rydshift_extern_core::result::Result::Ok(false) => match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(entry) => unsafe {{ {wire}::kept::{keep}({lent}) }}{lend}, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}"
-            )
+            );
+            // An option's reference follows whether there is one.
+            match reference_in {
+                ReferenceIn::Answer => referenced,
+                ReferenceIn::Option => format!(
+                    "match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(false) => crate::__rydshift_extern_core::option::Option::None, crate::__rydshift_extern_core::result::Result::Ok(true) => crate::__rydshift_extern_core::option::Option::Some({referenced}), crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}"
+                ),
+            }
         }
         (Answered::Proxy { slot }, _) => made(
             proxies,

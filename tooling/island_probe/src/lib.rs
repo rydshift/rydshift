@@ -96,6 +96,26 @@ pub extern "C" fn probe_dropped() -> u32 {
     support::guarded(|| DROPPED.with(Cell::get))
 }
 
+/// Calls a `#[track_caller]` function as an export the compiler writes does, marking the call's
+/// line: the panic it begins there is located where the program called, which the host says.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_tracked(value: u32) -> u32 {
+    support::guarded(|| {
+        (
+            support::tracked(std::panic::Location::caller()),
+            bounded(value),
+        )
+            .1
+    })
+}
+
+/// `value`, which panics past nine, located at its caller.
+#[track_caller]
+fn bounded(value: u32) -> u32 {
+    assert!(value < 10, "{value} is too large");
+    value
+}
+
 /// Always panics, with a message that is not ASCII and names its argument.
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_refuse(width: u32) -> u32 {

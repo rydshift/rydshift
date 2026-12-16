@@ -315,7 +315,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             },
         );
         for (symbol, def) in generic {
-            generics.find(&mut crosser, symbol, def);
+            generics.find(resolver, &mut crosser, symbol, def);
         }
         let constructors = add_constructors(constructors, &mut candidates, &mut reach);
         let needs = collect_needs(resolver, found.sites);

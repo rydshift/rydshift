@@ -22,6 +22,14 @@ island keeps, or a reference to one, as clap's `ErrorFormatter::format_error` ta
 given up where it is moved and shown for the call where it is borrowed (`Handed::Kept`). One that is
 `Self` is a new proxy over the value the program's method gave.
 
+Where the program can call the function at no type the crate's own code does not, as a private
+function only the crate's functions call, the island compiles it at each instance those make
+instead (`select/choose.rs`): a value of a generic type made there is then the type every other
+function of the crate takes, as `Slot<i64>` is, which one made through a proxy, `Slot<P>`, is not.
+This is the package's own crate's choice. A dependency's functions are instantiated by the crates
+that link it, at types it does not see, so its exports stay at proxies, and so do the island
+functions the driver writes for island values and adapters, which its code calls through them.
+
 The program calls the export with the value and its record, as it calls any generic function
 (the whitepaper's §5: a call on a type parameter goes through a dictionary). It registers the pair
 in a table of the instance, hands the island the handle, and the import looks the pair up and
@@ -108,7 +116,14 @@ share a type. A method's own type parameters are numbered apart from the functio
 from an island value's family, so one is never taken for the other where both are named alike. Each method of each impl calls an island function the driver writes beside it, which
 takes the entry as a `u64` and the method's arguments: a generic method's own type parameters are
 then the program's, and that island function is a generic island function with slots of its own,
-proxied as any. The island value's `Drop` calls one more, which drops what the island holds. The
+proxied as any. A receiver that owns the value through a pointer crosses as that pointer: a
+`Box<Self>` is the program's box of the entry, which the island takes the value out of into a box
+of its own, and an `Rc<Self>` or an `Arc<Self>` is the allocation the program shares, whose
+island's copy the island function takes as one of `dyn Valued`: reading it moves the value out of
+the table into the allocation, which the method then takes as one of the island's type, its counts
+the allocation's, and the program's entry names the value there until the program lets go of its
+last strong reference, which moves the value back (`wire/island_values/housed.rs`). The island
+value's `Drop` calls one more, which drops what the island holds. The
 code is ordinary Rust, so rustc resolves and checks it, and each back end generates it as it
 generates any.
 
@@ -191,6 +206,14 @@ a `str` among them (`wire/lent_out.rs`). As the method returns or panics, the ho
 left of each (`proxy_left`), and the island puts those values back in the places before it reads the
 answer or unwinds. A place nothing is put back into would be read after its value moved away, so
 the process ends there, as it does where the host breaks in any other way.
+
+Buffers of vectored io, as `Read::read_vectored` is lent them, are views of bytes the island holds,
+and the program may move what each views, as `IoSliceMut::advance` does, or swap them. Each
+buffer's bytes go to the program, which hands its method a view of each (`lend_io_slices`); what it
+left comes back as the bytes of each buffer and, for each element, the buffer and the run of it the
+element views, or bytes of the program's own, which only a buffer that lives as long as the run
+gives and the island then keeps for the rest of it. A view past its buffer, or over bytes another
+views, is malformed (`Malformed::View`).
 
 **Formatters.** A method that takes the island's `&mut Formatter` and answers a `fmt::Result`
 (`Visitor::expecting`) hands the program the formatter's options. The program formats into text

@@ -407,6 +407,10 @@ fn buries_future<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, clauses: &[ty::Clause<'t
 /// it takes or gives is one an island function may.
 pub(in crate::resolve::classify) fn adapts(resolver: &Resolver<'_>, def: LocalDefId) -> bool {
     let tcx = resolver.tcx;
+    // The island function an adapter calls takes what crosses by the adapter as it is.
+    if super::is_half(tcx, def.to_def_id()) {
+        return false;
+    }
     let signature = tcx.liberate_late_bound_regions(
         def.to_def_id(),
         tcx.fn_sig(def).instantiate_identity().skip_normalization(),

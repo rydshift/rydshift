@@ -12,7 +12,14 @@ use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::Malformed;
-use super::kept::{self, Keeps};
+use super::kept::Keeps;
+
+mod bound;
+mod housed;
+
+pub use self::bound::{Bound, bind, current, within};
+use self::housed::Housing;
+pub use self::housed::{Valued, housed_arc, housed_rc};
 
 /// Whether the bounds of an island value's type ask for `Copy`, which the program's copies of one
 /// are all of one entry by.
@@ -60,6 +67,12 @@ enum Held {
     Lent,
     /// It is lent to change for a call, which it outlives, and nothing else reaches it.
     LentMut,
+    /// It is in an allocation both sides share, which holds it while the program holds the
+    /// entry: the table lets go of the entry without dropping it.
+    Shown,
+    /// The program put it in an allocation it shares, which the island moved it into: the entry
+    /// names it there until the allocation lets go of it (`housed.rs`).
+    Housed,
     /// The entry is a type's, of no value.
     Type,
 }
@@ -80,6 +93,8 @@ struct Entry {
     keeps: Keeps,
     /// Makes a copy of what `at` points to, where the program copies the value.
     copy: Option<CopyOf>,
+    /// Moves the value into an allocation the program shares, where the table owns it.
+    housing: Option<Housing>,
 }
 
 #[derive(Default)]
@@ -94,10 +109,6 @@ struct Values {
 
 std::thread_local! {
     static VALUES: RefCell<Values> = RefCell::new(Values::default());
-    /// The types of the island values the island has handed the program in the calls it is
-    /// in, each by the name of its island value, with where the call that handed them keeps
-    /// what it keeps, innermost last.
-    static TYPES: RefCell<Vec<(&'static str, u64, Option<usize>)>> = const { RefCell::new(Vec::new()) };
 }
 
 unsafe fn let_go_of<Kind: Table>(at: *mut ()) {
@@ -139,14 +150,16 @@ fn enter<Kind: Table, Value: ?Sized>(
     value: *mut Value,
     held: Held,
     free: unsafe fn(*mut ()),
-    copy: Option<CopyOf>,
+    (copy, housing): (Option<CopyOf>, Option<Housing>),
 ) -> u64 {
     let (keeps, let_go): (Keeps, unsafe fn(*mut ())) = match held {
         Held::Owned | Held::Copied => {
             table.retain();
             (Keeps::now(), let_go_of::<Kind>)
         }
-        Held::Lent | Held::LentMut | Held::Type => (Keeps::default(), kept_nothing),
+        Held::Lent | Held::LentMut | Held::Shown | Held::Housed | Held::Type => {
+            (Keeps::default(), kept_nothing)
+        }
     };
     let at = Box::into_raw(Box::new(Registered { table, value })).cast::<()>();
     VALUES.with_borrow_mut(|values| {
@@ -162,6 +175,7 @@ fn enter<Kind: Table, Value: ?Sized>(
                 keeps,
                 let_go,
                 copy,
+                housing,
             },
         );
         if held == Held::Copied && Kind::COPIES == Copies::ForCall {
@@ -192,6 +206,7 @@ pub fn renew(entry: u64) -> u64 {
             held: Held::Copied,
             keeps: held.keeps.clone(),
             copy: Some(copy),
+            housing: held.housing,
         };
         values.next = values.next.wrapping_add(1);
         let made = values.next;
@@ -240,7 +255,7 @@ pub fn lend<Kind: Table, Value: ?Sized>(value: &Value, table: Kind) -> LentEntry
         address,
         Held::Lent,
         free_lent::<Kind, Value>,
-        None,
+        (None, None),
     ))
 }
 
@@ -252,7 +267,7 @@ pub fn lend_mut<Kind: Table, Value: ?Sized>(value: &mut Value, table: Kind) -> L
         value,
         Held::LentMut,
         free_lent::<Kind, Value>,
-        None,
+        (None, None),
     ))
 }
 
@@ -264,7 +279,13 @@ pub fn lend_mut<Kind: Table, Value: ?Sized>(value: &mut Value, table: Kind) -> L
 /// allocation frees it.
 pub unsafe fn show<Kind: Table, Value: ?Sized>(value: &Value, table: Kind) -> u64 {
     let address = std::ptr::from_ref(value).cast_mut();
-    enter(table, address, Held::Shown, free_lent::<Kind, Value>, (None, None))
+    enter(
+        table,
+        address,
+        Held::Shown,
+        free_lent::<Kind, Value>,
+        (None, None),
+    )
 }
 
 /// Whether the table still holds `entry`.
@@ -280,7 +301,13 @@ pub fn give<Kind: Table, Value>(value: Value, table: Kind) -> u64 {
         Copies::ForCall | Copies::ForRun => (Held::Copied, Some(copy_of::<Kind, Value>)),
     };
     let housing = Some(Housing::of::<Kind, Value>());
-    enter(table, address, held, free_owned::<Kind, Value>, (copy, housing))
+    enter(
+        table,
+        address,
+        held,
+        free_owned::<Kind, Value>,
+        (copy, housing),
+    )
 }
 
 /// The address of what the table holds at `entry`, where it holds a value of type `Value` held
@@ -338,7 +365,14 @@ pub fn table<Kind: Table>(entry: u64) -> Result<Kind, Malformed> {
 pub unsafe fn value<'value, Kind, Value: ?Sized>(entry: u64) -> Result<&'value Value, Malformed> {
     let at = found::<Value>(
         entry,
-        &[Held::Owned, Held::Copied, Held::Lent, Held::LentMut],
+        &[
+            Held::Owned,
+            Held::Copied,
+            Held::Lent,
+            Held::LentMut,
+            Held::Shown,
+            Held::Housed,
+        ],
     )?;
     lent_keeps(entry);
     // SAFETY: the name says the entry holds the address of a `Value`, which lives while the
@@ -354,7 +388,18 @@ pub unsafe fn value<'value, Kind, Value: ?Sized>(entry: u64) -> Result<&'value V
 pub unsafe fn value_mut<'value, Kind, Value: ?Sized>(
     entry: u64,
 ) -> Result<&'value mut Value, Malformed> {
-    let at = found::<Value>(entry, &[Held::Owned, Held::Copied, Held::LentMut])?;
+    // A shared allocation's value is changed only through `get_mut`, which its counts allow
+    // only where nothing else reaches it.
+    let at = found::<Value>(
+        entry,
+        &[
+            Held::Owned,
+            Held::Copied,
+            Held::LentMut,
+            Held::Shown,
+            Held::Housed,
+        ],
+    )?;
     lent_keeps(entry);
     // SAFETY: as for `value`.
     Ok(unsafe { &mut *(*at.cast::<Registered<Kind, Value>>()).value })
@@ -373,9 +418,18 @@ fn lent_keeps(entry: u64) {
     keeps.adopt();
 }
 
-/// Drops what the table holds at `entry`, which the program let go of.
+/// Drops what the table holds at `entry`, which the program let go of: of a value housed, the
+/// allocation lets go of the entry as it lets go of the value.
 pub fn release(entry: u64) {
-    remove(entry);
+    let housed = VALUES.with_borrow(|values| {
+        values
+            .entries
+            .get(&entry)
+            .is_some_and(|found| found.held == Held::Housed)
+    });
+    if !housed {
+        remove(entry);
+    }
 }
 
 /// The entry of the type `table` is the table of, which is the same for every value of it.
@@ -398,73 +452,8 @@ pub fn type_entry<Kind: Table, Value: ?Sized>(table: Kind) -> u64 {
         std::ptr::null_mut::<()>(),
         Held::Type,
         free_lent::<Kind, ()>,
-        None,
+        (None, None),
     );
     VALUES.with_borrow_mut(|values| values.types.push((kind, name, entry)));
     entry
-}
-
-/// The types `types` binds, until it is dropped, with how many entries of copied values there were
-/// as the call began.
-pub struct Bound {
-    types: usize,
-    copied: usize,
-}
-
-impl Drop for Bound {
-    fn drop(&mut self) {
-        TYPES.with_borrow_mut(|types| types.truncate(self.types));
-        let over = VALUES.with_borrow_mut(|values| {
-            values
-                .copied
-                .split_off(self.copied.min(values.copied.len()))
-        });
-        for entry in over {
-            remove(entry);
-        }
-    }
-}
-
-/// Binds each type of `types` to the name of its island value, for the call the binding is
-/// dropped at the end of.
-pub fn bind(bound: &[(&'static str, u64)]) -> Bound {
-    let depth = kept::depth();
-    let copied = VALUES.with_borrow(|values| values.copied.len());
-    TYPES.with_borrow_mut(|types| {
-        let start = types.len();
-        types.extend(bound.iter().map(|(name, entry)| (*name, *entry, depth)));
-        Bound {
-            types: start,
-            copied,
-        }
-    })
-}
-
-/// The type the island value called `name` stands for in the innermost call that bound one.
-pub fn current(name: &str) -> Result<u64, Malformed> {
-    TYPES.with_borrow(|types| {
-        types
-            .iter()
-            .rev()
-            .find(|(bound, ..)| *bound == name)
-            .map(|(_, entry, _)| *entry)
-            .ok_or(Malformed::IslandValue)
-    })
-}
-
-/// Enters the frame of the call of a method of the island value called `name`, whose family
-/// borrows for lifetimes of the call that handed the program its values: what the method keeps
-/// of what it is handed may live as long as those lifetimes, so the frame of that call keeps it.
-pub fn within(name: &str) -> kept::Frame {
-    let depth = TYPES.with_borrow(|types| {
-        types
-            .iter()
-            .rev()
-            .find(|(bound, ..)| *bound == name)
-            .and_then(|(_, _, depth)| *depth)
-    });
-    match depth {
-        Some(depth) => kept::Frame::kept_in(depth),
-        None => kept::Frame::enter(),
-    }
 }

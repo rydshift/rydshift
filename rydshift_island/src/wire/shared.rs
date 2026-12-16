@@ -312,9 +312,7 @@ pub fn answer_upgrade(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
         None => (link & ISLAND_LINK != 0).then_some(None),
     });
     written.is_some().encode(output)?;
-    if let Some(Some(written)) = written
-        && wants_value
-    {
+    if let (Some(Some(written)), true) = (written, wants_value) {
         showing(|| written(output))?;
     }
     Ok(())

@@ -16,6 +16,7 @@ pub(super) fn method(
     receiver: ValueReceiver,
     answers_reference: Option<(Reference, String)>,
     signature: &Signature<'_>,
+    visibility: &str,
 ) -> (String, String) {
     let generics = if signature.generics.is_empty() {
         String::new()
@@ -212,7 +213,7 @@ pub(super) fn method(
         .chain(arguments)
         .collect();
     let function_text = format!(
-        "#[doc(hidden)] pub {unsafety}fn {function}{function_generics}({}) -> {function_output}{function_where} {{ let _ = ({}); crate::__rydshift_extern_core::unreachable!() }} ",
+        "#[doc(hidden)] {visibility} {unsafety}fn {function}{function_generics}({}) -> {function_output}{function_where} {{ let _ = ({}); crate::__rydshift_extern_core::unreachable!() }} ",
         function_parameters.join(", "),
         unused
             .iter()
