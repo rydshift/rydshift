@@ -187,10 +187,12 @@
   set aside with it, so the code that only moves such a value, lends it or keeps
   it in a collection is translated. A handle crosses by itself, by reference, or
   given back in an option or a result. When the generated code lets go of one,
-  the island drops the value, destructor and all. A type whose values are copied,
-  or that is generic, has no handles: its values never leave the island, and the
-  impls of its traits are the island's too. So are those of a type nothing
-  translated has a value of.
+  the island drops the value, destructor and all. A value of a type generic over
+  what it holds records which instance it is as it is given, and the type's one
+  drop and copy exports go through that record. A value of a type that is `Copy`
+  is copied in the island into a box of its own, through the type's copy export,
+  and the program frees it when nothing reaches it. The impls of the traits of a
+  type nothing translated has a value of are the island's.
 - **Exactness:** an island is Rust on a target of its own, and is held to the
   program the crate was analysed as. A panic unwinds inside it, with every
   destructor run, and goes on through the TypeScript as the panic it is, so the

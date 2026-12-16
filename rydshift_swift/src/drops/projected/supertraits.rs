@@ -43,19 +43,23 @@ impl SwiftCodegen<'_> {
         expanded
     }
 
-    /// Whether every call that binds `param` binds the bounds of what it gives too. A trait's or
-    /// its impl's is not: a method's own bound of what one gives, the impl may know the type of.
+    /// Whether a call hands the glue of what a bound of a projection of `param` gives. A trait's
+    /// parameter or `Self` appears in such a bound only as a method's own, which its requirement
+    /// is handed, as is the method of an impl that meets it; a `Drop` impl's is never called so.
     fn declares_for_calls(&self, param: &GenericParamId) -> bool {
         let ParamOwner::Item(owner) = param.owner else {
             return !param.is_self;
         };
+        if self.context.index.trait_item(owner).is_some() {
+            return true;
+        }
         !param.is_self
-            && self.context.index.trait_item(owner).is_none()
             && self
                 .context
                 .index
                 .implementation(owner)
-                .is_none_or(|implementation| implementation.trait_ref.is_none())
+                .and_then(|implementation| implementation.trait_ref.as_ref())
+                .is_none_or(|trait_ref| trait_ref.trait_id != TraitId::Std(StdTrait::Drop))
     }
 
     /// What `bound` and its supertraits give that generic code is handed the glue of, where

@@ -237,6 +237,46 @@ trait Reading<Holding: Source>: Source {
 
 impl<Holding: Source> Reading<Holding> for Lists {}
 
+struct Rows;
+
+impl Source for Rows {
+    type Item = Vec<Noisy>;
+
+    fn item(&self) -> Vec<Noisy> {
+        vec![Noisy("row one"), Noisy("row two")]
+    }
+}
+
+impl<Holding: Source> Reading<Holding> for Rows {
+    fn first(&self, holding: &Holding) -> Option<<Holding::Item as IntoIterator>::Item>
+    where
+        Holding::Item: IntoIterator,
+    {
+        let mut items = holding.item().into_iter();
+        let first = items.next();
+        println!("rows first {}", first.is_some());
+        first
+    }
+
+    fn own(&self) -> usize
+    where
+        Self::Item: IntoIterator,
+    {
+        let items = self.item();
+        println!("rows own {}", items.len());
+        items.len()
+    }
+}
+
+fn first_of<Reader: Reading<Holding>, Holding: Source>(reader: &Reader, holding: &Holding) -> bool
+where
+    Holding::Item: IntoIterator,
+{
+    let first = reader.first(holding);
+    println!("first of {}", first.is_some());
+    first.is_some()
+}
+
 pub fn main() {
     println!("{}", through(&Eager, &Shelf("named")));
     println!("{}", through(&Lazy, &Shelf("idle")));
@@ -250,5 +290,9 @@ pub fn main() {
     Lists.summed(&Texts("left"), &Texts("right"));
     println!("{}", Lists.first(&Lists).is_some());
     println!("{}", Reading::<Texts>::own(&Lists));
+    println!("{}", Rows.first(&Lists).is_some());
+    println!("{}", Reading::<Texts>::own(&Rows));
+    println!("{}", first_of(&Lists, &Rows));
+    println!("{}", first_of(&Rows, &Lists));
     println!("end");
 }
