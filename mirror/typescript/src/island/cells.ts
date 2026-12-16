@@ -40,7 +40,7 @@ type Act =
 	| typeof KEEP;
 
 /** A cell of the program's with a number, whether or not its value is in the island now. */
-interface Numbered {
+export interface Numbered {
 	readonly number: bigint;
 	readonly cells: Cells;
 	/** Whether the value is in the island now. */
@@ -68,6 +68,8 @@ class Cells {
 	lent = 0;
 	/** The `RefCell`s whose values the program has for as long as it borrows them. */
 	readonly borrowed = new Set<Borrowed>();
+	/** What was lent to change and goes home once what borrows it is gone (`going-home.ts`). */
+	readonly going = new Set<Numbered>();
 	/** Forgets the number of each cell nothing reaches. */
 	readonly forgotten = new FinalizationRegistry((number: bigint) => {
 		if (this.numbered.get(number)?.deref() === undefined) this.numbered.delete(number);

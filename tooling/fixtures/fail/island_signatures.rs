@@ -39,32 +39,12 @@ pub fn gives_a_mutable_borrow(count: &u32) -> Option<&mut u32> {
     None
 }
 
-pub fn gives_a_boxed_object() -> Box<dyn Debug> {
-    Box::new(std::ptr::null::<u8>().wrapping_add(0).is_null() as usize)
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `gives_a_boxed_object` cannot be one: it returns a `std::boxed::Box<(dyn std::fmt::Debug + 'static)>`, and a `(dyn std::fmt::Debug + 'static)` does not cross
-}
-
-pub fn never_returns() -> ! {
-    panic!("{}", std::ptr::null::<u8>().wrapping_add(0).is_null() as usize)
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `never_returns` cannot be one: it returns a `!`
-}
-
-pub struct Meter {
-    pub reading: u32,
-}
-
-impl Meter {
-    pub fn poured(&mut self, into: &mut dyn std::fmt::Write) {
-        let _ = write!(into, "{}", self.reading + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32);
-        //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `poured` cannot be one: its parameter `into` is a `&mut dyn std::fmt::Write`, and a `dyn std::fmt::Write` does not cross
-    }
-}
-
-pub trait Measured {
-    fn provided(&self) -> u32 {
-        std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-        //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `provided` cannot be one: it is a method its trait provides
-    }
+// A `const fn` that crosses by an adapter selects between its body and the island's call, which
+// would give two types where it gives an `impl Trait`.
+pub const fn picked_opaquely(first: fn(u32) -> u32) -> impl Fn(u32) -> u32 {
+    let _ = std::ptr::null::<u8>().wrapping_add(0);
+    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `picked_opaquely` cannot be one: it is a `const fn` of a trait's impl, or one that gives an `impl Trait`, and takes or gives a trait object, a future or a function pointer
+    first
 }
 
 // What a trait's method takes or gives is a need of the method, said once, and the trait it is

@@ -7,7 +7,8 @@ use rustc_middle::ty::print::PrintTraitRefExt;
 use rydshift_ir::island::shim::values::{table, wire_path};
 
 use super::super::super::bound_lifetimes_named;
-use super::super::{Associated, key_of};
+use super::super::super::slots::lifetime_name;
+use super::super::{Associated, key_of, mention_name};
 use super::{VALUE, Writer};
 
 impl<'tcx> Writer<'_, 'tcx> {
@@ -56,24 +57,53 @@ impl<'tcx> Writer<'_, 'tcx> {
     }
 
     /// The function of the table of the island value at `place` that gives the program a value of
-    /// the island's whole, for what an adapter gives: where nothing but the value says what its
-    /// functions are, as an adapter's families name no type of the program's.
+    /// the island's whole, for what an adapter gives: where nothing but the value and the types of
+    /// the program's it names say what its functions are. Each of those is a proxy of the call
+    /// that gives it, whose slot's implementations the table keeps.
     pub(super) fn given_whole(&self, place: usize, sized: bool) -> String {
         let family = self.family;
-        if place != 0 || !sized || !family.mentioned.is_empty() || !family.siblings.is_empty() {
+        if place != 0 || !sized || !family.siblings.is_empty() {
             return String::new();
         }
         let name = self.name(place);
-        let phantom = if family.lifetimes.is_empty() {
+        let wire = wire_path();
+        let mentioned: Vec<String> = (0..family.mentioned.len()).map(mention_name).collect();
+        let declared: Vec<String> = (0..family.lifetimes.len())
+            .map(lifetime_name)
+            .chain(mentioned.iter().cloned())
+            .collect();
+        let generics = if declared.is_empty() {
+            String::new()
+        } else {
+            format!("<{}>", declared.join(", "))
+        };
+        let phantom = if declared.is_empty() {
             ""
         } else {
             ", crate::__rydshift_extern_core::marker::PhantomData"
         };
+        let types = if mentioned.is_empty() {
+            String::new()
+        } else {
+            let entries: Vec<String> = mentioned
+                .iter()
+                .map(|mention| format!("<{mention} as {wire}::proxy::Proxy>::types()"))
+                .collect();
+            format!("[{}]", entries.join(", "))
+        };
+        let bounds: Vec<String> = self
+            .bounds(place)
+            .into_iter()
+            .chain(
+                mentioned
+                    .iter()
+                    .map(|mention| format!("{mention}: {wire}::proxy::Proxy")),
+            )
+            .collect();
+        let made_at: String = mentioned.iter().map(|mention| format!(", {mention}")).collect();
         format!(
-            "pub fn given<{VALUE}>(value: {VALUE}) -> {name}{lifetimes} where {bounds} {{ {name}({wire}::island_values::give(value, Self::of::<{VALUE}>()){phantom}) }} ",
-            lifetimes = self.lifetimes,
-            bounds = self.bounds(place).join(", "),
-            wire = wire_path(),
+            "pub fn given<{VALUE}{made_at}>(value: {VALUE}) -> {name}{generics} where {bounds} {{ {name}({wire}::island_values::give(value, Self::of::<{VALUE}{made_at}>({types})){phantom}) }} ",
+            bounds = bounds.join(", "),
         )
     }
 

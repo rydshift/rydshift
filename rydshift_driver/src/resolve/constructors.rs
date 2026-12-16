@@ -123,6 +123,8 @@ impl Resolver<'_> {
                         reached: Reached::Whole(IslandExport {
                             name: entry.name.clone(),
                             convention: entry.convention,
+                            order: entry.order.clone(),
+                            goes_home: entry.goes_home.clone(),
                         }),
                     }),
                     reachable: false,

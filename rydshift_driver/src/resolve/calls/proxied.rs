@@ -237,7 +237,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         ty::Slice(_) => Place::Elements,
                         _ => Place::Whole,
                     }),
-                    (None, false, _) => Handed::Encoded,
+                    (None, false, _) => Handed::Encoded { access },
                     (None, true, Access::Moved | Access::Copied) => Handed::Given,
                     (None, true, Access::Shared) => Handed::Lent,
                 };

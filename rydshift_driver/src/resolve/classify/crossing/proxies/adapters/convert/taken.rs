@@ -2,16 +2,16 @@
 
 use rustc_middle::ty::{self, Ty};
 use rydshift_ir::island::classification::refusals::{CannotCross, UnproxiedMethod};
-use rydshift_ir::island::shim::values::{AWAITED, MODULE, POLLED, POLLED_OUTPUT, POLLS};
+use rydshift_ir::island::shim::values::{AWAITED, MAPPED, MODULE, POLLED, POLLED_OUTPUT, POLLS};
 
 use super::super::super::printed;
 use super::super::super::values::signature::object as reference_split;
 use super::super::Helper;
 use super::super::delegating::{Held, delegating};
 use super::super::functions::{Pointers, pointers};
-use super::super::shapes::{Form, FutureHolder, Holder, Way, form};
+use super::super::shapes::{Container, Form, FutureHolder, Holder, Way, form};
 use super::bounds::{bounded, extras, future_output, object_clauses};
-use super::{Converting, Crossed, STD, Unwritten};
+use super::{CORE, Converting, Crossed, STD, Side, Unwritten};
 
 impl<'tcx> Converting<'_, 'tcx> {
     /// `value`, of `ty`, which the program gives the island.
@@ -41,10 +41,13 @@ impl<'tcx> Converting<'_, 'tcx> {
                     made.push(crossed.made);
                     taken.push(crossed.taken);
                 }
+                if let Container::Record(record) = container {
+                    self.record_reached(ty, record)?;
+                }
                 Ok(Crossed {
                     ty: self.holding(ty, container, &types),
-                    made: Self::mapped(container, value, &made),
-                    taken: Self::mapped(container, value, &taken),
+                    made: self.mapped(container, Side::Made, value, &made),
+                    taken: self.mapped(container, Side::Taken, value, &taken),
                 })
             }
             Form::Object { holder, object } => self.object_taken(ty, holder, object, value),
@@ -153,14 +156,26 @@ impl<'tcx> Converting<'_, 'tcx> {
         }
         let given = future_output(tcx, future).ok_or(CannotCross::Async)?;
         let clauses = self.declared.clauses.clone();
-        if form(tcx, given, Way::Taken, &clauses) != Some(Form::Same) {
-            return Err(Unwritten::Refused(CannotCross::FutureAdapts {
-                ty: printed(tcx.erase_and_anonymize_regions(ty)),
-            }));
-        }
+        // What the future answers crosses as the adapter takes any value: the program's future is
+        // mapped to answer it as it crosses, and the island's to make it again.
+        let inner = match form(tcx, given, Way::Taken, &clauses) {
+            Some(Form::Same) => None,
+            Some(_) => Some(self.take(given, "value").map_err(|refused| match refused {
+                Unwritten::Later => Unwritten::Later,
+                Unwritten::Refused(_) => Unwritten::Refused(CannotCross::FutureAdapts {
+                    ty: printed(tcx.erase_and_anonymize_regions(ty)),
+                }),
+            })?),
+            None => {
+                return Err(Unwritten::Refused(CannotCross::FutureAdapts {
+                    ty: printed(tcx.erase_and_anonymize_regions(ty)),
+                }));
+            }
+        };
+        let answered = inner.as_ref().map_or(given, |inner| inner.ty);
         let mut bound = format!(
             "crate::{MODULE}::{POLLS}<{POLLED_OUTPUT} = {}>",
-            printed(self.polled(given))
+            printed(self.polled(answered))
         );
         for extra in extras(tcx, future) {
             bound.push_str(" + ");
@@ -168,16 +183,30 @@ impl<'tcx> Converting<'_, 'tcx> {
         }
         let name = self.add(&bound, false);
         let written = printed(self.polled(ty));
-        let (made, taken) = if holder == FutureHolder::Pinned {
-            (
-                format!("{polled}({value})"),
-                format!("{STD}::boxed::Box::pin({awaited})"),
-            )
+        let pinned = if holder == FutureHolder::Pinned {
+            value.to_owned()
         } else {
-            (
-                format!("{polled}({STD}::boxed::Box::into_pin({value}))"),
-                format!("{STD}::boxed::Box::new({awaited})"),
-            )
+            format!("{STD}::boxed::Box::into_pin({value})")
+        };
+        let (pinned, awaited) = match &inner {
+            None => (pinned, awaited),
+            Some(inner) => {
+                let mapped = |future: &str, with: &str| {
+                    format!(
+                        "crate::{MODULE}::{MAPPED}({future}, {CORE}::option::Option::Some(move |value| {with}))"
+                    )
+                };
+                (
+                    format!("{STD}::boxed::Box::pin({})", mapped(&pinned, &inner.made)),
+                    mapped(&format!("{STD}::boxed::Box::pin({awaited})"), &inner.taken),
+                )
+            }
+        };
+        let made = format!("{polled}({pinned})");
+        let taken = if holder == FutureHolder::Pinned {
+            format!("{STD}::boxed::Box::pin({awaited})")
+        } else {
+            format!("{STD}::boxed::Box::new({awaited})")
         };
         Ok(Crossed {
             ty: self.parameter(&name),

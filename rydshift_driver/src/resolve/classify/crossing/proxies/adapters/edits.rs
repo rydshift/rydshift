@@ -12,6 +12,7 @@ use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::shim::values::{MODULE, ORIGINAL, ORIGINAL_ASYNC};
 
 use super::super::super::super::home::file_of;
+use super::constant::const_body_edits;
 use super::convert::CORE;
 use crate::resolve::Resolver;
 
@@ -19,11 +20,11 @@ use crate::resolve::Resolver;
 pub(super) struct Parameter {
     pub(super) name: String,
     /// Where the pattern it is taken apart by is, where it has one.
-    pattern: Option<Span>,
+    pub(super) pattern: Option<Span>,
 }
 
 /// What `span` is in the source, or why nothing can be written there.
-fn source(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
+pub(super) fn source(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
     if span.from_expansion() {
         return Err(CannotCross::AdaptedBody);
     }
@@ -36,7 +37,7 @@ fn source(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
 
 /// What `span` is in the source on one line, so that what it is written into moves no other, or why
 /// it cannot be: a comment ends with its line.
-fn one_line(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
+pub(super) fn one_line(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
     let written = source(tcx, span)?;
     if written.contains('\n') && written.contains("//") {
         return Err(CannotCross::AdaptedBody);
@@ -144,7 +145,7 @@ fn async_answer<'hir>(future: &'hir hir::Ty<'hir>) -> Option<&'hir hir::Ty<'hir>
 
 /// The type `def` says it answers, as its source writes it, or nothing where that holds an `impl
 /// Trait`.
-fn answered(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<Option<String>, CannotCross> {
+pub(super) fn answered(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<Option<String>, CannotCross> {
     let Some(declaration) = tcx.hir_fn_decl_by_hir_id(tcx.local_def_id_to_hir_id(def)) else {
         return Ok(None);
     };
@@ -177,35 +178,21 @@ pub(super) fn body_edits(
     program: &str,
 ) -> Result<Vec<SourceEdit>, CannotCross> {
     let tcx = resolver.tcx;
-    let is_async = tcx.asyncness(def).is_async();
-    let span = written_body(tcx, def)?;
-    let text = source(tcx, span)?;
-    if !text.starts_with('{') || !text.ends_with('}') {
-        return Err(CannotCross::AdaptedBody);
+    if tcx.is_const_fn(def.to_def_id()) {
+        return const_body_edits(resolver, def, program);
     }
-    let file = file_of(tcx, span).ok_or(CannotCross::AdaptedBody)?;
+    let is_async = tcx.asyncness(def).is_async();
+    let Bodied {
+        file,
+        span,
+        mut edits,
+        taken_apart,
+    } = bodied(resolver, def)?;
     let source_file = tcx.sess.source_map().lookup_source_file(span.lo());
     let at = |position: BytePos| {
         let offset = u64::from(source_file.original_relative_byte_pos(position).0);
         Place::Byte(resolver.byte_on_disk(&file, offset))
     };
-    let mut edits = Vec::new();
-    let mut taken_apart = String::new();
-    for parameter in parameters(tcx, def)? {
-        let Some(pattern) = parameter.pattern else {
-            continue;
-        };
-        let written = one_line(tcx, pattern)?;
-        // The lines the pattern takes stay where they are.
-        let lines = source(tcx, pattern)?.matches('\n').count();
-        taken_apart.push_str(&format!("let {written} = {}; ", parameter.name));
-        edits.push(SourceEdit {
-            file: file.clone(),
-            place: at(pattern.lo()),
-            removed: u64::try_from(written.len()).unwrap_or(u64::MAX),
-            text: format!("{}{}", parameter.name, "\n".repeat(lines)),
-        });
-    }
     let answered = answered(tcx, def)?;
     let opened = if is_async {
         let typed = answered.map_or_else(String::new, |ty| {
@@ -243,8 +230,58 @@ pub(super) fn body_edits(
     Ok(edits)
 }
 
+/// The body of an adapted function as the source has it, and the edits that name each parameter
+/// it takes apart.
+pub(super) struct Bodied {
+    pub(super) file: std::path::PathBuf,
+    /// Where the body is, its braces with it.
+    pub(super) span: Span,
+    pub(super) edits: Vec<SourceEdit>,
+    /// The statements that take those parameters apart again, on one line.
+    pub(super) taken_apart: String,
+}
+
+/// The body of `def`, and its parameters named.
+pub(super) fn bodied(resolver: &Resolver<'_>, def: LocalDefId) -> Result<Bodied, CannotCross> {
+    let tcx = resolver.tcx;
+    let span = written_body(tcx, def)?;
+    let text = source(tcx, span)?;
+    if !text.starts_with('{') || !text.ends_with('}') {
+        return Err(CannotCross::AdaptedBody);
+    }
+    let file = file_of(tcx, span).ok_or(CannotCross::AdaptedBody)?;
+    let source_file = tcx.sess.source_map().lookup_source_file(span.lo());
+    let at = |position: BytePos| {
+        let offset = u64::from(source_file.original_relative_byte_pos(position).0);
+        Place::Byte(resolver.byte_on_disk(&file, offset))
+    };
+    let mut edits = Vec::new();
+    let mut taken_apart = String::new();
+    for parameter in parameters(tcx, def)? {
+        let Some(pattern) = parameter.pattern else {
+            continue;
+        };
+        let written = one_line(tcx, pattern)?;
+        // The lines the pattern takes stay where they are.
+        let lines = source(tcx, pattern)?.matches('\n').count();
+        taken_apart.push_str(&format!("let {written} = {}; ", parameter.name));
+        edits.push(SourceEdit {
+            file: file.clone(),
+            place: at(pattern.lo()),
+            removed: u64::try_from(written.len()).unwrap_or(u64::MAX),
+            text: format!("{}{}", parameter.name, "\n".repeat(lines)),
+        });
+    }
+    Ok(Bodied {
+        file,
+        span,
+        edits,
+        taken_apart,
+    })
+}
+
 /// Where the body of `def` is in the source, its braces with it.
-fn written_body(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<Span, CannotCross> {
+pub(super) fn written_body(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<Span, CannotCross> {
     let body = tcx.hir_body_owned_by(def);
     if tcx.asyncness(def).is_async() {
         async_parts(tcx, body).map(|(_, written)| written)

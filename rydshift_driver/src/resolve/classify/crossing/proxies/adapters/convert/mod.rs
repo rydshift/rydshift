@@ -20,11 +20,20 @@ use bounds::{Replacing, traits_of};
 
 pub(super) mod bounds;
 mod given;
+mod records;
 mod taken;
 
 /// The standard library as code written into the crate names it.
 pub(super) const STD: &str = "crate::__rydshift_extern_std";
 pub(super) const CORE: &str = "crate::__rydshift_extern_core";
+
+/// Which side's code of a crossing value is written: the one that makes it cross, or the one
+/// that takes it.
+#[derive(Clone, Copy)]
+pub(super) enum Side {
+    Made,
+    Taken,
+}
 
 /// Why an adapter was not written.
 pub(super) enum Unwritten {
@@ -124,6 +133,7 @@ impl<'resolver, 'tcx> Converting<'resolver, 'tcx> {
     fn holding(&self, ty: Ty<'tcx>, container: Container, parts: &[Ty<'tcx>]) -> Ty<'tcx> {
         let tcx = self.tcx();
         match (ty.kind(), container) {
+            (_, Container::Record(record)) => self.record_holding(ty, record, parts),
             (ty::Adt(adt, arguments), _) => {
                 let mut parts = parts.iter();
                 let arguments: Vec<GenericArg<'tcx>> = arguments
@@ -147,11 +157,16 @@ impl<'resolver, 'tcx> Converting<'resolver, 'tcx> {
     }
 
     /// `value`, of what `container` holds, each part made by `convert` of the expression that
-    /// is it.
-    fn mapped(container: Container, value: &str, convert: &[String]) -> String {
+    /// is it, on `side`: a record is taken apart where it is made to cross, and made again where
+    /// it is taken.
+    fn mapped(&self, container: Container, side: Side, value: &str, convert: &[String]) -> String {
         let only = convert.first().map_or("value", String::as_str);
         let second = convert.get(1).map_or("value", String::as_str);
         match container {
+            Container::Record(record) => match side {
+                Side::Made => self.record_split(record, value, convert),
+                Side::Taken => self.record_joined(record, value, convert),
+            },
             Container::Option => format!(
                 "match {value} {{ {CORE}::option::Option::Some(value) => {CORE}::option::Option::Some({only}), {CORE}::option::Option::None => {CORE}::option::Option::None }}"
             ),

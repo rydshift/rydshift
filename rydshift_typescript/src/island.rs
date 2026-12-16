@@ -231,7 +231,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// A call whose values cross as bytes: each argument is written with the codec of its
     /// type, and the answer is read with the codec of the function's. What a parameter that
     /// is a mutable reference borrows is written like any other value, and read back into
-    /// the place it was borrowed from before the answer is.
+    /// the place it was borrowed from before the answer is, or, where the values the call gives
+    /// borrow it, among the news of the island's cells once the last of them is gone.
     fn bytes_call<'call>(
         &self,
         export: &str,
@@ -324,7 +325,22 @@ impl<'a> TsCodegen<'_, 'a> {
                     back: None,
                 },
             };
-            body.push(self.js.expr_stmt(self.codec_call(
+            let back = match lent.back {
+                // Named first, its changes read back when they go home.
+                Some(back) if export.goes_home.contains(&position) => {
+                    chunk.push(self.js.expr_stmt(self.js.call(
+                        member(IslandMember::GoesHome),
+                        [
+                            self.island_instance(),
+                            self.js.ident(&call),
+                            self.js.arrow(vec![untyped(&changed)], None, vec![back]),
+                        ],
+                    )));
+                    None
+                }
+                back => back,
+            };
+            chunk.push(self.js.expr_stmt(self.codec_call(
                 lent.codec,
                 CodecMethod::Encode,
                 [self.js.ident(&call), lent.value],

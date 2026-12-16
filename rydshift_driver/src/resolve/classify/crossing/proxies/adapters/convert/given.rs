@@ -10,9 +10,9 @@ use super::super::super::values::{Family, family, is_values_module};
 use super::super::Helper;
 use super::super::delegating::{Held, delegating};
 use super::super::functions::{Pointers, pointers};
-use super::super::shapes::{Form, FutureHolder, Holder, Way, form};
+use super::super::shapes::{Container, Form, FutureHolder, Holder, Way, form};
 use super::bounds::{captured, future_output, object_clauses, opaque_clauses, regions, sized};
-use super::{CORE, Converting, Crossed, STD, Unwritten};
+use super::{CORE, Converting, Crossed, STD, Side, Unwritten};
 
 impl<'tcx> Converting<'_, 'tcx> {
     /// `value`, of `ty`, which the island gives the program.
@@ -42,10 +42,13 @@ impl<'tcx> Converting<'_, 'tcx> {
                     made.push(crossed.made);
                     taken.push(crossed.taken);
                 }
+                if let Container::Record(record) = container {
+                    self.record_reached(ty, record)?;
+                }
                 Ok(Crossed {
                     ty: self.holding(ty, container, &types),
-                    made: Self::mapped(container, value, &made),
-                    taken: Self::mapped(container, value, &taken),
+                    made: self.mapped(container, Side::Made, value, &made),
+                    taken: self.mapped(container, Side::Taken, value, &taken),
                 })
             }
             Form::Object { holder, object } => self.object_given(ty, holder, object, value),
@@ -224,21 +227,14 @@ impl<'tcx> Converting<'_, 'tcx> {
         let home = self.declared.clauses.clone();
         let mut family = family(tcx, self.def.to_def_id(), parameter, &clauses, &home)
             .map_err(|why| self.refused(ty, why))?;
-        // What gives a value of one is called with none of the program's types at hand.
-        if let Some(named) = family.mentioned.first() {
-            return Err(self.refused(
-                ty,
-                UnproxiedMethod::Mentions {
-                    parameter: family.parameter.clone(),
-                    bound: printed(*named),
-                },
-            ));
-        }
         family.borrowing(lifetimes);
+        self.resolver.home(&mut family);
+        // The types of the program's it names are the function's own, each a proxy in the island.
         let arguments: Vec<GenericArg<'tcx>> = family
             .lifetimes
             .iter()
             .map(|lifetime| (*lifetime).into())
+            .chain(family.mentioned.iter().map(|named| (*named).into()))
             .collect();
         let value = IslandValue {
             ty: self.valued(&family, &arguments),

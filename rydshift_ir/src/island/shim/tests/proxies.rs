@@ -3,9 +3,9 @@
 //! no receiver is called by its slot's entry.
 
 use super::super::proxies::{proxy_argument, proxy_items, receiver_sugar, types_read};
-use super::super::{Exported, exports_module};
-use super::home;
-use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
+use super::super::{Declaring, Exported, exports_module};
+use super::{DECLARED, home};
+use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend};
 use crate::island::classification::homes::Safety;
 use crate::island::classification::proxies::{
     Answered, Arguments, Handed, Implemented, Place, Proxies, ProxyImpl, ProxyInput, ProxyMethod,
@@ -141,12 +141,17 @@ fn each_proxy_and_its_impls_are_generic_over_the_functions_lifetimes() {
 fn the_export_hands_the_function_a_proxy_with_its_lifetimes_inferred() {
     let proxies = iterated();
     assert_eq!(
-        proxy_argument(&proxies, 0, Access::Moved, "held0"),
+        proxy_argument(&proxies, (0, Access::Moved, HeldFor::Call), "held0"),
         "__RydshiftProxy0(crate::__rydshift_wire::proxy::Held::owned(held0), crate::__rydshift_extern_core::marker::PhantomData)"
     );
     assert_eq!(
-        proxy_argument(&proxies, 1, Access::Shared, "held1"),
+        proxy_argument(&proxies, (1, Access::Shared, HeldFor::Call), "held1"),
         "&__RydshiftProxy1(crate::__rydshift_wire::proxy::Held::lent(held1), crate::__rydshift_extern_core::marker::PhantomData)"
+    );
+    // One what the call gives borrows is kept with its entry until the last such value is dropped.
+    assert_eq!(
+        proxy_argument(&proxies, (1, Access::Shared, HeldFor::Values), "held1"),
+        "unsafe { crate::__rydshift_wire::kept::keep_shared(__RydshiftProxy1(crate::__rydshift_wire::proxy::Held::kept(held1), crate::__rydshift_extern_core::marker::PhantomData)) }"
     );
     assert!(
         types_read(&proxies).starts_with("let types: [u64; 2] = "),
@@ -160,7 +165,7 @@ fn the_export_hands_the_function_a_proxy_with_its_lifetimes_inferred() {
         mentions: Vec::new(),
     };
     assert_eq!(
-        proxy_argument(&plain, 0, Access::Mutable, "held0"),
+        proxy_argument(&plain, (0, Access::Mutable, HeldFor::Call), "held0"),
         "crate::__rydshift_wire::places::Place::of(__RydshiftProxy0(crate::__rydshift_wire::proxy::Held::owned(held0))).lend()"
     );
     assert!(
@@ -176,6 +181,7 @@ fn the_proxies_module_is_named_by_the_function_as_the_export_need_be_no_identifi
         params: vec![Lend::Proxy {
             slot: 0,
             access: Access::Moved,
+            held: HeldFor::Call,
         }],
         output: Given::ENCODED,
     };
@@ -188,7 +194,7 @@ fn the_proxies_module_is_named_by_the_function_as_the_export_need_be_no_identifi
             home: &home("super::walk", Safety::Safe),
             proxies: &proxies,
         }],
-        &[],
+        &[], &Declaring::named(),
     );
     assert!(
         written.contains("pub(crate) mod __rydshift_proxies_island_4 { ")

@@ -375,7 +375,10 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                 values.functions.values().any(|(family, value_function)| {
                     family == owner
                         && value_function.node == at
-                        && value_function.receiver == ValueReceiver::Typed
+                        && matches!(
+                            value_function.receiver,
+                            ValueReceiver::Typed | ValueReceiver::Passed
+                        )
                 })
             });
             text.push_str(&format!(

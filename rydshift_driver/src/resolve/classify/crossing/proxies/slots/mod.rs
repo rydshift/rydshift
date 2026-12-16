@@ -25,6 +25,7 @@ use others::{of_another, other_bound};
 mod fixed;
 mod folders;
 mod others;
+mod shared;
 mod writing;
 
 /// What a slot is, whatever regions it is written with.

@@ -2,12 +2,14 @@
 
 use rustc_abi::ExternAbi;
 use rustc_attr_ir::LangItem;
-use rustc_hir::def_id::LocalDefId;
+use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeVisitableExt};
 use rustc_span::{Symbol, sym};
 use rydshift_ir::std_item::StdTrait;
 
+use super::super::super::std_type_of;
 use crate::resolve::Resolver;
+use crate::resolve::paths::in_standard_library;
 use crate::resolve::selection::std_trait_def;
 
 /// Which side makes a value of another's.
@@ -47,6 +49,9 @@ pub(super) enum Container {
     Boxed,
     Vector,
     Array,
+    /// A struct or an enum of a crate's own, whose fields cross as a tuple of them: an enum's as
+    /// a `Result` of its first variant's or of the rest.
+    Record(DefId),
 }
 
 /// How a value crosses.
@@ -100,16 +105,52 @@ fn is_future_object(tcx: TyCtxt<'_>, object: Ty<'_>) -> bool {
 }
 
 /// Whether `ty` names a type only an adapter carries across, which no other value holding it
-/// does.
-fn holds_adapted(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
+/// does, itself or in a field of a record of a crate's own.
+fn holds_adapted<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
+    holds_adapted_within(tcx, ty, &mut Vec::new())
+}
+
+fn holds_adapted_within<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, seen: &mut Vec<DefId>) -> bool {
     ty.walk()
         .filter_map(|part| part.as_type())
         .any(|part| match part.kind() {
             ty::Dynamic(..) => !is_error(tcx, part),
             ty::FnPtr(..) => true,
             ty::Alias(_, alias) => matches!(alias.kind, ty::AliasTyKind::Opaque { .. }),
+            ty::Adt(adt, _) if !seen.contains(&adt.did()) => {
+                seen.push(adt.did());
+                record_fields(tcx, part).is_some_and(|variants| {
+                    variants
+                        .into_iter()
+                        .flatten()
+                        .any(|field| holds_adapted_within(tcx, field, seen))
+                })
+            }
             _ => false,
         })
+}
+
+/// The types of the fields of each variant of `ty`, where it is a struct or an enum of a crate
+/// other than the standard library's.
+pub(super) fn record_fields<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> Option<Vec<Vec<Ty<'tcx>>>> {
+    let ty::Adt(adt, arguments) = ty.kind() else {
+        return None;
+    };
+    if adt.is_union() || in_standard_library(tcx, adt.did().krate) {
+        return None;
+    }
+    Some(
+        adt.variants()
+            .iter()
+            .map(|variant| {
+                variant
+                    .fields
+                    .iter()
+                    .map(|field| field.ty(tcx, arguments).skip_normalization())
+                    .collect()
+            })
+            .collect(),
+    )
 }
 
 /// What the bounds of `ty`, a type parameter of `def` or an `impl Trait`, say it is: a future and
@@ -183,6 +224,18 @@ pub(super) fn form<'tcx>(
     way: Way,
     clauses: &[ty::Clause<'tcx>],
 ) -> Option<Form<'tcx>> {
+    form_within(tcx, ty, way, clauses, &mut Vec::new())
+}
+
+/// The same, within the records `within` whose fields are crossed already: one that holds
+/// itself has no conversion of a finite size.
+fn form_within<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    ty: Ty<'tcx>,
+    way: Way,
+    clauses: &[ty::Clause<'tcx>],
+    within: &mut Vec<DefId>,
+) -> Option<Form<'tcx>> {
     match ty.kind() {
         ty::Ref(_, object, mutability) if is_object(tcx, *object) && !is_error(tcx, *object) => {
             return (!is_future_object(tcx, *object)).then_some(Form::Object {
@@ -216,12 +269,19 @@ pub(super) fn form<'tcx>(
             };
         }
         ty::Tuple(fields) if holds_adapted(tcx, ty) => {
-            return each(tcx, Container::Tuple, fields.iter().collect(), way, clauses);
+            return each(
+                tcx,
+                Container::Tuple,
+                fields.iter().collect(),
+                way,
+                clauses,
+                within,
+            );
         }
         ty::Array(element, length)
             if holds_adapted(tcx, ty) && length.try_to_target_usize(tcx).is_some() =>
         {
-            return each(tcx, Container::Array, vec![*element], way, clauses);
+            return each(tcx, Container::Array, vec![*element], way, clauses, within);
         }
         ty::Adt(adt, arguments) if holds_adapted(tcx, ty) => {
             let first = arguments.types().next()?;
@@ -260,6 +320,21 @@ pub(super) fn form<'tcx>(
                 Container::ControlFlow
             } else if item(sym::Vec) {
                 Container::Vector
+            } else if let Some(fields) = record_fields(tcx, ty) {
+                if within.contains(&adt.did()) {
+                    return None;
+                }
+                within.push(adt.did());
+                let form = each(
+                    tcx,
+                    Container::Record(adt.did()),
+                    fields.into_iter().flatten().collect(),
+                    way,
+                    clauses,
+                    within,
+                );
+                within.pop();
+                return form;
             } else {
                 return None;
             };
@@ -269,9 +344,10 @@ pub(super) fn form<'tcx>(
                 | Container::Tuple
                 | Container::Boxed
                 | Container::Vector
-                | Container::Array => vec![first],
+                | Container::Array
+                | Container::Record(_) => vec![first],
             };
-            return each(tcx, container, parts, way, clauses);
+            return each(tcx, container, parts, way, clauses, within);
         }
         _ => {}
     }
@@ -285,9 +361,10 @@ fn each<'tcx>(
     parts: Vec<Ty<'tcx>>,
     way: Way,
     clauses: &[ty::Clause<'tcx>],
+    within: &mut Vec<DefId>,
 ) -> Option<Form<'tcx>> {
     for part in &parts {
-        form(tcx, *part, way, clauses)?;
+        form_within(tcx, *part, way, clauses, within)?;
     }
     Some(Form::Each(container, parts))
 }

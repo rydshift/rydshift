@@ -189,7 +189,10 @@ pub(super) fn function_items<'tcx>(
     let broke = format!("{}::host_broke(&failure)", support_path());
     let table_type = writer.table_type(place);
     // The receiver, read from the table, and each other argument as the island's.
-    let has_entry = value_function.receiver != ValueReceiver::Typed;
+    let has_entry = matches!(
+        value_function.receiver,
+        ValueReceiver::Shared | ValueReceiver::Mutable | ValueReceiver::Moved
+    );
     let held = writer.relative(
         place,
         writer
@@ -251,7 +254,7 @@ pub(super) fn function_items<'tcx>(
         )
     };
     match value_function.receiver {
-        ValueReceiver::Typed => {}
+        ValueReceiver::Typed | ValueReceiver::Passed => {}
         ValueReceiver::Shared => body.push_str(&read("value")),
         ValueReceiver::Mutable => body.push_str(&read("value_mut")),
         ValueReceiver::Moved => body.push_str(&format!(

@@ -50,6 +50,22 @@ pub const ADAPTED_PREFIX: &str = "__rydshift_adapted_";
 pub const ORIGINAL: &str = "__rydshift_original";
 pub const ORIGINAL_ASYNC: &str = "__rydshift_original_async";
 
+/// What the names of the two functions a `const fn` that crosses by an adapter selects between
+/// start with, before its own: the body it has in the crate, which const code runs, and the call
+/// of the island function, which the program does.
+pub const CONST_ARM: &str = "__rydshift_const_";
+pub const RUNTIME_ARM: &str = "__rydshift_runtime_";
+
+/// What the name of the function the program calls in place of an adapted function's body starts
+/// with, before the number of the function, where a macro writes the body.
+pub const RUNTIME_OF: &str = "__rydshift_runtime_of_";
+
+/// The features a crate with such a `const fn` is analysed with, to select between them.
+pub const SELECTING_FEATURES: [&str; 2] = ["const_eval_select", "core_intrinsics"];
+
+/// Those of the features above that are the compiler's own, which rustc warns of.
+pub const INTERNAL_FEATURES: [&str; 1] = ["core_intrinsics"];
+
 /// What the name of each function of that module that makes a function pointer of a closure,
 /// whatever it holds, starts with, before the key of the pointer's type.
 pub const FUNCTION_POINTER: &str = "__rydshift_function_pointer";

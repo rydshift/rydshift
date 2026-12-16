@@ -16,13 +16,20 @@ pub enum CannotCross {
     /// It takes or gives a value that crosses by an adapter, which the crate is analysed again
     /// with.
     Adapts,
-    /// It crosses by an adapter, and const code, which no island runs, may call it.
+    /// It crosses by an adapter, and const code, which no island runs, may call it, where no
+    /// function can be written beside it or its two bodies would give two types.
     AdaptedConst,
     /// It crosses by an adapter, and its body is written by a macro, so nothing can be written in
     /// its place.
     AdaptedBody,
     /// A future it takes answers a value that crosses by an adapter itself.
     FutureAdapts {
+        ty: String,
+    },
+    /// A struct or an enum it takes or gives holds what crosses by an adapter, and its module
+    /// cannot take the value apart or make one: a field is private to another module, or another
+    /// crate may add to it.
+    RecordUnreached {
         ty: String,
     },
     /// It is declared in something that is not a module, where no export could name it. A
@@ -245,6 +252,7 @@ impl CannotCross {
             | CannotCross::AdaptedConst
             | CannotCross::AdaptedBody
             | CannotCross::FutureAdapts { .. }
+            | CannotCross::RecordUnreached { .. }
             | CannotCross::OutsideModule
             | CannotCross::ModuleFromMacro
             | CannotCross::ModuleWithoutFile
@@ -270,7 +278,7 @@ impl fmt::Display for CannotCross {
             CannotCross::Async => formatter.write_str("it is `async`"),
             CannotCross::Adapts => formatter.write_str("it crosses by an adapter"),
             CannotCross::AdaptedConst => formatter.write_str(
-                "it is a `const fn` that takes or gives a trait object, a future or a function pointer",
+                "it is a `const fn` of a trait's impl, or one that gives an `impl Trait`, and takes or gives a trait object, a future or a function pointer",
             ),
             CannotCross::AdaptedBody => formatter.write_str(
                 "it takes or gives a trait object, a future or a function pointer, and its body is written by a macro",
@@ -278,6 +286,10 @@ impl fmt::Display for CannotCross {
             CannotCross::FutureAdapts { ty } => write!(
                 formatter,
                 "it takes a `{ty}`, whose answer is or holds a trait object, a future or a function pointer"
+            ),
+            CannotCross::RecordUnreached { ty } => write!(
+                formatter,
+                "it takes or gives a `{ty}`, which holds a trait object, a future or a function pointer, and has fields its module cannot reach or is another crate's to add to"
             ),
             CannotCross::OutsideModule => {
                 formatter.write_str("it is not declared directly in a module")

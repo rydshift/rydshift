@@ -3,6 +3,8 @@
 /// The name the module that loads a crate's island exports it under.
 pub const ISLAND_BINDING: &str = "island";
 
+mod names;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IslandMember {
     Call,
@@ -15,6 +17,9 @@ pub enum IslandMember {
     Send,
     /// The same, for a function that is lent values to change.
     SendChanging,
+    /// Names a value lent to change whose changes go home once the values the call gives that
+    /// borrow it are gone (`IslandExport::goes_home`).
+    GoesHome,
     /// The check that an answer was read to its end.
     Finish,
     /// What a call of a generic export hands its proxies (`island/proxies.ts`).

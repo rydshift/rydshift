@@ -128,7 +128,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 // An island value is a record of the program's that holds its entry, and a value
                 // the island keeps is read as its handle.
-                Handed::Encoded
+                Handed::Encoded { .. }
+                | Handed::SharedObject
                 | Handed::IslandValue { .. }
                 | Handed::Kept { .. }
                 | Handed::Changed(_) => self

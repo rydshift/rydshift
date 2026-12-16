@@ -1,7 +1,7 @@
 //! Canonical paths for external definitions.
 
 use rustc_hir::Mutability;
-use rustc_hir::def_id::DefId;
+use rustc_hir::def_id::{CrateNum, DefId};
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 use rydshift_ir::std_item::StdType;
 

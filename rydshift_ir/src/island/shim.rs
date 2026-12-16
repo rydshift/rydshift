@@ -210,6 +210,13 @@ fn bytes_export(
             Lend::Owned | Lend::Taken(_) | Lend::Lent { .. } => ("", String::new()),
         };
         let read = match lend {
+            // The number the program writes first names what goes home once it is freed.
+            Lend::Lent {
+                changed: true,
+                held: HeldFor::Values,
+            } => format!(
+                "unsafe {{ {wire}::kept::keep_going_home({wire}::Decode::decode(&mut input)?, {wire}::lend::Held::answered()) }}"
+            ),
             Lend::Lent { held, .. } => match held {
                 HeldFor::Call => format!("{wire}::lend::Held::new()"),
                 HeldFor::Answer => format!("{wire}::lend::Held::answered()"),
@@ -267,11 +274,18 @@ fn bytes_export(
             Lend::Elements(Borrowed::Shared) => handed("borrow_elements"),
             Lend::Elements(Borrowed::Mutable) => handed("borrow_elements_mut"),
             Lend::Formatter => format!("&mut formatter{index}"),
-            Lend::Proxy { slot, access } => {
-                proxies::proxy_argument(exported.proxies, *slot, *access, &format!("held{index}"))
-            }
+            Lend::Proxy { slot, access, held } => proxies::proxy_argument(
+                exported.proxies,
+                (*slot, *access, *held),
+                &format!("held{index}"),
+            ),
         });
         match lend {
+            // What the call's values borrow goes home once they are gone (`keep_going_home`).
+            Lend::Lent {
+                changed: true,
+                held: HeldFor::Values,
+            } => {}
             Lend::Lent { changed: true, .. } => {
                 changed.push_str(&format!("held{index}.give_back(output)?; "));
             }
@@ -387,6 +401,7 @@ mod records;
 mod relays;
 mod released;
 pub mod rooted;
+pub mod trampolines;
 mod taking;
 pub mod values;
 mod wide;

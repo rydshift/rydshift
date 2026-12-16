@@ -152,8 +152,9 @@ pub enum Handed {
     /// A value of the proxy of the slot at this place, or a reference to one: the program is
     /// handed the value its entry holds, and takes it where it is moved.
     Proxy { slot: usize, access: Access },
-    /// Bytes the island writes through the value's codec, which the program reads.
-    Encoded,
+    /// Bytes the island writes through the value's codec, which the program reads: one moved is
+    /// given up, so what it shares is counted once.
+    Encoded { access: Access },
     /// A value that holds values of slots, moved: the island gives it, each slot's value given
     /// up to the program, which reads it with each of those moved into its code.
     Given,
@@ -174,6 +175,10 @@ pub enum Handed {
     /// A mutable reference to what crosses as bytes, moved to the program for the call and read
     /// back as the call ends.
     Changed(Place),
+    /// The `Rc<Self>` or `Arc<Self>` receiver of the proxy of a trait object both sides share
+    /// allocations of: the island gives it up as the pointer to the object, which the program
+    /// reads as any argument of its type, the allocation it holds its own object in.
+    SharedObject,
 }
 
 impl Handed {
@@ -185,7 +190,8 @@ impl Handed {
             Handed::Changed(_) => true,
             Handed::Formatter
             | Handed::Proxy { .. }
-            | Handed::Encoded
+            | Handed::Encoded { .. }
+            | Handed::SharedObject
             | Handed::Given
             | Handed::Lent => false,
         }

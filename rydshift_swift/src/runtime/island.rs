@@ -47,6 +47,9 @@ pub(crate) enum IslandMember {
     Send,
     /// `Island.sendChanging`: one that writes back what it lent to be changed.
     SendChanging,
+    /// Names a value lent to change whose changes go home once the values the call gives that
+    /// borrow it are gone (`IslandExport::goes_home`).
+    GoesHome,
     /// `IslandWriter.changes`: what the parameter just written lends to change inside it.
     Changes,
     /// The end of the process, where an island breaks what it promises.
@@ -120,6 +123,7 @@ impl IslandMember {
             IslandMember::Begin => "begin",
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
+            IslandMember::GoesHome => "goesHome",
             IslandMember::Changes => "changes",
             IslandMember::Broken => "broken",
             IslandMember::ReadChanges => "read",

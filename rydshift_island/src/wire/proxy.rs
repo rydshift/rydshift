@@ -19,6 +19,9 @@ pub struct Held {
     /// Whether the island owns the value: it is let go of once, or given back. A proxy is
     /// `Send` and `Sync`, as a bound may ask of it.
     owned: AtomicBool,
+    /// Whether the host keeps the entry of a value the island borrows past the call that lent
+    /// it, for what that call gave: the entry is let go of once, as the value is not.
+    retained: AtomicBool,
 }
 
 impl Held {
@@ -27,6 +30,7 @@ impl Held {
         Held {
             entry,
             owned: AtomicBool::new(true),
+            retained: AtomicBool::new(false),
         }
     }
 
@@ -35,6 +39,19 @@ impl Held {
         Held {
             entry,
             owned: AtomicBool::new(false),
+            retained: AtomicBool::new(false),
+        }
+    }
+
+    /// The value at `entry`, which the island borrows past the call that lent it, for a value
+    /// the call gives that may borrow it: the host keeps the entry until this lets go of it.
+    pub fn kept(entry: u64) -> Self {
+        // SAFETY: the host reads the entry alone.
+        unsafe { host_retain(entry) };
+        Held {
+            entry,
+            owned: AtomicBool::new(false),
+            retained: AtomicBool::new(true),
         }
     }
 
@@ -53,7 +70,10 @@ impl Held {
     /// Lets go of the value where the island owns it, which the program drops: that its drop
     /// panicked, where it did.
     pub fn release(&self) -> Result<(), Called> {
-        if !self.owned.swap(false, Ordering::Relaxed) {
+        // The entry of a value the island borrows is let go of with no drop of the value.
+        if !self.owned.swap(false, Ordering::Relaxed)
+            && !self.retained.swap(false, Ordering::Relaxed)
+        {
             return Ok(());
         }
         let mut panicked = 0_u64;
@@ -85,6 +105,7 @@ impl Held {
         Held {
             entry: self.entry,
             owned: AtomicBool::new(self.owned.swap(false, Ordering::Relaxed)),
+            retained: AtomicBool::new(self.retained.swap(false, Ordering::Relaxed)),
         }
     }
 
@@ -169,6 +190,8 @@ pub trait Proxy: Sized + super::Encode + super::Decode + super::Give + super::Fo
     /// The island's hold of the value, which this no longer has where it owned it.
     fn moved(&self) -> Held;
     fn of(held: Held) -> Self;
+    /// The entry of the implementations of the slot this is a proxy of, in the call that runs.
+    fn types() -> u64;
     /// Called before what changes the value: one whose copies share an entry takes its own.
     fn renew(&mut self) {}
 }

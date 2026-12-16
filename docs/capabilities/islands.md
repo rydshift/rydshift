@@ -15,6 +15,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_capacities` | held | held | not held | not held |
 | `fixtures_islands::island_cells` | held | held | not held | not held |
 | `fixtures_islands::island_closures` | held | held | not held | not held |
+| `fixtures_islands::island_counted_receivers` | held | held | not held | not held |
 | `fixtures_islands::island_dependency` | held | held | not held | not held |
 | `fixtures_islands::island_dependency_handles` | held | held | not held | not held |
 | `fixtures_islands::island_destructors` | held | held | not held | not held |
@@ -29,6 +30,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_generic_handles` | held | held | not held | not held |
 | `fixtures_islands::island_generics` | held | held | not held | not held |
 | `fixtures_islands::island_given_handles` | held | held | not held | not held |
+| `fixtures_islands::island_going_home` | held | held | not held | not held |
 | `fixtures_islands::island_handles` | held | held | not held | not held |
 | `fixtures_islands::island_hashed` | held | held | not held | not held |
 | `fixtures_islands::island_held_handles` | held | held | not held | not held |

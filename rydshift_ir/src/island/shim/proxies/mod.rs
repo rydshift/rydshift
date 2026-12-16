@@ -5,7 +5,7 @@
 //! function's lifetimes, which the export instantiates it at, and a proxy of an island value
 //! method's function over the island value's slot types too (`mentions`).
 
-use super::super::classification::crossing::Access;
+use super::super::classification::crossing::{Access, HeldFor};
 use super::super::classification::homes::Safety;
 use super::super::classification::proxies::{
     Implemented, IslandValueParameter, Proxies, ProxyImpl,
@@ -157,7 +157,7 @@ pub(super) fn proxy_items(proxies: &Proxies) -> String {
             None => "<'__rydshift_held>".to_owned(),
         };
         items.push_str(&format!(
-            "impl{generics} {wire}::Encode for {proxy} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.entry(), output) }} }} impl{generics} {wire}::Give for {proxy} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.given_entry(), output) }} }} impl{generics} {wire}::Decode for {proxy} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok({decoded}) }} }} impl{held_generics} {wire}::lend::Lent<'__rydshift_held> for {proxy} {{ fn lend(input: &mut {wire}::Input<'_>, _held: &'__rydshift_held {wire}::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ <Self as {wire}::Decode>::decode(input) }} }} impl{generics} {wire}::Forget for {proxy} {{ fn forget(self) {{ self.0.given_entry(); }} }} impl{generics} {wire}::proxy::Proxy for {proxy} {{ fn entry(&self) -> u64 {{ self.0.entry() }} fn given_entry(&self) -> u64 {{ self.0.given_entry() }} fn moved(&self) -> {wire}::proxy::Held {{ {moved} }} fn of(held: {wire}::proxy::Held) -> Self {{ {of} }} {renewed}}} "
+            "impl{generics} {wire}::Encode for {proxy} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.entry(), output) }} }} impl{generics} {wire}::Give for {proxy} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.given_entry(), output) }} }} impl{generics} {wire}::Decode for {proxy} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok({decoded}) }} }} impl{held_generics} {wire}::lend::Lent<'__rydshift_held> for {proxy} {{ fn lend(input: &mut {wire}::Input<'_>, _held: &'__rydshift_held {wire}::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ <Self as {wire}::Decode>::decode(input) }} }} impl{generics} {wire}::Forget for {proxy} {{ fn forget(self) {{ self.0.given_entry(); }} }} impl{generics} {wire}::proxy::Proxy for {proxy} {{ fn entry(&self) -> u64 {{ self.0.entry() }} fn given_entry(&self) -> u64 {{ self.0.given_entry() }} fn moved(&self) -> {wire}::proxy::Held {{ {moved} }} fn of(held: {wire}::proxy::Held) -> Self {{ {of} }} fn types() -> u64 {{ {TYPES}.get()[{index}] }} {renewed}}} "
         ));
         for implementation in &slot.implementations {
             items.push_str(&proxy_impl(proxies, index, implementation));
@@ -183,12 +183,21 @@ pub(super) fn types_read(proxies: &Proxies) -> String {
 /// holding its entry, of the slot at `slot`.
 pub(super) fn proxy_argument(
     proxies: &Proxies,
-    slot: usize,
-    access: Access,
+    (slot, access, held): (usize, Access, HeldFor),
     entry: &str,
 ) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     match access {
+        // What the call gives borrows the proxy, which is kept with its entry for as long.
+        Access::Shared if held == HeldFor::Values => format!(
+            "unsafe {{ {wire}::kept::keep_shared({}) }}",
+            made(
+                proxies,
+                slot,
+                &format!("{wire}::proxy::Held::kept({entry})"),
+                Within::Call
+            )
+        ),
         Access::Moved | Access::Copied => made(
             proxies,
             slot,

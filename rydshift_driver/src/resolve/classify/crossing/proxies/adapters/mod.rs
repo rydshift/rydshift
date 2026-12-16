@@ -18,7 +18,7 @@ use rydshift_ir::island::classification::homes::Place;
 use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::manifest::Injection;
 use rydshift_ir::island::shim::values::{
-    ADAPTED_PREFIX, FUNCTION_POINTER, ORIGINAL, ORIGINAL_ASYNC,
+    ADAPTED_PREFIX, CONST_ARM, FUNCTION_POINTER, ORIGINAL, ORIGINAL_ASYNC,
 };
 use rydshift_ir::symbol::SymbolId;
 
@@ -29,12 +29,14 @@ use convert::Unwritten;
 use halves::Halves;
 pub(in crate::resolve::classify) use shapes::adapts;
 
+mod constant;
 mod convert;
 mod delegating;
 mod edits;
-mod functions;
+pub(in crate::resolve) mod functions;
 mod halves;
 mod polls;
+mod runtime;
 mod shapes;
 mod signature;
 
@@ -95,6 +97,13 @@ pub(in crate::resolve) fn makes_function_pointer(tcx: TyCtxt<'_>, def: DefId) ->
     is_helper(tcx, def, |name| name.starts_with(FUNCTION_POINTER))
 }
 
+/// Whether `def` is `const_eval_select`, which a `const fn` that crosses by an adapter selects
+/// between its body and the island function's call with.
+pub(in crate::resolve) fn is_const_eval_select(tcx: TyCtxt<'_>, def: DefId) -> bool {
+    tcx.intrinsic(def)
+        .is_some_and(|intrinsic| intrinsic.name == rustc_span::sym::const_eval_select)
+}
+
 /// Whether `def` takes the body an adapted function has in the crate.
 pub(in crate::resolve) fn takes_original(tcx: TyCtxt<'_>, def: DefId) -> bool {
     is_helper(tcx, def, |name| name == ORIGINAL || name == ORIGINAL_ASYNC)
@@ -118,16 +127,70 @@ fn is_original(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
     matches!(path.res, Res::Def(_, taking) if takes_original(tcx, taking))
 }
 
+/// The `const fn` whose body in the crate `def` is, where it is one: a function beside it named
+/// for it.
+fn const_original(tcx: TyCtxt<'_>, def: LocalDefId) -> Option<LocalDefId> {
+    if !matches!(tcx.def_kind(def), DefKind::Fn | DefKind::AssocFn) {
+        return None;
+    }
+    let name = tcx.item_name(def.to_def_id());
+    let adapted = name.as_str().strip_prefix(CONST_ARM)?;
+    let parent = tcx.local_parent(def);
+    let beside: Vec<LocalDefId> = match tcx.def_kind(parent) {
+        DefKind::Impl { .. } => tcx
+            .associated_item_def_ids(parent)
+            .iter()
+            .filter_map(|item| item.as_local())
+            .collect(),
+        _ => tcx
+            .hir_module_items(tcx.parent_module_from_def_id(def))
+            .definitions()
+            .collect(),
+    };
+    beside.into_iter().find(|item| {
+        *item != def
+            && matches!(tcx.def_kind(*item), DefKind::Fn | DefKind::AssocFn)
+            && tcx.is_const_fn(item.to_def_id())
+            && tcx.item_name(item.to_def_id()).as_str() == adapted
+    })
+}
+
 impl Resolver<'_> {
     /// The island function that stands for the body an adapted function has in the crate, where
-    /// the closure `def` is one.
+    /// `def` is one: the closure it is kept in, or the function a `const fn`'s is.
     pub(in crate::resolve) fn original_of(&self, def: LocalDefId) -> Option<SymbolId> {
         let tcx = self.tcx;
-        if self.island_values.borrow().adapting.analysed.is_empty() || !is_original(tcx, def) {
+        if self.island_values.borrow().adapting.analysed.is_empty() {
+            return None;
+        }
+        if let Some(function) = const_original(tcx, def) {
+            return self.half_of(function);
+        }
+        if self.runtime_of(def).is_some() {
+            return self.half_of(def);
+        }
+        if !is_original(tcx, def) {
             return None;
         }
         let function = tcx.typeck_root_def_id(def.to_def_id()).as_local()?;
         self.half_of(function)
+    }
+
+    /// The function the program calls in place of the body of `function`, which a macro writes,
+    /// where the crate is analysed with its adapter.
+    pub(in crate::resolve) fn runtime_of(&self, function: LocalDefId) -> Option<DefId> {
+        let tcx = self.tcx;
+        if !matches!(tcx.def_kind(function), DefKind::Fn | DefKind::AssocFn)
+            || self.island_values.borrow().adapting.analysed.is_empty()
+        {
+            return None;
+        }
+        let name = runtime::runtime_name(number(tcx, function));
+        tcx.hir_crate_items(())
+            .free_items()
+            .map(|item| item.owner_id.def_id.to_def_id())
+            .filter(|item| tcx.def_kind(*item) == DefKind::Fn)
+            .find(|item| tcx.item_name(*item).as_str() == name)
     }
 
     /// The island function the adapter of `function` calls, where the crate is analysed with one.

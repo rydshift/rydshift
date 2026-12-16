@@ -222,6 +222,8 @@ pub(super) fn choose<'classification>(
                         entry: Entry {
                             name: island_export(session, *root),
                             convention: candidate.crossing.convention(),
+                            order: candidate.order.clone(),
+                            goes_home: candidate.crossing.goes_home(),
                             params: candidate.names.clone(),
                         },
                         forwarded: forwarded(candidate),
@@ -234,6 +236,8 @@ pub(super) fn choose<'classification>(
                                 entry: Entry {
                                     name: instance_export(session, *root, *place),
                                     convention: candidate.crossing.convention(),
+                                    order: candidate.order.clone(),
+                                    goes_home: candidate.crossing.goes_home(),
                                     params: candidate.names.clone(),
                                 },
                                 forwarded: (!candidate.proxies.is_empty())

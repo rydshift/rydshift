@@ -262,7 +262,53 @@ impl<'held, Value: Lent<'held> + Forget> Lent<'held> for &'held Value {
 
 impl<'held, Value: Lent<'held> + Give + Forget> Lent<'held> for &'held mut Value {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        // One a cell holds is the place it refers to, kept for as long as the cell holds it.
+        if cells::referred::in_cell() {
+            let (number, waits) = cells::referred::numbered(input)?;
+            if waits {
+                return Value::lend(input, held).map(|value| held.hold_home(number, value));
+            }
+            return cells::referred::read_numbered(
+                number,
+                waits,
+                input,
+                |input| Value::lend(input, held),
+                None,
+            );
+        }
         Value::lend_changed(input, held)
+    }
+}
+
+/// A value of a place of the program's a moved cell refers to, which goes home among the news
+/// under `number` as the holder lets go of it: the call is over, and the borrow with it.
+struct Homed<Value: Give + Forget> {
+    number: u64,
+    value: Value,
+}
+
+impl<Value: Give + Forget> Forget for Homed<Value> {
+    fn forget(self) {
+        let Homed { number, value } = self;
+        cells::went_home(number, |output| value.give(output));
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.value.walk(walker);
+    }
+}
+
+impl Held {
+    /// Holds `value`, of the place `number` of a moved cell, until it goes home.
+    fn hold_home<'held, Value: Give + Forget + 'held>(
+        &'held self,
+        number: u64,
+        value: Value,
+    ) -> &'held mut Value {
+        let at = self.place(Homed { number, value }, None);
+        // SAFETY: the box lives until the holder drops, which the reference does not outlive,
+        // and the reference is the one way to it.
+        unsafe { &mut (*at).value }
     }
 }
 
@@ -296,6 +342,16 @@ impl<'held> Lent<'held> for &'held str {
 
 impl<'held> Lent<'held> for &'held mut str {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        if cells::referred::in_cell() {
+            let (number, waits) = cells::referred::numbered(input)?;
+            if waits {
+                super::allocations::skip_placement(input)?;
+                let text = held.hold_home(number, LentString::read(input)?);
+                return Ok(text.0.as_mut_str());
+            }
+            return cells::referred::read_text_numbered(number, waits, input, None);
+        }
+        super::allocations::skip_placement(input)?;
         LentString::read(input).map(|text| held.hold_changed(text).into_mut().0.as_mut_str())
     }
 }
@@ -334,6 +390,20 @@ impl<'held, Element: Lent<'held> + Forget> Lent<'held> for &'held [Element] {
 
 impl<'held, Element: Lent<'held> + Give + Forget> Lent<'held> for &'held mut [Element] {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        if cells::referred::in_cell() {
+            let (number, waits) = cells::referred::numbered(input)?;
+            if waits {
+                let elements = held.hold_home(number, LentVec::read(input, held)?);
+                return Ok(elements.0.as_mut_slice());
+            }
+            return cells::referred::read_slice_numbered(
+                number,
+                waits,
+                input,
+                |input| Element::lend(input, held),
+                None,
+            );
+        }
         Element::lend_elements_changed(input, held)
     }
 }

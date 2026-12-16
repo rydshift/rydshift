@@ -157,7 +157,22 @@ pub(super) fn proxy_method(
                 }
                 held(handed, &format!("&*{name}"), "entry")
             }
-            Handed::Encoded | Handed::Lent => {
+            Handed::SharedObject => {
+                written.push_str(&format!(
+                    "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::Give::give({wire}::objects::Shared::shared({name}), &mut input) {{ {broke} }} "
+                ));
+                continue;
+            }
+            // What is moved is given up, as the value the program reads is its own.
+            Handed::Encoded {
+                access: Access::Moved,
+            } => {
+                written.push_str(&format!(
+                    "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::Give::give({name}, &mut input) {{ {broke} }} "
+                ));
+                continue;
+            }
+            Handed::Encoded { .. } | Handed::Lent => {
                 written.push_str(&format!(
                     "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::Encode::encode(&{name}, &mut input) {{ {broke} }} "
                 ));

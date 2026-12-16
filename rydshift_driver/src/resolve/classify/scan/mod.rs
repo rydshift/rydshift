@@ -15,6 +15,7 @@ pub(super) use super::type_needs::type_needs;
 pub(in crate::resolve) use super::type_needs::{has_needs, static_mut_place};
 use super::type_needs::{pointer_cast_need, pointer_function_need};
 use crate::resolve::Resolver;
+use crate::resolve::classify::crossing::proxies::adapters::is_const_eval_select;
 use crate::resolve::caches::cached_std_function_need;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
@@ -247,6 +248,18 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             if def_id.is_local() {
                 self.scanned.named.push(def_id);
             }
+            return;
+        }
+        // What const code runs of a `const_eval_select` is nothing the program does.
+        if let ExprKind::Call { fun, args, .. } = &expr.kind
+            && let TyKind::FnDef(selecting, _) = self.thir[*fun].ty.kind()
+            && is_const_eval_select(self.tcx, *selecting)
+            && let [arguments, _, runtime] = &**args
+        {
+            type_needs(self.tcx, expr.ty, expr.span, &mut self.scanned.sites);
+            self.mention(expr.ty);
+            self.visit_expr(&self.thir[*arguments]);
+            self.visit_expr(&self.thir[*runtime]);
             return;
         }
         type_needs(self.tcx, expr.ty, expr.span, &mut self.scanned.sites);

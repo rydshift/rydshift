@@ -1,5 +1,6 @@
 //! A binding whose values cross as bytes, each written and read by the codec of its type.
 
+use rydshift_ir::island::home::IslandExport;
 use rydshift_ir::item::Lending;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -18,10 +19,11 @@ impl SwiftCodegen<'_> {
     /// A call whose values cross as bytes: each argument is written with the codec of its type,
     /// and the answer read with the codec of the function's. What a parameter that is a mutable
     /// reference borrows is written like any other value, and read back into the place it was
-    /// borrowed from however the call ends, before the answer is read.
+    /// borrowed from however the call ends, before the answer is read, or, where the values the
+    /// call gives borrow it, among the news of the island's cells once the last of them is gone.
     pub(super) fn bytes_call(
         &self,
-        (export, output): (&str, &Type),
+        (export, output): (&IslandExport, &Type),
         arguments: &[(&Type, String, Lending)],
         names: &mut impl FreshNames,
         place: SpanId,
@@ -44,8 +46,26 @@ impl SwiftCodegen<'_> {
                 place,
                 proxies,
             };
-            let lent = self.lent(ty, name, *lending, names, &call)?;
-            written.push(encoded(lent.codec, lent.value, &writer));
+            let mut lent = self.lent(ty, name, *lending, names, &call)?;
+            // Named first, its changes read back when they go home.
+            if export.goes_home.contains(&position) && !lent.back.is_empty() {
+                let back = names.fresh("back");
+                chunk.push(Statement::Local(read_back(&back, &changed, std::mem::take(&mut lent.back))));
+                chunk.push(Statement::Expression(
+                    island_member(IslandMember::GoesHome).call(vec![
+                        self.island_entries(),
+                        inout(&writer),
+                        Expression::Name(back),
+                    ]),
+                ));
+            }
+            chunk.push(encoded(lent.codec, lent.value, &writer));
+            if placing {
+                let (kept, places) =
+                    self.kept_places(&writer, (ty, name, *lending), names, place)?;
+                chunk.extend(kept);
+                lent_places.push(Expression::Name(places));
+            }
             if !matches!(ty, Type::Reference { mutable: true, .. }) && self.lends_to_change(ty) {
                 let places = names.fresh("places");
                 written.push(Statement::Let {

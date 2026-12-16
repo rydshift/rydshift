@@ -25,6 +25,28 @@ impl Crossing {
             Crossing::Bytes { .. } => Convention::Bytes,
         }
     }
+
+    /// The positions of the parameters lent to change whose changes go home once the last value
+    /// the call gives that borrows them is dropped, in place of when the call ends.
+    pub fn goes_home(&self) -> Vec<u32> {
+        let Crossing::Bytes { params, .. } = self else {
+            return Vec::new();
+        };
+        params
+            .iter()
+            .zip(0_u32..)
+            .filter(|(lend, _)| {
+                matches!(
+                    lend,
+                    Lend::Lent {
+                        changed: true,
+                        held: HeldFor::Values
+                    }
+                )
+            })
+            .map(|(_, position)| position)
+            .collect()
+    }
 }
 
 /// How an export hands a function a value it read.
@@ -62,8 +84,14 @@ pub enum Lend {
     Formatter,
     /// The parameter is a value of the program's, of the function's slot at this place, or a
     /// reference to one: the export reads the entry the program holds it by in the call, and
-    /// hands the function a proxy of it.
-    Proxy { slot: usize, access: Access },
+    /// hands the function a proxy of it, held for as long as `held` says: one lent by shared
+    /// reference that what the call gives may borrow is kept, and its entry with it, until the
+    /// last such value is dropped.
+    Proxy {
+        slot: usize,
+        access: Access,
+        held: HeldFor,
+    },
 }
 
 /// For how long an export holds what it lends.

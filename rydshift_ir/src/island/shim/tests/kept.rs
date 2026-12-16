@@ -4,10 +4,10 @@
 use super::super::{Copied, Declaring, Released, exports_module};
 use super::{export, home};
 use crate::adt::Pointer;
-use crate::island::classification::handles::{InstanceRecord, Instances};
 use crate::island::classification::crossing::{
     Access, Borrowed, Crossing, Given, GivenPart, HeldFor, Lend, Taken, TakenPart,
 };
+use crate::island::classification::handles::{InstanceRecord, Instances};
 use crate::island::classification::homes::Safety;
 use crate::island::classification::shape::Shape;
 
@@ -123,7 +123,9 @@ fn kept_values_inside_what_a_function_takes_are_each_moved_out() {
                 Shape::Part(TakenPart::Moved(InstanceRecord::Unrecorded)),
             ])))),
             Lend::Taken(Shape::Box(moved())),
-            Lend::Taken(Shape::Option(Box::new(Shape::Part(TakenPart::Copied(InstanceRecord::Unrecorded))))),
+            Lend::Taken(Shape::Option(Box::new(Shape::Part(TakenPart::Copied(
+                InstanceRecord::Unrecorded,
+            ))))),
         ],
         output: Given::ENCODED,
     };
@@ -191,6 +193,28 @@ fn a_kept_value_that_may_store_a_parameter_keeps_what_the_call_does() {
 }
 
 #[test]
+fn what_values_given_borrow_to_change_goes_home_once_they_are_gone() {
+    let crossing = Crossing::Bytes {
+        params: vec![Lend::Lent {
+            changed: true,
+            held: HeldFor::Values,
+        }],
+        output: Given::ENCODED,
+    };
+    assert_eq!(crossing.goes_home(), [0]);
+    let written = export(
+        "__rydshift_island_9",
+        &crossing,
+        &home("super::filled", Safety::Safe),
+    );
+    assert!(
+        written.contains("let held0 = unsafe { crate::__rydshift_wire::kept::keep_going_home(crate::__rydshift_wire::Decode::decode(&mut input)?, crate::__rydshift_wire::lend::Held::answered()) }; "),
+        "{written}"
+    );
+    assert!(!written.contains("give_back"), "{written}");
+}
+
+#[test]
 fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
     assert_eq!(
         exports_module(
@@ -203,7 +227,8 @@ fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
                 copied: None,
                 pointer: Pointer::Thin,
                 instances: Instances::Alike,
-            }], &Declaring::named()
+            }],
+            &Declaring::named()
         ),
         "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"rydshift:lib:buffers:drop:2\")] pub extern \"C\" fn drop_2(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release_placed::<super::Buffer>(crate::__rydshift_wire::handle::Placed::at(crate::__rydshift_wire::handle::Address(address))) }) } }"
     );
@@ -221,7 +246,8 @@ fn a_value_that_borrows_is_dropped_with_its_lifetimes_elided() {
             copied: None,
             pointer: Pointer::Thin,
             instances: Instances::Alike,
-        }], &Declaring::named(),
+        }],
+        &Declaring::named(),
     );
     assert!(
         written.contains("release_placed::<super::Reader<'_, '_>>("),
@@ -241,7 +267,8 @@ fn a_value_only_a_pointer_knows_the_size_of_is_dropped_by_its_address_and_metada
             copied: None,
             pointer: Pointer::Wide,
             instances: Instances::Alike,
-        }], &Declaring::named(),
+        }],
+        &Declaring::named(),
     );
     assert!(
         written.contains("fn drop_5(address: usize, extent: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release_placed::<super::Spelled>(crate::__rydshift_wire::handle::Placed::of_words(address, extent)) }) }"),
@@ -264,7 +291,8 @@ fn a_value_of_a_copy_type_is_copied_into_a_box_of_its_own() {
             }),
             pointer: Pointer::Thin,
             instances: Instances::Alike,
-        }], &Declaring::named(),
+        }],
+        &Declaring::named(),
     );
     assert!(
         written.contains("#[unsafe(export_name = \"rydshift:lib:starts:copy:4\")] pub extern \"C\" fn copy_4(address: usize) -> usize { crate::__rydshift_support::guarded(|| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); unsafe { crate::__rydshift_wire::handle::give(*crate::__rydshift_wire::handle::borrow::<super::Start>(crate::__rydshift_wire::handle::Address(address))) }.0 }) }"),
@@ -287,7 +315,8 @@ fn a_value_of_a_type_whose_instances_differ_is_dropped_and_copied_as_its_record_
             }),
             pointer: Pointer::Thin,
             instances: Instances::Each,
-        }], &Declaring::named(),
+        }],
+        &Declaring::named(),
     );
     for expected in [
         "fn drop_6(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release_instanced(address, 0) }) }",
@@ -305,7 +334,8 @@ fn a_value_of_a_type_whose_instances_differ_is_dropped_and_copied_as_its_record_
             copied: None,
             pointer: Pointer::Wide,
             instances: Instances::Each,
-        }], &Declaring::named(),
+        }],
+        &Declaring::named(),
     );
     assert!(
         wide.contains("fn drop_7(address: usize, extent: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release_instanced(address, extent) }) }"),

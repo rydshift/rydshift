@@ -18,7 +18,7 @@ use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach};
 use super::manifest::IslandBuild;
 use crate::adt::{Opaque, Pointer};
 use crate::backend::{Capabilities, IslandSupport};
-use crate::island::home::Convention;
+use crate::island::home::{Convention, ReadOrder};
 use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use adapting::adapting;
@@ -111,6 +111,9 @@ pub struct InstanceEntry {
 pub struct Entry {
     pub name: String,
     pub convention: Convention,
+    pub order: ReadOrder,
+    /// What `IslandExport::goes_home` says.
+    pub goes_home: Vec<u32>,
     pub params: Vec<String>,
 }
 

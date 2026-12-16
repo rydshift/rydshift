@@ -350,6 +350,8 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
                 None => Reached::Whole(IslandExport {
                     name: entry.name.clone(),
                     convention: entry.convention,
+                    order: entry.order.clone(),
+                    goes_home: entry.goes_home.clone(),
                 }),
             },
             Through::Instances(exported) => {
@@ -401,19 +403,28 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         .unwrap_or_else(|_| signature.output());
     let output = resolver.resolve_type(output_ty, tcx.def_span(def_id));
     let mut body = BodyResolver::new(resolver, &thir, def_id.to_def_id());
-    let params = body.params(false);
+    let mut params = body.params(false);
+    // The body a macro writes of a function that crosses by an adapter is the island's: the
+    // program calls what the adapter writes beside it, with the parameters as they are handed.
+    let runtime = resolver.runtime_of(def_id);
+    if runtime.is_some() {
+        for param in &mut params {
+            param.pattern = None;
+        }
+    }
     // A host binding's body is the operation on the platform, over its parameters.
-    let value = match resolver.host_item(def_id.to_def_id()) {
-        Some(HostItem::Web(WebItem::Binding(binding))) => {
+    let value = match (runtime, resolver.host_item(def_id.to_def_id())) {
+        (Some(runtime), _) => body.runtime_body(def_id.to_def_id(), runtime, &params)?,
+        (None, Some(HostItem::Web(WebItem::Binding(binding)))) => {
             body.host_body(def_id.to_def_id(), binding, &params)
         }
-        Some(HostItem::Apple(AppleItem::Binding(binding))) => {
+        (None, Some(HostItem::Apple(AppleItem::Binding(binding)))) => {
             body.apple_body(def_id.to_def_id(), binding, &params)
         }
-        Some(HostItem::Apple(AppleItem::Adapting(adapting))) => {
+        (None, Some(HostItem::Apple(AppleItem::Adapting(adapting)))) => {
             body.adapting_body(def_id.to_def_id(), adapting, &params)
         }
-        _ => body.expr(root),
+        (None, _) => body.expr(root),
     };
     let body = Box::new(body.finish(&params, value));
     Some(Function {

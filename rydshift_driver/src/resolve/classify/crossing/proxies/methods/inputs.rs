@@ -56,6 +56,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     replaced: access == Access::Mutable && !matches!(held.kind(), ty::Dynamic(..)),
                 },
                 (None, Some(slot)) => Handed::Proxy { slot, access },
+                // The allocation of a trait object both sides share is the program's object's.
+                (None, None) if index == 0 && has_receiver && slots.shares_object(tcx, held) => {
+                    Handed::SharedObject
+                }
                 (None, None) if index == 0 && has_receiver => {
                     return Err(UnproxiedMethod::Receiver { ty: printed(ty) });
                 }
@@ -85,7 +89,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     // for the program to read for the call.
                     self.encoded(entries, forwarding.walked).map_err(refused)?;
                     match (slots.holds(tcx, *ty), access) {
-                        (false, _) => Handed::Encoded,
+                        (false, _) => Handed::Encoded { access },
                         (true, Access::Moved | Access::Copied) => Handed::Given,
                         (true, Access::Shared | Access::Mutable) => Handed::Lent,
                     }

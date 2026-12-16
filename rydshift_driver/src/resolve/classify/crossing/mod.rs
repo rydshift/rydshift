@@ -326,6 +326,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             TyKind::Ref(_, borrowed, mutability) if self.celled && !mutability.is_mut() => {
                 self.borrowed_in_cell(ty, *borrowed, walked)
             }
+            TyKind::Ref(_, borrowed, _) if self.celled => self.changed_in_cell(ty, *borrowed, walked),
             TyKind::Adt(adt, arguments) if adt.did().is_local() => {
                 self.record(ty, *adt, arguments, walked, ways)
             }

@@ -6,17 +6,22 @@ use std::collections::BTreeSet;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::print::PrintTraitRefExt;
-use rustc_middle::ty::{self, GenericArgs, GenericArgsRef, Ty, TypingEnv};
+use rustc_middle::ty::{self, GenericArgs, GenericArgsRef, Ty, TypeVisitableExt, TypingEnv};
 use rydshift_ir::island::adapters::Adapter;
 use rydshift_ir::island::classification::Candidate;
-use rydshift_ir::island::classification::crossing::{Access, Crossing, Given, GivenPart, Lend};
-use rydshift_ir::island::classification::refusals::CannotCross;
-use rydshift_ir::island::home::DirectParam;
+use rydshift_ir::island::classification::crossing::{
+    Access, Crossing, Given, GivenPart, HeldFor, Lend,
+};
+use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied};
+use rydshift_ir::island::home::{DirectParam, ReadOrder};
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::{home, instantiated_function};
 use super::kept_lent::Declared;
+use super::order::read_order;
 use super::proxies::adapters::adapts;
+use super::proxies::adapters::objects::registered_key;
+use super::proxies::printed;
 use super::proxies::slots::Slots;
 use super::proxies::values::is_values_module;
 use super::{Crosser, Walked, direct_param, is_generic, normalized, scalar};
@@ -315,5 +320,9 @@ fn proxied_lend<'tcx>(tcx: ty::TyCtxt<'tcx>, input: Ty<'tcx>, slots: &Slots<'tcx
     };
     slots
         .place(tcx, held)
-        .map(|slot| Lend::Proxy { slot, access })
+        .map(|slot| Lend::Proxy {
+            slot,
+            access,
+            held: HeldFor::Call,
+        })
 }

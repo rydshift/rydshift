@@ -1,10 +1,12 @@
 //! Calls: the callee is resolved to a function of the crate or to a std item.
 
 mod accumulation;
+mod adapted;
 mod arguments;
 mod called;
 mod caller;
 mod cells;
+mod clone_into;
 mod collection;
 mod contexts;
 mod enclosed;
@@ -24,6 +26,7 @@ mod pointers;
 mod proofs;
 mod provided;
 pub(in crate::resolve) mod proxied;
+pub(in crate::resolve) mod reference_pointers;
 pub(in crate::resolve) mod relayed;
 mod resolved;
 mod site;
@@ -85,6 +88,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
         };
         let generic_args = generic_args.skip_binder();
+        if let Some((runtime, at, fields)) = self.selected_at_runtime(*def_id, args) {
+            let site = self.thir_call_site(id, &fields, fn_span);
+            return self.call_item(&site, runtime, at, CallOperands::Thir(&fields));
+        }
         if !self.resolver.is_user(*def_id)
             && SpecialCall::parse(&std_key(self.resolver.tcx, *def_id))
                 == Some(SpecialCall::ClosureCall)
@@ -109,7 +116,41 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return self.function_pointer(id, closure);
         }
         let site = self.thir_call_site(id, args, fn_span);
-        self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
+        let made = self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args));
+        // A back end finds the framings by the span of the call it writes.
+        let mut called = None;
+        rydshift_ir::walk_ref::visit_expression(&made, &mut |expression| {
+            if matches!(expression.kind, ExpressionKind::Call { .. }) {
+                called = Some(expression.span);
+            }
+        });
+        if let Some(called) = called {
+            self.note_framings((span, called), *def_id, generic_args);
+        }
+        made
+    }
+
+    /// What a call of `const_eval_select`, `def_id` with `args`, calls as the program runs: the
+    /// function it is handed for then, with the values of the tuple it is handed.
+    fn selected_at_runtime(
+        &self,
+        def_id: DefId,
+        args: &[ExprId],
+    ) -> Option<(DefId, GenericArgsRef<'tcx>, Vec<ExprId>)> {
+        let tcx = self.resolver.tcx;
+        if !is_const_eval_select(tcx, def_id) {
+            return None;
+        }
+        let [arguments, _, runtime] = args else {
+            return None;
+        };
+        let TyKind::FnDef(runtime, at) = self.thir[*runtime].ty.kind() else {
+            return None;
+        };
+        let ExprKind::Tuple { fields } = &self.thir[self.strip_scopes(*arguments)].kind else {
+            return None;
+        };
+        Some((*runtime, at.skip_binder(), fields.to_vec()))
     }
 
     /// The call of `def_id` at `generic_args` made at `site` with `operands`.

@@ -30,15 +30,19 @@ pub(super) fn method(
     let unsafety = if signature.unsafety { "unsafe " } else { "" };
     let mut inputs: Vec<String> = signature.inputs.clone();
     let entry = match receiver {
-        ValueReceiver::Typed => None,
+        ValueReceiver::Typed | ValueReceiver::Passed => None,
         ValueReceiver::Shared | ValueReceiver::Mutable => Some("self.0"),
         ValueReceiver::Moved => Some("entry"),
     };
+    // A receiver that crosses as an argument is the island function's first.
+    let passed_receiver = receiver == ValueReceiver::Passed && !inputs.is_empty();
+    let offset = usize::from(passed_receiver);
     // The receiver is written with its type, so that the lifetimes of its reference stay
     // bound by the method's signature as the trait's are; a function trait's, whose lifetime
     // is its own, as `self` alone, which is all the rust-call ABI takes for one.
     let mut function_inputs: Vec<String> = signature.function_inputs.clone();
     let receiver_text = match entry {
+        None if passed_receiver => Some(format!("self: {}", inputs.remove(0))),
         Some(_) if !inputs.is_empty() => {
             function_inputs.remove(0);
             let typed = inputs.remove(0);
@@ -46,13 +50,14 @@ pub(super) fn method(
                 (Arguments::Tupled, ValueReceiver::Shared) => "&self".to_owned(),
                 (Arguments::Tupled, ValueReceiver::Mutable) => "&mut self".to_owned(),
                 (Arguments::Tupled, ValueReceiver::Moved) => "self".to_owned(),
-                (Arguments::Tupled, ValueReceiver::Typed)
+                (Arguments::Tupled, ValueReceiver::Typed | ValueReceiver::Passed)
                 | (
                     Arguments::Separate,
                     ValueReceiver::Typed
                     | ValueReceiver::Shared
                     | ValueReceiver::Mutable
-                    | ValueReceiver::Moved,
+                    | ValueReceiver::Moved
+                    | ValueReceiver::Passed,
                 ) => format!("self: {typed}"),
             })
         }
@@ -61,7 +66,7 @@ pub(super) fn method(
     let parameters: Vec<String> = inputs
         .iter()
         .enumerate()
-        .map(|(index, ty)| format!("argument{index}: {ty}"))
+        .map(|(index, ty)| format!("argument{}: {ty}", index + offset))
         .collect();
     // The island function takes each argument of a tuple of them on its own.
     let arguments: Vec<String> = (0..function_inputs.len())
@@ -118,7 +123,8 @@ pub(super) fn method(
                 ValueReceiver::Typed
                 | ValueReceiver::Shared
                 | ValueReceiver::Mutable
-                | ValueReceiver::Moved => "crate::__rydshift_extern_core::unreachable!()",
+                | ValueReceiver::Moved
+                | ValueReceiver::Passed => "crate::__rydshift_extern_core::unreachable!()",
             };
             (
                 "(bool, u64)".to_owned(),
@@ -143,8 +149,12 @@ pub(super) fn method(
                     .any(|node| is_copied(node) && held == value_type(family, node))
         });
         if is_changed {
-            renewed.push_str(&format!("argument{index}.0 = {RENEW}(argument{index}.0); "));
+            let index = index + offset;
+            renewed.push_str(&format!("argument{index}.0 = {renew}(argument{index}.0); "));
         }
+    }
+    if passed_receiver {
+        renewed.insert_str(0, "let argument0 = self; ");
     }
     let body = if receiver == ValueReceiver::Moved && !is_copied(node) {
         format!("let entry = self.0; crate::__rydshift_extern_core::mem::forget(self); {body}")

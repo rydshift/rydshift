@@ -315,6 +315,18 @@ impl<'a> TsCodegen<'_, 'a> {
                         [self.js.ident(reader), self.js.array(readers)],
                     )
                 },
+                self.record_part(|| {
+                    variants
+                        .iter()
+                        .enumerate()
+                        .map(|(index, variant)| {
+                            (
+                                Some(variant.name.clone()),
+                                self.variant_parts(record, index, variant, span),
+                            )
+                        })
+                        .collect()
+                }),
             ),
         }
     }

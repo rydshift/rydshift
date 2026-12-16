@@ -10,6 +10,9 @@ use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::rc::Rc;
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
+use super::cells;
+use super::lend::Held;
+
 /// What one export's call keeps.
 #[derive(Default)]
 struct Kept {
@@ -162,12 +165,42 @@ pub unsafe fn keep_mut<'kept, Value>(value: Value) -> &'kept mut Value {
     unsafe { &mut *kept_at(value) }
 }
 
+/// A holder of what an export was lent to change, kept by the values its call gives, and the
+/// number the program named it by.
+struct GoingHome {
+    number: u64,
+    held: Held,
+}
+
+/// Keeps `held` as `keep_shared` does, and sends what it holds home among the news of the cells
+/// as cell `number` once it is freed: no value that borrows it is left then.
+///
+/// # Safety
+///
+/// As for `keep_shared`.
+pub unsafe fn keep_going_home<'kept>(number: u64, held: Held) -> &'kept Held {
+    let at = kept_with(GoingHome { number, held }, send_home);
+    // SAFETY: as in `keep_shared`.
+    unsafe { &(*at).held }
+}
+
+unsafe fn send_home(at: *mut ()) {
+    // SAFETY: `at` is a box of a `GoingHome` that `keep_going_home` let go of.
+    let going = unsafe { Box::from_raw(at.cast::<GoingHome>()) };
+    cells::went_home(going.number, |output| going.held.give_back(output));
+}
+
 /// Where `value` is kept, as `keep_shared` keeps it.
 fn kept_at<Value>(value: Value) -> *mut Value {
+    kept_with(value, free_shared::<Value>)
+}
+
+/// Where `value` is kept, as `keep_shared` keeps it, freed by `free`.
+fn kept_with<Value>(value: Value, free: unsafe fn(*mut ())) -> *mut Value {
     let at = Box::into_raw(Box::new(value));
     let kept = Rc::new(Shared {
         at: at.cast::<()>(),
-        free: free_shared::<Value>,
+        free,
     });
     FRAMES.with_borrow_mut(|frames| match keeping(frames) {
         Some(frame) => frame.shared.add(kept),

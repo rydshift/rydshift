@@ -23,9 +23,9 @@ pub(super) struct Declared<'item, 'tcx> {
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Keeps what each value the island keeps, among what `def` gives back and what it may store
     /// a borrow in, may borrow of the parameters lent as bytes, as `lends` lends them, for as long
-    /// as the value lives. What is lent shared is kept so (`HeldFor::Values`); what is changed and
-    /// written back, and what holds an `io::Error`, whose payload is the host's for the call alone,
-    /// cannot be. A value the island keeps in what is lent is what a reference to it given back
+    /// as the value lives (`HeldFor::Values`), what is changed going home once the last of them is
+    /// dropped. What holds an `io::Error`, whose payload is the host's for the call alone, cannot
+    /// be. A value the island keeps in what is lent is what a reference to it given back
     /// names, where the program holds it.
     pub(super) fn keep_lent(
         &self,
@@ -86,6 +86,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     None
                 }
                 TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => {
+                    Some(Why::BorrowsLent)
+                }
+                // An object the island shares may outlive what the call lent it.
+                TyKind::Adt(_, arguments)
+                    if matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
+                        && arguments.types().next().is_some_and(|held| {
+                            matches!(held.kind(), TyKind::Dynamic(_, region) if !region.is_static())
+                        }) =>
+                {
                     Some(Why::BorrowsLent)
                 }
                 TyKind::Ref(_, borrowed, _) if self.holds_io_error(*borrowed) => {
@@ -195,15 +204,23 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let is_written = matches!(part.kind(), TyKind::Ref(_, borrowed, _)
             if !self.kept_behind(*borrowed));
         match lend {
-            Lend::Lent {
-                changed: false,
-                held,
-            } if !self.holds_io_error(input) => {
+            // What is changed goes home once the values that borrow it are gone, before which
+            // the program cannot reach it (`IslandExport::goes_home`).
+            Lend::Lent { held, .. } if !self.holds_io_error(input) => {
                 *held = match held {
                     HeldFor::Call | HeldFor::Answer if is_written => HeldFor::Answer,
                     HeldFor::Call | HeldFor::Answer | HeldFor::Values => HeldFor::Values,
                     HeldFor::Run => HeldFor::Run,
                 };
+                true
+            }
+            // The proxy of a value the program lends is kept, with its entry, for as long.
+            Lend::Proxy {
+                access: Access::Shared,
+                held,
+                ..
+            } => {
+                *held = HeldFor::Values;
                 true
             }
             Lend::Owned

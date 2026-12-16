@@ -320,6 +320,21 @@ impl<'a> TsCodegen<'_, 'a> {
         crossing: Crossing<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let part = self.record_part(|| {
+            vec![(
+                None,
+                fields
+                    .iter()
+                    .enumerate()
+                    .map(|(index, field)| {
+                        (
+                            index.to_string(),
+                            self.crossing_wire(field, crossing, span),
+                        )
+                    })
+                    .collect(),
+            )]
+        });
         self.written_wire(
             ty,
             |writer, value| {
@@ -339,6 +354,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|field| self.read_part(field, crossing, reader, span)),
                 )
             },
+            part,
         )
     }
 }

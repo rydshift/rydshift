@@ -33,6 +33,9 @@ pub(in crate::resolve) enum ValueReceiver {
     Shared,
     Mutable,
     Moved,
+    /// A pointer to it that owns or pins it, `Rc<Self>`, `Arc<Self>`, `Box<Self>` or a `Pin` of
+    /// one, which crosses as any argument of its type does.
+    Passed,
 }
 
 /// An island function of a method of an island value.
@@ -95,6 +98,7 @@ pub(super) fn sibling_type(family: &Family<'_>, index: usize, place: usize) -> S
         .nodes
         .get(place)
         .map_or("", |node| node.name.as_str());
+    let name = format!("{}::{name}", values_of(tcx, sibling.family.home));
     let names: Vec<String> = sibling
         .lifetimes
         .iter()
@@ -102,7 +106,7 @@ pub(super) fn sibling_type(family: &Family<'_>, index: usize, place: usize) -> S
         .chain(sibling.mentioned.iter().map(|at| mention_name(*at)))
         .collect();
     if names.is_empty() {
-        name.to_owned()
+        name
     } else {
         format!("{name}<{}>", names.join(", "))
     }
@@ -143,6 +147,10 @@ fn receiver<'tcx>(
             ValueReceiver::Shared
         }),
         Some(_) if first == Some(self_ty) => Ok(ValueReceiver::Moved),
+        // Every other receiver Rust takes is a pointer whose pointee is `Self`.
+        Some(_) if first.is_some_and(|first| first.walk().any(|part| part == self_ty.into())) => {
+            Ok(ValueReceiver::Passed)
+        }
         _ => Err(UnproxiedMethod::Receiver {
             ty: first.map_or_else(String::new, printed),
         }),

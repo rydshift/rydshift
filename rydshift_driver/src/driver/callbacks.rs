@@ -14,7 +14,7 @@ use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::rooted::standard_names;
-use rydshift_ir::island::shim::values::{Families, program_module};
+use rydshift_ir::island::shim::values::{Families, INTERNAL_FEATURES, program_module};
 use rydshift_ir::link::{BodyWriter, ItemPath, write_library};
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
@@ -149,6 +149,19 @@ impl rustc_driver::Callbacks for Callbacks {
                 .iter()
                 .map(|feature| format!("feature({feature})")),
         );
+        // What a `const fn` that crosses by an adapter selects with is the compiler's own.
+        if self
+            .island_values
+            .features
+            .iter()
+            .any(|feature| INTERNAL_FEATURES.contains(&feature.as_str()))
+        {
+            config
+                .opts
+                .unstable_opts
+                .crate_attr
+                .push("allow(internal_features)".to_owned());
+        }
         let values = program_module(&self.island_values);
         let written = std::iter::once(values.as_str()).chain(self.island_values.adapters.texts());
         let module = format!("\n{}{values}", standard_names(written));
