@@ -180,8 +180,26 @@ impl<'a> TsCodegen<'_, 'a> {
             span,
         } = site;
         let operands: Vec<&Expression> = arguments.iter().collect();
-        let mut values = self.operands(&operands);
         let handed = &provided.arguments;
+        // A value of the program's that implements the function trait a parameter is bound by
+        // is the function the impl's own method takes, as any generic function does.
+        let mut values: Vec<JsExpression<'a>> = self
+            .operands(&operands)
+            .into_iter()
+            .zip(arguments)
+            .enumerate()
+            .map(|(index, (value, argument))| {
+                let callable = provided.params.get(index).is_some_and(|param| {
+                    self.callable_parameter_type(param, None, &provided.declared)
+                        .is_some()
+                });
+                if callable {
+                    self.program_callable(value, &argument.ty, &handed.proofs, span)
+                } else {
+                    value
+                }
+            })
+            .collect();
         values.extend(
             handed
                 .const_arguments
@@ -197,10 +215,25 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         values.push(at);
         // The trait's own `Self` comes first, then the method's own type arguments.
-        values.extend(self.own_glue_arguments(
+        // What it drops of a value it took as a function is the function made of it.
+        values.extend(self.own_glue_arguments_with(
             &Generics::default(),
             &provided.declared,
             handed.type_arguments.get(1..).unwrap_or_default(),
+            &|parameter, glue| {
+                let taken = Type::Parameter(parameter.clone());
+                if self
+                    .callable_parameter_type(&taken, None, &provided.declared)
+                    .is_some()
+                {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldGlue.as_str()),
+                        [glue],
+                    )
+                } else {
+                    glue
+                }
+            },
         ));
         self.js.call(self.js.ident(own), values)
     }

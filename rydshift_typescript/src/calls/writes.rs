@@ -14,6 +14,29 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::trait_records::TraitMethod;
 
+/// How a method borrows the reader or writer it is called on.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Receiver {
+    /// `&self`: a shared borrow, which holds a `&mut` writer as the writer it borrows.
+    Shared,
+    /// `&mut self`: a mutable borrow, a reference object where what it borrows is a `&mut`.
+    Mutable,
+}
+
+impl Receiver {
+    /// How `member` borrows what it is called on.
+    const fn of(member: TraitMethod) -> Self {
+        if matches!(
+            member,
+            TraitMethod::IsReadVectored | TraitMethod::IsWriteVectored
+        ) {
+            Self::Shared
+        } else {
+            Self::Mutable
+        }
+    }
+}
+
 impl<'a> TsCodegen<'_, 'a> {
     /// `member` of the writer `arguments` borrows first, of the impl of `trait_id` `proof`
     /// selects, handed the rest of `arguments`.
@@ -42,7 +65,7 @@ impl<'a> TsCodegen<'_, 'a> {
         values: Vec<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let (writer, proof) = self.held_through(trait_id, proof, writer);
+        let (writer, proof) = self.held_through(trait_id, proof, writer, Receiver::of(member));
         self.record_write(member, proof, writer, values, span)
     }
 
@@ -54,6 +77,7 @@ impl<'a> TsCodegen<'_, 'a> {
         trait_id: StdTrait,
         proof: &'p Proof,
         writer: JsExpression<'a>,
+        receiver: Receiver,
     ) -> (JsExpression<'a>, &'p Proof) {
         let held = proof
             .nested
@@ -68,12 +92,15 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return (writer, proof);
         };
-        let inner = if forwarded && self.reference_is_boxed(&proof.trait_ref.self_ty) {
+        let inner = if forwarded
+            && receiver == Receiver::Mutable
+            && self.reference_is_boxed(&proof.trait_ref.self_ty)
+        {
             self.js.member(writer, ReferenceField::Value.as_str())
         } else {
             writer
         };
-        self.held_through(trait_id, held, inner)
+        self.held_through(trait_id, held, inner, receiver)
     }
 
     /// The record of the impl `proof` selects, as a call of it from the program takes it: the

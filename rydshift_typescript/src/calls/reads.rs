@@ -13,6 +13,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::trait_records::TraitMethod;
+use super::writes::Receiver;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn io_read_call(
@@ -54,7 +55,8 @@ impl<'a> TsCodegen<'_, 'a> {
             IoReadMethod::Take => io("take", std::iter::once(reader).chain(values).collect()),
             // A read into a cursor reads through the record's own `read_buf`.
             IoReadMethod::ReadBuf | IoReadMethod::ReadBufExact => {
-                let (reader, held) = self.held_through(StdTrait::IoRead, proof, reader);
+                let (reader, held) =
+                    self.held_through(StdTrait::IoRead, proof, reader, Receiver::Mutable);
                 let Some(record) = self.called_record(held, span) else {
                     return self.js.undefined();
                 };

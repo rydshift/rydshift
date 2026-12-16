@@ -17,7 +17,7 @@ import type { Cow } from "../borrow/cow.ts";
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
-import { ArrayIter, Iter, isPresent, owning } from "./iter.ts";
+import { ArrayIter, Iter, isPresent, owning, proceed, reads } from "./iter.ts";
 import { type Buffer, capacityOverflow, full, inPlaceCap, made, minimumNonZeroCap, reserved } from "../vec/capacity.ts";
 import { fold, forEach } from "./consumers.ts";
 import { of } from "./sources.ts";
@@ -46,9 +46,9 @@ import {
 /**
  * `Vec`'s `FromIterator`, as `SpecFromIter` chooses: a vector's own `IntoIter` kept as the vector
  * it was where it has given up little of it, an `InPlaceIterable` adapter of one gathered in
- * that vector's buffer where the layouts allow, a `TrustedLen` iterator by a fold once its hint
- * says how many, and any other by `next`, its hint asked after its first item and wherever the
- * vector fills. When the iterator panics, it is dropped, then what was gathered, in order, as
+ * that vector's buffer where the layouts allow, by position or by a `try_fold`, a `TrustedLen`
+ * iterator by a fold once its hint says how many, and any other by `next`, its hint asked after
+ * its first item and wherever the vector fills. When the iterator panics, it is dropped, then what was gathered, in order, as
  * Rust unwinds out of `Vec::from_iter`.
  */
 export function collectVec<T, L extends RustLayout>(self: Iter<T>, dropValue?: (value: T) => void, layout?: L): T[] {
@@ -56,13 +56,24 @@ export function collectVec<T, L extends RustLayout>(self: Iter<T>, dropValue?: (
     return collectedBack(self, self.buffer, layout);
   }
   const inPlace = self.inPlace;
-  const cap = inPlace === undefined || layout === undefined ? undefined : inPlaceCap(inPlace, layout);
-  if (cap !== undefined) return gathered(self, made([], layout, cap), dropValue);
+  const cap = inPlace === undefined || layout === undefined ? undefined : inPlaceCap(inPlace.buffer, layout);
+  // `from_iter_in_place` writes each item into the source's buffer: read by position where the
+  // whole chain is `TrustedRandomAccessNoCoerce`, as many as its hint's lower bound, and
+  // otherwise by a `try_fold`. It then drops what the source still holds, what it gathered as
+  // that unwinds, and the iterator last.
+  if (cap !== undefined && inPlace !== undefined) {
+    const values = gathered(self, made([], layout, cap), dropValue, reads(self.access, "positional") ? "itemAt" : "tryFold");
+    owning(self, () => inPlace.dropRemaining(), () => {
+      if (dropValue !== undefined) dropEach(values, dropValue);
+    });
+    self.drop();
+    return values;
+  }
   if (self.trustedLen) {
     const upper = owning(self, () => self.sizeHint()[1]);
     if (!isPresent(upper)) owning(self, () => capacityOverflow());
     const values = owning(self, () => made([], layout, unwrapSome(upper)));
-    return gathered(self, values, dropValue);
+    return gathered(self, values, dropValue, "fold");
   }
   // Any other is stepped by `next`, its hint asked once it has given its first item.
   let first: Option<T>;
@@ -106,16 +117,31 @@ export function collectVec<T, L extends RustLayout>(self: Iter<T>, dropValue?: (
   }
 }
 
-/** Every item of `self` pushed onto `values`, which has room for them, by a fold. */
-function gathered<T>(self: Iter<T>, values: T[], dropValue?: (value: T) => void): T[] {
+/**
+ * Every item of `self` pushed onto `values`, which has room for them, as Rust steps it. A panic
+ * drops what was gathered; a fold has dropped the iterator, which takes it by value, and an
+ * in-place collect drops it after, as its frame unwinds.
+ */
+function gathered<T>(self: Iter<T>, values: T[], dropValue: ((value: T) => void) | undefined, stepped: "fold" | "tryFold" | "itemAt"): T[] {
   try {
-    self.fold(undefined, (_unit, value) => {
-      values.push(value);
-      return undefined;
-    });
+    if (stepped === "itemAt") {
+      const length = self.sizeHint()[0];
+      for (let index = 0; index < length; index++) values.push(self.itemAt(index));
+    } else if (stepped === "fold") {
+      self.fold(undefined, (_unit, value) => {
+        values.push(value);
+        return undefined;
+      });
+    } else {
+      self.tryFold<undefined, never>(undefined, (_unit, value) => {
+        values.push(value);
+        return proceed(undefined);
+      });
+    }
   } catch (error) {
     unwinding(error, () => {
       if (dropValue !== undefined) dropEach(values, dropValue);
+      if (stepped !== "fold") self.drop();
     });
     throw error;
   }

@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { borrowMut, borrowRefCell, newRefCell, replaceRefCell, tryBorrow, tryBorrowMut } from "../src/cell/cell.ts";
 import { dropBorrowRef, dropBorrowRefMut } from "../src/cell/borrow-guards.ts";
+import { type BufWriter, newBufWriter } from "../src/io/buffered/writer.ts";
+import { heldReach } from "../src/io/read/adapters.ts";
+import { VecWrite } from "../src/io/write.ts";
 import { address } from "../src/lang/address.ts";
+import { RECORDS } from "../src/lang/destructor.ts";
 import { field } from "../src/lang/dyn-places.ts";
 import { counted, glue, type Holder, mutex, rc, ref, refCell, refMut, rwLock, source, struct, weak } from "../src/lang/unsized.ts";
 import { clone, downgrade, dropRc, isUnique, newRc, ptrEq, strongCountRc, tryUnwrap, upgrade, weakCountRc } from "../src/rc/rc.ts";
@@ -148,5 +152,21 @@ describe("a struct unsized", () => {
 		glue(shown, (value: unknown) => dropped.push(value))?.(1);
 		expect(dropped).toEqual([shown.inner.value]);
 		expect(glue(shown, undefined)).toBeUndefined();
+	});
+
+	it("keeps no records of its own for its destructor, which reads the struct's", () => {
+		type Holding<T> = { label: string; value: T; readonly [RECORDS]: [(value: T) => string] };
+		const held: Holding<number> = { label: "a", value: 1, [RECORDS]: [(value) => String(value)] };
+		const shown: Holding<{ data: number }> = struct({ value: held }, "value", object);
+		expect(RECORDS in shown).toBe(false);
+		expect(source(shown)).toBe(held);
+	});
+
+	it("is a buffered writer of the object a buffered writer's is", () => {
+		const writer = newBufWriter<number[], number[]>([], VecWrite, heldReach);
+		const shown: BufWriter<{ data: number[] }> = struct({ value: writer }, "inner", object);
+		shown.buf.push(1);
+		expect(writer.buf).toEqual([1]);
+		expect(shown.inner.data).toBe(writer.inner);
 	});
 });

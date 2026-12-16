@@ -11,7 +11,9 @@ use super::super::super::drops::carries_associated_glue;
 use super::super::super::js::{Param as JsParam, TypeParam};
 use super::super::super::names::Positional;
 use super::super::super::naming::associated_bound_member;
+use crate::RuntimeType;
 use super::super::super::runtime::records::RecordParameter;
+use super::super::super::types::held_as_runtime_hasher;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `Name_drop?: (value: T) => void`: the member of a record of `bound` that holds the drop
@@ -29,9 +31,23 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(Type::Slice(_)) = self.fixed_projection(&projection) {
             return None;
         }
+        // What a `BuildHasher` makes is the runtime's hasher, which its glue drops, whatever
+        // type the bound fixes.
+        let glue = if held_as_runtime_hasher(&projection) {
+            self.js.ty_function(
+                vec![JsParam {
+                    name: RecordParameter::Value.as_str().to_string(),
+                    ty: Some(self.runtime_type(RuntimeType::Hasher)),
+                    optional: false,
+                }],
+                self.js.ty_void(),
+            )
+        } else {
+            self.value_glue_type(&projection)
+        };
         Some(self.js.optional_property_signature(
             &self.associated_drop_member_name(associated)?,
-            self.value_glue_type(&projection),
+            glue,
         ))
     }
 

@@ -166,6 +166,15 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             values.extend(handed);
         }
+        // `fill` and `clone_from_slice` drop each element they write over; the slot stays
+        // where the element has no glue, as the location `clone_from_slice` is handed follows it.
+        if matches!(function, SliceFunction::Fill | SliceFunction::CloneFromSlice) {
+            values.push(
+                element
+                    .and_then(|part| self.drop_function(part))
+                    .unwrap_or_else(|| self.js.undefined()),
+            );
+        }
         // A concatenation drops what it built when a clone panics.
         if matches!(function, SliceFunction::Concat | SliceFunction::Join) {
             values.extend(

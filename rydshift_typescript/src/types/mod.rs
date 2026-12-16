@@ -240,8 +240,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 trait_ref,
                 associated,
             } if let Type::TraitObject(object) = &trait_ref.self_ty
-                && let Some((_, fixed)) =
-                    object.associated.iter().find(|(id, _)| id == associated) =>
+                && let Some(fixed) = object.fixed(trait_ref, associated) =>
             {
                 self.compile_type(fixed)
             }

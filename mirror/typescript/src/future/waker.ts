@@ -183,18 +183,24 @@ function dropShared<T>(waker: Rc<T>, dropValue: ((value: T) => void) | undefined
 }
 
 /** The table of the wakers made of each allocation, which are all its wakers are compared by. */
-const sharedTables = new WeakMap<object, RawWakerVTable>();
+/** Whether a clone of a waker made of an allocation has the table of the waker it is cloned of. */
+type ClonedTable = "another" | "same";
+
+const sharedTables = { another: new WeakMap<object, RawWakerVTable>(), same: new WeakMap<object, RawWakerVTable>() };
 
 /**
- * The table of the wakers made of an `Arc<T>` of `allocation`, which `record` wakes. A clone's is
- * another, as the clone function's is a constant of its own in a program built as cargo builds it.
+ * The table of the wakers made of an `Arc<T>` or an `Rc<T>` of `allocation`, which `record` wakes.
+ * An `Arc`'s clone has another, as a program built as cargo builds it has a constant of its own
+ * for it; an `Rc`'s clone has the same.
  */
 function sharedTable<T>(
 	record: Wake<T>,
 	allocation: Allocation<T>,
 	dropValue: ((value: T) => void) | undefined,
+	cloned: ClonedTable,
 ): RawWakerVTable {
-	const known = sharedTables.get(allocation);
+	const tables = sharedTables[cloned];
+	const known = tables.get(allocation);
 	if (known !== undefined) return known;
 	const held = (): Rc<T> => fromUpgraded(allocation);
 	const table = (clones: () => RawWakerVTable): RawWakerVTable =>
@@ -207,9 +213,9 @@ function sharedTable<T>(
 			() => wakeByRef(record, held()),
 			() => dropShared(held(), dropValue),
 		);
-	const cloned: RawWakerVTable = table(() => cloned);
-	const made = table(() => cloned);
-	sharedTables.set(allocation, made);
+	const another: RawWakerVTable = table(() => another);
+	const made: RawWakerVTable = cloned === "another" ? table(() => another) : table(() => made);
+	tables.set(allocation, made);
 	return made;
 }
 
@@ -218,12 +224,22 @@ function sharedTable<T>(
  * the last reference held.
  */
 export function rawOfShared<T>(record: Wake<T>, shared: Rc<T>, dropValue?: (value: T) => void): RawWaker {
-	return new RawWaker(intoRawGeneric(shared), sharedTable(record, shared.allocation, dropValue));
+	return new RawWaker(intoRawGeneric(shared), sharedTable(record, shared.allocation, dropValue, "another"));
 }
 
 /** `Waker::from(arc)`. */
 export function ofShared<T>(record: Wake<T>, shared: Rc<T>, dropValue?: (value: T) => void): Waker {
 	return new Waker(rawOfShared(record, shared, dropValue));
+}
+
+/** `RawWaker::from(rc)` of a `LocalWake`. */
+export function rawOfLocalShared<T>(record: Wake<T>, shared: Rc<T>, dropValue?: (value: T) => void): RawWaker {
+	return new RawWaker(intoRawGeneric(shared), sharedTable(record, shared.allocation, dropValue, "same"));
+}
+
+/** `LocalWaker::from(rc)`. */
+export function ofLocalShared<T>(record: Wake<T>, shared: Rc<T>, dropValue?: (value: T) => void): Waker {
+	return new Waker(rawOfLocalShared(record, shared, dropValue));
 }
 
 /** What the wakers of one `waker_fn` share. */

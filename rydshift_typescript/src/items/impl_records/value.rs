@@ -20,7 +20,7 @@ use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::RuntimeValue;
 use crate::runtime::island::IslandMember;
-use crate::runtime::records::HasherForwarding;
+use crate::runtime::records::{HasherForwarding, RecordParameter};
 use crate::runtime::types::RuntimeType;
 
 use super::member_bounds::std_member_contract;
@@ -257,7 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let folds_codecs = matches!(trait_ref.trait_id, TraitId::Std(_)) && required > 0;
             let named_codecs = trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
                 && matches!(symbol.name.as_str(), "fold" | "try_fold");
-            let fold_codecs = "foldCodecs";
+            let fold_codecs = RecordParameter::FoldCodecs.as_str();
             let codecs_param = || JsParam {
                 name: fold_codecs.to_owned(),
                 ty: Some(self.js.ty_unknown()),

@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -12,6 +13,8 @@ pub enum RecordParameter {
     Formatter,
     Iterator,
     Index,
+    /// The codecs a call of the program's hands an impl's own `fold` or `try_fold`.
+    FoldCodecs,
 }
 
 impl RecordParameter {
@@ -23,6 +26,7 @@ impl RecordParameter {
             Self::Formatter => "formatter",
             Self::Iterator => "iterator",
             Self::Index => "index",
+            Self::FoldCodecs => "foldCodecs",
         }
     }
 }
@@ -57,6 +61,8 @@ pub enum RefRecordMethod {
     /// `AsRef` and `Borrow`, which read the value the borrow reaches.
     AsRef,
     Borrow,
+    /// `AsFd`, which lends the descriptor of the value the borrow reaches.
+    AsFd,
     /// `Clone` of a shared borrow, which is the borrow itself.
     CloneShared,
     /// `PartialEq` and `PartialOrd` of a shared borrow: the value's, called at the borrow's site.
@@ -78,6 +84,8 @@ pub enum RefRecordMethod {
     Future,
     /// `Future` of a pin of a pointer of the program's, polled through its `DerefMut`.
     PinnedFuture,
+    /// `Hasher` of a borrow of a borrow, which hands the hasher's record what the borrow reaches.
+    BorrowedHasher,
 }
 
 impl RefRecordMethod {
@@ -94,6 +102,7 @@ impl RefRecordMethod {
             (StdTrait::Hash, Self::Hash),
             (StdTrait::View(ViewTrait::AsRef), Self::AsRef),
             (StdTrait::View(ViewTrait::Borrow), Self::Borrow),
+            (StdTrait::Descriptor(DescriptorTrait::AsFd), Self::AsFd),
         ]
         .into_iter()
         .find(|(candidate, _)| trait_id == TraitId::Std(*candidate))
@@ -126,6 +135,7 @@ impl RefRecordMethod {
             Self::Hash => "hash",
             Self::AsRef => "asRef",
             Self::Borrow => "borrow",
+            Self::AsFd => "asFd",
             Self::CloneShared => "cloneShared",
             Self::SharedPartialEq => "sharedPartialEq",
             Self::SharedPartialOrd => "sharedPartialOrd",
@@ -139,6 +149,7 @@ impl RefRecordMethod {
             Self::Seek => "seek",
             Self::Future => "future",
             Self::PinnedFuture => "pinnedFuture",
+            Self::BorrowedHasher => "borrowedHasher",
         }
     }
 }

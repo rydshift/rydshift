@@ -32,11 +32,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let mut members = Vec::new();
         for associated in &declaration.associated_types {
-            let Some((_, value)) = object
-                .associated
-                .iter()
-                .find(|(id, _)| *id == associated.id)
-            else {
+            let Some(value) = object.fixed_by(trait_ref.trait_id, &associated.id) else {
                 continue;
             };
             if carries_associated_glue(trait_ref.trait_id)

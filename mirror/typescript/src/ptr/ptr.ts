@@ -64,6 +64,15 @@ export function storage(size: bigint): PlaceAddress {
 	return new PlaceAddress(held, 0n);
 }
 
+/**
+ * Where a variable that holds `object`, of `size` bytes, lies: in the object, which a reference to
+ * the variable's value has the address of.
+ */
+export function objectPlace(object: object, size: bigint): PlaceAddress {
+	reserved(object, size);
+	return new PlaceAddress(object, 0n);
+}
+
 /** Where the part `offset` bytes into the place at `place` lies. */
 export function at(place: PlaceAddress, offset: bigint): PlaceAddress;
 export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddress | undefined;

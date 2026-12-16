@@ -46,10 +46,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.caller_consumed.set(true);
                 let object = self.spill("dyn", future, &receiver.ty);
-                let poll = js.member(
-                    js.member(js.ident(&object), DynField::Vtable.as_str()),
-                    TraitMethod::Poll.as_str(),
-                );
+                // A future that is a supertrait of the object's trait has its record of its own.
+                let holder = impls.first().and_then(|proof| {
+                    let ProofSource::Vtable { supertraits, .. } = &proof.source else {
+                        return None;
+                    };
+                    self.vtable_holder(
+                        js.ident(&object),
+                        &proof.trait_ref.self_ty,
+                        supertraits,
+                        span,
+                    )
+                });
+                let Some(holder) = holder else {
+                    return js.undefined();
+                };
+                let poll = js.member(holder, TraitMethod::Poll.as_str());
                 js.call(
                     poll,
                     std::iter::once(js.member(js.ident(&object), DynField::Data.as_str()))

@@ -161,7 +161,8 @@ export const HeldIsTerminal: IsTerminal<File> = { isTerminal: descriptorIsTermin
 
 /** The records of a number itself, a `RawFd`. */
 export const NumberAsRawFd: AsRawFd<number> = { asRawFd: (number) => number };
-export const NumberFromRawFd: FromRawFd<number> = { fromRawFd: (number) => number };
+/** A number's `from_raw_fd` checks nothing, and is called without a location. */
+export const NumberFromRawFd: { fromRawFd(number: number): number } = { fromRawFd: (number) => number };
 export const NumberIntoRawFd: IntoRawFd<number> = { intoRawFd: (number) => number };
 
 /** The records of a standard stream of the process and of a lock of one. */

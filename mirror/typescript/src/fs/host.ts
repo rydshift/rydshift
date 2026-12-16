@@ -66,6 +66,7 @@ export interface HostFileSystem {
 	writeSync(fd: number, buffer: Uint8Array, offset: number, length: number, position: number | bigint | null): number;
 	fstatSync(fd: number, options: StatOptions): HostStats;
 	statSync(path: HostPath, options: StatOptions): HostStats;
+	existsSync(path: HostPath | URL): boolean;
 	lstatSync(path: HostPath, options: StatOptions): HostStats;
 	ftruncateSync(fd: number, length: number): void;
 	fsyncSync(fd: number): void;

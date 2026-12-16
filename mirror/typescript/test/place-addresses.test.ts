@@ -11,6 +11,7 @@ import {
 	dynPlaced,
 	eq,
 	fixed,
+	objectPlace,
 	placeAddress,
 	placed,
 	placedGeneric,
@@ -34,6 +35,17 @@ describe("place addresses", () => {
 		if (part === undefined) return;
 		expect(address(placed(fixed(0), part)) - address(placed(fixed(0), whole))).toBe(4n);
 		expect(at(undefined, 4n)).toBeUndefined();
+	});
+
+	it("lays a variable that holds an object in the object, at the object's own address", () => {
+		const held = { across: 4, down: 5 };
+		const whole = objectPlace(held, 32n);
+		expect(address(placed(fixed(0), whole))).toBe(address(held));
+		expect(address(placed(fixed(0), at(whole, 2n))) - address(held)).toBe(2n);
+		expect(objectPlace(held, 32n).address).toBe(whole.address);
+		const other = objectPlace({ across: 4, down: 5 }, 32n);
+		const apart = other.address - whole.address;
+		expect((apart < 0n ? -apart : apart) >= 32n).toBe(true);
 	});
 
 	it("compares pointers made of the same place as the same pointer", () => {

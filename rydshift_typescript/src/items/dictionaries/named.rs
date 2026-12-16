@@ -12,7 +12,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericArgument, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, ObjectBinding, TraitObject, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::TypeParam;
@@ -62,8 +62,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                     .collect(),
             };
+            // Two supertraits may each declare one of a name, as `Index` and `Future` an `Output`.
             for id in declared {
-                if !fixed.iter().any(|(_, known)| *known == id) {
+                if !fixed
+                    .iter()
+                    .any(|(declaring, known)| *known == id && declaring.trait_id == held.trait_id)
+                {
                     fixed.push((held.clone(), id));
                 }
             }
@@ -157,22 +161,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 let placeholder = Type::Projection {
                     trait_ref: Box::new(TraitRef {
                         self_ty: Type::Unit,
-                        ..declaring
+                        ..declaring.clone()
                     }),
                     associated: id.clone(),
                 };
-                (id, placeholder, associated_parameter(index))
+                (declaring, id, placeholder, associated_parameter(index))
             })
             .collect();
         let before = self.applied_names.borrow().clone();
         self.applied_names.borrow_mut().extend(
             associated
                 .iter()
-                .map(|(_, placeholder, parameter)| (placeholder.clone(), parameter.clone())),
+                .map(|(_, _, placeholder, parameter)| (placeholder.clone(), parameter.clone())),
         );
-        let fixed: Vec<_> = associated
+        let fixed: Vec<ObjectBinding> = associated
             .iter()
-            .map(|(id, placeholder, _)| (id.clone(), placeholder.clone()))
+            .map(|(declaring, id, placeholder, _)| ObjectBinding {
+                trait_id: declaring.trait_id,
+                arguments: declaring.arguments.clone(),
+                associated: id.clone(),
+                ty: placeholder.clone(),
+            })
             .collect();
         let vtable =
             self.as_program(|| self.user_dyn_vtable_type(trait_item.symbol, &arguments, &fixed));
@@ -181,7 +190,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .map(|param| self.generic_parameter(&param.id))
-            .chain(associated.iter().map(|(_, _, parameter)| parameter.clone()))
+            .chain(associated.iter().map(|(_, _, _, parameter)| parameter.clone()))
             .collect();
         Some(self.js.type_alias(
             &name.binding,
@@ -214,15 +223,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let associated = self
             .fixed_by_objects(trait_item)
             .into_iter()
-            .map(|(_, declared)| {
-                object
-                    .associated
-                    .iter()
-                    .find(|(id, _)| *id == declared)
-                    .map_or_else(
-                        || self.js.ty_unknown(),
-                        |(_, value)| self.compile_type(value),
-                    )
+            .map(|(declaring, declared)| {
+                object.fixed(&declaring, &declared).map_or_else(
+                    || self.js.ty_unknown(),
+                    |value| self.compile_type(value),
+                )
             });
         self.js.ty_ref(
             &self.type_name(symbol, span),

@@ -395,6 +395,14 @@ impl<'a> TsCodegen<'_, 'a> {
             call.proofs
                 .iter()
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
+                // A bound that, as the callee declares it, names none of its parameters is
+                // proved where it is written, and the callee takes no record of it.
+                .filter(|proof| {
+                    proof
+                        .declared_trait_ref
+                        .as_ref()
+                        .is_none_or(|declared| declared.mentions_parameters())
+                })
                 .filter_map(|proof| {
                     let record = self.trait_record(proof, span)?;
                     Some(self.held_callable_record(record, proof, call, span))

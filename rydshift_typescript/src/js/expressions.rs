@@ -158,6 +158,17 @@ impl<'a> Js<'a> {
         Expression::new_call_expression(SPAN, callee, types, arguments, false, self)
     }
 
+    /// `expression<types>`: a generic function at the type arguments `types`, which a caller
+    /// that hands it on cannot infer.
+    pub fn instantiated(&self, expression: Expression<'a>, types: Vec<TSType<'a>>) -> Expression<'a> {
+        Expression::new_ts_instantiation_expression(
+            SPAN,
+            expression,
+            TSTypeParameterInstantiation::boxed(SPAN, self.vec(types), self),
+            self,
+        )
+    }
+
     /// `callee?.(arguments)`: the call where `callee` is a function, undefined where it is.
     pub fn optional_call(
         &self,

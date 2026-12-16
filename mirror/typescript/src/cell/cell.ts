@@ -39,6 +39,13 @@ import type {
 
 export class Cell<T> {
   constructor(public value: T) {}
+
+  /** Puts `value` in the cell and gives what it held, as a value of its own. */
+  replaced(value: T): T {
+    const previous = this.value;
+    this.value = value;
+    return previous;
+  }
 }
 
 export function newCell<T>(value: T): Cell<T> {
@@ -50,15 +57,12 @@ export function get<T>(source: Cell<T>): T {
 }
 
 export function set<T>(source: Cell<T>, value: T, drop?: Glue<T>): undefined {
-  const previous = source.value;
-  source.value = value;
+  const previous = source.replaced(value);
   if (drop !== undefined) drop(previous);
 }
 
 export function replaceCell<T>(source: Cell<T>, value: T): T {
-  const previous = source.value;
-  source.value = value;
-  return previous;
+  return source.replaced(value);
 }
 
 export function takeCell<T>(source: Cell<T>, defaultRecord: Default<T>): T {
@@ -66,12 +70,14 @@ export function takeCell<T>(source: Cell<T>, defaultRecord: Default<T>): T {
 }
 
 /** `Cell::get_mut` of a value that is an object, which its `&mut` is. */
-export function getMutCell<T>(source: Cell<T>): T {
-  return source.value;
+/** `Cell::get_mut`, of the cell or of the place that holds it, which a `&mut` of one is. */
+export function getMutCell<T>(place: Cell<T> | Ref<Cell<T>>): T {
+  return deref(place).value;
 }
 
 /** `Cell::get_mut` of a value held by a reference object: the place of the cell's value. */
-export function getMutRefCell<T>(source: Cell<T>): Ref<T> {
+export function getMutRefCell<T>(place: Cell<T> | Ref<Cell<T>>): Ref<T> {
+  const source = deref(place);
   return {
     get v(): T {
       return source.value;
@@ -82,15 +88,32 @@ export function getMutRefCell<T>(source: Cell<T>): Ref<T> {
   };
 }
 
+/**
+ * `Cell::from_mut`: a cell whose value is what the `&mut` reaches, its place or the object it is.
+ * A cell of a slice holds the run the `&mut` lends, which every reader of a slice takes.
+ */
+export function fromMutCell<T>(place: SliceMut<T>): Cell<T[]>;
+export function fromMutCell<T>(place: T | Ref<T>): Cell<T>;
+export function fromMutCell<T>(place: T | Ref<T>): Cell<T> {
+  // An object its owner goes on naming is replaced by moving what it held to an object of its own.
+  return {
+    get value(): T {
+      return deref(place);
+    },
+    set value(value: T) {
+      assignThrough(place, value);
+    },
+    replaced: (value: T): T => replaceThrough(place, value),
+  };
+}
+
 export function intoInnerCell<T>(source: Cell<T>): T {
   return source.value;
 }
 
 export function swapCell<T>(left: Cell<T>, right: Cell<T>): undefined {
   if (left === right) return;
-  const value = left.value;
-  left.value = right.value;
-  right.value = value;
+  right.replaced(left.replaced(right.value));
 }
 
 /** `impl<T: PartialEq + Copy>`, which compares by the value's own: `Copy` needs no record. */

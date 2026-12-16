@@ -161,11 +161,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// element, as the record of a position carries.
     fn slice_index_object_record(&self, object: &Type, span: SpanId) -> Option<JsExpression<'a>> {
         let output = match object {
-            Type::TraitObject(object) => object
-                .associated
-                .iter()
-                .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Output))
-                .map(|(_, output)| output),
+            Type::TraitObject(object) => object.fixed_by(
+                TraitId::Std(StdTrait::SliceIndex),
+                &AssociatedTypeId::Std(StdAssociatedType::Output),
+            ),
             Type::Unit
             | Type::Never
             | Type::Bool

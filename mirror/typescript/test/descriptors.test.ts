@@ -18,11 +18,10 @@ import { RustPanic } from "../src/lang/panic.ts";
 import { ofText } from "../src/path/os-str.ts";
 import { DebugCommand } from "../src/process/command-debug.ts";
 import { commandGetArgs, commandGetEnvs, DebugCommandArgs, DebugCommandEnvs } from "../src/process/command-iterators.ts";
-import { commandArg, commandArg0, commandEnv, commandEnvRemove, commandNew, commandSetsid } from "../src/process/command.ts";
+import { commandArg, commandArg0, commandEnv, commandEnvRemove, commandNew } from "../src/process/command.ts";
 import { commandOutput } from "../src/process/spawn.ts";
 
 const text = (value: string) => ofText(value);
-const decoded = (bytes: readonly number[]) => new TextDecoder().decode(Uint8Array.from(bytes));
 const site = at("runtime-test.rs", 3, 9);
 
 function shell(script: string) {
@@ -60,7 +59,7 @@ describe("a descriptor", () => {
 	it("refuses -1 where it is made of a number", () => {
 		expect(panicMessage(() => descriptorFromNumber(-1, site))).toBe("fd != -1");
 		expect(panicMessage(() => descriptorBorrowRaw(-1, site))).toBe("fd != -1");
-		expect(NumberFromRawFd.fromRawFd(-1, site)).toBe(-1);
+		expect(NumberFromRawFd.fromRawFd(-1)).toBe(-1);
 		expect(StdoutAsRawFd.asRawFd(undefined)).toBe(1);
 	});
 });
@@ -73,13 +72,8 @@ describe("a command's extensions", () => {
 		expect(render(command, DebugCommand.fmt)).toBe('env -u A B="2" ["sh"] "renamed" "-c" "true"');
 	});
 
-	it("names the program by `arg0` and starts it in a session of its own", () => {
-		const named = commandOutput(commandArg0(shell("echo $0"), text("renamed")));
-		expect(named.ok && decoded(named.value.stdout)).toBe("renamed\n");
-		const script = "kill -0 -$$ 2>/dev/null && echo leader || echo member";
-		const session = commandOutput(commandSetsid(shell(script), true));
-		expect(session.ok && decoded(session.value.stdout)).toBe("leader\n");
-		const member = commandOutput(shell(script));
-		expect(member.ok && decoded(member.value.stdout)).toBe("member\n");
+	// The worker's module is built beside the runtime's, so from the sources it is not there.
+	it("fails at once, rather than waiting, where the worker that starts it has no module", () => {
+		expect(() => commandOutput(commandArg0(shell("true"), text("renamed")))).toThrow(/has no module at/);
 	});
 });

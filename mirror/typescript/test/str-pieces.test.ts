@@ -21,4 +21,17 @@ describe("a slice of one value, and the text characters have left", () => {
     characters.next();
     expect(Str.charsAsStr(characters)).toBe("");
   });
+
+  it("lends the text get_mut selects, whose writes reach the text it was lent from", () => {
+    let text = "café au lait";
+    const lent = ref(() => text, (written: string) => {
+      text = written;
+    });
+    const part = Str.getRangeMut(lent, numericRange(0, 3));
+    expect(part?.v).toBe("caf");
+    if (part !== null) part.v = "CAF";
+    expect(text).toBe("CAFé au lait");
+    expect(Str.getRangeMut(lent, numericRange(0, 4))).toBeNull();
+    expect(Str.getRangeMut(lent, numericRange(0, 20))).toBeNull();
+  });
 });

@@ -71,26 +71,35 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             None => compiled,
         };
-        let compiled = if let Type::Reference {
-            mutable: true,
-            pointee,
-        } = &iterable.ty
-            && object_behind(&iterable.ty).is_none_or(|object| object.iterator_item().is_none())
-            && iterator.is_some()
-        {
-            self.stepped_through(compiled, pointee)
-        } else {
-            compiled
+        // A `&mut` of an iterator is stepped as the iterator its borrows reach, by its own record.
+        let (compiled, stepped_ty, iterator) = match (&iterable.ty, iterator) {
+            (
+                Type::Reference {
+                    mutable: true,
+                    pointee,
+                },
+                Some(proof),
+            ) if object_behind(&iterable.ty)
+                .is_none_or(|object| object.iterator_item().is_none()) =>
+            {
+                let reached = borrowed_iterator(proof);
+                (
+                    self.stepped_through(compiled, pointee),
+                    &reached.trait_ref.self_ty,
+                    Some(reached),
+                )
+            }
+            _ => (compiled, &iterable.ty, iterator),
         };
         // An iterator of this crate is held by the loop, which steps it through its record.
         // A box of one is the iterator it holds, which it forwards what Rust's box forwards.
-        let boxed = iterator.and_then(|proof| boxed_iterator(proof, &iterable.ty));
+        let boxed = iterator.and_then(|proof| boxed_iterator(proof, stepped_ty));
         let (compiled, held) = match boxed
             .or(iterator)
             .and_then(|proof| self.iterator_record(proof, iterable.span))
         {
             Some(record) => {
-                let name = self.spill("iterator", compiled, &iterable.ty);
+                let name = self.spill("iterator", compiled, stepped_ty);
                 let stepped = js.call(
                     self.runtime_member(
                         RuntimeValue::Iter,
@@ -429,4 +438,22 @@ fn owned_items(ty: &Type) -> Option<OwnedItems> {
         | Type::Std(_, _) => return None,
     };
     Some(OwnedItems { element, array })
+}
+
+/// The proof of the iterator the `&mut` borrows `proof` is of reach: the impl for `&mut I` is
+/// `I`'s, which the proof nests.
+fn borrowed_iterator(proof: &Proof) -> &Proof {
+    let mut reached = proof;
+    while let Type::Reference {
+        mutable: true,
+        pointee,
+    } = &reached.trait_ref.self_ty
+        && let Some(inner) = reached.nested.iter().find(|nested| {
+            nested.trait_ref.trait_id == reached.trait_ref.trait_id
+                && nested.trait_ref.self_ty == **pointee
+        })
+    {
+        reached = inner;
+    }
+    reached
 }

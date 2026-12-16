@@ -16,7 +16,7 @@ import { at, calledAt } from "../lang/tracked.ts";
 import { dropEach } from "./element.ts";
 import { Iter } from "../iter/iter.ts";
 import { extendFromSlice } from "./basics.ts";
-import { arrayOf, checked, length, set, type Slice } from "./indexing.ts";
+import { arrayOf, checked, indexMutUnchecked, length, set, type Slice } from "./indexing.ts";
 
 export function binarySearch<T>(
   values: Slice<T>,
@@ -105,16 +105,56 @@ export function swap<T>(
   set(values, right, leftValue);
 }
 
+/**
+ * `fill`: each element but the last cloned from the value in place, by its `clone_from`, and the
+ * value moved into the last, which drops the element it writes over.
+ */
 export function fill<T>(
   values: Slice<T>,
   value: T,
   clone?: Clone<T>,
+  dropValue?: (value: T) => void,
 ): undefined {
   const finalIndex = length(values) - 1;
-  for (let index = 0; index < finalIndex; index += 1) {
-    set(values, index, clone === undefined ? value : clone.clone(value));
+  if (finalIndex < 0) {
+    dropValue?.(value);
+    return;
   }
-  if (finalIndex >= 0) set(values, finalIndex, value);
+  // A panic before the value moves into the last element drops it; once moved, it does not.
+  try {
+    for (let index = 0; index < finalIndex; index += 1) {
+      if (clone === undefined) set(values, index, value);
+      else clonedFrom(values, index, value, clone, dropValue);
+    }
+  } catch (error) {
+    unwinding(error, () => dropValue?.(value));
+    throw error;
+  }
+  const replaced = checked(values, finalIndex);
+  set(values, finalIndex, value);
+  dropValue?.(replaced);
+}
+
+/**
+ * `values[index].clone_from(source)`: the impl's own, or `Clone`'s, which clones the source and
+ * drops the element it writes over.
+ */
+function clonedFrom<T>(
+  values: Slice<T>,
+  index: number,
+  source: T,
+  clone: Clone<T>,
+  dropValue?: (value: T) => void,
+): undefined {
+  const cloneFrom = clone.cloneFrom;
+  if (cloneFrom !== undefined) {
+    cloneFrom(indexMutUnchecked(values, index), source, stdAt(SLICE_FILL_CLONE_FROM));
+    return;
+  }
+  const made = clone.clone(source, stdAt(CLONE_FROM_CLONE));
+  const replaced = checked(values, index);
+  set(values, index, made);
+  dropValue?.(replaced);
 }
 
 /** `fill_with`: each element made, then the one it writes over dropped, as `*element = make()` drops it. */

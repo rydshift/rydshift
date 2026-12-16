@@ -44,6 +44,38 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// Whether `ty` is `TrivialClone`, which the standard library's clones of slices, vectors
+    /// and arrays specialize on to copy rather than call `clone`: what `Copy` is, but for a type
+    /// of the crate's, which is only where it derives both `Clone` and `Copy`.
+    pub(super) fn trivially_clone(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Tuple(parts) => parts.iter().all(|part| self.trivially_clone(part)),
+            Type::Array { element, .. } => self.trivially_clone(element),
+            Type::Std(StdType::Option, parts) => parts.iter().all(|part| self.trivially_clone(part)),
+            Type::Adt(symbol, _, _) => self
+                .index
+                .implementation(TraitId::Std(StdTrait::TrivialClone), *symbol)
+                .is_some(),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { mutable: false, .. } => true,
+            Type::Str
+            | Type::Reference { .. }
+            | Type::RawPointer { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => false,
+        }
+    }
+
     /// How the standard library may read what a collection of `ty` makes an iterator of, where
     /// that is not the runtime's default: a borrowed one lends by a slice's iterator, read
     /// wherever, and an owned one of `Copy` elements gives them up to be read uncoerced.

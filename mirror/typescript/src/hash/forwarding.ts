@@ -175,6 +175,33 @@ export const record: HasherRecord<Hasher | Ref<Hasher>, number | bigint> = {
 	writeStr: (target, value) => deref(target).writeStr(value),
 };
 
+/**
+ * `impl Hasher for &mut H`: the record of a borrow of a hasher, which hands each method of
+ * `inner`, the borrowed hasher's record, the hasher the borrow reaches.
+ */
+export function borrowedHasher<T, P extends number | bigint>(inner: HasherRecord<T, P>): HasherRecord<T | Ref<T>, P> {
+	return {
+		write: (target, bytes) => inner.write(deref(target), bytes),
+		finish: (target) => inner.finish(deref(target)),
+		...(inner.writeU8 === undefined ? {} : { writeU8: (target: T | Ref<T>, value: number) => inner.writeU8?.(deref(target), value) }),
+		...(inner.writeU16 === undefined ? {} : { writeU16: (target: T | Ref<T>, value: number) => inner.writeU16?.(deref(target), value) }),
+		...(inner.writeU32 === undefined ? {} : { writeU32: (target: T | Ref<T>, value: number) => inner.writeU32?.(deref(target), value) }),
+		...(inner.writeU64 === undefined ? {} : { writeU64: (target: T | Ref<T>, value: bigint) => inner.writeU64?.(deref(target), value) }),
+		...(inner.writeU128 === undefined ? {} : { writeU128: (target: T | Ref<T>, value: bigint) => inner.writeU128?.(deref(target), value) }),
+		...(inner.writeUsize === undefined ? {} : { writeUsize: (target: T | Ref<T>, value: P) => inner.writeUsize?.(deref(target), value) }),
+		...(inner.writeI8 === undefined ? {} : { writeI8: (target: T | Ref<T>, value: number) => inner.writeI8?.(deref(target), value) }),
+		...(inner.writeI16 === undefined ? {} : { writeI16: (target: T | Ref<T>, value: number) => inner.writeI16?.(deref(target), value) }),
+		...(inner.writeI32 === undefined ? {} : { writeI32: (target: T | Ref<T>, value: number) => inner.writeI32?.(deref(target), value) }),
+		...(inner.writeI64 === undefined ? {} : { writeI64: (target: T | Ref<T>, value: bigint) => inner.writeI64?.(deref(target), value) }),
+		...(inner.writeI128 === undefined ? {} : { writeI128: (target: T | Ref<T>, value: bigint) => inner.writeI128?.(deref(target), value) }),
+		...(inner.writeIsize === undefined ? {} : { writeIsize: (target: T | Ref<T>, value: P) => inner.writeIsize?.(deref(target), value) }),
+		...(inner.writeLengthPrefix === undefined
+			? {}
+			: { writeLengthPrefix: (target: T | Ref<T>, length: P) => inner.writeLengthPrefix?.(deref(target), length) }),
+		...(inner.writeStr === undefined ? {} : { writeStr: (target: T | Ref<T>, value: string) => inner.writeStr?.(deref(target), value) }),
+	};
+}
+
 /** The program's value inside a runtime hasher, or an unwrapped value unchanged. */
 export function original<T>(value: T | Hasher | ForwardingHasher<T, number | bigint>): T;
 export function original<T>(value: T | Hasher): T | unknown {
@@ -283,75 +310,89 @@ class RecordHasher<T, P extends number | bigint> extends Hasher {
 }
 
 /**
- * The record of `Hasher` of a trait object of it: each method is the object's own, through the
- * record `held` reaches in its vtable, and one the value's impl leaves out is Rust's default for
- * that impl.
+ * The record of `Hasher` of a trait object of it, or of a place of one: each method is the object's
+ * own, through the record `held` reaches in its vtable, and one the value's impl leaves out is
+ * Rust's default for that impl.
  */
 export function objectHasher<Object extends { readonly data: unknown; readonly vtable: unknown }, P extends number | bigint>(
 	held: (object: Object) => HasherRecord<unknown, P>,
-): HasherRecord<Object, P> {
+): HasherRecord<Object | Ref<Object>, P> {
 	const defaults = (object: Object): Hasher => new RecordHasher(place(object), held(object));
 	return {
-		write: (object, bytes) => held(object).write(place(object), bytes),
-		finish: (object) => held(object).finish(object.data),
+		write: (object, bytes) => held(deref(object)).write(place(deref(object)), bytes),
+		finish: (object) => held(deref(object)).finish(deref(object).data),
 		// Each method that takes the hasher by `&mut` is handed a place of it.
 		writeU8(object, value) {
-			const record = held(object);
-			return record.writeU8 ? record.writeU8(place(object), value) : defaults(object).writeU8(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeU8 ? record.writeU8(place(target), value) : defaults(target).writeU8(value);
 		},
 		writeU16(object, value) {
-			const record = held(object);
-			return record.writeU16 ? record.writeU16(place(object), value) : defaults(object).writeU16(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeU16 ? record.writeU16(place(target), value) : defaults(target).writeU16(value);
 		},
 		writeU32(object, value) {
-			const record = held(object);
-			return record.writeU32 ? record.writeU32(place(object), value) : defaults(object).writeU32(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeU32 ? record.writeU32(place(target), value) : defaults(target).writeU32(value);
 		},
 		writeU64(object, value) {
-			const record = held(object);
-			return record.writeU64 ? record.writeU64(place(object), value) : defaults(object).writeU64(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeU64 ? record.writeU64(place(target), value) : defaults(target).writeU64(value);
 		},
 		writeU128(object, value) {
-			const record = held(object);
-			return record.writeU128 ? record.writeU128(place(object), value) : defaults(object).writeU128(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeU128 ? record.writeU128(place(target), value) : defaults(target).writeU128(value);
 		},
 		writeUsize(object, value) {
-			const record = held(object);
-			return record.writeUsize ? record.writeUsize(place(object), value) : defaults(object).writeUsize(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeUsize ? record.writeUsize(place(target), value) : defaults(target).writeUsize(value);
 		},
 		writeI8(object, value) {
-			const record = held(object);
-			return record.writeI8 ? record.writeI8(place(object), value) : defaults(object).writeI8(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeI8 ? record.writeI8(place(target), value) : defaults(target).writeI8(value);
 		},
 		writeI16(object, value) {
-			const record = held(object);
-			return record.writeI16 ? record.writeI16(place(object), value) : defaults(object).writeI16(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeI16 ? record.writeI16(place(target), value) : defaults(target).writeI16(value);
 		},
 		writeI32(object, value) {
-			const record = held(object);
-			return record.writeI32 ? record.writeI32(place(object), value) : defaults(object).writeI32(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeI32 ? record.writeI32(place(target), value) : defaults(target).writeI32(value);
 		},
 		writeI64(object, value) {
-			const record = held(object);
-			return record.writeI64 ? record.writeI64(place(object), value) : defaults(object).writeI64(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeI64 ? record.writeI64(place(target), value) : defaults(target).writeI64(value);
 		},
 		writeI128(object, value) {
-			const record = held(object);
-			return record.writeI128 ? record.writeI128(place(object), value) : defaults(object).writeI128(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeI128 ? record.writeI128(place(target), value) : defaults(target).writeI128(value);
 		},
 		writeIsize(object, value) {
-			const record = held(object);
-			return record.writeIsize ? record.writeIsize(place(object), value) : defaults(object).writeIsize(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeIsize ? record.writeIsize(place(target), value) : defaults(target).writeIsize(value);
 		},
 		writeLengthPrefix(object, length) {
-			const record = held(object);
+			const target = deref(object);
+			const record = held(target);
 			return record.writeLengthPrefix
-				? record.writeLengthPrefix(place(object), length)
-				: defaults(object).writeLengthPrefix(Number(length));
+				? record.writeLengthPrefix(place(target), length)
+				: defaults(target).writeLengthPrefix(Number(length));
 		},
 		writeStr(object, value) {
-			const record = held(object);
-			return record.writeStr ? record.writeStr(place(object), value) : defaults(object).writeStr(value);
+			const target = deref(object);
+			const record = held(target);
+			return record.writeStr ? record.writeStr(place(target), value) : defaults(target).writeStr(value);
 		},
 	};
 }

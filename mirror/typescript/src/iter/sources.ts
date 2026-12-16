@@ -294,7 +294,10 @@ export function borrowedRecord<I, T, P extends number | bigint>(
   };
 }
 
-export type DoubleEndedRecord<I, T, P extends number | bigint> = Pick<IteratorRecord<I, T, P>, "nextBack" | "nthBack" | "advanceBackBy">;
+/** The record of a `DoubleEndedIterator`, whose `next_back` every impl has. */
+export type DoubleEndedRecord<I, T, P extends number | bigint> = Pick<IteratorRecord<I, T, P>, "nthBack" | "advanceBackBy"> & {
+  readonly nextBack: NonNullable<IteratorRecord<I, T, P>["nextBack"]>;
+};
 
 /** A double-ended iterator extension called with what holds its iterator. */
 export function borrowedDoubleEndedRecord<I, T, P extends number | bigint>(record: DoubleEndedRecord<I, T, P>): DoubleEndedRecord<BorrowGuard<I>, T, P>;
@@ -308,7 +311,7 @@ export function borrowedDoubleEndedRecord<I, T, P extends number | bigint>(
 ): DoubleEndedRecord<BorrowGuard<I>, T, P> {
   const { nextBack, nthBack, advanceBackBy } = record;
   return {
-    nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(reach(guard), at),
+    nextBack: (guard, at) => nextBack(reach(guard), at),
     ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(reach(guard), index, at) }),
     ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(reach(guard), count, at) }),
   };

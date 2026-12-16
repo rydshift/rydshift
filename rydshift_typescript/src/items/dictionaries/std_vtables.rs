@@ -1,14 +1,16 @@
 //! The vtable types of the trait objects of the standard library's comparison, dereference,
-//! indexing and view traits and of `ToString`: the record of the object's trait over the value it
+//! indexing and view traits, of `ToString` and of the traits of descriptors: the record of the object's trait over the value it
 //! erases, spread and by name, each supertrait's record by name, and the glue that drops the
 //! value.
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::operator::BinaryOp;
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type, Tys};
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -27,6 +29,8 @@ enum Erased {
     View(ViewTrait),
     ToString,
     Assign(BinaryOp),
+    /// A trait of descriptors whose method takes `&self`.
+    Descriptor(DescriptorTrait),
 }
 
 impl Erased {
@@ -52,6 +56,13 @@ impl Erased {
             Some(Erased::ToString)
         } else if let StdTrait::Assign(op) = std_trait {
             Some(Erased::Assign(op))
+        } else if let StdTrait::Descriptor(
+            descriptor @ (DescriptorTrait::AsFd
+            | DescriptorTrait::AsRawFd
+            | DescriptorTrait::IsTerminal),
+        ) = std_trait
+        {
+            Some(Erased::Descriptor(descriptor))
         } else {
             None
         }
@@ -68,7 +79,8 @@ impl Erased {
             | Erased::Index
             | Erased::IndexMut
             | Erased::View(_)
-            | Erased::ToString => self.named()?.as_str().to_string(),
+            | Erased::ToString
+            | Erased::Descriptor(_) => self.named()?.as_str().to_string(),
         })
     }
 
@@ -83,6 +95,7 @@ impl Erased {
             Erased::IndexMut => TraitRecordMember::IndexMut,
             Erased::View(view) => TraitRecordMember::of_view(view),
             Erased::ToString => TraitRecordMember::ToString,
+            Erased::Descriptor(descriptor) => TraitRecordMember::Descriptor(descriptor),
             Erased::Assign(_) => return None,
         })
     }
@@ -99,7 +112,8 @@ impl Erased {
             | Erased::Index
             | Erased::View(ViewTrait::AsRef | ViewTrait::AsMut | ViewTrait::Borrow)
             | Erased::ToString
-            | Erased::Assign(_) => None,
+            | Erased::Assign(_)
+            | Erased::Descriptor(_) => None,
         }
     }
 }
@@ -134,13 +148,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The record type of `erased` over the value `object` erases.
     fn erased_record(&self, erased: Erased, object: &TraitObject) -> Option<TSType<'a>> {
         let argument = object.types().next();
-        let bound = |name: StdAssociatedType| {
-            object
-                .associated
-                .iter()
-                .find(|(id, _)| *id == AssociatedTypeId::Std(name))
-                .map(|(_, ty)| ty)
-        };
+        let bound = |name: StdAssociatedType| object.fixed_named(&AssociatedTypeId::Std(name));
         Some(match erased {
             // Whether the value's type is `Eq` too, which the record of an impl of it says.
             Erased::PartialEq => self.js.ty_intersection(vec![
@@ -191,6 +199,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitMethod::ToString,
                 None,
                 Given::Value(Type::Std(StdType::String, Tys::new(Vec::new()))),
+            ),
+            Erased::Descriptor(descriptor) => self.erased_method(
+                TraitMethod::Descriptor(descriptor),
+                None,
+                Given::Value(match descriptor {
+                    DescriptorTrait::AsFd => {
+                        Type::Std(StdType::Process(ProcessType::BorrowedFd), Tys::new(Vec::new()))
+                    }
+                    DescriptorTrait::AsRawFd
+                    | DescriptorTrait::FromRawFd
+                    | DescriptorTrait::IntoRawFd => Type::Int(IntType::I32),
+                    DescriptorTrait::IsTerminal => Type::Bool,
+                }),
             ),
             // The place it changes, which a value-like type's is a reference object of.
             Erased::Assign(op) => self.erased_method(

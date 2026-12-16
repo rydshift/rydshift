@@ -391,34 +391,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &Type::Std(StdType::String, Tys::new(Vec::new())),
                 false,
             ),
-            TraitId::Std(StdTrait::ToOwned) => {
-                let owned = Type::Projection {
-                    trait_ref: Box::new(bound.clone()),
-                    associated: AssociatedTypeId::Std(StdAssociatedType::Owned),
-                };
-                let Some(member) = self.associated_bound_member_name(
-                    &AssociatedTypeId::Std(StdAssociatedType::Owned),
-                    0,
-                ) else {
-                    return self.js.ty_never();
-                };
-                let borrowed = TraitRef::of_types(
-                    TraitId::Std(StdTrait::View(
-                        rydshift_ir::std_item::traits::ViewTrait::Borrow,
-                    )),
-                    owned.clone(),
-                    vec![self_ty.clone()],
-                );
-                // The borrow of what it owns is the record of `Owned`'s `Borrow`, at its member.
-                self.js.ty_intersection(vec![
-                    self.unary_record(TraitMethod::ToOwned, self_ty, &owned, false),
-                    self.js.ty_literal(vec![self.js.property_signature(
-                        &member,
-                        self.std_dictionary_type(&borrowed),
-                        true,
-                    )]),
-                ])
-            }
+            TraitId::Std(StdTrait::ToOwned) => self.to_owned_record_type(bound, self_ty),
             // The method borrows `Self` and gives a borrow of the type it views it as. A mutable
             // borrow of a type parameter is a reference object or the value, so the method is a
             // signature, which checks its parameter both ways and takes the record of either.

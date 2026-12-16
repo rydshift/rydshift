@@ -8,6 +8,7 @@ export {
 	intoInnerCell as intoInner,
 	getMutCell as getMut,
 	getMutRefCell as getMutRef,
+	fromMutCell as fromMut,
 	swapCell as swap,
 	PartialEqCell as PartialEq,
 	PartialOrdCell as PartialOrd,

@@ -174,6 +174,7 @@ runtime_names! {
         BuildHasher => "BuildHasher",
         MessageCodec => "MessageCodec",
         Wire => "Wire",
+        IslandLent => "IslandLent",
         Peekable => "Peekable",
         Future => "FutureType",
         Context => "ContextType",

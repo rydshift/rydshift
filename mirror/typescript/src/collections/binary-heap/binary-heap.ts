@@ -10,7 +10,6 @@ import type { Formatter } from "../../fmt/fmt.ts";
 import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import { indexRef, REF_BRAND, type Ref } from "../../lang/ref.ts";
-import type { Location } from "../../lang/location.ts";
 import { indexUnchecked } from "../../vec/indexing.ts";
 import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
@@ -23,6 +22,8 @@ import {
 	BINARY_HEAP_SIFT_DOWN_LAST_LT,
 	BINARY_HEAP_SIFT_DOWN_TO_BOTTOM_CHILDREN_LE,
 	BINARY_HEAP_SIFT_UP_LE,
+	CLONE_FROM_CLONE,
+	SLICE_CLONE_INTO_ELEMENT,
 	VEC_CLONE_ELEMENT,
 } from "../../lang/std-locations.ts";
 import { reserveExact as reserveExactVec, reserve as reserveVec, room, tryReserve as tryReserveVec, tryReserveExact as tryReserveExactVec } from "../../vec/room.ts";
@@ -397,16 +398,16 @@ export function CloneBinaryHeap<T>(element: Clone<T>, dropElement?: (value: T) =
      * Rust's, its vector's `clone_from`: the elements both hold each cloned from the source's in place, those past the
      * source's dropped, and a clone of each of the rest pushed.
      */
-    cloneFrom: (target: BinaryHeap<T>, source: BinaryHeap<T>, at?: Location) => {
+    cloneFrom: (target: BinaryHeap<T>, source: BinaryHeap<T>) => {
       const common = Math.min(target.values.length, source.values.length);
       for (let index = 0; index < common; index += 1) {
         const from = indexUnchecked(source.values, index);
         const cloneFrom = element.cloneFrom;
         if (cloneFrom !== undefined) {
-          cloneFrom(indexRef(target.values, index), from, at);
+          cloneFrom(indexRef(target.values, index), from, stdAt(SLICE_CLONE_INTO_ELEMENT));
         } else {
           const replaced = indexUnchecked(target.values, index);
-          target.values[index] = element.clone(from, at);
+          target.values[index] = element.clone(from, stdAt(CLONE_FROM_CLONE));
           dropElement?.(replaced);
         }
       }

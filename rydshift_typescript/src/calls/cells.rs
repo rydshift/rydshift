@@ -121,6 +121,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 RuntimeValue::Cell,
                 by_reference(CellMember::GetMutRef, CellMember::GetMut),
             ),
+            // The `&mut` is a reference object or the object itself, which the runtime tells apart.
+            CellFunction::CellFromMut => (RuntimeValue::Cell, CellMember::FromMut),
             CellFunction::RwLockGetMut => (
                 RuntimeValue::RwLock,
                 by_reference(CellMember::GetMutRef, CellMember::GetMut),

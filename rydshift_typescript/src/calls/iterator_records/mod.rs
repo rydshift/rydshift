@@ -76,11 +76,10 @@ impl<'a> TsCodegen<'_, 'a> {
         // which holds the record of `Iterator` by its name.
         if let Type::TraitObject(object) = bound.trait_ref.self_ty.peel_references()
             && let Some(item) = object.iterator_item().or_else(|| match object.trait_id {
-                TraitId::User(_) => object
-                    .associated
-                    .iter()
-                    .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
-                    .map(|(_, item)| item),
+                TraitId::User(_) => object.fixed_by(
+                    TraitId::Std(StdTrait::Iterator),
+                    &AssociatedTypeId::Std(StdAssociatedType::Item),
+                ),
                 TraitId::Std(_) => None,
             })
         {

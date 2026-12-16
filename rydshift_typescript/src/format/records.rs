@@ -375,6 +375,24 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return Some(self.runtime_member(RuntimeValue::Layouts, "DebugLayout"));
         }
+        // A `LayoutError` writes its name, and its message where it is displayed.
+        if matches!(ty.peel_references(), Type::Std(StdType::LayoutError, _)) {
+            match formatting {
+                FmtTrait::Debug => {
+                    return Some(self.runtime_member(RuntimeValue::Layouts, "DebugLayoutError"));
+                }
+                FmtTrait::Display => {
+                    return Some(self.runtime_member(RuntimeValue::Layouts, "DisplayLayoutError"));
+                }
+                FmtTrait::Octal
+                | FmtTrait::LowerHex
+                | FmtTrait::UpperHex
+                | FmtTrait::Binary
+                | FmtTrait::LowerExp
+                | FmtTrait::UpperExp
+                | FmtTrait::Pointer => {}
+            }
+        }
         let Some(namespace) = fixed_namespace(ty, self.program) else {
             self.error(
                 span,

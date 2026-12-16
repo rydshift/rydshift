@@ -373,7 +373,8 @@ fn untranslated_in(ty: &Type) -> Option<Untranslated> {
         Type::TraitObject(object) => object
             .associated
             .iter()
-            .find_map(|(_, associated)| untranslated_in(associated)),
+            .flat_map(ObjectBinding::types)
+            .find_map(untranslated_in),
         Type::Projection { trait_ref, .. } => std::iter::once(&trait_ref.self_ty)
             .chain(trait_ref.types())
             .find_map(untranslated_in),

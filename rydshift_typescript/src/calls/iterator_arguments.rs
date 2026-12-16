@@ -155,10 +155,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 [data, record],
             );
         }
+        // The record is the held iterator's, as a method of `&mut I` reached by `&self` is: a
+        // shared borrow is the value it refers to, and a mutable one lends it.
+        let mut borrowed = ty;
+        while let Type::Reference {
+            mutable: false,
+            pointee,
+        } = borrowed
+        {
+            borrowed = pointee;
+        }
         let receiver = if let Type::Reference {
             mutable: true,
             pointee,
-        } = ty
+        } = borrowed
         {
             self.stepped_through(receiver, pointee)
         } else {
@@ -325,11 +335,8 @@ fn iterated_item(ty: &Type) -> Option<&Type> {
     let Type::TraitObject(object) = ty.peel_references() else {
         return None;
     };
-    object.iterator_item().or_else(|| {
-        object
-            .associated
-            .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
-            .map(|(_, item)| item)
-    })
+    object.fixed_by(
+        TraitId::Std(StdTrait::Iterator),
+        &AssociatedTypeId::Std(StdAssociatedType::Item),
+    )
 }

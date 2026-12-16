@@ -71,6 +71,11 @@ export function borrow<T, U>(inner: { borrow(value: T): U }): { borrow(value: T 
   return { borrow: (value) => inner.borrow(deref(value)) };
 }
 
+/** `AsFd` of `&mut T`: `T`'s, of the value the borrow reaches. */
+export function asFd<T, Lent>(inner: { asFd(value: T): Lent }): { asFd(value: T | Ref<T>): Lent } {
+  return { asFd: (value) => inner.asFd(deref(value)) };
+}
+
 /** `Clone` of a shared borrow, which copies the borrow: the value it refers to, not a clone of it. */
 export function cloneShared<T>(): Clone<T> {
   return { clone: (value) => value };

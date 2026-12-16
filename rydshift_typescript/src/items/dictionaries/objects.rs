@@ -10,7 +10,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
+use rydshift_ir::types::{ObjectBinding, TraitObject, Type, fixed_among};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -43,7 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         trait_item: &Trait,
         arguments: &[GenericArgument],
-        associated: &[(AssociatedTypeId, Type)],
+        associated: &[ObjectBinding],
         span: SpanId,
     ) -> Vec<(String, TSType<'a>, bool)> {
         self.vtable_members(trait_item, span)
@@ -85,7 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         trait_id: SymbolId,
         arguments: &[GenericArgument],
-        associated: &[(AssociatedTypeId, Type)],
+        associated: &[ObjectBinding],
     ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
@@ -96,10 +96,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Projection {
                     trait_ref,
                     associated: id,
-                } if mentions_self(&trait_ref.self_ty) => associated
-                    .iter()
-                    .find(|(named, _)| named == id)
-                    .map(|(_, value)| standing_in.unwrap_or(value).clone()),
+                } if mentions_self(&trait_ref.self_ty) => fixed_among(associated, trait_ref, id)
+                    .map(|value| standing_in.unwrap_or(value).clone()),
                 Type::Parameter(parameter) => trait_argument(trait_item, arguments, parameter)
                     .and_then(|argument| argument.as_type().cloned())
                     .map(|argument| standing_in.cloned().unwrap_or(argument)),
@@ -205,7 +203,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         trait_id: SymbolId,
         arguments: &[GenericArgument],
-        associated: &[(AssociatedTypeId, Type)],
+        associated: &[ObjectBinding],
     ) -> TSType<'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
@@ -261,7 +259,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         trait_item: &Trait,
         arguments: &[GenericArgument],
-        associated: &[(AssociatedTypeId, Type)],
+        associated: &[ObjectBinding],
         trait_id: TraitId,
         inherited: &[Type],
     ) -> TSType<'a> {
@@ -277,13 +275,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let before = self.projections.snapshot();
         for projection in self.dictionary_projections(&bound) {
             let Type::Projection {
-                associated: ref id, ..
+                ref trait_ref,
+                associated: ref id,
             } = projection
             else {
                 continue;
             };
-            if let Some((_, value)) = associated.iter().find(|(named, _)| named == id) {
-                self.projections.insert(projection, value.clone());
+            if let Some(value) = fixed_among(associated, trait_ref, id).cloned() {
+                self.projections.insert(projection, value);
             }
         }
         // The object itself, which its vtable's records take, is erased; every other type,

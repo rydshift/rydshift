@@ -355,6 +355,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
             }
         }
+        // A `&mut str` a `String` held as an object lends writes the string's text.
+        if method == StdTraitMethodName::DerefMut
+            && self.holds_string_objects()
+            && matches!(
+                proof.trait_ref.self_ty.peel_references(),
+                Type::Std(StdType::String, _)
+            )
+        {
+            return match self.operands(arguments).into_iter().next() {
+                Some(string) => self.js.call(
+                    self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
+                    [string],
+                ),
+                None => self.rejected(span, "rydshift: `deref_mut` without its `String`"),
+            };
+        }
         // A boxed trait object is made of the value with the record of its impl, or of text.
         if method == StdTraitMethodName::From
             && let Type::Std(StdType::Box, held) = &proof.trait_ref.self_ty

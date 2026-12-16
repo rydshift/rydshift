@@ -8,6 +8,7 @@ export {
 	hash,
 	asRef,
 	borrow,
+	asFd,
 	cloneShared,
 	sharedPartialEq,
 	sharedPartialOrd,

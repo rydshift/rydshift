@@ -69,11 +69,20 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             if !keyed.iter().any(|(known, _)| *known == name) {
                 let record = self.trait_record(supertrait, span)?;
-                keyed.push((name, record));
+                keyed.push((name, self.placed_record(supertrait, record)));
             }
             self.object_supertrait_records(principal, (&declared, supertrait), span, keyed)?;
         }
         Some(())
+    }
+
+    /// `record`, of what `proof` proves, as an object's vtable holds it: one of an iterator trait
+    /// of a value its object reaches through a place takes that place.
+    fn placed_record(&self, proof: &Proof, record: JsExpression<'a>) -> JsExpression<'a> {
+        if !self.reference_is_boxed(&proof.trait_ref.self_ty) {
+            return record;
+        }
+        self.record_through_place(&proof.trait_ref.self_ty, proof.trait_ref.trait_id, record)
     }
 
     /// `operand` coerced by `kind` to the type of `expression`.
@@ -349,6 +358,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
         let record = self.trait_record(proof, span)?;
+        let record = self.placed_record(proof, record);
         let record_name = self.temp("vt");
         self.push(self.js.let_decl(&record_name, None, Some(record), true));
         let principal = self.index.user_trait(trait_id);

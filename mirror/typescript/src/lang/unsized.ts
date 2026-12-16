@@ -4,12 +4,21 @@
 // reads it as it reads any other value of the type.
 import { BorrowRef, BorrowRefMut, transferBorrowRef, transferBorrowRefMut } from "../cell/borrow-guards.ts";
 import { Cell, RefCell } from "../cell/cell.ts";
+import type { BufWriter } from "../io/buffered/writer.ts";
 import { originOf, Rc, unsizedAllocation, Weak } from "../rc/rc.ts";
 import { Mutex, RwLock } from "../sync/sync.ts";
 import { VIEWED, viewing } from "./address.ts";
+import { LAYOUTS, RECORDS } from "./destructor.ts";
 
 /** The key of a struct unsized, which holds the key of the field that holds the object. */
 const LAST: unique symbol = Symbol("rydshift.unsized.last");
+
+/**
+ * What a struct unsized keeps for its destructor: nothing of its own, as it is destroyed as the
+ * struct it was made of, whose records are of the value it held.
+ */
+type Kept = typeof RECORDS | typeof LAYOUTS;
+type Unkept = { readonly [RECORDS]: never; readonly [LAYOUTS]: never };
 
 /** Where the value to unsize is: read there, and written where a method changes it in place. */
 export interface Holder<T> {
@@ -103,8 +112,19 @@ export function rwLock<T, U>(source: RwLock<T>, make: (held: Holder<T>) => U): R
 
 /**
  * The struct `holder` holds, with the object `make` makes of its last field, `key`, in that
- * field's place and the others read and written in the struct.
+ * field's place and the others read and written in the struct. A buffered writer's is a buffered
+ * writer of the object, whose kept value is the writer it holds, of whatever type.
  */
+export function struct<W, U>(
+	holder: Holder<BufWriter<W>>,
+	key: "inner",
+	make: (held: Holder<W>) => U,
+): BufWriter<U>;
+export function struct<T extends object, Key extends keyof T, U>(
+	holder: Holder<T>,
+	key: Key,
+	make: (held: Holder<T[Key]>) => U,
+): Omit<T, Key | Kept> & Record<Key, U> & Unkept;
 export function struct<T extends object, Key extends keyof T, U>(
 	holder: Holder<T>,
 	key: Key,

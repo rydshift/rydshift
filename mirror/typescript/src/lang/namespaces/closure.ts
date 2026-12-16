@@ -47,3 +47,4 @@ export {
 	mapTreeValues,
 } from "../held-collections.ts";
 export { mapIntoInnerWriter, mapLineWriter, mapReader, mapWriter } from "../../io/held-values.ts";
+export { forwarded, heldTracking as tracking, located, tracked } from "../tracked.ts";

@@ -68,7 +68,7 @@ impl TsCodegen<'_, '_> {
                 {
                     let held = actual.peel_references();
                     return self.callable_borrow(actual)
-                        || matches!(held, Type::Adt(..))
+                        || matches!(held, Type::Adt(..) | Type::Std(StdType::AssertUnwindSafe, _))
                             && call.callable_proofs().any(|proof| {
                                 matches!(
                                     proof.trait_ref.trait_id,

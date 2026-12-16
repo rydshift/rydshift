@@ -50,6 +50,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 from.as_ref().clone(),
                 to.as_ref().clone(),
             )),
+            // A shared borrow of an object is the object.
+            (
+                Type::TraitObject(_),
+                Type::Reference { pointee: to, .. } | Type::RawPointer { pointee: to, .. },
+            ) => Some(Level::Transparent(source.clone(), to.as_ref().clone())),
             (Type::Std(std_type, from), Type::Std(_, to)) => {
                 let (from, to) = (from.first()?.clone(), to.first()?.clone());
                 if let Some(method) = UnsizedMethod::of(*std_type) {

@@ -25,6 +25,7 @@ import { type ArrayIter, ByRefIter, isPresent, Iter, type SpliceIter } from "../
 import { collectVec } from "../iter/collect.ts";
 import { bufferOf, capacityOverflow, full, grownByOne, layoutOf, made, moved, reserved } from "./capacity.ts";
 import { consume } from "../iter/consume.ts";
+import { forEach } from "../iter/consumers.ts";
 import {
   arrayOf,
   checked,
@@ -143,7 +144,10 @@ export function extend<T>(values: T[], iterable: Iterable<T>): undefined {
     const upper = iterable.sizeHint()[1];
     if (!isPresent(upper)) capacityOverflow();
     reserved(values, unwrapSome(upper));
-    return consume(iterable, (value) => values.push(value));
+    // `extend_trusted` writes each item as `for_each` hands it, which folds the iterator.
+    return forEach(iterable, (value) => {
+      values.push(value);
+    });
   }
   return consume(iterable, (value) => {
     if (full(values)) reserved(values, iterable.sizeHint(stdAt(VEC_EXTEND_SIZE_HINT))[0] + 1);

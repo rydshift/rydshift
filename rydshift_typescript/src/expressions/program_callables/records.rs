@@ -38,11 +38,13 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let held = proof.trait_ref.self_ty.peel_references();
+        // An `AssertUnwindSafe` of a callable is made a function by the standard library's impl.
+        let unwind_safe = matches!(held, Type::Std(StdType::AssertUnwindSafe, _));
         let converted = !function_trait(proof.trait_ref.trait_id)
-            && matches!(held, Type::Adt(..))
+            && (unwind_safe || matches!(held, Type::Adt(..)))
             && call.callable_proofs().any(|other| {
                 function_trait(other.trait_ref.trait_id)
-                    && matches!(other.source, ProofSource::Local(_))
+                    && (unwind_safe || matches!(other.source, ProofSource::Local(_)))
                     && other.trait_ref.self_ty.peel_references() == held
             });
         if !converted {

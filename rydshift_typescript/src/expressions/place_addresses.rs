@@ -16,6 +16,7 @@ use rydshift_ir::places::{
     referring_local, scoped_value, temporary,
 };
 use rydshift_ir::symbol::{LocalId, SpanId};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -30,10 +31,23 @@ pub(crate) const UNPLACED: &str = "rydshift: a raw pointer, or a trait object, m
 #[derive(Default)]
 pub(crate) struct PlaceAddresses {
     places: AddressedPlaces,
-    /// The name of each variable's storage, once the body begins with it.
-    storage: BTreeMap<LocalId, String>,
+    /// Each variable's storage, once the body begins with it.
+    storage: BTreeMap<LocalId, Storage>,
     /// Each reference local whose place is known, by the name of where it lies.
     known: BTreeMap<LocalId, String>,
+    /// The storage of each temporary a borrow is made of, once the body begins with it.
+    temporaries: BTreeMap<BorrowSite, String>,
+    /// The calls whose reference is only read or written through where it is given.
+    dereferenced: HashSet<SpanId>,
+}
+
+/// Where a variable a pointer is made of a place of lies.
+enum Storage {
+    /// In storage the body reserves, by the name it is held in.
+    Reserved(String),
+    /// In the object the variable holds, which lies where it is wherever it is read, of this
+    /// many bytes.
+    Object(u64),
 }
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
@@ -78,17 +92,23 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .insert(site, name);
         }
         for (local, size) in sizes {
-            let wanted = self
-                .body
-                .get()
-                .and_then(|body| body.local(local))
-                .map_or_else(|| "place".to_owned(), |declared| value_case(&declared.name));
+            let declared = self.body.get().and_then(|body| body.local(local));
+            // An object has an address of its own, which `&local` is too.
+            if declared.is_some_and(|declared| !self.held_by_value(&declared.ty)) {
+                self.place_addresses
+                    .borrow_mut()
+                    .storage
+                    .insert(local, Storage::Object(size));
+                continue;
+            }
+            let wanted =
+                declared.map_or_else(|| "place".to_owned(), |declared| value_case(&declared.name));
             let name = self.temp(&format!("{wanted}Address"));
             statements.push(self.js.let_decl(&name, None, Some(self.reserved(size)), true));
             self.place_addresses
                 .borrow_mut()
                 .storage
-                .insert(local, name);
+                .insert(local, Storage::Reserved(name));
         }
         statements
     }
@@ -280,7 +300,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         let addresses = self.place_addresses.borrow();
         match root {
-            PlaceRoot::Variable(local) => Some(self.js.ident(addresses.storage.get(local)?)),
+            PlaceRoot::Variable(local) => match addresses.storage.get(local)? {
+                Storage::Reserved(name) => Some(self.js.ident(name)),
+                Storage::Object(size) => Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "objectPlace"),
+                    [
+                        self.js.ident(&self.local_name(*local)?),
+                        self.js.bigint(&size.to_string()),
+                    ],
+                )),
+            },
             PlaceRoot::Referred(inner) => match pointer_local(inner) {
                 Some(local) => self.pointer_place(local),
                 None => Some(
@@ -378,8 +407,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return made;
         }
-        let lying = match &without_copy(operand).kind {
-            ExpressionKind::Borrow { place, .. } => self.place_address(place, within),
+        let borrow = without_copy(operand);
+        let lying = match &borrow.kind {
+            ExpressionKind::Borrow { place, .. } => self.borrowed_address(borrow, place, within),
             _ => self.referent_address(operand),
         };
         let Some(lying) = lying else {

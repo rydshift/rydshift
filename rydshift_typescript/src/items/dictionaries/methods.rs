@@ -56,11 +56,9 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The type arguments of `call`, a call through the record of `bound` of the method `method`
-    /// of the trait `trait_id`, where the method declares a type parameter for an associated type
-    /// generic over types of its own, which TypeScript cannot infer from what the call hands: its
-    /// own type parameters, then those of its associated types, as `dictionary_method` declares
-    /// them. None where it declares no such parameter, or a type the call cannot write, and the
-    /// call infers them.
+    /// of the trait `trait_id`: its own type parameters, then those of its associated types, as
+    /// `dictionary_method` declares them. None where the call cannot write one, or hands a
+    /// callable converted to a function, and the call infers them.
     pub(crate) fn record_method_type_arguments(
         &self,
         trait_id: TraitId,
@@ -97,9 +95,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|(key, _)| key.clone())
             })
             .collect();
-        let families = keys.iter().any(|key| self.is_family(key));
         self.restore_projections(before);
-        if !families || keys.len() != associated.len() {
+        // A record's method takes its receiver as the value or a reference to it, which TypeScript
+        // cannot tell apart from the arguments alone: the call says them, as Rust does.
+        if keys.len() != associated.len()
+            || call.type_arguments.contains(&Type::Never)
+            || Self::converts_program_callables(call)
+        {
             return Vec::new();
         }
         // The method's own type arguments follow the trait's, `Self` first, in the call's.

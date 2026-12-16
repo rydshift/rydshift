@@ -171,11 +171,7 @@ impl TsCodegen<'_, '_> {
             else {
                 return None;
             };
-            object
-                .associated
-                .iter()
-                .find(|(named, _)| named == associated)
-                .map(|(_, ty)| ty.clone())
+            object.fixed(trait_ref, associated).cloned()
         };
         let projections = types
             .projections

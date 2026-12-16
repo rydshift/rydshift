@@ -44,7 +44,8 @@ impl<'a> TsCodegen<'_, 'a> {
             if self.reference_is_boxed(pointee) && self.reaches_function(pointee))
     }
 
-    fn reaches_function(&self, ty: &Type) -> bool {
+    /// Whether `ty`, behind its references, is a function, a callable of a type parameter or a box of either.
+    pub(crate) fn reaches_function(&self, ty: &Type) -> bool {
         match ty.peel_references() {
             Type::Function { .. } => true,
             Type::Parameter(parameter) => self.callable_parameters.borrow().contains_key(parameter),

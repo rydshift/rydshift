@@ -238,6 +238,8 @@ export function iterMutObjects<T extends object>(
 }
 
 /** `slice::IterMut::into_slice`: what the iterator has not given, lent as its slice was. */
+export function iterMutIntoSlice<T>(iterator: ArrayIter<Ref<T>>): SliceMut<T>;
+export function iterMutIntoSlice<T>(iterator: ArrayIter<T | Ref<T>>): SliceMut<T>;
 export function iterMutIntoSlice<T>(iterator: ArrayIter<T> | ArrayIter<Ref<T>>): SliceMut<T> {
   if (!(iterator instanceof SliceIterMut)) throw new Error("rydshift: a slice's `IterMut` that no slice made");
   return sliceMut<T>(iterator.slice, iterator.front, iterator.back);
@@ -385,11 +387,15 @@ export function copyWithin<T>(
   copied.forEach((value, offset) => set(values, first + offset, value));
 }
 
-/** `clone_from_slice` of a type that is not `Copy`, whose lengths the library asserts equal. */
+/**
+ * `clone_from_slice` of a type that is not `Copy`, whose lengths the library asserts equal: each
+ * element cloned from the source's in place, by its `clone_from`.
+ */
 export function cloneFromSlice<T>(
   values: Slice<T>,
   source: Slice<T>,
   clone: Clone<T>,
+  dropValue?: (value: T) => void,
   at?: Location,
 ): undefined {
   if (length(values) !== length(source)) {
@@ -402,6 +408,14 @@ export function cloneFromSlice<T>(
   }
   const sourceValues = arrayOf(source);
   for (let index = 0; index < sourceValues.length; index += 1) {
-    set(values, index, clone.clone(checked(sourceValues, index)));
+    const from = checked(sourceValues, index);
+    const cloneFrom = clone.cloneFrom;
+    if (cloneFrom !== undefined) {
+      cloneFrom(indexMutUnchecked(values, index), from, at);
+    } else {
+      const replaced = checked(values, index);
+      set(values, index, clone.clone(from, stdAt(CLONE_FROM_CLONE)));
+      dropValue?.(replaced);
+    }
   }
 }

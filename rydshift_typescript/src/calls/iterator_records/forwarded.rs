@@ -52,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `record`, of `pointee`, as a `&mut` of it reaches it: through the place that holds a borrow,
     /// which a borrow of one is.
-    pub(super) fn record_through_place(
+    pub(crate) fn record_through_place(
         &self,
         pointee: &Type,
         trait_id: TraitId,
@@ -70,10 +70,12 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         self.js.call(
             self.runtime_member(RuntimeValue::Iter, method.as_str()),
-            std::iter::once(record).chain(
-                (!matches!(pointee, Type::Reference { .. }))
-                    .then(|| self.runtime(RuntimeValue::Lent)),
-            ),
+            std::iter::once(record).chain((!matches!(pointee, Type::Reference { .. })).then(|| {
+                self.js.instantiated(
+                    self.runtime(RuntimeValue::Lent),
+                    vec![self.compile_type(pointee)],
+                )
+            })),
         )
     }
 

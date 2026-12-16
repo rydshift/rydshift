@@ -6,7 +6,7 @@ import type { Context } from "./waker.ts";
 
 /** The record of `Future` as generic code takes it: `poll`, and the glue of the output where it has one. */
 export interface FutureRecord<F, T> {
-	readonly poll: (future: F, context: Context, at?: Location) => Poll<T>;
+	poll(future: F, context: Context, at?: Location): Poll<T>;
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }
 

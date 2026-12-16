@@ -32,3 +32,17 @@ describe("the layout of a value generic code takes", () => {
 		expect(layoutOfValue(unit, undefined)).toBe(unit);
 	});
 });
+
+describe("the layout of a sized trait object", () => {
+	const made = layout(4, 4, "u32");
+
+	// `size_of_val` of an object typed as its erased vtable reads the object's own layout.
+	it("is the layout it was made with, whatever its type says", () => {
+		const erased: unknown = { data: 4, layout: made, vtable: {} };
+		expect(objectLayout(erased)).toBe(made);
+	});
+
+	it("is an error where the value carries none", () => {
+		expect(() => objectLayout({ data: 4, vtable: {} })).toThrow("rydshift: a sized trait object has no layout");
+	});
+});

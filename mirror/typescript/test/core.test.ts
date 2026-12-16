@@ -153,6 +153,11 @@ describe("records of a reference object", () => {
 		RefRecord.fmt(I32.Display).fmt(cell(42), formatter);
 		expect(toStringFormatter(formatter)).toBe("42");
 	});
+	it("lends the descriptor of what the borrow reaches", () => {
+		const record = RefRecord.asFd<{ fd: number }, number>({ asFd: (held) => held.fd });
+		expect(record.asFd(cell({ fd: 4 }))).toBe(4);
+		expect(record.asFd({ fd: 5 })).toBe(5);
+	});
 });
 
 describe("dropping a future", () => {

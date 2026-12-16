@@ -8,6 +8,7 @@ import type { Result } from "../result/result.ts";
 
 interface HostOs {
 	userInfo(): { homedir: string };
+	readonly constants: { readonly errno: Readonly<Record<string, number>> };
 }
 
 interface HostFs {
@@ -46,11 +47,20 @@ export function interiorNul(): IoError {
 /** The `io::Error` of a failure the host reports by its error number, as Rust's
  * `last_os_error` reads `errno`. */
 export function hostError(error: unknown): IoError {
-	const number = typeof error === "object" && error !== null && "errno" in error ? error.errno : undefined;
-	if (typeof number !== "number") throw error;
+	const number = hostErrno(error);
+	if (number === undefined) throw error;
 	const code = Math.abs(number);
 	recordOsError(code);
 	return fromRawOsError(code);
+}
+
+/** The error number of what the host threw: Node's `errno`, or the number of the error's name a
+ * failure of Deno's own carries as its `code`. */
+function hostErrno(error: unknown): number | undefined {
+	if (typeof error !== "object" || error === null) return undefined;
+	if ("errno" in error && typeof error.errno === "number") return error.errno;
+	if (!("code" in error) || typeof error.code !== "string") return undefined;
+	return hostProcess()?.getBuiltinModule?.("node:os").constants.errno[error.code];
 }
 
 /** `call`, which reaches the host, as an `io::Result`. */

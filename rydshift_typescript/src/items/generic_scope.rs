@@ -150,10 +150,26 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }),
                 GenericParamKind::Const(_) => None,
             })
-            .chain(
-                (0..unresolved)
-                    .map(|index| self.associated_type_param(&Positional::Associated.name(index))),
-            )
+            .chain((0..unresolved).map(|index| {
+                let name = Positional::Associated.name(index);
+                // One that stands for a callable, by a function-trait bound, is of its signature.
+                let callable = self
+                    .projection_names
+                    .borrow()
+                    .iter()
+                    .find(|(_, named)| **named == name)
+                    .and_then(|(projection, _)| {
+                        self.callable_bound_type(projection, parent, &function.generics)
+                    });
+                match callable {
+                    Some(callable) => TypeParam {
+                        name,
+                        constraint: Some(self.compile_type(&callable)),
+                        default: Some(self.compile_type(&callable)),
+                    },
+                    None => self.associated_type_param(&name),
+                }
+            }))
             .chain(self.nested_type_params(&self.types.nested.borrow()))
             .collect()
     }

@@ -33,6 +33,11 @@ export function Debug<Pointer>(pointer: DebugRecord<Pointer>): DebugRecord<Point
 	return pointer;
 }
 
+/** `fmt::Pointer` of a pin: its pointer's, the address the pin holds. */
+export function Pointer<Held>(pointer: DebugRecord<Held>): DebugRecord<Held> {
+	return pointer;
+}
+
 export function Display<Pointer>(pointer: DisplayRecord<Pointer>): DisplayRecord<Pointer> {
 	return pointer;
 }

@@ -10,7 +10,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Ty, Type, Tys};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
@@ -134,10 +134,29 @@ impl<'a> TsCodegen<'_, 'a> {
             }],
             holder,
         );
+        // The hasher an object of `BuildHasher` makes is of the type the object fixes, whose glue
+        // generic code drops it by.
+        let hasher_glue = (function == DynRecord::ObjectBuildHasher)
+            .then(|| self.object_hasher_glue(&bound.trait_ref.self_ty))
+            .flatten();
         Some(js.call(
             self.runtime_member(RuntimeValue::Dyn, function.as_str()),
-            [held],
+            std::iter::once(held).chain(hasher_glue),
         ))
+    }
+
+    /// The glue of the hasher the trait object `object` fixes as its `BuildHasher::Hasher`, where
+    /// it has any.
+    fn object_hasher_glue(&self, object: &Type) -> Option<JsExpression<'a>> {
+        let Type::TraitObject(object) = object.peel_references() else {
+            return None;
+        };
+        let hasher = object.associated.iter().find(|binding| {
+            binding.trait_id == TraitId::Std(StdTrait::BuildHasher)
+                && binding.associated == AssociatedTypeId::Std(StdAssociatedType::Hasher)
+        })?;
+        let glue = self.drop_function(&hasher.ty)?;
+        Some(self.hasher_glue(glue, &hasher.ty))
     }
 
     /// `{ poll }` for a future that is a trait object: the object's own, through its vtable.
@@ -247,9 +266,18 @@ impl<'a> TsCodegen<'_, 'a> {
             let counted = method.params.first().is_some_and(|receiver| {
                 counts_object(&substitute_trait_type(receiver, declaration, trait_ref))
             });
+            // A `&mut` of the object generic code holds may be the place that holds it, which an
+            // object, never a reference object itself, is read through.
+            let lent = !counted
+                && matches!(
+                    method.params.first(),
+                    Some(Type::Reference { mutable: true, .. })
+                );
             let object = || {
                 if counted {
                     js.member(receiver(), RcField::Value.as_str())
+                } else if lent {
+                    js.call(self.runtime(RuntimeValue::Deref), [receiver()])
                 } else {
                     receiver()
                 }
@@ -259,11 +287,8 @@ impl<'a> TsCodegen<'_, 'a> {
             // says a `&mut` of it is one.
             let data = if counted {
                 self.counted_value(receiver(), js.ty_unknown())
-            } else if matches!(
-                method.params.first(),
-                Some(Type::Reference { mutable: true, .. })
-            ) {
-                self.object_place(receiver())
+            } else if lent {
+                self.object_place(object())
             } else {
                 js.member(receiver(), DynField::Data.as_str())
             };

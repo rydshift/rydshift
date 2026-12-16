@@ -70,6 +70,16 @@ describe("Waker and Context", () => {
 		expect(events).toEqual(["task woken of 6", "task woken of 5"]);
 	});
 
+	it("give a local waker's clone the table of the waker it is cloned of, as an `Rc`'s is", () => {
+		const record: Wake<string> = { wake: (waker) => void Rc.drop(waker) };
+		const shared = Rc.new("local");
+		const waker = Waker.ofLocalShared(record, Rc.clone(shared));
+		const clone = Waker.Clone.clone(waker);
+		expect(Waker.willWake(waker, clone)).toBe(true);
+		expect(Waker.willWake(Waker.ofShared(record, Rc.clone(shared)), clone)).toBe(false);
+		expect(Rc.strongCount(shared)).toBe(4);
+	});
+
 	it("call a program's own table", () => {
 		const events: string[] = [];
 		const table = RawWakerVTable.ofStatic(

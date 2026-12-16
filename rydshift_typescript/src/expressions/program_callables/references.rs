@@ -299,7 +299,12 @@ fn names_reference(ty: &Type, wanted: &dyn Fn(&Type) -> bool) -> bool {
         Type::Tuple(parts) | Type::Std(_, parts) => parts.iter().any(named),
         Type::Function { params, output, .. } => params.iter().any(named) || named(output),
         Type::TraitObject(object) => {
-            object.associated.iter().any(|(_, ty)| named(ty)) || object.types().any(named)
+            object
+                .associated
+                .iter()
+                .flat_map(ObjectBinding::types)
+                .any(named)
+                || object.types().any(named)
         }
         // A struct's own parameters are what its fields are declared of.
         Type::Adt(_, arguments, _) => arguments.iter().any(named),

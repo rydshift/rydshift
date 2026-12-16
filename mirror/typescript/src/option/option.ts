@@ -361,6 +361,7 @@ export function Clone<T>(inner: Clone<T>, dropPayload?: (value: T) => void): Clo
 				});
 			},
 		};
+		return record;
 	}
 
 export function Hash<T>(inner: Hash<T>): Hash<Option<T>> {

@@ -13,6 +13,7 @@ import { unwinding } from "../../lang/panic.ts";
 import { deref, ref, type Ref } from "../../lang/ref.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import {
+	CLONE_FROM_CLONE,
 	CLONED_ITERATOR_ELEMENT,
 	ITERATOR_EQ_ITEM,
 	ITERATOR_PARTIAL_CMP_ITEM,
@@ -177,7 +178,7 @@ export function CloneLinkedList<T>(cloned: Clone<T>, dropElement?: (value: T) =>
 					}), value, stdAt(LINKED_LIST_CLONE_FROM_ELEMENT));
 				} else {
 					const old = opposite.element;
-					opposite.element = cloned.clone(value, stdAt(LINKED_LIST_CLONE_FROM_ELEMENT));
+					opposite.element = cloned.clone(value, stdAt(CLONE_FROM_CLONE));
 					dropElement?.(old);
 				}
 			}

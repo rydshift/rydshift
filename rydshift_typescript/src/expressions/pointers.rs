@@ -2,7 +2,7 @@
 //! runtime's `Ptr` (the standard library's operations on them are `pointer_calls.rs`, their records
 //! `pointer_records.rs`).
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::symbol::{LocalId, SpanId};

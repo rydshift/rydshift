@@ -23,9 +23,11 @@ interface FormatRecord {
   fmt(value: unknown, formatter: Formatter): unknown;
 }
 
-/** The concrete layout of a sized trait object. */
-export function layout(value: Dyn<unknown>): SortLayout {
-  if (value.layout === undefined) throw new Error("rydshift: a sized trait object has no layout");
+/** The concrete layout of a sized trait object, which an object whose vtable's type is erased is too. */
+export function layout(value: unknown): SortLayout {
+  if (typeof value !== "object" || value === null || !("layout" in value) || !isLayout(value.layout)) {
+    throw new Error("rydshift: a sized trait object has no layout");
+  }
   return value.layout;
 }
 

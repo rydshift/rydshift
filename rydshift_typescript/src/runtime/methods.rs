@@ -43,6 +43,8 @@ impl FutureMethod {
             Self::OfFunction => "ofFunction",
             Self::OfShared => "ofShared",
             Self::RawOfShared => "rawOfShared",
+            Self::OfLocalShared => "ofLocalShared",
+            Self::RawOfLocalShared => "rawOfLocalShared",
             Self::Data => "data",
             Self::VTable => "vtable",
             Self::WillWake => "willWake",
@@ -244,12 +246,14 @@ pub enum FutureMethod {
     WakeOwned,
     /// A waker that calls a closure.
     Calling,
-    /// A waker made of a raw one, of its parts, of a function pointer and of an `Arc`.
+    /// A waker made of a raw one, of its parts, of a function pointer, of an `Arc` and of an `Rc`.
     OfRaw,
     OfParts,
     OfFunction,
     OfShared,
     RawOfShared,
+    OfLocalShared,
+    RawOfLocalShared,
     /// What a waker is made of, and whether another wakes what it does.
     Data,
     VTable,

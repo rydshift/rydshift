@@ -63,6 +63,41 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
             )]));
         }
+        // A `&mut` of a callable is handed to generic code as the function it borrows, which its
+        // dereference gives: a reference object of it, where one is lent, reads it.
+        if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = self_ty
+            && self.reaches_function(pointee)
+        {
+            let method = if mutable {
+                TraitMethod::DerefMut
+            } else {
+                TraitMethod::Deref
+            };
+            let record = self.js.object([(
+                method.as_str().to_string(),
+                self.js.arrow_expr(
+                    vec![JsParam {
+                        name: parameter.to_string(),
+                        ty: Some(self.js.ty_union(vec![
+                            self.compile_type(pointee),
+                            self.runtime_type_with_arguments(
+                                super::super::runtime::types::RuntimeType::Ref,
+                                vec![self.compile_type(pointee)],
+                            ),
+                        ])),
+                        optional: false,
+                    }],
+                    self.js.call(
+                        self.runtime(RuntimeValue::Deref),
+                        [self.js.ident(parameter)],
+                    ),
+                ),
+            )]);
+            return Some(self.with_associated_glue(record, StdAssociatedType::Target, pointee));
+        }
         // Generic code borrows its value mutably as a reference object whatever the value is.
         let either = mutable
             && (matches!(self_ty, Type::Reference { .. }) || !self.reference_is_boxed(self_ty));

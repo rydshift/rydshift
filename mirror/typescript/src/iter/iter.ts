@@ -595,6 +595,17 @@ export function folded<A>(flow: ControlFlow<never, A>): A {
 }
 
 /**
+ * `impl_fold_via_try_fold!`: the `fold` of `iterator`, which runs its `try_fold` and drops what is
+ * left of it, as the `fold` that takes it by value does, on an unwind too.
+ */
+function foldedThroughTryFold<T, A>(iterator: Iter<T>, initial: A, folder: (accumulated: A, value: T) => A): A {
+  const accumulated = owning(iterator, () =>
+    folded(iterator.tryFold<A, never>(initial, (held, value) => proceed(folder(held, value)))));
+  iterator.drop();
+  return accumulated;
+}
+
+/**
  * How the standard library may read an iterator by position, as `TrustedRandomAccess` lets it,
  * which changes which of its items are read: not at all, only where it is not coerced
  * (`TrustedRandomAccessNoCoerce`), or wherever.
@@ -657,6 +668,15 @@ export function lend<T, R>(value: T, drop: (value: T) => void, call: (value: T) 
     unwinding(error, () => drop(value));
     throw error;
   }
+}
+
+/**
+ * A vector's `IntoIter` whose buffer an in-place `collect` reuses: the buffer, and the drop of
+ * the elements it still holds, which Rust's `forget_allocation_drop_remaining` is.
+ */
+export interface InPlaceSource {
+  readonly buffer: Buffer;
+  dropRemaining(): undefined;
 }
 
 /**
@@ -747,10 +767,10 @@ export abstract class Iter<T> implements Iterable<T> {
   }
 
   /**
-   * The buffer of the vector whose `IntoIter` it is or adapts, through adapters that are
-   * `InPlaceIterable`, which a `collect` of it into a vector may reuse as Rust's does.
+   * The vector's `IntoIter` it is or adapts, through adapters that are `InPlaceIterable`, whose
+   * buffer a `collect` of it into a vector may reuse as Rust's does.
    */
-  get inPlace(): Buffer | undefined {
+  get inPlace(): InPlaceSource | undefined {
     return undefined;
   }
 
@@ -1031,8 +1051,9 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   override get access(): Access {
     return this.reading;
   }
-  override get inPlace(): Buffer | undefined {
-    return this.buffer;
+  override get inPlace(): InPlaceSource | undefined {
+    const buffer = this.buffer;
+    return buffer === undefined ? undefined : { buffer, dropRemaining: () => this.drop() };
   }
   /** An iterator of `values`, what this one still holds, made as this one is: a clone keeps
    * what its kind knows beside its items. */
@@ -1712,7 +1733,7 @@ export class MapIter<T, U> extends Iter<U> {
   /** The program's function a map calls that tracks its caller, which a worker's message crosses as itself. */
   readonly called: Tracked<[value: T], U> | undefined;
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(
@@ -1920,7 +1941,7 @@ export class ClonedIter<T> extends MapIter<T, T> {
 /** `filter`: its `next` is the source's `find`. */
 export class FilterIter<T> extends Iter<T> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(
@@ -2040,7 +2061,7 @@ export function rfindOf<T>(source: Iter<T>, predicate: (value: T) => boolean, at
 /** `filter_map`: its `next` is the source's `find_map`. */
 export class FilterMapIter<T, U> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(
@@ -2118,7 +2139,7 @@ export class FilterMapIter<T, U> extends Iter<U> {
  */
 export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[C, T]> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   index = 0;
@@ -2228,7 +2249,7 @@ export class EnumerateIter<T, C extends number | bigint = number> extends Iter<[
  */
 export class ZipIter<T, U> extends Iter<[T, U]> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.left.inPlace;
   }
   /** How far it has read by position, and how far it reads. */
@@ -2585,7 +2606,7 @@ function owningRest<T, R>(rest: Iter<T> | null, call: () => R): R {
 
 export class TakeIter<T> extends Iter<T> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(readonly source: Iter<T>, public remaining: number) {
@@ -2752,7 +2773,7 @@ export class TakeIter<T> extends Iter<T> {
 
 export class SkipIter<T> extends Iter<T> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(
@@ -2899,7 +2920,7 @@ export class SkipIter<T> extends Iter<T> {
 /** `take_while`: it stops at the first item that fails, and stays stopped. */
 export class TakeWhileIter<T> extends Iter<T> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   done = false;
@@ -2939,6 +2960,9 @@ export class TakeWhileIter<T> extends Iter<T> {
     }, undefined, stdAt(TAKE_WHILE_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
+  override fold<A>(initial: A, folder: (accumulated: A, value: T) => A): A {
+    return foldedThroughTryFold(this, initial, folder);
+  }
   override discard(value: T): undefined {
     if (this.dropItem === undefined) return this.source.discard(value);
     this.dropItem(value);
@@ -2952,7 +2976,7 @@ export class TakeWhileIter<T> extends Iter<T> {
 /** `skip_while`: its `next` is the source's `find` of the first item that fails. */
 export class SkipWhileIter<T> extends Iter<T> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   skipping = true;
@@ -3018,7 +3042,7 @@ export class SkipWhileIter<T> extends Iter<T> {
 /** `map_while`: the source's items mapped until the closure gives `None`. */
 export class MapWhileIter<T, U> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(
@@ -3044,6 +3068,9 @@ export class MapWhileIter<T, U> extends Iter<U> {
       return result.tag === "Break" ? stop(result) : proceed(result[0]);
     }, undefined, stdAt(MAP_WHILE_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
+  }
+  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+    return foldedThroughTryFold(this, initial, folder);
   }
   override drop(): undefined {
     return droppedWith(this.source, this.mapper);
@@ -3630,7 +3657,7 @@ export class FlatMapIter<T, V, U> extends Flattening<V, U, MapIter<T, V>> {}
 /** `scan`: the source's items mapped by a closure that holds the state, until it gives `None`. */
 export class ScanIter<T, S, U, B> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   readonly state: Ref<S>;
@@ -3664,6 +3691,9 @@ export class ScanIter<T, S, U, B> extends Iter<U> {
     }, undefined, stdAt(SCAN_TRY_FOLD_TRY_FOLD));
     return flow.tag === "Break" ? flow[0] : proceed(flow[0]);
   }
+  override fold<A>(initial: A, folder: (accumulated: A, value: U) => A): A {
+    return foldedThroughTryFold(this, initial, folder);
+  }
   override drop(): undefined {
     return withCleanup(
       () => droppedWith(this.source, this.mapper),
@@ -3674,7 +3704,7 @@ export class ScanIter<T, S, U, B> extends Iter<U> {
 
 export class InspectIter<T> extends Iter<T> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
-  override get inPlace(): Buffer | undefined {
+  override get inPlace(): InPlaceSource | undefined {
     return this.source.inPlace;
   }
   constructor(

@@ -27,9 +27,21 @@ impl<'a> TsCodegen<'_, 'a> {
         let trait_id = bound.trait_ref.trait_id;
         let equality = trait_id == TraitId::Std(StdTrait::PartialEq);
         // A borrow of a hasher that is the name of its own state is its place, which the
-        // hasher's own record takes and is not typed to.
+        // hasher's own record takes and is not typed to. A borrow of a borrow reaches the hasher
+        // through the place of the inner one, as Rust's `impl Hasher for &mut H` forwards.
         if trait_id == TraitId::Std(StdTrait::Hasher) && mutable && self.reference_is_boxed(pointee)
         {
+            let record = if matches!(pointee, Type::Reference { mutable: true, .. }) {
+                self.js.call(
+                    self.runtime_member(
+                        RuntimeValue::RefRecord,
+                        RefRecordMethod::BorrowedHasher.as_str(),
+                    ),
+                    [record],
+                )
+            } else {
+                record
+            };
             return JsExpression::new_ts_as_expression(SPAN, record, self.js.ty_never(), &self.js);
         }
         let through = if let Some(method) = RefRecordMethod::of_place(trait_id) {

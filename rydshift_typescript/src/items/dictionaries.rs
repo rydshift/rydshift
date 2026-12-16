@@ -14,6 +14,7 @@ mod std_vtables;
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{
@@ -165,8 +166,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Hasher
                 | StdTrait::BuildHasher),
             ) => self.record_object_vtable_type(object, held),
-            // An object of auto traits alone is only dropped.
+            // An object of auto traits alone is only dropped, and so is one of `IntoRawFd`, whose
+            // method takes the value it erases.
             TraitId::Std(held) if held.object_only_holds() => Some(self.dyn_runtime_members()),
+            TraitId::Std(StdTrait::Descriptor(DescriptorTrait::IntoRawFd)) => {
+                Some(self.dyn_runtime_members())
+            }
             // A comparison's, a dereference's, an index's, a view's or `ToString`'s.
             TraitId::Std(_) => self.std_object_vtable_type(object),
         }
@@ -176,10 +181,11 @@ impl<'a> TsCodegen<'_, 'a> {
     fn future_vtable_type(&self, object: &TraitObject) -> TSType<'a> {
         let js = &self.js;
         let output = object
-            .associated
-            .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Output))
-            .map_or(Type::Never, |(_, output)| output.clone());
+            .fixed_by(
+                TraitId::Std(StdTrait::Future),
+                &AssociatedTypeId::Std(StdAssociatedType::Output),
+            )
+            .map_or(Type::Never, Type::clone);
         let context_ref = Type::Reference {
             mutable: true,
             pointee: Ty::new(Type::Std(StdType::Context, Tys::new(Vec::new()))),

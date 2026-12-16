@@ -111,7 +111,13 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let held = ty.peel_references();
-        let Some((proof, method)) = Self::function_proof(ty, proofs) else {
+        let proofs: Vec<&Proof> = proofs.into_iter().collect();
+        if let Type::Std(StdType::AssertUnwindSafe, inner) = ty
+            && let Some(inner) = inner.first()
+        {
+            return self.unwind_safe_callable(value, ty, inner, &proofs, span);
+        }
+        let Some((proof, method)) = Self::function_proof(ty, proofs.iter().copied()) else {
             return value;
         };
         // The impl's method, which a call of the value is.
@@ -193,14 +199,57 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.ident(&made)
     }
 
+    /// `value`, an `AssertUnwindSafe` of `ty` that holds `inner`, as the function generic code
+    /// takes: its `FnOnce` calls what it holds, from a line of its own, as Rust's impl does.
+    fn unwind_safe_callable(
+        &self,
+        value: JsExpression<'a>,
+        ty: &Type,
+        inner: &Type,
+        proofs: &[&Proof],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let held_value = self.spill("held", value, ty);
+        let called = self.program_callable(
+            self.js.member(self.js.ident(&held_value), "0"),
+            inner,
+            proofs.iter().flat_map(|proof| &proof.nested),
+            span,
+        );
+        let call = self.js.call(
+            called,
+            [
+                self.std_location(StdPanicSite::Library(
+                    LibrarySite::AssertUnwindSafeCallOnce,
+                )),
+                self.std_location(StdPanicSite::Library(LibrarySite::FnOnceCallOnce)),
+            ],
+        );
+        let mut made_of = vec![
+            self.js.arrow_expr(Vec::new(), call),
+            self.js.ident(&held_value),
+        ];
+        made_of.extend(self.drop_function(ty).map(|glue| {
+            self.js
+                .arrow_expr(Vec::new(), self.js.call(glue, [self.js.ident(&held_value)]))
+        }));
+        self.js.call(
+            self.runtime_member(RuntimeValue::Closure, ClosureMethod::Callable.as_str()),
+            made_of,
+        )
+    }
+
     /// Whether `call` hands generic code a value of the program's that implements a function
-    /// trait, which it is handed as the function made of it.
+    /// trait, or an `AssertUnwindSafe` of a callable, which it is handed as the function made of it.
     pub(crate) fn converts_program_callables(call: &Call) -> bool {
         call.callable_proofs().any(|proof| {
             matches!(
                 proof.trait_ref.trait_id,
                 TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-            ) && matches!(proof.trait_ref.self_ty.peel_references(), Type::Adt(..))
+            ) && matches!(
+                proof.trait_ref.self_ty.peel_references(),
+                Type::Adt(..) | Type::Std(StdType::AssertUnwindSafe, _)
+            )
         })
     }
 

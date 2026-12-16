@@ -25,28 +25,28 @@ impl<'a> TsCodegen<'_, 'a> {
             mutable: true,
             pointee: Ty::new(Type::Std(StdType::Context, Tys::new(Vec::new()))),
         };
-        self.js.ty_object(vec![(
-            TraitMethod::Poll.as_str().to_string(),
-            self.js.ty_function(
-                vec![
-                    JsParam {
-                        name: RecordParameter::Value.as_str().to_string(),
-                        ty: Some(self.js.ty_union(vec![
-                            self.compile_type(&bound.self_ty),
-                            self.compile_type(&pinned),
-                        ])),
-                        optional: false,
-                    },
-                    JsParam {
-                        name: RecordParameter::Right.as_str().to_string(),
-                        ty: Some(self.compile_type(&context)),
-                        optional: false,
-                    },
-                    self.location_param(),
-                ],
-                self.compile_type(&Type::Std(StdType::Poll, Tys::new(vec![output]))),
-            ),
-            true,
+        // A method, whose parameters are checked bivariantly, as an impl's `poll` taking `self: S`
+        // meets a record whose `self` is `S | Ref<S>`.
+        self.js.ty_literal(vec![self.js.method_signature(
+            TraitMethod::Poll.as_str(),
+            Vec::new(),
+            vec![
+                JsParam {
+                    name: RecordParameter::Value.as_str().to_string(),
+                    ty: Some(self.js.ty_union(vec![
+                        self.compile_type(&bound.self_ty),
+                        self.compile_type(&pinned),
+                    ])),
+                    optional: false,
+                },
+                JsParam {
+                    name: RecordParameter::Right.as_str().to_string(),
+                    ty: Some(self.compile_type(&context)),
+                    optional: false,
+                },
+                self.location_param(),
+            ],
+            self.compile_type(&Type::Std(StdType::Poll, Tys::new(vec![output]))),
         )])
     }
 }

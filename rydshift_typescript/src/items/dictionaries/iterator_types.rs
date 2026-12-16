@@ -193,8 +193,8 @@ impl<'a> TsCodegen<'_, 'a> {
         .collect()
     }
 
-    /// `fold?<A>(iterator, initial: A, folder: (accumulated: A, value: Item) => A): A`: the
-    /// iterator's own `fold`, where its impl writes one.
+    /// `fold?<A>(iterator, initial: A, folder: (accumulated: A, value: Item) => A, foldCodecs?,
+    /// at?): A`: the iterator's own `fold`, where its impl writes one.
     fn fold_signature(&self, iterator: &dyn Fn() -> TSType<'a>, item: &Type) -> TSSignature<'a> {
         let accumulated = || self.js.ty_ref(FOLDED, Vec::new());
         let folder = self.js.ty_function(
@@ -235,6 +235,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     ty: Some(folder),
                     optional: false,
                 },
+                // What a call of the program's hands the impl's own, as its record's member is.
+                JsParam {
+                    name: RecordParameter::FoldCodecs.as_str().to_string(),
+                    ty: Some(self.js.ty_unknown()),
+                    optional: true,
+                },
+                self.location_param(),
             ],
             accumulated(),
         )

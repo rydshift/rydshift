@@ -172,7 +172,12 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let mut values: Vec<JsExpression<'a>> = values.collect();
         if function == MemFunction::Take {
-            values.push(self.proved_default(place_type, impls.first(), span));
+            let default = self.proved_default(place_type, impls.first(), span);
+            // An empty vector grows by the layout of its elements, which the call hands.
+            values.push(match held {
+                Type::Std(StdType::Vec, _) => self.made_vec(default, layouts, span),
+                _ => default,
+            });
         }
         self.js.call(
             self.runtime_member(RuntimeValue::Mem, method.as_str()),

@@ -11,7 +11,7 @@ use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::types::RuntimeType;
 
 /// The member's parameter that takes the codecs a call of the program's hands an impl's own.
-pub(super) const FOLD_CODECS: &str = "foldCodecs";
+const FOLD_CODECS: &str = RecordParameter::FoldCodecs.as_str();
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What a record's `fold` or `try_fold` hands `function`, the impl's own, after the

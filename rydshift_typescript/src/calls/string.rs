@@ -69,6 +69,7 @@ fn str_call(function: StringFunction) -> StrCall {
         StringFunction::CharIndices => StrCall::Value(StrMethod::CharIndices),
         StringFunction::Bytes => StrCall::Value(StrMethod::Bytes),
         StringFunction::Get => StrCall::Value(StrMethod::GetRange),
+        StringFunction::GetMut => StrCall::Value(StrMethod::GetRangeMut),
         StringFunction::Find => StrCall::Value(StrMethod::Find),
         StringFunction::Rfind => StrCall::Value(StrMethod::Rfind),
         StringFunction::Split => StrCall::Value(StrMethod::Split),
@@ -128,8 +129,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let StringCall { impls, caller } = call;
         let js = &self.js;
         // Text indexed by a type generic code is handed reaches what its `SliceIndex` does.
-        if matches!(function, StringFunction::Get | StringFunction::Index)
-            && arguments
+        if matches!(
+            function,
+            StringFunction::Get | StringFunction::GetMut | StringFunction::Index
+        ) && arguments
                 .get(1)
                 .is_some_and(|index| generic_index(&index.ty))
             && let Some(indexing) = slice_index_proof(impls)
@@ -138,7 +141,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 .zip(arguments)
                 .enumerate()
                 .map(|(position, (value, argument))| {
-                    if position == 0 {
+                    // A `&mut str` is handed as the lent text it is.
+                    if position == 0 && function != StringFunction::GetMut {
                         self.slice_index_container(value, argument.ty.peel_references(), false)
                     } else {
                         value
@@ -147,6 +151,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 .collect();
             let member = if function == StringFunction::Get {
                 TraitMethod::SliceIndexGet
+            } else if function == StringFunction::GetMut {
+                TraitMethod::SliceIndexGetMut
             } else {
                 operands.extend(self.handed_caller(caller, span));
                 TraitMethod::Index

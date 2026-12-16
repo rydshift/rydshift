@@ -60,7 +60,8 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `value`, an `Arc` of a `held`, made the waker or the raw waker `made` by the `From` that
-    /// `impls` prove, or an `Rc` made a local waker or a raw one by its `LocalWake`. What it holds is dropped with the last of its wakers and references.
+    /// `impls` prove, or an `Rc` made a local waker or a raw one by its `LocalWake`. What it holds
+    /// is dropped with the last of its wakers and references.
     pub(crate) fn shared_waker(
         &self,
         made: StdType,
@@ -84,10 +85,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(record) = self.trait_record(wake, span) else {
             return self.js.undefined();
         };
-        let function = if made == StdType::RawWaker {
-            FutureMethod::RawOfShared
-        } else {
-            FutureMethod::OfShared
+        let local = wake.trait_ref.trait_id == TraitId::Std(StdTrait::LocalWake);
+        let function = match (made == StdType::RawWaker, local) {
+            (true, false) => FutureMethod::RawOfShared,
+            (false, false) => FutureMethod::OfShared,
+            (true, true) => FutureMethod::RawOfLocalShared,
+            (false, true) => FutureMethod::OfLocalShared,
         };
         self.waker_call(
             function,

@@ -28,6 +28,7 @@ pub enum CellMember {
     MapObjectToRef,
     MapRefToObject,
     DerefMut,
+    FromMut,
 }
 
 impl CellMember {
@@ -58,6 +59,7 @@ impl CellMember {
             Self::MapObjectToRef => "mapObjectToRef",
             Self::MapRefToObject => "mapRefToObject",
             Self::DerefMut => "derefMut",
+            Self::FromMut => "fromMut",
         }
     }
 }

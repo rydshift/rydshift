@@ -2,6 +2,7 @@
 //! pointers for `fmt::Pointer`: functions of the pointer type in the runtime's `Ptr`, of its
 //! address and, for a trait object, its vtable or, for a slice, its length.
 
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::layout::LayoutSite;
@@ -25,10 +26,20 @@ impl<'a> TsCodegen<'_, 'a> {
         layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        // What an addressed reference is formatted as is its `Ref` (`format/calls.rs`).
+        let formatted = match pointer {
+            Type::Reference { pointee, .. }
+                if self.addressed_reference(pointer)
+                    && matches!(member, TraitRecordMember::Debug | TraitRecordMember::Pointer) =>
+            {
+                self.addressed_type(pointee)
+            }
+            _ => self.compile_type(pointer),
+        };
         let made = |name: &str, handed: Vec<JsExpression<'a>>| {
             self.js.call_typed(
                 self.runtime_member(RuntimeValue::Ptr, name),
-                vec![self.compile_type(pointer)],
+                vec![formatted.clone_in(self.js.allocator())],
                 handed,
             )
         };

@@ -1,8 +1,9 @@
 //! Stores, compound assignment and mutable borrows.
 
 mod dropping;
+mod places;
 
-use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
@@ -14,11 +15,11 @@ use rydshift_ir::types::{IntType, Type};
 use rydshift_ir::places::Keeping;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::javascript::{ReferenceField, std_field_member};
+use super::super::super::runtime::javascript::std_field_member;
 use super::super::super::runtime::vec::VecMethod;
 use super::super::super::{TsCodegen, index_number};
 use super::super::program_callables::references::FieldPlace;
-use super::super::properties::{is_constant, is_total};
+use super::super::properties::is_total;
 use crate::expressions::construction::binary::OperatorDispatch;
 use dropping::replaced_in_place;
 
@@ -78,6 +79,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let ExpressionKind::Deref(holder) = &place.kind
             && matches!(holder.ty, Type::Std(StdType::Box, _))
             && !matches!(place.ty, Type::TraitObject(_))
+            && (boxed || self.reference_is_boxed(&place.ty))
         {
             return self.mutable_borrow_with_holding(holder, span, true);
         }
@@ -159,6 +161,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 .js
                 .call(self.runtime(RuntimeValue::Ref), [getter, setter]);
             return self.field_borrow_given(reference, field_place, &place.ty, span);
+        }
+        // A field of a struct of the runtime's, as `Child`'s pipes, is a member of its object.
+        if let ExpressionKind::StdField { base, field } = &place.kind
+            && let Some(member) = std_field_member(*field)
+        {
+            return self.js.call(
+                self.runtime(RuntimeValue::FieldRef),
+                [self.compile_place(base), self.js.string(member)],
+            );
         }
         if let ExpressionKind::TupleField { base, index } = &place.kind {
             return self.js.call(

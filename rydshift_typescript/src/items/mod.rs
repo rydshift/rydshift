@@ -112,15 +112,27 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .collect()
     }
 
+    /// The callable `ty`, a type parameter of an item with these generics, stands for by its
+    /// function-trait bound.
     pub(crate) fn callable_parameter_type(
         &self,
         ty: &Type,
         parent: Option<&Generics>,
         own: &Generics,
     ) -> Option<Type> {
-        let Type::Parameter(parameter) = ty else {
+        let Type::Parameter(_) = ty else {
             return None;
         };
+        self.callable_bound_type(ty, parent, own)
+    }
+
+    /// The callable `ty`, a type parameter or a projection, stands for by its function-trait bound.
+    pub(crate) fn callable_bound_type(
+        &self,
+        ty: &Type,
+        parent: Option<&Generics>,
+        own: &Generics,
+    ) -> Option<Type> {
         let bound = parent
             .into_iter()
             .flat_map(|generics| &generics.bounds)
@@ -147,7 +159,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 Type::Projection {
                     trait_ref,
                     associated: AssociatedTypeId::Std(StdAssociatedType::Output),
-                } if trait_ref.self_ty == Type::Parameter(parameter.clone()) => {
+                } if trait_ref.self_ty == *ty => {
                     Some(&equality.value)
                 }
                 Type::Unit
@@ -249,6 +261,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.start_function_names();
         self.located_callable_parameters.set(located_callables);
         let (parameters, function_body) = match &function.code {
+            Code::Body { body, .. } if let Some(object) = self.holds_object(function) => {
+                return self.object_holds_binding(function, object, body);
+            }
             Code::Body { params, body } => (params, body),
             Code::Island(island) => {
                 // A slice of values the island keeps crosses as where they are, which the

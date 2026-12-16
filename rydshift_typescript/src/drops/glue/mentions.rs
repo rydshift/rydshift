@@ -100,8 +100,8 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
             for argument in object.types() {
                 collect_opaque(argument, found);
             }
-            for (_, associated) in &object.associated {
-                collect_opaque(associated, found);
+            for named in object.associated.iter().flat_map(ObjectBinding::types) {
+                collect_opaque(named, found);
             }
         }
         Type::Host(host) => {

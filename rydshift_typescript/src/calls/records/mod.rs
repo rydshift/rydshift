@@ -222,9 +222,11 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return record;
         }
-        // A clone of a shared borrow is the borrow, whatever it refers to.
-        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)
-            && matches!(
+        // A clone or a copy of a shared borrow is the borrow, whatever it refers to.
+        if matches!(
+            bound.trait_ref.trait_id,
+            TraitId::Std(StdTrait::Clone | StdTrait::Copy)
+        ) && matches!(
                 bound.trait_ref.self_ty,
                 Type::Reference { mutable: false, .. }
             )
@@ -247,12 +249,18 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|declared| &declared.self_ty),
                     Some(Type::Reference { .. })
                 );
-        // A reference's record is its referent's, but an iterator's, whose `&mut I` forwards less,
-        // and an error's, whose `description` is the trait's default (`error_record`).
+        // A reference's record is its referent's, but an iterator's and its extensions', whose
+        // `&mut I` reaches the iterator through the place of a borrow, and an error's, whose
+        // `description` is the trait's default (`error_record`).
         if !declared_reference_view
             && !matches!(
                 bound.trait_ref.trait_id,
-                TraitId::Std(StdTrait::Iterator | StdTrait::Error)
+                TraitId::Std(
+                    StdTrait::Iterator
+                        | StdTrait::DoubleEndedIterator
+                        | StdTrait::ExactSizeIterator
+                        | StdTrait::Error
+                )
             )
             && let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
             && let [nested] = bound.nested.as_ref()

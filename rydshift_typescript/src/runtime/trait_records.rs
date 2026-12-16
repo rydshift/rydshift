@@ -249,6 +249,7 @@ pub enum TraitMethod {
     Shl,
     Shr,
     ToOwned,
+    CloneInto,
     ToString,
     /// The method of a trait of `std::os::fd`, or `is_terminal`.
     Descriptor(DescriptorTrait),
@@ -344,6 +345,7 @@ impl TraitMethod {
             Self::Shl => "shl",
             Self::Shr => "shr",
             Self::ToOwned => "toOwned",
+            Self::CloneInto => "cloneInto",
             Self::ToString => "toString",
             Self::Report => "report",
             Self::BuildHasher => "buildHasher",

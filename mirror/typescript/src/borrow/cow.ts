@@ -119,6 +119,7 @@ export function Clone<B, O>(owned: ToOwned<B, O>): Clone<Cow<B, O>> {
 			});
 		},
 	};
+	return record;
 }
 
 /** `PartialEq`: what each borrows, compared by `B`'s. */

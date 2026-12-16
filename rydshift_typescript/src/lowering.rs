@@ -10,6 +10,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::layout::LayoutFunction;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::num::{NumFunction, Numeric};
 use rydshift_ir::std_item::ops::OpsFunction;
@@ -107,8 +108,8 @@ fn through_program_record(value: &Expression) -> bool {
 /// Whether `callee` takes and gives every integer as the program holds it: an integer's own
 /// functions, a `NonZero`'s and the conversions between integers are the namespace of each type. A float's are
 /// the runtime's, and `to_bits` gives a `u64` the runtime holds. Room asked of a vector, a deque
-/// or a heap is checked exactly against what can be laid out, however large the count. A seek
-/// takes and gives positions as the program holds them.
+/// or a heap is checked exactly against what can be laid out, however large the count, and so
+/// is a `Layout` made of a size. A seek takes and gives positions as the program holds them.
 fn takes_as_held(callee: StdCallee) -> bool {
     if let StdCallee::Item(StdItem::Vec(function)) = callee {
         return matches!(
@@ -160,6 +161,8 @@ fn takes_as_held(callee: StdCallee) -> bool {
     }
     match callee {
         StdCallee::Item(StdItem::Atomic(_)) => true,
+        // A layout's size reaches `isize::MAX`, which the runtime counts exactly.
+        StdCallee::Item(StdItem::Layout(LayoutFunction::FromSizeAlign)) => true,
         StdCallee::Item(StdItem::Num(
             NumFunction::Method(Numeric::Int(_), _)
             | NumFunction::NonZero(_)

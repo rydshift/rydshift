@@ -1,4 +1,5 @@
-//! The record types of a unary operator, `Clone` and `Error`, and what a bound's projection gives.
+//! The record types of a unary operator, `Clone`, `ToOwned` and `Error`, and what a bound's
+//! projection gives.
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -7,6 +8,7 @@ use crate::runtime::trait_records::TraitMethod;
 use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type, Tys};
 
@@ -36,6 +38,52 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.ty_undefined(),
         )]);
         self.js.ty_intersection(vec![clone, clone_from])
+    }
+
+    /// `to_owned`, the impl's own `clone_into` where it writes one, and the record of `Owned`'s
+    /// `Borrow` of `Self` at its member.
+    pub(super) fn to_owned_record_type(&self, bound: &TraitRef, self_ty: &Type) -> TSType<'a> {
+        let owned = Type::Projection {
+            trait_ref: Box::new(bound.clone()),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Owned),
+        };
+        let Some(member) =
+            self.associated_bound_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned), 0)
+        else {
+            return self.js.ty_never();
+        };
+        let borrowed = TraitRef::of_types(
+            TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
+            owned.clone(),
+            vec![self_ty.clone()],
+        );
+        // A method, which checks its target bivariantly, as `cloneFrom`'s.
+        let clone_into = self.js.ty_literal(vec![self.js.optional_method_signature(
+            TraitMethod::CloneInto.as_str(),
+            Vec::new(),
+            vec![
+                JsParam {
+                    name: "value".to_string(),
+                    ty: Some(self.compile_type(self_ty)),
+                    optional: false,
+                },
+                JsParam {
+                    name: "target".to_string(),
+                    ty: Some(self.mutable_target(&owned)),
+                    optional: false,
+                },
+            ],
+            self.js.ty_undefined(),
+        )]);
+        self.js.ty_intersection(vec![
+            self.unary_record(TraitMethod::ToOwned, self_ty, &owned, false),
+            clone_into,
+            self.js.ty_literal(vec![self.js.property_signature(
+                &member,
+                self.std_dictionary_type(&borrowed),
+                true,
+            )]),
+        ])
     }
 
     /// The error that caused the value's, as a trait object, and the deprecated description and

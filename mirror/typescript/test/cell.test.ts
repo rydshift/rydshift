@@ -23,6 +23,8 @@ import {
 	borrowMut as borrowMutRefCell,
 	borrowRefCell,
 	get as getCell,
+	getMutCell,
+	getMutRefCell,
 	intoInnerCell,
 	newCell,
 	newRefCell,

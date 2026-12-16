@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { type BuildHasher, hashOne } from "../src/hash/build.ts";
-import { dynamic, of, record } from "../src/hash/forwarding.ts";
+import { borrowedHasher, dynamic, type HasherRecord, of, record } from "../src/hash/forwarding.ts";
 import type { Hasher } from "../src/hash/hash.ts";
 import type { Hash } from "../src/lang/traits.ts";
 import { CloneRandomState, newRandomState } from "../src/hash/random.ts";
 import { cloneDefaultHasher, DebugDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
 import { shown } from "../src/fmt/text.ts";
-import { deref } from "../src/lang/ref.ts";
+import { cell, deref, type Ref } from "../src/lang/ref.ts";
 import { arrayOf } from "../src/vec/indexing.ts";
 
 /** A hasher that records each `write` and each `write_u32`, as the fixtures' `Recorder` does. */
@@ -133,6 +133,21 @@ describe("a runtime hasher's record", () => {
 	});
 });
 
+describe("Hasher of a borrow of a borrow", () => {
+	it("reaches the hasher through each borrow, as `impl Hasher for &mut H` forwards", () => {
+		const summed = { sum: 0 };
+		const own: HasherRecord<{ sum: number }> = {
+			write: (target, bytes) => { target.sum += arrayOf(bytes).length; return undefined; },
+			finish: (target) => BigInt(target.sum),
+		};
+		const twice = borrowedHasher(borrowedHasher(own));
+		const place: Ref<Ref<{ sum: number }>> = cell(cell(summed));
+		twice.write(place, [1, 2, 3]);
+		expect(summed.sum).toBe(3);
+		expect(twice.finish(place)).toBe(3n);
+	});
+});
+
 describe("BuildHasher::hash_one", () => {
 	const hashing: Hash<number> = { hash: (value, hasher) => { hasher.writeU32(value); return undefined; } };
 	it("is the record's own where it has one", () => {
@@ -149,5 +164,15 @@ describe("BuildHasher::hash_one", () => {
 		const direct = new DefaultHasher();
 		direct.writeU32(5);
 		expect(hashOne(rusts, null, 5, hashing)).toBe(direct.finish());
+	});
+	it("drops the hasher it makes once it has finished", () => {
+		const events: string[] = [];
+		const made = new DefaultHasher();
+		const dropping: BuildHasher<null> = {
+			buildHasher: () => { events.push("built"); return made; },
+			Hasher_drop: (hasher) => { events.push(hasher === made ? "dropped" : "another"); },
+		};
+		hashOne(dropping, null, 5, hashing);
+		expect(events).toEqual(["built", "dropped"]);
 	});
 });
