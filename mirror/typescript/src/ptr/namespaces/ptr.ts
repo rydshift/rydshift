@@ -39,6 +39,7 @@ export {
 	placeAddress,
 	placed,
 	placedGeneric,
+	placedRow,
 	placeOf,
 	PointerClone,
 	referenced,

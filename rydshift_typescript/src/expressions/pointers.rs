@@ -29,7 +29,7 @@ pub(super) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw p
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether TypeScript holds a value of `pointee` by value, with no identity a pointer to it
     /// could keep: a borrow of one is a copy, or a `Ref` made for the borrow.
-    pub(super) fn held_by_value(&self, pointee: &Type) -> bool {
+    pub(crate) fn held_by_value(&self, pointee: &Type) -> bool {
         match pointee {
             Type::Unit | Type::TraitObject(_) => false,
             Type::Str | Type::Slice(_) | Type::Parameter(_) | Type::Projection { .. } => true,

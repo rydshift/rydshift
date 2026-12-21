@@ -3,7 +3,7 @@ import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import { lengthPointer, objectPointer, pointer } from "../fmt/pointer.ts";
 import type { Hasher } from "../hash/hash.ts";
-import { address as objectAddress, layElements, PlaceAddress, Placed, reserved } from "../lang/address.ts";
+import { address as objectAddress, layElements, PlaceAddress, Placed, placeElements, reserved, rowAddress } from "../lang/address.ts";
 import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
@@ -57,6 +57,25 @@ export function laidOut<V extends readonly unknown[] | SliceMut<unknown>>(
 ): V {
 	layElements(values instanceof SliceMut ? values.array : values, size, align, lying);
 	return values;
+}
+
+/**
+ * `values`, whose elements are objects of `size` bytes each, each of which the getter it is handed
+ * to gives where it lies in the row: at `lying`, the storage of the variable that holds the array,
+ * or else among the elements the array keeps.
+ */
+export function placedRow<V extends readonly unknown[] | SliceMut<unknown>>(
+	values: V, size: bigint, align: bigint, lying?: PlaceAddress,
+): V {
+	const array = elementsOf(values);
+	if (lying !== undefined) layElements(array, size, align, lying);
+	placeElements(array, rowAddress(array, size, align), size);
+	return values;
+}
+
+/** The array that holds the elements of `values`: its own, or the one a mutable view is of. */
+function elementsOf(values: readonly unknown[] | SliceMut<unknown>): readonly unknown[] {
+	return values instanceof SliceMut ? values.array : values;
 }
 
 /** The storage of a variable of `size` bytes that a pointer is made of a place of. */

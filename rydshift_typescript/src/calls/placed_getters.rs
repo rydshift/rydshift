@@ -48,7 +48,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Result<JsExpression<'a>, JsExpression<'a>> {
         let Some(ElementLayout::Row { size, align }) = self.row_layout_at(span, element) else {
-            return Err(value);
+            return Err(self.placed_objects(value, receiver, element, span));
         };
         let size = self.js.bigint(&size.to_string());
         let align = self.js.bigint(&align.to_string());
@@ -57,6 +57,37 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "laidOut"),
             [value, size, align].into_iter().chain(lying),
         ))
+    }
+
+    /// `value`, the receiver of the getter at `span` of a row of objects `element`, which gives
+    /// each where it lies in the row, where the crate reads the addresses of references to them:
+    /// an object is otherwise where it alone lies.
+    fn placed_objects(
+        &self,
+        value: JsExpression<'a>,
+        receiver: &Expression,
+        element: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if matches!(element, Type::Unit | Type::TraitObject(_)) || self.held_by_value(element) {
+            return value;
+        }
+        let Some(ElementLayout::Row { size, align }) =
+            self.body.get().and_then(|body| body.element_layout(span))
+        else {
+            return value;
+        };
+        if !self.addressed.own().holds(element) {
+            self.unplaced(element, span);
+            return value;
+        }
+        let size = self.js.bigint(&size.to_string());
+        let align = self.js.bigint(&align.to_string());
+        let lying = self.array_lying(receiver);
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "placedRow"),
+            [value, size, align].into_iter().chain(lying),
+        )
     }
 
     /// Where the elements of `receiver` lie where it borrows an array, perhaps made a slice: in
