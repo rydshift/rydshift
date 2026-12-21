@@ -2,7 +2,8 @@
 //! the island at this path as at its own, with the type it takes, and each crate whole, whose
 //! generic functions are among what it holds: one run at a type whose sampler is translated, and
 //! at one whose sampler only the island runs; one through an associated type generic over a
-//! constant of its own; and one through associated types that bound each other in a cycle.
+//! constant of its own; one through associated types that bound each other in a cycle; and a
+//! generic type of the crate's that calls a provided method only the island runs.
 
 mod declared {
     use super::{Parcel, checksum, kept, update};
@@ -33,6 +34,11 @@ mod declared {
         println!("{:?}", kept::turns::<kept::Fair>(5));
         println!("{:?}", turns_aside());
         println!("{:?} {:?}", kept::around::<u16>(), kept::around::<i32>());
+        println!(
+            "{} {}",
+            kept::Lister::new(kept::Compact).list(&[1, 22]),
+            kept::Lister::new(kept::Loud).list(&[3])
+        );
     }
 }
 

@@ -238,6 +238,55 @@ pub fn turns<Kind: Order>(held: u8) -> Vec<(u32, u8)> {
     (0..4).map(|added| turning.turn(held + added)).collect()
 }
 
+/// What writes numbers, as serde_json's `Formatter` does: its provided method only an island
+/// runs, which generic code of the crate calls of a type that takes it and of one that overrides
+/// it.
+pub trait Writes {
+    fn number(&mut self, out: &mut String, value: u32) {
+        set_aside!();
+        out.push_str(&value.to_string());
+    }
+
+    fn open(&mut self, out: &mut String) {
+        out.push('[');
+    }
+}
+
+pub struct Compact;
+
+impl Writes for Compact {}
+
+pub struct Loud;
+
+impl Writes for Loud {
+    fn number(&mut self, out: &mut String, value: u32) {
+        out.push_str(&format!("<{value}>"));
+    }
+}
+
+/// Writes lists through what it is generic over.
+pub struct Lister<W> {
+    writes: W,
+    out: String,
+}
+
+impl<W: Writes> Lister<W> {
+    pub fn new(writes: W) -> Self {
+        Lister {
+            writes,
+            out: String::new(),
+        }
+    }
+
+    pub fn list(mut self, values: &[u32]) -> String {
+        self.writes.open(&mut self.out);
+        for value in values {
+            self.writes.number(&mut self.out, *value);
+        }
+        self.out
+    }
+}
+
 /// A width that names others, each of which names it in turn.
 pub trait Width {
     type Half: Width;

@@ -206,6 +206,11 @@ trait Metered {
     }
 }
 
+/// Twice the reading, through the provided method generic code calls.
+fn provided_of<M: Metered>(meter: &M) -> u32 {
+    meter.provided()
+}
+
 impl Metered for Meter {
     fn reading(&self) -> u32 {
         self.reading
@@ -392,6 +397,7 @@ pub fn main() {
     let mut written = String::from("meter ");
     println!("{:?} {written:?}", meter.poured(&mut written));
     println!("{} {}", meter.provided(), meter.reading());
+    println!("{}", provided_of(&meter));
     println!("{} {}", Wrapper::<Inner>::width(), gauges::Gauge::from_a_macro());
     println!(
         "evaluated: {WIDTH} {} {} {:?} {:?} {:?} {} {}",
