@@ -8,6 +8,7 @@
 mod addressed;
 mod dereferenced;
 mod formatted;
+mod instances;
 mod kept;
 mod roots;
 mod storage;
@@ -20,6 +21,7 @@ pub use roots::{
 pub use addressed::{Addressed, CrateAddresses};
 pub use dereferenced::dereferenced_calls;
 pub use formatted::{formatted_reference, read_again};
+pub use instances::ParameterInstances;
 pub use kept::{Keeping, KeptReferences};
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
 
@@ -42,6 +44,16 @@ impl Addresses {
     pub fn read(&mut self, pointee: &Type) {
         if !self.read.contains(pointee) {
             self.read.push(pointee.clone());
+        }
+    }
+
+    /// Each read at the type parameters of a function, read instead at each type `instances`
+    /// says the crate instances them at, where it knows them all.
+    pub fn instance(&mut self, instances: &ParameterInstances) {
+        for read in std::mem::take(&mut self.read) {
+            for instanced in instances.instanced(&read) {
+                self.read(&instanced);
+            }
         }
     }
 

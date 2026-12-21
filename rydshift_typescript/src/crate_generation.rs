@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use oxc_allocator::Allocator;
 use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
-use rydshift_ir::places::{Addressed, CrateAddresses};
+use rydshift_ir::places::{Addressed, CrateAddresses, ParameterInstances};
 use rydshift_ir::plugin::{Islands, Kept};
 
 use super::decisions::{ItemDecisions, TsProgram};
@@ -40,6 +40,7 @@ pub(super) fn generated(
 ) -> Result<GeneratedCrate, String> {
     // What the crates it links address, its code hands and takes addressed as they do.
     let mut addressed = CrateAddresses::of(lowered.krate);
+    let instances = ParameterInstances::of(lowered.krate);
     loop {
         let kept = Kept::default();
         let context = CrateContext {
@@ -65,6 +66,7 @@ pub(super) fn generated(
             context.addresses.borrow_mut().read(pointee);
         }
         let files = modules(&context);
+        context.addresses.borrow_mut().instance(&instances);
         let refused = context.addresses.borrow().refused();
         if let Some(grown) = addressed.grown(refused) {
             drop(context);

@@ -11,7 +11,7 @@ use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::host::swift::isolation::MainActorItems;
-use rydshift_ir::places::CrateAddresses;
+use rydshift_ir::places::{CrateAddresses, ParameterInstances};
 use rydshift_ir::plugin::Kept;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::translation::Panics;
@@ -33,6 +33,7 @@ pub(crate) fn generated(
     let decisions: FxHashMap<SymbolId, &Decided> = krate.decisions.items().collect();
     let nothrow = nothrow::infer(krate, &index, &decisions, items);
     let mut addressed = CrateAddresses::of(krate);
+    let instances = ParameterInstances::of(krate);
     // The crate is generated again with shared references to what a generation refused
     // pointers to places it cannot name of addressed, until it refuses none.
     let (mut files, kept) = loop {
@@ -55,6 +56,7 @@ pub(crate) fn generated(
             context.addresses.borrow_mut().read(pointee);
         }
         let files = generated_modules(&context, krate, items);
+        context.addresses.borrow_mut().instance(&instances);
         let refused = context.addresses.borrow().refused();
         if let Some(grown) = addressed.grown(refused) {
             drop(context);
@@ -114,4 +116,3 @@ fn generated_modules(context: &CrateContext<'_>, krate: &Crate, items: &Items) -
         .filter_map(|module| SwiftCodegen::new(context, module).generate())
         .collect()
 }
-
