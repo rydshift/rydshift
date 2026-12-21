@@ -39,6 +39,9 @@ enum Settling {
     /// A call that throws without `try` in what a macro expands an argument of it to, after its
     /// `try`s were removed: its first argument is tried whole.
     case macroRetried
+    /// Both of those at once: the argument tried whole still covers what throws, so the `try`
+    /// that covers nothing is one of a closure in it, whose own `try`s are removed.
+    case macroClosuresUntried
     /// `_ = ` of what gives `()` now that it throws nothing: the call alone.
     case undiscarded
     /// A binding only what settling removed read: it binds nothing.

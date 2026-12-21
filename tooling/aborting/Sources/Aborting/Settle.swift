@@ -21,8 +21,8 @@ final class Settler: SyntaxRewriter {
             return tried.expression.with(\.leadingTrivia, tried.leadingTrivia)
         case .forced:
             return forced(tried)
-        case .uncaught, .unthrown, .closureUntried, .macroUntried, .macroRetried, .undiscarded,
-            .unread, nil:
+        case .uncaught, .unthrown, .closureUntried, .macroUntried, .macroRetried,
+            .macroClosuresUntried, .undiscarded, .unread, nil:
             return visited
         }
     }
@@ -40,20 +40,27 @@ final class Settler: SyntaxRewriter {
                     \.arguments,
                     OwnThrows().rewrite(expansion.arguments).cast(LabeledExprListSyntax.self)))
         case .macroRetried:
-            guard let first = expansion.arguments.first, !first.expression.is(TryExprSyntax.self)
-            else {
-                return visited
-            }
-            let tried = TryExprSyntax(
-                tryKeyword: .keyword(.try, trailingTrivia: .space),
-                expression: first.expression.with(\.leadingTrivia, []))
-                .with(\.leadingTrivia, first.expression.leadingTrivia)
-            var arguments = Array(expansion.arguments)
-            arguments[0] = first.with(\.expression, ExprSyntax(tried))
-            return ExprSyntax(expansion.with(\.arguments, LabeledExprListSyntax(arguments)))
+            return ExprSyntax(retried(expansion))
+        case .macroClosuresUntried:
+            let untried = ClosuresUntried().rewrite(retried(expansion).arguments)
+            return ExprSyntax(expansion.with(\.arguments, untried.cast(LabeledExprListSyntax.self)))
         case .untried, .uncaught, .unthrown, .forced, .closureUntried, .undiscarded, .unread, nil:
             return visited
         }
+    }
+
+    /// `expansion` with its first argument tried whole, where it is not already.
+    private func retried(_ expansion: MacroExpansionExprSyntax) -> MacroExpansionExprSyntax {
+        guard let first = expansion.arguments.first, !first.expression.is(TryExprSyntax.self) else {
+            return expansion
+        }
+        let tried = TryExprSyntax(
+            tryKeyword: .keyword(.try, trailingTrivia: .space),
+            expression: first.expression.with(\.leadingTrivia, []))
+            .with(\.leadingTrivia, first.expression.leadingTrivia)
+        var arguments = Array(expansion.arguments)
+        arguments[0] = first.with(\.expression, ExprSyntax(tried))
+        return expansion.with(\.arguments, LabeledExprListSyntax(arguments))
     }
 
     override func visit(_ node: SequenceExprSyntax) -> ExprSyntax {
@@ -213,7 +220,7 @@ func settlings(
             node = try enclosing(DoStmtSyntax.self, token, diagnostic)
         case .unthrown:
             node = try enclosing(ThrowStmtSyntax.self, token, diagnostic)
-        case .macroUntried, .macroRetried:
+        case .macroUntried, .macroRetried, .macroClosuresUntried:
             node = try enclosing(MacroExpansionExprSyntax.self, token, diagnostic)
         case .undiscarded:
             node = try enclosing(SequenceExprSyntax.self, token, diagnostic)
@@ -225,7 +232,12 @@ func settlings(
             }
             node = Syntax(closure)
         }
-        found[node.id] = settling
+        switch (found[node.id], settling) {
+        case (.macroUntried, .macroRetried), (.macroRetried, .macroUntried):
+            found[node.id] = .macroClosuresUntried
+        default:
+            found[node.id] = settling
+        }
     }
     return found
 }
@@ -307,6 +319,14 @@ private final class OwnThrows: SyntaxRewriter {
 
     override func visit(_ node: ClosureExprSyntax) -> ExprSyntax {
         ExprSyntax(node)
+    }
+}
+
+/// The `try`s of each closure in what it rewrites removed, as a closure's own are.
+private final class ClosuresUntried: SyntaxRewriter {
+    override func visit(_ node: ClosureExprSyntax) -> ExprSyntax {
+        ExprSyntax(node.with(\.statements, OwnThrows().rewrite(node.statements)
+            .cast(CodeBlockItemListSyntax.self)))
     }
 }
 

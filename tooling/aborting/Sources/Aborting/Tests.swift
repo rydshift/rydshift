@@ -6,7 +6,7 @@ import SwiftSyntax
 /// where a member of it other than a test does, as a witness that panics on purpose: it goes
 /// whole, as a type without one of its members conforms to nothing. A name is all a call says
 /// syntactically, so what shares one is taken to observe a panic too, which only leaves a test
-/// out.
+/// out; a label, a parameter or a member's name refers to none of them, and does not count.
 func panicObserving(_ trees: [SourceFileSyntax]) -> Set<String> {
     var bodies: [String: [Syntax]] = [:]
     for tree in trees {
@@ -34,7 +34,7 @@ func panicObserving(_ trees: [SourceFileSyntax]) -> Set<String> {
         for (name, found) in bodies where !observing.contains(name) {
             let names = found.contains { body in
                 body.tokens(viewMode: .sourceAccurate).contains { token in
-                    observing.contains(token.text)
+                    observing.contains(token.text) && refers(token)
                 }
             }
             if names {
@@ -44,6 +44,24 @@ func panicObserving(_ trees: [SourceFileSyntax]) -> Set<String> {
         }
     }
     return observing
+}
+
+/// Whether `token` names a declaration where it stands: an expression or a type made of the name
+/// alone, or the base of a member reached through it. A member reached through a value or a type
+/// is the type's, never a function or a type the tests declare at the top.
+private func refers(_ token: TokenSyntax) -> Bool {
+    if let type = token.parent?.as(IdentifierTypeSyntax.self) {
+        return type.name.id == token.id
+    }
+    guard let reference = token.parent?.as(DeclReferenceExprSyntax.self),
+        reference.baseName.id == token.id
+    else {
+        return false
+    }
+    guard let member = reference.parent?.as(MemberAccessExprSyntax.self) else {
+        return true
+    }
+    return member.declName.id != reference.id
 }
 
 /// Whether `function` is a test.
