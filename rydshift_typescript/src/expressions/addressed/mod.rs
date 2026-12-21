@@ -14,7 +14,7 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::places::{Keeping, KeptReferences};
+use rydshift_ir::places::{Keeping, KeptReferences, Use};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
@@ -377,14 +377,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// `to` is given the reference `from` holds.
     fn copy_addressed(&self, from: LocalId, to: LocalId) {
         let refused = self.addressed_locals.borrow_mut().copied(from, to);
-        for (pointee, span) in refused {
-            self.unplaced(&pointee, span);
+        for used in refused {
+            self.unplaced(&used.pointee, used.span);
         }
     }
 
     /// The place `local` refers to is read, or `local` is handed on, at `span`.
     pub(crate) fn use_addressed(&self, local: LocalId, pointee: &Type, span: SpanId) {
-        let refused = self.addressed_locals.borrow_mut().used(local, pointee, span);
+        let used = Use {
+            pointee: pointee.clone(),
+            span,
+            to: None,
+        };
+        let refused = self.addressed_locals.borrow_mut().used(local, used);
         if refused {
             self.unplaced(pointee, span);
         }
@@ -402,8 +407,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// `local` may hold a reference of no address.
     pub(crate) fn taint_addressed(&self, local: LocalId) {
         let refused = self.addressed_locals.borrow_mut().unplaced_in(local);
-        for (pointee, span) in refused {
-            self.unplaced(&pointee, span);
+        for used in refused {
+            self.unplaced(&used.pointee, used.span);
         }
     }
 

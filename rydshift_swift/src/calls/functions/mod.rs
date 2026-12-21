@@ -15,6 +15,7 @@ use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::Function;
+use rydshift_ir::places::Parameter;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -220,20 +221,37 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         // An addressed reference is handed as its `MutRef` where the function takes one, and
         // where it is the value of one of the function's type parameters.
-        let kept = arguments
-            .iter()
-            .zip(function.parameter_types())
-            .enumerate()
-            .filter(|(position, (argument, ty))| {
-                self.module.addressed_parameter(function, ty)
-                    || self.module.signature_ref(function, Slot::Parameter(*position), ty)
-                    || (matches!(ty.as_ref(), Type::Parameter(_) | Type::Projection { .. })
-                        && self.module.held_reference(&argument.ty))
-            })
-            .map(|(_, (argument, _))| argument)
-            .collect();
+        let mut kept = Vec::new();
+        for (position, (argument, ty)) in
+            arguments.iter().zip(function.parameter_types()).enumerate()
+        {
+            // The function's body says what it does with the place of what its own signature
+            // takes as an addressed reference.
+            let taken = self.module.addressed_parameter(function, &ty)
+                || self
+                    .module
+                    .signature_ref(function, Slot::Parameter(position), &ty);
+            if taken {
+                let parameter = Parameter {
+                    function: function.symbol,
+                    position,
+                };
+                self.operand_parameters.push((argument, parameter));
+            }
+            if taken
+                || (matches!(ty.as_ref(), Type::Parameter(_) | Type::Projection { .. })
+                    && self.module.held_reference(&argument.ty))
+            {
+                kept.push(argument);
+            }
+        }
         let passed_arguments = self.keeping(kept, |lowering| {
             lowering.passed_arguments(&passed, arguments, span, out)
+        });
+        self.operand_parameters.retain(|(operand, _)| {
+            !arguments
+                .iter()
+                .any(|argument| std::ptr::eq(*operand, argument))
         });
         let mut passed_arguments = passed_arguments?;
         let values = &mut passed_arguments.values;

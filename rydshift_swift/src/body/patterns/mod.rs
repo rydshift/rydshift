@@ -347,17 +347,6 @@ impl<'ir> Lowering<'ir, '_> {
                 self.value_local(local);
                 Some(place)
             }
-            // A slice moved or copied out of what holds it is the `MutSlice` it held, placed
-            // where it was made.
-            BindingRead::Move | BindingRead::Copy { .. }
-                if self.body.local(local).is_some_and(|declared| {
-                    self.module.addressed_reference(&declared.ty)
-                        && !self.module.held_reference(&declared.ty)
-                }) =>
-            {
-                self.hold_addressed(local);
-                Some(place)
-            }
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => Some(place),
             BindingRead::Relocated(storage) => {
                 let ty = self.body.local(local)?.ty.clone();

@@ -10,6 +10,7 @@ mod dereferenced;
 mod formatted;
 mod instances;
 mod kept;
+mod parameters;
 mod roots;
 mod storage;
 
@@ -23,7 +24,10 @@ pub use dereferenced::dereferenced_calls;
 pub use formatted::{formatted_reference, read_again};
 pub use instances::ParameterInstances;
 pub use kept::{Keeping, KeptReferences};
+pub use parameters::{Parameter, Use};
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
+
+use std::collections::BTreeMap;
 
 use crate::backend::Diagnostics;
 use crate::symbol::SpanId;
@@ -37,6 +41,11 @@ pub struct Addresses {
     /// What a reference reaches a part of where a pointer to the part is made of no place the
     /// back end can name, with the part.
     through: Vec<(Type, Type)>,
+    /// References of no place handed to parameters of the crate's functions, with what they
+    /// point at and where.
+    handed: Vec<(Parameter, Type, SpanId)>,
+    /// Where each function reads the places its parameters are handed, or hands them on.
+    parameters: BTreeMap<Parameter, Vec<Use>>,
 }
 
 impl Addresses {
@@ -62,6 +71,42 @@ impl Addresses {
         self.unplaced.push((pointee, span));
     }
 
+    /// A use of a reference of no place: refused where its place may be read, which a parameter
+    /// it is handed to decides by what its function does with it.
+    pub fn refuse(&mut self, refused: Use) {
+        match refused.to {
+            Some(parameter) => self.handed.push((parameter, refused.pointee, refused.span)),
+            None => self.unplaced.push((refused.pointee, refused.span)),
+        }
+    }
+
+    /// What `parameter`'s function does with the place it is handed: `uses`.
+    pub fn parameter(&mut self, parameter: Parameter, uses: Vec<Use>) {
+        self.parameters.entry(parameter).or_default().extend(uses);
+    }
+
+    /// The pointers made of places the back end cannot name whose addresses the crate may read,
+    /// with where each was made.
+    fn made(&self) -> Vec<(&Type, SpanId)> {
+        let read = |made: &Type| self.read.iter().any(|read| meets(read, made));
+        let placed = parameters::placed(
+            &self.parameters,
+            read,
+            self.handed.iter().map(|(parameter, _, _)| *parameter),
+        );
+        self.unplaced
+            .iter()
+            .map(|(made, span)| (made, *span))
+            .chain(
+                self.handed
+                    .iter()
+                    .filter(|(parameter, _, _)| placed.contains(parameter))
+                    .map(|(_, made, span)| (made, *span)),
+            )
+            .filter(|(made, _)| read(made))
+            .collect()
+    }
+
     /// The pointer to `part` made of no place the back end can name was made through a
     /// reference to `holder`, which keeps where `holder` lies once it is addressed.
     pub fn through(&mut self, holder: Type, part: Type) {
@@ -73,9 +118,8 @@ impl Addresses {
     /// addresses them makes of named places.
     pub fn refused(&self) -> Vec<Type> {
         let read = |made: &Type| self.read.iter().any(|read| meets(read, made));
-        self.unplaced
-            .iter()
-            .filter(|(made, _)| read(made))
+        self.made()
+            .into_iter()
             .map(|(made, _)| made.clone())
             .chain(
                 self.through
@@ -89,10 +133,8 @@ impl Addresses {
     /// Refuses, with `message`, each pointer made of a place the back end cannot name whose
     /// address the crate may read.
     pub fn check(&self, diagnostics: &dyn Diagnostics, message: &str) {
-        for (made, span) in &self.unplaced {
-            if self.read.iter().any(|read| meets(read, made)) {
-                diagnostics.error(*span, message.to_owned());
-            }
+        for (_, span) in self.made() {
+            diagnostics.error(span, message.to_owned());
         }
     }
 }
@@ -167,10 +209,10 @@ fn meets(read: &Type, made: &Type) -> bool {
 #[cfg(test)]
 mod tests {
     use super::{Addresses, meets};
-    use crate::symbol::{CrateKey, SpanId};
     use crate::call::TraitId;
     use crate::generics::{GenericArgument, GenericParamId, ParamOwner, Placeholder};
     use crate::std_item::{StdTrait, StdType};
+    use crate::symbol::{CrateKey, SpanId};
     use crate::types::{TraitObject, Ty, Type};
 
     fn parameter() -> Type {

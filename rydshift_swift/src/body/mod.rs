@@ -171,6 +171,12 @@ pub(crate) struct Lowering<'ir, 'module> {
     pub(crate) returns_addressed: bool,
     /// The operands of the call being lowered handed as addressed references' `MutRef`s.
     pub(crate) kept_operands: Vec<&'ir rydshift_ir::expression::Expression>,
+    /// Those of them handed to a parameter of a function of the crate's, with the parameter.
+    pub(crate) operand_parameters:
+        Vec<(&'ir rydshift_ir::expression::Expression, rydshift_ir::places::Parameter)>,
+    /// The parameter the addressed reference being lowered is handed to, where it is one of a
+    /// function of the crate's.
+    pub(crate) handed_to: Option<rydshift_ir::places::Parameter>,
     /// The locals of addressed references that hold the value they refer to
     /// (`addressed_references/`).
     pub(crate) valued: BTreeSet<LocalId>,
@@ -224,6 +230,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             kept_references: std::cell::RefCell::default(),
             returns_addressed: false,
             kept_operands: Vec::new(),
+            operand_parameters: Vec::new(),
+            handed_to: None,
             valued: BTreeSet::new(),
             std_closures: Vec::new(),
         }

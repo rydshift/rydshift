@@ -52,7 +52,12 @@ impl SwiftCodegen<'_> {
     }
 
     /// `<kind of pointers to pointee>.<name>`.
-    pub(super) fn kind_member(&self, pointee: &Type, name: &str, span: SpanId) -> Option<SwiftExpression> {
+    pub(super) fn kind_member(
+        &self,
+        pointee: &Type,
+        name: &str,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         Some(SwiftExpression::TypeName(self.pointer_kind(pointee, Some(span))?).member(name))
     }
 
@@ -251,8 +256,16 @@ impl<'ir> Lowering<'ir, '_> {
                     self.module.error(span, OBJECT_ELEMENTS);
                     return None;
                 }
-                if let Some(Type::Reference { pointee: viewed, .. }) =
-                    arguments.first().map(|argument| &argument.ty)
+                // The place of a slice a local holds is read where its elements are pointed at.
+                if let Some(argument) = arguments.first()
+                    && let ExpressionKind::Local(local) = &without_copy(argument).kind
+                    && self.holds_addressed(argument)
+                {
+                    self.use_addressed(*local, element, span);
+                }
+                if let Some(Type::Reference {
+                    pointee: viewed, ..
+                }) = arguments.first().map(|argument| &argument.ty)
                     && !self.module.addressed_reference(&Type::Reference {
                         mutable: false,
                         pointee: viewed.clone(),
@@ -328,7 +341,10 @@ impl<'ir> Lowering<'ir, '_> {
                 // The driver hands the layout of each slice's elements, in order.
                 let (first, second) = (first?, second?);
                 let left = match first {
-                    Type::Slice(_) => self.module.elements_address(left, first, (layouts, 0), span)?,
+                    Type::Slice(_) => {
+                        self.module
+                            .elements_address(left, first, (layouts, 0), span)?
+                    }
                     _ => self.module.pointer_address(left, first, span)?,
                 };
                 let position = usize::from(matches!(first, Type::Slice(_)));

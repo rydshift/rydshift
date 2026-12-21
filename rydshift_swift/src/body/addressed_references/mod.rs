@@ -23,8 +23,10 @@ use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::item::{Code, Function};
-use rydshift_ir::places::{Keeping, PlaceRoot, formatted_reference, place_root, read_again};
+use rydshift_ir::item::{Code, Function, Param};
+use rydshift_ir::places::{
+    Keeping, Parameter, PlaceRoot, Use, formatted_reference, place_root, read_again,
+};
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -114,7 +116,15 @@ impl<'ir> Lowering<'ir, '_> {
             .position(|kept| std::ptr::eq(*kept, expression))
         {
             self.kept_operands.swap_remove(position);
-            return self.addressed(expression, Keeping::Elsewhere, out);
+            let handed = self
+                .operand_parameters
+                .iter()
+                .position(|(kept, _)| std::ptr::eq(*kept, expression))
+                .map(|position| self.operand_parameters.swap_remove(position).1);
+            let outer = std::mem::replace(&mut self.handed_to, handed);
+            let made = self.addressed(expression, Keeping::Elsewhere, out);
+            self.handed_to = outer;
+            return made;
         }
         let value = self.stored_value(expression, out)?;
         // A copy of the reference reads what its operand refers to already.
@@ -413,11 +423,15 @@ impl<'ir> Lowering<'ir, '_> {
         match keeping {
             Keeping::Local(local) => {
                 let refused = self.kept_references.borrow_mut().unplaced_in(local);
-                for (pointee, span) in refused {
-                    self.unplaced(&pointee, span);
+                for used in refused {
+                    self.refuse(used);
                 }
             }
-            Keeping::Elsewhere => self.unplaced(pointee, span),
+            Keeping::Elsewhere => self.refuse(Use {
+                pointee: pointee.clone(),
+                span,
+                to: self.handed_to,
+            }),
         }
         made
     }
@@ -425,19 +439,40 @@ impl<'ir> Lowering<'ir, '_> {
     /// `to` is given the reference `from` holds.
     fn copy_addressed(&self, from: LocalId, to: LocalId) {
         let refused = self.kept_references.borrow_mut().copied(from, to);
-        for (pointee, span) in refused {
-            self.unplaced(&pointee, span);
+        for used in refused {
+            self.refuse(used);
         }
     }
 
-    /// The place `local` refers to is read, or `local` is handed on, at `span`.
+    /// The place `local` refers to is read, or `local` is handed on, at `span`: to the parameter
+    /// the reference being lowered is handed to, where it is one of the crate's.
     pub(crate) fn use_addressed(&self, local: LocalId, pointee: &Type, span: SpanId) {
-        if self
-            .kept_references
-            .borrow_mut()
-            .used(local, pointee, span)
-        {
-            self.unplaced(pointee, span);
+        let used = Use {
+            pointee: pointee.clone(),
+            span,
+            to: self.handed_to,
+        };
+        if self.kept_references.borrow_mut().used(local, used.clone()) {
+            self.refuse(used);
+        }
+    }
+
+    /// A use of a reference of no place, refused where its place may be read.
+    fn refuse(&self, used: Use) {
+        self.module.context.addresses.borrow_mut().refuse(used);
+    }
+
+    /// What the function being lowered does with the place each of `params` it holds as an
+    /// addressed reference is handed.
+    pub(crate) fn record_parameters(&self, function: SymbolId, params: &[Param]) {
+        let kept = self.kept_references.borrow();
+        for (position, param) in params.iter().enumerate() {
+            if kept.holds(param.local) {
+                self.module.context.addresses.borrow_mut().parameter(
+                    Parameter { function, position },
+                    kept.uses_from(param.local),
+                );
+            }
         }
     }
 

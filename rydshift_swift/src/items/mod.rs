@@ -428,6 +428,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {
             lowering.lower_into(&body.value, &Dest::Return, inner)
         });
+        lowering.record_parameters(function.symbol, params);
         let statements = if folding {
             folds::unescaped(&swift_params, statements, &output)
         } else {
