@@ -31,6 +31,7 @@ use crate::__rydshift_extern_std::sync::{Condvar, Mutex, PoisonError};
 use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, thread_local, vec::Vec};
 
 use super::held::Parted;
+use super::kept::Keeps;
 use super::{Decode, Encode, Fault, Input, Malformed, TooLong};
 
 /// The links the program makes have this bit clear, and those the island makes have it set.
@@ -115,8 +116,9 @@ trait Linked: Any {
     /// Writes the value of a strong reference the program holds, shown.
     fn written(&self) -> Option<Writing>;
 
-    /// Forgets where the value was, and gives the numbers of the cells that were in it.
-    fn emptied(&mut self) -> Vec<u64>;
+    /// Forgets where the value was, and gives the numbers of the cells that were in it and what
+    /// the value kept of the calls that gave it, which outlives the value.
+    fn emptied(&mut self) -> (Vec<u64>, Keeps);
 
     /// Does `act` of the allocation another crate's island is lent or handed (`foreign.rs`).
     fn foreign(&mut self, act: foreign::Act, input: &mut Input<'_>) -> Result<Vec<u8>, Malformed>;
@@ -273,11 +275,13 @@ pub fn answer_hold(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
         Parted::Forgotten
     })?;
     if last {
-        let cells = with_links(|links| {
+        let emptied = with_links(|links| {
             let entry = links.entries.get_mut(&link);
             entry.map(|entry| entry.0.emptied())
         });
-        super::cells::forget_all(&cells.unwrap_or_default());
+        let (cells, keeps) = emptied.unwrap_or_default();
+        super::cells::forget_all(&cells);
+        drop(keeps);
     }
     last.encode(output)?;
     output.append(&mut parts);

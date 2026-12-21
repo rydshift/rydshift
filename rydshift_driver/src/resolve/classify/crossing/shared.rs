@@ -9,6 +9,7 @@
 use rustc_middle::ty::{GenericArg, GenericArgsRef, Ty, TyKind, TypingEnv};
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::Why;
+use rydshift_ir::std_item::StdType;
 
 use super::lending::Behind;
 use super::proxies::adapters::objects::shares_object;
@@ -34,9 +35,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
         {
             return Err(Refused::of(ty, None));
         }
-        // What it borrows of one call's arguments is not kept for as long as the allocation.
+        // What an `Rc` borrows of the calls that gave it is kept until its value is dropped; an
+        // `Arc` may be let go of on another thread than the one that keeps that.
         let borrows = |part: GenericArg<'tcx>| part.as_region().is_some_and(|one| !one.is_static());
-        if self.holds_kept(held) && held.walk().any(borrows) {
+        if self.std_type(ty) != Some(StdType::Rc)
+            && self.holds_kept(held)
+            && held.walk().any(borrows)
+        {
             return Err(Refused::of(held, Some(Why::BorrowsLent)));
         }
         if self.handle(held, &mut Walked::default()) {

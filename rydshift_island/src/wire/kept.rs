@@ -220,6 +220,11 @@ impl Keeps {
         self.0.insert(Rc::as_ptr(&kept), kept);
     }
 
+    /// Keeps what `other` keeps too.
+    pub fn merge(&mut self, other: Keeps) {
+        self.0.extend(other.0);
+    }
+
     /// What a value given now keeps: what the innermost call shares, which the value may
     /// borrow.
     pub fn now() -> Keeps {

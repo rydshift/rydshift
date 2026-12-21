@@ -7,6 +7,7 @@ use super::super::held::{Held, Parted};
 use super::super::homes::Leaving;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
+use super::super::kept::Keeps;
 use super::aliased::aliased;
 use super::{
     Entry, ISLAND_LINK, Links, READ, foreign, is_showing, link, showing, with_links,
@@ -23,7 +24,7 @@ macro_rules! shared {
             use super::link::$module::Link;
             use super::{
                 Address, Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Leaving,
-                Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, aliased,
+                Keeps, Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, aliased,
                 is_showing, lend, showing, with_links, with_links_once,
             };
 
@@ -211,10 +212,12 @@ macro_rules! shared {
             impl<Value: ?Sized + Held + 'static> Give for Pointer<Value> {
                 fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
                     let at = Pointer::as_ptr(&self);
+                    let keeps = Keeps::now();
                     let number = with_links(|links| {
                         let number = linked::<Value>(links, address(at));
                         if let Some(link) = found::<Value>(links, number) {
                             link.strong.push(self);
+                            link.keeps.merge(keeps);
                         }
                         number
                     });

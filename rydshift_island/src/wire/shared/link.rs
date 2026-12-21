@@ -2,7 +2,7 @@
 
 use super::super::held::Held;
 use super::super::homes::Home;
-use super::{Change, Input, Linked, Malformed, Released, Writing, foreign};
+use super::{Change, Input, Keeps, Linked, Malformed, Released, Writing, foreign};
 
 macro_rules! link {
     ($module:ident, $pointer:ident, $let_go:ident) => {
@@ -12,7 +12,7 @@ macro_rules! link {
             use crate::__rydshift_extern_std::{boxed::Box, thread, vec::Vec};
 
             use super::{
-                Change, Held, Home, Input, Linked, Malformed, Released, Writing, foreign,
+                Change, Held, Home, Input, Keeps, Linked, Malformed, Released, Writing, foreign,
             };
 
             /// The references the island holds for the program, and where the value lent to the
@@ -42,6 +42,9 @@ macro_rules! link {
                 pub cells: Vec<u64>,
                 /// Where the program holds the values the island keeps that are in the value.
                 pub homes: Vec<Home>,
+                /// What the value keeps of the calls that gave it, which may borrow their
+                /// arguments: kept until the value is dropped.
+                pub keeps: Keeps,
             }
 
             impl<Value: ?Sized> Default for Link<Value> {
@@ -59,6 +62,7 @@ macro_rules! link {
                         reading: None,
                         cells: Vec::new(),
                         homes: Vec::new(),
+                        keeps: Keeps::default(),
                     }
                 }
             }
@@ -249,11 +253,11 @@ macro_rules! link {
                     Link::foreign(self, act, input)
                 }
 
-                fn emptied(&mut self) -> Vec<u64> {
+                fn emptied(&mut self) -> (Vec<u64>, Keeps) {
                     self.shown = None;
                     self.shown_weak = None;
                     self.homes.clear();
-                    mem::take(&mut self.cells)
+                    (mem::take(&mut self.cells), mem::take(&mut self.keeps))
                 }
             }
         }
