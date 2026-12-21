@@ -5,7 +5,8 @@
 //! its own module; and ones that take a function pointer, more of one signature than 256, a future
 //! answering a trait object, a trait object by reference or lent mutably, and a cell, or give back
 //! a boxed trait object, one whose bound names the function's own type parameter, or a struct or an
-//! enum holding one; one that tracks its caller; `const fn`s and functions a macro writes; and
+//! enum holding one; one that tracks its caller; `const fn`s and functions a macro writes, an
+//! `async` one among them; and
 //! statics and constants whose initializers read through raw pointers.
 
 use std::cell::Cell;
@@ -113,6 +114,18 @@ macro_rules! handing {
 impl Picker {
     handing!();
 }
+
+/// Writes an `async fn` that hands a function what it is given, its body the macro's.
+macro_rules! awaiting {
+    ($name:ident) => {
+        async fn $name(function: fn(u32) -> u32, value: u32) -> u32 {
+            set_aside!();
+            function(value) + 1
+        }
+    };
+}
+
+awaiting!(applied_later);
 
 /// Holds a function the program hands the island, a boxed object and a number.
 struct Scaling {
@@ -313,6 +326,10 @@ pub fn main() {
     match pin!(awaits_an_object(object)).as_mut().poll(&mut context) {
         Poll::Ready(length) => println!("ready {length}"),
         Poll::Pending => println!("pending"),
+    }
+    match pin!(applied_later(doubled, 20)).as_mut().poll(&mut context) {
+        Poll::Ready(value) => println!("ready later {value}"),
+        Poll::Pending => println!("pending later"),
     }
     println!("{}", takes_a_function(doubled));
     let offsets: Vec<fn(u32) -> u32> = vec![

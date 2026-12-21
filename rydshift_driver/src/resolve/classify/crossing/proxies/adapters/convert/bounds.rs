@@ -127,7 +127,7 @@ pub(super) fn captured<'tcx>(tcx: TyCtxt<'tcx>, opaque: Ty<'tcx>) -> Vec<Region<
 }
 
 /// What `future`, a trait object, an `impl Trait` or a parameter's type, gives.
-pub(super) fn future_output<'tcx>(tcx: TyCtxt<'tcx>, future: Ty<'tcx>) -> Option<Ty<'tcx>> {
+pub(in super::super) fn future_output<'tcx>(tcx: TyCtxt<'tcx>, future: Ty<'tcx>) -> Option<Ty<'tcx>> {
     let clauses = match future.kind() {
         ty::Dynamic(..) => object_clauses(tcx, future, tcx.types.unit),
         _ => opaque_bounds(tcx, future)?,

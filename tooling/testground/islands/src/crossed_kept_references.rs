@@ -2,7 +2,8 @@
 //! Values that stay in the island inside what the program shares with it or lends it: allocations
 //! of one, of what holds some and of a cell of one, weak references to them, values that change
 //! through a shared reference in a slice lent for a call, errors with payloads of the island's, and
-//! a reference given back to a generic struct that holds one.
+//! a reference given back to a generic struct that holds one. An allocation of one that borrows
+//! the text it was lent outlives the call, and the text with it.
 
 use std::cell::{Cell, RefCell};
 use std::fmt;
@@ -459,7 +460,41 @@ fn answers() {
     println!("{} {}", turned.turn(), dials.0.turn());
 }
 
+/// A place in text it borrows, behind a raw pointer, whose values stay in the island.
+pub struct Cursor<'text> {
+    text: &'text str,
+    at: *const u8,
+}
+
+impl Cursor<'_> {
+    /// The text from the place on.
+    pub fn rest(&self) -> String {
+        let skipped = self.at.addr() - self.text.as_ptr().addr();
+        self.text[skipped..].to_owned()
+    }
+}
+
+/// An allocation of a cursor at the third byte of `text`, which it borrows.
+pub fn shared_cursor(text: &str) -> Rc<Cursor<'_>> {
+    Rc::new(Cursor {
+        text,
+        at: text.as_ptr().wrapping_add(2),
+    })
+}
+
+fn borrows() {
+    let text = String::from("borrowed text");
+    let cursor = shared_cursor(&text);
+    let other = Rc::clone(&cursor);
+    println!("{} {}", cursor.rest(), Rc::strong_count(&other));
+    drop(cursor);
+    println!("{} {}", other.rest(), Rc::strong_count(&other));
+    drop(other);
+    println!("{text}");
+}
+
 pub fn main() {
+    borrows();
     shares();
     holds();
     changes();

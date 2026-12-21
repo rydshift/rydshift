@@ -190,9 +190,6 @@ impl<'tcx> Halves<'tcx> {
         let module = tcx.parent_module_from_def_id(def).to_local_def_id();
         let place = place(module)?;
         let macro_written = written_body(tcx, def)?.from_expansion();
-        if macro_written && tcx.asyncness(def).is_async() {
-            return Err(CannotCross::AdaptedBody.into());
-        }
         let mut named = parameters(tcx, def)?;
         if macro_written {
             for parameter in &mut named {
@@ -249,7 +246,11 @@ impl<'tcx> Halves<'tcx> {
                 } else {
                     call
                 };
-                let body = format!("{{ let value = {value}; {} }}", given.taken);
+                let body = format!(
+                    "{{ let value = {value}; {}{} }}",
+                    given.taken,
+                    if is_async { ".await" } else { "" }
+                );
                 runtime_function(tcx, def, &converting.declared, &named, &body)
             })
             .transpose()?;

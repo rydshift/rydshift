@@ -10,6 +10,7 @@ use rydshift_ir::island::shim::values::RUNTIME_OF;
 
 use super::super::values::named::{narrowest_module, visibility_within};
 use super::super::{clauses_written, printed};
+use super::convert::bounds::future_output;
 use super::convert::{CORE, Unwritten};
 use super::edits::Parameter;
 use super::number;
@@ -77,15 +78,23 @@ pub(super) fn runtime_function<'tcx>(
     } else {
         format!(" where {}", bounds.join(", "))
     };
+    // One in place of an `async fn`'s body is an `async fn` answering what its future does.
+    let (asynchronous, output) = if tcx.asyncness(def).is_async() {
+        let output = future_output(tcx, declared.output)
+            .ok_or(Unwritten::Refused(CannotCross::AdaptedBody))?;
+        ("async ", output)
+    } else {
+        ("", declared.output)
+    };
     // Nothing names it but the program's calls in place of the body, which the driver writes.
-    let narrowest = narrowest_module(tcx, declared.inputs.iter().copied().chain([declared.output]))
+    let narrowest = narrowest_module(tcx, declared.inputs.iter().copied().chain([output]))
         .unwrap_or(CRATE_DEF_ID.to_def_id());
     Ok(format!(
-        "#[doc(hidden)] {} {}fn {}{generics}({}) -> {}{bounds} {body}\n",
+        "#[doc(hidden)] {} {asynchronous}{}fn {}{generics}({}) -> {}{bounds} {body}\n",
         visibility_within(tcx, Some(narrowest)),
         if declared.is_unsafe { "unsafe " } else { "" },
         runtime_name(number(tcx, def)),
         parameters.join(", "),
-        printed(declared.output)
+        printed(output)
     ))
 }
