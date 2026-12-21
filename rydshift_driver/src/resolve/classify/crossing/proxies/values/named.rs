@@ -7,6 +7,7 @@ use rustc_middle::ty::print::PrintTraitRefExt;
 use rustc_middle::ty::{self, Region, Ty, TyCtxt, Visibility};
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 
+use super::super::slots::Slot;
 use super::super::{path_named, printed};
 use super::mentions::Mentions;
 use super::{Family, key_of, mention_name, value_name};
@@ -233,12 +234,40 @@ pub(in super::super) fn written_visibility<'tcx>(
     visibility_within(tcx, narrowest_module(tcx, types))
 }
 
+/// The visibility the proxies of `slots` are written at: that of the least visible type or trait
+/// of the crate's their bounds name, as an impl for a proxy may name the object of its trait.
+pub(in super::super) fn proxies_visibility<'tcx>(tcx: TyCtxt<'tcx>, slots: &[Slot<'tcx>]) -> String {
+    let bounds = || {
+        slots.iter().flat_map(|slot| {
+            slot.traits
+                .iter()
+                .chain(slot.others.iter().map(|other| &other.trait_ref))
+        })
+    };
+    let fixed = slots.iter().flat_map(|slot| {
+        slot.fixed
+            .values()
+            .chain(slot.others.iter().flat_map(|other| other.fixed.values()))
+            .copied()
+    });
+    let types = bounds()
+        .flat_map(|bound| bound.skip_binder().args.types())
+        .chain(fixed);
+    let traits = bounds().map(|bound| bound.def_id());
+    visibility_within(tcx, narrowest_named(tcx, named_by(types).chain(traits)))
+}
+
 /// The module the least visible type or trait of the crate's that `types` name is visible in, or
 /// none where each is public.
 pub(in super::super) fn narrowest_module<'tcx>(
     tcx: TyCtxt<'tcx>,
     types: impl Iterator<Item = Ty<'tcx>>,
 ) -> Option<DefId> {
+    narrowest_named(tcx, named_by(types))
+}
+
+/// Each type and trait object's trait `types` name.
+fn named_by<'tcx>(types: impl Iterator<Item = Ty<'tcx>>) -> impl Iterator<Item = DefId> {
     types
         .flat_map(|ty| ty.walk().filter_map(|part| part.as_type()))
         .filter_map(|part| match part.kind() {
@@ -246,6 +275,12 @@ pub(in super::super) fn narrowest_module<'tcx>(
             ty::Dynamic(predicates, _) => predicates.principal_def_id(),
             _ => None,
         })
+}
+
+/// The module the least visible of the crate's items among `named` is visible in, or none where
+/// each is public.
+fn narrowest_named(tcx: TyCtxt<'_>, named: impl Iterator<Item = DefId>) -> Option<DefId> {
+    named
         .filter(|named| named.is_local())
         .filter_map(|named| match tcx.visibility(named) {
             Visibility::Public => None,

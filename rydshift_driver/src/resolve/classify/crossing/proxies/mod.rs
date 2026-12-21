@@ -378,22 +378,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 implementations,
             });
         }
-        let named = found.slots.iter().flat_map(|slot| {
-            let bounds = slot
-                .traits
-                .iter()
-                .chain(slot.others.iter().map(|other| &other.trait_ref))
-                .flat_map(|bound| bound.skip_binder().args.types());
-            let fixed = slot
-                .fixed
-                .values()
-                .chain(slot.others.iter().flat_map(|other| other.fixed.values()))
-                .copied();
-            bounds.chain(fixed)
-        });
         let proxies = Proxies {
             lifetimes: found.lifetime_names(),
-            visibility: values::named::written_visibility(tcx, named),
+            visibility: values::named::proxies_visibility(tcx, &found.slots),
             slots: proxied,
             mentions: values::mention_slots(tcx, def, &found),
         };
