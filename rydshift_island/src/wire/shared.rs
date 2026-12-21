@@ -229,6 +229,7 @@ fn narrow(value: u64) -> Result<usize, Malformed> {
     usize::try_from(value).map_err(|_| Malformed::Shared)
 }
 
+mod aliased;
 mod foreign;
 mod link;
 mod pointers;

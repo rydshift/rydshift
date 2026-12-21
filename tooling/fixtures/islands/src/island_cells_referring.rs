@@ -3,9 +3,11 @@
 //! another, and a cell of a reference to a vector's cell, read on both sides as the one cell. An
 //! island function gives a cell of a reference to an atomic of its own, which the program changes
 //! where the island reads it. Cells of references to a value that stays in the island refer to it
-//! where it is kept: read through, changed through and replaced through by the island.
+//! where it is kept: read through, changed through and replaced through by the island. Cells of
+//! references to the program's `Rc` and `Weak` are read by the island without counting.
 
 use std::cell::{Cell, RefCell};
+use std::rc::{Rc, Weak};
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Reads through a raw pointer, which sets the function around it aside.
@@ -95,6 +97,26 @@ pub fn raised(slot: &RefCell<Option<&mut Gauge>>, by: u32, limit: u32) -> u32 {
     gauge.level()
 }
 
+/// How many strong references the allocation the slot refers to has while the island holds one
+/// more, and its text.
+pub fn counted(slot: &Cell<Option<&Rc<String>>>) -> (usize, String) {
+    set_aside!();
+    let Some(shared) = slot.get() else {
+        return (0, String::new());
+    };
+    let extra = Rc::clone(shared);
+    (Rc::strong_count(shared), format!("{extra}!"))
+}
+
+/// The text of what the weak reference the slot refers to points to, where it lives.
+pub fn upgraded(slot: &Cell<Option<&Weak<String>>>) -> Option<String> {
+    set_aside!();
+    let weak = slot.get()?;
+    let counts = (weak.strong_count(), weak.weak_count());
+    weak.upgrade()
+        .map(|text| format!("{} {counts:?}", text.to_uppercase()))
+}
+
 static TICKS: AtomicU32 = AtomicU32::new(0);
 
 /// A cell of a reference to the island's count of ticks.
@@ -132,7 +154,11 @@ pub fn main() {
     println!("list: {:?}", list.borrow());
     let ticker = ticker();
     ticker.get().fetch_add(5, Ordering::Relaxed);
-    println!("ticks: {} {}", ticks(), ticker.get().load(Ordering::Relaxed));
+    println!(
+        "ticks: {} {}",
+        ticks(),
+        ticker.get().load(Ordering::Relaxed)
+    );
     let low = Gauge::new("low", 3);
     let high = Gauge::new("high", 7);
     let pointed = Cell::new(&low);
@@ -154,4 +180,28 @@ pub fn main() {
         println!("raised past: {}", raised(&slot, 0, 20));
     }
     println!("main: {} {}", main_gauge.name(), main_gauge.level());
+    let text = Rc::new(String::from("shared"));
+    let other = Rc::clone(&text);
+    let counted_slot = Cell::new(Some(&text));
+    println!("counted: {:?}", counted(&counted_slot));
+    println!(
+        "after: {} {}",
+        Rc::strong_count(&text),
+        counted_slot
+            .get()
+            .is_some_and(|held| Rc::ptr_eq(held, &other))
+    );
+    drop(other);
+    println!("counted again: {:?}", counted(&counted_slot));
+    let weak = Rc::downgrade(&text);
+    println!("upgraded: {:?}", upgraded(&Cell::new(Some(&weak))));
+    let alone = Rc::new(String::from("gone"));
+    let gone = Rc::downgrade(&alone);
+    drop(alone);
+    println!("upgraded gone: {:?}", upgraded(&Cell::new(Some(&gone))));
+    println!(
+        "counts: {} {}",
+        Rc::strong_count(&text),
+        Rc::weak_count(&text)
+    );
 }

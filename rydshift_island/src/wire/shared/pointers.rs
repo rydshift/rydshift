@@ -7,6 +7,7 @@ use super::super::held::{Held, Parted};
 use super::super::homes::Leaving;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
+use super::aliased::aliased;
 use super::{
     Entry, ISLAND_LINK, Links, READ, foreign, is_showing, link, showing, with_links,
     with_links_once,
@@ -22,8 +23,8 @@ macro_rules! shared {
             use super::link::$module::Link;
             use super::{
                 Address, Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Leaving,
-                Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, is_showing, lend,
-                showing, with_links, with_links_once,
+                Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, aliased,
+                is_showing, lend, showing, with_links, with_links_once,
             };
 
             /// The link `number`, of an allocation of `Value`.
@@ -178,6 +179,21 @@ macro_rules! shared {
                         })?;
                     }
                     Ok(held)
+                }
+
+                /// One a cell holds a reference to is the program's, held for it again at once:
+                /// the reference borrows one that counts nothing.
+                fn borrowed(input: &mut Input<'_>) -> Result<Option<*const Self>, Malformed> {
+                    let held = Self::decode(input)?;
+                    let at = Pointer::as_ptr(&held);
+                    held.forget();
+                    Ok(Some(aliased::<Self>(
+                        address(at),
+                        |found: &Self| crate::__rydshift_extern_core::ptr::eq(Pointer::as_ptr(found), at),
+                        // SAFETY: the program holds a strong reference to the allocation for as
+                        // long as the borrow lasts, and the one made is never dropped.
+                        || unsafe { Pointer::from_raw(at) },
+                    ).cast_const()))
                 }
             }
 

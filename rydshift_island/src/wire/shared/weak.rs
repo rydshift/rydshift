@@ -8,6 +8,7 @@ use super::super::forget::Forget;
 use super::super::held::Held;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
+use super::aliased::aliased;
 use super::{Entry, Links, foreign, is_showing, link, pointers, with_links};
 
 /// What of the value follows a weak reference the program writes.
@@ -45,7 +46,7 @@ macro_rules! weak {
             use super::pointers::$module::{address, begin, found, is_read, linked, read_first};
             use super::{
                 Decode, Encode, Entry, Following, Forget, Give, Held, Input, Lent, Links,
-                Malformed, TooLong, Walker, is_showing, lend, with_links,
+                Malformed, TooLong, Walker, aliased, is_showing, lend, with_links,
             };
 
             /// A weak reference of link `number`, whose value was dropped before the program wrote
@@ -120,6 +121,21 @@ macro_rules! weak {
                         });
                     }
                     Ok(held)
+                }
+
+                /// One a cell holds a reference to is the program's, held for it again at once:
+                /// the reference borrows one that counts nothing.
+                fn borrowed(input: &mut Input<'_>) -> Result<Option<*const Self>, Malformed> {
+                    let held = Self::decode(input)?;
+                    let at = held.as_ptr();
+                    held.forget();
+                    Ok(Some(aliased::<Self>(
+                        at.cast::<u8>().addr(),
+                        |found: &Self| crate::__rydshift_extern_core::ptr::eq(found.as_ptr(), at),
+                        // SAFETY: the program holds a weak reference to the allocation for as
+                        // long as the borrow lasts, and the one made is never dropped.
+                        || unsafe { Weak::from_raw(at) },
+                    ).cast_const()))
                 }
             }
 

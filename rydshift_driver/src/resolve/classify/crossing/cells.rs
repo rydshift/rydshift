@@ -69,14 +69,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
         walked: &mut Walked,
     ) -> Result<(), Refused> {
         let env = TypingEnv::fully_monomorphized();
-        let shared = self.holds_within(borrowed, &mut Vec::new(), &|part| {
-            matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
-        });
+        // A strong or weak reference it borrows is the program's, which the island borrows one of
+        // that counts nothing; one inside what it borrows would be counted by the copy.
+        let counted = matches!(self.std_type(borrowed), Some(StdType::Rc | StdType::Weak));
+        let shared = !counted
+            && self.holds_within(borrowed, &mut Vec::new(), &|part| {
+                matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
+            });
         let celled = self.holds_within(borrowed, &mut Vec::new(), &|part| self.is_cell(part));
         let kept = self.handle(borrowed, &mut Walked::default());
         if shared
-            || !kept && self.holds_kept(borrowed)
-            || !(kept || celled || borrowed.is_freeze(self.tcx(), env))
+            || !kept && !counted && self.holds_kept(borrowed)
+            || !(kept || counted || celled || borrowed.is_freeze(self.tcx(), env))
         {
             return Err(Refused::of(ty, None));
         }

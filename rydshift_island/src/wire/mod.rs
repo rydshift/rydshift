@@ -325,6 +325,11 @@ pub trait Decode: Sized {
     fn referred(_input: &mut Input<'_>) -> Result<Option<*mut Self>, Malformed> {
         Ok(None)
     }
+
+    /// As `referred`, of a value a shared reference borrows, which may be one that is no place.
+    fn borrowed(input: &mut Input<'_>) -> Result<Option<*const Self>, Malformed> {
+        Self::referred(input).map(|found| found.map(<*mut Self>::cast_const))
+    }
 }
 
 fn encode_length(length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
