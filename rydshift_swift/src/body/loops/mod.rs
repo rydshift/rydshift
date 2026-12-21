@@ -319,6 +319,11 @@ impl<'ir> Lowering<'ir, '_> {
     /// The name a loop or a closure binds `item` to, and what its body begins with: a variable
     /// of it where Rust changes it, and the locals its pattern binds.
     pub(super) fn param_binding(&mut self, item: &'ir Param) -> Option<(String, Vec<Statement>)> {
+        // A slice the iterator yields is the `MutSlice` what it goes over held, placed where it
+        // was made.
+        if self.module.addressed_reference(&item.ty) && !self.module.held_reference(&item.ty) {
+            self.hold_addressed(item.local);
+        }
         let bound = self.bound_param(item)?;
         if !bound.bindings.is_empty() {
             self.module.error(

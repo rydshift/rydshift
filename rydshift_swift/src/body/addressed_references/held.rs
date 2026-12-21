@@ -41,9 +41,12 @@ impl<'ir> Lowering<'ir, '_> {
         if !self.module.held_reference(&inner.ty) {
             return match &inner.kind {
                 ExpressionKind::Local(local) => self.holds_addressed_local(*local),
-                ExpressionKind::Call { call, .. } => match &call.item {
+                // What the standard library hands back of what it was handed is that, placed.
+                ExpressionKind::Call { call, arguments } => match &call.item {
                     CallItem::Function(symbol) => self.gives_addressed(*symbol),
-                    CallItem::Std(_) | CallItem::Host(_) | CallItem::TraitMethod { .. } => false,
+                    CallItem::Std(_) | CallItem::Host(_) | CallItem::TraitMethod { .. } => {
+                        self.gives_ref(call, arguments, &inner.ty, inner.span)
+                    }
                 },
                 _ => false,
             };

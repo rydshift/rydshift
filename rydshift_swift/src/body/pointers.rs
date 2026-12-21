@@ -242,8 +242,8 @@ impl<'ir> Lowering<'ir, '_> {
             value
         };
         match function {
-            // The place of a slice's first element, which keeps no address: one the crate reads
-            // the address of is refused where it reads it.
+            // The place of a slice's first element, which lies where the slice's `MutSlice` keeps
+            // it once the crate reads the addresses of pointers to its elements.
             MemFunction::ElementsPointer => {
                 let slice = next("`as_ptr`")?;
                 let element = pointee_of(Some(ty))?;
@@ -251,11 +251,19 @@ impl<'ir> Lowering<'ir, '_> {
                     self.module.error(span, OBJECT_ELEMENTS);
                     return None;
                 }
-                self.module
-                    .context
-                    .addresses
-                    .borrow_mut()
-                    .unplaced(element.clone(), span);
+                if let Some(Type::Reference { pointee: viewed, .. }) =
+                    arguments.first().map(|argument| &argument.ty)
+                    && !self.module.addressed_reference(&Type::Reference {
+                        mutable: false,
+                        pointee: viewed.clone(),
+                    })
+                {
+                    self.module
+                        .context
+                        .addresses
+                        .borrow_mut()
+                        .through(viewed.as_ref().clone(), element.clone());
+                }
                 Some(raw("elementsPointer").call(vec![slice]))
             }
             MemFunction::PointerNull => Some(SwiftExpression::Typed {

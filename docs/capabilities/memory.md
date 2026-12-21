@@ -11,7 +11,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::enclosed_sizes` | held | held | not held | not held |
 | `fixtures::fat_pointers` | held | held | not held | not held |
 | `fixtures::float_bits` | held | held | not held | not held |
-| `fixtures::given_addresses` | held | not held | not held | not held |
+| `fixtures::given_addresses` | held | held | not held | not held |
 | `fixtures::framed_layouts` | held | held | not held | not held |
 | `fixtures::layout_queries` | held | held | not held | not held |
 | `fixtures::lent_slices` | held | held | not held | not held |
@@ -62,7 +62,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::slices_lent` | held | held | not held | not held |
 | `testground::slots_pinned` | held | held | not held | not held |
 | `testground::slots_uninit` | held | held | not held | not held |
-| `testground_addresses::std_addresses` | held | not held | not held | not held |
+| `testground_addresses::std_addresses` | held | held | not held | not held |
 | `testground::unselected_requirements` | held | held | not held | not held |
 | `testground::wide_sizes` | held | held | not held | not held |
 | `testground::wrapped_reads` | held | held | not held | not held |

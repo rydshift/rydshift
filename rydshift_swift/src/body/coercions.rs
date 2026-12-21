@@ -201,7 +201,9 @@ impl<'ir> Lowering<'ir, '_> {
                 let array = match (self.referent_address(operand), &**pointee) {
                     (Some(lying), _) => array.member("placed").call_labelled("at", lying),
                     (None, Type::Array { element, .. }) => {
-                        self.unplaced(&Type::Slice(element.clone()), span);
+                        let slice = Type::Slice(element.clone());
+                        self.unplaced(&slice, span);
+                        self.reached_reference(operand, &slice);
                         array
                     }
                     (None, _) => array,
@@ -327,15 +329,16 @@ impl<'ir> Lowering<'ir, '_> {
             pointee,
         }) = unpinned
         {
-            let future = self.future_argument(
-                value,
-                pointee,
-                std::slice::from_ref(proof),
-                PolledBy::Lent,
-                span,
-            )?
-            .member("laid")
-            .call(vec![made.clone()]);
+            let future = self
+                .future_argument(
+                    value,
+                    pointee,
+                    std::slice::from_ref(proof),
+                    PolledBy::Lent,
+                    span,
+                )?
+                .member("laid")
+                .call(vec![made.clone()]);
             let target = if let Type::Std(StdType::Pin, arguments) = ty {
                 arguments.first()
             } else {

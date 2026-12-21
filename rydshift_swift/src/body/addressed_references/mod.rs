@@ -11,6 +11,7 @@
 
 pub(crate) mod given;
 mod held;
+mod literals;
 pub(crate) mod placed;
 pub(crate) mod signatures;
 
@@ -200,6 +201,15 @@ impl<'ir> Lowering<'ir, '_> {
             return viewed;
         }
         let value = self.value(expression, out)?;
+        if let Some(lying) = self.literal_address(inner) {
+            return Some(Runtime::RawPointers.value().member("fixed").call_with(vec![
+                Argument::unlabelled(value),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: lying,
+                },
+            ]));
+        }
         Some(match pointee.as_ref() {
             Type::Slice(_) => self.unplaced_addressed(unplaced_slice(value), pointee, keeping, span),
             _ => self.unplaced_addressed(fixed(value), pointee, keeping, span),
@@ -307,7 +317,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let lying = self.referent_address(operand);
+        let lying = self.literal_address(operand).or_else(|| self.referent_address(operand));
         let array = self.value(operand, out)?;
         let place = match lying {
             Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![
@@ -319,6 +329,7 @@ impl<'ir> Lowering<'ir, '_> {
             ]),
             None => {
                 self.unplaced(pointee, span);
+                self.reached_reference(operand, pointee);
                 fixed(array)
             }
         };
