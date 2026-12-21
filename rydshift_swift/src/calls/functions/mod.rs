@@ -10,6 +10,7 @@ mod boxed_selves;
 mod glues;
 pub(super) mod trait_methods;
 
+use crate::body::addressed_references::signatures::Slot;
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
@@ -217,16 +218,23 @@ impl<'ir> Lowering<'ir, '_> {
         let passed: Vec<bool> = (0..arguments.len())
             .map(|position| member_place(self.module.context, function, position).is_some())
             .collect();
-        // An addressed reference a function of a module or of a type's own impl takes is handed
-        // as its `MutRef`.
-        self.kept_operands = arguments
+        // An addressed reference is handed as its `MutRef` where the function takes one, and
+        // where it is the value of one of the function's type parameters.
+        let kept = arguments
             .iter()
             .zip(function.parameter_types())
-            .filter(|(_, ty)| self.module.addressed_parameter(function, ty))
-            .map(|(argument, _)| argument)
+            .enumerate()
+            .filter(|(position, (argument, ty))| {
+                self.module.addressed_parameter(function, ty)
+                    || self.module.signature_ref(function, Slot::Parameter(*position), ty)
+                    || (matches!(ty.as_ref(), Type::Parameter(_) | Type::Projection { .. })
+                        && self.module.held_reference(&argument.ty))
+            })
+            .map(|(_, (argument, _))| argument)
             .collect();
-        let passed_arguments = self.passed_arguments(&passed, arguments, span, out);
-        self.kept_operands.clear();
+        let passed_arguments = self.keeping(kept, |lowering| {
+            lowering.passed_arguments(&passed, arguments, span, out)
+        });
         let mut passed_arguments = passed_arguments?;
         let values = &mut passed_arguments.values;
         self.lent_objects(values, arguments, function, span, out)?;

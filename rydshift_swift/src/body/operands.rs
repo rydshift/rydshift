@@ -87,10 +87,27 @@ impl<'ir> Lowering<'ir, '_> {
                         .collect(),
                 );
             }
+            // An addressed reference read for its value is of the type it refers to.
+            let kept = self
+                .kept_operands
+                .iter()
+                .any(|kept| std::ptr::eq(*kept, operand));
+            let read: &'ir Type = match &operand.ty {
+                Type::Reference {
+                    mutable: false,
+                    pointee,
+                } if !kept
+                    && self.module.held_reference(&operand.ty)
+                    && self.holds_addressed(operand) =>
+                {
+                    pointee
+                }
+                _ => &operand.ty,
+            };
             let mut needed = Vec::new();
             let mut value = match self.value(operand, &mut needed) {
                 Some(nested) if nested.nests_past(NESTED) => {
-                    Some(self.spill_typed(nested, &operand.ty, operand.span, &mut needed)?)
+                    Some(self.spill_typed(nested, read, operand.span, &mut needed)?)
                 }
                 value => value,
             };
@@ -148,7 +165,7 @@ impl<'ir> Lowering<'ir, '_> {
                 });
             }
             values.push(value?);
-            types.push((&operand.ty, operand.span));
+            types.push((read, operand.span));
         }
         self.constant_unused_holders(&owned, &mut values, out)?;
         Some(values)

@@ -54,8 +54,10 @@ impl SwiftCodegen<'_> {
                 };
                 // A reference Swift holds as what it refers to compares it by the impl of
                 // its own, which hands what it refers to the line that calls it; a `&mut`
-                // of a value that is not changed in place is a `MutRef` of it.
-                if !*mutable || types::mutable_reference_is_object(pointee) {
+                // of a value that is not changed in place, and a shared reference that keeps
+                // where its place lies, is a `MutRef` of it.
+                let held = !*mutable && self.held_reference(ty);
+                if (!*mutable && !held) || types::mutable_reference_is_object(pointee) {
                     let sites = if *mutable {
                         Runtime::MutableReference
                     } else {
@@ -95,6 +97,18 @@ impl SwiftCodegen<'_> {
                     );
                 }
                 match witnessed {
+                    Witnessed::Format(FmtTrait::Display) if held && !to_string_specialized(ty) => {
+                        runtime_type(
+                            Runtime::Unspecialized,
+                            vec![
+                                runtime_type(
+                                    Runtime::MutRef,
+                                    vec![self.swift_type(pointee, Some(span))?],
+                                )
+                                .member(name, vec![inner]),
+                            ],
+                        )
+                    }
                     Witnessed::Format(_)
                     | Witnessed::PartialEq
                     | Witnessed::PartialOrd

@@ -191,7 +191,21 @@ impl<'ir> Lowering<'ir, '_> {
             OptionResultFunction::OptionIsNoneOr => method("isNoneOr", rest, Panics::May),
             OptionResultFunction::OptionMapOr => method("mapOr", rest, Panics::May),
             OptionResultFunction::OptionMapOrElse => method("mapOrElse", rest, Panics::May),
-            // A shared reference is the value it refers to, and a copy of one Swift's own.
+            // A shared reference is the value it refers to, and a copy of one Swift's own; one that
+            // keeps where it lies is read for the value.
+            OptionResultFunction::OptionCopied | OptionResultFunction::OptionCloned
+                if payload(&held.ty).is_some_and(|payload| self.module.held_reference(payload)) =>
+            {
+                let value = receiver.member("placedValue").call(Vec::new());
+                if function == OptionResultFunction::OptionCopied {
+                    value
+                } else {
+                    value
+                        .member("cloned")
+                        .call(vec![witness(self, StdTrait::Clone)?])
+                        .tried()
+                }
+            }
             OptionResultFunction::OptionAsRef | OptionResultFunction::OptionCopied => receiver,
             OptionResultFunction::OptionCloned | OptionResultFunction::ResultCloned => {
                 method("cloned", vec![witness(self, StdTrait::Clone)?], Panics::May)

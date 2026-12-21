@@ -85,7 +85,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: format!("param{position}"),
                 ty: match passed {
                     Some(pointee) => self.swift_inout_type(pointee, span)?,
-                    None => self.swift_type(ty, span)?,
+                    None => self.requirement_slot_type(ty, span)?,
                 },
                 inout: passed.is_some(),
             });
@@ -131,7 +131,7 @@ impl<'ir> SwiftCodegen<'ir> {
             generics: witnesses.generics,
             params,
             throws: Some(panics()),
-            output: self.swift_type(&method.output, span)?,
+            output: self.requirement_slot_type(&method.output, span)?,
             requirements: witnesses.requirements,
             body: None,
         }))

@@ -34,6 +34,27 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         }
         let receiver = arguments.first()?;
+        // References to elements the crate reads the addresses of are the runtime's placed ones.
+        let mut placed = false;
+        rydshift_ir::walk_ref::visit_expression(receiver, &mut |part| {
+            let item = crate::types::iterators::yielded(&part.ty);
+            placed |= self.module.held_reference(&part.ty)
+                || item.is_some_and(|item| self.module.held_reference(&item))
+                || matches!(&part.ty, Type::Reference { pointee, .. }
+                if self.module.addressed_pointee(pointee.peel_references())
+                    || match pointee.as_ref() {
+                        Type::Slice(element) | Type::Array { element, .. } => {
+                            self.module.addressed_pointee(element)
+                        }
+                        Type::Std(rydshift_ir::std_item::StdType::Vec, elements) => elements
+                            .first()
+                            .is_some_and(|element| self.module.addressed_pointee(element)),
+                        _ => false,
+                    });
+        });
+        if placed {
+            return None;
+        }
         let chain = recognize_chain(receiver)?;
         match function {
             IterFunction::Fold if arguments.len() == 3 => {

@@ -413,11 +413,30 @@ impl<'ir> Lowering<'ir, '_> {
         let mut statements = Vec::new();
         let mut swift_params = Vec::new();
         let mut layers = Vec::new();
+        // A closure the standard library calls with other than the addressed references a
+        // parameter takes hands it their values, which have no place the back end names.
+        let fed = self
+            .std_closures
+            .iter()
+            .find(|(at, _)| *at == span)
+            .map(|(_, fed)| fed.clone());
         for param in params {
+            let valued = match (&param.ty, &fed) {
+                (Type::Reference { pointee, .. }, Some(fed))
+                    if self.module.held_reference(&param.ty) && fed.as_ref() != Some(&param.ty) =>
+                {
+                    self.value_local(param.local);
+                    Some(pointee.as_ref())
+                }
+                _ => None,
+            };
             let bound = self.bound_param(param)?;
             // Swift infers the hidden concrete type of an opaque result when the closure leaves
             // its parameter annotation out.
-            swift_params.push((bound.name, self.ty(&param.ty, param.span)?));
+            swift_params.push((
+                bound.name,
+                self.ty(valued.unwrap_or(&param.ty), param.span)?,
+            ));
             statements.extend(bound.statements);
             layers.push(Layer::parameter(
                 param.local,
@@ -442,7 +461,8 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // What follows its value never runs: it returns, or never ends.
         // A closure, or the body a future polls, gives what it returns as its value.
-        let returns_addressed = std::mem::replace(&mut self.returns_addressed, false);
+        let held_output = self.module.held_reference(output);
+        let returns_addressed = std::mem::replace(&mut self.returns_addressed, held_output);
         let _ = self.owning_layers(layers, span, &mut statements, |lowering, inner| {
             lowering.lower_into(body, &Dest::Return, inner)
         });

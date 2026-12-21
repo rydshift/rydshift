@@ -21,6 +21,7 @@ mod standard;
 pub(crate) mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
+use crate::body::addressed_references::signatures::Slot;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::island::home::Reached;
@@ -280,7 +281,18 @@ impl<'ir> SwiftCodegen<'ir> {
         // Each parameter, and what its pattern binds, is owned by the body.
         let mut layers = Vec::new();
         for (position, param) in params.iter().enumerate() {
+            // An addressed reference is taken as its `MutRef`, or as the value where code that
+            // holds it as one calls the function.
+            let slot = Slot::Parameter(position);
             let ty = match &param.ty {
+                ty if self.held_reference(ty) => {
+                    if self.signature_ref(function, slot, ty) {
+                        lowering.hold_addressed(param.local);
+                    } else {
+                        lowering.value_local(param.local);
+                    }
+                    self.slot_type(function, slot, ty, param.span)?
+                }
                 Type::Reference { pointee, .. } if self.addressed_parameter(function, &param.ty) => {
                     lowering.hold_addressed(param.local);
                     self.addressed_type(pointee, param.span)?
@@ -388,6 +400,10 @@ impl<'ir> SwiftCodegen<'ir> {
             name, witnesses, ..
         } = signature;
         let output = match &function.output {
+            ty if self.held_reference(ty) => {
+                lowering.returns_addressed = self.signature_ref(function, Slot::Output, ty);
+                self.slot_type(function, Slot::Output, ty, place)?
+            }
             Type::Reference { pointee, .. }
                 if self.addressed_parameter(function, &function.output) =>
             {

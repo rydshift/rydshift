@@ -78,6 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        self.keep_held(fields.iter());
         let values = self.operands(fields.iter(), out)?;
         let case = |name: &str, values: Vec<SwiftExpression>, lowering: &mut Self| {
             let swift_type = lowering.ty(ty, span)?;

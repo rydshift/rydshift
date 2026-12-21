@@ -5,8 +5,8 @@ mod fields;
 mod path_patterns;
 pub(super) mod process_output;
 pub(crate) mod standard;
-mod standard_patterns;
 mod standard_names;
+mod standard_patterns;
 
 use std::borrow::Cow;
 
@@ -121,6 +121,7 @@ impl<'ir> Lowering<'ir, '_> {
         let (kind, declared) = self.declared_variant(VariantOf { symbol, variant }, span)?;
         let kept = self.module.kept_destructor(&made.ty, destructor, span)?;
         let swift_type = self.ty(&made.ty, span)?;
+        self.keep_held(fields.iter().map(|(_, value)| value));
         let mut values = self.operands(fields.iter().map(|(_, value)| value), out)?;
         // A type generic over a callable holds each field of one in the form its declaration
         // erases it to, as a call of a function generic over one hands it.

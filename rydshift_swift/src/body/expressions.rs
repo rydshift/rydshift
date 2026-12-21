@@ -59,11 +59,12 @@ impl<'ir> Lowering<'ir, '_> {
                 operand,
                 bound_parts,
             } => self.copied(operand, bound_parts, span, out),
-            // A shared reference is the value it refers to.
+            // A shared reference is the value it refers to, or where it is one the `MutRef` of
+            // what it refers to.
             ExpressionKind::Borrow {
                 mutable: false,
                 place,
-            } => self.value(place, out),
+            } => self.held_operand(place, out),
             ExpressionKind::Deref(inner)
                 if matches!(inner.ty, Type::Reference { mutable: false, .. }) =>
             {
@@ -103,6 +104,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.framed_call(called, expression)
             }
             ExpressionKind::Tuple(parts) => {
+                self.keep_held(parts.iter());
                 let values = self.operands(parts.iter(), out)?;
                 Some(match values.as_slice() {
                     [] => SwiftExpression::Tuple(Vec::new()),
@@ -111,6 +113,7 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
             ExpressionKind::Array(elements) => {
+                self.keep_held(elements.iter());
                 let mut values = self.operands(elements.iter(), out)?;
                 if let Type::Array { element, .. } = &expression.ty {
                     for value in &mut values {
@@ -232,7 +235,14 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 None
             }
-            ExpressionKind::CallValue { .. } => self.call_value(expression, span, out),
+            // A callable takes an addressed reference as its `MutRef`, as its type writes it.
+            ExpressionKind::CallValue { arguments, .. } => {
+                let kept = arguments
+                    .iter()
+                    .filter(|argument| self.module.held_reference(&argument.ty))
+                    .collect();
+                self.keeping(kept, |lowering| lowering.call_value(expression, span, out))
+            }
             // One a clone makes again is made by a function of what it takes.
             ExpressionKind::Closure {
                 kind:

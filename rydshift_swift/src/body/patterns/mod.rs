@@ -151,8 +151,14 @@ impl<'ir> Lowering<'ir, '_> {
                 mutability,
                 pointee,
             } => {
+                // An addressed reference is matched in the `MutRef` that holds it.
+                let held = self.module.held_reference(&Type::Reference {
+                    mutable: false,
+                    pointee: rydshift_ir::types::Ty::new(pointee.clone()),
+                });
                 let referred = match mutability {
                     ReferenceMutability::Mutable if !lends_itself(pointee) => place.member("value"),
+                    ReferenceMutability::Shared if held => place.member("value"),
                     ReferenceMutability::Mutable | ReferenceMutability::Shared => place,
                 };
                 self.pattern(pattern, referred, pointee, span, matched)
@@ -330,6 +336,17 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         match read {
+            // A binding by reference of a value held by value holds the value, which has no
+            // place the back end names.
+            BindingRead::Shared
+                if self
+                    .body
+                    .local(local)
+                    .is_some_and(|declared| self.module.held_reference(&declared.ty)) =>
+            {
+                self.value_local(local);
+                Some(place)
+            }
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => Some(place),
             BindingRead::Relocated(storage) => {
                 let ty = self.body.local(local)?.ty.clone();
@@ -376,7 +393,12 @@ impl<'ir> Lowering<'ir, '_> {
             let ty = declared.ty.clone();
             let glue = self.module.has_glue(&ty, declared.span)?;
             let mutable = self.variable(local);
-            let swift_type = self.ty(&ty, span)?;
+            let swift_type = match &ty {
+                Type::Reference { pointee, .. } if self.valued.contains(&local) => {
+                    self.ty(pointee, span)?
+                }
+                _ => self.ty(&ty, span)?,
+            };
             let name = self.declare(local, span);
             if glue {
                 owned.push((local, name.clone()));

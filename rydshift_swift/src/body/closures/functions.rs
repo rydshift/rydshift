@@ -6,6 +6,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
+use crate::body::addressed_references::signatures::Slot;
 use crate::index::Owner;
 use crate::items::inout::{handed, takes_inout};
 use crate::runtime::Runtime;
@@ -116,17 +117,26 @@ impl<'ir> Lowering<'ir, '_> {
         call: Option<&'ir Call>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        // A function that keeps addressed references is handed and gives them as their values by
-        // code calling it as a value: those it is handed have no address.
-        let addressed_output = self
-            .module
-            .addressed_parameter(function, &function.output);
-        let addressed_params: Vec<bool> = function
+        // Code calling a function as a value hands and takes addressed references as their type
+        // writes them: the `MutRef` of a value Swift holds by value, which a function that holds
+        // it as the value reads, and the elements of a slice, which have no address there.
+        let slot = |ty: &Type, slot: Slot| {
+            if self.module.held_reference(ty) {
+                (!self.module.signature_ref(function, slot, ty)).then_some(Adapted::Valued)
+            } else {
+                self.module
+                    .addressed_parameter(function, ty)
+                    .then_some(Adapted::Slice)
+            }
+        };
+        let adapted_output = slot(&function.output, Slot::Output);
+        let adapted_params: Vec<Option<Adapted>> = function
             .parameter_types()
             .iter()
-            .map(|ty| self.module.addressed_parameter(function, ty))
+            .enumerate()
+            .map(|(position, ty)| slot(ty, Slot::Parameter(position)))
             .collect();
-        let addresses = addressed_output || addressed_params.contains(&true);
+        let addresses = adapted_output.is_some() || adapted_params.iter().any(Option::is_some);
         if !function.caller.tracks()
             && !takes_inout(self.module.context, function)
             && !self.module.context.main_actor.runs_on_main(function.symbol)
@@ -150,17 +160,13 @@ impl<'ir> Lowering<'ir, '_> {
         for (position, ty) in function.parameter_types().into_iter().enumerate() {
             let name = self.fresh("argument");
             params.push((name.clone(), self.ty(&ty, span)?));
-            let argument = match ty.as_ref() {
-                Type::Reference { pointee, .. }
-                    if addressed_params.get(position).copied().unwrap_or(false) =>
-                {
+            let argument = match (ty.as_ref(), adapted_params.get(position).copied().flatten()) {
+                (_, Some(Adapted::Valued)) => SwiftExpression::Name(name).member("value"),
+                (Type::Reference { pointee, .. }, Some(Adapted::Slice)) => {
                     self.unplaced(pointee, span);
-                    Runtime::RawPointers
-                        .value()
-                        .member("fixed")
-                        .call(vec![SwiftExpression::Name(name)])
+                    crate::body::addressed_references::unplaced_slice(SwiftExpression::Name(name))
                 }
-                _ => SwiftExpression::Name(name),
+                (_, Some(Adapted::Slice) | None) => SwiftExpression::Name(name),
             };
             arguments.push(handed(self.module.context, function, position, argument));
         }
@@ -191,11 +197,28 @@ impl<'ir> Lowering<'ir, '_> {
             params,
             throws: Some(panics()),
             output: self.ty(&function.output, span)?,
-            body: vec![Statement::Return(Some(if addressed_output {
-                callee.call(arguments).member("value").tried()
-            } else {
-                callee.call(arguments).tried()
-            }))],
+            body: vec![Statement::Return(Some(
+                match (adapted_output, &function.output) {
+                    (Some(Adapted::Slice), _) => callee.call(arguments).member("shared").tried(),
+                    (Some(Adapted::Valued), Type::Reference { pointee, .. }) => {
+                        self.unplaced(pointee, span);
+                        Runtime::RawPointers
+                            .value()
+                            .member("fixed")
+                            .call(vec![callee.call(arguments).tried()])
+                    }
+                    (Some(Adapted::Valued) | None, _) => callee.call(arguments).tried(),
+                },
+            ))],
         })
     }
+}
+
+/// How a function called as a value is adapted at an addressed reference it takes or gives.
+#[derive(Clone, Copy)]
+enum Adapted {
+    /// Written as a `MutRef`, which the function holds as the value.
+    Valued,
+    /// A slice whose elements the function keeps where they lie, written as the elements.
+    Slice,
 }

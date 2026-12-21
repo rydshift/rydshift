@@ -128,6 +128,8 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let ty = self.swift_type(&constant.ty, span)?;
         let mut lowering = Lowering::new(self, &constant.body, constant.symbol);
+        // A constant of an addressed reference is its `MutRef`, as its type writes it.
+        lowering.returns_addressed = self.held_reference(&constant.ty);
         let mut body = Vec::new();
         // What follows the value never runs: it returns.
         let _ = lowering.lower_into(&constant.body.value, &Dest::Return, &mut body);

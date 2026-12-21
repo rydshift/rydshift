@@ -9,7 +9,7 @@ extension RawPointers {
 
         public static func address(_ pointer: MutSlice<Element>?) -> Swift.UInt {
             guard let pointer else { return 0 }
-            return pointer.address(Kind.rust.size)
+            return pointer.address(ElementRow(Kind.rust))
         }
 
         @inlinable public static func extent(_ pointer: MutSlice<Element>?) -> Swift.UInt? {
@@ -22,7 +22,7 @@ extension RawPointers {
         public typealias Value = MutSlice<Element>
 
         public static func fmt(_ value: MutSlice<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
-            try formatter.lengthPointer(value.address(Kind.rust.size), Swift.UInt(value.count))
+            try formatter.lengthPointer(value.address(ElementRow(Kind.rust)), Swift.UInt(value.count))
         }
     }
 }

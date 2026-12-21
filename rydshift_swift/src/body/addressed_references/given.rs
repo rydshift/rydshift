@@ -1,0 +1,171 @@
+//! What calls give and are handed of addressed references: the `MutRef` a call gives back where
+//! it is handed it, or where it is a function of the crate that keeps the place; the value code
+//! that holds it as one gives; the calls refused for giving, nested in what they give, one made
+//! of no place the back end names; and the items a consumer reads as values.
+
+use rydshift_ir::call::{Call, CallItem, TraitMethodId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::Lowering;
+use super::signatures::Slot;
+
+impl<'ir> Lowering<'ir, '_> {
+    /// Whether the call `call` gives the addressed reference `output` as its `MutRef`.
+    pub(crate) fn gives_ref(
+        &self,
+        call: &Call,
+        arguments: &[Expression],
+        output: &Type,
+        span: SpanId,
+    ) -> bool {
+        let Type::Reference { pointee, .. } = output else {
+            return false;
+        };
+        match &call.item {
+            CallItem::Function(symbol) => {
+                self.module
+                    .context
+                    .index
+                    .function(*symbol)
+                    .is_some_and(|(_, callee)| {
+                        let declared = &callee.output;
+                        self.module.signature_ref(callee, Slot::Output, declared)
+                            || matches!(declared, Type::Parameter(_) | Type::Projection { .. })
+                    })
+            }
+            CallItem::TraitMethod {
+                method: TraitMethodId::User(method),
+                ..
+            } => self.module.requirement_ref(*method, Slot::Output, output),
+            CallItem::Std(_)
+            | CallItem::Host(_)
+            | CallItem::TraitMethod {
+                method: TraitMethodId::Std(_),
+                ..
+            } => self.handed_reference(pointee, arguments, span),
+        }
+    }
+
+    /// Whether a call at `span` is handed a shared reference to `pointee` it may give back: one
+    /// nested in an argument, or one an argument is that the callee takes as a value of a type
+    /// parameter of its own.
+    fn handed_reference(&self, pointee: &Type, arguments: &[Expression], span: SpanId) -> bool {
+        arguments.iter().enumerate().any(|(position, argument)| {
+            if let Type::Reference {
+                mutable: false,
+                pointee: handed,
+            } = &argument.ty
+                && **handed == *pointee
+            {
+                return self.body.generic_operand(span, position);
+            }
+            let mut held = Vec::new();
+            argument.ty.shared_pointees(&mut held);
+            held.contains(pointee)
+        })
+    }
+
+    /// Refuses, at `span`, each shared reference to a value the crate reads the addresses of that
+    /// a call made outside this generation gives nested in what it gives without being handed it,
+    /// as no borrow placed it, but where a getter of the standard library's places it where the
+    /// driver lays out what it gets from. A shared one the call gives on its own is followed where
+    /// it is kept (`addressed`).
+    pub(crate) fn unplaced_shared_given(
+        &self,
+        output: &Type,
+        arguments: &[Expression],
+        span: SpanId,
+    ) {
+        let mut shared = Vec::new();
+        match output {
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } => pointee.shared_pointees(&mut shared),
+            Type::Reference { mutable: true, .. }
+            | Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::RawPointer { .. }
+            | Type::Slice(_)
+            | Type::Array { .. }
+            | Type::Tuple(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => output.shared_pointees(&mut shared),
+        }
+        shared.retain(|pointee| self.module.addressed_pointee(pointee));
+        for pointee in &shared {
+            if !self.handed_reference(pointee, arguments, span) && !self.placed_getter(span) {
+                self.unplaced(pointee, span);
+            }
+        }
+    }
+
+    /// Refuses, at `span`, a call of generic code handed addressed references nested in what it
+    /// takes, which it holds as the values they refer to, or a callable that takes or gives one,
+    /// which it calls with and takes the values.
+    pub(crate) fn unplaced_handed(&self, call: &Call, arguments: &[Expression], span: SpanId) {
+        let CallItem::Function(symbol) = &call.item else {
+            return;
+        };
+        let Some((_, callee)) = self.module.context.index.function(*symbol) else {
+            return;
+        };
+        for (declared, argument) in callee.parameter_types().iter().zip(arguments) {
+            if !declared.mentions_parameters() {
+                continue;
+            }
+            let mut nested = Vec::new();
+            match &argument.ty {
+                Type::Reference { pointee, .. } => pointee.shared_pointees(&mut nested),
+                Type::Function { params, output, .. } => {
+                    for ty in params.iter().chain(std::iter::once(output.as_ref())) {
+                        if let Type::Reference {
+                            mutable: false,
+                            pointee,
+                        } = ty
+                        {
+                            nested.push(pointee.as_ref().clone());
+                        }
+                    }
+                }
+                other => other.shared_pointees(&mut nested),
+            }
+            for pointee in nested {
+                if self.module.addressed_pointee(&pointee) {
+                    self.unplaced(&pointee, span);
+                }
+            }
+        }
+    }
+
+    /// Whether the call at `span` is a getter of the standard library's whose elements the driver
+    /// lays out, which the back end places what it gives in.
+    pub(crate) fn placed_getter(&self, span: SpanId) -> bool {
+        self.body.element_layout(span).is_some()
+    }
+}
+
+/// What a value of type `receiver`, an iterator, an `Option` or a `Result`, yields or holds.
+pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
+    if let Some(item) = receiver.iterator_item() {
+        return Some(item.clone());
+    }
+    if let Type::Std(StdType::Option | StdType::Result, held) = receiver.peel_references() {
+        held.first().cloned()
+    } else {
+        None
+    }
+}

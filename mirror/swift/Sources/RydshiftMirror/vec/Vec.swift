@@ -14,6 +14,8 @@ public final class Vec<Held> {
     @usableFromInline var viewers: Viewers? = nil
     /// The slots past its length, once code reached them (`Spare.swift`).
     var spare: AnyObject? = nil
+    /// Where its elements lie, once the program reads where (`ElementPlaces.swift`).
+    lazy var elementsLying = ElementLying()
 
     @inlinable public var elements: [Held] {
         _read { yield storedElements }

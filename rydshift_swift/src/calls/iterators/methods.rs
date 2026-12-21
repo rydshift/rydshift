@@ -42,6 +42,18 @@ impl<'ir> Lowering<'ir, '_> {
         output: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        // References that keep where they lie are read as the values they refer to where the
+        // items are copied, cloned or accumulated.
+        let held_items = matches!(
+            function,
+            IterFunction::Copied | IterFunction::Cloned | IterFunction::Sum | IterFunction::Product
+        ) && yielded(&receiver.ty)
+            .is_some_and(|item| self.module.held_reference(&item));
+        let iterator = if held_items && function != IterFunction::Copied {
+            iterator.member("placedValues").call(Vec::new())
+        } else {
+            iterator
+        };
         let call_method = |name: &str, arguments: Vec<SwiftExpression>, panics: Panics| {
             let called = iterator.clone().member(name).call(arguments);
             match panics {
@@ -108,6 +120,7 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::Fuse => call_method("fuse", rest, Panics::Never),
             IterFunction::FuseFused => call_method("fuseFused", rest, Panics::Never),
             IterFunction::Peekable => call_method("peekable", rest, Panics::Never),
+            IterFunction::Copied if held_items => call_method("placedCopied", rest, Panics::Never),
             IterFunction::Copied => call_method("copied", rest, Panics::Never),
             IterFunction::Cloned => call_method(
                 "cloned",

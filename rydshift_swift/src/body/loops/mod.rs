@@ -4,6 +4,7 @@
 //! (`owned.rs`).
 
 mod crate_iterators;
+mod integers;
 mod owned;
 
 use rydshift_ir::call::std_methods::StdTraitMethodName;
@@ -21,7 +22,6 @@ use rydshift_ir::types::Type;
 use super::patterns::{Matched, tested};
 use super::{Dest, Lowering, Target};
 use crate::runtime::Runtime;
-use crate::swift::names::{Access, Locals, statement_names};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 use crate::types::iterators::yielded;
@@ -32,6 +32,18 @@ pub(crate) struct BoundParam {
     pub(crate) name: String,
     pub(crate) statements: Vec<Statement>,
     pub(crate) bindings: Vec<(LocalId, String)>,
+}
+
+/// A `for` loop: its target, what each iteration binds, what it goes over, its body, the impl
+/// of `Iterator` that steps it where it is no iterator of the standard library's, and its span.
+#[derive(Clone, Copy)]
+pub(crate) struct Looped<'ir> {
+    pub(crate) id: TargetId,
+    pub(crate) item: &'ir Param,
+    pub(crate) iterable: &'ir Expression,
+    pub(crate) body: &'ir Expression,
+    pub(crate) iterator: Option<&'ir Proof>,
+    pub(crate) span: SpanId,
 }
 
 /// How a loop reaches each item of what it iterates.
@@ -49,10 +61,10 @@ enum Iterated<'ir> {
 }
 
 /// The bounds of an integer range, which the loop evaluates once, in order.
-struct Bounds<'ir> {
-    start: &'ir Expression,
-    end: &'ir Expression,
-    inclusive: bool,
+pub(super) struct Bounds<'ir> {
+    pub(super) start: &'ir Expression,
+    pub(super) end: &'ir Expression,
+    pub(super) inclusive: bool,
 }
 
 /// Where an iterator of the crate's is, which its `next` changes.
@@ -64,20 +76,20 @@ enum Place {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    pub(crate) fn for_loop(
-        &mut self,
-        id: TargetId,
-        item: &'ir Param,
-        iterable: &'ir Expression,
-        body: &'ir Expression,
-        iterator: Option<&'ir Proof>,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
+    pub(crate) fn for_loop(&mut self, looped: Looped<'ir>, out: &mut Vec<Statement>) -> Option<()> {
+        let Looped {
+            id,
+            item,
+            iterable,
+            body,
+            iterator,
+            span: at,
+        } = looped;
         let span = iterable.span;
         if self.module.has_glue(&item.ty, item.span)? || self.module.has_glue(&iterable.ty, span)? {
-            return self.owned_loop(id, item, iterable, body, iterator, out);
+            return self.owned_loop(looped, out);
         }
-        let iterated = self.iterated(iterable, iterator, out)?;
+        let iterated = self.iterated(iterable, iterator, at, out)?;
         let label = self.label();
         self.targets.insert(
             id,
@@ -166,9 +178,25 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         iterable: &'ir Expression,
         iterator: Option<&'ir Proof>,
+        at: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Iterated<'ir>> {
         let span = iterable.span;
+        // A row whose elements the crate reads the addresses of lends each where it lies.
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = &iterable.ty
+            && let Some(element) = super::addressed_references::placed::row_element(pointee)
+            && self.module.held_reference(&Type::Reference {
+                mutable: false,
+                pointee: rydshift_ir::types::Ty::new(element.clone()),
+            })
+        {
+            let row = self.laid_out_row(iterable, element, at, out)?;
+            let walked = row.member("iterMut").call(Vec::new());
+            return Some(Iterated::Stepped(self.spill(walked, out)));
+        }
         if let Some(proof) = iterator {
             // An iterator is its own `IntoIterator`: the loop takes the iterator itself.
             let taken = into_iterator_argument(iterable).unwrap_or(iterable);
@@ -286,107 +314,6 @@ impl<'ir> Lowering<'ir, '_> {
                 .module
                 .unsupported(Some(span), "a `for` loop over this iterable"),
         }
-    }
-
-    /// `for item in start..end` / `start..=end`: Swift's native `Range` / `ClosedRange` loop,
-    /// guarded so an empty range (`start >= end` or `start > end`) does not trap. Inside an async
-    /// body, keeps a typed `Optional` cursor so suspension points can save its Swift type.
-    fn integer_loop(
-        &mut self,
-        label: String,
-        item: &'ir Param,
-        bounds: Bounds<'ir>,
-        body: &'ir Expression,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let item_type = self.ty(&item.ty, item.span)?;
-        let start = self.value(bounds.start, out)?;
-        let start = if self.suspending {
-            self.spill_typed(start, &item.ty, bounds.start.span, out)?
-        } else {
-            self.spill(start, out)
-        };
-        let end = self.value(bounds.end, out)?;
-        let end = if self.suspending {
-            self.spill_typed(end, &item.ty, bounds.end.span, out)?
-        } else {
-            self.spill(end, out)
-        };
-        if self.suspending {
-            let next = self.fresh("next");
-            let integers = |member: &str, arguments: Vec<SwiftExpression>| {
-                SwiftExpression::TypeName(Runtime::Integer.ty(vec![item_type.clone()]))
-                    .member(member)
-                    .call(arguments)
-            };
-            out.push(Statement::Var {
-                name: next.clone(),
-                ty: Some(SwiftType::Named {
-                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                    arguments: vec![item_type.clone()],
-                }),
-                value: Some(integers("rangeStart", vec![start, end.clone()])),
-            });
-            let (bound, mut statements) = self.param_binding(item)?;
-            // The loop reads its item to step past it, which Swift cannot do of `_`.
-            let name = if bound == "_" {
-                self.fresh("item")
-            } else {
-                bound
-            };
-            statements.insert(
-                0,
-                Statement::Assign {
-                    target: SwiftExpression::Name(next.clone()),
-                    value: integers("rangeNext", vec![SwiftExpression::Name(name.clone()), end]),
-                },
-            );
-            let _ = self.lower_into(body, &Dest::Discard, &mut statements);
-            out.push(Statement::WhileLet {
-                label: Some(label),
-                name,
-                ty: item_type,
-                value: SwiftExpression::Name(next),
-                body: statements,
-            });
-            return Some(());
-        }
-        let (bound, mut statements) = self.param_binding(item)?;
-        let _ = self.lower_into(body, &Dest::Discard, &mut statements);
-        let mut used = false;
-        statement_names(&statements, Locals::Walked, &mut |found, access| {
-            if access == Access::Read && found == bound {
-                used = true;
-            }
-        });
-        let name = if used { bound } else { "_".to_owned() };
-        let (guard_op, range_op) = if bounds.inclusive {
-            ("<=", "...")
-        } else {
-            ("<", "..<")
-        };
-        let condition = SwiftExpression::Binary {
-            operator: guard_op,
-            lhs: Box::new(start.clone()),
-            rhs: Box::new(end.clone()),
-        };
-        let sequence = SwiftExpression::Binary {
-            operator: range_op,
-            lhs: Box::new(start),
-            rhs: Box::new(end),
-        };
-        out.push(Statement::If {
-            condition,
-            then: vec![Statement::ForIn {
-                label: Some(label),
-                name,
-                ty: item_type,
-                sequence,
-                body: statements,
-            }],
-            otherwise: None,
-        });
-        Some(())
     }
 
     /// The name a loop or a closure binds `item` to, and what its body begins with: a variable

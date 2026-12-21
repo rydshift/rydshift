@@ -198,7 +198,20 @@ impl<'ir> Lowering<'ir, '_> {
         let passed: Vec<bool> = (0..arguments.len())
             .map(|position| declared_place(site.params, site.lending, position).is_some())
             .collect();
-        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        // An addressed reference is handed as its `MutRef` where the requirement takes a type
+        // parameter's value.
+        let kept = arguments
+            .iter()
+            .zip(site.params)
+            .filter(|(argument, declared)| {
+                matches!(declared, Type::Parameter(_) | Type::Projection { .. })
+                    && self.module.held_reference(&argument.ty)
+            })
+            .map(|(argument, _)| argument)
+            .collect();
+        let mut passed_arguments = self.keeping(kept, |lowering| {
+            lowering.passed_arguments(&passed, arguments, span, out)
+        })?;
         self.lent_generic_places(
             &mut passed_arguments.values,
             (arguments, site.params, &passed),

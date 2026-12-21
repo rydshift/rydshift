@@ -53,6 +53,15 @@ impl SwiftCodegen<'_> {
             Type::Slice(_) if self.island_signature.get() && self.kept_elements(ty) => {
                 Runtime::Island(IslandType::Elements).ty(Vec::new())
             }
+            // A shared reference to a value the crate reads the address of is the `MutRef` of the
+            // place it was made of, which keeps where that lies (`body/addressed_references/`);
+            // one an island lends or gives crosses as the value.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if !self.island_signature.get() && self.held_reference(ty) => {
+                Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?])
+            }
             // A shared reference is the value it refers to: Rust keeps that from changing while
             // it is borrowed.
             Type::Reference {

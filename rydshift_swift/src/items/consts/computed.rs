@@ -178,6 +178,7 @@ impl<'ir> SwiftCodegen<'ir> {
     /// The body of `computed`, which panics nowhere rustc evaluated it.
     fn lowered_constant(&self, computed: &'ir ComputedConst) -> Option<Vec<Statement>> {
         let mut lowering = Lowering::new(self, &computed.body, computed.item);
+        lowering.returns_addressed = self.held_reference(&computed.body.value.ty);
         let mut body = Vec::new();
         // What follows a returned value never runs, which lowering says by giving nothing, as a
         // function's body does; what it cannot lower it reports.

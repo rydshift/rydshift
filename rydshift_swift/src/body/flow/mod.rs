@@ -1,16 +1,16 @@
 //! Where control goes: blocks' values, `if`s, loops, `break`s, `return`s and assignments.
 
+mod places;
+
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::Keeping;
-use rydshift_ir::call::ProofSource;
-use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
-use super::adts::VariantOf;
-use super::expressions::{holds_value, single, tuple_field};
+use super::expressions::holds_value;
+use super::loops::Looped;
 use super::references::without_copy;
 use super::{Dest, Lowering, Target};
-use crate::calls::indexing::{Access, IndexSite};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -41,7 +41,15 @@ impl<'ir> Lowering<'ir, '_> {
                 body,
                 iterator,
             } => {
-                self.for_loop(*id, item, iterable, body, iterator.as_deref(), out)?;
+                let looped = Looped {
+                    id: *id,
+                    item,
+                    iterable,
+                    body,
+                    iterator: iterator.as_deref(),
+                    span,
+                };
+                self.for_loop(looped, out)?;
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::Loop { id, body, .. } => {
@@ -153,8 +161,15 @@ impl<'ir> Lowering<'ir, '_> {
             }
             ExpressionKind::Assign { target, value } => {
                 let target = scoped_local(target);
-                // Rust evaluates what is assigned before the place it goes to.
-                let value = self.value(value, out)?;
+                // Rust evaluates what is assigned before the place it goes to. A place of an
+                // addressed reference holds its `MutRef`, but a local that holds the value.
+                let valued_local = matches!(&without_copy(target).kind,
+                    ExpressionKind::Local(local) if self.valued.contains(local));
+                let value = if valued_local {
+                    self.value(value, out)?
+                } else {
+                    self.held_operand(value, out)?
+                };
                 let value = if self.settled(&value) {
                     value
                 } else {
@@ -262,8 +277,12 @@ impl<'ir> Lowering<'ir, '_> {
             | ExpressionKind::Range { .. }
             | ExpressionKind::FormatArguments { .. }
             | ExpressionKind::IntegerCrossing { .. } => {
+                // A variable a block's value is put in is of its type, which holds an addressed
+                // reference as its `MutRef`.
                 let value = if matches!(dest, Dest::Return) && self.returns_addressed {
                     self.addressed(expression, Keeping::Elsewhere, out)
+                } else if matches!(dest, Dest::Assign(_)) {
+                    self.held_operand(expression, out)
                 } else {
                     self.value(expression, out)
                 };
@@ -318,128 +337,6 @@ impl<'ir> Lowering<'ir, '_> {
             }
         }
         Some(())
-    }
-
-    /// The place `expression` names, as an assignment's target.
-    pub(crate) fn place(
-        &mut self,
-        expression: &'ir Expression,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let span = expression.span;
-        if let ExpressionKind::Temporary {
-            value,
-            local,
-            scope,
-        } = &expression.kind
-        {
-            if self.module.has_glue(&value.ty, span)? {
-                return self.glue_temporary(value, *local, scope, span, out);
-            }
-            let (name, ty, held) = self.temporary(value, *local, span, out)?;
-            out.push(Statement::Var {
-                name: name.clone(),
-                ty: Some(ty),
-                value: Some(held),
-            });
-            return Some(SwiftExpression::Name(name));
-        }
-        match expression.place_step() {
-            Some(PlaceStep::Local(local)) => Some(self.local_read(self.local(local, span)?)),
-            Some(PlaceStep::Field(base)) => {
-                if let ExpressionKind::TupleField { index, .. } = &expression.kind {
-                    let single = single(&base.ty);
-                    return Some(tuple_field(self.place(base, out)?, *index, single));
-                }
-                let ExpressionKind::Field {
-                    symbol,
-                    variant,
-                    field,
-                    ..
-                } = &expression.kind
-                else {
-                    self.module
-                        .error(span, "rydshift: a field step of what is no field");
-                    return None;
-                };
-                let member = self.field_member(*symbol, *variant, *field, span)?;
-                let read = self.place(base, out)?.member(&member);
-                self.field_place(
-                    read,
-                    VariantOf {
-                        symbol: *symbol,
-                        variant: *variant,
-                    },
-                    *field,
-                    &base.ty,
-                    span,
-                )
-            }
-            Some(PlaceStep::StdField(_)) => self.std_field_place(expression, out),
-            Some(PlaceStep::Index { base, index }) => {
-                // A trait object of `IndexMut` lends the place, by the impl its vtable holds.
-                if let ExpressionKind::Index {
-                    caller,
-                    mutable: Some(mutable),
-                    ..
-                } = &expression.kind
-                    && matches!(mutable.source, ProofSource::Vtable { .. })
-                {
-                    return self.object_indexed(
-                        IndexSite {
-                            base,
-                            index,
-                            caller: *caller,
-                        },
-                        Access::Write,
-                        mutable,
-                        span,
-                        out,
-                    );
-                }
-                let (caller, proof) =
-                    if let ExpressionKind::Index { caller, proof, .. } = &expression.kind {
-                        (*caller, Some(&**proof))
-                    } else {
-                        (None, None)
-                    };
-                self.indexed(
-                    IndexSite {
-                        base,
-                        index,
-                        caller,
-                    },
-                    Access::Write,
-                    proof,
-                    span,
-                    out,
-                )
-            }
-            Some(PlaceStep::Deref(inner)) => self.dereferenced_place(inner, span, out),
-            Some(PlaceStep::Copy(operand)) => self.place(operand, out),
-            None if let ExpressionKind::Static(symbol) | ExpressionKind::StaticMut(symbol) =
-                expression.kind =>
-            {
-                self.constant_path(symbol, span)
-            }
-            // A value borrowed where it is made, as `&mut Some(..)` is, lives in a variable of its
-            // own until the statement ends, which only one without glue can do unseen.
-            None if !self.module.has_glue(&expression.ty, span)? => {
-                let held = self.value(expression, out)?;
-                let name = self.fresh("borrowed");
-                out.push(Statement::Var {
-                    name: name.clone(),
-                    ty: Some(self.ty(&expression.ty, span)?),
-                    value: Some(held),
-                });
-                Some(SwiftExpression::Name(name))
-            }
-            None => {
-                self.module
-                    .error(span, "rydshift: an assignment to a value that is no place");
-                None
-            }
-        }
     }
 
     /// The name, type and value of a temporary holding `value` as `local`.

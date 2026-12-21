@@ -20,6 +20,8 @@ public final class VecDeque<Held> {
     /// Where the deque is the source of views (`placed`): what makes each hold its elements again
     /// as a change of it ends.
     @usableFromInline var viewers: Viewers? = nil
+    /// Where its ring lies, once the program reads where (`ElementPlaces.swift`).
+    lazy var elementsLying = ElementLying()
 
     init(
         ring: [Held?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap,

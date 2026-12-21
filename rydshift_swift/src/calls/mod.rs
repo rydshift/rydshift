@@ -62,7 +62,7 @@ mod views;
 mod waker_fn;
 
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hint::HintFunction;
@@ -134,11 +134,37 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         self.unplaced_given(&call.item, &expression.ty, arguments, span);
         match &call.item {
+            CallItem::Std(_)
+            | CallItem::Host(_)
+            | CallItem::TraitMethod {
+                method: TraitMethodId::Std(_),
+                ..
+            } => {
+                self.unplaced_shared_given(&expression.ty, arguments, span);
+            }
+            CallItem::Function(_) => self.unplaced_handed(call, arguments, span),
+            CallItem::TraitMethod {
+                method: TraitMethodId::User(_),
+                ..
+            } => {}
+        }
+        match &call.item {
             CallItem::Function(symbol) => {
                 self.function_call(*symbol, call, arguments, &expression.ty, span, out)
             }
             CallItem::Std(item) => {
-                let made = self.std_call(*item, call, arguments, expression, out)?;
+                if let Some(placed) = self.placed_std_call(*item, call, arguments, span, out) {
+                    let made = placed?;
+                    let made = self.caller_handed(made, call, span)?;
+                    return self.given_by_bound(made, call, &expression.ty, span);
+                }
+                let kept = self.generic_operands(arguments, span);
+                let fed = self.fed_closures(arguments);
+                let made = self.keeping(kept, |lowering| {
+                    lowering.std_call(*item, call, arguments, expression, out)
+                });
+                self.std_closures.truncate(fed);
+                let made = made?;
                 let made = self.caller_handed(made, call, span)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
@@ -146,7 +172,13 @@ impl<'ir> Lowering<'ir, '_> {
                 method: TraitMethodId::Std(method),
                 ..
             } => {
-                let made = self.std_trait_method(*method, call, arguments, span, out)?;
+                let kept = self.generic_operands(arguments, span);
+                let fed = self.fed_closures(arguments);
+                let made = self.keeping(kept, |lowering| {
+                    lowering.std_trait_method(*method, call, arguments, span, out)
+                });
+                self.std_closures.truncate(fed);
+                let made = made?;
                 let made = self.caller_handed(made, call, span)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
@@ -173,6 +205,35 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             },
         }
+    }
+
+    /// Records each closure among `arguments` of a standard call with what the call feeds it:
+    /// what its receiver yields or holds. Gives how many were recorded before.
+    fn fed_closures(&mut self, arguments: &'ir [Expression]) -> usize {
+        let before = self.std_closures.len();
+        let fed = arguments
+            .first()
+            .and_then(|receiver| crate::body::addressed_references::given::fed_item(&receiver.ty));
+        for argument in arguments {
+            if let Some(closure) = handed_closure(argument) {
+                self.std_closures.push((closure.span, fed.clone()));
+            }
+        }
+        before
+    }
+
+    /// The addressed references among `arguments` of the call at `span` that the callee takes as
+    /// values of type parameters of its own, which are handed as their `MutRef`s.
+    fn generic_operands(&self, arguments: &'ir [Expression], span: SpanId) -> Vec<&'ir Expression> {
+        arguments
+            .iter()
+            .enumerate()
+            .filter(|(position, argument)| {
+                self.module.held_reference(&argument.ty)
+                    && self.body.generic_operand(span, *position)
+            })
+            .map(|(_, argument)| argument)
+            .collect()
     }
 
     /// `made`, the runtime call a standard function's family made, handed `call`'s location where
@@ -346,5 +407,16 @@ impl<'ir> Lowering<'ir, '_> {
                 }])
                 .tried(),
         )
+    }
+}
+
+/// The closure `argument` is, through the scopes and borrows around it.
+fn handed_closure(argument: &Expression) -> Option<&Expression> {
+    match &argument.kind {
+        ExpressionKind::Closure { .. } => Some(argument),
+        ExpressionKind::Scope { value, .. }
+        | ExpressionKind::Temporary { value, .. }
+        | ExpressionKind::Borrow { place: value, .. } => handed_closure(value),
+        _ => None,
     }
 }

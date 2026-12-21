@@ -230,6 +230,12 @@ pub(crate) enum Runtime {
     FnPointerImpls,
     RawPointers,
     PlaceAddress,
+    /// How a row of elements is laid out, which places references to them.
+    ElementRow,
+    /// How a hash table's entries are laid out.
+    EntryRow,
+    /// How a B-tree's nodes are laid out.
+    NodeRow,
     FnAddresses,
     ErasedGlue,
     ErasedIterator,

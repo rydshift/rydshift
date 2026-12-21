@@ -2,14 +2,10 @@
 //! takes is the loop's, dropped once the loop ends, as a panic unwinds through it and on each way
 //! out of it, and each item is the body's, dropped where the body ends unless it moves.
 
-use rydshift_ir::call::Proof;
-use rydshift_ir::expression::Expression;
-use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::TargetId;
 use rydshift_ir::types::Type;
 
-use super::{BoundParam, Iterated, Place, into_iterator_argument};
+use super::{BoundParam, Iterated, Looped, Place, into_iterator_argument};
 use crate::body::owned::Layer;
 use crate::body::{Dest, Lowering, Target};
 use crate::swift::Statement;
@@ -17,13 +13,17 @@ use crate::swift::Statement;
 impl<'ir> Lowering<'ir, '_> {
     pub(super) fn owned_loop(
         &mut self,
-        id: TargetId,
-        item: &'ir Param,
-        iterable: &'ir Expression,
-        body: &'ir Expression,
-        iterator: Option<&'ir Proof>,
+        looped: Looped<'ir>,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
+        let Looped {
+            id,
+            item,
+            iterable,
+            body,
+            iterator,
+            span: at,
+        } = looped;
         let span = iterable.span;
         // A vector or an array given up is stepped by the runtime's iterator of its elements,
         // which drops those a loop that ends early leaves.
@@ -32,7 +32,7 @@ impl<'ir> Lowering<'ir, '_> {
             let made = self.iterator_of(value, &iterable.ty, &[], span)?;
             Iterated::Stepped(self.spill(made, out))
         } else {
-            self.iterated(iterable, iterator, out)?
+            self.iterated(iterable, iterator, at, out)?
         };
         let (next, dropped) = match iterated {
             Iterated::Stepped(stepped) => {

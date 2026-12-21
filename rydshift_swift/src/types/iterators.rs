@@ -262,13 +262,15 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
             first.filter(|bound| stepped(bound)).cloned()
         }
-        // A map's iterators borrow or give up its keys and values, which a borrow of is the
-        // value it borrows.
-        StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange => {
-            Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
+        // A map's iterators borrow its keys and values, or give them up.
+        StdType::HashMapIter | StdType::BTreeMapRange => {
+            Some(Type::Tuple(arguments.iter().take(2).map(lent).collect()))
         }
-        StdType::MapKeys | StdType::MapIntoKeys => first.cloned(),
-        StdType::MapValues | StdType::MapIntoValues => arguments.get(1).cloned(),
+        StdType::HashMapIntoIter => Some(Type::Tuple(arguments.iter().take(2).cloned().collect())),
+        StdType::MapKeys => first.map(lent),
+        StdType::MapIntoKeys => first.cloned(),
+        StdType::MapValues => arguments.get(1).map(lent),
+        StdType::MapIntoValues => arguments.get(1).cloned(),
         StdType::Option
         | StdType::Result
         | StdType::ControlFlow
@@ -444,5 +446,13 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::AccessError
         | StdType::PanicHookInfo
         | StdType::PanicLocation => None,
+    }
+}
+
+/// A shared borrow of `part`, as a map's iterator lends it.
+fn lent(part: &Type) -> Type {
+    Type::Reference {
+        mutable: false,
+        pointee: Ty::new(part.clone()),
     }
 }

@@ -49,7 +49,7 @@ impl<'ir> Lowering<'ir, '_> {
         if patterns.any(|pattern| binds_in_place(pattern, &writes)) {
             return self.place(scrutinee, out);
         }
-        let value = self.value(scrutinee, out)?;
+        let value = self.held_operand(scrutinee, out)?;
         self.spill_typed(value, &scrutinee.ty, span, out)
     }
 

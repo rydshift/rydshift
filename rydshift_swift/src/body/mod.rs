@@ -6,7 +6,7 @@
 //! what it lowered, a `return`, a `break` or a panic, so nothing after it is written.
 
 mod addressed;
-mod addressed_references;
+pub(crate) mod addressed_references;
 pub(crate) mod adts;
 mod arrays;
 mod blocks;
@@ -171,6 +171,12 @@ pub(crate) struct Lowering<'ir, 'module> {
     pub(crate) returns_addressed: bool,
     /// The operands of the call being lowered handed as addressed references' `MutRef`s.
     pub(crate) kept_operands: Vec<&'ir rydshift_ir::expression::Expression>,
+    /// The locals of addressed references that hold the value they refer to
+    /// (`addressed_references/`).
+    pub(crate) valued: BTreeSet<LocalId>,
+    /// The closures handed to the standard call being lowered, each with what the call feeds it:
+    /// what its receiver yields or holds (`addressed_references/given.rs`).
+    pub(crate) std_closures: Vec<(SpanId, Option<Type>)>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -218,6 +224,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             kept_references: std::cell::RefCell::default(),
             returns_addressed: false,
             kept_operands: Vec::new(),
+            valued: BTreeSet::new(),
+            std_closures: Vec::new(),
         }
     }
 

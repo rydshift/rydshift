@@ -1,0 +1,116 @@
+//! Which expressions of an addressed reference are its `MutRef` where they are stored, and the
+//! operands handed in that form.
+
+use rydshift_ir::call::CallItem;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::places::Keeping;
+use rydshift_ir::symbol::LocalId;
+
+use super::super::Lowering;
+use super::super::references::without_copy;
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+impl<'ir> Lowering<'ir, '_> {
+    /// Whether `local` holds an addressed reference's `MutRef`: one of a value held by value
+    /// unless it holds the value, and one of a slice where it keeps the `MutSlice`.
+    pub(crate) fn holds_addressed_local(&self, local: LocalId) -> bool {
+        let held = self
+            .body
+            .local(local)
+            .is_some_and(|declared| self.module.held_reference(&declared.ty));
+        if held {
+            !self.valued.contains(&local)
+        } else {
+            self.kept_references.borrow().holds(local)
+        }
+    }
+
+    /// `local`, of an addressed reference, holds the value it refers to, which has no place the
+    /// back end names: one a pattern binds by reference, or a parameter the standard library
+    /// hands the value.
+    pub(crate) fn value_local(&mut self, local: LocalId) {
+        self.valued.insert(local);
+    }
+
+    /// Whether `expression`, an addressed reference, is the `MutRef` where it is stored.
+    pub(crate) fn holds_addressed(&self, expression: &Expression) -> bool {
+        if !self.module.addressed_reference(&expression.ty) {
+            return false;
+        }
+        let inner = without_copy(expression);
+        if !self.module.held_reference(&inner.ty) {
+            return match &inner.kind {
+                ExpressionKind::Local(local) => self.holds_addressed_local(*local),
+                ExpressionKind::Call { call, .. } => match &call.item {
+                    CallItem::Function(symbol) => self.gives_addressed(*symbol),
+                    CallItem::Std(_) | CallItem::Host(_) | CallItem::TraitMethod { .. } => false,
+                },
+                _ => false,
+            };
+        }
+        match &inner.kind {
+            ExpressionKind::Local(local) => self.holds_addressed_local(*local),
+            ExpressionKind::Scope { value, .. } | ExpressionKind::Temporary { value, .. } => {
+                self.holds_addressed(value)
+            }
+            ExpressionKind::Call { call, arguments } => {
+                self.gives_ref(call, arguments, &inner.ty, inner.span)
+            }
+            // A place is held where it lies, what a callable gives is as its signature writes it,
+            // and a block's value is put in a variable of its type.
+            ExpressionKind::Index { .. }
+            | ExpressionKind::Field { .. }
+            | ExpressionKind::TupleField { .. }
+            | ExpressionKind::StdField { .. }
+            | ExpressionKind::Deref(_)
+            | ExpressionKind::Try { .. }
+            | ExpressionKind::CallValue { .. }
+            | ExpressionKind::Static(_)
+            | ExpressionKind::Constant { .. }
+            | ExpressionKind::Block(_)
+            | ExpressionKind::If { .. }
+            | ExpressionKind::Match { .. }
+            | ExpressionKind::Labelled { .. }
+            | ExpressionKind::Loop { .. } => true,
+            _ => false,
+        }
+    }
+
+    /// `lower`, with each of `kept` handed as an addressed reference's `MutRef`; those it did not
+    /// read are forgotten after it.
+    pub(crate) fn keeping<Made>(
+        &mut self,
+        kept: Vec<&'ir Expression>,
+        lower: impl FnOnce(&mut Self) -> Made,
+    ) -> Made {
+        self.kept_operands.extend(kept.iter().copied());
+        let made = lower(self);
+        self.kept_operands
+            .retain(|operand| !kept.iter().any(|ours| std::ptr::eq(*operand, *ours)));
+        made
+    }
+
+    /// Hands each of `parts` that is an addressed reference held as its `MutRef` in that form,
+    /// as a construction stores it.
+    pub(crate) fn keep_held(&mut self, parts: impl Iterator<Item = &'ir Expression>) {
+        for part in parts {
+            if self.module.held_reference(&part.ty) {
+                self.kept_operands.push(part);
+            }
+        }
+    }
+
+    /// `expression` as a construction stores it: an addressed reference as its `MutRef`, and
+    /// anything else as its value.
+    pub(crate) fn held_operand(
+        &mut self,
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if self.module.held_reference(&expression.ty) {
+            self.addressed(expression, Keeping::Elsewhere, out)
+        } else {
+            self.value(expression, out)
+        }
+    }
+}

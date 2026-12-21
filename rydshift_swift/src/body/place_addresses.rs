@@ -11,7 +11,7 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, BorrowSite, PlaceRoot, box_local, dereferenced_calls, place_root, pointer_local,
+    AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, place_root, pointer_local,
     reborrowed, referring_local, scoped_value, temporary,
 };
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -291,6 +291,10 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // An addressed reference's `MutRef` is the pointer, which keeps where its place lies.
+        if self.module.held_reference(&operand.ty) {
+            return self.addressed(operand, Keeping::Elsewhere, out);
+        }
         let made = self.unplaced_pointer(operand, span, out)?;
         let Type::Reference { pointee, .. } = &operand.ty else {
             return Some(made);

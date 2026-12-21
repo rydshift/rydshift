@@ -1,10 +1,18 @@
 //! Shared references to values Swift holds by value, where the crate reads the addresses of
-//! pointers to them (`rydshift_ir::places::Addressed`). Where such a reference is kept, in a local,
-//! a parameter or a function's result, it is the `MutRef` of the place it was made of, which keeps
-//! where that place lies; everywhere else it is read as the value, as any shared reference is.
+//! pointers to them (`rydshift_ir::places::Addressed`). Such a reference is the `MutRef` of the
+//! place it was made of, which keeps where that place lies, wherever its type is written; where it
+//! is read as a value, its `MutRef` is read. A shared slice whose address the crate reads is the
+//! `MutSlice` of where its elements lie where a local, a parameter or a function's result keeps it.
 //!
-//! A reference made of no place the back end names is a `MutRef` of no address, followed through
-//! the locals that hold it to where its place is read (`places::KeptReferences`).
+//! Code that holds it as the value, a trait's requirement or the standard library where it takes
+//! one of no type parameter, takes and gives the value (`signatures.rs`, `given.rs`). A reference
+//! made of no place the back end names is a `MutRef` of no address, followed through the locals
+//! that hold it to where its place is read (`places::KeptReferences`).
+
+pub(crate) mod given;
+mod held;
+pub(crate) mod placed;
+pub(crate) mod signatures;
 
 use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::coercion::CoercionKind;
@@ -78,26 +86,6 @@ impl<'ir> Lowering<'ir, '_> {
     /// `local`, a parameter or a `let` of an addressed reference, holds the `MutRef`.
     pub(crate) fn hold_addressed(&self, local: LocalId) {
         self.kept_references.borrow_mut().hold(local);
-    }
-
-    /// Whether `local` holds an addressed reference's `MutRef`.
-    pub(crate) fn holds_addressed_local(&self, local: LocalId) -> bool {
-        self.kept_references.borrow().holds(local)
-    }
-
-    /// Whether `expression`, an addressed reference, is the `MutRef` where it is stored.
-    pub(crate) fn holds_addressed(&self, expression: &Expression) -> bool {
-        if !self.module.addressed_reference(&expression.ty) {
-            return false;
-        }
-        match &without_copy(expression).kind {
-            ExpressionKind::Local(local) => self.holds_addressed_local(*local),
-            ExpressionKind::Call { call, .. } => match &call.item {
-                CallItem::Function(symbol) => self.gives_addressed(*symbol),
-                CallItem::Std(_) | CallItem::Host(_) | CallItem::TraitMethod { .. } => false,
-            },
-            _ => false,
-        }
     }
 
     /// Whether the function `symbol` gives an addressed reference as its `MutRef`.
@@ -188,6 +176,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             let within = self.body.borrow_within(inner.span);
             let lying = self.borrowed_address(inner, place, within);
+            if lying.is_none()
+                && let Some(placed) = self.placed_element(place, out)
+            {
+                return placed;
+            }
             let value = self.value(place, out)?;
             return Some(match lying {
                 Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![
@@ -216,7 +209,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// `expression`, a shared reference to the slice `pointee` the crate reads the address of,
     /// as the `MutSlice` of where its elements lie, where it is made of where they do: a range
     /// of a reference that keeps that, or an array borrowed whole. `None` for any other.
-    fn addressed_elements(
+    pub(super) fn addressed_elements(
         &mut self,
         expression: &'ir Expression,
         pointee: &Type,
@@ -227,6 +220,14 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let span = expression.span;
         match &expression.kind {
+            // A vector's slice is every element it holds.
+            ExpressionKind::Call { call, arguments } if Self::vector_slice(call, arguments) => {
+                let vector = arguments.first()?;
+                Some(
+                    self.value(vector, out)
+                        .map(|vector| Runtime::MutSlice.value().call_labelled("vector", vector)),
+                )
+            }
             ExpressionKind::Call { call, arguments }
                 if matches!(call.item, CallItem::Std(StdItem::Ops(OpsFunction::Index)))
                     && let [base, index] = arguments.as_slice()
@@ -449,7 +450,7 @@ impl<'ir> Lowering<'ir, '_> {
 
 /// `MutSlice(slice: RawPointers.fixed(value))`: the `MutSlice` of a shared slice made of no place
 /// Swift names.
-fn unplaced_slice(value: SwiftExpression) -> SwiftExpression {
+pub(crate) fn unplaced_slice(value: SwiftExpression) -> SwiftExpression {
     Runtime::MutSlice.value().call_labelled("slice", fixed(value))
 }
 

@@ -41,7 +41,7 @@ impl<'ir> Lowering<'ir, '_> {
         match each {
             // Evaluated once, even for no elements, and each element a copy of it.
             RepeatedValue::Copied => {
-                let repeated = self.value(value, out)?;
+                let repeated = self.held_operand(value, out)?;
                 let repeated = self.spill_typed(repeated, &value.ty, span, out)?;
                 // A closure a copy makes again is made again for each element, which Swift's
                 // repeat would share.
