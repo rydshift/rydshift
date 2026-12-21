@@ -319,6 +319,19 @@ pub mod marked {
 
 crate::Marked!(Coins, 7);
 
+pub mod sized {
+    /// A width declared in a module of its own, which the module that calls an island function
+    /// of it names only in that function's instances.
+    #[derive(Clone, Copy)]
+    pub struct Width(pub u32);
+}
+
+/// A value widened by a width of another module's, at two instances.
+fn widened<Value: Copy + Into<u64>>(value: Value, width: sized::Width) -> u64 {
+    set_aside!();
+    value.into() + u64::from(width.0)
+}
+
 /// Asks the program's value for its mark through the trait the macro of its name implements.
 fn marked<Value: marked::Marked>(value: &Value) -> u32 {
     set_aside!();
@@ -438,6 +451,11 @@ pub fn main() {
     println!("compared: {}", compared(5, &coins(5, "same")));
     println!("held as given: {:?}", held_as_given(coins(8, "whole")));
     println!("marked: {}", marked(&coins(1, "marked")));
+    println!(
+        "widened: {} {}",
+        widened(3_u8, sized::Width(2)),
+        widened(4_u16, sized::Width(5))
+    );
     println!(
         "{:?}",
         doubled(Noted {

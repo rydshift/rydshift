@@ -40,10 +40,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let mut params: Vec<JsParam<'a>> = island
             .params
             .iter()
-            .map(|param| JsParam {
-                name: self.names.borrow_mut().fresh(&value_case(&param.name)),
-                ty: Some(self.compile_type(&param.ty)),
-                optional: false,
+            .map(|param| {
+                // The name is taken before the type, which may take names of its own.
+                let name = self.names.borrow_mut().fresh(&value_case(&param.name));
+                JsParam {
+                    name,
+                    ty: Some(self.compile_type(&param.ty)),
+                    optional: false,
+                }
             })
             .collect();
         let names: Vec<String> = params.iter().map(|param| param.name.clone()).collect();
