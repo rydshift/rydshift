@@ -17,6 +17,7 @@ pub mod folded;
 mod interned;
 mod made;
 pub mod operated;
+mod pointees;
 mod queries;
 mod replace;
 pub mod tried;

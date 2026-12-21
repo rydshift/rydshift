@@ -37,7 +37,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_unproxied` | held | held | not held | not held |
 | `fail::link_opaque_fields` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |
-| `fail::pointer_value_address` | held | n/a | n/a | n/a |
 | `fail::published_absent` | held | held | not held | not held |
 | `fail::raw_pointer` | held | n/a | n/a | n/a |
 | `fail::reexported_absent` | held | held | not held | not held |

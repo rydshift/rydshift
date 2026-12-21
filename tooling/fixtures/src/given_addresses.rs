@@ -4,7 +4,8 @@
 //! `get`, `first_key_value` and `iter`; an element of a set and of a deque, which wraps around its
 //! buffer once pushed at the front. Each lies where the element does, the next past it by the size
 //! of an element or of an entry, and an iterator's adapters, a closure fed its items and a
-//! function of the crate give the same. `as_ptr` points where the first element lies.
+//! function of the crate give the same, of integers as of records. `as_ptr` points where the first
+//! element lies.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::fmt;
@@ -186,7 +187,26 @@ fn pointers() {
     );
 }
 
+/// Integers held by value: a closure `first` hands its reference to formats where the element
+/// lies, and `max` of an iterator gives the element it found, where it lies.
+fn numbers() {
+    let values = [5u32, 9, 2];
+    let shown = values
+        .first()
+        .map_or_else(String::new, |value| format!("{value:p}"));
+    let most = values
+        .iter()
+        .max()
+        .map_or(0, |value| ptr::from_ref(value).addr());
+    println!(
+        "numbers {} {}",
+        shown == format!("{:p}", &values[0]),
+        most == ptr::from_ref(&values[1]).addr()
+    );
+}
+
 pub fn main() {
+    numbers();
     pointers();
     vectors();
     arrays();
