@@ -64,6 +64,15 @@ pub(super) const PROJECTS: &[Project] = &[
                 "-p",
                 "tooling/testground/web",
             ],
+            // The engines the specs run in, which a machine that has them keeps.
+            &[
+                "npx",
+                "playwright",
+                "install",
+                "chromium",
+                "firefox",
+                "webkit",
+            ],
             &[
                 "npx",
                 "playwright",

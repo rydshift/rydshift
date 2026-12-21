@@ -140,7 +140,8 @@ values sent to them, a form, and an island with its threads and the float kernel
 check that an island runs in a browser. `scripts/transpile.ts` translates it, installs the
 runtime from the tarball `npm pack` makes of `mirror/typescript` rather than the workspace's
 link, so the bundle reads only what the published package holds, and bundles the output for
-the browser. Playwright then drives the page in Chromium, Firefox and WebKit, served
+the browser. Playwright installs Chromium, Firefox and WebKit where the machine lacks them,
+then drives the page in each, served
 cross-origin isolated so the island's threads share memory:
 
 ```bash
