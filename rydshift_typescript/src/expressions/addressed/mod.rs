@@ -11,7 +11,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::CallItem;
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::places::{Keeping, KeptReferences};
@@ -38,9 +38,10 @@ fn boxed(held: &Type) -> Type {
 }
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
-    /// Whether a shared reference to `pointee` keeps the place it was made of.
+    /// Whether a shared reference to `pointee` keeps the place it was made of. Text keeps where
+    /// its first byte lies (`str/placed.ts`).
     pub(crate) fn addressed_pointee(&self, pointee: &Type) -> bool {
-        !matches!(pointee, Type::Str | Type::Slice(_) | Type::TraitObject(_))
+        !matches!(pointee, Type::Slice(_) | Type::TraitObject(_))
             && self.addressed.own().holds(pointee)
             && self.held_by_value(pointee)
     }
@@ -334,6 +335,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ));
             self.expression_into(expression, &Dest::Addressed(name.clone(), keeping));
             return self.js.ident(&name);
+        }
+        // A literal lies in storage of its own, reserved once wherever it is written.
+        if let ExpressionKind::Literal(Literal::Str(text)) = &inner.kind {
+            return self.literal_text(text, inner.span);
         }
         let value = self.compile_expr(expression);
         let fixed = self

@@ -44,7 +44,10 @@ impl<'a> TsCodegen<'_, 'a> {
             | CallItem::TraitMethod {
                 method: TraitMethodId::Std(_),
                 ..
-            } => self.handed_reference(pointee, arguments, span),
+            } => {
+                self.handed_reference(pointee, arguments, span)
+                    || self.places_text(&call.item, arguments, output)
+            }
         }
     }
 
@@ -202,6 +205,35 @@ impl<'a> TsCodegen<'_, 'a> {
             ]),
             ElementLayout::Entries { .. } | ElementLayout::Nodes { .. } => None,
         }
+    }
+
+    /// The literal `text` at `span`, as the `Ref` of where it lies: in storage the module reserves
+    /// once for it, as Rust's literal lies in the program's data wherever it is read.
+    pub(super) fn literal_text(&self, text: &str, span: SpanId) -> JsExpression<'a> {
+        let key = format!("literal:{}:{}", span.krate.0, span.index);
+        let known = self
+            .hoisted_pointers
+            .borrow()
+            .iter()
+            .find(|(hoisted, _)| *hoisted == key)
+            .map(|(_, name)| name.clone());
+        let name = known.unwrap_or_else(|| {
+            // Module-level, named by the literal, as no name of the program's can be.
+            let name = format!("literal${}_{}", span.krate.0, span.index);
+            let reserved = self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "storage"),
+                [self.js.bigint(&text.len().to_string())],
+            );
+            self.object_registrations
+                .borrow_mut()
+                .push(self.js.let_decl(&name, None, Some(reserved), true));
+            self.hoisted_pointers.borrow_mut().push((key, name.clone()));
+            name
+        });
+        self.js.call(
+            self.runtime_member(RuntimeValue::Str, "literalText"),
+            [self.js.string(text), self.js.ident(&name)],
+        )
     }
 
     /// Whether the call at `span` is a getter of the standard library's whose elements the driver

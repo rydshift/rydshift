@@ -48,17 +48,14 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(record("PointerClone"));
         }
         let pointee = match pointer {
-            // A shared reference to a value held by value has the address of the place it was
-            // made of where it keeps it (`addressed.rs`); one that does not is made so by
-            // generating the crate again.
+            // A shared reference to a value held by value, text among them, has the address of
+            // the place it was made of where it keeps it (`addressed.rs`); one that does not is
+            // made so by generating the crate again.
             Type::Reference {
                 mutable: false,
                 pointee,
             } if self.held_by_value(pointee)
-                && !matches!(
-                    pointee.as_ref(),
-                    Type::TraitObject(_) | Type::Str | Type::Slice(_)
-                ) =>
+                && !matches!(pointee.as_ref(), Type::TraitObject(_) | Type::Slice(_)) =>
             {
                 if !self.addressed_reference(pointer) {
                     self.address_read(pointee);
@@ -84,7 +81,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 pointee.as_ref()
             }
-            // Text is a string, which has no address. A slice lies where its elements do.
+            // Text lent to change is a string, which has no address. A slice lies where its
+            // elements do.
             Type::Reference { pointee, .. }
                 if self.held_by_value(pointee)
                     && !matches!(pointee.as_ref(), Type::TraitObject(_) | Type::Slice(_)) =>

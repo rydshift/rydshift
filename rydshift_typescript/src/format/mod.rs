@@ -144,10 +144,11 @@ impl<'a> TsCodegen<'_, 'a> {
             .enumerate()
             .map(|(position, argument)| {
                 self.addressed_reference(&argument.ty)
-                    && self
+                    && (self
                         .body
                         .get()
                         .is_some_and(|body| body.generic_operand(span, position))
+                        || position == 0 && self.hands_placed_text(item, arguments, output))
             })
             .collect();
         let mut values = self.operands_keeping(arguments, &kept);

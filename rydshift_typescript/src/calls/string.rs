@@ -12,6 +12,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{Type, Tys};
 
 mod compound_assign;
+mod placed_text;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -158,6 +159,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitMethod::Index
             };
             return self.slice_index_call(member, indexing, operands, span);
+        }
+        let mut values = values;
+        if let Some(placed) = self.placed_text_call(function, arguments, output, &mut values) {
+            return placed;
         }
         let call = match (str_call(function), self.program.integers) {
             (StrCall::Value(StrMethod::CharIndices), IntegerHolding::Bigint) => {

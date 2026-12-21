@@ -21,6 +21,7 @@ Suites built with a setting of `rydshift.toml`, or with a decision only some bac
 | `fixtures_numbers::wide_crossings` | held | n/a | n/a | n/a |
 | `fixtures_numbers::wide_integers` | held | n/a | n/a | n/a |
 | `fixtures_strings::ascii_offsets` | held | n/a | n/a | n/a |
+| `fixtures_text_addresses::text_addresses` | held | held | not held | not held |
 | `fixtures_translation::bounds` | held | held | not held | not held |
 | `fixtures_translation::by_attribute` | held | held | not held | not held |
 | `fixtures_translation::by_item` | held | held | not held | not held |

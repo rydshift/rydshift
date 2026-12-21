@@ -43,7 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         self.caller_consumed.set(false);
         self.hands_standard_callables(call, arguments);
-        if !self.places_its_borrows(&call.item) {
+        if !self.places_its_borrows(&call.item) && !self.places_text(&call.item, arguments, output) {
             self.unplaced_given(output, arguments, span);
         }
         self.unplaced_handed(call, arguments, span);

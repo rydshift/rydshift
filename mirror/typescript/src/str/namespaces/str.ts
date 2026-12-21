@@ -115,6 +115,22 @@ export {
 	textLength as len,
 	isAscii,
 } from "../utf8.ts";
+export {
+	literalText,
+	placedText,
+	placedSliceRange,
+	placedGetRange,
+	placedTrim,
+	placedTrimStart,
+	placedTrimEnd,
+	placedTrimMatches,
+	placedTrimStartMatches,
+	placedTrimEndMatches,
+	placedStripPrefix,
+	placedStripSuffix,
+	placedSplitOnce,
+	placedRsplitOnce,
+} from "../placed.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
 export { chars, charsAsStr, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } from "../iterators.ts";
 export { DisplayTextEscape, escapeDefaultText as escapeDefault, escapeUnicodeText as escapeUnicode } from "../../char/escapes.ts";

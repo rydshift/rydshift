@@ -1,5 +1,6 @@
 //! Whether a program can read a `String`'s capacity: through `String::capacity`, or through the
-//! capacity of the byte vector, or the `OsString` or `PathBuf`, a string hands its buffer to. A back end that cannot carry a
+//! capacity of the byte vector, or the `OsString` or `PathBuf`, a string hands its buffer to, or
+//! through the address of text, which lies in the string's buffer. A back end that cannot carry a
 //! string's capacity at no cost carries it only for a program that can.
 
 use std::collections::HashSet;
@@ -11,6 +12,7 @@ use crate::expression::{Expression, ExpressionKind};
 use crate::item::Item;
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
+use crate::std_item::fmt::{FmtFunction, FmtTrait};
 use crate::std_item::item::StdItem;
 use crate::std_item::library::LibraryFunction;
 use crate::std_item::path::PathFunction;
@@ -52,6 +54,8 @@ pub struct CapacityReads {
     string_buffer: bool,
     /// A call of the capacity of a vector, a deque or a heap.
     buffers: bool,
+    /// The address of text: `{:p}` of a `&str`, or a raw pointer to one.
+    text_addresses: bool,
 }
 
 impl CapacityReads {
@@ -77,13 +81,15 @@ impl CapacityReads {
             string: self.string || other.string,
             string_buffer: self.string_buffer || other.string_buffer,
             buffers: self.buffers || other.buffers,
+            text_addresses: self.text_addresses || other.text_addresses,
         }
     }
 
     /// Whether a string's capacity can be read: a byte vector's capacity can be one only where a
-    /// string hands a vector its buffer.
+    /// string hands a vector its buffer. Text lies in the buffer of the string it is of, which is
+    /// moved where the string grows past its capacity.
     pub const fn string_capacity(self) -> StringCapacity {
-        if self.string || (self.string_buffer && self.buffers) {
+        if self.string || (self.string_buffer && self.buffers) || self.text_addresses {
             StringCapacity::Observed
         } else {
             StringCapacity::Unobserved
@@ -91,9 +97,20 @@ impl CapacityReads {
     }
 
     fn note(&mut self, expression: &Expression) {
+        if matches!(&expression.ty, Type::RawPointer { pointee, .. } if **pointee == Type::Str) {
+            self.text_addresses = true;
+        }
         let ExpressionKind::Call { call, arguments } = &expression.kind else {
             return;
         };
+        if call.proofs.iter().any(points_at_text)
+            || matches!(call.item, CallItem::Std(StdItem::Fmt(FmtFunction::ArgumentNew(FmtTrait::Pointer))))
+                && arguments
+                    .first()
+                    .is_some_and(|argument| *argument.ty.peel_references() == Type::Str)
+        {
+            self.text_addresses = true;
+        }
         // A conversion of a string into a vector handed to generic code converts as a call does.
         if call.proofs.iter().any(hands_string_buffer) {
             self.string_buffer = true;
@@ -159,6 +176,13 @@ fn owned_string(ty: &Type) -> bool {
 fn takes_buffer(ty: &Type) -> bool {
     matches!(ty, Type::Std(StdType::Vec, _))
         || matches!(ty, Type::Std(StdType::Path(path), _) if path.owns())
+}
+
+/// Whether `proof` is of `fmt::Pointer` for a reference to text, which generic code writes the
+/// address of.
+fn points_at_text(proof: &Proof) -> bool {
+    proof.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer))
+        && *proof.trait_ref.self_ty.peel_references() == Type::Str
 }
 
 /// Whether `proof`, or a proof it holds, converts a `String` into a vector, an `OsString` or a

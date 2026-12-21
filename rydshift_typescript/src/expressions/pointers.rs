@@ -59,8 +59,9 @@ impl<'a> TsCodegen<'_, 'a> {
             self.address_read(pointee);
             return Some(Addressed::Object);
         }
-        // A slice or a string is a view, which no storage of a variable stands for.
-        if matches!(pointee, Type::Str | Type::Slice(_)) {
+        // A slice is a view, which no storage of a variable stands for. Text lies where the
+        // reference to it keeps, as a value held by value does.
+        if matches!(pointee, Type::Slice(_)) {
             self.error(span, VALUE_ADDRESS);
             return None;
         }

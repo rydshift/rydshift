@@ -269,6 +269,17 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // A program that reads the address of text, which TypeScript places wherever it is made and
+    // holds its strings as objects for.
+    Suite {
+        package: "fixtures_text_addresses",
+        directory: "tooling/fixtures/text_addresses",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // A back end's own decisions, set for a module by its table and for an item by its attribute.
     Suite {
         package: "fixtures_decided",

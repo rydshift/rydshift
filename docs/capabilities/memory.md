@@ -23,7 +23,6 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::mutable_addresses` | held | held | not held | not held |
 | `fixtures::nested_bits` | held | held | not held | not held |
 | `fixtures::shared_addresses` | held | held | not held | not held |
-| `fixtures::text_addresses` | not held | held | not held | not held |
 | `fixtures::object_sizes` | held | held | not held | not held |
 | `fixtures::phantom_markers` | held | held | not held | not held |
 | `fixtures::phantom_names` | held | held | not held | not held |
