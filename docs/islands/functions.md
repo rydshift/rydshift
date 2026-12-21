@@ -225,14 +225,20 @@ may borrow it (`HeldFor`). What borrows for `'static` has a holder that is never
 the run once for each text it holds, and every later read of the same text borrows the one kept, as is
 a `&'static [&'static str]` once for each list of texts (`wire/interned.rs`). Text crosses after a
 byte that says whether it is in an allocation the island keeps a copy of, and which and where
-(`wire/allocations.rs`). The Swift runtime lends text with the array storage it is in, and the island
-keeps one copy of each allocation for the run, written again where its bytes changed: text lent again
+(`wire/allocations.rs`). Text is placed so only for a function whose code, or the crate's code it
+calls, reads the address of text: makes a raw pointer of it or of its bytes, writes one with `{:p}`,
+or calls a function that gives a raw pointer of text it is lent (`IslandExport::lent_text`); another
+crate's code is not read, as text libraries make raw pointers of the text they search. The Swift
+runtime lends text with the array storage it is in, and the island keeps one copy of each allocation
+for the run, written again where its bytes changed: text lent again
 is where it was, a `&str`, a `&'static str` and the borrowed half of a `Cow` alike, so addresses the
 island reads of the program's text compare and subtract as Rust's do. Bytes something borrows past
 the call that lent them, as a `&'static str`, never change: where the program's differ there, its
 allocation is gone and another took its place, which gets a copy of its own. Text the island gives back from
 a copy is the program's own, a slice of what the call or a call it is inside lent
-(`IslandLentText.swift`). TypeScript text has no allocation, so the island copies it for the call. A
+(`IslandLentText.swift`). TypeScript text has an allocation only in a crate that reads the addresses
+of text, which holds strings as objects; a placed `Ref` of one crosses with its allocation and
+offset, and the piece of a lent text an answer is gives back a `Ref` into it (`text-wire.ts`). A
 struct or an enum of a crate borrows only where a
 field does: one that names a lifetime only in a `PhantomData`, as an island value of a family
 generic over a lifetime does, holds nothing borrowed and crosses as bytes, as the marker crosses

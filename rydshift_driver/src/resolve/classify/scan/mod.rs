@@ -64,8 +64,8 @@ pub(super) struct Scanned<'tcx> {
     /// The structs and enums a raw pointer to a value of is made, or a reference to one is
     /// written by `{:p}`: code that may read the address of such a value.
     pub addressed: Vec<DefId>,
-    /// Whether the body may read an address: it makes a raw pointer of a reference, writes one
-    /// with `{:p}`, or calls a function of another crate that may (`may_read_address`).
+    /// Whether the body may read the address of text: it makes a raw pointer of one, writes one
+    /// with `{:p}`, or calls a function that may show the address of text (`may_read_address`).
     pub reads_address: bool,
     /// The host bindings, of any crate, that the body calls or names, each with where it first
     /// does: operations on a platform an island does not have.
@@ -117,16 +117,17 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         if !self.need_island_details {
             return;
         }
-        self.scanned.reads_address = true;
+        // Only text is lent where it lies, so only its address shows what a copy changes.
+        if holds_text(pointee) {
+            self.scanned.reads_address = true;
+        }
         if let TyKind::Adt(adt, _) = pointee.kind() {
             self.scanned.addressed.push(adt.did());
         }
     }
 
-    /// Whether calling the function `ty` is the type of may read the address of what it is lent:
-    /// one of the standard library's that takes a reference and gives a raw pointer, as
-    /// `str::as_ptr`, or any of another crate's that is lent anything, whose code is not scanned,
-    /// as is a trait's method no impl is selected for here.
+    /// Whether a call of `ty` gives the address of text it is lent, as `str::as_ptr` does: a
+    /// raw pointer of it, made by another crate's code, whose body is not scanned.
     fn may_read_address(&self, ty: Ty<'tcx>) -> bool {
         let Some((function, arguments)) = self.callee(ty) else {
             return false;
@@ -134,38 +135,27 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         if function.is_local() {
             return false;
         }
-        let unselected = self.tcx.trait_of_assoc(function).is_some();
+        let tcx = self.tcx;
         // A call that selects another crate's closure runs it, at the arguments it was selected
         // at; an async closure is lent what its own inputs hold.
-        let signature = match self.tcx.def_kind(function) {
-            DefKind::Closure => match self.tcx.type_of(function).skip_binder().kind() {
-                TyKind::Closure(..) => arguments.as_closure().sig().skip_binder(),
+        let (inputs, output): (Vec<Ty<'tcx>>, Option<Ty<'tcx>>) = match tcx.def_kind(function) {
+            DefKind::Closure => match tcx.type_of(function).skip_binder().kind() {
+                TyKind::Closure(..) => {
+                    let signature = arguments.as_closure().sig().skip_binder();
+                    (signature.inputs().to_vec(), Some(signature.output()))
+                }
                 TyKind::CoroutineClosure(..) => {
                     let signature = arguments.as_coroutine_closure().coroutine_closure_sig();
-                    return signature.skip_binder().tupled_inputs_ty.walk().any(|part| {
-                        part.as_type().is_some_and(|part| part.is_ref())
-                    });
+                    (vec![signature.skip_binder().tupled_inputs_ty], None)
                 }
                 _ => return false,
             },
-            _ => self.tcx.fn_sig(function).instantiate_identity().skip_binder(),
+            _ => {
+                let signature = tcx.fn_sig(function).instantiate(tcx, arguments).skip_binder();
+                (signature.inputs().to_vec(), Some(signature.output()))
+            }
         };
-        let lent = |input: &Ty<'tcx>| {
-            input
-                .walk()
-                .filter_map(|part| part.as_type())
-                .any(|part| part.is_ref())
-        };
-        if !unselected
-            && matches!(
-                self.tcx.crate_name(function.krate).as_str(),
-                "core" | "alloc" | "std"
-            )
-        {
-            signature.output().is_raw_ptr() && signature.inputs().iter().any(|input| input.is_ref())
-        } else {
-            signature.inputs().iter().any(lent)
-        }
+        output.is_some_and(|output| output.is_raw_ptr()) && inputs.into_iter().any(holds_text)
     }
 
     fn mention(&mut self, ty: Ty<'tcx>) {
@@ -497,4 +487,13 @@ pub(super) fn scan_body<'tcx>(
         scan.terminated(owner);
     }
     scan.scanned
+}
+
+/// Whether `ty` holds text, or the bytes of text.
+fn holds_text(ty: Ty<'_>) -> bool {
+    ty.walk().filter_map(|part| part.as_type()).any(|part| match part.kind() {
+        TyKind::Str => true,
+        TyKind::Slice(element) => matches!(element.kind(), TyKind::Uint(rustc_middle::ty::UintTy::U8)),
+        _ => false,
+    })
 }
