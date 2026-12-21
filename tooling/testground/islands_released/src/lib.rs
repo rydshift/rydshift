@@ -2,4 +2,5 @@
 //! again with one of them published.
 
 pub mod cells_lent_beside;
+pub mod reexported_beside;
 pub mod released_beside;
