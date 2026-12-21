@@ -8,8 +8,9 @@
 //! them by name, which the crate's table in `__rydshift_payloads` declares: a module's codec may
 //! name a type no path from the root reaches.
 
+use crate::__rydshift_extern_core::{mem, ptr};
 use crate::__rydshift_extern_std::error::Error;
-use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
+use crate::__rydshift_extern_std::{boxed::Box, cell::RefCell, thread_local, vec::Vec};
 
 use super::error::HostError;
 use super::{Decode, Encode, Input, Malformed, TooLong};
@@ -54,6 +55,27 @@ fn known(identity: &str) -> bool {
     unsafe { host_payload_known(identity.as_ptr(), identity.len()) != 0 }
 }
 
+thread_local! {
+    /// Where each copy of a payload of the program's lent for a call lies, with the handle the
+    /// program lent it by, which a reference the island gives back to its error names it by.
+    static LENT: RefCell<Vec<(*const (), u64)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Where `payload` lies, where it takes room: one that takes none lies nowhere it can be told by.
+fn lying(payload: &(dyn Error + 'static)) -> Option<*const ()> {
+    (mem::size_of_val(payload) > 0).then(|| ptr::from_ref(payload).cast())
+}
+
+/// The handle the program lent the payload `payload` is a copy of, where it is one.
+pub(super) fn lent_handle(payload: &(dyn Error + 'static)) -> Option<u64> {
+    let at = lying(payload)?;
+    LENT.with_borrow(|lent| {
+        lent.iter()
+            .rev()
+            .find_map(|(lies, handle)| (*lies == at).then_some(*handle))
+    })
+}
+
 /// The payloads of the crate's types.
 fn payloads() -> &'static [Payload] {
     crate::__rydshift_payloads::PAYLOADS
@@ -83,6 +105,9 @@ pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malfor
     let read = (payload.decode)(&mut value)?;
     value.finish()?;
     drop(HostError::lent(handle));
+    if lending && let Some(at) = lying(&*read) {
+        LENT.with_borrow_mut(|lent| lent.push((at, handle)));
+    }
     Ok(read)
 }
 
@@ -104,6 +129,13 @@ pub(super) fn give(payload: Boxed, output: &mut Vec<u8>) -> Given {
 /// Lets go of `payload`, a copy of the program's lent for a call, without its destructors where
 /// it is of a type of the crate's; any other is the island's own handle or text, dropped.
 pub(super) fn forget(payload: Boxed) {
+    if let Some(at) = lying(&*payload) {
+        LENT.with_borrow_mut(|lent| {
+            if let Some(index) = lent.iter().rposition(|(lies, _)| *lies == at) {
+                lent.swap_remove(index);
+            }
+        });
+    }
     let mut left = payload;
     for found in payloads() {
         match (found.forget)(left) {

@@ -12,6 +12,7 @@ use super::wire::{decoded, encoded};
 use crate::wire::error::{self, Kept};
 use crate::wire::format::Spec;
 use crate::wire::handle::{self, Address};
+use crate::wire::lend::Held;
 use crate::wire::{Decode, Forget, Give, Input, Malformed};
 
 /// An error of the host's: its text with `Display` and with `Debug`, its source's handle, and
@@ -426,6 +427,41 @@ fn an_error_with_a_payload_of_the_islands_stays_there_for_the_host() -> Result<(
         moved
             .get_ref()
             .is_some_and(|payload| payload.is::<Payload>())
+    );
+    Ok(())
+}
+
+#[test]
+fn an_error_kept_for_the_host_lent_in_a_slice_again_and_again_stays_kept() -> Result<(), Malformed>
+{
+    let given = given(io::Error::new(ErrorKind::NotFound, Payload("again")));
+    let (address, _, _) = kept_at(&given);
+    let kept = tagged(5, &[&text("NotFound"), &address.0.to_le_bytes()]);
+    let host = tagged(4, &[&text("Other"), &9_u64.to_le_bytes()]);
+    let os = tagged(0, &[&2_i32.to_le_bytes()]);
+    let calls = [
+        ([&3_u32.to_le_bytes()[..], &host, &kept, &os].concat(), 1),
+        ([&2_u32.to_le_bytes()[..], &kept, &os].concat(), 0),
+    ];
+    for (bytes, at) in calls {
+        let held = Held::new();
+        let errors: &[io::Error] = super::lend::lent(&bytes, &held)?;
+        let mut answer = Vec::new();
+        assert_eq!(errors.get(at).give(&mut answer), Ok(()));
+        drop(held);
+        let (shown, _, _) = kept_at(&answer);
+        assert_eq!(
+            // SAFETY: the host holds what it was shown, and the error it borrows from is kept.
+            unsafe { error::with(shown, |error| error.to_string()) },
+            Ok("again".to_owned())
+        );
+        // SAFETY: the host lets go of what it was shown.
+        unsafe { error::release(shown) };
+    }
+    assert_eq!(
+        // SAFETY: the host still holds the error it was given.
+        unsafe { error::with(address, |error| error.to_string()) },
+        Ok("again".to_owned())
     );
     Ok(())
 }

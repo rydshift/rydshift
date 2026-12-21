@@ -9,7 +9,8 @@
 //! keeps one with a payload. One the island gives back a reference to keeps its payload where it
 //! is: 6, its kind and the address of a reference to the payload the island keeps for the host
 //! until the host lets go of it, with the payload's size and alignment; 7, its kind and the handle
-//! of the host's error that is its payload, which the host reads without taking it back. A
+//! of the host's error that is its payload, or that the payload the island was lent a copy of is
+//! the host's by, which the host reads without taking it back. A
 //! payload of a type of the crate's that both sides hold crosses as its value (`payload`): 8, its
 //! kind, then from the host the handle it holds the payload by, the identity of its type and its
 //! value as bytes, and from the island the identity and the value.
@@ -234,10 +235,16 @@ impl Encode for io::Error {
         let Some(payload) = self.get_ref() else {
             return Ok(());
         };
-        if let Some(host) = payload.downcast_ref::<HostError>() {
+        // The host's own error, or a copy of a payload the program lent for the call, which the
+        // program reads where it holds it.
+        let lent = payload
+            .downcast_ref::<HostError>()
+            .map(HostError::handle)
+            .or_else(|| payload::lent_handle(payload));
+        if let Some(handle) = lent {
             7_u8.encode(output)?;
             self.kind().encode(output)?;
-            return host.handle().encode(output);
+            return handle.encode(output);
         }
         let layout = (mem::size_of_val(payload), mem::align_of_val(payload));
         6_u8.encode(output)?;

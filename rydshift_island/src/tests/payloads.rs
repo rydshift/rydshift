@@ -153,6 +153,21 @@ fn a_payload_lent_as_its_value_is_a_copy_let_go_of_without_its_destructor() -> R
 }
 
 #[test]
+fn a_reference_to_an_error_whose_payload_was_lent_as_its_value_names_the_hosts()
+-> Result<(), Malformed> {
+    let held = Held::new();
+    let borrowed: &io::Error = lent(&as_its_value(7, TRACKED, "shown"), &held)?;
+    let mut answer = Vec::new();
+    assert_eq!(borrowed.give(&mut answer), Ok(()));
+    // The host reads its own payload by the handle it lent it by, not the copy the call let go of.
+    assert_eq!(answer, tagged(7, &[&text("Other"), &7_u64.to_le_bytes()]));
+    assert_eq!(released(), vec![(7, false)]);
+    drop(held);
+    assert_eq!(dropped(), Vec::<String>::new());
+    Ok(())
+}
+
+#[test]
 fn a_payload_of_a_type_the_island_does_not_hold_stays_the_hosts() -> Result<(), Malformed> {
     let unknown = "000000000000000000000000000000bb";
     let error: io::Error = decoded(&as_its_value(5, unknown, "elsewhere"))?;
