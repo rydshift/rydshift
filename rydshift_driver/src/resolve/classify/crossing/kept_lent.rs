@@ -62,8 +62,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Keeps what the parts of `output` may borrow. An island value keeps what its lifetimes say
-    /// the value of the island's it stands for may borrow. A reference to an error trait object, which
-    /// stays in the island, or to what holds an `io::Error`, may borrow nothing lent as bytes. A
+    /// the value of the island's it stands for may borrow. A reference to an error trait object, or
+    /// to what holds an `io::Error`, keeps what it borrows for as long as the program holds the
+    /// error it shows. A
     /// reference to a value the island keeps, or to a slice of them, borrows through the
     /// reference, which may point into bytes it was lent, as a value made of them by a cast of its
     /// pointer does; one to a borrow of such a value borrows the export's borrow through its outer
@@ -85,9 +86,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 {
                     None
                 }
-                TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => {
-                    Some(Why::BorrowsLent)
-                }
                 // An object the island shares may outlive what the call lent it.
                 TyKind::Adt(_, arguments)
                     if matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
@@ -96,9 +94,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         }) =>
                 {
                     Some(Why::BorrowsLent)
-                }
-                TyKind::Ref(_, borrowed, _) if self.holds_io_error(*borrowed) => {
-                    Some(Why::ShowsLent)
                 }
                 TyKind::Ref(_, borrowed, _) if self.kept_behind(*borrowed) => None,
                 // What it refers to is written with each such value as where the program holds it.
@@ -113,7 +108,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 let why = match &never {
                     Some(why) => why.clone(),
-                    None if self.keep_parameter(*input, part, lend) => continue,
+                    None if self.keep_parameter(part, lend) => continue,
                     None => Why::BorrowsLent,
                 };
                 return Err(Refused::of(
@@ -168,7 +163,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 stores = true;
                 if outlived.any(&lent_regions(*input, lend), &stored)
-                    && !self.keep_parameter(*input, part, lend)
+                    && !self.keep_parameter(part, lend)
                 {
                     return Err(refused());
                 }
@@ -197,16 +192,20 @@ impl<'tcx> Crosser<'_, 'tcx> {
         Ok(())
     }
 
-    /// Keeps the parameter `input`, lent as `lend` says, for `part` of what is given, which may
+    /// Keeps a parameter lent as `lend` says for `part` of what is given, which may
     /// borrow it, and whether it can be kept. A reference to what is written out again is done
     /// with it once it is.
-    fn keep_parameter(&self, input: Ty<'tcx>, part: Ty<'tcx>, lend: &mut Lend) -> bool {
+    fn keep_parameter(&self, part: Ty<'tcx>, lend: &mut Lend) -> bool {
+        // An `io::Error` and an error trait object are shown where they are, by a handle the
+        // program holds as long as it reads them.
         let is_written = matches!(part.kind(), TyKind::Ref(_, borrowed, _)
-            if !self.kept_behind(*borrowed));
+            if !self.kept_behind(*borrowed)
+                && !self.holds_io_error(*borrowed)
+                && !self.error_object(*borrowed));
         match lend {
             // What is changed goes home once the values that borrow it are gone, before which
             // the program cannot reach it (`IslandExport::goes_home`).
-            Lend::Lent { held, .. } if !self.holds_io_error(input) => {
+            Lend::Lent { held, .. } => {
                 *held = match held {
                     HeldFor::Call | HeldFor::Answer if is_written => HeldFor::Answer,
                     HeldFor::Call | HeldFor::Answer | HeldFor::Values => HeldFor::Values,
@@ -225,7 +224,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
             }
             Lend::Owned
             | Lend::Taken(_)
-            | Lend::Lent { .. }
             | Lend::ChangedParts(_)
             | Lend::Handle(_)
             | Lend::Storing(_)

@@ -386,9 +386,6 @@ pub enum Why {
     /// A value of it stays in an island, and may borrow what the export holds for the call
     /// alone.
     BorrowsLent,
-    /// It is a reference to what holds an `io::Error`, given back as a reference to the error's
-    /// payload where it is, and may borrow what the export holds for the call alone.
-    ShowsLent,
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
@@ -421,9 +418,6 @@ impl fmt::Display for Why {
             ),
             Why::BorrowsLent => formatter.write_str(
                 "stays in the island, and may borrow a parameter the island holds for the call alone",
-            ),
-            Why::ShowsLent => formatter.write_str(
-                "is given back as a reference to its error's payload, and may borrow a parameter the island holds for the call alone",
             ),
             Why::Sealed => {
                 formatter.write_str("is a type of another crate that this crate cannot build")

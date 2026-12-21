@@ -44,10 +44,11 @@ or an enum gives each of its parts the same way (`record_giving`), so what holds
 depth crosses as the error does. A reference to an `io::Error` the island gives back keeps its
 payload where it is: the program reads one of its own by its handle, and holds one of the island's
 by a reference the island keeps until nothing of the program holds it, one to a payload lent for
-the call being to the payload the host keeps. So it is refused where it may borrow a parameter
-lent for the call alone (`Why::ShowsLent`), and so is a `&dyn Error` given back, which the island
-keeps the same way (`Given::ShownError`, `Why::BorrowsLent`). A `FromUtf8Error` crosses as its
-bytes, which a reference to one copies, and the other side finds the error in them again.
+the call being to the payload the host keeps. Where it borrows a parameter, the island keeps what
+it was lent until the program lets go of each error so shown (`HeldFor::Values`), and so it does
+of a `&dyn Error` given back, which the island keeps the same way (`Given::ShownError`). A
+`FromUtf8Error` crosses as its bytes, which a reference to one copies, and the other side finds
+the error in them again.
 
 A panic the program raises while it formats an error for the island waits until the island has
 returned, and goes on from there: the island is told formatting failed. A thread the island

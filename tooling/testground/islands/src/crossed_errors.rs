@@ -4,7 +4,8 @@
 //! which drops once as its owner drops it, given, lent, changed through a mutable borrow and
 //! given back, in a struct, an option and a map among it. A payload of a type of the crate's is
 //! that type on both sides, which the island tells apart by its type. A reference to one keeps
-//! its payload where it is, the island's and the program's. Text that is not UTF-8 crosses as its
+//! its payload where it is, the island's and the program's, one given back into what was lent
+//! for as long as it lives. Text that is not UTF-8 crosses as its
 //! bytes, and a reference to an error the island keeps stays there, formatted and asked for its
 //! source. An error of the crate's that holds an `io::Error` is given back as itself and crosses
 //! as the payload of one too.
@@ -201,6 +202,19 @@ fn failed(at: u32) -> Failure {
     }
 }
 
+/// The first of errors lent, given back where it is: its payload, either side's, stays there for
+/// as long as the reference does.
+fn first_of(errors: &[io::Error]) -> Option<&io::Error> {
+    set_aside!();
+    errors.first()
+}
+
+/// The source of an error lent, shown where it is for as long as the program reads it.
+fn source_of(error: &io::Error) -> Option<&(dyn Error + 'static)> {
+    set_aside!();
+    error.source()
+}
+
 fn maybe(failing: bool) -> Option<io::Error> {
     set_aside!();
     failing.then(|| io::Error::new(ErrorKind::Interrupted, Loud::new("maybe")))
@@ -280,6 +294,16 @@ pub fn main() {
     shown(&back);
     drop(back);
     println!("after the round trip");
+    let lent = [io::Error::other("lent here"), loud_error("lent"), os_error(2)];
+    let first = first_of(&lent);
+    let again = first_of(lent.get(1..).unwrap_or_default());
+    println!(
+        "{:?} {:?}",
+        first.map(ToString::to_string),
+        again.map(ToString::to_string)
+    );
+    let outer = rewrapped(Wrapped::Io(io::Error::other("inner")));
+    println!("{:?}", source_of(&outer).map(ToString::to_string));
     let kept = passed(loud_error("kept"));
     shown(&kept);
     drop(kept);
