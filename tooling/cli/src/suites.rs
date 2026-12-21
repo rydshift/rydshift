@@ -270,7 +270,7 @@ pub const SUITES: &[Suite] = &[
         facilities: &[],
     },
     // A program that reads the address of text, which TypeScript places wherever it is made and
-    // holds its strings as objects for.
+    // holds its strings as objects for, and lends where it lies to island functions.
     Suite {
         package: "fixtures_text_addresses",
         directory: "tooling/fixtures/text_addresses",

@@ -296,21 +296,6 @@ impl Island {
         }
     }
 
-    /// Whether text it is lent may cross with where it lies in the program: an export of it
-    /// reads addresses, and a parameter may hold text.
-    pub fn places_lent_text(&self) -> bool {
-        let placed = match &self.reached {
-            Reached::Whole(export) | Reached::Proxies { export, .. } => {
-                export.lent_text == LentText::Placed
-            }
-            Reached::Instances(instances) => instances
-                .each
-                .iter()
-                .any(|instance| instance.export.lent_text == LentText::Placed),
-        };
-        placed && self.params.iter().any(|param| param.ty.may_hold_text())
-    }
-
     /// Where the locals of the code that reaches it are declared.
     pub fn body(&self) -> Option<&Body> {
         match &self.reached {
@@ -417,7 +402,12 @@ impl Proxied {
         self.methods
             .iter_mut()
             .map(|method| &mut method.call)
-            .chain(self.copies.iter_mut().flatten().map(|copied| &mut copied.copy))
+            .chain(
+                self.copies
+                    .iter_mut()
+                    .flatten()
+                    .map(|copied| &mut copied.copy),
+            )
             .chain(self.replaces.iter_mut().flatten())
     }
 

@@ -9,7 +9,7 @@ use crate::Module;
 use crate::call::std_methods::StdTraitMethodName;
 use crate::call::{CallItem, Proof, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
-use crate::item::{Code, Function, Item};
+use crate::item::Item;
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
 use crate::std_item::fmt::{FmtFunction, FmtTrait};
@@ -54,8 +54,7 @@ pub struct CapacityReads {
     string_buffer: bool,
     /// A call of the capacity of a vector, a deque or a heap.
     buffers: bool,
-    /// The address of text: `{:p}` of a `&str`, or a raw pointer to one, or the text an island
-    /// function that reads addresses is lent, which crosses with where it lies.
+    /// The address of text: `{:p}` of a `&str`, or a raw pointer to one.
     text_addresses: bool,
 }
 
@@ -64,7 +63,6 @@ impl CapacityReads {
     pub fn of<'module>(modules: impl IntoIterator<Item = &'module mut Module>) -> Self {
         let mut reads = Self::default();
         for module in modules {
-            reads.text_addresses |= module.items.iter().any(places_lent_text);
             module_expressions(module, &mut |expression| reads.note(expression));
         }
         reads
@@ -72,10 +70,7 @@ impl CapacityReads {
 
     /// What the code of `item` reads.
     pub fn of_item(item: &mut Item) -> Self {
-        let mut reads = Self {
-            text_addresses: places_lent_text(item),
-            ..Self::default()
-        };
+        let mut reads = Self::default();
         item_expressions(item, &mut |expression| reads.note(expression));
         reads
     }
@@ -109,10 +104,12 @@ impl CapacityReads {
             return;
         };
         if call.proofs.iter().any(points_at_text)
-            || matches!(call.item, CallItem::Std(StdItem::Fmt(FmtFunction::ArgumentNew(FmtTrait::Pointer))))
-                && arguments
-                    .first()
-                    .is_some_and(|argument| *argument.ty.peel_references() == Type::Str)
+            || matches!(
+                call.item,
+                CallItem::Std(StdItem::Fmt(FmtFunction::ArgumentNew(FmtTrait::Pointer)))
+            ) && arguments
+                .first()
+                .is_some_and(|argument| *argument.ty.peel_references() == Type::Str)
         {
             self.text_addresses = true;
         }
@@ -158,21 +155,6 @@ impl CapacityReads {
             | CallItem::TraitMethod { .. }
             | CallItem::Host(_) => {}
         }
-    }
-}
-
-/// Whether `item` is, or has, an island function whose lent text crosses with where it lies.
-fn places_lent_text(item: &Item) -> bool {
-    let island = |function: &Function| matches!(&function.code, Code::Island(island) if island.places_lent_text());
-    match item {
-        Item::Function(function) => island(function),
-        Item::Impl(implementation) => implementation.functions.iter().any(island),
-        Item::Trait(trait_item) => trait_item
-            .methods
-            .iter()
-            .filter_map(|method| method.default.as_ref())
-            .any(island),
-        Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => false,
     }
 }
 

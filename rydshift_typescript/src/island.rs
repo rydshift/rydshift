@@ -248,21 +248,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let call = self.names.borrow_mut().fresh("call");
         let answer = self.names.borrow_mut().fresh("answer");
         let changed = self.names.borrow_mut().fresh("changed");
-        let arguments: Vec<(&Type, &str)> = arguments.collect();
+        // Text lent to a function that reads addresses crosses with where it lies, where the
+        // crate keeps where each `&str` lies; elsewhere TypeScript text has no place to give.
         let begin = match export.lent_text {
-            LentText::Copied => IslandMember::Begin,
-            LentText::Placed => IslandMember::BeginPlacing,
+            LentText::Placed if self.addressed_pointee(&Type::Str) => IslandMember::BeginPlacing,
+            LentText::Placed | LentText::Copied => IslandMember::Begin,
         };
-        // Text lent to a function that reads addresses crosses with where it lies, which the
-        // crate then keeps of every `&str`.
-        if export.lent_text == LentText::Placed
-            && arguments.iter().any(|(ty, _)| ty.may_hold_text())
-        {
-            self.address_read(&Type::Str);
-            if !self.addressed_pointee(&Type::Str) {
-                self.unplaced(&Type::Str, span);
-            }
-        }
         body.push(self.js.let_decl(
             &call,
             None,
@@ -284,7 +275,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut lent_places = Vec::new();
         // Each argument is written in the order the export reads them.
         let mut chunks = Vec::new();
-        for ((ty, name), position) in arguments.into_iter().zip(0_u32..) {
+        for ((ty, name), position) in arguments.zip(0_u32..) {
             let mut chunk = Vec::new();
             if let Some((handed, holder)) = proxies.and_then(|proxies| proxies.argument(ty)) {
                 if placing {

@@ -238,7 +238,10 @@ allocation is gone and another took its place, which gets a copy of its own. Tex
 a copy is the program's own, a slice of what the call or a call it is inside lent
 (`IslandLentText.swift`). TypeScript text has an allocation only in a crate that reads the addresses
 of text, which holds strings as objects; a placed `Ref` of one crosses with its allocation and
-offset, and the piece of a lent text an answer is gives back a `Ref` into it (`text-wire.ts`). A
+offset, and the piece of a lent text an answer is gives back a `Ref` into it (`text-wire.ts`).
+Elsewhere the island copies TypeScript text for the call: a crate's own code that lends text to one
+that reads its address does not make the crate text-addressed, which TypeScript cannot yet be where
+the standard library gives text it does not place. A
 struct or an enum of a crate borrows only where a
 field does: one that names a lifetime only in a `PhantomData`, as an island value of a family
 generic over a lifetime does, holds nothing borrowed and crosses as bytes, as the marker crosses

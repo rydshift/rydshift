@@ -9,8 +9,7 @@
 //! `Reference` is, borrowing what was lent or what was changed; and a `Cow` given back, borrowed
 //! and owned. A struct generic over a type alone borrows only where that type does: lent owning
 //! its cells and given back borrowing them. One changed in place, an iterator over text, stays in
-//! the island with what it borrows. Text lent to a function that reads its
-//! address lies where the program has it, a piece of a string as far into it as there.
+//! the island with what it borrows.
 
 use crate::aside::set_aside;
 
@@ -271,19 +270,6 @@ impl<'text> Iterator for Indices<'text> {
     }
 }
 
-/// How far into `whole` `piece` starts, by their addresses: the island reads text where the
-/// program has it, so two pieces of one string are as far apart as there.
-pub fn offset_in(whole: &str, piece: &str) -> usize {
-    set_aside!();
-    (piece.as_ptr() as usize).wrapping_sub(whole.as_ptr() as usize)
-}
-
-/// Where text lent starts, by its address in the island.
-pub fn start_of(text: &str) -> usize {
-    set_aside!();
-    text.as_ptr() as usize
-}
-
 /// How many characters are left of indices handed over, lent as it borrows.
 pub fn remaining(indices: Indices<'_>) -> usize {
     set_aside!();
@@ -403,12 +389,4 @@ pub fn main() {
     let mut walking = indices("abc");
     walking.next();
     println!("{} left", remaining(walking));
-    let placed = String::from("placed text");
-    println!("{}", offset_in(&placed, &placed[7..]));
-    let literal = "literal";
-    println!("{}", offset_in(literal, &literal[3..]));
-    let other = String::from("other");
-    let first = start_of(&placed);
-    let between = start_of(&other);
-    println!("{} {}", first == start_of(&placed), first == between);
 }
