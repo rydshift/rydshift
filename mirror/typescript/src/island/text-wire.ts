@@ -1,8 +1,11 @@
 // The codecs of text: a `str`, and an owned `String` with the capacity it keeps beside it. Text
 // crosses after a byte that says whether it is in an allocation the island keeps a copy of, and if
-// so which and where in it (`rydshift_island`'s `wire/allocations.rs`): JavaScript text is in no
-// allocation of its own, and the island copies none of it, so it is always the first.
+// so which and where in it (`rydshift_island`'s `wire/allocations.rs`). JavaScript text is in no
+// allocation of its own: only text a crate that reads its addresses places, lent to a function
+// that reads addresses, crosses with where it lies, so the island reads it where it read it before.
 
+import { placedAllocation } from "../lang/address.ts";
+import { cell, PlacedRef, placeOfRef, type Ref } from "../lang/ref.ts";
 import { textLength } from "../str/utf8.ts";
 import { RustString } from "../string/rust-string.ts";
 import { textParts } from "./parts.ts";
@@ -27,32 +30,83 @@ const UNPLACED = 0;
 const PLACED = 1;
 
 function encodeText(writer: Writer, value: string): number {
+  writeU8(writer, UNPLACED);
+  return writeTextBytes(writer, value);
+}
+
+function writeTextBytes(writer: Writer, value: string): number {
   if (!value.isWellFormed()) {
     throw new Error(
       "a string with half of a surrogate pair is not text an island can read",
     );
   }
   const bytes = encoder.encode(value);
-  writeU8(writer, UNPLACED);
   writeLength(writer, bytes.length);
   writeBytes(writer, bytes);
   return bytes.length;
 }
 
 function decodeText(reader: Reader): string {
+  readPlacement(reader);
+  return readTextBytes(reader);
+}
+
+/** The allocation the text that follows lies in, and where in it, where it says. */
+function readPlacement(reader: Reader): [bigint, bigint] | undefined {
   const placement = readU8(reader);
-  if (placement === PLACED) {
-    readU64(reader);
-    readU64(reader);
-  } else if (placement !== UNPLACED) {
+  if (placement === PLACED) return [readU64(reader), readU64(reader)];
+  if (placement !== UNPLACED) {
     throw new Error(`the island's answer says ${placement} of where text is`);
   }
+  return undefined;
+}
+
+function readTextBytes(reader: Reader): string {
   const length = readU32(reader);
   const start = take(reader, length);
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
     reader.bytes.subarray(start, start + length),
   );
 }
+
+/**
+ * A `&str` of a crate that reads the addresses of text, the `Ref` of where it lies. Lent by a call
+ * of a function that reads addresses, it crosses with the allocation it lies in and where there;
+ * text the island gives back from its copy of one is the program's own text there.
+ */
+export const placedText: Wire<Ref<string>> = {
+  ...textParts,
+  encode(writer, value) {
+    const lying = placeOfRef(value);
+    const allocation = lying === undefined ? undefined : placedAllocation(lying);
+    if (!writer.placesText || lying === undefined || allocation === undefined) {
+      encodeText(writer, value.v);
+      return;
+    }
+    writeU8(writer, PLACED);
+    writeU64(writer, allocation);
+    writeU64(writer, lying.offset);
+    writeTextBytes(writer, value.v);
+    const lent = writer.lentTexts.get(allocation);
+    if (lent === undefined) writer.lentTexts.set(allocation, [value]);
+    else lent.push(value);
+  },
+  decode(reader) {
+    const placement = readPlacement(reader);
+    const value = readTextBytes(reader);
+    if (placement === undefined) return cell(value);
+    const [allocation, offset] = placement;
+    const end = offset + BigInt(textLength(value));
+    for (const lent of reader.lentTexts.get(allocation) ?? []) {
+      const lying = placeOfRef(lent);
+      if (lying === undefined) continue;
+      if (lying.offset <= offset && end <= lying.offset + BigInt(textLength(lent.v))) {
+        return new PlacedRef(cell(value), lying.at(offset - lying.offset));
+      }
+    }
+    return cell(value);
+  },
+};
 
 /** An owned `String` held as JavaScript text. */
 export const string: Wire<string> = {

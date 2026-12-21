@@ -28,6 +28,8 @@ pub(super) struct Found<'r, 'tcx> {
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
     /// The structs and enums of the crate the address of a value of may be read.
     pub(super) addressed: BTreeSet<SymbolId>,
+    /// What has code that may read an address.
+    pub(super) reads_addresses: BTreeSet<Owner>,
     /// What reaches the impls of traits through the traits.
     pub(super) required: Required<'tcx>,
     /// For each struct and enum of the crate, what builds a value of it of fields alone.

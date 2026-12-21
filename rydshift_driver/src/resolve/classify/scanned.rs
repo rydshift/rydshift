@@ -35,6 +35,7 @@ pub(super) struct FoundData<'tcx> {
     pub(super) touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
     pub(super) addressed: BTreeSet<SymbolId>,
+    pub(super) reads_addresses: BTreeSet<Owner>,
     pub(super) required: Required<'tcx>,
     pub(super) built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
 }
@@ -145,6 +146,7 @@ impl<'tcx> ScannedCrate<'tcx> {
                 anchored: BTreeSet::new(),
                 island_callers: self.island_callers.clone(),
                 linked_threads: self.linked_threads,
+                reads_addresses: BTreeSet::new(),
                 constructors: BTreeMap::new(),
                 foreign: Vec::new(),
                 platform: BTreeMap::new(),
@@ -164,6 +166,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             touched: self.found.touched.clone(),
             mentioned: self.found.mentioned.clone(),
             addressed: self.found.addressed.clone(),
+            reads_addresses: self.found.reads_addresses.clone(),
             required: self.found.required.clone(),
             built: self.found.built.clone(),
         };
@@ -237,6 +240,8 @@ impl<'tcx> ScannedCrate<'tcx> {
             }))
             .collect();
         let mut concerned: Vec<SymbolId> = concerned_set.iter().copied().collect();
+        // Read before the reaches below take what names each item.
+        let reads_addresses = reading_addresses(&found.reads_addresses, &found.named);
         let mut reach: BTreeMap<SymbolId, Reach> = resolver
             .symbol_ids
             .borrow()
@@ -342,6 +347,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             anchored,
             island_callers: self.island_callers.clone(),
             linked_threads: self.linked_threads,
+            reads_addresses,
             constructors,
             foreign: island.foreign.clone(),
             platform: island.platform.clone(),
@@ -354,4 +360,30 @@ impl<'tcx> ScannedCrate<'tcx> {
             session: self.session.clone(),
         }
     }
+}
+
+/// The items whose code may read an address, `reading` of them, or names one that does: what
+/// a function calls of the crate reads in its call.
+fn reading_addresses(
+    reading: &BTreeSet<Owner>,
+    named: &BTreeMap<SymbolId, BTreeSet<Owner>>,
+) -> BTreeSet<SymbolId> {
+    let mut found: BTreeSet<SymbolId> = reading
+        .iter()
+        .filter_map(|owner| match owner {
+            Owner::Item(symbol) => Some(*symbol),
+            Owner::Module(_) => None,
+        })
+        .collect();
+    let mut pending: Vec<SymbolId> = found.iter().copied().collect();
+    while let Some(symbol) = pending.pop() {
+        for owner in named.get(&symbol).into_iter().flatten() {
+            if let Owner::Item(caller) = owner
+                && found.insert(*caller)
+            {
+                pending.push(*caller);
+            }
+        }
+    }
+    found
 }

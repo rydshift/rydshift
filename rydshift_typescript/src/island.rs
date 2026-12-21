@@ -21,7 +21,7 @@ pub(crate) mod wire;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::backend::OutputFile;
-use rydshift_ir::island::home::{Convention, Island, IslandExport, IslandHome, Scalar};
+use rydshift_ir::island::home::{Convention, Island, IslandExport, IslandHome, LentText, Scalar};
 use rydshift_ir::island::manifest::{Unit, crate_key};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
@@ -248,10 +248,25 @@ impl<'a> TsCodegen<'_, 'a> {
         let call = self.names.borrow_mut().fresh("call");
         let answer = self.names.borrow_mut().fresh("answer");
         let changed = self.names.borrow_mut().fresh("changed");
+        let arguments: Vec<(&Type, &str)> = arguments.collect();
+        let begin = match export.lent_text {
+            LentText::Copied => IslandMember::Begin,
+            LentText::Placed => IslandMember::BeginPlacing,
+        };
+        // Text lent to a function that reads addresses crosses with where it lies, which the
+        // crate then keeps of every `&str`.
+        if export.lent_text == LentText::Placed
+            && arguments.iter().any(|(ty, _)| ty.may_hold_text())
+        {
+            self.address_read(&Type::Str);
+            if !self.addressed_pointee(&Type::Str) {
+                self.unplaced(&Type::Str, span);
+            }
+        }
         body.push(self.js.let_decl(
             &call,
             None,
-            Some(self.js.call(member(IslandMember::Begin), [])),
+            Some(self.js.call(member(begin), [])),
             true,
         ));
         // The entries of the parameters' implementations come first.
@@ -269,7 +284,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut lent_places = Vec::new();
         // Each argument is written in the order the export reads them.
         let mut chunks = Vec::new();
-        for ((ty, name), position) in arguments.zip(0_u32..) {
+        for ((ty, name), position) in arguments.into_iter().zip(0_u32..) {
             let mut chunk = Vec::new();
             if let Some((handed, holder)) = proxies.and_then(|proxies| proxies.argument(ty)) {
                 if placing {

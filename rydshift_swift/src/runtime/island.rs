@@ -43,6 +43,8 @@ pub(crate) enum IslandMember {
     Tracked,
     /// `Island.begin`: the writer of a call's arguments.
     Begin,
+    /// `Island.beginPlacing`: one that writes text lent with where it lies.
+    BeginPlacing,
     /// `Island.send`: a call whose values cross as bytes.
     Send,
     /// `Island.sendChanging`: one that writes back what it lent to be changed.
@@ -129,6 +131,7 @@ impl IslandMember {
             IslandMember::Call => "call",
             IslandMember::Tracked => "tracked",
             IslandMember::Begin => "begin",
+            IslandMember::BeginPlacing => "beginPlacing",
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
             IslandMember::GoesHome => "goesHome",

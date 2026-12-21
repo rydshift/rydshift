@@ -452,6 +452,30 @@ impl Type {
         }
     }
 
+    /// Whether a value of the type may hold text: it is or holds a `str`, or a struct or an enum,
+    /// whose fields may.
+    pub fn may_hold_text(&self) -> bool {
+        match self {
+            Type::Str | Type::Adt(..) => true,
+            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+                pointee.may_hold_text()
+            }
+            Type::Slice(element) | Type::Array { element, .. } => element.may_hold_text(),
+            Type::Tuple(parts) | Type::Std(_, parts) => parts.iter().any(Type::may_hold_text),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => false,
+        }
+    }
+
     /// What the mutable references the type is or holds refer to, after `found`, as far as it
     /// nests: in references, pointers, tuples, arrays, slices and the arguments of the types it
     /// is made of.

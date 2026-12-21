@@ -40,8 +40,17 @@ public enum Island {
         return try call()
     }
 
-    /// What the arguments of a call that crosses as bytes are written into.
+    /// What the arguments of a call that crosses as bytes are written into: text it lends is
+    /// text of its own, as the function reads no address.
     public static func begin() -> IslandWriter {
+        var writer = IslandWriter()
+        writer.placesText = false
+        return writer
+    }
+
+    /// What the arguments of a call of a function that reads addresses are written into: text it
+    /// lends crosses with the storage it is in.
+    public static func beginPlacing() -> IslandWriter {
         IslandWriter()
     }
 

@@ -17,10 +17,10 @@ pub mod records;
 pub mod refusals;
 pub mod shape;
 
+use crate::island::home::ReadOrder;
 use crossing::Crossing;
 use handles::HandleType;
 use homes::Home;
-use crate::island::home::ReadOrder;
 use records::{Record, RecordKey};
 use refusals::{CannotCross, Why};
 
@@ -106,6 +106,9 @@ pub struct Classification {
     /// Whether code of the crate calls what only an island runs of a linked crate whose island
     /// code runs threads: it runs them in this crate's island too.
     pub linked_threads: bool,
+    /// The functions whose code, or the code of the crate's they call, reads an address: what
+    /// they are lent of text crosses with where it lies in the program.
+    pub reads_addresses: BTreeSet<SymbolId>,
     /// The constructors of the types whose values may stay in the island, each with its type:
     /// each builds a value there of fields that cross, for code that cannot run in the island.
     /// One is a candidate, reached by what builds such a value.

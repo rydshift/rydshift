@@ -331,6 +331,7 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
                     convention: Convention::Bytes,
                     order: ReadOrder::default(),
                     goes_home: Vec::new(),
+                    lent_text: crate::island::home::LentText::Copied,
                     params: vec!["value".to_owned()],
                 },
                 forwarded: Vec::new(),

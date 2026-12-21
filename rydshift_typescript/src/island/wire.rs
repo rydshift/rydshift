@@ -126,6 +126,26 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Unit => self.island_member(IslandMember::Unit),
             Type::Str => self.island_member(IslandMember::Text),
+            // A reference whose place the crate keeps is its `Ref`, and text crosses with where
+            // it lies.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(crossing, Crossing::Island) && self.addressed_pointee(pointee) => {
+                if **pointee == Type::Str {
+                    return self.island_member(IslandMember::PlacedText);
+                }
+                let borrowed = if self.holds_shared(pointee) {
+                    self.js.call(
+                        self.island_member(IslandMember::Lending),
+                        [self.crossing_wire(pointee, crossing, span)],
+                    )
+                } else {
+                    self.crossing_wire(pointee, crossing, span)
+                };
+                self.js
+                    .call(self.island_member(IslandMember::Addressed), [borrowed])
+            }
             // What is borrowed crosses as what it borrows, and an allocation shared with an
             // island inside it is lent for the call.
             Type::Reference {

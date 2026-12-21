@@ -9,6 +9,7 @@ use super::{
     Entry, Export, InstanceEntry, Through, follow, instance_export, is_reached, island_export,
 };
 use crate::backend::IslandHost;
+use crate::island::home::LentText;
 use crate::symbol::SymbolId;
 
 /// What keeps `candidate` from crossing to the island `host` hosts, if anything: a value as
@@ -140,10 +141,12 @@ pub(super) fn crossed<'classification>(
                 {
                     Ok(Crossed::Whole(candidate))
                 }
-                Some(Ok(candidate)) => Ok(
-                    at_instances(classification, root, set_aside, &CannotCross::Generic)
-                        .unwrap_or(Crossed::Whole(candidate)),
-                ),
+                Some(Ok(candidate)) => {
+                    Ok(
+                        at_instances(classification, root, set_aside, &CannotCross::Generic)
+                            .unwrap_or(Crossed::Whole(candidate)),
+                    )
+                }
                 Some(Err(reason)) => at_instances(classification, root, set_aside, reason),
                 None => Err(CannotCross::Generic),
             }
@@ -267,6 +270,7 @@ pub(super) fn choose<'classification>(
                             convention: candidate.crossing.convention(),
                             order: candidate.order.clone(),
                             goes_home: candidate.crossing.goes_home(),
+                            lent_text: lent_text(classification, *root),
                             params: candidate.names.clone(),
                         },
                         forwarded: forwarded(candidate),
@@ -281,6 +285,7 @@ pub(super) fn choose<'classification>(
                                     convention: candidate.crossing.convention(),
                                     order: candidate.order.clone(),
                                     goes_home: candidate.crossing.goes_home(),
+                                    lent_text: lent_text(classification, *root),
                                     params: candidate.names.clone(),
                                 },
                                 forwarded: (!candidate.proxies.is_empty())
@@ -317,4 +322,14 @@ fn forwarded(candidate: &Candidate) -> Vec<u32> {
         .flat_map(|implementation| &implementation.methods)
         .map(|method| method.ordinal)
         .collect()
+}
+
+/// How the export of `root` is lent text: with where it lies in the program, where its code reads
+/// an address.
+fn lent_text(classification: &Classification, root: SymbolId) -> LentText {
+    if classification.reads_addresses.contains(&root) {
+        LentText::Placed
+    } else {
+        LentText::Copied
+    }
 }

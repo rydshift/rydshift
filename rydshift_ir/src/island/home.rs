@@ -205,6 +205,17 @@ pub struct IslandExport {
     /// The positions of the parameters lent to change whose changes the island sends home among
     /// the news of its cells, once the last value the call gives that borrows them is dropped.
     pub goes_home: Vec<u32>,
+    pub lent_text: LentText,
+}
+
+/// How an export is lent text: with the allocation of the program's it lies in and where there,
+/// where the function reads an address, so the island reads it where the program has it
+/// (`rydshift_island`'s `wire/allocations.rs`); as text of its own otherwise.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum LentText {
+    #[default]
+    Copied,
+    Placed,
 }
 
 /// The order an export reads its parameters in, as their positions: one lent alone is read
@@ -283,6 +294,21 @@ impl Island {
                 .iter()
                 .find_map(|instance| instance.proxied.as_deref()),
         }
+    }
+
+    /// Whether text it is lent may cross with where it lies in the program: an export of it
+    /// reads addresses, and a parameter may hold text.
+    pub fn places_lent_text(&self) -> bool {
+        let placed = match &self.reached {
+            Reached::Whole(export) | Reached::Proxies { export, .. } => {
+                export.lent_text == LentText::Placed
+            }
+            Reached::Instances(instances) => instances
+                .each
+                .iter()
+                .any(|instance| instance.export.lent_text == LentText::Placed),
+        };
+        placed && self.params.iter().any(|param| param.ty.may_hold_text())
     }
 
     /// Where the locals of the code that reaches it are declared.

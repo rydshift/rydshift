@@ -1,5 +1,5 @@
 // The `Island` namespace: exactly the functions generated code reaches through it.
-export { begin, call, claim, load, send, sendChanging, unmade } from "../island.ts";
+export { begin, beginPlacing, call, claim, load, send, sendChanging, unmade } from "../island.ts";
 export { copiedHandle, copyHandle, handle, handleElements, release, wideHandle } from "../handle.ts";
 export {
   proxies,
@@ -124,6 +124,7 @@ export {
   usize,
 } from "../codec.ts";
 export {
+  addressed,
   array,
   finish,
   names,
@@ -137,7 +138,7 @@ export {
   vec,
   writeVariant,
 } from "../wire.ts";
-export { rustString, string, text } from "../text-wire.ts";
+export { placedText, rustString, string, text } from "../text-wire.ts";
 export { lentPlace, lentPlaces, placed } from "../placed.ts";
 export { fieldPart, variantPart } from "../parts.ts";
 export { binaryHeap, btreeMap, btreeSet, hashMap, hashSet, linkedList, vecDeque } from "../collections.ts";

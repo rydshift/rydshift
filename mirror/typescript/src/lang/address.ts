@@ -149,6 +149,11 @@ export function fixedPlace(at: bigint): PlaceAddress {
 	return new FixedPlace(at);
 }
 
+/** Where the storage `place` is part of starts, where the runtime reserved storage for it. */
+export function placedAllocation(place: PlaceAddress): bigint | undefined {
+	return place instanceof FixedPlace ? undefined : place.address - place.offset;
+}
+
 /** How many elements `array` has room for: a vector's capacity, which its elements move past. */
 export function heldElements(array: readonly unknown[]): number {
 	const buffer = bufferOf(array);

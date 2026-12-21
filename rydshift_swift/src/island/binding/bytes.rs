@@ -1,6 +1,6 @@
 //! A binding whose values cross as bytes, each written and read by the codec of its type.
 
-use rydshift_ir::island::home::IslandExport;
+use rydshift_ir::island::home::{IslandExport, LentText};
 use rydshift_ir::item::Lending;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -61,7 +61,11 @@ impl SwiftCodegen<'_> {
             // Named first, its changes read back when they go home.
             if export.goes_home.contains(&position) && !lent.back.is_empty() {
                 let back = names.fresh("back");
-                chunk.push(Statement::Local(read_back(&back, &changed, std::mem::take(&mut lent.back))));
+                chunk.push(Statement::Local(read_back(
+                    &back,
+                    &changed,
+                    std::mem::take(&mut lent.back),
+                )));
                 chunk.push(Statement::Expression(
                     island_member(IslandMember::GoesHome).call(vec![
                         self.island_entries(),
@@ -103,7 +107,11 @@ impl SwiftCodegen<'_> {
                 written.extend(chunk);
             }
         }
-        let begun = Some(island_member(IslandMember::Begin).call(Vec::new()));
+        let begin = match export.lent_text {
+            LentText::Copied => IslandMember::Begin,
+            LentText::Placed => IslandMember::BeginPlacing,
+        };
+        let begun = Some(island_member(begin).call(Vec::new()));
         let mut body = vec![if written.is_empty() {
             Statement::Let {
                 name: writer.clone(),
@@ -127,7 +135,9 @@ impl SwiftCodegen<'_> {
             };
             body.push(Statement::Let {
                 name: lent.clone(),
-                ty: Some(array(array(Runtime::Island(IslandType::Place).ty(Vec::new())))),
+                ty: Some(array(array(
+                    Runtime::Island(IslandType::Place).ty(Vec::new()),
+                ))),
                 value: Some(Expression::Array(lent_places)),
             });
             lent
@@ -141,7 +151,11 @@ impl SwiftCodegen<'_> {
             IslandMember::Send
         } else {
             let receive = names.fresh("receive");
-            body.push(Statement::Local(read_back(&receive, &changed, written_back)));
+            body.push(Statement::Local(read_back(
+                &receive,
+                &changed,
+                written_back,
+            )));
             sent.push(Expression::Name(receive));
             IslandMember::SendChanging
         };

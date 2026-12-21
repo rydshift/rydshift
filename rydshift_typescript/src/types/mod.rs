@@ -291,12 +291,11 @@ impl<'a> TsCodegen<'_, 'a> {
             } if self.reference_is_boxed(pointee) => {
                 self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(pointee)])
             }
-            // A shared reference whose place the crate keeps is the `Ref` of that place, but where
-            // it crosses to an island, which takes the value.
+            // A shared reference whose place the crate keeps is the `Ref` of that place.
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if self.addressed_pointee(pointee) && !self.island_signature.get() => {
+            } if self.addressed_pointee(pointee) => {
                 self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(pointee)])
             }
             // A shared reference, or a mutable reference to an object, is represented by its value.

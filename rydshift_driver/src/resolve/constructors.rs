@@ -125,6 +125,7 @@ impl Resolver<'_> {
                             convention: entry.convention,
                             order: entry.order.clone(),
                             goes_home: entry.goes_home.clone(),
+                            lent_text: entry.lent_text,
                         }),
                     }),
                     reachable: false,

@@ -13,6 +13,8 @@ pub enum IslandMember {
     Claim,
     /// What the arguments of a call in bytes are written into.
     Begin,
+    /// The same, for a function that reads addresses: text it lends crosses with where it lies.
+    BeginPlacing,
     /// The call in bytes itself, which gives its answer to read.
     Send,
     /// The same, for a function that is lent values to change.
@@ -57,6 +59,10 @@ pub enum IslandMember {
     /// A codec a module declares once, made the first time it is used.
     Lazy,
     Text,
+    /// A `&str` of a crate that reads the addresses of text, the `Ref` of where it lies.
+    PlacedText,
+    /// A shared reference of a crate that reads the addresses of what it refers to, its `Ref`.
+    Addressed,
     String,
     RustString,
     Unit,

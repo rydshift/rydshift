@@ -316,7 +316,7 @@ fn c_type(scalar: Scalar) -> Result<&'static str, String> {
 
 #[cfg(test)]
 mod tests {
-    use rydshift_ir::island::home::{Convention, IslandExport, ReadOrder};
+    use rydshift_ir::island::home::{Convention, IslandExport, LentText, ReadOrder};
     use rydshift_ir::island::shim::entry_exports;
     use rydshift_ir::types::{IntType, Ty, Type};
 
@@ -345,6 +345,7 @@ mod tests {
             convention: Convention::Direct,
             order: ReadOrder::default(),
             goes_home: Vec::new(),
+            lent_text: LentText::Copied,
         }
     }
 
@@ -402,6 +403,7 @@ mod tests {
             convention: Convention::Bytes,
             order: ReadOrder::default(),
             goes_home: Vec::new(),
+            lent_text: LentText::Copied,
         };
         let text = [Type::Str];
         assert_eq!(

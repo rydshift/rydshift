@@ -198,7 +198,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 false
             }
         };
-        own && matches!(function.code, Code::Body { .. } | Code::Declared { .. })
+        own && matches!(
+            function.code,
+            Code::Body { .. } | Code::Declared { .. } | Code::Island(_)
+        )
     }
 
     /// Whether the parameter of `function` of type `ty` is an addressed reference it is handed.

@@ -1,5 +1,6 @@
 import { elementParts, type Lent, optionParts, type Parted, resultParts } from "./parts.ts";
 import type { Island } from "./island.ts";
+import { cell, type Ref } from "../lang/ref.ts";
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
@@ -59,6 +60,13 @@ export class Writer {
   changes: Change[] = [];
   /** Each place the parameter being written lends to be changed, and its codec. */
   lent: Lent[] = [];
+  /**
+   * Whether text is written with where it lies in the program, as a call of a function that reads
+   * addresses lends it (`text-wire.ts`).
+   */
+  placesText = false;
+  /** The text the call lends, by the allocation each lies in. */
+  lentTexts = new Map<bigint, Ref<string>[]>();
 }
 
 /** Reads what the island left of one place back into it. */
@@ -98,6 +106,8 @@ export function within(writer: Writer): Writer {
   part.sharing = writer.sharing;
   part.handing = writer.handing;
   part.inside = writer.inside;
+  part.placesText = writer.placesText;
+  part.lentTexts = writer.lentTexts;
   return part;
 }
 
@@ -116,6 +126,8 @@ export class Reader {
   parts = 0;
   /** The island of the cell whose value is being read. */
   cell: Island | undefined = undefined;
+  /** The text the call this answers lent, by the allocation each lies in. */
+  lentTexts: ReadonlyMap<bigint, readonly Ref<string>[]> = new Map();
 
   constructor(public bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -146,6 +158,22 @@ export function celled<T, Input>(island: Island, value: Wire<T, Input>, moving: 
       } finally {
         reader.cell = outer;
       }
+    },
+  };
+}
+
+/**
+ * A shared reference of a crate that reads the addresses of what it refers to, the `Ref` of where
+ * that lies: it crosses as what it refers to, and one the island gives back lies where the island
+ * has it, in no place of the program's.
+ */
+export function addressed<T>(value: Wire<T>): Wire<Ref<T>> {
+  return {
+    encode(writer, reference) {
+      value.encode(writer, reference.v);
+    },
+    decode(reader) {
+      return cell(value.decode(reader));
     },
   };
 }

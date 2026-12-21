@@ -365,6 +365,13 @@ export function begin(): Writer {
 	return new Writer();
 }
 
+/** What the arguments of a call of a function that reads addresses are written into: text it lends crosses with where it lies. */
+export function beginPlacing(): Writer {
+	const writer = new Writer();
+	writer.placesText = true;
+	return writer;
+}
+
 /**
  * Calls the export `name` of the island with the bytes written into `writer` as its
  * arguments, and gives the bytes of its answer to read. They are the island's own, and stay
@@ -425,6 +432,7 @@ export function sendChanging(island: Island, name: string, writer: Writer, chang
 		throw error;
 	}
 	const reader = settled(island);
+	reader.lentTexts = writer.lentTexts;
 	changed(reader);
 	return reader;
 }

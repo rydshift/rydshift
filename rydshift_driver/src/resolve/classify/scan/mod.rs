@@ -64,6 +64,9 @@ pub(super) struct Scanned<'tcx> {
     /// The structs and enums a raw pointer to a value of is made, or a reference to one is
     /// written by `{:p}`: code that may read the address of such a value.
     pub addressed: Vec<DefId>,
+    /// Whether the body may read an address: it makes a raw pointer of a reference, writes one
+    /// with `{:p}`, or calls a function of another crate that may (`may_read_address`).
+    pub reads_address: bool,
     /// The host bindings, of any crate, that the body calls or names, each with where it first
     /// does: operations on a platform an island does not have.
     pub platform: Vec<(DefId, Span)>,
@@ -111,10 +114,43 @@ impl<'tcx> BodyScan<'_, 'tcx> {
 
     /// Notes that the address of a value of `pointee` may be read.
     fn address(&mut self, pointee: Ty<'tcx>) {
-        if self.need_island_details
-            && let TyKind::Adt(adt, _) = pointee.kind()
-        {
+        if !self.need_island_details {
+            return;
+        }
+        self.scanned.reads_address = true;
+        if let TyKind::Adt(adt, _) = pointee.kind() {
             self.scanned.addressed.push(adt.did());
+        }
+    }
+
+    /// Whether calling the function `ty` is the type of may read the address of what it is lent:
+    /// one of the standard library's that takes a reference and gives a raw pointer, as
+    /// `str::as_ptr`, or any of another crate's that is lent anything, whose code is not scanned,
+    /// as is a trait's method no impl is selected for here.
+    fn may_read_address(&self, ty: Ty<'tcx>) -> bool {
+        let Some((function, _)) = self.callee(ty) else {
+            return false;
+        };
+        if function.is_local() {
+            return false;
+        }
+        let unselected = self.tcx.trait_of_assoc(function).is_some();
+        let signature = self.tcx.fn_sig(function).instantiate_identity().skip_binder();
+        let lent = |input: &Ty<'tcx>| {
+            input
+                .walk()
+                .filter_map(|part| part.as_type())
+                .any(|part| part.is_ref())
+        };
+        if !unselected
+            && matches!(
+                self.tcx.crate_name(function.krate).as_str(),
+                "core" | "alloc" | "std"
+            )
+        {
+            signature.output().is_raw_ptr() && signature.inputs().iter().any(|input| input.is_ref())
+        } else {
+            signature.inputs().iter().any(lent)
         }
     }
 
@@ -369,6 +405,9 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                 }
                 if let Some(pointee) = self.shown_pointee(callee_ty) {
                     self.address(pointee);
+                }
+                if self.need_island_details && self.may_read_address(callee_ty) {
+                    self.scanned.reads_address = true;
                 }
             }
             _ => {}

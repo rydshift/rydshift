@@ -243,6 +243,7 @@ pub(super) fn direct(symbol: usize) -> Export {
                 convention: Convention::Direct,
                 order: ReadOrder::default(),
                 goes_home: Vec::new(),
+                lent_text: crate::island::home::LentText::Copied,
                 params: vec!["value".to_owned()],
             },
             forwarded: Vec::new(),
