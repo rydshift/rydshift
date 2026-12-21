@@ -38,6 +38,28 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taken(flattened) == [2, 3, 4, 5, 6])
 }
 
+@Test(.stdLocations) func rangesStepAsRustsDo() throws {
+    let range = RustRange<Int8>(-128, 127)
+    #expect(range.nth(200) == 72)
+    #expect(range.start == 73)
+    #expect(range.nth(100) == nil)
+    #expect(range.start == 127)
+    let inclusive = RustRangeInclusive<UInt8>(250, 255)
+    #expect(inclusive.nth(5) == 255)
+    #expect(inclusive.next() == nil)
+    #expect(inclusive.isEmpty)
+    #expect(!inclusive.contains(255))
+    #expect(try debugged(inclusive, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "0..=255 (exhausted)")
+    #expect(try taken(RustRangeInclusive<Int32>(3, 1)) == [])
+    let drained = RustRangeInclusive<UInt8>(3, 5)
+    #expect(try taken(drained) == [3, 4, 5])
+    #expect(try debugged(drained, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "6..=5")
+    let signed = RustRangeInclusive<Int32>(-3, 4)
+    #expect(signed.nth(7) == 4)
+    #expect(try debugged(signed, RustRangeInclusive<Int32>.Debug<Integer<Int32>.Debug>.self) == "5..=4")
+    #expect(try taken(RustRange<Int32>(0, 5).rev()) == [4, 3, 2, 1, 0])
+}
+
 @Test(.stdLocations) func doubleEndedAdaptersAgreeWithRust() throws {
     // `zip` from the back drops what the longer side holds past the shorter's end.
     let zipped = Elements<Int32>([1, 2, 3, 4], .sequential).zip(Elements<Int32>([10, 20], .coercible))
@@ -77,6 +99,21 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(taking.next() == 3)
 }
 
+@Test(.stdLocations) func consumersFindAsRustsDo() throws {
+    #expect(Elements<Int32>([3, 1, 3], .coercible).max(Ordered<Int32>.self) == 3)
+    let keyed = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
+    #expect(keyed.maxByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 1)
+    let firstMinimum = Elements<(Int32, Int32)>([(1, 0), (2, 1), (1, 2)], .coercible)
+    #expect(firstMinimum.minByKey({ (pair: (Int32, Int32)) in pair.0 }, Ordered<Int32>.self)?.1 == 0)
+    #expect(Elements<Int32>([1, 2, 3], .coercible).rposition { (value: Int32) in value < 3 } == 1)
+    #expect(Elements<Int32>([1, 2], .coercible).cmp(Elements<Int32>([1, 2, 0], .coercible), Ordered<Int32>.self) == .Less)
+    #expect(Elements<Int32>([1, 2], .coercible).eq(Elements<Int32>([1, 2], .coercible), Primitive<Int32>.self))
+    let sums: Int32? = Elements<Int32?>([1, nil, 3], .coercible).foldSome(0, Integer<Int32>.sumAdd)
+    #expect(sums == nil)
+    #expect(Elements<Int32>([Int32.max, 1], .coercible).fold(0, Integer<Int32>.wrappingAdd) == Int32.min)
+    #expect(Elements<Double>([], .coercible).fold(Floating<Double>.sumIdentity, Floating<Double>.add).sign == .minus)
+}
+
 @Test(.stdLocations) func collectStopsWhereRustsDoes() throws {
     var pulled = 0
     let source = Elements<Int32?>([1, nil, 3], .coercible).inspect { (_: Int32?) in pulled += 1 }
@@ -88,6 +125,54 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
 
 /// A program's `Ord` whose comparisons are written down, as the fixture's `Key` logs them.
 nonisolated(unsafe) var logged: [Swift.String] = []
+
+enum KeyOrder: PartialOrdWitness {
+    typealias Value = Int32
+    typealias Other = Int32
+
+    static func partialCmp(_ value: Int32, _ other: Int32, at location: Location) -> Ordering? {
+        logged.append("partial_cmp(\(value), \(other))")
+        return Ordering.of(value, other)
+    }
+
+    static func lt(_ value: Int32, _ other: Int32, at location: Location) -> Swift.Bool {
+        logged.append("lt(\(value), \(other))")
+        return value < other
+    }
+}
+
+enum KeyTotal: OrdWitness {
+    typealias Value = Int32
+    typealias Comparing = KeyOrder
+
+    static func cmp(_ value: Int32, _ other: Int32) -> Ordering {
+        logged.append("cmp(\(value), \(other))")
+        return Ordering.of(value, other)
+    }
+}
+
+@Test(.stdLocations) func maxAndClampCompareAsOrdsDefaultsDo() throws {
+    logged = []
+    #expect(Elements<Int32>([1, 2], .positional).max(KeyTotal.self) == 2)
+    #expect(logged == ["lt(2, 1)"])
+    logged = []
+    #expect(Elements<Int32>([2, 1], .positional).min(KeyTotal.self) == 1)
+    #expect(logged == ["lt(1, 2)"])
+    logged = []
+    #expect(KeyTotal.clamp(5, 1, 3, at: testPanicLocation) == 3)
+    #expect(logged == ["partial_cmp(1, 3)", "lt(5, 1)", "partial_cmp(5, 3)"])
+}
+
+@Test(.stdLocations) func eqOfTrustedLengthsComparesNoneThatDiffer() throws {
+    var calls = 0
+    let counting = { (value: Int32) -> Int32 in
+        calls += 1
+        return value
+    }
+    let longer = Elements<Int32>([1, 2], .coercible).map(counting)
+    #expect(!longer.eq(Elements<Int32>([1], .coercible), Primitive<Int32>.self))
+    #expect(calls == 0)
+}
 
 @Test(.stdLocations) func repeatClonesOnlyWhatItGives() throws {
     var clones = 0
@@ -127,4 +212,27 @@ nonisolated(unsafe) var logged: [Swift.String] = []
     #expect(skipped.nthBack(2) == 7)
     #expect(skipped.next() == 3)
     #expect(RustRange<Int32>(0, 10).stepBy(3).nth(2) == 6)
+}
+
+@Test(.stdLocations) func aChainOfCopiesCollectedInPlaceIsReadByPosition() throws {
+    var calls = 0
+    let counting = { (value: Int32) -> Int32 in
+        calls += 1
+        return value * 2
+    }
+    let growth = VecGrowth(size: 4, align: 4)
+    let longer = Vec<Int32>(elements: [1, 2, 3], growth: growth, cap: 3)
+    let shorter = Vec<Int32>(elements: [10], growth: growth, cap: 1)
+    // Read by position, the map is called once for the one pair; stepped, it is called again
+    // for the item past the shorter side.
+    let paired = longer.intoIter(.positional).map(counting).zip(shorter.intoIter(.positional))
+        .map { (pair: (Int32, Int32)) -> Int32 in pair.0 + pair.1 }
+        .collectVec(VecGrowth(size: 4, align: 4))
+    #expect(paired.elements == [12] && calls == 1)
+    calls = 0
+    let stepped = Vec<Int32>(elements: [1, 2, 3], growth: growth, cap: 3).intoIter(.sequential).map(counting)
+        .zip(Vec<Int32>(elements: [10], growth: growth, cap: 1).intoIter(.sequential))
+        .map { (pair: (Int32, Int32)) -> Int32 in pair.0 + pair.1 }
+        .collectVec(VecGrowth(size: 4, align: 4))
+    #expect(stepped.elements == [12] && calls == 2)
 }

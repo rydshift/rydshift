@@ -10,9 +10,12 @@ extension RawPointers {
         return MutRef(get: { first }, set: { (_: Element) in writtenShared() })
     }
 
-    /// `as_mut_ptr` of a mutable slice: the place of its first element.
+    /// `as_mut_ptr` of a mutable slice, and `as_ptr` of one laid out: the place of its first
+    /// element, or where that would lie where it has none.
     public static func elementsPointer<Element>(_ slice: MutSlice<Element>) -> MutRef<Element> {
-        slice.count > 0 ? slice.place(0) : pastElements()
+        if slice.count > 0 { return slice.place(0) }
+        guard let row = slice.row else { return pastElements() }
+        return pastElements().placed(at: slice.elementPlace(slice.start, row))
     }
 
     /// `as_ptr` and `as_mut_ptr` of a vector: the place of its first element.

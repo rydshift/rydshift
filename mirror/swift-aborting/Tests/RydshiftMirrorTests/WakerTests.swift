@@ -21,9 +21,79 @@ private enum TaskWake: WakeWitness {
     }
 }
 
+@Test(.stdLocations) func aWakerOfAnArcWakesWhatItSharesAndDropsItLast() throws {
+    let events = Events()
+    let shared = Rc(Task(events: events))
+    let dropping = { (value: Task) in value.events.seen.append("dropped") }
+    let waker = Waker(
+        shared: Rc<Task>.Clone.clone(shared, at: testPanicLocation), by: TaskWake.self, cloned: .another, dropping: dropping)
+    let again = Waker(
+        shared: Rc<Task>.Clone.clone(shared, at: testPanicLocation), by: TaskWake.self, cloned: .another, dropping: dropping)
+    #expect(waker.willWake(again))
+    let clone = Waker.Clone.clone(waker, at: testPanicLocation)
+    #expect(!waker.willWake(clone))
+    #expect(clone.willWake(Waker.Clone.clone(clone, at: testPanicLocation)))
+    #expect(Rc<Task>.strongCount(shared) == 5)
+    waker.wake()
+    waker.wakeOwned()
+    #expect(events.seen == ["woken of 6", "woken of 5"])
+    shared.release(dropping)
+    again.drop()
+    clone.drop()
+    #expect(events.seen == ["woken of 6", "woken of 5"])
+    clone.drop()
+    #expect(events.seen == ["woken of 6", "woken of 5", "dropped"])
+}
+
+@Test(.stdLocations) func aLocalWakerOfAnRcWillWakeWithItsClonesAndCloneFromDropsWhatItReplaces() throws {
+    let events = Events()
+    let shared = Rc(Task(events: events))
+    let dropping = { (value: Task) in value.events.seen.append("dropped") }
+    let local = LocalWakerOfShared<TaskWake, NoGlue<Task>>.from(
+        Rc<Task>.Clone.clone(shared, at: testPanicLocation))
+    let clone = Waker.Clone.clone(local, at: testPanicLocation)
+    #expect(clone.willWake(local))
+    var slot = Waker(shared: shared, by: TaskWake.self, cloned: .same, dropping: dropping)
+    Waker.Clone.cloneFrom(&slot, clone, at: testPanicLocation)
+    #expect(slot.willWake(clone))
+    Waker.Clone.cloneFrom(&slot, Waker.noop, at: testPanicLocation)
+    // The noop waker's clone has the library's table, which a cargo build keeps apart from the one
+    // `Waker::noop` gives.
+    #expect(!slot.willWake(Waker.noop))
+    #expect(slot.willWake(Waker.Clone.clone(Waker.noop, at: testPanicLocation)))
+    #expect(Rc<Task>.strongCount(shared) == 2)
+    local.drop()
+    clone.drop()
+    #expect(events.seen.isEmpty)
+}
+
 /// The table a raw waker's clone gives, once it is made.
 private final class Tables {
     var made: RawWakerVTable?
+}
+
+@Test(.stdLocations) func aRawWakerCallsTheProgramsTable() throws {
+    let events = Events()
+    let tables = Tables()
+    func noted(_ name: String) -> FnPointer<RawWakerVTable.Waking> {
+        func note(_ data: AnyObject?) { events.seen.append(name) }
+        return FnPointer(Swift.UInt(name.count), note)
+    }
+    func cloned(_ data: AnyObject?) -> RawWaker {
+        events.seen.append("clone")
+        guard let made = tables.made else { fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(Panic("no table", at: testPanicLocation))") }
+        return RawWaker(data, made)
+    }
+    let table = RawWakerVTable(FnPointer(1, cloned), noted("wake"), noted("wake_by_ref"), noted("dropped"))
+    tables.made = table
+    let waker = Waker(raw: RawWaker(nil, table))
+    let clone = Waker.Clone.clone(waker, at: testPanicLocation)
+    #expect(waker.willWake(clone))
+    waker.wake()
+    clone.wakeOwned()
+    waker.drop()
+    #expect(events.seen == ["clone", "wake_by_ref", "wake", "dropped"])
+    #expect(RawWaker.PartialEq.eq(RawWaker(nil, table), waker.raw, at: testPanicLocation))
 }
 
 @Test(.stdLocations) func aTableOfAConstantIsOneTable() {
@@ -34,4 +104,15 @@ private final class Tables {
     let first = RawWakerVTable.promoted(clone, ignored, ignored, ignored)
     #expect(first === RawWakerVTable.promoted(clone, ignored, ignored, ignored))
     #expect(first !== RawWakerVTable(clone, ignored, ignored, ignored))
+}
+
+@Test(.stdLocations) func aWakerOfAFunctionCallsItWithoutHoldingAnything() throws {
+    let events = Events()
+    let called: () -> Void = { () in events.seen.append("called") }
+    let waker = Waker(function: FnPointer(0x10, called))
+    let clone = Waker.Clone.clone(waker, at: testPanicLocation)
+    #expect(waker.willWake(clone))
+    waker.wake()
+    clone.wakeOwned()
+    #expect(events.seen == ["called", "called"])
 }

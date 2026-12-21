@@ -11,6 +11,24 @@ private final class Node {
     init(_ name: String) { self.name = name }
 }
 
+@Test(.stdLocations) func aReferenceIsTakenBackOfAPointerToAValue() {
+    let shared = Rc(Int32(7))
+    shared.allocation.retainStrong()
+    let pointer = shared.intoRaw()
+    let back = Rc<Int32>.fromRaw(pointer)
+    #expect(Rc.ptrEq(shared, back))
+    #expect(Rc.strongCount(back) == 2)
+}
+
+@Test(.stdLocations) func aReferenceIsTakenBackOfAPointerToAnObject() {
+    let shared = Rc(Node("node"))
+    let pointer = shared.intoRawObject()
+    #expect(pointer === shared.value)
+    let back = Rc<Node>.fromRawObject(pointer)
+    #expect(Rc.ptrEq(shared, back))
+    #expect(Rc.strongCount(back) == 1)
+}
+
 @Test(.stdLocations) func eachPointerOfOneAllocationIsTakenBackOnce() {
     let shared = Rc(Node("node"))
     shared.allocation.retainStrong()

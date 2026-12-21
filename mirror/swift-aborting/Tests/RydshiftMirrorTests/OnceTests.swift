@@ -3,7 +3,35 @@ import Testing
 
 @testable import RydshiftMirror
 
+/// A closure that counts its calls, and drops of it uncalled, into `counts`.
+private final class Counts {
+    var calls = 0
+    var drops = 0
+
+    func maker() -> CellMaker<Void> {
+        CellMaker(
+            RydshiftMirror.Owning<Void>(
+                { () in self.calls += 1 },
+                drop: { () in self.drops += 1 }))
+    }
+}
+
 private let poisonedMessage = Array("Once instance has previously been poisoned".utf8)
+
+@Test(.stdLocations) func aOnceRunsItsClosureOnceAndDropsTheRestUncalled() throws {
+    let once = Once()
+    let counts = Counts()
+    let at = Location(file: "once.rs", line: 1, column: 2)
+    #expect(!once.isCompleted())
+    once.callOnce(counts.maker(), at: at)
+    once.callOnce(counts.maker(), at: at)
+    #expect(once.isCompleted())
+    #expect(counts.calls == 1)
+    #expect(counts.drops == 1)
+    once.wait()
+    once.waitForce()
+    once.callOnceForce(OnceForceMaker({ (_: OnceState) in Issue.record("ran again") }))
+}
 
 @Test(.stdLocations) func aForcedCallOfAFreshOnceIsToldItWasNotPoisoned() throws {
     let once = Once()

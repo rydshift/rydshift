@@ -11,3 +11,13 @@ import Testing
     }
     #expect(padded == "Joint")
 }
+
+@Test(.stdLocations) func errorKindsAreOrderedAndHashedByDeclaration() throws {
+    #expect(IoError.ErrorKindOrd.cmp("NotFound", "Other") == .Less)
+    #expect(IoError.ErrorKindOrd.cmp("Other", "Uncategorized") == .Less)
+    #expect(IoError.ErrorKindOrd.cmp("InProgress", "AddrInUse") == .Greater)
+    #expect(IoError.ErrorKindOrd.partialCmp("WouldBlock", "WouldBlock", at: testPanicLocation) == .Equal)
+    #expect(try recorded("NotFound", IoError.ErrorKindHash.self) == ["\([UInt8](repeating: 0, count: 8))"])
+    #expect(try recorded("Other", IoError.ErrorKindHash.self) == ["\([42] + [UInt8](repeating: 0, count: 7))"])
+    #expect(try recorded("Uncategorized", IoError.ErrorKindHash.self) == ["\([43] + [UInt8](repeating: 0, count: 7))"])
+}

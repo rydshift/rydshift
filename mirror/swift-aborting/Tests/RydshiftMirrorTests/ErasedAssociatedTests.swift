@@ -191,6 +191,17 @@ private var long: Any { Span(start: 5, length: 1) }
     #expect(spanDrops == before + 1)
 }
 
+@Test func anErasedCloneClonesByTheImplsAndWritesTheTargetBack() throws {
+    #expect(ErasedSpanClone.clone(short, at: testPanicLocation) as? Span == Span(start: 2, length: 4))
+    var target: Any = long
+    ErasedSpanClone.cloneFrom(&target, short, at: testPanicLocation)
+    #expect(target as? Span == Span(start: 2, length: 4))
+    var place: Any = long
+    let lent = MutRef(get: { place }, set: { (written: Any) in place = written })
+    ErasedSpanClone.cloneFrom(lent, short, at: testPanicLocation)
+    #expect(place as? Span == Span(start: 2, length: 4))
+}
+
 @Test(.stdLocations) func anErasedComparisonComparesByTheImpls() throws {
     #expect(ErasedSpanEq.eq(short, Span(start: 2, length: 9), at: testPanicLocation))
     #expect(ErasedSpanEq.ne(short, long))
@@ -209,6 +220,18 @@ private var long: Any { Span(start: 5, length: 1) }
 
 @Test func anErasedDefaultMakesTheImplsValue() throws {
     #expect(ErasedSpanDefault.default() as? Span == Span(start: 7, length: 0))
+}
+
+@Test func anErasedOperatorTakesTheFixedRightSideAndDropsWhatItGives() throws {
+    let sum = ErasedSpanAdd.add(short, 4, at: testPanicLocation)
+    #expect(sum as? Span == Span(start: 2, length: 7))
+    let before = spanDrops
+    ErasedSpanAdd._dropOutput(sum)
+    #expect(spanDrops == before + 1)
+    var place: Any = short
+    let lent = MutRef(get: { place }, set: { (written: Any) in place = written })
+    ErasedSpanAddAssign.addAssign(lent, 2, at: testPanicLocation)
+    #expect(place as? Span == Span(start: 2, length: 5))
 }
 
 @Test func anErasedConversionMakesTheImplsValue() throws {
@@ -238,4 +261,13 @@ private var long: Any { Span(start: 5, length: 1) }
     let output = RustString()
     _ = ErasedSpanOctal.fmt(short, Formatter(output))
     #expect(output.str == Str("octal two"))
+}
+
+@Test func aRecastPlaceReadsAndWritesTheOriginal() throws {
+    var place: Any = short
+    let erased = MutRef(get: { place }, set: { (written: Any) in place = written })
+    let viewed = erased.recast(Span.self)
+    #expect(viewed.value == Span(start: 2, length: 3))
+    viewed.value = Span(start: 8, length: 8)
+    #expect(place as? Span == Span(start: 8, length: 8))
 }

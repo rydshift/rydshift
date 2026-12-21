@@ -155,3 +155,13 @@ public func rydshiftErrorRelease(_ handle: UInt64, _ owned: UInt32) {
         error.drop()
     }
 }
+
+extension IslandWriter {
+    /// Lends `error` to the island for the call this writes, which its answer may refer to, and
+    /// writes its handle.
+    mutating func lent(_ error: DynError) {
+        let handle = IslandHostErrors.shared.lend(error)
+        lentErrors[handle] = error
+        number(handle)
+    }
+}

@@ -49,3 +49,10 @@ func plain(_ text: RustString) -> Swift.String {
     #expect(!Char.eqIgnoreAsciiCase("É", "é"))
     #expect([Char.lenUtf8("a"), Char.lenUtf8("é"), Char.lenUtf8("€"), Char.lenUtf8("😀")] == [1, 2, 3, 4])
 }
+
+/// A place of an array of `bytes`, and what reads it back.
+func bufferOf(_ bytes: [UInt8]) -> (MutSlice<UInt8>, () -> [UInt8]) {
+    var held = bytes
+    let place = MutRef(get: { held }, set: { (written: [UInt8]) in held = written })
+    return (MutSlice(array: place), { held })
+}

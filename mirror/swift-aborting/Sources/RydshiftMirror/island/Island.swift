@@ -41,8 +41,17 @@ public enum Island {
         return call()
     }
 
-    /// What the arguments of a call that crosses as bytes are written into.
+    /// What the arguments of a call that crosses as bytes are written into: text it lends is
+    /// text of its own, as the function reads no address.
     public static func begin() -> IslandWriter {
+        var writer = IslandWriter()
+        writer.placesText = false
+        return writer
+    }
+
+    /// What the arguments of a call of a function that reads addresses are written into: text it
+    /// lends crosses with the storage it is in.
+    public static func beginPlacing() -> IslandWriter {
         IslandWriter()
     }
 
@@ -66,6 +75,8 @@ public enum Island {
         let state = ThreadState.current
         state.lentTexts.append(writer.lentTexts)
         defer { state.lentTexts.removeLast() }
+        state.lentErrors.append(writer.lentErrors)
+        defer { state.lentErrors.removeLast() }
         hand(entries, writer)
         calling(export)
         ended(entries, outcome(entries))
@@ -83,6 +94,8 @@ public enum Island {
         let state = ThreadState.current
         state.lentTexts.append(writer.lentTexts)
         defer { state.lentTexts.removeLast() }
+        state.lentErrors.append(writer.lentErrors)
+        defer { state.lentErrors.removeLast() }
         hand(entries, writer)
         calling(export)
         defer { IslandCells.settle() }

@@ -31,6 +31,18 @@ private let here = Location(file: "src/lib.rs", line: 1, column: 1)
     #expect(Objects.address(nil) == 0)
 }
 
+@Test(.stdLocations) func aNullPointerIsWrittenAsTheZeroAddress() throws {
+    #expect(try formatted { formatter in RawPointers.Thin<Objects>.fmt(nil, formatter) } == "0x0")
+    let padded = try formatted { formatter in
+        formatter.alternate = true
+        return RawPointers.Thin<Objects>.fmt(nil, formatter)
+    }
+    #expect(padded == "0x" + Swift.String(repeating: "0", count: Swift.UInt.bitWidth / 4))
+    let held = Held()
+    let shown = try formatted { formatter in RawPointers.Referenced<Held>.fmt(held, formatter) }
+    #expect(shown == "0x" + Swift.String(Objects.address(held), radix: 16))
+}
+
 @Test(.stdLocations) func aPointerToAValueAnIslandKeepsHasTheIslandsAddress() throws {
     let first = RawPointers.fixed(Placed(_handle: IslandHandle(address: 0x40)))
     let again = RawPointers.fixed(Placed(_handle: IslandHandle(address: 0x40)))
@@ -61,6 +73,37 @@ private let here = Location(file: "src/lib.rs", line: 1, column: 1)
     #expect(!Wide.same(short, long))
     #expect(RawPointers.Thin<Wide>.cmp(short, long) == .Less)
     #expect(Wide.extent(short) == 3)
+}
+
+@Test func aPointerToAValueReadsItsPlace() throws {
+    var count = 1
+    let written = MutRef(get: { count }, set: { count = $0 })
+    let pointer: MutRef<Int>? = written
+    let place = RawPointers.dereferenced(pointer, at: Location(file: "src/lib.rs", line: 2, column: 3))
+    place.value = 7
+    #expect(count == 7)
+    #expect(RawPointers.asRef(pointer) == 7)
+    #expect(RawPointers.asRef(nil as MutRef<Int>?) == nil)
+    #expect(RawPointers.fixed(3).value == 3)
+}
+
+@Test func aNullPointerToAZeroSizedValueReadsOneMadeOfNothing() {
+    let place = RawPointers.place(nil as MutRef<()>?)
+    #expect(place.value == ())
+    let unit = RawPointers.unit()
+    unit.value = ()
+    #expect(unit.value == ())
+}
+
+@Test func anErasedPointerKeepsItsObject() {
+    let held = Held()
+    let erased = Objects.erased(held)
+    #expect(erased === held)
+    #expect(Objects.unerased(erased) === held)
+    #expect(Objects.unerased(nil) == nil)
+    #expect(RawPointers.Erased.unerased(erased, as: Held.self) === held)
+    #expect(RawPointers.Erased.address(erased) == Objects.address(held))
+    #expect(RawPointers.asRef(erased) != nil)
 }
 
 @Test(.stdLocations) func anAtomicPointerToAValueAnIslandKeepsExchangesByTheIslandsAddress() throws {

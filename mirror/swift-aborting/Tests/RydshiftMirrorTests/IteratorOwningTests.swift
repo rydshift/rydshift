@@ -3,6 +3,28 @@ import Testing
 
 @testable import RydshiftMirror
 
+/// What a test's closures, keys, items and iterators record as they are dropped, in order.
+private final class OwnedDrops {
+    var log: [Swift.String] = []
+
+    /// The drop of an item, recorded as `item <n>`.
+    var item: (Int32) -> Void {
+        { (item: Int32) in self.log.append("item \(item)") }
+    }
+
+    /// The drop of a key, recorded as `key <n>`.
+    var key: (Int32) -> Void {
+        { (key: Int32) in self.log.append("key \(key)") }
+    }
+
+    /// A closure that owns a value with a destructor, which records `closure` as it drops.
+    func doubling() -> RydshiftMirror.Owning<Int32, Int32> {
+        RydshiftMirror.Owning<Int32, Int32>(
+            { (value: Int32) -> Int32 in value * 2 },
+            drop: { () in self.log.append("closure") })
+    }
+}
+
 /// An iterator of the program's: it counts down from its value to zero.
 private enum CountingDown: IteratorImplWitness {
     typealias Value = Int32
@@ -21,6 +43,58 @@ private enum CountingDown: IteratorImplWitness {
     }
 }
 
+@Test(.stdLocations) func anAdapterDropsTheClosureItHoldsAfterWhatItAdapts() throws {
+    let drops = OwnedDrops()
+    let doubling = drops.doubling()
+    let mapped = Elements<Int32>([1, 2, 3], .sequential).dropping(drops.item)
+        .map { (value: Int32) in doubling.call(value) }.holding(doubling)
+    #expect(mapped.next() == 2)
+    mapped.drop()
+    #expect(drops.log == ["item 2", "item 3", "closure"])
+    mapped.drop()
+    #expect(drops.log == ["item 2", "item 3", "closure"])
+}
+
+@Test(.stdLocations) func aFlatMapDropsItsClosureBeforeItsInnerIterators() throws {
+    let drops = OwnedDrops()
+    let doubling = drops.doubling()
+    let flattened = Elements<Int32>([1, 2], .sequential).flatMap(
+        { (value: Int32) in doubling.call(value) },
+        { (count: Int32) -> Iter<Int32> in
+            RydshiftMirror.SteppedOwning<CountingDown>(count) { (left: Int32) in
+                drops.log.append("inner at \(left)")
+            }
+        }, .many, keeps: false
+    ).holding(doubling)
+    #expect(flattened.next() == 1)
+    flattened.drop()
+    #expect(drops.log == ["closure", "inner at 1"])
+}
+
+@Test(.stdLocations) func aFlatteningDropsEachInnerIteratorOnceItEnds() throws {
+    let drops = OwnedDrops()
+    let flattened = Elements<Int32>([1, 2], .sequential).flatten(
+        { (count: Int32) -> Iter<Int32> in
+            RydshiftMirror.SteppedOwning<CountingDown>(count) { (left: Int32) in
+                drops.log.append("inner at \(left)")
+            }
+        }, .many, keeps: false)
+    #expect(flattened.next() == 0)
+    #expect(flattened.next() == 1)
+    #expect(drops.log == ["inner at 0"])
+    #expect(flattened.collectVec().elements == [0])
+    #expect(drops.log == ["inner at 0", "inner at 0"])
+    let folded = Elements<Int32>([2, 1], .sequential).flatten(
+        { (count: Int32) -> Iter<Int32> in
+            RydshiftMirror.SteppedOwning<CountingDown>(count) { (left: Int32) in
+                drops.log.append("folded at \(left)")
+            }
+        }, .many, keeps: false)
+    CountingDown.taken = []
+    #expect(folded.count() == 3)
+    #expect(CountingDown.taken == [0, 0])
+}
+
 @Test(.stdLocations) func aScanIsClonedWithTheStateItHolds() throws {
     let scanned = Elements<Int32>([1, 2, 3, 4], .positional).scan(Int32(0)) {
         (total: MutRef<Int32>, value: Int32) -> Int32? in
@@ -33,6 +107,23 @@ private enum CountingDown: IteratorImplWitness {
         .clone(scanned, at: testPanicLocation)
     #expect(scanned.collectVec().elements == [6, 10])
     #expect(copy.collectVec().elements == [6, 10])
+}
+
+@Test(.stdLocations) func anIteratorOfTheProgramsIsClonedByItsOwnImpl() throws {
+    let held: Iter<Int32> = RydshiftMirror.Stepped<CountingDown>(3)
+    #expect(held.next() == 2)
+    let copy = SteppedClone<Int32, Copied<Int32>>.clone(held, at: testPanicLocation)
+    #expect(held.collectVec().elements == [1, 0])
+    #expect(copy.collectVec().elements == [1, 0])
+    let drops = OwnedDrops()
+    let owned: Iter<Int32> = RydshiftMirror.SteppedOwning<CountingDown>(2) { (left: Int32) in
+        drops.log.append("countdown at \(left)")
+    }
+    let ownedCopy = SteppedClone<Int32, Copied<Int32>>.clone(owned, at: testPanicLocation)
+    #expect(ownedCopy.next() == 1)
+    ownedCopy.drop()
+    owned.drop()
+    #expect(drops.log == ["countdown at 1", "countdown at 2"])
 }
 
 @Test(.stdLocations) func aSortByKeyDropsBothKeysOfEachComparison() throws {
@@ -55,4 +146,12 @@ private enum CountingDown: IteratorImplWitness {
         { (key: Int32) in log.append("key \(key)") }, { () in log.append("closure") })
     #expect(values == [1, 2, 3])
     #expect(log == ["closure", "key 1", "key 2", "key 3"])
+}
+
+@Test(.stdLocations) func whatAHashTableGivesUpItDropsAsItDrops() throws {
+    let drops = OwnedDrops()
+    let listed = Listed<Int32>([5, 6, 7]).dropping(drops.item)
+    #expect(listed.next() == 5)
+    listed.drop()
+    #expect(drops.log == ["item 6", "item 7"])
 }

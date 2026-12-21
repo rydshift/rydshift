@@ -180,3 +180,29 @@ extension Comparisons {
 func copiedBy<Witness: CopyWitness>(_ witness: Witness.Type, _ value: Witness.Value) -> Witness.Value {
     Witness.copy(value)
 }
+
+// A closure whose copy has its own state is made again by each copy a witness of `Copy` makes,
+// alone or inside a tuple, an option or an array.
+@Test(.stdLocations) func copyWitnessesMakeAClosureAgain() throws {
+    func counter(_ start: Int32) -> RydshiftMirror.Owning<Int32> {
+        var count = start
+        return RydshiftMirror.Owning({ () -> Int32 in
+            count += 1
+            return count
+        }, drop: nil, cloned: { () in counter(count) }, copied: { counter(count) })
+    }
+    let original = counter(0)
+    _ = original.call()
+    let copy = copiedBy(OwningCopy<Int32>.self, original)
+    #expect(copy.call() == 2)
+    #expect(original.call() == 2)
+    let pair = copiedBy(TupleCopy<OwningCopy<Int32>, Copied<Int32>>.self, (original, 7))
+    #expect(pair.0.call() == 3)
+    #expect(pair.1 == 7)
+    let held = copiedBy(Option<RydshiftMirror.Owning<Int32>>.Copy<OwningCopy<Int32>>.self, original)
+    #expect(held?.call() == 3)
+    let many = copiedBy(Arrays<RydshiftMirror.Owning<Int32>>.Copy<OwningCopy<Int32>>.self, [original])
+    #expect(many.first?.call() == 3)
+    #expect(original.call() == 3)
+    #expect(copiedBy(Copied<Int32>.self, 5) == 5)
+}

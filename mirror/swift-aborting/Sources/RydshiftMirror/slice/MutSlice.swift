@@ -16,11 +16,31 @@ public struct MutSlice<Subject> {
     let storage: Storage
     let start: Swift.Int
     public let count: Swift.Int
+    /// How its elements are laid out, where a reference to one keeps where it lies.
+    let row: ElementRow?
 
-    init(_ storage: Storage, _ start: Swift.Int, _ count: Swift.Int) {
+    init(_ storage: Storage, _ start: Swift.Int, _ count: Swift.Int, _ row: ElementRow? = nil) {
         self.storage = storage
         self.start = start
         self.count = count
+        self.row = row
+    }
+
+    /// The same elements, each reference to one placed where it lies in `row`s.
+    public func laidOut(_ row: ElementRow) -> MutSlice<Subject> {
+        MutSlice(storage, start, count, row)
+    }
+
+    /// Where the element `index` of what holds them lies, laid out in `row`s.
+    func elementPlace(_ index: Swift.Int, _ row: ElementRow) -> PlaceAddress? {
+        let offset = Swift.UInt(index) &* row.size
+        return switch storage {
+        case .vector(let vector): vector.elementPlace(index, row)
+        case .deque(let deque, let slots): deque.slotPlace(slots.lowerBound + index, row)
+        case .boxed(let boxed): boxed.lying.at(offset)
+        case .array(let place): place.placeAddress?.at(offset)
+        case .slice(let place): place.placeAddress?.at(offset)
+        }
     }
 
     /// A vector's `DerefMut`: every element it holds.
@@ -169,7 +189,7 @@ public struct MutSlice<Subject> {
 
     /// The elements at `bounds`, positions of this slice.
     func window(_ bounds: Swift.Range<Swift.Int>) -> MutSlice<Subject> {
-        MutSlice(storage, start + bounds.lowerBound, bounds.count)
+        MutSlice(storage, start + bounds.lowerBound, bounds.count, row)
     }
 
     /// `&mut slice[start..end]`.
@@ -215,7 +235,9 @@ public struct MutSlice<Subject> {
 
     /// The place of the element at `position`, which is in bounds: what a `&mut` of it is.
     public func place(_ position: Swift.Int) -> MutRef<Subject> {
-        MutRef(get: { self[position] }, set: { (written: Subject) in self[position] = written })
+        let made = MutRef(get: { self[position] }, set: { (written: Subject) in self[position] = written })
+        guard let row else { return made }
+        return made.placed(at: elementPlace(start + position, row))
     }
 
     /// The place of each element: what `iter_mut` yields.
@@ -254,6 +276,12 @@ public struct MutSlice<Subject> {
     }
 
     /// `get_mut` of a position.
+    /// `&slice[index]` where a reference to the element keeps where it lies, as an index of a
+    /// slice panics past its end.
+    public func element(_ index: Swift.UInt, at location: Location) -> MutRef<Subject> {
+        place(Bounds.checked(index, count, at: location))
+    }
+
     public func getMut(_ index: Swift.UInt) -> MutRef<Subject>? {
         index < Swift.UInt(count) ? place(Swift.Int(index)) : nil
     }

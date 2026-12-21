@@ -20,6 +20,8 @@ final class RawTable<Element> {
     /// The table this one is a copy of, lent to generic code that holds the items otherwise,
     /// which takes this one's items back once the borrow ends (`HashMapLent.swift`).
     var origin: AnyObject?
+    /// Where its buckets lie, once the program reads where (`ElementPlaces.swift`).
+    lazy var elementsLying = ElementLying()
 
     init(
         _ group: TableGroup, _ itemSize: Swift.Int?, _ bucketMask: Swift.Int, _ ctrl: [UInt8], _ slots: [Element?],

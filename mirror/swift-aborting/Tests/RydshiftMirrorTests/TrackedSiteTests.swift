@@ -32,6 +32,17 @@ final class SiteCount {
     #expect(count.sited == 11)
 }
 
+@Test(.stdLocations) func aCloneOfAnAdapterKeepsItsLocatedClosure() throws {
+    let count = SiteCount()
+    let filtered = Elements<Int32>([1, 2], .coercible).filter { (value: Int32, caller: Location, traitCaller: Location) in
+        count.record(caller, traitCaller)
+        return value > 1
+    }
+    let copy = FilterIter<Int32>.Clone<IterClone<Int32, Elements<Int32>.Clone>>.clone(filtered, at: testPanicLocation)
+    #expect(try taken(copy) == [2])
+    #expect(count.sited == 2)
+}
+
 @Test(.stdLocations) func aLocatedFolderIsHandedASiteByEachFold() throws {
     let count = SiteCount()
     let add = { (sum: Int32, value: Int32, caller: Location, traitCaller: Location) -> Int32 in

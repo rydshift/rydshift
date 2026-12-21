@@ -14,6 +14,46 @@ private struct Viewed {
     var value: ArraySlice<Int32>
 }
 
+private func viewed(_ place: MutRef<Held>) -> MutRef<Viewed> {
+    MutRef(
+        get: { Viewed(turns: place.value.turns, value: place.value.value[...]) },
+        set: { (written: Viewed) in
+            place.value.turns = written.turns
+            place.value.value = Array(written.value)
+        })
+}
+
+// What a cell, a guard or a lock of a struct unsized is written through is the one it was made of.
+@Test(.stdLocations) func aHolderOfAStructUnsizedWritesTheStruct() throws {
+    let cell = RefCell(Held(turns: 1, value: [1, 2]))
+    let view = cell.viewed(viewed)
+    let lent = view.borrowMut(at: testPanicLocation)
+    lent.place.value.turns = 5
+    lent.place.value.value[1] = 20
+    #expect(!cell.tryBorrow().isOk)
+    lent.drop()
+    #expect(cell.value.turns == 5)
+    #expect(cell.value.value == [1, 20])
+    cell.value.turns = 6
+    #expect(view.value.turns == 6)
+
+    let guarded = cell.borrowMut(at: testPanicLocation).viewed(viewed)
+    guarded.place.value.turns = 7
+    guarded.drop()
+    #expect(cell.value.turns == 7)
+    #expect(cell.tryBorrow().isOk)
+
+    let mutex = Mutex(Held(turns: 1, value: []))
+    mutex.viewed(viewed).value.turns = 2
+    #expect(mutex.value.turns == 2)
+    let lock = RwLock(Held(turns: 1, value: []))
+    lock.viewed(viewed).value.turns = 3
+    #expect(lock.value.turns == 3)
+    let plain = Cell(Held(turns: 1, value: []))
+    plain.viewed(viewed).value.turns = 4
+    #expect(plain.value.turns == 4)
+}
+
 // A reader and one of the object of what it reads read one buffer.
 @Test(.stdLocations) func aReaderUnsizedSharesItsBuffer() throws {
     let reader = BufReader<Int32>.withCapacity(4, 1)

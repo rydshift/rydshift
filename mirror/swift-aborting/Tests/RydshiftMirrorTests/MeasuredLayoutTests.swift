@@ -36,6 +36,17 @@ private func laid(_ size: Swift.Int, _ align: Swift.Int) -> RustLayout {
     #expect(RustLayout.measuring(two, [.field("value")], [(1, 1, 0)], .slice(element)) == laid(12, 4))
 }
 
+@Test func textBytesTuplesAndHoldersAreReached() {
+    #expect(RustLayout.measuring(Str("héllo"), [], [], .text) == laid(6, 1))
+    #expect(RustLayout.measuring(Vec<UInt8>(elements: [104, 105]), [], [], .bytes) == laid(2, 1))
+    // `(u16, Mutex<Wrap<str>>)`: its tail through the lock, which only an accessor reads.
+    let nested: (UInt16, Mutex<Wrap<Str>>) = (7, Mutex(Wrap(turns: 1, value: Str("abc"))))
+    let steps: [MeasureStep] = [.field(".1"), .held, .field("value")]
+    #expect(RustLayout.measuring(nested, steps, [(8, 8, 0), (1, 1, 0)], .text) == laid(16, 8))
+    let cell = Cell(Wrap(turns: 2, value: Object(layout: laid(2, 2))))
+    #expect(RustLayout.measuring(cell, [.held, .field("value")], [(1, 1, 0)], .object) == laid(4, 2))
+}
+
 private enum MeasuredWrap: TypeLayoutKind {
     static var rust: RustLayout { laid(0, 1) }
     static var layout: SortLayout { SortLayout(size: 0, copy: false, freeze: true) }

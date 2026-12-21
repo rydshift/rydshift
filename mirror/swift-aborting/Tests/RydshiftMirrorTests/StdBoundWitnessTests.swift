@@ -131,6 +131,43 @@ private enum CharListExtend: ExtendWitness {
     #expect(stepped.len() == 1)
 }
 
+@Test(.stdLocations) func borrowedAndOwnedIteratorsKeepTheirCombinedCapabilities() throws {
+    typealias Back = BackIteratingAs<Int32, Iter<Int32>>
+    typealias Exact = ExactIteratingAs<Int32, Iter<Int32>>
+
+    let owned = SteppedBackExact<Back, Exact>(
+        Elements([Int32(1), 2, 3], .sequential),
+        { (_: Iter<Int32>) in })
+    #expect(owned.len() == 3)
+    #expect(owned.nextBack() == 3)
+    #expect(owned.len() == 2)
+
+    var source: Iter<Int32> = Elements([Int32(4), 5, 6], .sequential)
+    let place = MutRef(get: { source }, set: { (written: Iter<Int32>) in source = written })
+    let combined = BorrowedBackExact<Back, Exact>(place)
+    #expect(combined.len() == 3)
+    #expect(combined.nextBack() == 6)
+    #expect(combined.next() == 4)
+
+    var backSource: Iter<Int32> = Elements([Int32(7), 8], .sequential)
+    let backPlace = MutRef(
+        get: { backSource }, set: { (written: Iter<Int32>) in backSource = written })
+    #expect(BorrowedBack<Back>(backPlace).nextBack() == 8)
+
+    var exactSource: Iter<Int32> = Elements([Int32(9), 10], .sequential)
+    let exactPlace = MutRef(
+        get: { exactSource }, set: { (written: Iter<Int32>) in exactSource = written })
+    #expect(BorrowedExact<Exact>(exactPlace).len() == 2)
+}
+
+@Test(.stdLocations) func aVectorTakesInWhatAnIterableGives() throws {
+    let values = Vec(elements: [Int32(0)])
+    var held = values
+    let place = MutRef(get: { held }, set: { (written: Vec<Int32>) in held = written })
+    Vec<Int32>.Extend.extend(place, [Int32(1), 2], Arrays<Int32>.IntoIterator.self, at: gatheringCall)
+    #expect(values.elements == [0, 1, 2])
+}
+
 @Test(.stdLocations) func aTypeIsToldApartByItsIdentity() throws {
     let byte = TypeId(low: 0x0123_4567_89ab_cdef, high: 0x0000_0000_0000_00ff)
     let wide = TypeId(low: 0x0123_4567_89ab_cdee, high: 0xffff_0000_0000_0000)

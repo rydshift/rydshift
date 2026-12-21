@@ -83,6 +83,16 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
     #expect(InverseRecaster<Erased>.made(made).elements == [Tile(mark: 1), Tile(mark: 2)])
 }
 
+@Test func aRecasterOfATupleMakesEachPartByItsOwn() {
+    typealias Pair = TupleRecaster<Erased, SameRecaster<UInt8>>
+    let held: (Vec<Tile>, UInt8) = (Vec(elements: [Tile(mark: 3)]), 4)
+    let made = Pair.made(held)
+    #expect(marks(made.0) == [3])
+    #expect(made.1 == 4)
+    let back: (Vec<Tile>, UInt8) = Pair.back(made)
+    #expect(back.0.elements == [Tile(mark: 3)])
+}
+
 @Test func aRecasterOfAResultMakesWhatItHoldsEitherWay() {
     typealias Made = ResultRecaster<Erased, CastRecaster<Int32, Any>>
     guard case .ok(let ok) = Made.made(.ok(Vec(elements: [Tile(mark: 5)]))) else {
@@ -106,6 +116,14 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
     #expect(marks(made) == [7])
     #expect(ArrayRecaster<CastRecaster<Tile, Any>>.back([Tile(mark: 8) as Any]) == [Tile(mark: 8)])
     #expect(marks(BoxRecaster<Erased>.made(Box(Vec(elements: [Tile(mark: 9)]))).value) == [9])
+}
+
+@Test func aRecasterOfAPlaceReadsItMadeAndWritesItMadeBack() {
+    var held = Vec(elements: [Tile(mark: 1)])
+    let place = MutRefRecaster<Erased>.made(MutRef(get: { held }, set: { value in held = value }))
+    #expect(marks(place.value) == [1])
+    place.value = erased([2, 3])
+    #expect(held.elements == [Tile(mark: 2), Tile(mark: 3)])
 }
 
 @Test func aRecastingCloneClonesThroughTheHandedWitness() throws {
@@ -133,6 +151,16 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
         erased([1]), erased([2, 3]), RecastGlueThrough<TilesGlue, Erased>.self)
     #expect(marks(longer) == [2, 3])
     #expect(tilesDropped == 1)
+}
+
+@Test func aPlaceRecastReadsViewsOfTheObjectsItHolds() throws {
+    var held = Vec(elements: [Tile(mark: 1)])
+    let place = MutRef(get: { held }, set: { value in held = value })
+    let recast = MutRefRecaster<Erased>.made(place)
+    recast.value.push(Tile(mark: 2))
+    #expect(held.elements == [Tile(mark: 1), Tile(mark: 2)])
+    recast.value = erased([4])
+    #expect(held.elements == [Tile(mark: 4)])
 }
 
 @Test func aPlacedDequeAndBoxMakeEachOfTheirChangesTheSourcesInPlace() throws {

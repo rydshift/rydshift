@@ -24,10 +24,71 @@ private struct Calls {
 }
 
 @Suite struct IslandProxyTests {
+    @Test func aliasedSlotHoldsWhatItIsHandedInTheOuterCallsSlot() throws {
+        var dropped: [Swift.String] = []
+        let calls = Calls { (value: ProgramValue) -> Void in dropped.append(value.name) }
+        let outerTypes = calls.outerSlot.typeEntry()
+        let innerTypes = calls.innerSlot.typeEntry()
+        let before = calls.innerSlot.add(.owned(ProgramValue("before")))
+        #expect(rydshiftProxyAlias(innerTypes, outerTypes) == 1)
+        let value = ProgramValue("after")
+        let after = calls.innerSlot.add(.owned(value))
+        // What it held already stays; what it is handed now is the outer call's, dispatched
+        // through its methods.
+        #expect(calls.innerSlot.held[before] != nil)
+        #expect(calls.outerSlot.held[after] != nil)
+        #expect(IslandProxies.shared.found(after)?.proxies === calls.outer)
+        #expect(Island.proxyMoved(calls.innerSlot, after) === value)
+        #expect(IslandProxies.shared.found(after) == nil)
+        calls.innerSlot.release(before)
+        #expect(dropped == ["before"])
+        calls.outerSlot.release(outerTypes)
+        calls.innerSlot.release(innerTypes)
+    }
+
+    @Test func aliasedSlotLendsUntilTheCallItWasLentToEnds() throws {
+        let calls = Calls { (_: ProgramValue) -> Void in }
+        let outerTypes = calls.outerSlot.typeEntry()
+        let innerTypes = calls.innerSlot.typeEntry()
+        _ = rydshiftProxyAlias(innerTypes, outerTypes)
+        let lent = calls.innerSlot.add(.shared(ProgramValue("lent")))
+        #expect(calls.outerSlot.held[lent] != nil)
+        Island.proxiesEnd(calls.inner)
+        #expect(IslandProxies.shared.found(lent) == nil)
+        Island.proxiesEnd(calls.outer)
+    }
 
     /// The entry at which `reference`'s place is lent to `slot`.
     private func lend<Element>(_ slot: ProxySlot<Element>, _ reference: MutRef<Element>) -> UInt64 {
         slot.add(.mutable(ProxyPlace(reference)))
+    }
+
+    @Test func placeHoldsWhatTheIslandPutThere() throws {
+        var dropped: [Swift.String] = []
+        let calls = Calls { (value: ProgramValue) -> Void in dropped.append(value.name) }
+        var first = ProgramValue("first")
+        var second = ProgramValue("second")
+        let firstPlace = lend(
+            calls.outerSlot,
+            MutRef(get: { () -> ProgramValue in first }, set: { (value: ProgramValue) -> Void in first = value }))
+        let secondPlace = lend(
+            calls.outerSlot,
+            MutRef(get: { () -> ProgramValue in second }, set: { (value: ProgramValue) -> Void in second = value }))
+        // A swap, as the island tells of it: each place in turn.
+        rydshiftProxyPut(firstPlace, secondPlace)
+        rydshiftProxyPut(secondPlace, firstPlace)
+        #expect(first.name == "second")
+        #expect(second.name == "first")
+        let fresh = calls.outerSlot.add(.owned(ProgramValue("fresh")))
+        rydshiftProxyPut(firstPlace, fresh)
+        #expect(first.name == "fresh")
+        // What the island replaced is its own to drop.
+        calls.outerSlot.release(secondPlace)
+        #expect(dropped == ["second"])
+        Island.proxiesEnd(calls.outer)
+        #expect(IslandProxies.shared.found(firstPlace) == nil)
+        #expect(IslandProxies.shared.place(firstPlace) == nil)
+        Island.proxiesEnd(calls.inner)
     }
 
     @Test func copiesOfACopyValueAreOfOneEntryUntilOneChanges() {

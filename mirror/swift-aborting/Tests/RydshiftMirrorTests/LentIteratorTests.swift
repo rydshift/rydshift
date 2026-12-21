@@ -58,5 +58,50 @@ private typealias Lent = LentIterator<Boxed.Iterator<CountdownIterator, Glue>, G
 private typealias LentBack = LentDoubleEndedIterator<Boxed.DoubleEndedIterator<CountdownBack, Glue>, Glue>
 private typealias LentExact = LentExactSizeIterator<Boxed.ExactSizeIterator<CountdownExact, Glue>, Glue>
 
+private func digits() -> RydshiftMirror.Owning<Swift.UInt32, UInt8, Swift.UInt32> {
+    RydshiftMirror.Owning(
+        { (sum: Swift.UInt32, item: UInt8) -> Swift.UInt32 in sum * 10 + Swift.UInt32(item) }, drop: nil)
+}
+
+private func place(_ boxed: Boxed) -> MutRef<Boxed> {
+    let held = Place(boxed)
+    return MutRef(get: { held.value }, set: { (written: Boxed) in held.value = written })
+}
+
 @Suite(.serialized) struct LentIterators {
+    @Test(.stdLocations) func aLentBoxIsSteppedWhereItIs() throws {
+        CountdownDrops.entries = []
+        let boxed = Boxed(Countdown(items: [1, 2, 3, 4, 5]))
+        #expect(Lent.next(place(boxed)) == 1)
+        #expect(Lent.nth(place(boxed), 1) == 3)
+        #expect(Lent.sizeHint(boxed) == (2, 2))
+        #expect(boxed.value.items == [4, 5])
+        #expect(Lent.fold(boxed, 0, digits()) == 45)
+        #expect(boxed.value.items.isEmpty)
+        #expect(CountdownDrops.entries.isEmpty)
+    }
+
+    @Test(.stdLocations) func aFoldThatStopsLeavesTheRest() throws {
+        let boxed = Boxed(Countdown(items: [1, 2, 3]))
+        let flow = Lent.tryFold(place(boxed), 0) {
+            (sum: Swift.UInt32, item: UInt8) -> Flow<Swift.UInt32, UInt8> in
+            item == 2 ? .stop(item) : .proceed(sum + Swift.UInt32(item))
+        }
+        guard case .stop(2) = flow else {
+            Issue.record("the fold did not stop at 2")
+            return
+        }
+        #expect(boxed.value.items == [3])
+    }
+
+    @Test(.stdLocations) func aLentBoxIsSteppedFromItsBackAndCounted() throws {
+        CountdownDrops.entries = []
+        let boxed = Boxed(Countdown(items: [1, 2, 3, 4, 5]))
+        #expect(LentExact.len(boxed) == 15)
+        #expect(LentBack.nextBack(place(boxed)) == 5)
+        #expect(LentBack.nthBack(place(boxed), 1) == 3)
+        #expect(LentBack.rfold(boxed, 0, digits()) == 21)
+        #expect(boxed.value.items.isEmpty)
+        #expect(CountdownDrops.entries.isEmpty)
+    }
 }

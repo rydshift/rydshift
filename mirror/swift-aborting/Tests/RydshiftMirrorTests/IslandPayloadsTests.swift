@@ -6,3 +6,33 @@
 import Testing
 
 @testable import RydshiftMirror
+
+@Test func aPayloadRegisteredBeforeAnyIsMadeIsKnownAndReadBack() {
+    let identity = "registered before any is made"
+    #expect(!IslandPayloads.shared.known(identity))
+    IslandPayloads.registered(identity, IslandCodecs.u32) { (value: UInt32) -> Box<DynError> in
+        Box(DynError.text(RustString(bytes: Array("payload \(value)".utf8))))
+    }
+    #expect(IslandPayloads.shared.known(identity))
+    var writer = IslandWriter()
+    IslandCodecs.u32.encode(7, &writer)
+    var reader = IslandReader(bytes: writer.bytes)
+    let read = IslandPayloads.shared.reader(identity)(&reader)
+    reader.finish()
+    #expect(read.value.payload?.identity == identity)
+}
+
+@Test func aSecondRegistrationKeepsTheFirst() {
+    let identity = "registered twice"
+    IslandPayloads.registered(identity, IslandCodecs.u32) { (value: UInt32) -> Box<DynError> in
+        Box(DynError.text(RustString(bytes: Array("first \(value)".utf8))))
+    }
+    IslandPayloads.registered(identity, IslandCodecs.u8) { (value: UInt8) -> Box<DynError> in
+        Box(DynError.text(RustString(bytes: Array("second \(value)".utf8))))
+    }
+    var writer = IslandWriter()
+    IslandCodecs.u32.encode(UInt32.max, &writer)
+    var reader = IslandReader(bytes: writer.bytes)
+    _ = IslandPayloads.shared.reader(identity)(&reader)
+    reader.finish()
+}

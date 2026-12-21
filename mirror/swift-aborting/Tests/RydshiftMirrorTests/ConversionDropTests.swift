@@ -46,3 +46,15 @@ func triedOk<Witness: TryIntoWitness>(_ value: Witness.Value, _ witness: Witness
     #expect(triedOk(300, TryIntoByTryFrom<IntegerTryFrom<Int32, UInt8>>.self) == nil)
     Integer<Int32>.FromStr._dropErr(ParseIntError(.invalidDigit))
 }
+
+@Test(.stdLocations) func anOwningKeepsTheFunctionItCalls() throws {
+    let owning = RydshiftMirror.Owning<Int32, Int32>({ (value: Int32) -> Int32 in value + 1 }, drop: nil)
+    let made = RydshiftMirror.Owning<Int32, Int32>(owning.function, drop: nil)
+    #expect(made.call(4) == 5)
+}
+
+@Test(.stdLocations) func anOwningCanReplaceTheFunctionItCalls() throws {
+    let owning = RydshiftMirror.Owning<Int32>({ () -> Int32 in 1 }, drop: nil)
+    owning.function = { () -> Int32 in 2 }
+    #expect(owning.call() == 2)
+}

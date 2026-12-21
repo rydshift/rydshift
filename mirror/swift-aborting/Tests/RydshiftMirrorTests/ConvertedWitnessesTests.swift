@@ -22,6 +22,38 @@ private enum TextDefault: DefaultWitness {
     static func `default`() -> Swift.String { "7" }
 }
 
+/// The two forms of one type the code handing a view registers: the caller's text, and a
+/// sequence of its characters as another side holds it.
+private func registered() {
+    CrossedViews.register([Character].self, Swift.String.self) { (held: [Character]) -> Swift.String in
+        Swift.String(held)
+    }
+    CrossedViews.register(Swift.String.self, [Character].self) { (text: Swift.String) -> [Character] in
+        Array(text)
+    }
+}
+
+/// A form's `Clone` is the caller's, of the value crossed to the caller's form, crossed back.
+@Test(.stdLocations) func aConvertedCloneClonesByTheCallersImpl() throws {
+    registered()
+    let cloned = ConvertedClone<MarkedClone, [Character]>.clone(Array("ab"), at: StdLocations.current.library.fnCall)
+    #expect(cloned == Array("ab+"))
+}
+
+/// A form's `Debug` writes the value as the caller's impl writes the caller's form of it.
+@Test(.stdLocations) func aConvertedDebugWritesByTheCallersImpl() throws {
+    registered()
+    let sink = ByteSink()
+    _ = ConvertedDebug<TextDebug, [Character]>.fmt(Array("cd"), Formatter(sink))
+    #expect(Swift.String(decoding: sink.bytes, as: UTF8.self) == "text cd")
+}
+
+/// A form's `Default` is what the caller's impl makes, crossed to it.
+@Test(.stdLocations) func aConvertedDefaultMakesByTheCallersImpl() throws {
+    registered()
+    #expect(ConvertedDefault<TextDefault, [Character]>.default() == Array("7"))
+}
+
 /// A caller's `ToOwned` of a text that tells it ran by what it owns.
 private enum MarkedToOwned: ToOwnedWitness {
     static func toOwned(_ value: Swift.String) -> Swift.String { value + "!" }
@@ -40,9 +72,33 @@ private enum TextCharacters: AsRefWitness {
     static func asRef(_ value: Swift.String) -> [Character] { Array(value) }
 }
 
+/// A form's `ToOwned` owns by the caller's impl, of the value crossed to the caller's form.
+@Test(.stdLocations) func aConvertedToOwnedOwnsByTheCallersImpl() throws {
+    registered()
+    #expect(ConvertedToOwned<MarkedToOwned, [Character]>.toOwned(Array("ef")) == Array("ef!"))
+}
+
 /// A caller's `Any` of a text.
 private enum TextAny: AnyWitness {
     typealias Value = Swift.String
 
     static func typeId() -> TypeId { TypeId(low: 7, high: 9) }
+}
+
+/// A form's `Any` is the identity of the caller's type.
+@Test(.stdLocations) func aConvertedAnyIsTheCallersIdentity() throws {
+    registered()
+    let identity = ConvertedAny<TextAny, [Character]>.typeId(of: Array("g"))
+    #expect(identity == TypeId(low: 7, high: 9))
+}
+
+/// A form's `AsRef<[T]>` views the caller's elements, each crossed as the code handing the view
+/// registered.
+@Test(.stdLocations) func aConvertedAsRefViewsTheCallersElementsCrossed() throws {
+    registered()
+    CrossedViews.register(Character.self, Swift.String.self) { (character: Character) -> Swift.String in
+        Swift.String(character)
+    }
+    let viewed = ConvertedAsRef<TextCharacters, [Character], Swift.String>.asRef(Array("hi"))
+    #expect(Array(viewed) == ["h", "i"])
 }

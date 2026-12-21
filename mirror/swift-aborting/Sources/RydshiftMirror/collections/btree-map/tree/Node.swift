@@ -19,6 +19,8 @@ final class TreeNode<Key, Payload> {
     weak var parent: TreeNode<Key, Payload>?
     var parentIndex = 0
     let height: Swift.Int
+    /// Where the node lies, once the program reads where (`ElementPlaces.swift`).
+    lazy var elementsLying = ElementLying()
 
     init(height: Swift.Int) {
         self.height = height

@@ -30,3 +30,17 @@ private enum ErasedCountdownFuture: ErasedFuture {
     typealias Output = UInt16
     static var erased: any FutureWitness.Type { CountdownFuture.self }
 }
+
+@Test func anErasedFuturePollsTheImplsInItsPlace() throws {
+    var place: Any = Countdown(left: 2, polls: 0)
+    let lent = MutRef(get: { place }, set: { (written: Any) in place = written })
+    let context = Context(fromWaker: Waker.noop)
+    #expect(ErasedCountdownFuture.poll(lent, context).isPending)
+    #expect(ErasedCountdownFuture.poll(lent, context, at: testPanicLocation).isPending)
+    guard case .ready(let polls) = ErasedCountdownFuture.poll(lent, context) else {
+        Issue.record("a future the impl finishes")
+        return
+    }
+    #expect(polls == 3)
+    #expect((place as? Countdown)?.polls == 3)
+}

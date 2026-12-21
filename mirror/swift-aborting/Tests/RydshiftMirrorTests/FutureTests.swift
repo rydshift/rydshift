@@ -15,6 +15,19 @@ import Testing
     #expect(woken.count.load(ordering: .relaxed) == 1)
 }
 
+@Test(.stdLocations) func aWakerOfAClosureDropsItWithItsLastClone() throws {
+    var events: [String] = []
+    let waker = Waker(
+        calling: { () in events.append("woken") },
+        dropping: { _ in events.append("dropped") })
+    let clone = Waker.Clone.clone(waker, at: testPanicLocation)
+    waker.wake()
+    waker.wakeOwned()
+    #expect(events == ["woken", "woken"])
+    clone.drop()
+    #expect(events == ["woken", "woken", "dropped"])
+}
+
 /// A future of the program's that is ready on its second poll, counting its polls in its value.
 enum Counting: FutureWitness {
     typealias Value = Int32
@@ -47,4 +60,15 @@ enum Counting: FutureWitness {
     let unstarted = Future.polling(Counting.self, 5, dropping: { (value: Int32) in dropped.append(value) })
     unstarted.drop()
     #expect(dropped == [1, 5])
+}
+
+@Test(.stdLocations) func aPlacedFutureIsPolledAndDroppedInItsPlace() throws {
+    var held: Int32 = 0
+    var dropped: [Int32] = []
+    let place = MutRef(get: { held }, set: { (written: Int32) in held = written })
+    let future = Future.placing(Counting.self, place, dropping: { (value: Int32) in dropped.append(value) })
+    #expect(future.poll(Context(fromWaker: Waker.noop)).isPending)
+    #expect(held == 1)
+    future.drop()
+    #expect(dropped == [1])
 }

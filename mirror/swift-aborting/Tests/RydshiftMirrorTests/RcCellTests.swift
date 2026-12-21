@@ -17,6 +17,30 @@ import Testing
     #expect(Rc.strongCount(shared) == 1)
 }
 
+// A cell of an array unsized to one of a slice shares its borrows and its elements.
+@Test(.stdLocations) func aCellOfASliceSharesTheCellOfTheArray() throws {
+    let cell = RefCell([Int32(1), 2])
+    let sliced = cell.viewed { (place: MutRef<[Int32]>) in
+        MutRef(get: { place.value[...] }, set: { (written: ArraySlice<Int32>) in place.value = Array(written) })
+    }
+    let lent = sliced.borrowMut(at: testPanicLocation)
+    lent.place.value[lent.place.value.startIndex] = 10
+    #expect(!cell.tryBorrow().isOk)
+    lent.release()
+    #expect(cell.value == [10, 2])
+    cell.value[1] = 20
+    #expect(Array(sliced.value) == [10, 20])
+}
+
+// A weak reference unsized keeps the allocation's counts.
+@Test(.stdLocations) func aWeakReferenceUnsizedKeepsItsCounts() throws {
+    let strong = Rc([Int32(3), 4])
+    let weak = Rc.downgrade(strong).unsized { (place: MutRef<[Int32]>) in place.value[...] }
+    #expect(Weak.strongCount(weak) == 1)
+    #expect(Weak.upgrade(weak).map { (upgraded: Rc<ArraySlice<Int32>>) in Array(upgraded.value) } == [3, 4])
+    #expect(Weak.upgrade(Weak<[Int32]>().unsized { (place: MutRef<[Int32]>) in place.value[...] }) == nil)
+}
+
 // A context written through a `&mut` of it holds the other's waker.
 @Test(.stdLocations) func aContextReplacedHoldsTheOthersWaker() {
     let context = Context(fromWaker: Waker.noop)
@@ -24,6 +48,18 @@ import Testing
     let previous = context.replace(with: Context(fromWaker: waker))
     #expect(context.waker === waker)
     #expect(previous.waker === Waker.noop)
+}
+
+// A plain cell of an array unsized to one of a slice shares its elements.
+@Test(.stdLocations) func aPlainCellOfASliceSharesTheCellOfTheArray() {
+    let cell = Cell([Int32(5), 6])
+    let sliced = cell.viewed { (place: MutRef<[Int32]>) in
+        MutRef(get: { place.value[...] }, set: { (written: ArraySlice<Int32>) in place.value = Array(written) })
+    }
+    sliced.value[sliced.value.startIndex + 1] = 60
+    #expect(cell.get() == [5, 60])
+    cell.set([7, 8])
+    #expect(Array(sliced.get()) == [7, 8])
 }
 
 @Test func sharedValuesAndLocksTakeAnothersContentsInPlace() throws {
@@ -80,4 +116,14 @@ import Testing
     #expect(RefCell<Int32>.PartialOrd<Integer<Int32>.PartialOrd>.gt(
         left, right, at: testPanicLocation))
     #expect(RefCell<Int32>.Ord<Integer<Int32>.Ord>.cmp(left, right) == .Greater)
+}
+
+@Test func aCellMadeFromAMutableBorrowReadsAndWritesItsPlace() {
+    var held = Int32(4)
+    let made = Cell.fromMut(MutRef(get: { held }, set: { (written: Int32) in held = written }))
+    #expect(made.get() == 4)
+    made.set(9)
+    #expect(held == 9)
+    held = 2
+    #expect(made.get() == 2)
 }

@@ -19,6 +19,20 @@ func chunked(_ chunks: [ArraySlice<Int32>]) -> [[Int32]] {
     chunks.map(listed)
 }
 
+enum ChangedClone: CloneWitness {
+    typealias Value = Int32
+
+    static func clone(_ value: Int32, at location: Location) -> Int32 {
+        value + 100
+    }
+
+    static func cloneFrom(
+        _ value: inout Int32, _ source: Int32, at location: Location
+    ) {
+        value = source + 10
+    }
+}
+
 @Test(.stdLocations) func thenWithRunsOnlyWhereEqual() throws {
     var runs = 0
     let next = { () -> Ordering in
@@ -28,4 +42,16 @@ func chunked(_ chunks: [ArraySlice<Int32>]) -> [[Int32]] {
     #expect(Ordering.Greater.thenWith(next) == .Greater)
     #expect(Ordering.Equal.thenWith(next) == .Less)
     #expect(runs == 1)
+}
+
+@Test(.stdLocations) func exactRunsHeldAsTheirIteratorGiveWhatTheyLeaveOver() throws {
+    let values = Vec(elements: [Int32(1), 2, 3, 4, 5])
+    let lent: Iter<MutSlice<Int32>> = MutSlice(vector: values).chunksExactMut(2, at: testPanicLocation)
+    let leftOver = lent.chunksIntoRemainder()
+    leftOver.place(0).value = 7
+    #expect(values.elements == [1, 2, 3, 4, 7])
+    let shared: Iter<ArraySlice<Int32>> = Slices<Int32>.chunksExact([1, 2, 3, 4, 5], 2, at: testPanicLocation)
+    #expect(Array(shared.chunksRemainder()) == [5])
+    let backward: Iter<ArraySlice<Int32>> = Slices<Int32>.rchunksExact([1, 2, 3, 4, 5], 2, at: testPanicLocation)
+    #expect(Array(backward.chunksRemainder()) == [1])
 }

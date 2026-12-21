@@ -23,9 +23,75 @@ private enum CountedFuture: FutureWitness {
     }
 }
 
+private func placed<Held>(_ held: Held) -> MutRef<Held> {
+    let place = Place(held)
+    return MutRef(get: { place.value }, set: { (written: Held) in place.value = written })
+}
+
+@Test func aBorrowedAndABoxedFuturePollWhatTheyReach() throws {
+    let context = Context(fromWaker: Waker.noop)
+    let counted = placed(PolledCount(left: 2))
+    #expect(MutRef<PolledCount>.Future<CountedFuture>.poll(placed(counted), context).isPending)
+    #expect(
+        MutRef<PolledCount>.Future<CountedFuture>.poll(placed(counted), context, at: testPanicLocation).isPending)
+    #expect(counted.value.left == 0)
+    let boxed = Box(PolledCount(left: 1))
+    #expect(Box<PolledCount>.Future<CountedFuture>.poll(placed(boxed), context).isPending)
+    #expect(boxed.value.left == 0)
+    #expect(Box<PolledCount>.Future<CountedFuture>.poll(placed(boxed), context, at: testPanicLocation).isReady)
+}
+
+@Test func aPinnedPointerOfTheProgramsPollsWhatItLends() throws {
+    let context = Context(fromWaker: Waker.noop)
+    let boxed = Box(PolledCount(left: 1))
+    typealias Pinned = MutRef<Box<PolledCount>>.PinnedFuture<Box<PolledCount>.DerefMutPlace, CountedFuture>
+    #expect(Pinned.poll(placed(boxed), context).isPending)
+    #expect(Pinned.poll(placed(boxed), context, at: testPanicLocation).isReady)
+}
+
+@Test func aFunctionMadeOfABorrowGivesTheBorrowBack() throws {
+    typealias Function = RydshiftMirror.Owning<Int32, Int32>
+    let place = placed(Function({ (value: Int32) -> Int32 in value * 2 }, drop: nil))
+    let made = Function({ (value: Int32) -> Int32 in place.value.call(value) }, drop: nil)
+        .keeping(place)
+    #expect(made.call(2) == 4)
+    place.value = Function({ (value: Int32) -> Int32 in value * 3 }, drop: nil)
+    #expect(made.call(2) == 6)
+    let kept = made.programValue(Function.self)
+    #expect(kept.call(1) == 3)
+    made.programPlace(Function.self).value = Function(
+        { (value: Int32) -> Int32 in value }, drop: nil)
+    #expect(place.value.call(9) == 9)
+}
+
 @Test func aReferenceHoldingAValueIsAPlaceOfItsOwn() {
     let reference = MutRef(holding: 3)
     let same = reference
     same.value = 4
     #expect(reference.value == 4)
+}
+
+@Test func aBoxedHasherIsTheHasherItHolds() throws {
+    let boxed = Box(Recorder())
+    typealias Boxed = Box<Recorder>.Hasher<Recorder.Hasher>
+    Boxed.writeU32(placed(boxed), 7)
+    Boxed.writeU8(placed(boxed), 1)
+    #expect(boxed.value.calls == ["u32 7", "[1]"])
+    #expect(Boxed.finish(boxed) == 2)
+}
+
+// A range and the other iterators translated code names exchange in place, and what one held comes
+// back as its own class.
+@Test(.stdLocations) func aRangeReplacedInPlaceKeepsItsClass() throws {
+    let current = RustRange<Int32>(1, 3)
+    let place = current
+    let previous: RustRange<Int32> = current.replace(with: RustRange(7, 9))
+    #expect(place === current)
+    #expect(previous.start == 1 && previous.end == 3)
+    #expect(current.start == 7 && current.end == 9)
+    let inclusive = RustRangeInclusive<Int32>(1, 1)
+    _ = inclusive.next()
+    let ended: RustRangeInclusive<Int32> = inclusive.replace(with: RustRangeInclusive(5, 6))
+    #expect(ended.next() == nil)
+    #expect(inclusive.next() == 5)
 }

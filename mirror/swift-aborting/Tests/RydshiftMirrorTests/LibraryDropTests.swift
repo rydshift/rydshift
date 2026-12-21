@@ -25,6 +25,16 @@ private enum LoggedClone: CloneWitness {
     }
 }
 
+@Test(.stdLocations) func repeatDropsItsValueAsItDrops() throws {
+    let log = LibraryDropTestLog()
+    let repeated = Iter<Swift.String>.repeat("held", LoggedClone.self)
+        .dropping { (value: Swift.String) in log.add("drop \(value)") }
+    #expect(repeated.next() == "held")
+    #expect(log.entries.isEmpty)
+    repeated.drop()
+    #expect(log.entries == ["drop held"])
+}
+
 @Test(.stdLocations) func repeatNDropsItsValueAtOnceWhereItRepeatsItNoTimes() throws {
     let log = LibraryDropTestLog()
     let none = Iter<Swift.String>.repeatN("none", 0, LoggedClone.self) { (value: Swift.String) in
@@ -33,6 +43,20 @@ private enum LoggedClone: CloneWitness {
     #expect(log.entries == ["drop none"])
     none.drop()
     #expect(log.entries == ["drop none"])
+}
+
+@Test(.stdLocations) func repeatNDropsWhatItHoldsAsItDropsOrIsCountedOrSkippedPast() throws {
+    let log = LibraryDropTestLog()
+    let drop = { (value: Swift.String) in log.add("drop \(value)") }
+    let partly = Iter<Swift.String>.repeatN("partly", 3, LoggedClone.self, dropping: drop)
+    #expect(partly.next() == "partly")
+    partly.drop()
+    let counted = Iter<Swift.String>.repeatN("counted", 3, LoggedClone.self, dropping: drop)
+    #expect(counted.count() == 3)
+    let skipped = Iter<Swift.String>.repeatN("skipped", 2, LoggedClone.self, dropping: drop)
+    #expect(skipped.advanceBy(5) == 3)
+    skipped.drop()
+    #expect(log.entries == ["drop partly", "drop counted", "drop skipped"])
 }
 
 @Test(.stdLocations) func aSetOfAConstantKeyDropsTheValueItReplaces() throws {

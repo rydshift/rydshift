@@ -60,3 +60,17 @@ private final class Hinted<Item>: Iter<Item> {
     }
     #expect(padded == "macro expansion failed")
 }
+
+@Test(.stdLocations) func gatheringAStreamAsksTheHintAtItsOwnSites() throws {
+    let library = StdLocations.current.library
+    let trees = Hinted<Never>(lower: 3)
+    _ = trees.collectTokenTrees()
+    #expect(trees.hinted == [library.procMacroFromTreesSizeHint])
+    #expect(trees.visited == [library.procMacroFromTreesForEach])
+    let streams = Hinted<TokenStream>(lower: 2)
+    var stream = TokenStream()
+    let place = MutRef<TokenStream>(get: { stream }, set: { (written: TokenStream) in stream = written })
+    streams.extendStreams(into: place)
+    #expect(streams.hinted == [library.procMacroExtendStreamsSizeHint])
+    #expect(streams.visited == [library.procMacroExtendStreamsForEach])
+}

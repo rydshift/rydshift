@@ -2,3 +2,13 @@
 import Testing
 
 @testable import RydshiftMirror
+
+/// Generic code handed `Layout` holds it without reading it, as a call through a trait holds what
+/// it hands for an impl it does not select.
+private func held<Layout: TypeLayoutKind>(_: Layout.Type) -> Swift.Int {
+    1
+}
+
+@Test func anUnreadLayoutIsHandedWithoutBeingRead() {
+    #expect(held(UnreadLayout.self) == 1)
+}

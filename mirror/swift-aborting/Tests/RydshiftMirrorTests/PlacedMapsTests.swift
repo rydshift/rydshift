@@ -44,6 +44,20 @@ private func pairs<Key, Payload, State>(_ map: HashMap<Key, Payload, State>) -> 
     #expect(source.isEmpty)
 }
 
+@Test(.stdLocations) func aPlacedHashMapsValueAViewPutsInAndChangesAfterIsTheSources() throws {
+    let source: HashMap<UInt32, Vec<Int32>, Seen> = try hashed()
+    _ = source.insert(1, Vec(elements: [1]))
+    let view = source.placed(
+        { (held: Vec<Int32>) in held.placed(widened, narrowed) },
+        { (held: Vec<Int64>) in held.crossed(narrowed) })
+    view.get(1)?.push(2)
+    _ = view.insert(5, Vec(elements: []))
+    view.get(5)?.push(50)
+    view.getMut(5)?.value.push(51)
+    #expect(source.get(1)?.elements == [1, 2])
+    #expect(source.get(5)?.elements == [50, 51])
+}
+
 @Test(.stdLocations) func aPlacedHashMapTakesTheStateOfAMapPutInItsPlace() throws {
     let source: HashMap<UInt32, Int32, RandomState> = .new(
         Integer<UInt32>.Hash.self, Primitive<UInt32>.self, 8, .wide)
@@ -56,6 +70,39 @@ private func pairs<Key, Payload, State>(_ map: HashMap<Key, Payload, State>) -> 
     for key in UInt32(0)..<40 { #expect(source.get(key) == Int32(key)) }
     _ = view.insert(77, 7)
     #expect(source.get(77) == 7)
+}
+
+@Test(.stdLocations) func aPlacedTreeMapMakesEachOfItsChangesTheSourcesKeepingWhatItLent() throws {
+    let source = BTreeMap<Int32, Int32>.new(Ordered<Int32>.self)
+    for key in Int32(0)..<40 { _ = source.insert(key, key) }
+    let view = source.placed(widened, narrowed)
+    let entry = view.entry(100)
+    let place = entry.orInsert(1000)
+    place.value += 1
+    #expect(view.remove(3) == 3)
+    view.getMut(5)?.value = 55
+    #expect(view.popFirst()?.0 == 0)
+    view.retain { (key: Int32, value: MutRef<Int64>) in key % 7 != 0 }
+    #expect(source.pairs.map { (pair: (Int32, Int32)) in pair.0 } == view.pairs.map { (pair: (Int32, Int64)) in pair.0 })
+    #expect(source.get(100) == 1001)
+    #expect(source.get(5) == 55)
+    #expect(source.get(3) == nil)
+    #expect(source.get(14) == nil)
+    #expect(view.crossed(narrowed, widened) === source)
+    let upper = view.splitOff(30)
+    #expect(source.len == view.len)
+    #expect(upper.len == 10)
+}
+
+@Test(.stdLocations) func aPlacedTreeMapsValueAViewPutsInAndChangesAfterIsTheSources() throws {
+    let source = BTreeMap<Int32, Vec<Int32>>.new(Ordered<Int32>.self)
+    let view = source.placed(
+        { (held: Vec<Int32>) in held.placed(widened, narrowed) },
+        { (held: Vec<Int64>) in held.crossed(narrowed) })
+    _ = view.insert(2, Vec(elements: []))
+    view.get(2)?.push(20)
+    _ = view.entry(2).andModifyObject { (held: Vec<Int64>) in held.push(21) }
+    #expect(source.get(2)?.elements == [20, 21])
 }
 
 @Test(.stdLocations) func placedSetsMakeEachOfTheirChangesTheSources() throws {

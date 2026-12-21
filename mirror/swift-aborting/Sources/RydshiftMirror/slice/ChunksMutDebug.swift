@@ -4,22 +4,14 @@
 /// `RChunksExactMut` does not have.
 
 extension MutSlice {
-    /// Where its first element lies, each element `size` bytes past the one before: in the
-    /// vector, the deque or the box that holds them, or in the place of an array where a pointer
-    /// to it gave that place an address.
-    func address(_ size: Swift.Int) -> Swift.UInt {
-        let (lying, first): (PlaceAddress?, Swift.Int) =
-            switch storage {
-            case .vector(let vector): (PlaceAddress(vector), start)
-            case .deque(let deque, let slots): (PlaceAddress(deque), slots.lowerBound + start)
-            case .boxed(let boxed): (boxed.lying, start)
-            case .array(let place): (place.placeAddress, start)
-            case .slice(let place): (place.placeAddress, start)
-            }
-        guard let lying else {
+    /// Where its first element lies, each element laid out as `layout` says: in the vector, the
+    /// deque or the box that holds them, or in the place of an array where a pointer to it gave
+    /// that place an address.
+    func address(_ layout: ElementRow) -> Swift.UInt {
+        guard let lying = elementPlace(start, layout) else {
             fatalError("rydshift: the address of the elements of an array Swift holds by value, which no pointer to it gave an address")
         }
-        return lying.address &+ Swift.UInt(first) &* Swift.UInt(size)
+        return lying.address
     }
 }
 
@@ -42,7 +34,7 @@ extension ChunksMut {
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             let layout = Kind.rust
             // What an `nth` past the end leaves is an empty slice at the elements' alignment.
-            let address = value.emptied ? Swift.UInt(layout.align) : value.rest.address(layout.size)
+            let address = value.emptied ? Swift.UInt(layout.align) : value.rest.address(ElementRow(layout))
             let length = value.emptied ? 0 : Swift.UInt(value.rest.count)
             var fields: [(Str, DynDebug)] = [
                 (Str("v"), DynDebug { (inner: Formatter) -> FmtResult in
