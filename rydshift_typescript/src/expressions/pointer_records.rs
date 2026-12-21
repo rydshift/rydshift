@@ -192,6 +192,14 @@ fn pointer_member(member: TraitRecordMember) -> Option<&'static str> {
 /// The pointer whose record `ty` names: a raw pointer or a function pointer, behind the references
 /// a call adds, and for `fmt::Pointer`, a reference, a box or a counted pointer.
 pub(crate) fn pointed_at(ty: &Type, member: TraitRecordMember) -> Option<&Type> {
+    // A box or a counted pointer behind the call's reference is what is formatted: the address
+    // of what it holds.
+    if member == TraitRecordMember::Pointer
+        && let Type::Reference { pointee, .. } = ty
+        && matches!(pointee.as_ref(), Type::Std(StdType::Box | StdType::Rc, _))
+    {
+        return Some(pointee);
+    }
     let mut held = ty;
     while let Type::Reference { pointee, .. } = held
         && matches!(
