@@ -24,6 +24,24 @@ export function danglingAt(object: object, align: bigint): void {
 	dangling.set(object, align);
 }
 
+/** How many of each row's elements `placeElements` gave addresses, from the first. */
+const placedElements = new WeakMap<readonly unknown[], number>();
+
+/**
+ * Gives each element of `array` that is an object, and has no address yet, the address it lies at
+ * in the row at `row`, `size` bytes apart: the address of a pointer to it is its place's.
+ */
+export function placeElements(array: readonly unknown[], row: bigint, size: bigint): void {
+	const placed = placedElements.get(array) ?? 0;
+	for (let index = placed; index < array.length; index += 1) {
+		const element = array[index];
+		if (typeof element !== "object" || element === null) continue;
+		if (dangling.has(element) || addresses.has(element)) continue;
+		dangling.set(element, row + BigInt(index) * size);
+	}
+	placedElements.set(array, Math.max(placed, array.length));
+}
+
 /** The address of `object`, which is its own for as long as it lives and no other object's. */
 export function address(object: object): bigint {
 	const boxed = dangling.get(object);

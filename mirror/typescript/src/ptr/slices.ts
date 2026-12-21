@@ -3,7 +3,7 @@
 import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL } from "../cmp/ordering.ts";
 import { lengthPointer } from "../fmt/pointer.ts";
-import { danglingAt, fixedPlace, layElements, type PlaceAddress, rowAddress } from "../lang/address.ts";
+import { danglingAt, fixedPlace, layElements, type PlaceAddress, placeElements, rowAddress } from "../lang/address.ts";
 import { indexRefUnchecked, laidOutElement, PlacedRef, type Ref } from "../lang/ref.ts";
 import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
@@ -58,13 +58,17 @@ export function elementsPointer<T>(slice: Slice<T>, layout?: SortLayout, lying?:
 export function elementsObject<T>(slice: Slice<T>, layout?: SortLayout, lying?: PlaceAddress): T | object {
 	const [array, start, end] = bounds(slice);
 	const first = array[start];
-	if (start < end && first !== undefined) return first;
-	const none = {};
-	if (layout !== undefined) {
-		const size = exactSize(layout.size);
-		if (lying !== undefined) layElements(array, size, BigInt(layout.align), lying);
-		danglingAt(none, rowAddress(array, size, BigInt(layout.align)) + BigInt(start) * size);
+	if (layout === undefined) return start < end && first !== undefined ? first : {};
+	const size = exactSize(layout.size);
+	const align = BigInt(layout.align);
+	if (lying !== undefined) layElements(array, size, align, lying);
+	const row = rowAddress(array, size, align);
+	if (start < end && first !== undefined) {
+		placeElements(array, row, size);
+		return first;
 	}
+	const none = {};
+	danglingAt(none, row + BigInt(start) * size);
 	return none;
 }
 
