@@ -19,14 +19,20 @@ const NumberHash: Hash<number> = {
 
 describe("element places", () => {
 	it("places an element of an array laid out at its index times the elements' size", () => {
-		const values = laidOut([10, 20, 30], 4n);
+		const values = laidOut([10, 20, 30], 4n, 4n);
 		const first = address(indexRef(values, 0));
 		expect(address(indexRef(values, 2)) - first).toBe(8n);
 		expect(address(indexRef(values, 1))).toBe(address(indexRef(values, 1)));
 	});
 
+	it("places every element of no size at its alignment, as Rust's dangling buffer has them", () => {
+		const values = laidOut([undefined, undefined], 0n, 8n);
+		expect(address(indexRef(values, 0))).toBe(8n);
+		expect(address(indexRef(values, 1))).toBe(8n);
+	});
+
 	it("gives the same place through each producer of an element's reference", () => {
-		const values = laidOut([1, 2, 3], 4n);
+		const values = laidOut([1, 2, 3], 4n, 4n);
 		const first = firstMut(values);
 		const stepped = iterMut(values).next();
 		expect(first).not.toBeNull();
@@ -37,12 +43,12 @@ describe("element places", () => {
 
 	it("places the elements of an array a variable holds in that variable's storage", () => {
 		const lying = storage(12n);
-		const values = laidOut([5, 6, 7], 4n, lying);
+		const values = laidOut([5, 6, 7], 4n, 4n, lying);
 		expect(address(indexRef(values, 1))).toBe(address(placed(fixed(6), at(lying, 4n))));
 	});
 
 	it("keeps a part of an element at its offset into the element", () => {
-		const pairs = laidOut([[1, 2], [3, 4]], 8n);
+		const pairs = laidOut([[1, 2], [3, 4]], 8n, 4n);
 		const second = placeAddress(indexRef(pairs, 1));
 		expect(second).toBeDefined();
 		if (second === undefined) return;
@@ -57,7 +63,7 @@ describe("element places", () => {
 
 describe("entry places", () => {
 	it("places a map's value at its offset in its entry, the same each time it is got", () => {
-		const map = laidOutEntries(newHashMap<number, number>(NumberHash, NumberEq, undefined, WIDE), 8n, 0n, 4n);
+		const map = laidOutEntries(newHashMap<number, number>(NumberHash, NumberEq, undefined, WIDE), 8n, 4n, 0n, 4n);
 		insert(map, 1, 10);
 		const identity = { borrow: (key: number): number => key };
 		const value = getMapPlaced(map, 1, identity, NumberHash, NumberEq, map.build);
@@ -72,7 +78,7 @@ describe("entry places", () => {
 	});
 
 	it("places a deque's element in its slot, as each producer of it gives", () => {
-		const deque = laidOutElements(newVecDeque<number>(), 4n);
+		const deque = laidOutElements(newVecDeque<number>(), 4n, 4n);
 		pushBack(deque, 1);
 		pushBack(deque, 2);
 		const front = frontPlaced(deque);

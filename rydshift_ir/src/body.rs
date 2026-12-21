@@ -145,11 +145,17 @@ pub struct Body {
 /// How a collection's elements lie, as rustc lays out what holds them.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ElementLayout {
-    /// In a row, `size` bytes each: a slice's, a vector's or a deque's.
-    Row { size: u64 },
-    /// In a hash table's entries of `size` bytes, the key `key` bytes into one and the value
-    /// `value`.
-    Entries { size: u64, key: u64, value: u64 },
+    /// In a row, `size` bytes each at `align`: a slice's, a vector's or a deque's. Elements of no
+    /// size lie at their alignment.
+    Row { size: u64, align: u64 },
+    /// In a hash table's entries of `size` bytes at `align`, the key `key` bytes into one and the
+    /// value `value`. Entries of no size lie at their alignment, as hashbrown's buckets do.
+    Entries {
+        size: u64,
+        align: u64,
+        key: u64,
+        value: u64,
+    },
     /// In a B-tree's nodes of `node` bytes: keys of `key` bytes in a row from `keys`, and values
     /// of `value` bytes from `values`.
     Nodes {

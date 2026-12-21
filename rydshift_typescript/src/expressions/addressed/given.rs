@@ -180,23 +180,26 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The `Ref` of `place`, an element of a vector or a slice read by its position, which a borrow
     /// at `span` makes, placed in the row of elements the driver lays out. None for any other.
     pub(super) fn placed_element(&self, place: &Expression, span: SpanId) -> Option<JsExpression<'a>> {
-        let size = self.element_size(place)?;
+        let [size, align] = self.element_row(place)?;
         let made = self.mutable_borrow(place, span);
         Some(self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "laidOutElement"),
-            [made, size],
+            [made, size, align],
         ))
     }
 
-    /// The size of the elements of the vector or the slice `place` is an element of, read by its
-    /// position, as the driver lays them out.
-    pub(super) fn element_size(&self, place: &Expression) -> Option<JsExpression<'a>> {
+    /// The size and alignment of the elements of the vector or the slice `place` is an element
+    /// of, read by its position, as the driver lays them out.
+    pub(super) fn element_row(&self, place: &Expression) -> Option<[JsExpression<'a>; 2]> {
         let place = without_copy(place);
         if !matches!(place.kind, ExpressionKind::Index { .. }) {
             return None;
         }
         match self.body.get()?.element_layout(place.span)? {
-            ElementLayout::Row { size } => Some(self.js.bigint(&size.to_string())),
+            ElementLayout::Row { size, align } => Some([
+                self.js.bigint(&size.to_string()),
+                self.js.bigint(&align.to_string()),
+            ]),
             ElementLayout::Entries { .. } | ElementLayout::Nodes { .. } => None,
         }
     }

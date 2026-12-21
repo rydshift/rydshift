@@ -52,8 +52,10 @@ export function dynAddress(target: Dyn<unknown> | null): bigint {
  * does: at `lying`, the storage of the variable that holds the array, or else among the elements
  * the array keeps. A mutable view's elements are its array's.
  */
-export function laidOut<V extends readonly unknown[] | SliceMut<unknown>>(values: V, size: bigint, lying?: PlaceAddress): V {
-	layElements(values instanceof SliceMut ? values.array : values, size, lying);
+export function laidOut<V extends readonly unknown[] | SliceMut<unknown>>(
+	values: V, size: bigint, align: bigint, lying?: PlaceAddress,
+): V {
+	layElements(values instanceof SliceMut ? values.array : values, size, align, lying);
 	return values;
 }
 

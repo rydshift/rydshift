@@ -18,15 +18,21 @@ import type { Located } from "./store/store.ts";
 /** How each laid-out map's entries are laid out: their size and where the key and value lie in one. */
 interface EntryLayout {
   readonly size: bigint;
+  readonly align: bigint;
   readonly key: bigint;
   readonly value: bigint;
 }
 
 const entryLayouts = new WeakMap<object, EntryLayout>();
 
-/** `map`, whose entries are `size` bytes, a key `key` bytes into one and a value `value`. */
-export function laidOutEntries<M extends HashMap<unknown, unknown, unknown>>(map: M, size: bigint, key: bigint, value: bigint): M {
-  entryLayouts.set(map, { size, key, value });
+/**
+ * `map`, whose entries are `size` bytes at `align`, a key `key` bytes into one and a value
+ * `value`.
+ */
+export function laidOutEntries<M extends HashMap<unknown, unknown, unknown>>(
+  map: M, size: bigint, align: bigint, key: bigint, value: bigint,
+): M {
+  entryLayouts.set(map, { size, align, key, value });
   return map;
 }
 
@@ -39,7 +45,7 @@ function entryPart<K, V, S, P extends "key" | "value">(map: HashMap<K, V, S>, lo
   const store = map.store;
   if (store instanceof ProbedStore) {
     const slots = store.table.slots;
-    layElements(slots, layout.size, undefined);
+    layElements(slots, layout.size, layout.align, undefined);
     const lying = elementPlace(slots, slots.length - 1 - located.index);
     return lying === undefined ? reference : placed(reference, lying.at(offset));
   }

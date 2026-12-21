@@ -10,9 +10,9 @@ import { getKeyValuePlaced, keysPlaced, laidOutEntries } from "../hash-map/place
 import { keptPart, valuePart } from "../../ptr/ptr.ts";
 import type { HashSet } from "./hash-set.ts";
 
-/** `set`, whose elements are `size` bytes each. */
-export function laidOutElements<T, S>(set: HashSet<T, S>, size: bigint): HashSet<T, S> {
-  laidOutEntries(set.map, size, 0n, size);
+/** `set`, whose elements are `size` bytes each at `align`. */
+export function laidOutElements<T, S>(set: HashSet<T, S>, size: bigint, align: bigint): HashSet<T, S> {
+  laidOutEntries(set.map, size, align, 0n, size);
   return set;
 }
 

@@ -7,19 +7,19 @@ import { of } from "../../iter/sources.ts";
 import { type Option, some } from "../../option/option.ts";
 import { slot, type VecDeque } from "./vec-deque.ts";
 
-/** The size of each deque's elements, where it was laid out. */
-const elementSizes = new WeakMap<object, bigint>();
+/** The size and alignment of each deque's elements, where it was laid out. */
+const elementRows = new WeakMap<object, { readonly size: bigint; readonly align: bigint }>();
 
-/** `deque`, whose elements are `size` bytes each. */
-export function laidOutElements<T>(deque: VecDeque<T>, size: bigint): VecDeque<T> {
-  elementSizes.set(deque, size);
+/** `deque`, whose elements are `size` bytes each at `align`. */
+export function laidOutElements<T>(deque: VecDeque<T>, size: bigint, align: bigint): VecDeque<T> {
+  elementRows.set(deque, { size, align });
   return deque;
 }
 
 /** The place of the element `index` from the front, which there is, in its slot. */
 export function slotPlace<T>(deque: VecDeque<T>, index: number): Ref<T> {
-  const size = elementSizes.get(deque);
-  if (size !== undefined) layElements(deque.ring, size, undefined);
+  const row = elementRows.get(deque);
+  if (row !== undefined) layElements(deque.ring, row.size, row.align, undefined);
   return indexRefUnchecked(deque.ring, slot(deque, index));
 }
 

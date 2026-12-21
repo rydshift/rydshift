@@ -32,6 +32,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let thir = self.thir;
         let expr = &thir[id];
         let span = expr.span;
+        let mark = self.pending_mark();
         let kind = match &expr.kind {
             // The body an adapted function has in the crate, which the island alone runs.
             ExprKind::If { then, .. } if self.keeps_original(*then) => {
@@ -131,6 +132,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: self.ty(expr.ty, span),
             span: self.resolver.span(span),
         };
+        // A loop's layout is found by the span of the loop.
+        let looped = matches!(expression.kind, ExpressionKind::For { .. });
+        self.claim_pending(mark, looped.then_some(expression.span));
         if copied_place {
             Expression {
                 ty: expression.ty.clone(),

@@ -117,6 +117,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
+    /// Records how the elements lie of `collection`, a borrowed vector, slice or array a `for`
+    /// loop goes over, which each item it lends is placed by.
+    pub(in crate::resolve) fn record_looped_layout(&mut self, collection: Ty<'tcx>) {
+        let tcx = self.resolver.tcx;
+        let TyKind::Ref(_, borrowed, _) = collection.kind() else {
+            return;
+        };
+        let row = match borrowed.kind() {
+            TyKind::Slice(_) | TyKind::Array(..) => true,
+            TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
+            _ => false,
+        };
+        if !row || borrowed.has_param() {
+            return;
+        }
+        if let Some(layout) = self.row_layout(*borrowed) {
+            self.pending.layouts.push(layout);
+        }
+    }
+
     /// Records which operands of the call of `def_id` at `generic_args` and `site` hand a shared
     /// reference as a value of one of the callee's own type parameters. A trait's method is the
     /// impl's it dispatches to, whose parameter may be the reference itself, as `u16 + &u16`'s.
@@ -169,8 +189,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(_, arguments) => arguments.types().next()?,
             _ => return None,
         };
+        let laid = self.laid_out(element)?;
         Some(ElementLayout::Row {
-            size: self.size_of(element)?,
+            size: laid.size.bytes(),
+            align: laid.align.abi.bytes(),
         })
     }
 
@@ -190,6 +212,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let entry = self.laid_out(Ty::new_tup(tcx, &[key, value]))?;
         Some(ElementLayout::Entries {
             size: entry.size.bytes(),
+            align: entry.align.abi.bytes(),
             key: entry.fields.offset(0).bytes(),
             value: entry.fields.offset(1).bytes(),
         })

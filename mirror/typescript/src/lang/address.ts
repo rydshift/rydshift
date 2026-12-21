@@ -92,19 +92,29 @@ export class PlaceAddress {
 }
 
 /** The size of the elements of each array a reference to one of them is placed by, and where they lie where a variable holds the array. */
-const layouts = new WeakMap<readonly unknown[], { readonly size: bigint; readonly lying: PlaceAddress | undefined }>();
+const layouts = new WeakMap<
+	readonly unknown[],
+	{ readonly size: bigint; readonly align: bigint; readonly lying: PlaceAddress | undefined }
+>();
 
-/** `array`'s elements are `size` bytes each, and lie at `lying` where a variable holds it. */
-export function layElements(array: readonly unknown[], size: bigint, lying: PlaceAddress | undefined): void {
-	layouts.set(array, { size, lying });
+/**
+ * `array`'s elements are `size` bytes each at `align`, and lie at `lying` where a variable holds
+ * it.
+ */
+export function layElements(array: readonly unknown[], size: bigint, align: bigint, lying: PlaceAddress | undefined): void {
+	layouts.set(array, { size, align, lying });
 }
 
-/** Where element `index` of `array` lies, if its elements were laid out. */
+/**
+ * Where element `index` of `array` lies, if its elements were laid out: elements of no size held
+ * by no variable lie at their alignment, as those of Rust's dangling buffer do.
+ */
 export function elementPlace(array: readonly unknown[], index: number): PlaceAddress | undefined {
 	const layout = layouts.get(array);
 	if (layout === undefined) return undefined;
 	const offset = BigInt(index) * layout.size;
-	return layout.lying === undefined ? new ElementPlace(array, layout.size, offset) : layout.lying.at(offset);
+	if (layout.lying !== undefined) return layout.lying.at(offset);
+	return layout.size === 0n ? new FixedPlace(layout.align) : new ElementPlace(array, layout.size, offset);
 }
 
 /**

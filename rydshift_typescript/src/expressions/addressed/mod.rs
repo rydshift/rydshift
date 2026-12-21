@@ -78,10 +78,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.runtime_member(RuntimeValue::Ptr, "placed"),
                 [made, lying],
             ),
-            None => match self.element_size(place) {
-                Some(size) => self.js.call(
+            None => match self.element_row(place) {
+                Some([size, align]) => self.js.call(
                     self.runtime_member(RuntimeValue::Ptr, "laidOutElement"),
-                    [made, size],
+                    [made, size, align],
                 ),
                 None => {
                     self.unplaced(&place.ty, borrow.span);

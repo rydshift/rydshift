@@ -335,6 +335,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             _ => false,
         };
         // So is a standard iterator whose impl of `Iterator` a bound of the item proves.
+        let collection = self.thir[iterable.collection].ty;
         let (iterable, iterator) = if own || self.bound_iterated(iterator_ty, span) {
             (
                 self.expr(iterable.iterator),
@@ -347,6 +348,11 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         let ty = self.ty(pattern.ty, pattern.span);
         let item = Box::new(self.binder(Some(pattern), ty, pattern.span, "item"));
         let body = Box::new(self.expr(body));
+        // A loop over a borrowed row of elements lends each where it lies, by the layout found
+        // at the loop.
+        if iterator.is_none() {
+            self.record_looped_layout(collection);
+        }
         if let Some(scope) = scope {
             self.targets.remove(&scope);
         }

@@ -45,8 +45,9 @@ export function elementsPointer<T>(slice: Slice<T>, layout?: SortLayout, lying?:
 	const first = indexRefUnchecked(array, start);
 	if (layout === undefined) return first;
 	const size = exactSize(layout.size);
-	if (lying !== undefined) layElements(array, size, lying);
-	if (start < end && size > 0n) return laidOutElement(first, size);
+	const align = BigInt(layout.align);
+	if (lying !== undefined) layElements(array, size, align, lying);
+	if (start < end && size > 0n) return laidOutElement(first, size, align);
 	return new PlacedRef(first, fixedPlace(rowAddress(array, size, BigInt(layout.align)) + BigInt(start) * size));
 }
 
@@ -61,7 +62,7 @@ export function elementsObject<T>(slice: Slice<T>, layout?: SortLayout, lying?: 
 	const none = {};
 	if (layout !== undefined) {
 		const size = exactSize(layout.size);
-		if (lying !== undefined) layElements(array, size, lying);
+		if (lying !== undefined) layElements(array, size, BigInt(layout.align), lying);
 		danglingAt(none, rowAddress(array, size, BigInt(layout.align)) + BigInt(start) * size);
 	}
 	return none;

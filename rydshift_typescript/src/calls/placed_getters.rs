@@ -47,14 +47,15 @@ impl<'a> TsCodegen<'_, 'a> {
         element: &Type,
         span: SpanId,
     ) -> Result<JsExpression<'a>, JsExpression<'a>> {
-        let Some(ElementLayout::Row { size }) = self.row_layout_at(span, element) else {
+        let Some(ElementLayout::Row { size, align }) = self.row_layout_at(span, element) else {
             return Err(value);
         };
         let size = self.js.bigint(&size.to_string());
+        let align = self.js.bigint(&align.to_string());
         let lying = self.array_lying(receiver);
         Ok(self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "laidOut"),
-            [value, size].into_iter().chain(lying),
+            [value, size, align].into_iter().chain(lying),
         ))
     }
 
@@ -150,17 +151,29 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<(JsExpression<'a>, Vec<JsExpression<'a>>)> {
         let bigint = |value: u64| self.js.bigint(&value.to_string());
         let (namespace, member, operands) = match (kind, layout) {
-            (CollectionKind::HashMap, ElementLayout::Entries { size, key, value }) => (
+            (
+                CollectionKind::HashMap,
+                ElementLayout::Entries {
+                    size,
+                    align,
+                    key,
+                    value,
+                },
+            ) => (
                 RuntimeValue::HashMap,
                 "laidOutEntries",
-                vec![bigint(size), bigint(key), bigint(value)],
+                vec![bigint(size), bigint(align), bigint(key), bigint(value)],
             ),
-            (CollectionKind::HashSet, ElementLayout::Entries { size, .. }) => {
-                (RuntimeValue::HashSet, "laidOutElements", vec![bigint(size)])
-            }
-            (CollectionKind::VecDeque, ElementLayout::Row { size }) => {
-                (RuntimeValue::VecDeque, "laidOutElements", vec![bigint(size)])
-            }
+            (CollectionKind::HashSet, ElementLayout::Entries { size, align, .. }) => (
+                RuntimeValue::HashSet,
+                "laidOutElements",
+                vec![bigint(size), bigint(align)],
+            ),
+            (CollectionKind::VecDeque, ElementLayout::Row { size, align }) => (
+                RuntimeValue::VecDeque,
+                "laidOutElements",
+                vec![bigint(size), bigint(align)],
+            ),
             (
                 CollectionKind::BTreeMap | CollectionKind::BTreeSet,
                 ElementLayout::Nodes {

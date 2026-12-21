@@ -14,7 +14,7 @@ abstract class RuntimeRef<T> implements Ref<T> {
 	/** Where the place the reference is of lies, where the runtime knows it. */
 	get place(): PlaceAddress | undefined { return undefined; }
 	/** Lays out the row of elements of `size` bytes the reference is of one of, where it is. */
-	layOutRow(_size: bigint): void {}
+	layOutRow(_size: bigint, _align: bigint): void {}
 }
 
 class ClosureRef<T> extends RuntimeRef<T> {
@@ -41,14 +41,14 @@ class IndexRef<T> extends RuntimeRef<T> {
 	}
 	set v(value: T) { this.array[this.index] = value; }
 	override get place(): PlaceAddress | undefined { return elementPlace(this.array, this.index); }
-	override layOutRow(size: bigint): void {
-		if (elementPlace(this.array, 0) === undefined) layElements(this.array, size, undefined);
+	override layOutRow(size: bigint, align: bigint): void {
+		if (elementPlace(this.array, 0) === undefined) layElements(this.array, size, align, undefined);
 	}
 }
 
 /** `reference`, of an element of a vector or a slice of `size`-byte elements, which lie in a row. */
-export function laidOutElement<T>(reference: Ref<T>, size: bigint): Ref<T> {
-	if (reference instanceof RuntimeRef) reference.layOutRow(size);
+export function laidOutElement<T>(reference: Ref<T>, size: bigint, align: bigint): Ref<T> {
+	if (reference instanceof RuntimeRef) reference.layOutRow(size, align);
 	return reference;
 }
 

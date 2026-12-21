@@ -56,15 +56,15 @@ describe("adapted functions", () => {
 describe("laid-out elements", () => {
 	it("places an element of an array not yet laid out at its index times the size", () => {
 		const values = [1, 2, 3];
-		const second = laidOutElement(indexRef(values, 1), 4n);
-		const third = laidOutElement(indexRef(values, 2), 4n);
+		const second = laidOutElement(indexRef(values, 1), 4n, 4n);
+		const third = laidOutElement(indexRef(values, 2), 4n, 4n);
 		expect(address(third) - address(second)).toBe(4n);
 		expect(address(indexRef(values, 0))).toBe(address(second) - 4n);
 	});
 
 	it("leaves a reference to a place that is no element as it is", () => {
 		const made = cell(1);
-		expect(laidOutElement(made, 4n)).toBe(made);
+		expect(laidOutElement(made, 4n, 4n)).toBe(made);
 		expect(placeAddress(made)).toBeUndefined();
 	});
 });
@@ -107,7 +107,7 @@ describe("pointers at the elements of a slice", () => {
 
 	it("lies where the variable that holds an array does", () => {
 		const lying = storage(8n);
-		const values = laidOut([1, 2], 4n, lying);
+		const values = laidOut([1, 2], 4n, 4n, lying);
 		expect(address(elementsPointer(values, WORD))).toBe(lying.address);
 		expect(sliceAddress(values, WORD)).toBe(lying.address);
 	});
