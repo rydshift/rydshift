@@ -4,7 +4,7 @@
 
 use super::super::classification::records::{Record, RecordCodec, RecordCrossing, RecordParameter};
 use super::WIRE_MODULE;
-use super::lent::read_lending;
+use super::lent::{kept_referred, read_lending};
 use super::records::generics;
 use super::rooted::extern_root;
 use super::wide::wide_codec;
@@ -54,15 +54,20 @@ pub(super) fn bridged_impls(
     }
     if lends {
         let homes = homes_left((to, from));
+        let keeps = matches!(record.codec, RecordCodec::Kept { .. });
+        let referred = if keeps {
+            kept_referred((to, from))
+        } else {
+            String::new()
+        };
         let (decoding, decoded, required) = generics(record, &format!("{from}::Decode"));
         source.push_str(&format!(
-            "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let leaving = {from}::homes::Leaving::begin(); let mut bridged = {from}::Input::continued(input.rest(), input.handed()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::continued(bridged.rest(), input.handed()); {homes} crate::__rydshift_extern_core::result::Result::Ok(value) }} }} "
+            "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let leaving = {from}::homes::Leaving::begin(); let mut bridged = {from}::Input::continued(input.rest(), input.handed()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::continued(bridged.rest(), input.handed()); {homes} crate::__rydshift_extern_core::result::Result::Ok(value) }}{referred} }} "
         ));
         let (forgetting, forgotten, required) = generics(record, &format!("{from}::Forget"));
         source.push_str(&format!(
             "impl{forgetting} {to}::Forget for {forgotten}{required} {{ fn forget(self) {{ {from}::Forget::forget(self) }} }} "
         ));
-        let keeps = matches!(record.codec, RecordCodec::Kept { .. });
         source.push_str(&read_lending(record, (to, from), keeps));
     }
     source

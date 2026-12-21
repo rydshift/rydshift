@@ -137,6 +137,7 @@ pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: boo
             format!("{elements} {result}::Ok(unsafe {{ {from}::handle::{borrow}(elements) }})")
         };
         [
+            kept_referred((to, from)),
             method("lend_shared", "&'held Self", &lent, &value("borrow_placed")),
             method(
                 "lend_changed",
@@ -163,6 +164,14 @@ pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: boo
     };
     format!(
         "impl{declared} {to}::lend::Lent<'held> for {named}{required} {{ fn lend(input: &mut {to}::Input<'_>, _held: &'held {to}::lend::Held) -> {result}<Self, {to}::Malformed> {{ <Self as {to}::Decode>::decode(input) }}{places} }}"
+    )
+}
+
+/// Where the island keeps the value a reference to one of its own refers to, which the reference
+/// borrows there: the address the host holds it by, read by the codec `to`, of the codec `from`.
+pub(super) fn kept_referred((to, from): (&str, &str)) -> String {
+    format!(
+        " fn referred(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_core::option::Option<*mut Self>, {to}::Malformed> {{ let address = <{to}::handle::Address as {to}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok(crate::__rydshift_extern_core::option::Option::Some({from}::handle::referred::<Self>({from}::handle::Address(address.0)))) }}"
     )
 }
 
@@ -209,10 +218,12 @@ pub(super) fn kept_codec(
         KeptValue::Frozen => (format!("{wire}::handle::show(self)"), read_as("Frozen")),
         KeptValue::Changing => (format!("{wire}::handle::show(self)"), read_as("Changing")),
     };
+    // A reference to one borrows it where it is kept, which a `Copy` one is read out of.
     let kept_where = match value {
         KeptValue::Copy => String::new(),
         KeptValue::Frozen | KeptValue::Changing => format!(
-            " fn kept(input: &{wire}::Input<'_>) -> crate::__rydshift_extern_core::option::Option<*const Self> {{ {wire}::handle::shared(input) }}"
+            " fn kept(input: &{wire}::Input<'_>) -> crate::__rydshift_extern_core::option::Option<*const Self> {{ {wire}::handle::shared(input) }}{}",
+            kept_referred((&wire, &wire))
         ),
     };
     let walking = |member: &str| {

@@ -102,6 +102,11 @@ impl<Element: Decode + Forget> Decode for &[Element] {
 
 impl<Value: Decode + Forget> Decode for &Value {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        // One the island keeps is borrowed where it is, which the host goes on holding as long.
+        if let Some(kept) = Value::referred(input)? {
+            // SAFETY: the host holds the value for as long as what holds the reference lives.
+            return Ok(unsafe { &*kept.cast_const() });
+        }
         let lent = Reading::begin();
         let (bytes, read) = reading(input, Value::decode)?;
         let (numbers, found) = lent.found::<Value>()?;

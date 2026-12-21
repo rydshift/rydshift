@@ -295,6 +295,13 @@ where
     }
 }
 
+/// Where the value the host holds at the address `input` has next is now, which a reference read
+/// there borrows: the host goes on holding it.
+pub fn referred<Value>(address: Address) -> *mut Value {
+    kept::lent(address.0);
+    Placed::<Value>::at(address).pointer()
+}
+
 /// The value at `address`, lent.
 ///
 /// # Safety
@@ -410,6 +417,7 @@ where
     <Value as Pointee>::Metadata: Extent,
 {
     let keeps = kept::handed_back(placed.address.0);
+    cells::referred::let_go(placed.pointer().cast::<()>().expose_provenance());
     homes::come_home(placed.address.0);
     // SAFETY: the box at `placed` was made for a `Value` by `give` or `give_boxed`, and the
     // caller hands it over: nothing else holds it.

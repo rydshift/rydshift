@@ -21,6 +21,9 @@ use super::went_home;
 /// What writes the value of a place the program waits for among the news.
 type Home = Box<dyn FnOnce(&mut Vec<u8>) -> Result<(), TooLong>>;
 
+/// What writes the value at an address and length among the news.
+pub type Homing = fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>;
+
 /// The numbers of the island's places have this bit set.
 const ISLAND_PLACE: u64 = 1 << 63;
 
@@ -79,7 +82,7 @@ pub fn numbered(input: &mut Input<'_>) -> Result<(u64, bool), Malformed> {
 }
 
 /// Has the place `number` at `at` written among the news by `home` where the program waits for it.
-fn waited(number: u64, waits: bool, home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>, at: usize, length: usize) -> Result<(), Malformed> {
+fn waited(number: u64, waits: bool, home: Option<Homing>, at: usize, length: usize) -> Result<(), Malformed> {
     match (waits, home) {
         (false, _) => Ok(()),
         (true, Some(home)) => {
@@ -99,6 +102,11 @@ fn waited(number: u64, waits: bool, home: Option<fn(usize, usize, &mut Vec<u8>) 
 pub fn home_of<Value: Encode>(at: usize, _length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
     // SAFETY: `at` is a box the island keeps for the rest of the run, of this type.
     unsafe { &*ptr::with_exposed_provenance::<Value>(at) }.encode(output)
+}
+
+/// Writes where the value at `at` is kept, which a place of the program's holds: it changed there.
+pub fn home_of_kept<Value>(at: usize, _length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
+    super::super::handle::Address(super::super::homes::home_of::<Value>(at)).encode(output)
 }
 
 /// Writes the elements at `at`, which a place of the program's keeps.
@@ -143,11 +151,35 @@ fn kept<Value: ?Sized>(kept: *mut Value, number: u64) {
     });
 }
 
+/// A mutable reference a cell holds to `kept`, a value the island keeps, which changes where it is.
+/// The program's place `number` holds it, and goes on naming it as it comes back.
+pub fn kept_place<'place, Value>(
+    number: u64,
+    waits: bool,
+    kept_at: *mut Value,
+) -> Result<&'place mut Value, Malformed> {
+    if number & ISLAND_PLACE == 0 {
+        kept(kept_at, number);
+        waited(number, waits, Some(home_of_kept::<Value>), kept_at.expose_provenance(), 1)?;
+    }
+    // SAFETY: the host holds the value, which only the reference reaches while the cell holds it.
+    Ok(unsafe { &mut *kept_at })
+}
+
+/// Forgets the program's place a value the island kept at `at` was in, as the host lets it go.
+pub fn let_go(at: usize) {
+    with_places(|places| {
+        if let Some(number) = places.numbers.remove(&at) {
+            places.addresses.remove(&number);
+        }
+    });
+}
+
 /// Reads a mutable reference a cell holds, the value it refers to by `value`.
 pub fn read<'place, 'bytes, Value>(
     input: &mut Input<'bytes>,
     value: impl FnOnce(&mut Input<'bytes>) -> Result<Value, Malformed>,
-    home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>,
+    home: Option<Homing>,
 ) -> Result<&'place mut Value, Malformed> {
     let (number, waits) = numbered(input)?;
     read_numbered(number, waits, input, value, home)
@@ -159,7 +191,7 @@ pub fn read_numbered<'place, 'bytes, Value>(
     waits: bool,
     input: &mut Input<'bytes>,
     value: impl FnOnce(&mut Input<'bytes>) -> Result<Value, Malformed>,
-    home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>,
+    home: Option<Homing>,
 ) -> Result<&'place mut Value, Malformed> {
     let value = value(input)?;
     if let Some(at) = address(number)? {
@@ -181,7 +213,7 @@ pub fn read_numbered<'place, 'bytes, Value>(
 pub fn read_slice<'place, Element>(
     input: &mut Input<'_>,
     element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
-    home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>,
+    home: Option<Homing>,
 ) -> Result<&'place mut [Element], Malformed> {
     let (number, waits) = numbered(input)?;
     read_slice_numbered(number, waits, input, element, home)
@@ -193,7 +225,7 @@ pub fn read_slice_numbered<'place, Element>(
     waits: bool,
     input: &mut Input<'_>,
     element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
-    home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>,
+    home: Option<Homing>,
 ) -> Result<&'place mut [Element], Malformed> {
     let length = input.length()?;
     let elements = take_elements(input, length, element)?;
@@ -217,7 +249,7 @@ pub fn read_slice_numbered<'place, Element>(
 /// Reads a mutable reference to text a cell holds.
 pub fn read_text<'place>(
     input: &mut Input<'_>,
-    home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>,
+    home: Option<Homing>,
 ) -> Result<&'place mut str, Malformed> {
     let (number, waits) = numbered(input)?;
     read_text_numbered(number, waits, input, home)
@@ -228,7 +260,7 @@ pub fn read_text_numbered<'place>(
     number: u64,
     waits: bool,
     input: &mut Input<'_>,
-    home: Option<fn(usize, usize, &mut Vec<u8>) -> Result<(), TooLong>>,
+    home: Option<Homing>,
 ) -> Result<&'place mut str, Malformed> {
     super::super::allocations::skip_placement(input)?;
     let length = input.length()?;

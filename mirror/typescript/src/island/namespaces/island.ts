@@ -35,7 +35,7 @@ export {
 export { fmtError, formatted, formatter, lentFormatter } from "../format.ts";
 export { lentIoSlices } from "../io-slices.ts";
 export { tracked } from "../tracked.ts";
-export { changed, changes, changing, changingObject, changingSlice, changingVec } from "../changing.ts";
+export { changed, changes, changing, changingKept, changingObject, changingSlice, changingVec } from "../changing.ts";
 export { cell as linkedCell, refCell as linkedRefCell } from "../cells.ts";
 export { goesHome } from "../going-home.ts";
 export { linkedAtomic, linkedMutex, linkedOnce, linkedRwLock } from "../sync-cells.ts";

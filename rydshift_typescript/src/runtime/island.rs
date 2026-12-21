@@ -75,6 +75,7 @@ pub enum IslandMember {
     /// vector it is, or a slice.
     Changing,
     ChangingObject,
+    ChangingKept,
     ChangingVec,
     ChangingSlice,
     /// The end of a call of a generic function at an instance the island has no export of.

@@ -161,8 +161,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: false,
                 pointee,
             } => self.crossing_wire(pointee, crossing, span),
-            // A value that stays in the island is changed where it is: its handle is all that
-            // crosses.
             // An answer that refers into what the call lent to change is where it refers.
             Type::Reference {
                 mutable: true,
@@ -183,8 +181,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 pointee,
             } if matches!(crossing, Crossing::Island) => {
                 let codec = self.crossing_wire(pointee, crossing, span);
+                // A value that stays in the island is changed where it is: its handle is all
+                // that crosses, and in a cell the place that holds it.
                 if self.stays_in_island(pointee) {
-                    return codec;
+                    return self
+                        .js
+                        .call(self.island_member(IslandMember::ChangingKept), [codec]);
                 }
                 let member = match &**pointee {
                     Type::Slice(_) => IslandMember::ChangingSlice,

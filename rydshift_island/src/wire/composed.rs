@@ -116,7 +116,11 @@ impl<Value: Decode + Encode> Decode for &mut Value {
         if !super::cells::referred::in_cell() {
             return Err(Malformed::Cell);
         }
-        super::cells::referred::read(input, Value::decode, Some(super::cells::referred::home_of::<Value>))
+        let (number, waits) = super::cells::referred::numbered(input)?;
+        if let Some(kept) = Value::referred(input)? {
+            return super::cells::referred::kept_place(number, waits, kept);
+        }
+        super::cells::referred::read_numbered(number, waits, input, Value::decode, Some(super::cells::referred::home_of::<Value>))
     }
 }
 

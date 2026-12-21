@@ -159,14 +159,19 @@ extension IslandCodecs {
     }
 
     /// A reference to a value that stays in the island, which is changed where it is: its handle
-    /// is all that crosses.
+    /// is all that crosses, and in a cell the place that holds it, which takes the handle back.
     public static func changingHandle<Held>(_ value: IslandCodec<Held>) -> IslandCodec<MutRef<Held>> {
-        IslandCodec(
+        let placed = changing(value)
+        return IslandCodec(
             encode: { (lent: MutRef<Held>, writer: inout IslandWriter) throws(Panic) in
+                if writer.cell != nil { return try placed.encode(lent, &writer) }
                 try value.encode(lent.value, &writer)
             },
-            decode: { (_: inout IslandReader) throws(Panic) -> MutRef<Held> in
-                fatalError("rydshift: the island gave the bytes of a mutable reference")
+            decode: { (reader: inout IslandReader) throws(Panic) -> MutRef<Held> in
+                guard reader.cell != nil else {
+                    fatalError("rydshift: the island gave the bytes of a mutable reference")
+                }
+                return try placed.decode(&reader)
             })
     }
 }

@@ -60,7 +60,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// Checks that `ty`, a reference to `borrowed` a cell holds, crosses as a copy of what it
     /// refers to, which the side that reads it keeps for the rest of the run: how long the cell
     /// holds it is known of neither side. What changes through it does so in cells that cross,
-    /// which the copy is lent for the rest of the run, one cell both sides reach.
+    /// which the copy is lent for the rest of the run, one cell both sides reach. One to a value
+    /// the island keeps refers to it where it is kept, which the program holds as long.
     pub(super) fn borrowed_in_cell(
         &mut self,
         ty: Ty<'tcx>,
@@ -72,7 +73,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
             matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
         });
         let celled = self.holds_within(borrowed, &mut Vec::new(), &|part| self.is_cell(part));
-        if shared || self.holds_kept(borrowed) || !(celled || borrowed.is_freeze(self.tcx(), env)) {
+        let kept = self.handle(borrowed, &mut Walked::default());
+        if shared
+            || !kept && self.holds_kept(borrowed)
+            || !(kept || celled || borrowed.is_freeze(self.tcx(), env))
+        {
             return Err(Refused::of(ty, None));
         }
         self.addressed(ty, borrowed)?;
@@ -81,7 +86,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
 
     /// Checks that `ty`, a mutable reference to `borrowed` a cell holds, crosses as the place it
     /// refers to: a number each side keeps it by, and what is there, which the other side puts
-    /// back in the place as the cell's value comes back (`cells/referred.rs` of the codec).
+    /// back in the place as the cell's value comes back (`cells/referred.rs` of the codec). One to
+    /// a value the island keeps changes it where it is kept.
     pub(super) fn changed_in_cell(
         &mut self,
         ty: Ty<'tcx>,
@@ -91,7 +97,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let shared = self.holds_within(borrowed, &mut Vec::new(), &|part| {
             matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
         });
-        if shared || self.holds_kept(borrowed) {
+        let kept = self.handle(borrowed, &mut Walked::default());
+        if shared || !kept && self.holds_kept(borrowed) {
             return Err(Refused::of(ty, None));
         }
         self.addressed(ty, borrowed)?;

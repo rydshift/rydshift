@@ -219,6 +219,12 @@ impl<'held, Value> Changing<'held, Value> {
 pub trait Lent<'held>: Sized {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed>;
 
+    /// Reads where the island keeps the value `input` has next, which a reference to it borrows
+    /// where it is: none of one that crosses as its value.
+    fn referred(_input: &mut Input<'_>) -> Result<Option<*mut Self>, Malformed> {
+        Ok(None)
+    }
+
     /// A value behind a shared reference: a copy of the program's, which the program drops.
     fn lend_shared(input: &mut Input<'_>, held: &'held Held) -> Result<&'held Self, Malformed>
     where
@@ -283,6 +289,10 @@ impl<'held, Value: Lent<'held> + Give + Forget> Lent<'held> for &'held mut Value
         // One a cell holds is the place it refers to, kept for as long as the cell holds it.
         if cells::referred::in_cell() {
             let (number, waits) = cells::referred::numbered(input)?;
+            // One the island keeps changes where it is, which the program's place goes on naming.
+            if let Some(kept) = Value::referred(input)? {
+                return cells::referred::kept_place(number, waits, kept);
+            }
             if waits {
                 return Value::lend(input, held).map(|value| held.hold_home(number, value));
             }
@@ -362,7 +372,11 @@ impl<'held> Lent<'held> for &'held str {
         let text = LentString::read(input)?;
         match placement {
             Some((allocation, offset)) => {
-                let lasting = if held.is_answered { Lasting::Longer } else { Lasting::Call };
+                let lasting = if held.is_answered {
+                    Lasting::Longer
+                } else {
+                    Lasting::Call
+                };
                 super::allocations::placed(allocation, offset, &text.0, lasting)
             }
             None => Ok(held.hold(text).0.as_str()),

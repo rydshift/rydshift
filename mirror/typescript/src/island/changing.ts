@@ -115,6 +115,22 @@ export function changingObject<T extends object>(codec: Wire<T>): Wire<T> {
 	return lentToChange(codec, derefPlace, back, (lent) => ref(() => derefPlace(lent), (left: T) => back(lent, left)), (left) => left);
 }
 
+/**
+ * A reference to a value that stays in the island, which changes there: its handle crosses alone,
+ * and in a cell with the place that holds it, which the handle the island gives back is put in.
+ */
+export function changingKept<T extends object>(codec: Wire<T>): Wire<T> {
+	const placed = changingObject(codec);
+	return {
+		encode(writer, lent) {
+			return writer.cell === undefined ? codec.encode(writer, lent) : placed.encode(writer, lent);
+		},
+		decode(reader) {
+			return reader.cell === undefined ? codec.decode(reader) : placed.decode(reader);
+		},
+	};
+}
+
 /** A reference to a vector, which keeps its capacity beside it. */
 export function changingVec<T>(codec: Wire<T[]>): Wire<T[]> {
 	const back = (lent: T[], left: T[]): undefined => { adopt(derefPlace(lent), left); };

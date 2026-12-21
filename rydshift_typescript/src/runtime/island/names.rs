@@ -44,6 +44,7 @@ impl IslandMember {
             Self::Result => "result",
             Self::Changing => "changing",
             Self::ChangingObject => "changingObject",
+            Self::ChangingKept => "changingKept",
             Self::ChangingVec => "changingVec",
             Self::ChangingSlice => "changingSlice",
             Self::Changes => "changes",

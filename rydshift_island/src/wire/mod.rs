@@ -319,6 +319,12 @@ pub trait Decode: Sized {
     fn kept(_input: &Input<'_>) -> Option<*const Self> {
         None
     }
+
+    /// Reads where the island keeps the value `input` has next, which a reference to it borrows
+    /// where it is: none of one that crosses as its value, which nothing reads.
+    fn referred(_input: &mut Input<'_>) -> Result<Option<*mut Self>, Malformed> {
+        Ok(None)
+    }
 }
 
 fn encode_length(length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
