@@ -40,9 +40,22 @@ export function placeElements(array: readonly unknown[], row: bigint, size: bigi
 	}
 }
 
+/** Where each object last borrowed as a part of another lies in it. */
+const partPlaces = new WeakMap<object, PlaceAddress>();
+
+/** `object` is the part of another at `place`: a pointer to it has the address of that place. */
+export function placePart(object: object, place: PlaceAddress): void {
+	if (place.storage !== object) partPlaces.set(object, place);
+}
+
+/** Where `object` lies in what it was handed out of, where it was. */
+function lyingIn(object: object): bigint | undefined {
+	return dangling.get(object) ?? rowPlaces.get(object) ?? partPlaces.get(object)?.address;
+}
+
 /** The address of `object`, which is its own for as long as it lives and no other object's. */
 export function address(object: object): bigint {
-	const boxed = dangling.get(object) ?? rowPlaces.get(object);
+	const boxed = lyingIn(object);
 	if (boxed !== undefined) return boxed;
 	const known = addresses.get(object);
 	if (known !== undefined) return known;
@@ -59,6 +72,8 @@ export function address(object: object): bigint {
  * them.
  */
 export function reserved(storage: object, size: bigint): bigint {
+	const lying = lyingIn(storage);
+	if (lying !== undefined) return lying;
 	const known = addresses.get(storage);
 	if (known !== undefined) return known;
 	const given = nextAddress;

@@ -356,7 +356,10 @@ impl<'a> TsCodegen<'_, 'a> {
             ExpressionKind::Borrow {
                 mutable: false,
                 place,
-            } => self.compile_held(without_copy(place)),
+            } => {
+                let held = self.compile_held(without_copy(place));
+                self.placed_part(held, expression, place)
+            }
             ExpressionKind::Borrow {
                 mutable: true,
                 place,
@@ -386,7 +389,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Adt(..) | Type::Std(StdType::Vec, _) | Type::Slice(_)
             ) && !self.reference_is_boxed(&place.ty) =>
             {
-                self.compile_expr(without_copy(place))
+                let object = self.compile_expr(without_copy(place));
+                self.placed_part(object, expression, place)
             }
             ExpressionKind::Borrow {
                 mutable: true,

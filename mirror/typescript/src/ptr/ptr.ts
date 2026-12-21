@@ -3,7 +3,7 @@ import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import { lengthPointer, objectPointer, pointer } from "../fmt/pointer.ts";
 import type { Hasher } from "../hash/hash.ts";
-import { address as objectAddress, layElements, PlaceAddress, Placed, placeElements, reserved, rowAddress } from "../lang/address.ts";
+import { address as objectAddress, layElements, PlaceAddress, Placed, placeElements, placePart, reserved, rowAddress } from "../lang/address.ts";
 import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
@@ -71,6 +71,15 @@ export function placedRow<V extends readonly unknown[] | SliceMut<unknown>>(
 	if (lying !== undefined) layElements(array, size, align, lying);
 	placeElements(array, rowAddress(array, size, align), size);
 	return values;
+}
+
+/**
+ * `value`, borrowed as the part of another at `place`: an object lies there, and a pointer to it
+ * has that place's address.
+ */
+export function placedPart<T>(value: T, place: PlaceAddress): T {
+	if (typeof value === "object" && value !== null) placePart(value, place);
+	return value;
 }
 
 /** The array that holds the elements of `values`: its own, or the one a mutable view is of. */

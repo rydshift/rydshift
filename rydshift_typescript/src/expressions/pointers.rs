@@ -65,10 +65,9 @@ impl<'a> TsCodegen<'_, 'a> {
             self.error(span, VALUE_ADDRESS);
             return None;
         }
-        // A pointer to a value held by value has the address of where its place lies.
-        if self.held_by_value(pointee) {
-            self.address_read(pointee);
-        }
+        // A pointer to a value held by value has the address of where its place lies, and one to
+        // an object handed out of a row the address of where it lies in the row.
+        self.address_read(pointee);
         Some(Addressed::Thin)
     }
 
