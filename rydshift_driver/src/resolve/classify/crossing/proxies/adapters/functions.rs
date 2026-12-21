@@ -86,7 +86,7 @@ pub(super) fn pointers<'tcx>(
     let mut family = family(tcx, function_trait, parameter, &clauses, &[])?;
     family.told_apart(&written);
     // What makes and takes pointers names the island value's type, so it is written where that is.
-    resolver.home(&mut family);
+    resolver.home(&mut family)?;
     let visible = match family.home {
         Some(module) => Visible::from_module(tcx, module),
         None => Visible::of(tcx),

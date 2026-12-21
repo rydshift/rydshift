@@ -12,6 +12,7 @@ use super::super::delegating::{Held, delegating};
 use super::super::functions::{Pointers, pointers};
 use super::super::shapes::{Container, Form, FutureHolder, Holder, Way, form};
 use super::bounds::{captured, future_output, object_clauses, opaque_clauses, regions, sized};
+use super::super::super::printed;
 use super::{CORE, Converting, Crossed, STD, Side, Unwritten};
 
 impl<'tcx> Converting<'_, 'tcx> {
@@ -231,7 +232,12 @@ impl<'tcx> Converting<'_, 'tcx> {
         let mut family = family(tcx, self.def.to_def_id(), parameter, &clauses, &home)
             .map_err(|why| self.refused(ty, why))?;
         family.borrowing(lifetimes);
-        self.resolver.home(&mut family);
+        self.resolver.home(&mut family).map_err(|why| {
+            Unwritten::Refused(CannotCross::IslandValue {
+                ty: printed(tcx.erase_and_anonymize_regions(ty)),
+                why: Box::new(why),
+            })
+        })?;
         // The types of the program's it names are the function's own, each a proxy in the island.
         let arguments: Vec<GenericArg<'tcx>> = family
             .lifetimes

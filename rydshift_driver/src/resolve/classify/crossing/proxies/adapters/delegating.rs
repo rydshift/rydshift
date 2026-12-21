@@ -97,7 +97,7 @@ pub(super) fn delegating<'tcx>(
     let clauses = object_clauses(tcx, object, parameter);
     let home: Vec<ty::Clause<'tcx>> = super::super::clauses(tcx, def.to_def_id()).collect();
     let mut family = family(tcx, def.to_def_id(), parameter, &clauses, &home)?;
-    resolver.home(&mut family);
+    resolver.home(&mut family)?;
     let home = deeper(tcx, family.home, resolver.home_of(object, []));
     let visible = match home {
         Some(module) => Visible::from_module(tcx, module),

@@ -72,18 +72,7 @@ impl<'tcx> IslandValues<'tcx> {
         let root = self.visible.get_or_insert_with(|| Visible::of(tcx));
         family.homed(tcx, root);
         if let Some(home) = family.home {
-            let shared = self.shared.get_or_insert_with(|| {
-                let modules: Vec<LocalDefId> = tcx
-                    .hir_crate_items(())
-                    .definitions()
-                    .filter(|def| tcx.def_kind(*def) == DefKind::Mod)
-                    .collect();
-                shared_files(tcx, &modules)
-            });
-            place(tcx, home, shared).map_err(|why| UnproxiedMethod::Unhomed {
-                module: path_named(tcx, home.to_def_id()),
-                why,
-            })?;
+            self.writable(tcx, home)?;
         }
         let visible = match family.home {
             None => self.visible.get_or_insert_with(|| Visible::of(tcx)),
@@ -104,6 +93,29 @@ impl<'tcx> IslandValues<'tcx> {
         self.written.insert(name.clone(), text);
         self.families.insert(name, family);
         Ok(values)
+    }
+
+    /// Whether the code of island values can be written at the end of `home`, the module what it
+    /// names is private to.
+    pub(in super::super) fn writable(
+        &mut self,
+        tcx: TyCtxt<'_>,
+        home: LocalDefId,
+    ) -> Result<(), UnproxiedMethod> {
+        let shared = self.shared.get_or_insert_with(|| {
+            let modules: Vec<LocalDefId> = tcx
+                .hir_crate_items(())
+                .definitions()
+                .filter(|def| tcx.def_kind(*def) == DefKind::Mod)
+                .collect();
+            shared_files(tcx, &modules)
+        });
+        place(tcx, home, shared)
+            .map(|_| ())
+            .map_err(|why| UnproxiedMethod::Unhomed {
+                module: path_named(tcx, home.to_def_id()),
+                why,
+            })
     }
 
     /// The paths code written in `home` names items by: the root's where it is none.

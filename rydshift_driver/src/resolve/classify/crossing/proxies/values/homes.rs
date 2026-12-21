@@ -5,6 +5,7 @@
 
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeSuperVisitable, TypeVisitable, TypeVisitor};
+use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 use rydshift_ir::island::shim::values::values_path;
 
 use super::super::path_named;
@@ -176,10 +177,14 @@ impl<'tcx> Family<'tcx> {
 
 impl<'tcx> Resolver<'tcx> {
     /// Gives `family` its home.
-    pub(in crate::resolve) fn home(&self, family: &mut Family<'tcx>) {
+    pub(in crate::resolve) fn home(&self, family: &mut Family<'tcx>) -> Result<(), UnproxiedMethod> {
         let mut values = self.island_values.borrow_mut();
         let root = values.visible.get_or_insert_with(|| Visible::of(self.tcx));
         family.homed(self.tcx, root);
+        match family.home {
+            Some(home) => values.writable(self.tcx, home),
+            None => Ok(()),
+        }
     }
 
     /// The home of code that names `value` and the items `defs`.

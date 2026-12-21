@@ -22,6 +22,12 @@ pub enum CannotCross {
     /// It crosses by an adapter, and its body is written by a macro, so nothing can be written in
     /// its place.
     AdaptedBody,
+    /// A value it takes or gives crosses as an island value whose code cannot be written where
+    /// it must be.
+    IslandValue {
+        ty: String,
+        why: Box<UnproxiedMethod>,
+    },
     /// A future it takes answers a value that crosses by an adapter itself.
     FutureAdapts {
         ty: String,
@@ -262,6 +268,7 @@ impl CannotCross {
             | CannotCross::AdaptedConst
             | CannotCross::AdaptedBody
             | CannotCross::FutureAdapts { .. }
+            | CannotCross::IslandValue { .. }
             | CannotCross::RecordUnreached { .. }
             | CannotCross::OutsideModule
             | CannotCross::ModuleFromMacro
@@ -292,6 +299,10 @@ impl fmt::Display for CannotCross {
             ),
             CannotCross::AdaptedBody => formatter.write_str(
                 "it takes or gives a trait object, a future or a function pointer, and its body is written by a macro",
+            ),
+            CannotCross::IslandValue { ty, why } => write!(
+                formatter,
+                "a `{ty}` it takes or gives stays in the island, and its island value {why}"
             ),
             CannotCross::FutureAdapts { ty } => write!(
                 formatter,
