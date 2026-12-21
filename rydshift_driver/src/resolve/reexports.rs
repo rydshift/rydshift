@@ -169,6 +169,10 @@ impl<'tcx> Standing<'_, 'tcx> {
             }
             return None;
         }
+        // An item of the crate's set aside, and no island, is refused where it is declared.
+        if resolver.is_set_aside(target) && resolver.island(target).is_none() {
+            return None;
+        }
         Some(Reexport {
             name,
             item,
