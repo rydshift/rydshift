@@ -128,14 +128,28 @@ impl<'tcx> BodyScan<'_, 'tcx> {
     /// `str::as_ptr`, or any of another crate's that is lent anything, whose code is not scanned,
     /// as is a trait's method no impl is selected for here.
     fn may_read_address(&self, ty: Ty<'tcx>) -> bool {
-        let Some((function, _)) = self.callee(ty) else {
+        let Some((function, arguments)) = self.callee(ty) else {
             return false;
         };
         if function.is_local() {
             return false;
         }
         let unselected = self.tcx.trait_of_assoc(function).is_some();
-        let signature = self.tcx.fn_sig(function).instantiate_identity().skip_binder();
+        // A call that selects another crate's closure runs it, at the arguments it was selected
+        // at; an async closure is lent what its own inputs hold.
+        let signature = match self.tcx.def_kind(function) {
+            DefKind::Closure => match self.tcx.type_of(function).skip_binder().kind() {
+                TyKind::Closure(..) => arguments.as_closure().sig().skip_binder(),
+                TyKind::CoroutineClosure(..) => {
+                    let signature = arguments.as_coroutine_closure().coroutine_closure_sig();
+                    return signature.skip_binder().tupled_inputs_ty.walk().any(|part| {
+                        part.as_type().is_some_and(|part| part.is_ref())
+                    });
+                }
+                _ => return false,
+            },
+            _ => self.tcx.fn_sig(function).instantiate_identity().skip_binder(),
+        };
         let lent = |input: &Ty<'tcx>| {
             input
                 .walk()

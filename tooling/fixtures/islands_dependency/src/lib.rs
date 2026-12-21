@@ -287,6 +287,11 @@ impl<W: Writes> Lister<W> {
     }
 }
 
+/// A closure of the crate's, which a crate with islands calls as its own code.
+pub fn adding(by: u32) -> impl Fn(u32) -> u32 {
+    move |value| value + by
+}
+
 /// A width that names others, each of which names it in turn.
 pub trait Width {
     type Half: Width;

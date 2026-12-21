@@ -39,6 +39,7 @@ mod declared {
             kept::Lister::new(kept::Compact).list(&[1, 22]),
             kept::Lister::new(kept::Loud).list(&[3])
         );
+        println!("{}", kept::adding(2)(3));
     }
 }
 
