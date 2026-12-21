@@ -25,7 +25,7 @@ import { formatted, formatter } from "./format.ts";
 import { held, lend, takeBack } from "./host-errors.ts";
 import { begin, call, collected, entryName, type Island, send } from "./island.ts";
 import { errorCopy, payloadCopy } from "./registered.ts";
-import { finish, ownedVec, type Reader, readI32, readU64, readU8, type Wire, writeBytes, writeI32, writeLength, writeU64, writeU8, within, written } from "./wire.ts";
+import { finish, ownedVec, type Reader, readI32, readU64, readU8, type Wire, type Writer, writeBytes, writeI32, writeLength, writeU64, writeU8, within, written } from "./wire.ts";
 import { text } from "./text-wire.ts";
 
 /** A payload, or the source of one, that an island keeps and the program holds by its address. */
@@ -171,6 +171,13 @@ const kinds: Wire<ErrorKind> = {
 };
 
 /** An `io::Error` that crosses to `island`, whose host holds the payloads of the program's it is handed. */
+/** Lends `error` to `island` for the call `writer` writes, which its answer may refer to. */
+function lent(island: Island, writer: Writer, error: Dyn<ErrorVtable>): bigint {
+	const handle = lend(island.instance.host.errors, error);
+	writer.lentErrors.set(handle, error);
+	return handle;
+}
+
 export function islandIoError(island: Island): Wire<IoError> {
 	return {
 		encode(writer, value) {
@@ -210,12 +217,12 @@ export function islandIoError(island: Island): Wire<IoError> {
 					if (copied === undefined) {
 						writeU8(writer, 4);
 						kinds.encode(writer, repr.kind);
-						writeU64(writer, lend(island.instance.host.errors, repr.error));
+						writeU64(writer, lent(island, writer, repr.error));
 						return;
 					}
 					writeU8(writer, 8);
 					kinds.encode(writer, repr.kind);
-					writeU64(writer, lend(island.instance.host.errors, repr.error));
+					writeU64(writer, lent(island, writer, repr.error));
 					text.encode(writer, copied.identity);
 					const value = within(writer);
 					copied.copy.wire.encode(value, data);
@@ -247,7 +254,9 @@ export function islandIoError(island: Island): Wire<IoError> {
 			}
 			if (tag === 7) {
 				const kind = kinds.decode(reader);
-				return new IoError({ tag: "Custom", kind, error: held(island.instance.host.errors, readU64(reader)) });
+				const handle = readU64(reader);
+				const error = reader.lentErrors.get(handle) ?? held(island.instance.host.errors, handle);
+				return new IoError({ tag: "Custom", kind, error });
 			}
 			if (tag === 8) {
 				const kind = kinds.decode(reader);
@@ -276,7 +285,7 @@ export function islandErrorObject(island: Island): Wire<Dyn<ErrorVtable>> {
 				return;
 			}
 			writeU8(writer, 1);
-			writeU64(writer, lend(island.instance.host.errors, value));
+			writeU64(writer, lent(island, writer, value));
 		},
 		decode: (reader) => shown(island, reader),
 	};

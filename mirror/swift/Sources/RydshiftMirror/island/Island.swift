@@ -74,6 +74,8 @@ public enum Island {
         let state = ThreadState.current
         state.lentTexts.append(writer.lentTexts)
         defer { state.lentTexts.removeLast() }
+        state.lentErrors.append(writer.lentErrors)
+        defer { state.lentErrors.removeLast() }
         try hand(entries, writer)
         calling(export)
         try ended(entries, try outcome(entries))
@@ -91,6 +93,8 @@ public enum Island {
         let state = ThreadState.current
         state.lentTexts.append(writer.lentTexts)
         defer { state.lentTexts.removeLast() }
+        state.lentErrors.append(writer.lentErrors)
+        defer { state.lentErrors.removeLast() }
         try hand(entries, writer)
         calling(export)
         defer { IslandCells.settle() }

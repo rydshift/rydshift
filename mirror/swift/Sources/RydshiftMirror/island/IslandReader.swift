@@ -13,11 +13,18 @@ public struct IslandReader {
     /// The text the calls the thread is in lent, which text the island gives back from its copy
     /// is found in (`IslandLentText.swift`).
     let lentTexts: IslandLentTexts
+    /// The program's errors the calls the thread is in lent, by their handles: one the island let
+    /// go of as its call ended is still the program's, which a reference it gives back is to.
+    let lentErrors: [UInt64: DynError]
 
     init(bytes: [UInt8]) {
         self.bytes = bytes
-        let lending = ThreadState.current.lentTexts
+        let state = ThreadState.current
+        let lending = state.lentTexts
         lentTexts = lending.isEmpty ? IslandLentTexts() : lending.reduce(IslandLentTexts()) { $0.merged($1) }
+        lentErrors = state.lentErrors.reduce(into: [:]) { all, lent in
+            all.merge(lent) { kept, _ in kept }
+        }
     }
 
     /// Reads by `read` what the island holds still.

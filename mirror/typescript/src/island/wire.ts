@@ -1,5 +1,6 @@
 import { elementParts, type Lent, optionParts, type Parted, resultParts } from "./parts.ts";
 import type { Island } from "./island.ts";
+import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import { cell, type Ref } from "../lang/ref.ts";
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
@@ -67,6 +68,8 @@ export class Writer {
   placesText = false;
   /** The text the call lends, by the allocation each lies in. */
   lentTexts = new Map<bigint, Ref<string>[]>();
+  /** The program's errors the call lends, by their handles, which an answer may refer to. */
+  lentErrors = new Map<bigint, Dyn<ErrorVtable>>();
 }
 
 /** Reads what the island left of one place back into it. */
@@ -108,6 +111,7 @@ export function within(writer: Writer): Writer {
   part.inside = writer.inside;
   part.placesText = writer.placesText;
   part.lentTexts = writer.lentTexts;
+  part.lentErrors = writer.lentErrors;
   return part;
 }
 
@@ -128,6 +132,11 @@ export class Reader {
   cell: Island | undefined = undefined;
   /** The text the call this answers lent, by the allocation each lies in. */
   lentTexts: ReadonlyMap<bigint, readonly Ref<string>[]> = new Map();
+  /**
+   * The program's errors the call this answers lent, by their handles: one the island let go of
+   * as the call ended is still the program's, which a reference it gives back is to.
+   */
+  lentErrors: ReadonlyMap<bigint, Dyn<ErrorVtable>> = new Map();
 
   constructor(public bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

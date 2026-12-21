@@ -158,12 +158,12 @@ extension IslandCodecs {
                     guard let payload = error.value.payload else {
                         writer.number(UInt8(4))
                         try kinds.encode(kind, &writer)
-                        writer.number(IslandHostErrors.shared.lend(error.value))
+                        writer.lent(error.value)
                         return
                     }
                     writer.number(UInt8(8))
                     try kinds.encode(kind, &writer)
-                    writer.number(IslandHostErrors.shared.lend(error.value))
+                    writer.lent(error.value)
                     try IslandCodecs.text.encode(Str(bytes: Array(payload.identity.utf8)[...]), &writer)
                     var value = writer.part()
                     try payload.encode(&value)
@@ -195,7 +195,7 @@ extension IslandCodecs {
                 case 7:
                     let kind = try kinds.decode(&reader)
                     let handle = try reader.number(UInt64.self)
-                    return IoError.new(kind, Box(IslandHostErrors.shared.held(handle)))
+                    return IoError.new(kind, Box(reader.lentErrors[handle] ?? IslandHostErrors.shared.held(handle)))
                 case 8:
                     let kind = try kinds.decode(&reader)
                     let identity = Swift.String(decoding: try IslandCodecs.text.decode(&reader).bytes, as: UTF8.self)
@@ -218,7 +218,7 @@ extension IslandCodecs {
                     return
                 }
                 writer.number(UInt8(1))
-                writer.number(IslandHostErrors.shared.lend(value))
+                writer.lent(value)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> DynError in
                 try IslandCodecs.kept(entries, &reader, owned: false)

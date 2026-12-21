@@ -433,6 +433,7 @@ export function sendChanging(island: Island, name: string, writer: Writer, chang
 	}
 	const reader = settled(island);
 	reader.lentTexts = writer.lentTexts;
+	reader.lentErrors = writer.lentErrors;
 	changed(reader);
 	return reader;
 }
