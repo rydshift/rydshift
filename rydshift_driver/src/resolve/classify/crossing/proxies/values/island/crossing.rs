@@ -44,8 +44,8 @@ impl<'tcx> Writer<'_, 'tcx> {
         }
         if let Some((housed, function)) = self.housed(place, ty) {
             return Some(format!(
-                "match {wire}::island_values::{function}::<{}>({value}) {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}",
-                housed.island
+                "match {wire}::island_values::{function}::<{}, {}>({value}) {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}",
+                housed.table, housed.island
             ));
         }
         match ty.kind() {

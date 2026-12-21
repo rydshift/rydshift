@@ -15,7 +15,7 @@ use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::super::held::{Held as Shared, Parted};
 use super::super::{Decode, Encode, Input, Malformed, TooLong};
-use super::{Held, Registered, VALUES, free_lent, free_owned};
+use super::{Held, Registered, VALUES, found, free_lent, free_owned};
 
 /// A value of the island's, of whatever type, in an allocation the program made.
 pub trait Valued {
@@ -216,13 +216,26 @@ impl Shared for dyn Valued {
 
 macro_rules! as_own {
     ($($pointer:ident $housed:ident;)*) => {$(
-        /// The allocation `held` as one of `Value`, the type of the island value it holds.
-        pub fn $housed<Value>(held: $pointer<dyn Valued>) -> Result<$pointer<Value>, Malformed> {
-            if Valued::name(&*held) != type_name::<Value>() {
+        /// The allocation `held` as one of `Value`, the type of the island value it holds, which
+        /// the entry it is housed at names, of the table `Kind`.
+        pub fn $housed<Kind, Value: ?Sized>(
+            held: $pointer<dyn Valued>,
+        ) -> Result<$pointer<Value>, Malformed> {
+            let at: *const () = $pointer::as_ptr(&held).cast();
+            let entry = HOUSED
+                .with_borrow(|housed| housed.get(&address(at)).copied())
+                .ok_or(Malformed::IslandValue)?;
+            let registered = found::<Value>(entry, &[Held::Housed])?;
+            // SAFETY: the name says the entry is a `Registered<Kind, Value>`, which names the
+            // value where the allocation holds it (`placed`).
+            let value = unsafe { (*registered.cast::<Registered<Kind, Value>>()).value };
+            if value.cast::<()>().cast_const() != at {
                 return Err(Malformed::IslandValue);
             }
-            // SAFETY: the allocation was made of a box of a `Value` (`house`), as its name says.
-            Ok(unsafe { $pointer::from_raw($pointer::into_raw(held).cast::<Value>()) })
+            let _moved = $pointer::into_raw(held);
+            // SAFETY: `value` is where the allocation `held` was of holds the value, whose strong
+            // reference `held` was, given over here.
+            Ok(unsafe { $pointer::from_raw(value.cast_const()) })
         }
     )*};
 }
