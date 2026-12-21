@@ -77,7 +77,7 @@ extension RawPointers {
         _ callable: Owning<repeat each Argument, Output>, _: Identity.Type, _ trait: Swift.String
     ) -> Owning<repeat each Argument, Output> {
         let identity = Identity.id()
-        callable.vtable = FnPointer.address("vtable \(identity.low) \(identity.high) \(trait)", [])
+        callable.vtable = FnAddresses.address("vtable \(identity.low) \(identity.high) \(trait)", [])
         return callable
     }
 
