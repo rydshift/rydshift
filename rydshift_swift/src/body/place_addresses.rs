@@ -32,8 +32,9 @@ pub(crate) const UNPLACED: &str = "rydshift: a raw pointer, or a trait object, m
 pub(crate) struct PlaceAddresses {
     /// Each variable's storage: its name and its size in bytes.
     storage: BTreeMap<LocalId, (String, u64)>,
-    /// The storage of each temporary a borrow is made of, as the variables'.
-    temporaries: BTreeMap<BorrowSite, (String, u64)>,
+    /// The storage of each temporary a borrow is made of, as the variables', in the order the
+    /// body makes them.
+    temporaries: Vec<(BorrowSite, (String, u64))>,
     /// The reference locals a pointer or a trait object is made of what they refer to through.
     referring: BTreeSet<LocalId>,
     /// Each of those whose place is known, by the name of where it lies.
@@ -143,7 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
         self.place_addresses
             .storage
             .values()
-            .chain(self.place_addresses.temporaries.values())
+            .chain(self.place_addresses.temporaries.iter().map(|(_, named)| named))
             .map(|(name, size)| Statement::Let {
                 name: name.clone(),
                 ty: None,
@@ -185,7 +186,11 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if self.place_addresses.declared
             && !self.suspending
-            && let Some((name, _)) = self.place_addresses.temporaries.get(&BorrowSite::of(borrow))
+            && let Some((_, (name, _))) = self
+                .place_addresses
+                .temporaries
+                .iter()
+                .find(|(site, _)| *site == BorrowSite::of(borrow))
         {
             return Some(SwiftExpression::name(name));
         }

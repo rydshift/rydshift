@@ -216,12 +216,21 @@ fn borrowed_through(reference: &Expression) -> Option<LocalId> {
 
 /// The variables of a body that pointers or trait objects are made of places of, each with the
 /// size of its storage, the reference locals they are made through, and the borrows of
-/// temporaries they are made of, each lying in storage of its own as rustc gives it a slot.
+/// temporaries they are made of, each lying in storage of its own as rustc gives it a slot, in
+/// the order the body makes them.
 #[derive(Default)]
 pub struct AddressedPlaces {
     pub storage: BTreeMap<LocalId, u64>,
     pub referring: BTreeSet<LocalId>,
-    pub temporaries: BTreeMap<BorrowSite, u64>,
+    pub temporaries: Vec<(BorrowSite, u64)>,
+}
+
+/// Notes that the temporary the borrow at `site` is of takes `size` bytes.
+fn hold_temporary(temporaries: &mut Vec<(BorrowSite, u64)>, site: BorrowSite, size: u64) {
+    match temporaries.iter_mut().find(|(held, _)| *held == site) {
+        Some((_, held)) => *held = (*held).max(size),
+        None => temporaries.push((site, size)),
+    }
 }
 
 impl AddressedPlaces {
@@ -235,7 +244,7 @@ impl AddressedPlaces {
     ) -> Self {
         let mut storage: BTreeMap<LocalId, u64> = BTreeMap::new();
         let mut referring = BTreeSet::new();
-        let mut temporaries: BTreeMap<BorrowSite, u64> = BTreeMap::new();
+        let mut temporaries: Vec<(BorrowSite, u64)> = Vec::new();
         let mut initialized: Vec<(LocalId, Option<LocalId>, Option<LocalId>)> = Vec::new();
         visit_expression(&body.value, &mut |expression| match &expression.kind {
             ExpressionKind::Borrow { mutable, place }
@@ -245,10 +254,11 @@ impl AddressedPlaces {
                     addressed(&place.ty)
                 } =>
             {
-                let size = body.borrow_within(expression.span).map_or(0, |within| within.size);
+                let size = body
+                    .borrow_within(expression.span)
+                    .map_or(0, |within| within.size);
                 if temporary(place) {
-                    let held = temporaries.entry(BorrowSite::of(expression)).or_insert(0);
-                    *held = (*held).max(size);
+                    hold_temporary(&mut temporaries, BorrowSite::of(expression), size);
                 } else if let Some(local) = borrowed_variable(expression) {
                     let held = storage.entry(local).or_insert(0);
                     *held = (*held).max(size);
@@ -275,8 +285,7 @@ impl AddressedPlaces {
                 };
                 let operand = reborrowed(operand);
                 if let Some(borrow) = borrowed_temporary(operand) {
-                    let held = temporaries.entry(BorrowSite::of(borrow)).or_insert(0);
-                    *held = (*held).max(size);
+                    hold_temporary(&mut temporaries, BorrowSite::of(borrow), size);
                 } else if let Some(local) = borrowed_variable(operand) {
                     let held = storage.entry(local).or_insert(0);
                     *held = (*held).max(size);
