@@ -73,6 +73,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .map(|(position, argument)| {
+                self.refuse_unkept_argument(method, position, argument);
                 self.requirement_ref(method, Slot::Parameter(position), &argument.ty)
             })
             .collect();

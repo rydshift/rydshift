@@ -190,7 +190,11 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .map(|param| self.generic_parameter(&param.id))
-            .chain(associated.iter().map(|(_, _, _, parameter)| parameter.clone()))
+            .chain(
+                associated
+                    .iter()
+                    .map(|(_, _, _, parameter)| parameter.clone()),
+            )
             .collect();
         Some(self.js.type_alias(
             &name.binding,
@@ -220,15 +224,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 (GenericParamKind::Type, GenericArgument::Const(_))
                 | (GenericParamKind::Const(_), _) => None,
             });
-        let associated = self
-            .fixed_by_objects(trait_item)
-            .into_iter()
-            .map(|(declaring, declared)| {
-                object.fixed(&declaring, &declared).map_or_else(
-                    || self.js.ty_unknown(),
-                    |value| self.compile_type(value),
-                )
-            });
+        let associated =
+            self.fixed_by_objects(trait_item)
+                .into_iter()
+                .map(|(declaring, declared)| {
+                    object
+                        .fixed(&declaring, &declared)
+                        .map_or_else(|| self.js.ty_unknown(), |value| self.compile_type(value))
+                });
         self.js.ty_ref(
             &self.type_name(symbol, span),
             types.chain(associated).collect(),

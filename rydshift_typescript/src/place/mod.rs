@@ -199,7 +199,10 @@ impl PatternPlace {
         } else if let Type::Reference { pointee, .. } = &expression.ty
             && codegen.addressed_reference(&expression.ty)
         {
-            (codegen.compile_expr(expression), codegen.compile_type(pointee))
+            (
+                codegen.compile_expr(expression),
+                codegen.compile_type(pointee),
+            )
         } else {
             (
                 codegen.compile_expr(expression),
@@ -212,7 +215,11 @@ impl PatternPlace {
 
     /// What a pattern is matched against where `value`, `scrutinee` compiled as it is stored, was
     /// spilled to `name`.
-    pub(crate) fn spilled(codegen: &TsCodegen<'_, '_>, scrutinee: &Expression, name: String) -> Self {
+    pub(crate) fn spilled(
+        codegen: &TsCodegen<'_, '_>,
+        scrutinee: &Expression,
+        name: String,
+    ) -> Self {
         if codegen.addressed_reference(&scrutinee.ty) && !codegen.holds_addressed(scrutinee) {
             Self::Valued(Box::new(Self::Local(name)))
         } else {

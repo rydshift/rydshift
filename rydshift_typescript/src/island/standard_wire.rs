@@ -62,28 +62,31 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.island_member(IslandMember::LinkedRefCell),
                 [self.island_instance(), held(0)],
             ),
-            (Carried::Message(once @ (Message::OnceCell | Message::OnceLock)), Crossing::Island) => {
+            (
+                Carried::Message(once @ (Message::OnceCell | Message::OnceLock)),
+                Crossing::Island,
+            ) => self.js.call(
+                self.island_member(IslandMember::LinkedOnce),
+                [
+                    self.island_instance(),
+                    held(0),
+                    self.js.string(if matches!(once, Message::OnceCell) {
+                        "cell"
+                    } else {
+                        "lock"
+                    }),
+                ],
+            ),
+            (Carried::Value(lock @ (Value::Mutex | Value::RwLock)), Crossing::Island) => {
                 self.js.call(
-                    self.island_member(IslandMember::LinkedOnce),
-                    [
-                        self.island_instance(),
-                        held(0),
-                        self.js.string(if matches!(once, Message::OnceCell) {
-                            "cell"
-                        } else {
-                            "lock"
-                        }),
-                    ],
+                    self.island_member(if matches!(lock, Value::Mutex) {
+                        IslandMember::LinkedMutex
+                    } else {
+                        IslandMember::LinkedRwLock
+                    }),
+                    [self.island_instance(), held(0)],
                 )
             }
-            (Carried::Value(lock @ (Value::Mutex | Value::RwLock)), Crossing::Island) => self.js.call(
-                self.island_member(if matches!(lock, Value::Mutex) {
-                    IslandMember::LinkedMutex
-                } else {
-                    IslandMember::LinkedRwLock
-                }),
-                [self.island_instance(), held(0)],
-            ),
             (Carried::Value(Value::Atomic), Crossing::Island) => match arguments.first() {
                 Some(held) => self.js.call(
                     self.island_member(IslandMember::LinkedAtomic),

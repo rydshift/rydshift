@@ -35,10 +35,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             layout
                         }
                     });
-                js.array([
-                    js.string(&frame_key(framing.member)),
-                    js.array(layouts),
-                ])
+                js.array([js.string(&frame_key(framing.member)), js.array(layouts)])
             })
             .collect();
         if entries.is_empty() {

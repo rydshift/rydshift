@@ -103,22 +103,27 @@ impl<'a> TsCodegen<'_, 'a> {
         let index = self.names.borrow_mut().fresh("index");
         let fields = |fields: Vec<(String, JsExpression<'a>)>| {
             self.js.array(fields.into_iter().map(|(key, codec)| {
-                self.js.array([
-                    self.js.string(&key),
-                    self.js.arrow_expr(Vec::new(), codec),
-                ])
+                self.js
+                    .array([self.js.string(&key), self.js.arrow_expr(Vec::new(), codec)])
             }))
         };
         let (member, listed) = match variants.as_slice() {
             [(None, _)] => (
                 IslandMember::FieldPart,
-                fields(variants.into_iter().flat_map(|(_, fields)| fields).collect()),
+                fields(
+                    variants
+                        .into_iter()
+                        .flat_map(|(_, fields)| fields)
+                        .collect(),
+                ),
             ),
             _ => (
                 IslandMember::VariantPart,
-                self.js.object(variants.into_iter().map(|(name, listed)| {
-                    (name.unwrap_or_default(), fields(listed))
-                })),
+                self.js.object(
+                    variants
+                        .into_iter()
+                        .map(|(name, listed)| (name.unwrap_or_default(), fields(listed))),
+                ),
             ),
         };
         Some(self.js.arrow_expr(

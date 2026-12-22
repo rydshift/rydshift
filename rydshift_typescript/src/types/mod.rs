@@ -295,9 +295,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if self.addressed_pointee(pointee) => {
-                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(pointee)])
-            }
+            } if self.addressed_pointee(pointee) => self.addressed_type(pointee),
             // A shared reference, or a mutable reference to an object, is represented by its value.
             Type::Reference { pointee, .. } => self.compile_type(pointee),
             // A raw pointer is the reference it was made of, or null.

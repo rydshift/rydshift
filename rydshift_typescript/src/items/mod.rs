@@ -159,9 +159,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 Type::Projection {
                     trait_ref,
                     associated: AssociatedTypeId::Std(StdAssociatedType::Output),
-                } if trait_ref.self_ty == *ty => {
-                    Some(&equality.value)
-                }
+                } if trait_ref.self_ty == *ty => Some(&equality.value),
                 Type::Unit
                 | Type::Never
                 | Type::Bool
@@ -322,6 +320,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .map(|param| &param.ty)
                 .chain(std::iter::once(&function.output)),
         );
+        self.refuse_unkept_receiver(function, parameters.first().map(|param| &param.ty));
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .enumerate()

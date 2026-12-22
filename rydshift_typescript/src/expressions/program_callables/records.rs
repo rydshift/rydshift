@@ -7,8 +7,8 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamId, GenericParamKind};
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 

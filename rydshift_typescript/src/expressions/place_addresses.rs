@@ -9,19 +9,19 @@ use std::collections::{BTreeMap, HashSet};
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::Body;
 use rydshift_ir::call::{CallItem, TraitId};
-use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
     AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, place_root, pointer_local,
     referring_local, scoped_value, temporary,
 };
-use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::access::without_copy;
+use super::within::Within;
 use crate::names::value_case;
 
 pub(crate) const UNPLACED: &str = "rydshift: a raw pointer, or a trait object, made of a place TypeScript holds by value and cannot name, in a crate that reads the address of a pointer to what it points at";
@@ -77,15 +77,28 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let (sizes, temporaries): (Vec<(LocalId, u64)>, Vec<(BorrowSite, u64)>) = {
             let addresses = self.place_addresses.borrow();
             (
-                addresses.places.storage.iter().map(|(local, size)| (*local, *size)).collect(),
-                addresses.places.temporaries.iter().map(|(site, size)| (*site, *size)).collect(),
+                addresses
+                    .places
+                    .storage
+                    .iter()
+                    .map(|(local, size)| (*local, *size))
+                    .collect(),
+                addresses
+                    .places
+                    .temporaries
+                    .iter()
+                    .map(|(site, size)| (*site, *size))
+                    .collect(),
             )
         };
         let mut statements = Vec::new();
         // A temporary lies in a slot of its own wherever the borrow is made, as rustc gives it.
         for (site, size) in temporaries {
             let name = self.temp("temporaryAddress");
-            statements.push(self.js.let_decl(&name, None, Some(self.reserved(size)), true));
+            statements.push(
+                self.js
+                    .let_decl(&name, None, Some(self.reserved(size)), true),
+            );
             self.place_addresses
                 .borrow_mut()
                 .temporaries
@@ -104,7 +117,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             let wanted =
                 declared.map_or_else(|| "place".to_owned(), |declared| value_case(&declared.name));
             let name = self.temp(&format!("{wanted}Address"));
-            statements.push(self.js.let_decl(&name, None, Some(self.reserved(size)), true));
+            statements.push(
+                self.js
+                    .let_decl(&name, None, Some(self.reserved(size)), true),
+            );
             self.place_addresses
                 .borrow_mut()
                 .storage
@@ -128,7 +144,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         &self,
         borrow: &Expression,
         place: &Expression,
-        within: Option<PlaceWithin>,
+        within: Option<Within>,
     ) -> Option<JsExpression<'a>> {
         if !temporary(place) {
             return self.place_address(place, within);
@@ -144,7 +160,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .cloned();
         Some(match reserved {
             Some(name) => self.js.ident(&name),
-            None => self.reserved(within.map_or(0, |within| within.size)),
+            None => self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "storage"),
+                [within
+                    .and_then(|within| self.within_size(within))
+                    .unwrap_or_else(|| self.js.bigint("0"))],
+            ),
         })
     }
 
@@ -152,7 +173,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(crate) fn place_address(
         &self,
         place: &Expression,
-        within: Option<PlaceWithin>,
+        within: Option<Within>,
     ) -> Option<JsExpression<'a>> {
         let (root, part) = place_root(place)?;
         let lying = match self.root_address(&root) {
@@ -162,10 +183,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if !part {
             return Some(lying);
         }
-        let within = within?;
+        let offset = self.within_offset(within?)?;
         Some(self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "at"),
-            [lying, self.js.bigint(&within.offset.to_string())],
+            [lying, offset],
         ))
     }
 
@@ -174,8 +195,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let reference = without_copy(reference);
         match &reference.kind {
             ExpressionKind::Borrow { place, .. } => {
-                let within = self.body.get().and_then(|body| body.borrow_within(reference.span));
-                self.borrowed_address(reference, place, within)
+                self.borrowed_address(reference, place, self.place_within(reference.span))
             }
             _ => self.root_address(&PlaceRoot::Referred(reference)),
         }
@@ -187,20 +207,23 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     fn object_referent(
         &self,
         root: &PlaceRoot<'_>,
-        within: Option<PlaceWithin>,
+        within: Option<Within>,
     ) -> Option<JsExpression<'a>> {
         let PlaceRoot::Referred(inner) = root else {
             return None;
         };
         // A box's or a pin's `deref` is the value it holds, which lies where the box does.
         if let ExpressionKind::Call { call, arguments } = &without_copy(inner).kind
-            && matches!(call.item, CallItem::TraitMethod { trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut), .. })
+            && matches!(
+                call.item,
+                CallItem::TraitMethod {
+                    trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut),
+                    ..
+                }
+            )
             && let [argument] = arguments.as_slice()
             && let ExpressionKind::Borrow { place, .. } = &without_copy(argument).kind
-            && matches!(
-                place.ty,
-                Type::Std(StdType::Box | StdType::Pin, _)
-            )
+            && matches!(place.ty, Type::Std(StdType::Box | StdType::Pin, _))
         {
             return self.object_referent(&PlaceRoot::Referred(place), within);
         }
@@ -233,7 +256,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "objectPlace"),
             [
                 self.js.ident(&self.local_name(*local)?),
-                self.js.bigint(&within?.size.to_string()),
+                self.within_size(within?)?,
             ],
         ))
     }
@@ -396,7 +419,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         &self,
         made: JsExpression<'a>,
         operand: &Expression,
-        within: Option<PlaceWithin>,
+        within: Option<Within>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let Type::Reference { pointee, .. } = &operand.ty else {
@@ -443,7 +466,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if !matches!(place.ty, Type::Adt(..)) || self.held_by_value(&place.ty) {
             return value;
         }
-        let Some(within) = self.body.get().and_then(|body| body.borrow_within(borrow.span)) else {
+        let Some(within) = self.place_within(borrow.span) else {
             return value;
         };
         let lying = self.place_address(place, Some(within));

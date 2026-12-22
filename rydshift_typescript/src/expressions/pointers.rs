@@ -9,11 +9,13 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
-use super::pointer_records::callable_object;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::types::is_bigint;
 use super::access::without_copy;
+use super::addressed::generic_pointee;
+use super::pointer_records::callable_object;
+use rydshift_ir::places::Keeping;
 
 /// What a pointer reads an address of: the object it is, a trait object's data, or the callable a
 /// trait object of a function trait is, beside the vtable it was made with.
@@ -172,7 +174,18 @@ impl<'a> TsCodegen<'_, 'a> {
         within: Option<PlaceWithin>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        // A reference generic code keeps is the pointer: the `Ref` of its place, or the object.
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = &operand.ty
+            && generic_pointee(pointee)
+            && self.holds_addressed(without_copy(operand))
+        {
+            return self.compile_addressed(operand, Keeping::Elsewhere);
+        }
         let made = self.unplaced_pointer(operand, span);
+        let within = self.laid_or_handed(within, without_copy(operand).span);
         self.placed_pointer(made, operand, within, span)
     }
 

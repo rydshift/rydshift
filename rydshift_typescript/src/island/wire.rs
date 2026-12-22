@@ -172,7 +172,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 JsExpression::new_ts_as_expression(
                     SPAN,
                     placed,
-                    self.runtime_type_with_arguments(RuntimeType::Wire, vec![self.compile_type(ty)]),
+                    self.runtime_type_with_arguments(
+                        RuntimeType::Wire,
+                        vec![self.compile_type(ty)],
+                    ),
                     &self.js,
                 )
             }
@@ -372,10 +375,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .enumerate()
                     .map(|(index, field)| {
-                        (
-                            index.to_string(),
-                            self.crossing_wire(field, crossing, span),
-                        )
+                        (index.to_string(), self.crossing_wire(field, crossing, span))
                     })
                     .collect(),
             )]

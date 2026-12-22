@@ -30,7 +30,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let formatted = match pointer {
             Type::Reference { pointee, .. }
                 if self.addressed_reference(pointer)
-                    && matches!(member, TraitRecordMember::Debug | TraitRecordMember::Pointer) =>
+                    && matches!(
+                        member,
+                        TraitRecordMember::Debug | TraitRecordMember::Pointer
+                    ) =>
             {
                 self.addressed_type(pointee)
             }

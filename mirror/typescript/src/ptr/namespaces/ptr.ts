@@ -52,6 +52,7 @@ export {
 	ThinPointer,
 	valuePart,
 } from "../ptr.ts";
+export { genericPlace, handedElement, handedField, handedSize } from "../handed.ts";
 export {
 	elementsObject,
 	elementsPointer,

@@ -163,7 +163,9 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             // The elements of the slice it has left.
             StdIterator::ChunkBy | StdIterator::ChunkByMut => (IterDebugRecord::ChunkBy, FIRST),
             StdIterator::Extracting(Extractor::Vec) => (IterDebugRecord::ExtractIf, FIRST),
-            StdIterator::Extracting(Extractor::LinkedList) => (IterDebugRecord::ListExtractIf, FIRST),
+            StdIterator::Extracting(Extractor::LinkedList) => {
+                (IterDebugRecord::ListExtractIf, FIRST)
+            }
             StdIterator::Extracting(Extractor::HashMap | Extractor::HashSet) => {
                 (IterDebugRecord::HashExtractIf, NONE)
             }
@@ -171,7 +173,9 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             StdIterator::Extracting(Extractor::BTreeMap) => {
                 (IterDebugRecord::BTreeMapExtractIf, Parts::At(&[0, 1]))
             }
-            StdIterator::Extracting(Extractor::BTreeSet) => (IterDebugRecord::BTreeSetExtractIf, FIRST),
+            StdIterator::Extracting(Extractor::BTreeSet) => {
+                (IterDebugRecord::BTreeSetExtractIf, FIRST)
+            }
             StdIterator::OnceWith => (IterDebugRecord::OnceWith, NONE),
             StdIterator::RepeatWith => (IterDebugRecord::RepeatWith, NONE),
             // The elements of what is left over, beside the layout the slice's address needs.

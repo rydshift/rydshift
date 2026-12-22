@@ -11,9 +11,9 @@ use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::drops::DropFlagState;
-use rydshift_ir::places::Keeping;
 use super::expressions::properties::is_inert;
 use super::names::value_case;
+use rydshift_ir::places::Keeping;
 
 /// Where the value of an expression goes.
 #[derive(Clone)]

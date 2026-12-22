@@ -117,11 +117,11 @@ export function placed<T>(pointer: Ref<T>, place: PlaceAddress): Ref<T> {
 
 /**
  * The pointer `pointer` of generic code, at `place`: an object lies in itself, and a value held by
- * value, which a shared reference is a copy of, lies where its place does.
+ * value, which a shared reference is a copy of, lies where its place does, where that is known.
  */
-export function placedGeneric<T>(pointer: T | Ref<T>, place: PlaceAddress): T | Ref<T> {
-	if (isRef(pointer)) return new PlacedRef(pointer, place);
-	if (typeof pointer === "object" || typeof pointer === "function") return pointer;
+export function placedGeneric<T>(pointer: T | Ref<T>, place: PlaceAddress | undefined): T | Ref<T> {
+	if (isRef(pointer)) return place === undefined ? pointer : new PlacedRef(pointer, place);
+	if (place === undefined || typeof pointer === "object" || typeof pointer === "function") return pointer;
 	return new PlacedRef(fixed(pointer), place);
 }
 
@@ -173,7 +173,7 @@ export function adapted(
 }
 
 /** The trait object `object`, made of a place that lies at `place`. */
-export function dynPlaced<D extends Dyn<unknown>>(object: D, place: PlaceAddress): D {
+export function dynPlaced<D extends Dyn<unknown>>(object: D, place: PlaceAddress | undefined): D {
 	object.place = place;
 	return object;
 }

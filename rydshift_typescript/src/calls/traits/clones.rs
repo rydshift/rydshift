@@ -55,7 +55,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // A `ManuallyDrop` derives `Clone`: its `clone_from` is the provided one.
             (RuntimeValue::Mem, "CloneProvided")
         };
-        Some(self.js.call(self.runtime_member(namespace, function), operands))
+        Some(
+            self.js
+                .call(self.runtime_member(namespace, function), operands),
+        )
     }
 }
 

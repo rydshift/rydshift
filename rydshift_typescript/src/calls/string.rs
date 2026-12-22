@@ -134,8 +134,8 @@ impl<'a> TsCodegen<'_, 'a> {
             function,
             StringFunction::Get | StringFunction::GetMut | StringFunction::Index
         ) && arguments
-                .get(1)
-                .is_some_and(|index| generic_index(&index.ty))
+            .get(1)
+            .is_some_and(|index| generic_index(&index.ty))
             && let Some(indexing) = slice_index_proof(impls)
         {
             let mut operands: Vec<JsExpression<'a>> = values

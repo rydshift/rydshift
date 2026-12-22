@@ -68,13 +68,15 @@ impl TsCodegen<'_, '_> {
                 {
                     let held = actual.peel_references();
                     return self.callable_borrow(actual)
-                        || matches!(held, Type::Adt(..) | Type::Std(StdType::AssertUnwindSafe, _))
-                            && call.callable_proofs().any(|proof| {
-                                matches!(
-                                    proof.trait_ref.trait_id,
-                                    TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-                                ) && proof.trait_ref.self_ty.peel_references() == held
-                            });
+                        || matches!(
+                            held,
+                            Type::Adt(..) | Type::Std(StdType::AssertUnwindSafe, _)
+                        ) && call.callable_proofs().any(|proof| {
+                            matches!(
+                                proof.trait_ref.trait_id,
+                                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+                            ) && proof.trait_ref.self_ty.peel_references() == held
+                        });
                 }
             }
             Turning::References(origin) => {

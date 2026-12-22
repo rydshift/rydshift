@@ -227,10 +227,9 @@ impl<'a> TsCodegen<'_, 'a> {
             bound.trait_ref.trait_id,
             TraitId::Std(StdTrait::Clone | StdTrait::Copy)
         ) && matches!(
-                bound.trait_ref.self_ty,
-                Type::Reference { mutable: false, .. }
-            )
-        {
+            bound.trait_ref.self_ty,
+            Type::Reference { mutable: false, .. }
+        ) {
             return Some(self.js.call_typed(
                 self.runtime_member(
                     RuntimeValue::RefRecord,

@@ -5,7 +5,7 @@
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
 use rydshift_ir::island::classification::proxies::{
-    Answered, Handed, Place, ReferenceIn, Receiver,
+    Answered, Handed, Place, Receiver, ReferenceIn,
 };
 use rydshift_ir::island::home::ProxiedMethod;
 use rydshift_ir::symbol::SpanId;
@@ -254,7 +254,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 let referenced = |answer: JsExpression<'a>| {
                     self.js.call(
                         self.island_member(member),
-                        [self.js.ident(holder), self.js.ident(&output), answer, receiver],
+                        [
+                            self.js.ident(holder),
+                            self.js.ident(&output),
+                            answer,
+                            receiver,
+                        ],
                     )
                 };
                 match within {

@@ -70,12 +70,14 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         self.js.call(
             self.runtime_member(RuntimeValue::Iter, method.as_str()),
-            std::iter::once(record).chain((!matches!(pointee, Type::Reference { .. })).then(|| {
-                self.js.instantiated(
-                    self.runtime(RuntimeValue::Lent),
-                    vec![self.compile_type(pointee)],
-                )
-            })),
+            std::iter::once(record).chain((!matches!(pointee, Type::Reference { .. })).then(
+                || {
+                    self.js.instantiated(
+                        self.runtime(RuntimeValue::Lent),
+                        vec![self.compile_type(pointee)],
+                    )
+                },
+            )),
         )
     }
 

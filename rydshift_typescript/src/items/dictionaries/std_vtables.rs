@@ -10,7 +10,9 @@ use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Ty, Type, Tys};
+use rydshift_ir::types::{
+    AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Ty, Type, Tys,
+};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -204,9 +206,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitMethod::Descriptor(descriptor),
                 None,
                 Given::Value(match descriptor {
-                    DescriptorTrait::AsFd => {
-                        Type::Std(StdType::Process(ProcessType::BorrowedFd), Tys::new(Vec::new()))
-                    }
+                    DescriptorTrait::AsFd => Type::Std(
+                        StdType::Process(ProcessType::BorrowedFd),
+                        Tys::new(Vec::new()),
+                    ),
                     DescriptorTrait::AsRawFd
                     | DescriptorTrait::FromRawFd
                     | DescriptorTrait::IntoRawFd => Type::Int(IntType::I32),

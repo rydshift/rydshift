@@ -17,8 +17,8 @@ use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::names::value_case;
 use super::super::runtime::trait_records::TraitMethod;
-use super::program_callables::{Called, Turning};
 use super::addressed::signatures::Slot;
+use super::program_callables::{Called, Turning};
 use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
 use crate::calls::std_traits::StdTraitCall;
@@ -43,7 +43,8 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         self.caller_consumed.set(false);
         self.hands_standard_callables(call, arguments);
-        if !self.places_its_borrows(&call.item) && !self.places_text(&call.item, arguments, output) {
+        if !self.places_its_borrows(&call.item) && !self.places_text(&call.item, arguments, output)
+        {
             self.unplaced_given(output, arguments, span);
         }
         self.unplaced_handed(call, arguments, span);

@@ -160,7 +160,11 @@ impl<'a> Js<'a> {
 
     /// `expression<types>`: a generic function at the type arguments `types`, which a caller
     /// that hands it on cannot infer.
-    pub fn instantiated(&self, expression: Expression<'a>, types: Vec<TSType<'a>>) -> Expression<'a> {
+    pub fn instantiated(
+        &self,
+        expression: Expression<'a>,
+        types: Vec<TSType<'a>>,
+    ) -> Expression<'a> {
         Expression::new_ts_instantiation_expression(
             SPAN,
             expression,

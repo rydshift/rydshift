@@ -219,9 +219,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let call = self.js.call(
             called,
             [
-                self.std_location(StdPanicSite::Library(
-                    LibrarySite::AssertUnwindSafeCallOnce,
-                )),
+                self.std_location(StdPanicSite::Library(LibrarySite::AssertUnwindSafeCallOnce)),
                 self.std_location(StdPanicSite::Library(LibrarySite::FnOnceCallOnce)),
             ],
         );

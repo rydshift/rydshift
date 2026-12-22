@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 
+use crate::expressions::addressed::signatures::Slot;
 use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::StdTrait;
@@ -11,7 +12,6 @@ use rydshift_ir::std_item::hasher::BuildHasherMethod;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 use rydshift_ir::types::tried::standard_projections;
-use crate::expressions::addressed::signatures::Slot;
 
 use crate::TsCodegen;
 use crate::calls::records::held::Counting;
@@ -209,7 +209,10 @@ impl<'a> TsCodegen<'_, 'a> {
                             ])
                         } else if made.is_some() {
                             self.taken_type(ty)
-                        } else if let Type::Reference { mutable: false, pointee } = ty.as_ref()
+                        } else if let Type::Reference {
+                            mutable: false,
+                            pointee,
+                        } = ty.as_ref()
                             && self.addressed_pointee(pointee)
                             && !self.signature_ref(function, Slot::Parameter(index), ty)
                         {

@@ -6,12 +6,12 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::records::RefRecordMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::types::is_bigint;
-use super::super::TsCodegen;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The default value of `ty`. One the language gives is written out; any other is the

@@ -60,10 +60,10 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             "sliceLayoutAddressNumber"
         };
-        Some(
-            self.js
-                .call(self.runtime_member(RuntimeValue::Ptr, member), [value, layout]),
-        )
+        Some(self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, member),
+            [value, layout],
+        ))
     }
 
     /// A standard function on raw pointers, `function`, of `arguments` written as `values`, whose
@@ -118,7 +118,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 let layout = elements.next().unwrap_or_else(|| js.undefined());
                 let pointer = js.call(
                     self.runtime_member(RuntimeValue::Ptr, member),
-                    [slice, layout].into_iter().chain(self.array_lying(receiver)),
+                    [slice, layout]
+                        .into_iter()
+                        .chain(self.array_lying(receiver)),
                 );
                 // Where there is no first object, the pointer is an object of no type at where it
                 // would lie, which Rust reads nothing through but its address.
@@ -197,8 +199,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         Some(Type::Reference {
                             mutable: false,
                             pointee,
-                        // A reference the crate reads the address of is the `Ref` the pointer is.
-                        }) if self.reference_is_boxed(pointee) && !self.addressed_pointee(pointee) => {
+                            // A reference the crate reads the address of is the `Ref` the pointer is.
+                        }) if self.reference_is_boxed(pointee)
+                            && !self.addressed_pointee(pointee) =>
+                        {
                             if matches!(
                                 pointee.as_ref(),
                                 Type::Parameter(_) | Type::Projection { .. }
@@ -237,7 +241,8 @@ impl<'a> TsCodegen<'_, 'a> {
             },
             MemFunction::PointerAddress => match (values.next(), pointee(first)) {
                 (Some(pointer), Some(Type::Slice(_))) => {
-                    let Some(address) = self.slice_pointer_address(pointer, first, &mut elements, span)
+                    let Some(address) =
+                        self.slice_pointer_address(pointer, first, &mut elements, span)
                     else {
                         return js.undefined();
                     };

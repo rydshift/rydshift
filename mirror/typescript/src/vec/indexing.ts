@@ -269,6 +269,12 @@ export function splitAt<T>(
   return [array.slice(0, middle), array.slice(middle)];
 }
 
+/** `split_at` of a slice whose elements' addresses the program reads: views of the slice. */
+export function splitAtPlaced<T>(values: Slice<T>, middle: number, at?: Location): [Slice<T>, Slice<T>] {
+  if (middle > length(values)) panic(`mid > len`, LITERAL, "report", at);
+  return [sliceMut(values, 0, middle), sliceMut(values, middle, length(values))];
+}
+
 export function splitAtMut<T>(
   values: T[] | SliceMut<T>,
   middle: number,

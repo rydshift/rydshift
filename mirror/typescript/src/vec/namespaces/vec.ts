@@ -62,6 +62,7 @@ export {
 	intoIter,
 	splitAt,
 	splitAtMut,
+	splitAtPlaced,
 	splitFirst,
 	fromRef,
 	splitLast,
@@ -96,11 +97,13 @@ export {
 	chunksRemainder,
 	chunksExactMut,
 	chunksMut,
+	chunksPlaced,
 	rchunks,
 	rchunksExact,
 	rchunksExactMut,
 	rchunksMut,
 	windows,
+	windowsPlaced,
 } from "../windows.ts";
 export {
 	sort,

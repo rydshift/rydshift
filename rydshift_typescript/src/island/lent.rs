@@ -9,10 +9,10 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::island_codecs::CodecMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::library::library_member;
 use super::super::runtime::vec::VecMethod;
-use super::super::runtime::island_codecs::CodecMethod;
 use super::proxied::{CallProxies, SLOT_MOVING};
 
 impl<'a> TsCodegen<'_, 'a> {

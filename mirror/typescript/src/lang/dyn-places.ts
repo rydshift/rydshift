@@ -1,5 +1,5 @@
 import type { Dyn } from "./dyn.ts";
-import { fieldRef, isRef, type Ref } from "./ref.ts";
+import { fieldRef, isRef, PlacedRef, type Ref } from "./ref.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 
 /**
@@ -26,6 +26,18 @@ function marked(vtable: unknown): boolean {
  */
 export function place<Data>(object: Placed<Data>): Data | Ref<Data> {
   return marked(object.vtable) ? fieldRef(object, "data") : object.data;
+}
+
+/**
+ * What a method that keeps the place of its receiver `&self` is handed of `object`: its data where
+ * that is an object, which lies in itself, and otherwise a `Ref` of it where the object was made of
+ * a place, which has that place's address, or of no place.
+ */
+export function kept<Data>(object: Placed<Data>): Data | Ref<Data> {
+  const data = object.data;
+  if ((typeof data === "object" && data !== null) || typeof data === "function") return data;
+  const read: Ref<Data> = fieldRef(object, "data");
+  return object.place === undefined ? read : new PlacedRef(read, object.place);
 }
 
 /**

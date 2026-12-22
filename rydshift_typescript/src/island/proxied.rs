@@ -137,8 +137,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .zip(&params)
             .map(|(param, bound)| (&param.ty, bound.name.as_str()))
             .collect();
-        let body =
-            self.proxied_call((export, proxied), &function.output, &arguments, span);
+        let body = self.proxied_call((export, proxied), &function.output, &arguments, span);
         JsFunction {
             type_params: self.generic_type_params(function, parent, unresolved.len()),
             params,

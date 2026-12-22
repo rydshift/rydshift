@@ -330,6 +330,8 @@ pub enum DynMade {
     Viewed,
     /// What a method that takes an object's value by `&mut` is handed.
     Place,
+    /// What a method that keeps the place of its receiver `&self` is handed.
+    Kept,
 }
 
 impl DynMade {
@@ -341,6 +343,7 @@ impl DynMade {
             Self::Field => "field",
             Self::Viewed => "viewed",
             Self::Place => "place",
+            Self::Kept => "kept",
         }
     }
 }

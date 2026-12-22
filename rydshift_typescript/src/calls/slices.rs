@@ -47,15 +47,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let element = arguments
             .first()
             .and_then(|receiver| element_of(&receiver.ty));
-        // What splits, windows or chunks a shared slice gives copies of its elements, which lie
-        // elsewhere than the slice's, so a crate that reads their addresses is refused them.
-        if matches!(
-            function,
-            SliceFunction::SplitAt | SliceFunction::Windows | SliceFunction::Chunks
-        ) && let Some(element) = &element
-        {
-            self.unplaced(&Type::Slice(Ty::new((*element).clone())), span);
-        }
+        // What splits, windows or chunks a shared slice gives views of it where the crate reads
+        // where its elements lie, and copies, which are cheaper to make, where it does not.
+        let views = element.is_some_and(|element| {
+            self.addressed
+                .own()
+                .holds(&Type::Slice(Ty::new(element.clone())))
+        });
         let borrowing = impls.iter().find(|proof| {
             proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::Borrow))
         });
@@ -168,7 +166,10 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // `fill` and `clone_from_slice` drop each element they write over; the slot stays
         // where the element has no glue, as the location `clone_from_slice` is handed follows it.
-        if matches!(function, SliceFunction::Fill | SliceFunction::CloneFromSlice) {
+        if matches!(
+            function,
+            SliceFunction::Fill | SliceFunction::CloneFromSlice
+        ) {
             values.push(
                 element
                     .and_then(|part| self.drop_function(part))
@@ -215,7 +216,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | SliceFunction::SplitFirstMut
                 | SliceFunction::SplitLastMut
                 | SliceFunction::IterMut
-        ) || matches!(function, SliceFunction::Get | SliceFunction::GetMut) && !by_range;
+        ) || matches!(function, SliceFunction::Get | SliceFunction::GetMut)
+            && !by_range;
         let mut placed = false;
         if gets_elements
             && let (Some(element), Some(receiver), Some(first)) =
@@ -234,6 +236,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let method = match function {
             SliceFunction::Len => VecMethod::Len,
             SliceFunction::SplitAtMut => VecMethod::SplitAtMut,
+            SliceFunction::SplitAt if views => VecMethod::SplitAtPlaced,
             SliceFunction::SplitAt => VecMethod::SplitAt,
             SliceFunction::IterMut if boxed => VecMethod::IterMut,
             SliceFunction::IterMut => VecMethod::IterMutObjects,
@@ -261,7 +264,9 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::Contains => VecMethod::Contains,
             SliceFunction::StartsWith => VecMethod::StartsWith,
             SliceFunction::EndsWith => VecMethod::EndsWith,
+            SliceFunction::Windows if views => VecMethod::WindowsPlaced,
             SliceFunction::Windows => VecMethod::Windows,
+            SliceFunction::Chunks if views => VecMethod::ChunksPlaced,
             SliceFunction::Chunks => VecMethod::Chunks,
             SliceFunction::Concat
                 if matches!(borrowed, Some(Type::Slice(_)))

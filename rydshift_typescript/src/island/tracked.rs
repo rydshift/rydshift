@@ -20,7 +20,9 @@ impl<'a> TsCodegen<'_, 'a> {
             return binding;
         }
         binding.params.push(self.caller_param());
-        let call = self.js.arrow(Vec::new(), None, std::mem::take(&mut binding.body));
+        let call = self
+            .js
+            .arrow(Vec::new(), None, std::mem::take(&mut binding.body));
         binding.body = vec![self.js.ret(Some(self.js.call(
             self.runtime_member(RuntimeValue::Island, IslandMember::Tracked.as_str()),
             [self.js.ident(&caller_parameter()), call],

@@ -12,7 +12,6 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
-use rydshift_ir::places::Keeping;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::std_field_member;
@@ -22,6 +21,7 @@ use super::super::program_callables::references::FieldPlace;
 use super::super::properties::is_total;
 use crate::expressions::construction::binary::OperatorDispatch;
 use dropping::replaced_in_place;
+use rydshift_ir::places::Keeping;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn mutable_borrow(

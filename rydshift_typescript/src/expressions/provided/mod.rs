@@ -227,7 +227,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     .is_some()
                 {
                     self.js.call(
-                        self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldGlue.as_str()),
+                        self.runtime_member(
+                            RuntimeValue::Closure,
+                            ClosureMethod::HeldGlue.as_str(),
+                        ),
                         [glue],
                     )
                 } else {

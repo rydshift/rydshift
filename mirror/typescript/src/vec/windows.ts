@@ -129,6 +129,30 @@ function backRuns<T>(values: Slice<T>, size: number, exact: boolean): SliceMut<T
   return runs;
 }
 
+/**
+ * The windows of `size` elements that are views of the slice's, for a program that reads where
+ * their elements lie: overlapping, or its chunks.
+ */
+function views<T>(values: Slice<T>, size: number, windowed: Copied): SliceMut<T>[] {
+  const total = length(values);
+  const starts = windowed === "Windows"
+    ? Array.from({ length: Math.max(total - size + 1, 0) }, (_, start) => start)
+    : chunkStarts(total, size, windowed === "ChunksExact");
+  return starts.map((start) => sliceMut(values, start, Math.min(start + size, total)));
+}
+
+/** `windows` of a slice whose elements' addresses the program reads, each a view of the slice. */
+export function windowsPlaced<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<Slice<T>> {
+  nonZero(size, "window", at);
+  return new SliceWindows<T, Slice<T>>(views(values, size, "Windows"), values, size, "Windows");
+}
+
+/** `chunks` of a slice whose elements' addresses the program reads, each a view of the slice. */
+export function chunksPlaced<T>(values: Slice<T>, size: number, at?: Location): ArrayIter<Slice<T>> {
+  nonZero(size, "chunk", at);
+  return new SliceWindows<T, Slice<T>>(views(values, size, "Chunks"), values, size, "Chunks");
+}
+
 /** The windows of `size` elements that are copies of the slice's: overlapping, or its chunks. */
 type Copied = "Windows" | "Chunks" | "ChunksExact";
 

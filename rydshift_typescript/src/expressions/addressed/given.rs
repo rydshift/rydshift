@@ -4,8 +4,8 @@
 //! made of no place the back end names; and the items a consumer reads as values.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::body::ElementLayout;
+use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -88,7 +88,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A reference only written or read through where it is given has no address anything reads.
         let through = match output {
-            Type::Reference { pointee, .. } if self.dereferenced_call(span) => Some(pointee.as_ref()),
+            Type::Reference { pointee, .. } if self.dereferenced_call(span) => {
+                Some(pointee.as_ref())
+            }
             _ => None,
         };
         for pointee in &given {
@@ -182,7 +184,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The `Ref` of `place`, an element of a vector or a slice read by its position, which a borrow
     /// at `span` makes, placed in the row of elements the driver lays out. None for any other.
-    pub(super) fn placed_element(&self, place: &Expression, span: SpanId) -> Option<JsExpression<'a>> {
+    pub(super) fn placed_element(
+        &self,
+        place: &Expression,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
         let [size, align] = self.element_row(place)?;
         let made = self.mutable_borrow(place, span);
         Some(self.js.call(

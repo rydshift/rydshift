@@ -312,7 +312,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                     return None;
                 };
-                Some(self.js.call(self.runtime_member(namespace, method), [record]))
+                Some(
+                    self.js
+                        .call(self.runtime_member(namespace, method), [record]),
+                )
             }
             Type::Std(StdType::Box, _) => records.into_iter().next(),
             // The value it holds, whose impls its derived ones are, but for `Debug`, as an

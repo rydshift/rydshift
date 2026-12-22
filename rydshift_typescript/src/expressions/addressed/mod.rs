@@ -70,11 +70,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return made;
         }
-        let within = self
-            .body
-            .get()
-            .and_then(|body| body.borrow_within(borrow.span));
-        match self.borrowed_address(borrow, place, within) {
+        match self.borrowed_address(borrow, place, self.place_within(borrow.span)) {
             Some(lying) => self.js.call(
                 self.runtime_member(RuntimeValue::Ptr, "placed"),
                 [made, lying],
@@ -258,10 +254,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         expression: &Expression,
         value: JsExpression<'a>,
     ) -> JsExpression<'a> {
-        if self.holds_addressed(expression) {
-            self.js.member(value, ReferenceField::Value.as_str())
-        } else {
-            value
+        if !self.holds_addressed(expression) {
+            return value;
+        }
+        // Generic code is handed the object itself where what it is instantiated at is one.
+        match &expression.ty {
+            Type::Reference { pointee, .. } if generic_pointee(pointee) => {
+                self.js.call(self.runtime(RuntimeValue::Deref), [value])
+            }
+            _ => self.js.member(value, ReferenceField::Value.as_str()),
         }
     }
 
@@ -297,11 +298,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             {
                 return self.compile_addressed(referent, keeping);
             }
-            let within = self
-                .body
-                .get()
-                .and_then(|body| body.borrow_within(inner.span));
-            let lying = self.borrowed_address(inner, place, within);
+            let lying = self.borrowed_address(inner, place, self.place_within(inner.span));
             if lying.is_none()
                 && let Some(placed) = self.placed_element(place, inner.span)
             {
@@ -330,12 +327,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 | ExpressionKind::Loop { .. }
         ) {
             let name = self.temp("addressed");
-            self.push(self.js.let_decl(
-                &name,
-                Some(self.addressed_type(&pointee)),
-                None,
-                false,
-            ));
+            self.push(
+                self.js
+                    .let_decl(&name, Some(self.addressed_type(&pointee)), None, false),
+            );
             self.expression_into(expression, &Dest::Addressed(name.clone(), keeping));
             return self.js.ident(&name);
         }
@@ -350,12 +345,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.unplaced_addressed(fixed, &pointee, keeping, expression.span)
     }
 
-    /// The type of an addressed reference to `pointee`: the `Ref` of its place.
+    /// The type of an addressed reference to `pointee`: the `Ref` of its place, or, of a type
+    /// parameter, the object itself where what it is instantiated at is one.
     pub(crate) fn addressed_type(&self, pointee: &Type) -> oxc_ast::ast::TSType<'a> {
-        self.runtime_type_with_arguments(
+        let placed = self.runtime_type_with_arguments(
             super::super::runtime::types::RuntimeType::Ref,
             vec![self.compile_type(pointee)],
-        )
+        );
+        if generic_pointee(pointee) {
+            return self.js.ty_union(vec![self.compile_type(pointee), placed]);
+        }
+        placed
     }
 
     /// `made`, a `Ref` of no address, kept where `keeping` says: a local that holds it is followed,
@@ -421,8 +421,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> Option<JsExpression<'a>> {
         let name = self.local_name(local)?;
         self.use_addressed(local, pointee, span);
+        // An object generic code is handed lies in itself, and has no place of its own.
+        let place = if generic_pointee(pointee) {
+            "genericPlace"
+        } else {
+            "placeOf"
+        };
         Some(self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "placeOf"),
+            self.runtime_member(RuntimeValue::Ptr, place),
             [self.js.ident(&name)],
         ))
     }
@@ -479,3 +485,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 }
 
+/// Whether `pointee` is a type parameter or a projection, which generic code is handed an object
+/// of where it is instantiated at one, and a `Ref` of its place otherwise.
+pub(crate) fn generic_pointee(pointee: &Type) -> bool {
+    matches!(pointee, Type::Parameter(_) | Type::Projection { .. })
+}

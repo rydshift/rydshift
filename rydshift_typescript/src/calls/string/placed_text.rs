@@ -134,12 +134,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     return false;
                 }
             }
-            CallItem::Std(_) | CallItem::Function(_) | CallItem::TraitMethod { .. } | CallItem::Host(_) => {
+            CallItem::Std(_)
+            | CallItem::Function(_)
+            | CallItem::TraitMethod { .. }
+            | CallItem::Host(_) => {
                 return false;
             }
         };
         let arguments: Vec<&Expression> = arguments.iter().collect();
-        self.placed_text_member(function, &arguments, output).is_some()
+        self.placed_text_member(function, &arguments, output)
+            .is_some()
     }
 
     /// Whether the receiver of the standard call of `item` is handed as the `Ref` of the text it

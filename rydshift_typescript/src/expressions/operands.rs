@@ -6,9 +6,9 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
-use rydshift_ir::places::Keeping;
 use super::super::runtime::RuntimeValue;
 use super::properties::{is_constant, is_total, is_total_statement};
+use rydshift_ir::places::Keeping;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The values of several operands, evaluated left to right. An operand that owns a value

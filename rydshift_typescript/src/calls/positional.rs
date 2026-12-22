@@ -51,7 +51,9 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Tuple(parts) => parts.iter().all(|part| self.trivially_clone(part)),
             Type::Array { element, .. } => self.trivially_clone(element),
-            Type::Std(StdType::Option, parts) => parts.iter().all(|part| self.trivially_clone(part)),
+            Type::Std(StdType::Option, parts) => {
+                parts.iter().all(|part| self.trivially_clone(part))
+            }
             Type::Adt(symbol, _, _) => self
                 .index
                 .implementation(TraitId::Std(StdTrait::TrivialClone), *symbol)

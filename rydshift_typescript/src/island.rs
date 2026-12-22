@@ -180,14 +180,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match export.convention {
             Convention::Direct => self.direct_call(&export.name, output, arguments, span, body),
             Convention::Bytes => {
-                self.bytes_call(
-                    export,
-                    output,
-                    arguments,
-                    span,
-                    body,
-                    None,
-                );
+                self.bytes_call(export, output, arguments, span, body, None);
             }
         }
     }
@@ -254,12 +247,10 @@ impl<'a> TsCodegen<'_, 'a> {
             LentText::Placed if self.addressed_pointee(&Type::Str) => IslandMember::BeginPlacing,
             LentText::Placed | LentText::Copied => IslandMember::Begin,
         };
-        body.push(self.js.let_decl(
-            &call,
-            None,
-            Some(self.js.call(member(begin), [])),
-            true,
-        ));
+        body.push(
+            self.js
+                .let_decl(&call, None, Some(self.js.call(member(begin), [])), true),
+        );
         // The entries of the parameters' implementations come first.
         if let Some(proxies) = proxies {
             body.push(self.js.expr_stmt(self.js.call(
@@ -405,8 +396,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.js.array([]),
             });
             // The places of each parameter, none where it lends nothing to change.
-            let placed = self.js.ty_array(self.js.ty_array(self.runtime_type(RuntimeType::IslandLent)));
-            body.push(self.js.let_decl(&lent, Some(placed), Some(self.js.array(places)), true));
+            let placed = self
+                .js
+                .ty_array(self.js.ty_array(self.runtime_type(RuntimeType::IslandLent)));
+            body.push(
+                self.js
+                    .let_decl(&lent, Some(placed), Some(self.js.array(places)), true),
+            );
             lent
         });
         let mut sent = vec![

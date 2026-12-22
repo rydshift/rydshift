@@ -15,7 +15,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynField;
+use super::super::runtime::dynamic::{DynField, DynMade};
 use crate::calls::records::members::runtime_dictionary;
 
 /// What a call of a trait's method hands for the generics the method declares itself: its const
@@ -170,10 +170,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(Type::Reference { mutable: true, .. })
                 )
         });
+        // One that keeps the place of its receiver is handed the place the object was made of.
+        let kept = declaring
+            .methods
+            .iter()
+            .any(|declared| declared.symbol == method && self.kept_receiver(declared));
         call_arguments.push(if counted {
             self.counted_value(self.js.ident(&pointer), self.js.ty_unknown())
         } else if by_mutable_reference {
             self.object_place(self.js.ident(&object))
+        } else if kept {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Dyn, DynMade::Kept.as_str()),
+                [self.js.ident(&object)],
+            )
         } else {
             self.js
                 .member(self.js.ident(&object), DynField::Data.as_str())

@@ -11,9 +11,9 @@ use super::super::super::drops::carries_associated_glue;
 use super::super::super::js::{Param as JsParam, TypeParam};
 use super::super::super::names::Positional;
 use super::super::super::naming::associated_bound_member;
-use crate::RuntimeType;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::types::held_as_runtime_hasher;
+use crate::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `Name_drop?: (value: T) => void`: the member of a record of `bound` that holds the drop
@@ -45,10 +45,10 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.value_glue_type(&projection)
         };
-        Some(self.js.optional_property_signature(
-            &self.associated_drop_member_name(associated)?,
-            glue,
-        ))
+        Some(
+            self.js
+                .optional_property_signature(&self.associated_drop_member_name(associated)?, glue),
+        )
     }
 
     /// The parameters that take what a use of an associated type gives each constant of `own`, its

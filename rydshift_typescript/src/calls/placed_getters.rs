@@ -151,10 +151,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let laid_out = self.laid_out_collection(call.kind, layout)?;
         let receiver = values.first_mut()?;
         let held = std::mem::replace(receiver, self.js.null());
-        *receiver = self.js.call(laid_out.0, [held].into_iter().chain(laid_out.1));
+        *receiver = self
+            .js
+            .call(laid_out.0, [held].into_iter().chain(laid_out.1));
         // An entry's key and value are each its place's `Ref` or the value, as its type holds it.
         if given == Given::Entries
-            && matches!(call.kind, CollectionKind::HashMap | CollectionKind::BTreeMap)
+            && matches!(
+                call.kind,
+                CollectionKind::HashMap | CollectionKind::BTreeMap
+            )
         {
             let part = |part: Option<&Type>, lending: Lent| {
                 let kept = match (lending, part) {
@@ -300,8 +305,7 @@ fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option
         && matches!(
             operation,
             CollectionOperation::Get | CollectionOperation::GetMut
-        )
-    {
+        ) {
         "getPlaced"
     } else if laid_out
         && matches!(

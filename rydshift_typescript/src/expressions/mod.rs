@@ -2,10 +2,9 @@
 
 pub(crate) mod access;
 pub(crate) mod addressed;
-mod borrowed_cells;
-mod framed;
 mod arguments;
 mod array_casts;
+mod borrowed_cells;
 mod c_str_conversions;
 mod callable_objects;
 mod callable_vtables;
@@ -19,6 +18,7 @@ pub(crate) mod construction;
 mod conversions;
 mod crossings;
 mod dereferences;
+mod framed;
 mod function_values;
 mod held_casts;
 mod literals;
@@ -38,6 +38,7 @@ pub(crate) mod trait_calls;
 mod tries;
 mod try_casts;
 mod values;
+pub(crate) mod within;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;

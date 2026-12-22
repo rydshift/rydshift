@@ -39,6 +39,80 @@ impl<'ir> TsCodegen<'ir, '_> {
                 .is_some_and(names_parameter)
     }
 
+    /// Whether `method`, a method of a trait of the crate's, takes its receiver `&Self` as the
+    /// place it was made of: where the crate reads the address of a pointer to `Self`, every impl
+    /// of it does.
+    pub(crate) fn kept_receiver(&self, method: &TraitMethod) -> bool {
+        matches!(
+            method.params.first(),
+            Some(Type::Reference { mutable: false, pointee })
+                if matches!(pointee.as_ref(), Type::Parameter(parameter) if parameter.is_self)
+                    && self.addressed.own().holds(pointee)
+        )
+    }
+
+    /// Refuses `argument`, handed at `position` of the trait's method `method`, where the trait
+    /// declares a shared reference to a type parameter there whose address the crate reads and
+    /// the argument's type is held by value but not addressed: generic code reads the address of
+    /// what it is handed, which addressing that type places.
+    pub(crate) fn refuse_unkept_argument(
+        &self,
+        method: SymbolId,
+        position: usize,
+        argument: &rydshift_ir::expression::Expression,
+    ) {
+        let declared = self
+            .declared_method(method)
+            .and_then(|declared| declared_at(declared, Slot::Parameter(position)));
+        let Some(Type::Reference {
+            mutable: false,
+            pointee: declared,
+        }) = declared
+        else {
+            return;
+        };
+        if !names_parameter(declared) || !self.addressed.own().holds(declared) {
+            return;
+        }
+        self.refuse_unaddressed(&argument.ty, argument.span);
+    }
+
+    /// Refuses the shared reference type `ty` at `span` where what it points at is held by value
+    /// but not addressed, and has no place of its own as a slice, text or a trait object does.
+    fn refuse_unaddressed(&self, ty: &Type, span: rydshift_ir::symbol::SpanId) {
+        let Type::Reference {
+            mutable: false,
+            pointee,
+        } = ty
+        else {
+            return;
+        };
+        if self.addressed_pointee(pointee)
+            || !self.held_by_value(pointee)
+            || matches!(
+                pointee.as_ref(),
+                Type::Slice(_) | Type::Str | Type::TraitObject(_)
+            )
+        {
+            return;
+        }
+        self.unplaced(pointee, span);
+    }
+
+    /// Refuses the receiver `receiver` of `function`, an impl's method, where its trait's method
+    /// keeps the place of its receiver and the type is held by value but not addressed: a call
+    /// through a trait object hands it the place, which addressing its type takes.
+    pub(crate) fn refuse_unkept_receiver(&self, function: &Function, receiver: Option<&Type>) {
+        if let Some(receiver) = receiver
+            && self
+                .requirement_of(function.symbol)
+                .is_some_and(|method| self.kept_receiver(method))
+            && let Some(span) = self.body.get().map(|body| body.value.span)
+        {
+            self.refuse_unaddressed(receiver, span);
+        }
+    }
+
     /// The method of a trait of the crate's that `function` is an impl's of, or the default of.
     pub(crate) fn requirement_of(&self, function: SymbolId) -> Option<&'ir TraitMethod> {
         match self.index.item_of(function)? {
@@ -74,7 +148,10 @@ fn declared_at(method: &TraitMethod, slot: Slot) -> Option<&Type> {
     }
 }
 
-/// Whether `declared` is a type parameter, `Self` among them, or a projection.
+/// Whether `declared` is a type parameter, `Self` among them, or a projection, or a shared
+/// reference to one, which an impl takes as the `Ref` of its type where that is addressed.
 fn names_parameter(declared: &Type) -> bool {
-    matches!(declared, Type::Parameter(_) | Type::Projection { .. })
+    let parameter = |ty: &Type| matches!(ty, Type::Parameter(_) | Type::Projection { .. });
+    parameter(declared)
+        || matches!(declared, Type::Reference { mutable: false, pointee } if parameter(pointee))
 }
