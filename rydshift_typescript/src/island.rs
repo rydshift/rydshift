@@ -241,9 +241,17 @@ impl<'a> TsCodegen<'_, 'a> {
         let call = self.names.borrow_mut().fresh("call");
         let answer = self.names.borrow_mut().fresh("answer");
         let changed = self.names.borrow_mut().fresh("changed");
-        // What is lent to a function that reads addresses crosses with where it lies: a run of
-        // plain values in the array that holds it, and text where the crate keeps where each
-        // `&str` lies, as TypeScript text has no place to give elsewhere.
+        // What is lent to a function that reads addresses crosses with where it lies: a run in the
+        // array that holds it, and text where the crate, which reads its addresses so, has it.
+        let arguments: Vec<(&Type, &str)> = arguments.collect();
+        // The crate keeps where the elements of each slice it lends so lie.
+        if export.lent_text == LentText::Placed {
+            let mut slices = Vec::new();
+            for (ty, _) in &arguments {
+                ty.lent_slices(&mut slices);
+            }
+            slices.iter().for_each(|slice| self.address_read(slice));
+        }
         let begun = match export.lent_text {
             LentText::Placed => self
                 .js
@@ -266,7 +274,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut lent_places = Vec::new();
         // Each argument is written in the order the export reads them.
         let mut chunks = Vec::new();
-        for ((ty, name), position) in arguments.zip(0_u32..) {
+        for ((ty, name), position) in arguments.into_iter().zip(0_u32..) {
             let mut chunk = Vec::new();
             if let Some((handed, holder)) = proxies.and_then(|proxies| proxies.argument(ty)) {
                 if placing {

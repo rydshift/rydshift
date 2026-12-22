@@ -8,7 +8,7 @@ use rustc_span::Span;
 use rydshift_ir::need::Need;
 
 use super::super::type_needs::pointer_function_need;
-use super::{BodyScan, VARIANT_FUNCTIONS, holds_text};
+use super::{BodyScan, VARIANT_FUNCTIONS, holds_run};
 use crate::resolve::caches::cached_std_function_need;
 use crate::resolve::paths::std_key;
 
@@ -39,8 +39,12 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         if !self.need_island_details {
             return;
         }
-        // Only text is lent where it lies, so only its address shows what a copy changes.
-        if holds_text(pointee) {
+        // What is lent in no run is a copy whose address the body can compare with nothing.
+        if holds_run(self.tcx, pointee)
+            || self
+                .lent_in_runs
+                .contains(&self.tcx.erase_and_anonymize_regions(pointee))
+        {
             self.scanned.reads_address = true;
         }
         if let TyKind::Adt(adt, _) = pointee.kind() {
@@ -48,8 +52,9 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// Whether a call of `ty` gives the address of text it is lent, as `str::as_ptr` does: a
-    /// raw pointer of it, made by another crate's code, whose body is not scanned.
+    /// Whether a call of `ty` gives the address of a run or an element of one it is lent, as
+    /// `str::as_ptr` and `ptr::from_ref` do: a raw pointer of it, made by another crate's code,
+    /// whose body is not scanned.
     pub(super) fn may_read_address(&self, ty: Ty<'tcx>) -> bool {
         let Some((function, arguments)) = self.callee(ty) else {
             return false;
@@ -80,7 +85,13 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                 (signature.inputs().to_vec(), Some(signature.output()))
             }
         };
-        output.is_some_and(|output| output.is_raw_ptr()) && inputs.into_iter().any(holds_text)
+        output.is_some_and(|output| output.is_raw_ptr())
+            && inputs.into_iter().any(|input| {
+                holds_run(tcx, input)
+                    || self
+                        .lent_in_runs
+                        .contains(&tcx.erase_and_anonymize_regions(input.peel_refs()))
+            })
     }
 
     pub(super) fn mention(&mut self, ty: Ty<'tcx>) {

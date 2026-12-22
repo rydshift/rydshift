@@ -7,7 +7,7 @@ use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::adjustment::PointerCoercion;
 use rustc_middle::ty::{TraitRef, Ty, TyCtxt, TyKind, TypingEnv};
-use rustc_span::Span;
+use rustc_span::{Span, sym};
 use rydshift_ir::need::Need;
 
 use super::type_needs::pointer_cast_need;
@@ -62,8 +62,9 @@ pub(super) struct Scanned<'tcx> {
     /// The structs and enums a raw pointer to a value of is made, or a reference to one is
     /// written by `{:p}`: code that may read the address of such a value.
     pub addressed: Vec<DefId>,
-    /// Whether the body may read the address of text: it makes a raw pointer of one, writes one
-    /// with `{:p}`, or calls a function that may show the address of text (`may_read_address`).
+    /// Whether the body may read the address of what it is lent where the program has it, text or
+    /// a run or an element of one: it makes a raw pointer of one, writes one with `{:p}`, or
+    /// calls a function that may show such an address (`may_read_address`).
     pub reads_address: bool,
     /// Whether the body makes a raw pointer of anything, or writes a reference with `{:p}`.
     pub makes_pointer: bool,
@@ -88,6 +89,8 @@ struct BodyScan<'scan, 'tcx> {
     seen_linked: FxHashSet<DefId>,
     seen_mentioned: FxHashSet<DefId>,
     called: FxHashSet<Span>,
+    /// The types of what the body is lent in runs, and of all they hold.
+    lent_in_runs: FxHashSet<Ty<'tcx>>,
 }
 
 impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
@@ -283,6 +286,7 @@ pub(super) fn scan_body<'tcx>(
         seen_linked: FxHashSet::default(),
         seen_mentioned: FxHashSet::default(),
         called: FxHashSet::default(),
+        lent_in_runs: types_lent_in_runs(tcx, &thir),
     };
     for param in &thir.params {
         match &param.pat {
@@ -309,15 +313,29 @@ pub(super) fn scan_body<'tcx>(
     scan.scanned
 }
 
-/// Whether `ty` holds text, or the bytes of text.
-pub(super) fn holds_text(ty: Ty<'_>) -> bool {
+/// Whether `ty` is or holds what an island is lent where the program's allocation of it is: text,
+/// a slice, a vector or a string (`rydshift_island`'s `wire/lend/`).
+pub(super) fn holds_run<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
     ty.walk()
         .filter_map(|part| part.as_type())
         .any(|part| match part.kind() {
-            TyKind::Str => true,
-            TyKind::Slice(element) => {
-                matches!(element.kind(), TyKind::Uint(rustc_middle::ty::UintTy::U8))
+            TyKind::Str | TyKind::Slice(_) => true,
+            TyKind::Adt(adt, _) => {
+                tcx.is_diagnostic_item(sym::Vec, adt.did())
+                    || tcx.is_diagnostic_item(sym::String, adt.did())
             }
             _ => false,
         })
+}
+
+/// The types within the parameters of `thir` that hold a run, regions erased: a reference to a
+/// value of one of them may be to an element of what the body is lent.
+fn types_lent_in_runs<'tcx>(tcx: TyCtxt<'tcx>, thir: &Thir<'tcx>) -> FxHashSet<Ty<'tcx>> {
+    thir.params
+        .iter()
+        .filter(|param| holds_run(tcx, param.ty))
+        .flat_map(|param| param.ty.walk())
+        .filter_map(|part| part.as_type())
+        .map(|part| tcx.erase_and_anonymize_regions(part))
+        .collect()
 }

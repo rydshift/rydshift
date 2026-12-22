@@ -10,6 +10,7 @@ pub mod manifest;
 pub mod numbering;
 pub mod path;
 pub mod payloads;
+mod placed;
 pub mod renamed;
 pub mod select;
 pub mod shared;

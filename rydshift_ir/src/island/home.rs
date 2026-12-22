@@ -208,9 +208,9 @@ pub struct IslandExport {
     pub lent_text: LentText,
 }
 
-/// How an export is lent text: with the allocation of the program's it lies in and where there,
-/// where the function reads an address, so the island reads it where the program has it
-/// (`rydshift_island`'s `wire/allocations.rs`); as text of its own otherwise.
+/// How an export is lent text and runs of elements: with the allocation of the program's each lies
+/// in and where there, where the function reads an address, so the island reads it where the
+/// program has it (`rydshift_island`'s `wire/allocations.rs`); as copies of its own otherwise.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum LentText {
     #[default]
