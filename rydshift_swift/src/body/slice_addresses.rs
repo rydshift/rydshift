@@ -2,14 +2,16 @@
 //! `MutSlice` of the elements, which lie where what holds them does, at their index times the
 //! size of an element the driver hands (`RawPointers.Elements`).
 
+use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::Lowering;
 use super::place_addresses::UNPLACED;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// The Swift type of the elements of `pointee`, a slice, and the type of the layout at
@@ -27,6 +29,18 @@ impl SwiftCodegen<'_> {
             return None;
         };
         self.context.addresses.borrow_mut().read(pointee);
+        self.laid_elements(element, layouts, position, span)
+    }
+
+    /// The Swift type of `element` and the type of the layout at `position` of those `layouts`
+    /// hands, which a row of them lies as.
+    fn laid_elements(
+        &self,
+        element: &Type,
+        layouts: Option<LayoutSite>,
+        position: usize,
+        span: SpanId,
+    ) -> Option<(SwiftType, SwiftType)> {
         let Some(site) = layouts else {
             self.error(span, UNPLACED);
             return None;
@@ -103,6 +117,32 @@ impl SwiftCodegen<'_> {
             Runtime::RawPointers
                 .ty(Vec::new())
                 .member("SliceReferenced", vec![element, kind]),
+        )
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `as_ptr` of `receiver`, whose elements the crate reads the addresses of pointers to: the
+    /// place of the first element of its `MutSlice`, laid out as the layout `site` hands, or
+    /// where that would lie where it has none.
+    pub(crate) fn placed_elements_pointer(
+        &mut self,
+        receiver: &'ir Expression,
+        element: &Type,
+        site: LayoutSite,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let (laid, kind) = self.module.laid_elements(element, Some(site), 0, span)?;
+        let row = self.row_source(receiver, element, span, out)?;
+        Some(
+            SwiftExpression::TypeName(
+                Runtime::RawPointers
+                    .ty(Vec::new())
+                    .member("Elements", vec![laid, kind]),
+            )
+            .member("first")
+            .call(vec![row]),
         )
     }
 }

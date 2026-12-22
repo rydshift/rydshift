@@ -119,6 +119,10 @@ impl<'ir> Lowering<'ir, '_> {
             return self.addressed(operand, Keeping::Elsewhere, out);
         }
         if let Type::Slice(_) = pointee.as_ref() {
+            // A range of a row is a view of where its elements lie.
+            if let Some(viewed) = self.viewed_borrow(operand, pointee, out) {
+                return viewed;
+            }
             let shared = self.value(operand, out)?;
             return Some(
                 Runtime::MutSlice
@@ -235,6 +239,19 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // A pointer to the elements of a row the crate reads the addresses of is where the first
+        // lies, by the layout of an element the driver hands.
+        if matches!(function, MemFunction::ElementsPointer)
+            && let (Some(site), [receiver]) = (layouts, arguments)
+            && let Some(element) = pointee_of(Some(ty))
+            && !mutable_reference_is_object(element)
+            && (self.module.addressed_pointee(element)
+                || self
+                    .module
+                    .addressed_slice(&Type::Slice(Ty::new(element.clone()))))
+        {
+            return self.placed_elements_pointer(receiver, element, site, span, out);
+        }
         let first = pointee_of(arguments.first().map(|argument| &argument.ty));
         let second = pointee_of(arguments.get(1).map(|argument| &argument.ty));
         let mut values = self.operands(arguments.iter(), out)?.into_iter();

@@ -469,7 +469,19 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match lent {
             Lent::Shared | Lent::Got => Some(indexed.slice(held)),
-            Lent::Viewed => Some(held),
+            // A vector's range is a window of every element it holds, and an array's of the
+            // array, which keeps no place.
+            Lent::Viewed => Some(match indexed {
+                Indexed::Slice => held,
+                Indexed::Vector => Runtime::MutSlice.value().call_labelled("vector", held),
+                Indexed::Array => Runtime::MutSlice.value().call_labelled(
+                    "array",
+                    Runtime::RawPointers
+                        .value()
+                        .member("fixed")
+                        .call(vec![held]),
+                ),
+            }),
             Lent::Mutable | Lent::GotMutable => {
                 let Type::Reference {
                     mutable: true,

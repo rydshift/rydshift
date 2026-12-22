@@ -5,6 +5,7 @@ use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
 use rydshift_ir::places::{PlaceRoot, place_root};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -14,6 +15,32 @@ use super::fixed;
 use super::placed::indexes;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+
+/// Whether `base` is `&*slice` of a mutable slice, which is the `MutSlice` of where it lies.
+fn reborrows_mutable_slice(base: &Expression) -> bool {
+    let ExpressionKind::Borrow { mutable: false, place } = &without_copy(base.unscoped()).kind
+    else {
+        return false;
+    };
+    matches!(
+        &without_copy(place).kind,
+        ExpressionKind::Deref(referent)
+            if matches!(&referent.ty, Type::Reference { mutable: true, pointee } if matches!(**pointee, Type::Slice(_)))
+    )
+}
+
+/// The vector `base` borrows, where it is a borrow of one: a range of it is a window of the
+/// vector's own elements, which no reference to it need place.
+fn borrowed_vector(base: &Expression) -> &Expression {
+    match &without_copy(base.unscoped()).kind {
+        ExpressionKind::Borrow { place, .. }
+            if matches!(place.ty, Type::Std(StdType::Vec, _)) =>
+        {
+            place
+        }
+        _ => base,
+    }
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// `expression`, a shared reference to the slice `pointee` the crate reads the address of,
@@ -46,9 +73,13 @@ impl<'ir> Lowering<'ir, '_> {
                         mutable,
                         pointee: indexed,
                     } = &base.ty
-                    && matches!(**indexed, Type::Slice(_))
-                    && (*mutable || self.module.addressed_reference(&base.ty)) =>
+                    && (matches!(**indexed, Type::Std(StdType::Vec, _))
+                        || matches!(**indexed, Type::Slice(_))
+                            && (*mutable
+                                || self.module.addressed_reference(&base.ty)
+                                || reborrows_mutable_slice(base))) =>
             {
+                let base = borrowed_vector(base);
                 Some(self.viewed_range(base, index, handed_location(call), span, out))
             }
             ExpressionKind::Coerce {
@@ -58,6 +89,29 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(self.addressed_array(operand, pointee, span, out))
             }
             _ => None,
+        }
+    }
+
+    /// `borrow`, a shared borrow of a range of a row, as the `MutSlice` of where the range lies:
+    /// `&row[range]`, or `&*` of a range a call indexes. `None` for any other expression.
+    pub(crate) fn viewed_borrow(
+        &mut self,
+        borrow: &'ir Expression,
+        pointee: &Type,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let ExpressionKind::Borrow {
+            mutable: false,
+            place,
+        } = &without_copy(borrow.unscoped()).kind
+        else {
+            return None;
+        };
+        match &without_copy(place).kind {
+            ExpressionKind::Deref(referent) => {
+                self.addressed_elements(without_copy(referent), pointee, out)
+            }
+            _ => self.addressed_range(place, pointee, out),
         }
     }
 
@@ -100,14 +154,21 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Deref(reference) => reference.as_ref(),
             _ => base.as_ref(),
         };
+        // A range of a vector's slice is a range of the vector's elements.
+        let reference = match &without_copy(reference).kind {
+            ExpressionKind::Call { call, arguments } if Self::vector_slice(call, arguments) => {
+                borrowed_vector(arguments.first()?)
+            }
+            _ => reference,
+        };
         let viewed = matches!(pointee, Type::Slice(_))
             && !matches!(index.ty.peel_references(), Type::Int(_))
-            && matches!(
+            && (matches!(
                 &reference.ty,
                 Type::Reference { mutable, pointee: indexed }
                     if matches!(**indexed, Type::Slice(_))
                         && (*mutable || self.module.addressed_reference(&reference.ty))
-            );
+            ) || matches!(reference.ty.peel_references(), Type::Std(StdType::Vec, _)));
         viewed.then(|| self.viewed_range(reference, index, *caller, place.span, out))
     }
 

@@ -15,6 +15,7 @@ mod held;
 mod literals;
 pub(crate) mod placed;
 pub(crate) mod signatures;
+mod split;
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -172,6 +173,11 @@ impl<'ir> Lowering<'ir, '_> {
                 if matches!(&referent.ty, Type::Reference { mutable: true, pointee } if matches!(**pointee, Type::Slice(_)))
                 {
                     return self.value(referent, out);
+                }
+                // `&*` of a range of a slice that keeps where it lies is that range's view.
+                if let Some(viewed) = self.addressed_elements(without_copy(referent), pointee, out)
+                {
+                    return viewed;
                 }
             }
             // A slice a closure borrows through a reference that keeps where it lies is that

@@ -260,6 +260,11 @@ impl<'ir> Lowering<'ir, '_> {
                 self.ignored(initializer, out)?;
                 Some(Vec::new())
             }
+            (Pattern::Tuple(_), Some(initializer), None)
+                if let Some(bound) = self.placed_split(pattern, initializer, out) =>
+            {
+                bound
+            }
             (Pattern::Tuple(fields), Some(initializer), None) if fields.is_empty() => {
                 self.ignored(initializer, out)?;
                 Some(Vec::new())

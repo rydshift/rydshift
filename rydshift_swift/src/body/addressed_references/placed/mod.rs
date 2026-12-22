@@ -191,7 +191,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The `MutSlice` of where the elements of `receiver` lie: a vector's own, an array's place,
     /// a slice's where its reference keeps that.
-    fn row_source(
+    pub(crate) fn row_source(
         &mut self,
         receiver: &'ir Expression,
         element: &Type,
@@ -234,6 +234,10 @@ impl<'ir> Lowering<'ir, '_> {
             self.through_row(array, element, at);
         }
         let slice = Type::Slice(Ty::new(element.clone()));
+        // A range of a row is a window of where its elements lie.
+        if let Some(viewed) = self.viewed_borrow(inner, &slice, out) {
+            return viewed;
+        }
         if let Some(made) = self.addressed_elements(inner, &slice, out) {
             return made;
         }
