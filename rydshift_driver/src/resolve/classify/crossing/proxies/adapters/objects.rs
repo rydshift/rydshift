@@ -232,7 +232,7 @@ pub(in crate::resolve) fn held_impl(
              fn reserve_{kind}(_input: &{wire}::Input<'_>) -> {CORE}::option::Option<*const Self> {{ {CORE}::option::Option::None }} \
              unsafe fn fill_{kind}(_at: *const Self, read: {proxy}) -> {STD}::{module}::{pointer}<Self> {{ {wire}::objects::{module}::made(read) }} \
              fn let_go_{kind}(held: {STD}::{module}::{pointer}<Self>, parted: {wire}::held::Parted<'_>) -> {CORE}::result::Result<bool, {wire}::TooLong> {{ {wire}::objects::{module}::let_go::<{proxy}, Self>(held, parted) }} \
-             fn dead_{kind}() -> {STD}::{module}::Weak<Self> {{ {wire}::objects::{module}::dead::<{proxy}>() }} "
+             fn dead_{kind}(_extent: usize) -> {STD}::{module}::Weak<Self> {{ {wire}::objects::{module}::dead::<{proxy}>() }} "
         )
     };
     // A method of the object that takes `self: Rc<Self>` is handed the object's allocation.
