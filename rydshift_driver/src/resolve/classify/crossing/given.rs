@@ -277,8 +277,9 @@ impl<'tcx> Direction<'tcx> for Giving {
     }
 
     /// A struct or an enum that borrows, at any depth, is written field by field, each as what
-    /// it borrows. One that cannot be could be kept in the island. A cell is written as its
-    /// value, a reference in it as the place it refers to.
+    /// it borrows. One that cannot be could be kept in the island. A type of the standard library
+    /// is written as what it holds, a cell as its value, a reference in it as the place it
+    /// refers to.
     fn bytes(
         &self,
         crosser: &mut Crosser<'_, 'tcx>,
@@ -286,7 +287,9 @@ impl<'tcx> Direction<'tcx> for Giving {
         walked: &mut Walked,
     ) -> Result<(), Refused> {
         match ty.kind() {
-            TyKind::Adt(adt, arguments) if crosser.holds_borrow(ty) && !crosser.is_cell(ty) => {
+            TyKind::Adt(adt, arguments)
+                if crosser.holds_borrow(ty) && crosser.std_type(ty).is_none() =>
+            {
                 let held = crosser.holdable(*adt);
                 crosser
                     .where_it_is(crosser.field_behind(held), |crosser| {
