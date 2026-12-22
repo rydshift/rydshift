@@ -5,7 +5,9 @@
 //! only this crate can build, generic over what it holds, as syn's `Punctuated` is, lent with
 //! such values in it. Types whose size only a pointer to them knows, ending in bytes as winnow's
 //! `BStr` does or in a trait object, are shown, lent, changed through a trait's impl for a
-//! reference to them, and given and dropped in their boxes. A failure that boxes what stays in
+//! reference to them, and given and dropped in their boxes, and in an `Rc` or an `Arc` the island
+//! makes or the program makes of a box, a weak reference to one dropped before the island saw it
+//! among it. A failure that boxes what stays in
 //! the island, generic over how it is shown by a marker alone, as clap's `Error` is, is shown
 //! through generic code that calls the style's own function with a reference to it. Text is
 //! compared with a list by an impl no export can take, beside the standard library's impls of the
@@ -15,6 +17,18 @@
 use std::cmp::Ordering;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
+use std::rc::{self, Rc};
+use std::sync::{self, Arc};
+
+/// Reads through a raw pointer, which keeps the function around it in the island.
+macro_rules! set_aside {
+    () => {
+        let rank = 0_u8;
+        let pointer = &raw const rank;
+        // SAFETY: `pointer` points at `rank`, which outlives the read.
+        let _ = unsafe { pointer.read() };
+    };
+}
 
 pub struct IslandValue {
     pointer: NonNull<u8>,
@@ -266,6 +280,24 @@ impl Drop for Spelled {
     }
 }
 
+/// Bytes in an allocation the island counts the references to, given to the program.
+pub fn counted_spelled(text: &str) -> Rc<Spelled> {
+    set_aside!();
+    Rc::from(Spelled::boxed(text))
+}
+
+/// The bytes the allocation `counted` holds, and how many hold it.
+pub fn held_spelled(counted: &Rc<Spelled>) -> String {
+    set_aside!();
+    format!("{} held by {}", counted.text(), Rc::strong_count(counted))
+}
+
+/// Whether the bytes `weak` points to are still there.
+pub fn alive_spelled(weak: &rc::Weak<Spelled>) -> bool {
+    set_aside!();
+    weak.upgrade().is_some()
+}
+
 /// What is measured through a reference to it, as winnow's `Stream` is for `&BStr`.
 pub trait Measured {
     fn measure(&self) -> usize;
@@ -291,6 +323,24 @@ impl Described {
     pub fn text(&self) -> String {
         format!("described {}", &self.0)
     }
+}
+
+/// A trait object in an allocation the island counts the references to, given to the program.
+pub fn shared_described(number: u32) -> Arc<Described> {
+    set_aside!();
+    Arc::from(Described::boxed(number))
+}
+
+/// What the allocation `shared` holds shows, and how many hold it.
+pub fn sent_described(shared: &Arc<Described>) -> String {
+    set_aside!();
+    format!("{} held by {}", shared.text(), Arc::strong_count(shared))
+}
+
+/// Whether what `weak` points to is still there.
+pub fn lingering(weak: &sync::Weak<Described>) -> bool {
+    set_aside!();
+    weak.upgrade().is_some()
 }
 
 /// What a failure holds, kept in the island by its `NonNull`, with the error that caused it as
