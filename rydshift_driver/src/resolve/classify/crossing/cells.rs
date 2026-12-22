@@ -84,7 +84,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
         {
             return Err(Refused::of(ty, None));
         }
-        self.addressed(ty, borrowed)?;
+        // One the island keeps is referred to where it is, at the address the program reads.
+        if !kept {
+            self.addressed(ty, borrowed)?;
+        }
         self.referred_in_cell(borrowed, walked)
     }
 
@@ -103,7 +106,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if !kept && self.holds_kept(borrowed) {
             return Err(Refused::of(ty, None));
         }
-        self.addressed(ty, borrowed)?;
+        // One the island keeps is referred to where it is, at the address the program reads.
+        if !kept {
+            self.addressed(ty, borrowed)?;
+        }
         self.referred_in_cell(borrowed, walked)
     }
 
