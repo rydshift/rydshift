@@ -3,7 +3,7 @@
 mod formatter;
 
 use rydshift_ir::call::{Call, Proof};
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::format::{Align, Count, DebugHex, Placeholder};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::{FmtFunction, Written};
@@ -11,6 +11,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::body::references::without_copy;
 use crate::runtime::Runtime;
 use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::thrown::panics;
@@ -196,32 +197,29 @@ impl<'ir> Lowering<'ir, '_> {
                 // A `String`'s `write_str` and `write_char` push, which panics past its capacity.
                 Some(formatter.member(method).call(vec![value]).tried())
             }
-            // Each field is shown by its `Debug`, which takes the value.
             FmtFunction::DebugStructFinish(_) => {
-                let mut values = self
-                    .unread_in(arguments, |lowering| {
-                        lowering.operands(arguments.iter(), out)
-                    })?
-                    .into_iter();
-                let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
+                let [formatter, name, named @ ..] = arguments else {
                     self.module.error(
                         span,
                         "rydshift: a `Debug` of a struct without its formatter",
                     );
                     return None;
                 };
-                let rest: Vec<SwiftExpression> = values.collect();
+                let formatter = self.value(formatter, out)?;
+                let name = self.value(name, out)?;
                 let mut fields = Vec::new();
-                for (pair, proof) in rest.chunks(2).zip(&call.proofs) {
-                    let [name, value] = pair else {
+                for (pair, proof) in named.chunks(2).zip(&call.proofs) {
+                    let [field, value] = pair else {
                         self.module.error(
                             span,
                             "rydshift: a field of a `Debug` of a struct without its name",
                         );
                         return None;
                     };
-                    let shown = self.debug_of(value.clone(), proof, span, out)?;
-                    fields.push(SwiftExpression::Tuple(vec![name.clone(), shown]));
+                    let field = self.value(field, out)?;
+                    let value = self.shown_field(value, proof, out)?;
+                    let shown = self.debug_of(value, proof, span, out)?;
+                    fields.push(SwiftExpression::Tuple(vec![field, shown]));
                 }
                 Some(
                     Runtime::Formatter
@@ -232,18 +230,16 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             FmtFunction::DebugTupleFinish(_) => {
-                let mut values = self
-                    .unread_in(arguments, |lowering| {
-                        lowering.operands(arguments.iter(), out)
-                    })?
-                    .into_iter();
-                let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
+                let [formatter, name, values @ ..] = arguments else {
                     self.module
                         .error(span, "rydshift: a `Debug` of a tuple without its formatter");
                     return None;
                 };
+                let formatter = self.value(formatter, out)?;
+                let name = self.value(name, out)?;
                 let mut fields = Vec::new();
-                for (value, proof) in values.zip(&call.proofs) {
+                for (value, proof) in values.iter().zip(&call.proofs) {
+                    let value = self.shown_field(value, proof, out)?;
                     fields.push(self.debug_of(value, proof, span, out)?);
                 }
                 Some(
@@ -348,6 +344,32 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried(),
             ))],
         }])
+    }
+
+    /// The value a field of a derived `Debug` shows, which its witness takes: the place the
+    /// references to it were made of, where that is of the type the impl is for, read as it is.
+    fn shown_field(
+        &mut self,
+        field: &'ir Expression,
+        proof: &Proof,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let shown = &proof.trait_ref.self_ty;
+        let mut reached = without_copy(field.unscoped());
+        loop {
+            if reached.ty == *shown {
+                return self.value(reached, out);
+            }
+            reached = match &reached.kind {
+                ExpressionKind::Borrow { place, .. } => without_copy(place.unscoped()),
+                ExpressionKind::Coerce { operand, .. }
+                | ExpressionKind::Deref(operand)
+                | ExpressionKind::Temporary { value: operand, .. } => {
+                    without_copy(operand.unscoped())
+                }
+                _ => return self.value(field, out),
+            };
+        }
     }
 
     /// `value` as a `&dyn Debug`, which writes it by the impl `proof` selects.

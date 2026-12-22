@@ -238,6 +238,18 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.value(operand, out)?
         };
+        // The object holds what a shared reference refers to: a borrow is lowered as that value,
+        // and any other reference the crate keeps the place of is the `MutRef` of it.
+        let value = if matches!(pointer, Pointer::Shared)
+            && self.module.held_reference(&operand.ty)
+            && !matches!(
+                without_copy(operand.unscoped()).kind,
+                ExpressionKind::Borrow { .. }
+            ) {
+            value.member("value")
+        } else {
+            value
+        };
         let making = Making {
             pointer,
             pointer_type: &operand.ty,
@@ -274,8 +286,16 @@ impl<'ir> Lowering<'ir, '_> {
             (Pointer::Boxed | Pointer::Shared | Pointer::Mutable, _) => None,
         };
         // An object that neither calls nor drops the value only evaluates it.
+        // A shared reference's object holds the value it refers to, which is not the `MutRef` a
+        // reference the crate keeps the place of is.
+        let spilled =
+            if matches!(pointer, Pointer::Shared) && self.module.held_reference(pointer_type) {
+                concrete
+            } else {
+                pointer_type
+            };
         let held = if owning.is_some() || principal.reads(self.module) {
-            self.spill_typed(value, pointer_type, span, out)?
+            self.spill_typed(value, spilled, span, out)?
         } else {
             out.push(Statement::Assign {
                 target: SwiftExpression::name("_"),
