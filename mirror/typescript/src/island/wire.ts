@@ -1,7 +1,7 @@
 import { elementParts, type Lent, optionParts, type Parted, resultParts } from "./parts.ts";
 import type { Island } from "./island.ts";
 import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
-import { cell, type Ref } from "../lang/ref.ts";
+import type { Ref } from "../lang/ref.ts";
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
@@ -146,50 +146,6 @@ export class Reader {
   constructor(public bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   }
-}
-
-/**
- * `value` as the value of a cell of `island` crosses, where the cell moves or not: a mutable
- * reference within it crosses as the place it refers to (`changing.ts`).
- */
-export function celled<T, Input>(island: Island, value: Wire<T, Input>, moving: boolean): Wire<T, Input> {
-  return {
-    ...value,
-    encode(writer: Writer, written: Input): undefined {
-      const outer = writer.cell;
-      writer.cell = { island, moving };
-      try {
-        value.encode(writer, written);
-      } finally {
-        writer.cell = outer;
-      }
-    },
-    decode(reader: Reader): T {
-      const outer = reader.cell;
-      reader.cell = island;
-      try {
-        return value.decode(reader);
-      } finally {
-        reader.cell = outer;
-      }
-    },
-  };
-}
-
-/**
- * A shared reference of a crate that reads the addresses of what it refers to, the `Ref` of where
- * that lies: it crosses as what it refers to, and one the island gives back lies where the island
- * has it, in no place of the program's.
- */
-export function addressed<T>(value: Wire<T>): Wire<Ref<T>> {
-  return {
-    encode(writer, reference) {
-      value.encode(writer, reference.v);
-    },
-    decode(reader) {
-      return cell(value.decode(reader));
-    },
-  };
 }
 
 /** Reads the rest of what `reader` reads from a copy, as a call into the island may write where it is. */

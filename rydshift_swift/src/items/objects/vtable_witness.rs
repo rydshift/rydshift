@@ -13,6 +13,7 @@ use super::shape::Formatted;
 use super::standard_kinds::Standard;
 use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
 use crate::SwiftCodegen;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::{Descriptors, LentDescriptor, Reading, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
@@ -63,14 +64,18 @@ impl SwiftCodegen<'_> {
             (TraitId::Std(StdTrait::Error), TraitId::Std(StdTrait::Error))
                 if supertraits.is_empty() =>
             {
-                Some(Runtime::DynError.ty(Vec::new()).member("Error", Vec::new()))
+                Some(
+                    Runtime::Dyn(DynWitness::Error)
+                        .ty(Vec::new())
+                        .member("Error", Vec::new()),
+                )
             }
             // A `dyn io::Write` dispatches through the closures captured from its concrete witness.
             (TraitId::Std(StdTrait::IoWrite), TraitId::Std(StdTrait::IoWrite))
                 if supertraits.is_empty() =>
             {
                 Some(
-                    Runtime::DynIoWrite
+                    Runtime::Dyn(DynWitness::IoWrite)
                         .ty(Vec::new())
                         .member("Write", Vec::new()),
                 )
@@ -137,7 +142,7 @@ impl SwiftCodegen<'_> {
                 if supertraits.is_empty() =>
             {
                 Some(
-                    Runtime::DynToString
+                    Runtime::Dyn(DynWitness::ToString)
                         .ty(Vec::new())
                         .member("ToString", Vec::new()),
                 )
@@ -190,7 +195,7 @@ impl SwiftCodegen<'_> {
                 };
                 self.holding_witness(
                     asked,
-                    Runtime::DynAuto.ty(Vec::new()),
+                    Runtime::Dyn(DynWitness::Auto).ty(Vec::new()),
                     &types,
                     iterated,
                     span,
@@ -238,7 +243,7 @@ impl SwiftCodegen<'_> {
                 if supertraits.is_empty() =>
             {
                 Some(
-                    Runtime::DynFmtWrite
+                    Runtime::Dyn(DynWitness::FmtWrite)
                         .ty(Vec::new())
                         .member("Write", Vec::new()),
                 )
@@ -248,7 +253,7 @@ impl SwiftCodegen<'_> {
                 if supertraits.is_empty() =>
             {
                 Some(
-                    Runtime::DynHasher
+                    Runtime::Dyn(DynWitness::Hasher)
                         .ty(Vec::new())
                         .member("Hasher", Vec::new()),
                 )
@@ -284,7 +289,7 @@ impl SwiftCodegen<'_> {
             {
                 let identity = self.object_identity(proof, span)?;
                 Some(
-                    Runtime::DynAny
+                    Runtime::Dyn(DynWitness::Any)
                         .ty(Vec::new())
                         .member("Vtable", vec![identity]),
                 )

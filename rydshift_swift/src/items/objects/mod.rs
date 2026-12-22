@@ -42,6 +42,7 @@ use rydshift_ir::types::{TraitObject, Type};
 
 use self::standard_kinds::Standard;
 use super::Placed;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
@@ -108,7 +109,7 @@ impl ErrorMethod {
         match self {
             Self::Source | Self::Cause => SwiftType::Named {
                 path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![Runtime::DynError.ty(Vec::new())],
+                arguments: vec![Runtime::Dyn(DynWitness::Error).ty(Vec::new())],
             },
             Self::Description => Runtime::Str.ty(Vec::new()),
         }

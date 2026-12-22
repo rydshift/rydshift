@@ -19,6 +19,7 @@ use super::viewed::viewed_requirement;
 use crate::body::Lowering;
 use crate::generics::handed::Callee;
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
@@ -337,8 +338,8 @@ impl<'ir> Lowering<'ir, '_> {
                 body: Vec::new(),
             });
             let runtime = match formatted {
-                Formatted::Display => Runtime::DynDisplay,
-                Formatted::Debug => Runtime::DynDebug,
+                Formatted::Display => Runtime::Dyn(DynWitness::Display),
+                Formatted::Debug => Runtime::Dyn(DynWitness::Debug),
             };
             return Some(runtime.value().call(vec![render, glue, layout]));
         }
@@ -457,7 +458,9 @@ impl<'ir> Lowering<'ir, '_> {
                     });
                     // The layout of what the object was made of, which the object keeps.
                     let layout = reached.clone().member(LAYOUT).call(Vec::new());
-                    Runtime::DynAuto.value().call(vec![glue, layout])
+                    Runtime::Dyn(DynWitness::Auto)
+                        .value()
+                        .call(vec![glue, layout])
                 }
                 // The runtime's object of the supertrait, which drops the value as the object
                 // does where it is upcast from an owning one.

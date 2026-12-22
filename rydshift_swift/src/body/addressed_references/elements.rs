@@ -1,0 +1,144 @@
+//! A shared slice the crate reads the address of made of where its elements lie: a vector's, a
+//! range of a slice whose reference keeps where it lies, or an array borrowed whole.
+
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::call::CallItem;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::located::handed_location;
+use rydshift_ir::places::{PlaceRoot, place_root};
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::ops::OpsFunction;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::Lowering;
+use super::super::references::without_copy;
+use super::fixed;
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `expression`, a shared reference to the slice `pointee` the crate reads the address of,
+    /// as the `MutSlice` of where its elements lie, where it is made of where they do: a range
+    /// of a reference that keeps that, or an array borrowed whole. `None` for any other.
+    pub(super) fn addressed_elements(
+        &mut self,
+        expression: &'ir Expression,
+        pointee: &Type,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        if !matches!(pointee, Type::Slice(_)) {
+            return None;
+        }
+        let span = expression.span;
+        match &expression.kind {
+            // A vector's slice is every element it holds.
+            ExpressionKind::Call { call, arguments } if Self::vector_slice(call, arguments) => {
+                let vector = arguments.first()?;
+                Some(
+                    self.value(vector, out)
+                        .map(|vector| Runtime::MutSlice.value().call_labelled("vector", vector)),
+                )
+            }
+            ExpressionKind::Call { call, arguments }
+                if matches!(call.item, CallItem::Std(StdItem::Ops(OpsFunction::Index)))
+                    && let [base, index] = arguments.as_slice()
+                    && !matches!(index.ty.peel_references(), Type::Int(_))
+                    && let Type::Reference {
+                        mutable,
+                        pointee: indexed,
+                    } = &base.ty
+                    && matches!(**indexed, Type::Slice(_))
+                    && (*mutable || self.module.addressed_reference(&base.ty)) =>
+            {
+                Some(self.viewed_range(base, index, handed_location(call), span, out))
+            }
+            ExpressionKind::Coerce {
+                kind: CoercionKind::Unsize,
+                operand,
+            } if matches!(&operand.ty, Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Array { .. })) => {
+                Some(self.addressed_array(operand, pointee, span, out))
+            }
+            _ => None,
+        }
+    }
+
+    /// A borrow of `place`, a part of what a shared reference refers to that Swift cannot name
+    /// where it lies, is made: the part lies where the referent does once its reference keeps it.
+    pub(super) fn reached_through(&self, place: &Expression, pointee: &Type) {
+        if let Some((PlaceRoot::Referred(referred), true)) = place_root(place)
+            && let Type::Reference {
+                mutable: false,
+                pointee: holder,
+            } = &referred.ty
+            && !self.module.addressed_pointee(holder)
+        {
+            self.module
+                .context
+                .addresses
+                .borrow_mut()
+                .through(holder.as_ref().clone(), pointee.clone());
+        }
+    }
+
+    /// A borrow of `place`, the slice at a range of a slice whose reference keeps where it lies,
+    /// as the `MutSlice` of where the range lies. `None` for any other place.
+    pub(super) fn addressed_range(
+        &mut self,
+        place: &'ir Expression,
+        pointee: &Type,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let ExpressionKind::Index {
+            base,
+            index,
+            caller,
+            ..
+        } = &without_copy(place).kind
+        else {
+            return None;
+        };
+        let reference = match &without_copy(base).kind {
+            ExpressionKind::Deref(reference) => reference.as_ref(),
+            _ => base.as_ref(),
+        };
+        let viewed = matches!(pointee, Type::Slice(_))
+            && !matches!(index.ty.peel_references(), Type::Int(_))
+            && matches!(
+                &reference.ty,
+                Type::Reference { mutable, pointee: indexed }
+                    if matches!(**indexed, Type::Slice(_))
+                        && (*mutable || self.module.addressed_reference(&reference.ty))
+            );
+        viewed.then(|| self.viewed_range(reference, index, *caller, place.span, out))
+    }
+
+    /// `operand`, a shared borrow of an array, as the `MutSlice` of all of it where it lies.
+    fn addressed_array(
+        &mut self,
+        operand: &'ir Expression,
+        pointee: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let lying = self
+            .literal_address(operand)
+            .or_else(|| self.referent_address(operand));
+        let array = self.value(operand, out)?;
+        let place = match lying {
+            Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![
+                Argument::unlabelled(array),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: lying,
+                },
+            ]),
+            None => {
+                self.unplaced(pointee, span);
+                self.reached_reference(operand, pointee);
+                fixed(array)
+            }
+        };
+        Some(Runtime::MutSlice.value().call_labelled("array", place))
+    }
+}

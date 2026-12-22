@@ -1,6 +1,7 @@
 //! The Swift type each of Rust's types is written as.
 
 use crate::SwiftCodegen;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::{IslandType, Runtime, Wakers};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
@@ -300,7 +301,7 @@ impl SwiftCodegen<'_> {
             Type::TraitObject(object)
                 if object.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug)) =>
             {
-                Runtime::DynDebug.ty(Vec::new())
+                Runtime::Dyn(DynWitness::Debug).ty(Vec::new())
             }
             // A `dyn Future` is the runtime's future of what it gives.
             Type::TraitObject(_) if let Some(output) = runtime_future_output(ty) => {

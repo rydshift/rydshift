@@ -9,11 +9,12 @@ use rydshift_ir::types::{AssociatedTypeId, TraitObject, Ty, Type, Tys};
 pub(super) mod generics;
 mod omitted;
 mod reached;
+mod supertrait_members;
 
 use self::generics::{
     associated_bound_drop_generic, associated_bound_generic, associated_drop_generic,
     associated_drop_implementation, dropping_implementation, owner_associated, owner_member,
-    owner_member_index, owner_opened, same_form,
+    owner_opened, same_form,
 };
 use super::{object_method_name, param};
 use crate::SwiftCodegen;
@@ -170,45 +171,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 continue;
             }
-            // A supertrait's type is what the object fixes it at, dropped by the glue of that.
-            let Some(fixed) = associated.fixed(&conformed.object) else {
-                self.error(
-                    place,
-                    "rydshift: a supertrait of a trait object leaves a type open",
-                );
-                return None;
-            };
-            // One the owner's trait takes as a parameter it erases is what the owner's protocol
-            // writes, as its bound by this supertrait requires.
-            let erased = owner_member_index(owner, &fixed)
-                .and_then(|index| owner.associated.get(index))
-                .and_then(|member| match &member.id {
-                    ObjectMember::Parameter(_, parameter)
-                        if self.erased_trait_parameters(owner).contains(parameter) =>
-                    {
-                        Some(parameter.clone())
-                    }
-                    ObjectMember::Parameter(..)
-                    | ObjectMember::Associated(_)
-                    | ObjectMember::BoundItem(_) => None,
-                });
-            let ty = match erased {
-                Some(parameter) => self
-                    .in_trait_scope(owner, || self.swift_type(&Type::Parameter(parameter), span))?,
-                None => self.swift_type(&fixed, span)?,
-            };
-            members.push(Declaration::TypeAlias {
-                name: associated.name.clone(),
-                ty,
-            });
-            if associated.needs_drop {
-                let glue = match owner_associated(owner, &fixed) {
-                    Some(index) => SwiftType::named(&associated_drop_generic(index), &[]),
-                    None => self.drop_glue_type(&fixed, place)?,
-                };
-                glues.push((associated.id.clone(), glue.clone()));
-                members.push(associated_drop_implementation(&associated.name, glue));
-            }
+            let (supertrait_members, glue) =
+                self.supertrait_member(owner, conformed, associated, span, place)?;
+            members.extend(supertrait_members);
+            glues.extend(glue);
         }
         // Each formatting supertrait is the object's own witness of it, and each supertrait of
         // the crate's the object's witness of that.

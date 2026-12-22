@@ -123,8 +123,8 @@ export {
   u8,
   usize,
 } from "../codec.ts";
+export { addressed } from "../held-wires.ts";
 export {
-  addressed,
   array,
   finish,
   names,

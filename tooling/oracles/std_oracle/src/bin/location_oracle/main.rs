@@ -35,6 +35,7 @@ macro_rules! same_named_fields {
     };
 }
 
+mod capacities;
 mod children;
 mod collections;
 mod descriptors;
@@ -142,7 +143,7 @@ fn main() -> io::Result<()> {
     }
 
     integers::record_sites()?;
-    collections::record_capacities()?;
+    capacities::record_capacities()?;
     children::record()?;
     record_caught("exactSizeIteratorLen", || {
         let _length = BadExact.len();

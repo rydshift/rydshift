@@ -4,11 +4,12 @@
 //! the last of them ends. Where that is not the first, what the first held of it, the boxes the
 //! cell is in, is let go of only then.
 
+use crate::__rydshift_extern_core::{mem, ptr};
 use crate::__rydshift_extern_std::boxed::Box;
 use crate::__rydshift_extern_std::sync::{Arc, Mutex, PoisonError};
 use crate::__rydshift_extern_std::vec::Vec;
 
-use super::{Act, Encode, TooLong, emptied, sent_home, unwritten_news, with_cells, with_local};
+use super::{Act, Encode, Numbered, TooLong, emptied, forgotten, referred, with_cells, with_local};
 
 /// What letting go of a holder's values waits for: the cells it sent home ahead of them that
 /// another call still reaches.
@@ -167,4 +168,47 @@ pub(super) fn answered(number: u64, act: Act, output: &mut Vec<u8>) -> Result<bo
         | Act::Where => return Ok(false),
     }
     Ok(true)
+}
+
+/// Ends the program where what went home cannot be written among the news: the program would go
+/// on with what the island no longer holds, so nothing may unwind past it.
+pub(super) fn unwritten_news() -> ! {
+    use crate::__rydshift_extern_std::io::Write;
+    // A report standard error refuses has nowhere else to go.
+    let _unheard = crate::__rydshift_extern_std::io::stderr()
+        .write_all(b"rydshift: what a cell holds is too long to go home\n");
+    crate::__rydshift_extern_std::process::abort()
+}
+
+/// Writes cell `number` and what it holds, which goes home as its loan is over.
+pub(super) fn sent_home(number: u64, output: &mut Vec<u8>) -> Result<(), TooLong> {
+    let Some(mut entry) = forgotten(number) else {
+        return Ok(());
+    };
+    // Another crate's island keeps it, and sends it home.
+    if entry.foreign.is_some() {
+        return Ok(());
+    }
+    let guards = entry.guards(number);
+    // What the cell holds still is the program's, and goes on where the program holds it.
+    mem::forget(entry.homes);
+    let go_home = match entry.numbered {
+        Numbered::Cell { go_home, .. } => go_home,
+        // The loan is over, so nothing reads the value where it was.
+        Numbered::Kept(home) => {
+            home.settle();
+            return Ok(());
+        }
+    };
+    let Some(at) = entry.at else {
+        return Ok(());
+    };
+    let mut written = Vec::new();
+    number.encode(&mut written)?;
+    // SAFETY: the cell is where the walk found it, and its loan is over.
+    referred::celled(|| unsafe {
+        go_home(ptr::with_exposed_provenance(at), guards, &mut written)
+    })?;
+    output.append(&mut written);
+    Ok(())
 }

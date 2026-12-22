@@ -38,7 +38,8 @@ import {
 	unlinkValue,
 } from "./cells.ts";
 import { begin } from "./island.ts";
-import { celled, moved, type Reader, readI8, readU64, readU8, type Wire, type Writer, writeI32, writeI8, writeU64, writeU8 } from "./wire.ts";
+import { celled } from "./held-wires.ts";
+import { moved, type Reader, readI8, readU64, readU8, type Wire, type Writer, writeI32, writeI8, writeU64, writeU8 } from "./wire.ts";
 
 class LinkedAtomic<T> extends Linked<T, AtomicCell<T>> implements AtomicLink<T> {
 	link(): undefined {

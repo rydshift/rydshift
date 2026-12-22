@@ -10,6 +10,7 @@ use rydshift_ir::std_item::fmt::{FmtFunction, Written};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use crate::runtime::dyn_witness::DynWitness;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
@@ -350,7 +351,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let witness = self.witness(proof, span)?;
         let ty = &proof.trait_ref.self_ty;
-        self.written_by(Runtime::DynDebug, &witness, value, ty, span, out)
+        self.written_by(Runtime::Dyn(DynWitness::Debug), &witness, value, ty, span, out)
     }
 
     /// The value of the one argument of a call.

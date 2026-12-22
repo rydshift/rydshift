@@ -13,6 +13,7 @@ use super::standard_kinds::Standard;
 use super::{ERROR_HELD, ErrorMethod};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -64,7 +65,7 @@ impl Lowering<'_, '_> {
         // error's object keeps.
         let layout = object.clone().member(LAYOUT).call(Vec::new());
         let held = object.member(ERROR_HELD).call(Vec::new());
-        Runtime::DynError.value().call(vec![
+        Runtime::Dyn(DynWitness::Error).value().call(vec![
             display,
             debug,
             source,
@@ -86,8 +87,8 @@ impl Lowering<'_, '_> {
     ) -> SwiftExpression {
         let formatter = self.fresh("formatter");
         let (runtime, method) = match formatted {
-            Formatted::Display => (Runtime::DynDisplay, "Display_fmt"),
-            Formatted::Debug => (Runtime::DynDebug, "Debug_fmt"),
+            Formatted::Display => (Runtime::Dyn(DynWitness::Display), "Display_fmt"),
+            Formatted::Debug => (Runtime::Dyn(DynWitness::Debug), "Debug_fmt"),
         };
         let render = SwiftExpression::Closure {
             params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],

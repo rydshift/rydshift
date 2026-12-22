@@ -10,6 +10,7 @@ mod dep_info;
 mod exports;
 mod externs;
 pub(in crate::driver) mod file;
+mod loader;
 mod panics;
 mod patched;
 pub(in crate::driver) mod program;

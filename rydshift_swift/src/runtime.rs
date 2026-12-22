@@ -4,6 +4,7 @@ mod c_text;
 pub(crate) mod cancellation;
 mod concurrency;
 mod conversion;
+pub(crate) mod dyn_witness;
 mod fs;
 pub(crate) mod island;
 mod layouts;
@@ -19,6 +20,8 @@ mod viewed;
 mod wakers;
 
 use rydshift_ir::std_item::process::ProcessType;
+
+use dyn_witness::DynWitness;
 
 pub(crate) use c_text::CText;
 pub(crate) use concurrency::Concurrency;
@@ -85,15 +88,6 @@ pub(crate) enum Runtime {
     PointerWitness,
     Discriminant,
     DiscriminantLayout,
-    DynDebug,
-    DynOctal,
-    DynLowerHex,
-    DynUpperHex,
-    DynBinary,
-    DynLowerExp,
-    DynUpperExp,
-    DynPointer,
-    DynHasher,
     Elements,
     EntryDrops,
     MapHalves,
@@ -112,8 +106,6 @@ pub(crate) enum Runtime {
     StderrWrite,
     MutRefIoWrite,
     BoxIoWrite,
-    DynIoWrite,
-    DynFmtWrite,
     Formatter,
     Holds,
     FromFn,
@@ -358,13 +350,6 @@ pub(crate) enum Runtime {
     StrEscape,
     EscapeAscii,
     AsciiEscape,
-    DynPartialEq,
-    DynPartialOrd,
-    DynDeref,
-    DynDerefMut,
-    DynIndex,
-    DynIndexMut,
-    DynAssign,
     VecGrowth,
     DebugStruct,
     DebugTuple,
@@ -429,16 +414,7 @@ pub(crate) enum Runtime {
     StringTryFromVec,
     SumWitness,
     Fresh,
-    DynAuto,
     HoldingObject,
-    DynBuildHasher,
-    DynAsRef,
-    DynBorrow,
-    DynAsMut,
-    DynBorrowMut,
-    DynToString,
-    DynDisplay,
-    DynError,
     TryFromWitness,
     TryIntoWitness,
     TryFromByInto,
@@ -475,7 +451,6 @@ pub(crate) enum Runtime {
     Alignment,
     ManuallyDrop,
     UnsafeCell,
-    DynAny,
     RangeView,
     ScanIter,
     SteppedClone,
@@ -495,6 +470,7 @@ pub(crate) enum Runtime {
     Location,
     OwnedProvided,
     Island(IslandType),
+    Dyn(DynWitness),
     PanicHookInfo,
     IoError,
 }

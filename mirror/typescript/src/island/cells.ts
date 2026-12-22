@@ -10,9 +10,9 @@
 
 import { Cell, type CellLink, RefCell } from "../cell/cell.ts";
 import { ask, begin, entryName, type Instance, type Island } from "./island.ts";
+import { celled } from "./held-wires.ts";
 import {
 	finish,
-	celled,
 	moved,
 	type Reader,
 	readI8,

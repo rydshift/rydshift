@@ -7,8 +7,9 @@
 //! tells it apart by its type (`any.rs`), and `DynAuto`, an object of auto traits alone, only
 //! holds it. Each drops the value where it owns it.
 
+mod writers;
+
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -18,9 +19,9 @@ use super::made::{Made, Pointer, shared_receiver, unwritten};
 use super::standard_kinds::Standard;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::body::operators::assign_method;
 use crate::generics::crossed::made::{HeldBy, ImplCrossing};
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
@@ -322,12 +323,12 @@ impl<'ir> Lowering<'ir, '_> {
             return self.any_value(proof, made, span);
         }
         if standard == Standard::Hasher {
-            return self.writer_value(Runtime::DynHasher, proof, made, span);
+            return self.writer_value(Runtime::Dyn(DynWitness::Hasher), proof, made, span);
         }
         // What makes a hasher makes it of the value it was made of.
         if standard == Standard::BuildHasher {
             let witness = self.module.witness_type(proof, span)?;
-            return Some(Runtime::DynBuildHasher.value().call(vec![
+            return Some(Runtime::Dyn(DynWitness::BuildHasher).value().call(vec![
                 shared_receiver(made),
                 SwiftExpression::Metatype(witness),
                 made.glue.clone(),
@@ -335,7 +336,7 @@ impl<'ir> Lowering<'ir, '_> {
             ]));
         }
         if standard == Standard::IoWrite {
-            return self.writer_value(Runtime::DynIoWrite, proof, made, span);
+            return self.writer_value(Runtime::Dyn(DynWitness::IoWrite), proof, made, span);
         }
         if standard == Standard::IoRead || standard == Standard::Seek {
             return self.writer_value(standard.runtime(), proof, made, span);
@@ -357,7 +358,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.writer_value_with(standard.runtime(), proof, made, vec![reading], span);
         }
         if standard == Standard::FmtWrite {
-            return self.writer_value(Runtime::DynFmtWrite, proof, made, span);
+            return self.writer_value(Runtime::Dyn(DynWitness::FmtWrite), proof, made, span);
         }
         // A shared view and `to_string` read the value the object was made of; a mutable view
         // lends through the place it was made from.
@@ -423,82 +424,5 @@ impl<'ir> Lowering<'ir, '_> {
             parts.push(self.error_held(made, span)?);
         }
         Some(standard.runtime().value().call(parts))
-    }
-
-    /// A compound assignment's object, over the mutable place it was made from, made by the
-    /// constructor of its operator.
-    fn assign_value(
-        &mut self,
-        op: BinaryOp,
-        proof: &Proof,
-        made: &Made<'_>,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let method = assign_method(op);
-        let witness = self.module.witness_type(proof, span)?;
-        let constructor = match made.pointer {
-            Pointer::Mutable => method,
-            Pointer::Shared => format!("{method}Shared"),
-            Pointer::Boxed => format!("{method}Boxed"),
-        };
-        let held = if matches!(made.pointer, Pointer::Mutable)
-            && crate::types::mutable_reference_is_object(made.concrete)
-        {
-            unwritten(made.held.clone(), self.ty(made.concrete, span)?)
-        } else {
-            made.held.clone()
-        };
-        Some(Runtime::DynAssign.value().member(&constructor).call(vec![
-            held,
-            SwiftExpression::Metatype(witness),
-            made.glue.clone(),
-            made.layout.rust(),
-        ]))
-    }
-
-    /// A `dyn Hasher` or a `dyn io::Write`, the runtime's `object`, over the mutable place it was
-    /// made from, dispatching every method through the concrete writer's witness so its
-    /// overrides and Rust's defaults are preserved.
-    fn writer_value(
-        &mut self,
-        object: Runtime,
-        proof: &Proof,
-        made: &Made<'_>,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        self.writer_value_with(object, proof, made, Vec::new(), span)
-    }
-
-    /// The object, handed the witnesses of `supertraits` after `proof`'s.
-    fn writer_value_with(
-        &mut self,
-        object: Runtime,
-        proof: &Proof,
-        made: &Made<'_>,
-        supertraits: Vec<SwiftExpression>,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let witness = self.module.witness_type(proof, span)?;
-        let constructor = match made.pointer {
-            Pointer::Mutable => object.value(),
-            Pointer::Shared => object.value().member("shared"),
-            Pointer::Boxed => object.value().member("boxed"),
-        };
-        let held = if matches!(made.pointer, Pointer::Mutable)
-            && crate::types::mutable_reference_is_object(made.concrete)
-        {
-            unwritten(made.held.clone(), self.ty(made.concrete, span)?)
-        } else {
-            made.held.clone()
-        };
-        Some(
-            constructor.call(
-                [held, SwiftExpression::Metatype(witness)]
-                    .into_iter()
-                    .chain(supertraits)
-                    .chain([made.glue.clone(), made.layout.rust()])
-                    .collect(),
-            ),
-        )
     }
 }

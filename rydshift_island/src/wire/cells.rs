@@ -49,7 +49,7 @@ pub mod referred;
 mod walk;
 
 use self::acts::{Act, Celled, Guard};
-use self::loans::Orphan;
+use self::loans::{Orphan, unwritten_news};
 pub use self::loans::{Sent, send_home};
 pub use self::walk::{Reading, Walker, place, place_elements};
 
@@ -351,49 +351,6 @@ pub(super) fn went_home(number: u64, write: impl FnOnce(&mut Vec<u8>) -> Result<
         Ok(()) => with_local(|local| local.news.append(&mut written)),
         Err(TooLong(_)) => unwritten_news(),
     }
-}
-
-/// Ends the program where what went home cannot be written among the news: the program would go
-/// on with what the island no longer holds, so nothing may unwind past it.
-fn unwritten_news() -> ! {
-    use crate::__rydshift_extern_std::io::Write;
-    // A report standard error refuses has nowhere else to go.
-    let _unheard = crate::__rydshift_extern_std::io::stderr()
-        .write_all(b"rydshift: what a cell holds is too long to go home\n");
-    crate::__rydshift_extern_std::process::abort()
-}
-
-/// Writes cell `number` and what it holds, which goes home as its loan is over.
-fn sent_home(number: u64, output: &mut Vec<u8>) -> Result<(), TooLong> {
-    let Some(mut entry) = forgotten(number) else {
-        return Ok(());
-    };
-    // Another crate's island keeps it, and sends it home.
-    if entry.foreign.is_some() {
-        return Ok(());
-    }
-    let guards = entry.guards(number);
-    // What the cell holds still is the program's, and goes on where the program holds it.
-    mem::forget(entry.homes);
-    let go_home = match entry.numbered {
-        Numbered::Cell { go_home, .. } => go_home,
-        // The loan is over, so nothing reads the value where it was.
-        Numbered::Kept(home) => {
-            home.settle();
-            return Ok(());
-        }
-    };
-    let Some(at) = entry.at else {
-        return Ok(());
-    };
-    let mut written = Vec::new();
-    number.encode(&mut written)?;
-    // SAFETY: the cell is where the walk found it, and its loan is over.
-    referred::celled(|| unsafe {
-        go_home(ptr::with_exposed_provenance(at), guards, &mut written)
-    })?;
-    output.append(&mut written);
-    Ok(())
 }
 
 /// Takes a cell out of those the program reaches by number.

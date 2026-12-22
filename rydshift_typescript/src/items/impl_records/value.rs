@@ -35,6 +35,7 @@ mod either;
 mod extras;
 pub(super) mod lent;
 mod named;
+mod type_arguments;
 
 use caller::member_caller;
 pub(super) use either::object_reference;
@@ -394,40 +395,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|(_, name)| self.js.ident(name))
                 },
             ));
-            // A method with type parameters of its own leaves them all to be inferred, and so
-            // does one of an impl whose bounds name associated types, which it declares.
-            let inferred = own_parameters
-                || !self
-                    .bound_projections(None, &implementation.generics)
-                    .is_empty();
-            let mut type_arguments: Vec<_> = implementation
-                .generics
-                .params
-                .iter()
-                .filter_map(|param| match param.kind {
-                    GenericParamKind::Type if !inferred => {
-                        Some(self.compile_type(&Type::Parameter(param.id.clone())))
-                    }
-                    GenericParamKind::Type | GenericParamKind::Const(_) => None,
-                })
-                .collect();
-            // Then a type for each associated type its signature names, which the function
-            // declares after its own parameters, as the record names it.
-            if !inferred {
-                let parameter_types = function.parameter_types();
-                type_arguments.extend(
-                    self.unresolved_projections(
-                        Some(&implementation.generics),
-                        &function.generics,
-                        parameter_types
-                            .iter()
-                            .map(AsRef::as_ref)
-                            .chain(std::iter::once(&function.output)),
-                    )
-                    .iter()
-                    .map(|projection| self.compile_type(projection)),
-                );
-            }
+            let type_arguments =
+                self.member_type_arguments(implementation, function, own_parameters);
             let call = self.js.call_typed(
                 self.symbol(function.symbol, span),
                 type_arguments,

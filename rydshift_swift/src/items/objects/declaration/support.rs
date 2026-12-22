@@ -6,6 +6,7 @@ use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{Formatted, Receiver};
 use crate::items::objects::{ERROR_HELD, ErrorMethod, IDENTITY_FIELD};
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Argument, Expression, Function as SwiftFunction, Generic, Param, Statement, Type as SwiftType,
@@ -185,7 +186,7 @@ pub(super) fn any_requirement() -> SwiftFunction {
         generics: Vec::new(),
         params: Vec::new(),
         throws: None,
-        output: Runtime::DynAny.ty(Vec::new()),
+        output: Runtime::Dyn(DynWitness::Any).ty(Vec::new()),
         requirements: Vec::new(),
         body: None,
     }
@@ -198,7 +199,7 @@ pub(super) fn any_implementation(holder: Holder, witness: SwiftType) -> SwiftFun
         Holder::Placed => ("place", value),
         Holder::Lent => ("shared", value),
     };
-    let made = Runtime::DynAny.value().call_with(vec![
+    let made = Runtime::Dyn(DynWitness::Any).value().call_with(vec![
         Argument::unlabelled(
             Expression::TypeName(witness)
                 .member("typeId")
@@ -239,7 +240,9 @@ pub(super) fn error_requirements() -> [SwiftFunction; 4] {
         generics: Vec::new(),
         params: Vec::new(),
         throws: None,
-        output: Runtime::DynError.ty(Vec::new()).member("Held", Vec::new()),
+        output: Runtime::Dyn(DynWitness::Error)
+            .ty(Vec::new())
+            .member("Held", Vec::new()),
         requirements: Vec::new(),
         body: None,
     };
@@ -255,13 +258,16 @@ pub(super) fn error_held_implementation(holder: Holder, witness: SwiftType) -> S
         Holder::Placed => ("place", value),
         Holder::Lent => ("shared", value),
     };
-    let made = Runtime::DynError.value().member("Held").call_with(vec![
-        Argument::unlabelled(Expression::SelfValue.member(IDENTITY_FIELD)),
-        Argument {
-            label: Some(label.to_owned()),
-            value: held,
-        },
-    ]);
+    let made = Runtime::Dyn(DynWitness::Error)
+        .value()
+        .member("Held")
+        .call_with(vec![
+            Argument::unlabelled(Expression::SelfValue.member(IDENTITY_FIELD)),
+            Argument {
+                label: Some(label.to_owned()),
+                value: held,
+            },
+        ]);
     let [.., mut function] = error_requirements();
     function.body = Some(vec![Statement::Return(Some(made))]);
     function

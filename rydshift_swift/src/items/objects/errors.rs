@@ -14,6 +14,7 @@ use super::standard::Principal;
 use super::standard_kinds::Standard;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
@@ -119,7 +120,9 @@ fn defaulted(method: ErrorMethod) -> SwiftExpression {
             literal: Literal::Nil,
             ty: method.output(),
         },
-        ErrorMethod::Description => Runtime::DynError.value().member("deprecatedDescription"),
+        ErrorMethod::Description => Runtime::Dyn(DynWitness::Error)
+            .value()
+            .member("deprecatedDescription"),
     }
 }
 
@@ -316,7 +319,10 @@ impl<'ir> Lowering<'ir, '_> {
             } else {
                 value
             };
-            let error = Runtime::DynError.value().member("text").call(vec![text]);
+            let error = Runtime::Dyn(DynWitness::Error)
+                .value()
+                .member("text")
+                .call(vec![text]);
             return Some(SwiftExpression::TypeName(self.ty(&target, span)?).call(vec![error]));
         }
         let Some(proof) = error_proof(proofs, source) else {

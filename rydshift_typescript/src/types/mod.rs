@@ -5,6 +5,7 @@ mod calls;
 pub mod dynamic;
 mod fixed;
 mod iterated;
+mod iterator_classes;
 mod iterators;
 pub(crate) mod known;
 pub(crate) mod lending;

@@ -5,11 +5,7 @@ use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{ObjectBinding, TraitObject, Type};
 
-use super::{ObjectAssociated, ObjectMember, ObjectShape};
-
-fn is_self(ty: &Type) -> bool {
-    matches!(ty, Type::Parameter(id) if id.is_self)
-}
+use super::{ObjectAssociated, ObjectMember, ObjectShape, is_self};
 
 /// `ty`, of the trait the object is of, at what `object` fixes the trait's parameters and the
 /// associated types of `Self` at. An object does not say whose an associated type of the standard

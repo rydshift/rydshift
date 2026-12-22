@@ -13,6 +13,7 @@ use super::shared::Shared;
 use super::values::Valued;
 use super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
@@ -113,7 +114,7 @@ impl SwiftCodegen<'_> {
                 if object.trait_id == TraitId::Std(StdTrait::Any)
                     && witnessed == Witnessed::Format(FmtTrait::Debug) =>
             {
-                runtime_type(Runtime::DynAny, Vec::new()).member("Debug", Vec::new())
+                runtime_type(Runtime::Dyn(DynWitness::Any), Vec::new()).member("Debug", Vec::new())
             }
             Type::TraitObject(_) => {
                 self.error(

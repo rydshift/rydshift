@@ -13,6 +13,7 @@ use super::made::{Made, Pointer};
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 
@@ -26,7 +27,7 @@ impl<'ir> Lowering<'ir, '_> {
         made: &Made<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        Some(Runtime::DynAny.value().call_with(vec![
+        Some(Runtime::Dyn(DynWitness::Any).value().call_with(vec![
             Argument::unlabelled(self.any_identity(proof, span)?),
             self.held_access(made, span)?,
             Argument::unlabelled(made.glue.clone()),
@@ -61,7 +62,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn error_held(&mut self, made: &Made<'_>, span: SpanId) -> Option<SwiftExpression> {
         let access = self.held_access(made, span)?;
         Some(
-            Runtime::DynError
+            Runtime::Dyn(DynWitness::Error)
                 .value()
                 .member("Held")
                 .call_with(vec![Argument::unlabelled(made.layout.identity()), access]),

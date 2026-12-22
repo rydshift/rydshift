@@ -4,18 +4,20 @@
 
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::marker::PhantomData;
-use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, slice, string::String, vec::Vec};
+use crate::__rydshift_extern_std::{boxed::Box, slice, string::String, vec::Vec};
 
-use super::allocations::Lasting;
 use super::cells::{self, Reading, Walker};
 use super::forget::Forget;
 use super::located::Target;
 use super::parts::take_elements;
-use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
+use super::{Decode, Give, Input, Malformed, TooLong};
 
 mod homes;
+mod slices;
+mod text;
 
 pub use self::homes::Homes;
+use self::slices::LentVec;
 
 /// What an export holds of what one parameter borrows. Each value it holds is a copy of the
 /// program's, let go of without the program's destructors once the call is over.
@@ -337,122 +339,6 @@ impl Held {
         // SAFETY: the box lives until the holder drops, which the reference does not outlive,
         // and the reference is the one way to it.
         unsafe { &mut (*at).value }
-    }
-}
-
-/// Text as a borrow of it crosses, which has no room beyond it.
-pub struct LentString(String);
-
-impl LentString {
-    fn read(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let length = input.length()?;
-        let bytes = input.take(length)?;
-        let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;
-        Ok(LentString(text.to_owned()))
-    }
-}
-
-impl Give for LentString {
-    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        super::Encode::encode(self.0.as_str(), output)
-    }
-}
-
-impl Forget for LentString {
-    fn forget(self) {}
-
-    fn walk(&self, walker: &mut Walker) {
-        self.0.walk(walker);
-    }
-}
-
-impl<'held> Lent<'held> for &'held str {
-    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        let placement = super::allocations::read_placement(input)?;
-        let text = LentString::read(input)?;
-        match placement {
-            Some((allocation, offset)) => {
-                let lasting = if held.is_answered {
-                    Lasting::Longer
-                } else {
-                    Lasting::Call
-                };
-                super::allocations::placed(allocation, offset, &text.0, lasting)
-            }
-            None => Ok(held.hold(text).0.as_str()),
-        }
-    }
-}
-
-impl<'held> Lent<'held> for &'held mut str {
-    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        if cells::referred::in_cell() {
-            let (number, waits) = cells::referred::numbered(input)?;
-            if waits {
-                super::allocations::skip_placement(input)?;
-                let text = held.hold_home(number, LentString::read(input)?);
-                return Ok(text.0.as_mut_str());
-            }
-            return cells::referred::read_text_numbered(number, waits, input, None);
-        }
-        super::allocations::skip_placement(input)?;
-        LentString::read(input).map(|text| held.hold_changed(text).into_mut().0.as_mut_str())
-    }
-}
-
-/// Elements as a borrow of a slice crosses: no room beyond them, and no layout.
-pub struct LentVec<Element>(Vec<Element>);
-
-impl<'held, Element: Lent<'held>> LentVec<Element> {
-    fn read(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        let length = input.length()?;
-        take_elements(input, length, |input| Element::lend(input, held)).map(LentVec)
-    }
-}
-
-/// Each element is moved, as a slice lent to change writes them back.
-impl<Element: Give> Give for LentVec<Element> {
-    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_length(self.0.len(), output)?;
-        self.0
-            .into_iter()
-            .try_for_each(|element| element.give(output))
-    }
-}
-
-impl<Element: Forget> Forget for LentVec<Element> {
-    fn forget(self) {
-        self.0.forget();
-    }
-
-    fn walk(&self, walker: &mut Walker) {
-        self.0.walk(walker);
-    }
-}
-
-impl<'held, Element: Lent<'held> + Forget> Lent<'held> for &'held [Element] {
-    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        Element::lend_elements(input, held)
-    }
-}
-
-impl<'held, Element: Lent<'held> + Give + Forget> Lent<'held> for &'held mut [Element] {
-    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        if cells::referred::in_cell() {
-            let (number, waits) = cells::referred::numbered(input)?;
-            if waits {
-                let elements = held.hold_home(number, LentVec::read(input, held)?);
-                return Ok(elements.0.as_mut_slice());
-            }
-            return cells::referred::read_slice_numbered(
-                number,
-                waits,
-                input,
-                |input| Element::lend(input, held),
-                None,
-            );
-        }
-        Element::lend_elements_changed(input, held)
     }
 }
 
