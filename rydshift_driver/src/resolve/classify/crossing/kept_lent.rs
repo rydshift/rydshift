@@ -64,13 +64,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Keeps what the parts of `output` may borrow. An island value keeps what its lifetimes say
-    /// the value of the island's it stands for may borrow. A reference to an error trait object, or
-    /// to what holds an `io::Error`, keeps what it borrows for as long as the program holds the
-    /// error it shows. A
-    /// reference to a value the island keeps, or to a slice of them, borrows through the
-    /// reference, which may point into bytes it was lent, as a value made of them by a cast of its
-    /// pointer does; one to a borrow of such a value borrows the export's borrow through its outer
-    /// references.
+    /// the value of the island's it stands for may borrow. A reference to an error trait object,
+    /// or to what holds an `io::Error`, keeps what it borrows for as long as the program holds the
+    /// error it shows. A reference to a value the island keeps, or to a slice of them, borrows
+    /// through the reference, which may point into bytes it was lent, as a value made of them by a
+    /// cast of its pointer does; one to a borrow of such a value borrows the export's borrow
+    /// through its outer references.
     fn keep_for_output(
         &self,
         inputs: &[Ty<'tcx>],
@@ -102,6 +101,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         }) =>
                 {
                     Some(Why::BorrowsLent)
+                }
+                // An error the program is shown where it is borrows what was lent for as long as
+                // the program holds it (`keep_parameter`).
+                TyKind::Ref(_, borrowed, _)
+                    if self.error_object(*borrowed) || self.holds_io_error(*borrowed) =>
+                {
+                    None
                 }
                 TyKind::Ref(_, borrowed, _) if self.kept_behind(*borrowed) => None,
                 // What it refers to is written with each such value as where the program holds it.
