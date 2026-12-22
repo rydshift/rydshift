@@ -9,7 +9,10 @@
 //! `Reference` is, borrowing what was lent or what was changed; and a `Cow` given back, borrowed
 //! and owned. A struct generic over a type alone borrows only where that type does: lent owning
 //! its cells and given back borrowing them. One changed in place, an iterator over text, stays in
-//! the island with what it borrows.
+//! the island with what it borrows. One a cell holds, beside one lent directly, is read and
+//! written whole in the cell.
+
+use std::cell::{Cell, RefCell};
 
 use crate::aside::set_aside;
 
@@ -279,6 +282,21 @@ pub fn remaining(indices: Indices<'_>) -> usize {
         .map_or(0, |rest| rest.chars().count())
 }
 
+/// Puts a label in the cell it was lent beside, which it was lent directly: what the cell held.
+fn relabelled<'text>(slot: &Cell<Labelled<'text>>, next: Labelled<'text>) -> String {
+    set_aside!();
+    let before = slot.replace(next);
+    format!("{} {}", before.0, before.1)
+}
+
+/// Raises the number of the label the cell holds, which the program changes between calls.
+fn raised_label(shelf: &RefCell<Labelled<'_>>, by: i32) -> String {
+    set_aside!();
+    let mut held = shelf.borrow_mut();
+    held.1 += by;
+    format!("{} {}", held.0, held.1)
+}
+
 pub fn main() {
     let mut scratch = String::from("old");
     println!("{:?}", read_text("plain", &mut scratch));
@@ -389,4 +407,14 @@ pub fn main() {
     let mut walking = indices("abc");
     walking.next();
     println!("{} left", remaining(walking));
+    let first = String::from("first");
+    let second = String::from("second");
+    let slot = Cell::new(Labelled(&first, 1));
+    println!("{}", relabelled(&slot, Labelled(&second, 2)));
+    let held = slot.into_inner();
+    println!("{} {}", held.0, held.1);
+    let shelf = RefCell::new(Labelled(&first, 3));
+    println!("{}", raised_label(&shelf, 4));
+    shelf.borrow_mut().1 += 10;
+    println!("{}", raised_label(&shelf, 1));
 }
