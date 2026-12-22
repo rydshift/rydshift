@@ -78,7 +78,7 @@ impl<'a> TsCodegen<'_, 'a> {
         [indexed, key]: [&Expression; 2],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let layout = self.body.get()?.element_layout(span)?;
+        let layout = self.layout_at(span)?;
         let (lays_out, operands) = self.laid_out_collection(kind, layout)?;
         let traits: &[StdTrait] = match kind {
             CollectionKind::VecDeque => &[],

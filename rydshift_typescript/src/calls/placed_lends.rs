@@ -46,10 +46,6 @@ impl<'a> TsCodegen<'_, 'a> {
         None
     }
 
-    fn layout_at(&self, span: SpanId) -> Option<ElementLayout> {
-        self.body.get()?.element_layout(span)
-    }
-
     /// Lays out the receiver of the call of `item` at `span`, the first of `values`, where the
     /// call lends what a cell or a map's entry holds and the crate reads where that lies.
     pub(crate) fn lay_out_lender(
@@ -114,11 +110,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         self.js.call(
             self.runtime_member(RuntimeValue::RefCell, "laidOut"),
-            [
-                cell,
-                self.js.bigint(&size.to_string()),
-                self.js.bigint(&first.to_string()),
-            ],
+            [cell, size, first],
         )
     }
 
@@ -193,6 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return made;
         }
         let layout = self.layout_at(span);
+        let laid_out = layout.is_some();
         let (Some(ElementLayout::Payloads { first, second, .. }), Some(lying)) =
             (layout, self.referent_address(receiver))
         else {
@@ -201,7 +194,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .zip(&held)
                 .filter_map(|(part, how)| how.map(|_| part))
             {
-                if layout.is_some() {
+                if laid_out {
                     self.addresses
                         .borrow_mut()
                         .through(holder.as_ref().clone(), part.clone());
@@ -211,7 +204,12 @@ impl<'a> TsCodegen<'_, 'a> {
             return made;
         };
         let placing = |position: usize| {
+            let generic = matches!(
+                parts.get(position),
+                Some(Type::Parameter(_) | Type::Projection { .. })
+            );
             let member = match held.get(position).copied().flatten() {
+                Some(Held::Value) if generic => "placedGeneric",
                 Some(Held::Value) if function == OptionResultFunction::OptionAsRef => "placedValue",
                 Some(Held::Value) => "placed",
                 Some(Held::Object) => "placedPart",
@@ -219,24 +217,15 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             self.runtime_member(RuntimeValue::Ptr, member)
         };
-        let bigint = |offset: u64| self.js.bigint(&offset.to_string());
         if function == OptionResultFunction::ResultAsMut {
             return self.js.call(
                 self.runtime_member(RuntimeValue::Ptr, "resultPlaced"),
-                [
-                    made,
-                    lying,
-                    bigint(first),
-                    placing(0),
-                    bigint(second),
-                    placing(1),
-                ],
+                [made, lying, first, placing(0), second, placing(1)],
             );
         }
-        let payload = self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "at"),
-            [lying, bigint(first)],
-        );
+        let payload = self
+            .js
+            .call(self.runtime_member(RuntimeValue::Ptr, "at"), [lying, first]);
         // An option written `None` tells TypeScript nothing of what it holds.
         let Some(part) = parts.first() else {
             return made;

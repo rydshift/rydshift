@@ -142,6 +142,8 @@ pub struct Body {
     /// where their types are known: what a back end that holds them by value places them by.
     #[serde(default)]
     pub element_layouts: Vec<(SpanId, ElementLayout)>,
+    /// The same of each whose types are generic.
+    pub handed_layouts: Vec<(SpanId, HandedLayout)>,
     /// The positions of each call of the standard library's at a span that hand a shared
     /// reference as a value of one of the callee's own type parameters, which it keeps as it is
     /// handed, where a parameter declared a reference is handed what that refers to.
@@ -149,34 +151,112 @@ pub struct Body {
     pub generic_operands: Vec<(SpanId, Vec<usize>)>,
 }
 
-/// How a collection's elements lie, as rustc lays out what holds them.
+/// How a collection's elements lie, as rustc lays out what holds them: in `Bytes`, a number where
+/// their types are known.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub enum ElementLayout {
+pub enum ElementLayout<Bytes = u64> {
     /// In a row, `size` bytes each at `align`: a slice's, a vector's or a deque's. Elements of no
     /// size lie at their alignment.
-    Row { size: u64, align: u64 },
+    Row { size: Bytes, align: Bytes },
     /// In a hash table's entries of `size` bytes at `align`, the key `key` bytes into one and the
     /// value `value`. Entries of no size lie at their alignment, as hashbrown's buckets do.
     Entries {
-        size: u64,
-        align: u64,
-        key: u64,
-        value: u64,
+        size: Bytes,
+        align: Bytes,
+        key: Bytes,
+        value: Bytes,
     },
     /// In a B-tree's nodes of `node` bytes: keys of `key` bytes in a row from `keys`, and values
     /// of `value` bytes from `values`.
     Nodes {
-        node: u64,
-        key: u64,
-        value: u64,
-        keys: u64,
-        values: u64,
+        node: Bytes,
+        key: Bytes,
+        value: Bytes,
+        keys: Bytes,
+        values: Bytes,
     },
     /// In what holds one of them, of `size` bytes: an option's payload `first` bytes in, a
     /// result's `Ok` payload `first` and its `Err` payload `second`, and a cell's or a lock's value
     /// `first`, as a linked list's element does in its node.
     /// Where there is one, `second` is `first`.
-    Payloads { size: u64, first: u64, second: u64 },
+    Payloads {
+        size: Bytes,
+        first: Bytes,
+        second: Bytes,
+    },
+}
+
+impl<Bytes> ElementLayout<Bytes> {
+    /// The layout with each of its measures as `measure` gives it.
+    pub fn measured<Measured>(
+        self,
+        mut measure: impl FnMut(Bytes) -> Option<Measured>,
+    ) -> Option<ElementLayout<Measured>> {
+        Some(match self {
+            Self::Row { size, align } => ElementLayout::Row {
+                size: measure(size)?,
+                align: measure(align)?,
+            },
+            Self::Entries {
+                size,
+                align,
+                key,
+                value,
+            } => ElementLayout::Entries {
+                size: measure(size)?,
+                align: measure(align)?,
+                key: measure(key)?,
+                value: measure(value)?,
+            },
+            Self::Nodes {
+                node,
+                key,
+                value,
+                keys,
+                values,
+            } => ElementLayout::Nodes {
+                node: measure(node)?,
+                key: measure(key)?,
+                value: measure(value)?,
+                keys: measure(keys)?,
+                values: measure(values)?,
+            },
+            Self::Payloads {
+                size,
+                first,
+                second,
+            } => ElementLayout::Payloads {
+                size: measure(size)?,
+                first: measure(first)?,
+                second: measure(second)?,
+            },
+        })
+    }
+}
+
+/// How the elements lie of a collection of a generic type: as the layouts the item is handed at
+/// `site` measure them.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct HandedLayout {
+    pub site: crate::layout::LayoutSite,
+    pub elements: ElementLayout<HandedBytes>,
+}
+
+/// A measure of the layout at `layout` among those a site hands.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum HandedBytes {
+    Size {
+        layout: usize,
+    },
+    Align {
+        layout: usize,
+    },
+    /// How far into it `field` of `variant` lies.
+    Field {
+        layout: usize,
+        variant: usize,
+        field: usize,
+    },
 }
 
 /// A borrow at `span` rustc promotes to a constant of its own, of `size` bytes.
@@ -283,6 +363,18 @@ impl Body {
             .find_map(|(at, layout)| (*at == span).then_some(*layout))
     }
 
+    /// The same where their types are generic.
+    pub fn handed_layout(&self, span: SpanId) -> Option<&HandedLayout> {
+        self.handed_layouts
+            .iter()
+            .find_map(|(at, layout)| (*at == span).then_some(layout))
+    }
+
+    /// Whether what the standard call or the index at `span` gives references to is laid out.
+    pub fn lays_out(&self, span: SpanId) -> bool {
+        self.element_layout(span).is_some() || self.handed_layout(span).is_some()
+    }
+
     /// Whether the operand at `position` of the standard call at `span` hands a shared reference
     /// as a value of one of the callee's type parameters.
     pub fn generic_operand(&self, span: SpanId, position: usize) -> bool {
@@ -359,6 +451,7 @@ impl Body {
             framings: Vec::new(),
             promoted_borrows: Vec::new(),
             element_layouts: Vec::new(),
+            handed_layouts: Vec::new(),
             generic_operands: Vec::new(),
             value: Expression {
                 kind: ExpressionKind::Literal(Literal::Unit),

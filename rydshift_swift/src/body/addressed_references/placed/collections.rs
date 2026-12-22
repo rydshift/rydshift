@@ -13,7 +13,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::Lowering;
-use super::{bytes, element_row};
+use super::element_row;
 use crate::calls::indexing::IndexSite;
 use crate::calls::indexing::collections::Looked;
 use crate::runtime::Runtime;
@@ -32,14 +32,15 @@ enum Given {
 /// The layout of a collection of `kind`, as the runtime takes it.
 pub(in crate::body::addressed_references) fn collection_row(
     kind: CollectionKind,
-    layout: ElementLayout,
+    layout: ElementLayout<SwiftExpression>,
 ) -> Option<SwiftExpression> {
     match (kind, layout) {
-        (CollectionKind::VecDeque | CollectionKind::BinaryHeap, ElementLayout::Row { .. }) => {
-            element_row(layout)
-        }
+        (
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap,
+            row @ ElementLayout::Row { .. },
+        ) => element_row(row),
         // A list's element lies in its node, which is an object of its own.
-        (CollectionKind::LinkedList, ElementLayout::Payloads { first, .. }) => Some(bytes(first)),
+        (CollectionKind::LinkedList, ElementLayout::Payloads { first, .. }) => Some(first),
         (
             CollectionKind::HashMap | CollectionKind::HashSet,
             ElementLayout::Entries {
@@ -48,12 +49,11 @@ pub(in crate::body::addressed_references) fn collection_row(
                 key,
                 value,
             },
-        ) => Some(Runtime::EntryRow.value().call(vec![
-            bytes(size),
-            bytes(align),
-            bytes(key),
-            bytes(value),
-        ])),
+        ) => Some(
+            Runtime::EntryRow
+                .value()
+                .call(vec![size, align, key, value]),
+        ),
         (
             CollectionKind::BTreeMap | CollectionKind::BTreeSet,
             ElementLayout::Nodes {
@@ -75,7 +75,7 @@ pub(in crate::body::addressed_references) fn collection_row(
                 .into_iter()
                 .map(|(label, value)| Argument {
                     label: Some(label.to_owned()),
-                    value: bytes(value),
+                    value,
                 })
                 .collect(),
             ),
@@ -195,7 +195,7 @@ impl<'ir> Lowering<'ir, '_> {
         if !places {
             return None;
         }
-        let layout = self.body.element_layout(span);
+        let layout = self.layout_at(span);
         let (Some(member), Some(row)) = (
             placed_member(kind, operation),
             layout.and_then(|layout| collection_row(kind, layout)),
@@ -258,7 +258,7 @@ impl<'ir> Lowering<'ir, '_> {
         if !given.is_some_and(|given| self.held_part(given)) {
             return None;
         }
-        let layout = self.body.element_layout(span)?;
+        let layout = self.layout_at(span)?;
         let row = collection_row(kind, layout)?;
         let caller = handed_location(call);
         let location = match caller {

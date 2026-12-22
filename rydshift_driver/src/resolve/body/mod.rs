@@ -81,6 +81,8 @@ pub struct BodyResolver<'r, 'tcx> {
     /// The indexes of arrays that are made of their slices (`note_sliced`), each with whether what
     /// borrows the element is a mutable borrow.
     pub(in crate::resolve) sliced_indexes: FxHashMap<ExprId, bool>,
+    /// The same of each whose types are generic (`Body::handed_layouts`).
+    pub(in crate::resolve) handed_layouts: Vec<(SpanId, rydshift_ir::body::HandedLayout)>,
     /// How the elements lie that each standard getter call gives references to
     /// (`Body::element_layouts`).
     pub(in crate::resolve) element_layouts: Vec<(
@@ -154,6 +156,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             promoted_borrows: Vec::new(),
             sliced_indexes: FxHashMap::default(),
             element_layouts: Vec::new(),
+            handed_layouts: Vec::new(),
             generic_operands: Vec::new(),
             pending: crate::resolve::calls::element_layouts::Pending::default(),
         }
@@ -228,6 +231,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             framings: self.framings,
             promoted_borrows: self.promoted_borrows,
             element_layouts: self.element_layouts,
+            handed_layouts: self.handed_layouts,
             generic_operands: self.generic_operands,
         }
     }

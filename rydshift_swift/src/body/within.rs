@@ -2,14 +2,14 @@
 //! generic, by the layouts the item is handed (`rydshift_ir::coercion::HandedWithin`), which the
 //! runtime reads the offsets of fields and the sizes of elements out of.
 
-use rydshift_ir::body::BoundWithin;
+use rydshift_ir::body::{BoundWithin, ElementLayout, HandedBytes};
 use rydshift_ir::coercion::{HandedPart, PlaceWithin};
 use rydshift_ir::symbol::SpanId;
 
 use super::Lowering;
 use super::operators::infix;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal};
+use crate::swift::{Expression as SwiftExpression, Literal, Type as SwiftType};
 
 /// Where a place lies in what it is a part of.
 #[derive(Clone, Copy, Debug)]
@@ -20,7 +20,7 @@ pub(crate) enum Within {
 }
 
 /// The literal `value`.
-fn unsigned(value: u64) -> SwiftExpression {
+pub(crate) fn unsigned(value: u64) -> SwiftExpression {
     SwiftExpression::Literal(Literal::Integer {
         magnitude: u128::from(value),
         negative: false,
@@ -37,6 +37,48 @@ impl From<BoundWithin> for Within {
 }
 
 impl Lowering<'_, '_> {
+    /// How what the standard call or the index at `span` gives references to lies: as rustc lays it
+    /// out, or, of a generic type, as the layouts the item is handed measure it.
+    pub(crate) fn layout_at(&self, span: SpanId) -> Option<ElementLayout<SwiftExpression>> {
+        if let Some(layout) = self.body.element_layout(span) {
+            return layout.measured(|bytes| Some(unsigned(bytes)));
+        }
+        let handed = self.body.handed_layout(span)?;
+        let kinds = self
+            .module
+            .site_layouts(handed.site, span)?
+            .into_iter()
+            .map(|layout| {
+                self.module
+                    .layout_kind(layout, span)
+                    .map(SwiftExpression::Metatype)
+            })
+            .collect::<Option<Vec<_>>>()?;
+        let pointers = || Runtime::RawPointers.value();
+        let measure = |member: &str, layout: usize| {
+            let laid = pointers()
+                .member("handedLayout")
+                .call(vec![kinds.get(layout)?.clone()]);
+            Some(
+                SwiftExpression::TypeName(SwiftType::named("Swift", &["UInt"]))
+                    .call(vec![laid.member(member)]),
+            )
+        };
+        handed.elements.measured(|bytes| match bytes {
+            HandedBytes::Size { layout } => measure("size", layout),
+            HandedBytes::Align { layout } => measure("align", layout),
+            HandedBytes::Field {
+                layout,
+                variant,
+                field,
+            } => Some(pointers().member("handedField").call(vec![
+                kinds.get(layout)?.clone(),
+                unsigned(u64::try_from(variant).ok()?),
+                unsigned(u64::try_from(field).ok()?),
+            ])),
+        })
+    }
+
     /// Where the place the borrow at `span` borrows lies within what it is a part of.
     pub(crate) fn place_within(&self, span: SpanId) -> Option<Within> {
         self.body

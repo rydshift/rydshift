@@ -19,7 +19,6 @@ use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use super::super::references::without_copy;
-use super::placed::bytes;
 use super::placed::collections::collection_row;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
@@ -74,7 +73,7 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let held = held.first().filter(|held| self.held_part(held))?;
-        let Some(ElementLayout::Payloads { first, .. }) = self.body.element_layout(span) else {
+        let Some(ElementLayout::Payloads { first, .. }) = self.layout_at(span) else {
             self.unplaced(held, span);
             return None;
         };
@@ -83,7 +82,7 @@ impl<'ir> Lowering<'ir, '_> {
             values
                 .and_then(|values| values.into_iter().next())
                 .map(|cell| {
-                    let borrowed = cell.member(member).call(vec![bytes(first)]);
+                    let borrowed = cell.member(member).call(vec![first]);
                     if panics { borrowed.tried() } else { borrowed }
                 }),
         )
@@ -113,12 +112,13 @@ impl<'ir> Lowering<'ir, '_> {
         if held.is_empty() {
             return None;
         }
-        let layout = self.body.element_layout(span);
+        let layout = self.layout_at(span);
+        let laid_out = layout.is_some();
         let Some(ElementLayout::Payloads { first, second, .. }) =
             layout.filter(|_| self.module.addressed_pointee(holder))
         else {
             for part in held {
-                if layout.is_some() {
+                if laid_out {
                     self.module
                         .context
                         .addresses
@@ -137,12 +137,12 @@ impl<'ir> Lowering<'ir, '_> {
         let object = |position: usize| parts.get(position).is_some_and(mutable_reference_is_object);
         let (member, offsets) = if function == OptionResultFunction::ResultAsMut {
             match (object(0), object(1)) {
-                (true, _) => ("asMutOkObjectPlaced", vec![bytes(second)]),
-                (false, true) => ("asMutErrObjectPlaced", vec![bytes(first)]),
-                (false, false) => ("asMutPlaced", vec![bytes(first), bytes(second)]),
+                (true, _) => ("asMutOkObjectPlaced", vec![second]),
+                (false, true) => ("asMutErrObjectPlaced", vec![first]),
+                (false, false) => ("asMutPlaced", vec![first, second]),
             }
         } else {
-            ("asMutPlaced", vec![bytes(first)])
+            ("asMutPlaced", vec![first])
         };
         Some(place.map(|place| place.member(member).call(offsets)))
     }
@@ -158,11 +158,11 @@ impl<'ir> Lowering<'ir, '_> {
         let Type::Std(StdType::Mutex | StdType::RwLock, held) = ty.peel_references() else {
             return lock;
         };
-        let Some(ElementLayout::Payloads { first, .. }) = self.body.element_layout(span) else {
+        let Some(ElementLayout::Payloads { first, .. }) = self.layout_at(span) else {
             return lock;
         };
         if held.first().is_some_and(|held| self.held_part(held)) {
-            lock.member("laidOut").call(vec![bytes(first)])
+            lock.member("laidOut").call(vec![first])
         } else {
             lock
         }
@@ -206,7 +206,7 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let entry = arguments.first()?;
-        self.body.element_layout(expression.span)?;
+        self.layout_at(expression.span)?;
         let lent = self.value(entry, out)?;
         Some(Some(
             self.laid_out_entry(lent, entry, expression.span)
@@ -406,8 +406,7 @@ impl<'ir> Lowering<'ir, '_> {
             return lent;
         };
         let row = self
-            .body
-            .element_layout(span)
+            .layout_at(span)
             .and_then(|layout| collection_row(kind, layout));
         let Some(row) = row else {
             self.unplaced(value, span);

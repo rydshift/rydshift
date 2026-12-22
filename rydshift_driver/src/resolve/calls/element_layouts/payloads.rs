@@ -3,16 +3,16 @@
 //! value in the map's table or node.
 
 use rustc_abi::VariantIdx;
-use rustc_middle::ty::layout::LayoutCx;
 use rustc_middle::ty::{GenericArg, GenericArgsRef, Ty, TyKind};
 use rustc_span::{Symbol, sym};
-use rydshift_ir::body::ElementLayout;
+use rydshift_ir::body::{ElementLayout, HandedBytes};
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::{LibraryFunction, locks};
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 
+use super::measures::{Measured, struct_field};
 use crate::resolve::body::BodyResolver;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -22,7 +22,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &self,
         item: StdItem,
         receiver: Ty<'tcx>,
-    ) -> Option<ElementLayout> {
+    ) -> Option<Measured<'tcx>> {
         if matches!(
             item,
             StdItem::OptionResult(
@@ -71,18 +71,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Where the payloads of `holder`, an option or a result, lie: `Some`'s, or `Ok`'s and `Err`'s.
-    fn payload_layout(&self, holder: Ty<'tcx>) -> Option<ElementLayout> {
+    fn payload_layout(&self, holder: Ty<'tcx>) -> Option<Measured<'tcx>> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(adt, _) = holder.kind() else {
             return None;
         };
-        let laid = self.laid_out(holder)?;
-        let cx = LayoutCx::new(tcx, self.typing_env);
         let payload = |name: Symbol| {
             let variant = adt.variants().iter_enumerated().find_map(
                 |(index, variant): (VariantIdx, _)| (variant.name == name).then_some(index),
             )?;
-            Some(laid.for_variant(&cx, variant).fields.offset(0).bytes())
+            Some(HandedBytes::Field {
+                layout: 0,
+                variant: variant.index(),
+                field: 0,
+            })
         };
         let (first, second) = if tcx.is_diagnostic_item(sym::Option, adt.did()) {
             let some = payload(sym::Some)?;
@@ -92,16 +94,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else {
             return None;
         };
-        Some(ElementLayout::Payloads {
-            size: laid.size.bytes(),
-            first,
-            second,
+        Some(Measured {
+            layouts: vec![holder],
+            elements: ElementLayout::Payloads {
+                size: HandedBytes::Size { layout: 0 },
+                first,
+                second,
+            },
         })
     }
 
-    /// Where the value of `cell`, a `RefCell` or a lock whose field `held` it is, lies in it. One of a value whose size only its
-    /// pointer knows has no one place for it.
-    pub(super) fn cell_layout(&self, cell: Ty<'tcx>, held: &str) -> Option<ElementLayout> {
+    /// Where the value of `cell`, a `RefCell` or a lock whose field `held` it is, lies in it. One of
+    /// a value whose size only its pointer knows has no one place for it.
+    pub(super) fn cell_layout(&self, cell: Ty<'tcx>, held: &str) -> Option<Measured<'tcx>> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(adt, _) = cell.kind() else {
             return None;
@@ -109,17 +114,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if !adt.is_struct() || !cell.is_sized(tcx, self.typing_env) {
             return None;
         }
-        let field = adt
-            .non_enum_variant()
-            .fields
-            .iter()
-            .position(|field| field.name.as_str() == held)?;
-        let laid = self.laid_out(cell)?;
-        let value = laid.fields.offset(field).bytes();
-        Some(ElementLayout::Payloads {
-            size: laid.size.bytes(),
-            first: value,
-            second: value,
+        let value = struct_field(cell, held)?;
+        Some(Measured {
+            layouts: vec![cell],
+            elements: ElementLayout::Payloads {
+                size: HandedBytes::Size { layout: 0 },
+                first: value,
+                second: value,
+            },
         })
     }
 

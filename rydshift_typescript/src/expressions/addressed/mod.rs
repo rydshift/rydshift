@@ -255,7 +255,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             if lying.is_none()
                 && let Some(placed) = self.placed_slice_element(place)
             {
-                return placed;
+                return self.generic_part(placed, &pointee);
             }
             if lying.is_none() {
                 if let Some(placed) = self.placed_guarded_part(inner, place) {
@@ -312,7 +312,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             return self.literal_text(text, constant.body.value.span);
         }
         if let Some(placed) = self.placed_lent(inner).or_else(|| self.placed_index(inner)) {
-            return placed;
+            return self.generic_part(placed, &pointee);
         }
         self.given_through(inner, &pointee);
         let value = self.compile_expr(expression);

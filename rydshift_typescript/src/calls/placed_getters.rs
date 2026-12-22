@@ -37,7 +37,8 @@ enum ObjectsGiven {
 /// The placed getter of a collection's call: its member, and how what it gives holds objects.
 pub(crate) struct PlacedGetter {
     member: &'static str,
-    objects: Option<ObjectsGiven>,
+    /// The part of `Ptr` each `Ref` it gives is given as, where that is not the `Ref`.
+    given: Option<(ObjectsGiven, &'static str)>,
 }
 
 /// How a getter lends what it gives.
@@ -168,7 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if !places {
             return None;
         }
-        let layout = self.body.get()?.element_layout(span)?;
+        let layout = self.layout_at(span)?;
         let laid_out = self.laid_out_collection(call.kind, layout)?;
         let receiver = values.first_mut()?;
         let held = std::mem::replace(receiver, self.js.null());
@@ -188,7 +189,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     (Lent::Shared, Some(part)) => self.places_element(part),
                     (Lent::Mutable | Lent::Shared, None) => false,
                 };
-                let member = if kept {
+                let member = if kept && lending == Lent::Shared && part.is_some_and(generic) {
+                    "genericPart"
+                } else if kept {
                     "keptPart"
                 } else if object(part) {
                     "objectPart"
@@ -200,16 +203,25 @@ impl<'a> TsCodegen<'_, 'a> {
             values.push(part(key, Lent::Shared));
             values.push(part(value, lent));
         }
-        let objects = match given {
-            Given::Keys => object(key),
-            Given::Values => object(value),
-            Given::Entries => false,
+        // An object is given as itself, and what may be one as generic code holds it.
+        let part = match given {
+            Given::Keys => key,
+            Given::Values => value,
+            Given::Entries => None,
+        };
+        let given_as = if object(part) {
+            Some("objectPart")
+        } else if lent == Lent::Shared && part.is_some_and(generic) {
+            Some("genericPart")
+        } else {
+            None
         };
         Some(PlacedGetter {
             member: placed_member(call.kind, operation)?,
             // A heap's guard lends the object where it lies itself (`Ptr.guardedObject`).
-            objects: (objects && operation != CollectionOperation::PeekMut)
-                .then(|| gives_one(operation)),
+            given: given_as
+                .filter(|_| operation != CollectionOperation::PeekMut)
+                .map(|part| (gives_one(operation), part)),
         })
     }
 
@@ -224,17 +236,22 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(collection_namespace(kind), placed.member),
             values,
         );
-        match placed.objects {
+        match placed.given {
             None => given,
-            Some(ObjectsGiven::One) => self.js.call(
+            Some((ObjectsGiven::One, part)) => self.js.call(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
-                [given, self.runtime_member(RuntimeValue::Ptr, "objectPart")],
+                [given, self.runtime_member(RuntimeValue::Ptr, part)],
             ),
             // An iterator of them is the same kind of iterator, of the objects.
-            Some(ObjectsGiven::Each) => self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "objectParts"),
-                [given],
-            ),
+            Some((ObjectsGiven::Each, part)) => {
+                let parts = if part == "objectPart" {
+                    "objectParts"
+                } else {
+                    "genericParts"
+                };
+                self.js
+                    .call(self.runtime_member(RuntimeValue::Ptr, parts), [given])
+            }
         }
     }
 
@@ -243,7 +260,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn laid_out_collection(
         &self,
         kind: CollectionKind,
-        layout: ElementLayout,
+        layout: ElementLayout<JsExpression<'a>>,
     ) -> Option<(JsExpression<'a>, Vec<JsExpression<'a>>)> {
         let (namespace, member, operands) = self.collection_layout(kind, layout)?;
         Some((self.runtime_member(namespace, member), operands))
@@ -253,7 +270,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn entry_layout(
         &self,
         kind: CollectionKind,
-        layout: ElementLayout,
+        layout: ElementLayout<JsExpression<'a>>,
     ) -> Option<(RuntimeValue, Vec<JsExpression<'a>>)> {
         self.collection_layout(kind, layout)
             .map(|(namespace, _, operands)| (namespace, operands))
@@ -264,9 +281,8 @@ impl<'a> TsCodegen<'_, 'a> {
     fn collection_layout(
         &self,
         kind: CollectionKind,
-        layout: ElementLayout,
+        layout: ElementLayout<JsExpression<'a>>,
     ) -> Option<(RuntimeValue, &'static str, Vec<JsExpression<'a>>)> {
-        let bigint = |value: u64| self.js.bigint(&value.to_string());
         Some(match (kind, layout) {
             (
                 CollectionKind::HashMap,
@@ -279,27 +295,23 @@ impl<'a> TsCodegen<'_, 'a> {
             ) => (
                 RuntimeValue::HashMap,
                 "laidOutEntries",
-                vec![bigint(size), bigint(align), bigint(key), bigint(value)],
+                vec![size, align, key, value],
             ),
-            (CollectionKind::HashSet, ElementLayout::Entries { size, align, .. }) => (
-                RuntimeValue::HashSet,
-                "laidOutElements",
-                vec![bigint(size), bigint(align)],
-            ),
-            (CollectionKind::VecDeque, ElementLayout::Row { size, align }) => (
-                RuntimeValue::VecDeque,
-                "laidOutElements",
-                vec![bigint(size), bigint(align)],
-            ),
+            (CollectionKind::HashSet, ElementLayout::Entries { size, align, .. }) => {
+                (RuntimeValue::HashSet, "laidOutElements", vec![size, align])
+            }
+            (CollectionKind::VecDeque, ElementLayout::Row { size, align }) => {
+                (RuntimeValue::VecDeque, "laidOutElements", vec![size, align])
+            }
             (CollectionKind::BinaryHeap, ElementLayout::Row { size, align }) => (
                 RuntimeValue::BinaryHeap,
                 "laidOutElements",
-                vec![bigint(size), bigint(align)],
+                vec![size, align],
             ),
             (CollectionKind::LinkedList, ElementLayout::Payloads { size, first, .. }) => (
                 RuntimeValue::LinkedList,
                 "laidOutElements",
-                vec![bigint(size), bigint(first)],
+                vec![size, first],
             ),
             (
                 CollectionKind::BTreeMap | CollectionKind::BTreeSet,
@@ -312,11 +324,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 },
             ) => {
                 let layout = self.js.object([
-                    ("node".to_owned(), bigint(node)),
-                    ("key".to_owned(), bigint(key)),
-                    ("value".to_owned(), bigint(value)),
-                    ("keys".to_owned(), bigint(keys)),
-                    ("values".to_owned(), bigint(values)),
+                    ("node".to_owned(), node),
+                    ("key".to_owned(), key),
+                    ("value".to_owned(), value),
+                    ("keys".to_owned(), keys),
+                    ("values".to_owned(), values),
                 ]);
                 let (namespace, member) = if kind == CollectionKind::BTreeMap {
                     (RuntimeValue::BTreeMap, "laidOutNodes")
@@ -475,4 +487,10 @@ fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option
         return None;
     };
     Some(member)
+}
+
+/// Whether `part` is of a type parameter, whose references generic code holds as an object where
+/// what it is instantiated at is one.
+fn generic(part: &Type) -> bool {
+    matches!(part, Type::Parameter(_) | Type::Projection { .. })
 }

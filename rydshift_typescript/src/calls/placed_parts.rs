@@ -156,6 +156,22 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.call(member(placed), [made, lying])
     }
 
+    /// `placed`, the `Ref` of a `pointee`, as generic code holds a reference to a type parameter:
+    /// an object as itself, where it lies.
+    pub(crate) fn generic_part(
+        &self,
+        placed: JsExpression<'a>,
+        pointee: &Type,
+    ) -> JsExpression<'a> {
+        if !matches!(pointee, Type::Parameter(_) | Type::Projection { .. }) {
+            return placed;
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "genericPart"),
+            [placed],
+        )
+    }
+
     /// `given`, what a placed getter of a row of `element`s gives, `one` or an iterator of each, as
     /// generic code holds references to a type parameter: an object as itself, where it lies.
     pub(crate) fn generic_parts(

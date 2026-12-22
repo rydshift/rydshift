@@ -5,11 +5,10 @@
 use rustc_hir::Mutability;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgsRef, Instance, InstanceKind, Ty, TyKind, TypeVisitableExt};
+use rustc_middle::ty::{GenericArgsRef, Instance, InstanceKind, Ty, TyKind};
 use rustc_span::{Span, sym};
-use rydshift_ir::body::{ElementLayout, HandedBorrow};
+use rydshift_ir::body::{ElementLayout, HandedBytes, HandedLayout};
 use rydshift_ir::call::std_methods::StdTraitMethodName;
-use rydshift_ir::coercion::HandedWithin;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::item::StdItem;
@@ -17,7 +16,10 @@ use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
 
+mod measures;
 mod payloads;
+
+use measures::{Measured, row_layout, struct_field};
 
 use super::super::selection::revealed;
 use super::site::CallSite;
@@ -29,8 +31,8 @@ use crate::resolve::classify::crossing::std_type_of;
 #[derive(Default)]
 pub(in crate::resolve) struct Pending {
     layouts: Vec<ElementLayout>,
-    /// The same of a row of elements of a generic type, by the layouts the item is handed.
-    handed: Vec<HandedWithin>,
+    /// The same of those of a generic type, by the layouts the item is handed.
+    handed: Vec<HandedLayout>,
     operands: Vec<Vec<usize>>,
 }
 
@@ -61,7 +63,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .layouts
             .drain(mark.layouts.min(self.pending.layouts.len())..)
             .collect();
-        let handed: Vec<HandedWithin> = self
+        let handed: Vec<HandedLayout> = self
             .pending
             .handed
             .drain(mark.handed.min(self.pending.handed.len())..)
@@ -72,11 +74,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .drain(mark.operands.min(self.pending.operands.len())..)
             .collect();
         if let Some(at) = at {
-            self.handed_borrows.extend(
-                handed
-                    .into_iter()
-                    .map(|within| HandedBorrow { span: at, within }),
-            );
+            self.handed_layouts
+                .extend(handed.into_iter().map(|layout| (at, layout)));
             self.element_layouts
                 .extend(layouts.into_iter().map(|layout| (at, layout)));
             self.generic_operands
@@ -90,14 +89,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let Some(receiver) = site.operands.first().map(|ty| ty.peel_refs()) else {
             return;
         };
-        if receiver.has_param() {
-            if gives_element_references(item) {
-                self.record_generic_row(receiver, site.span);
-            }
-            return;
-        }
-        if let Some(layout) = self.lent_part_layout(item, receiver) {
-            self.pending.layouts.push(layout);
+        if let Some(measured) = self.lent_part_layout(item, receiver) {
+            self.record_measured(measured, site.span);
             return;
         }
         if !gives_element_references(item) {
@@ -107,10 +100,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let layout = if let StdItem::CollectionMethod(call) = item {
             self.collection_layout(call.kind, receiver)
         } else {
-            self.row_layout(receiver)
+            row_layout(receiver)
         };
-        if let Some(layout) = layout {
-            self.pending.layouts.push(layout);
+        if let Some(measured) = layout {
+            self.record_measured(measured, site.span);
         }
     }
 
@@ -127,12 +120,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if !row || !self.thir[index].ty.is_usize() {
             return;
         }
-        if indexed.has_param() {
-            self.record_generic_row(indexed, self.thir[lhs].span);
-            return;
-        }
-        if let Some(layout) = self.row_layout(indexed) {
-            self.pending.layouts.push(layout);
+        if let Some(measured) = row_layout(indexed) {
+            self.record_measured(measured, self.thir[lhs].span);
         }
     }
 
@@ -156,31 +145,29 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let (Some(indexed), Some(index)) = (types.next(), types.next()) else {
             return;
         };
-        if indexed.has_param() {
-            if index.is_usize() {
-                self.record_generic_row(indexed, span);
-            }
-            return;
-        }
         let row = match indexed.kind() {
             TyKind::Slice(_) => true,
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };
         let layout = if row {
-            index.is_usize().then(|| self.row_layout(indexed)).flatten()
+            index.is_usize().then(|| row_layout(indexed)).flatten()
         } else {
             self.held_layout(indexed)
         };
-        if let Some(layout) = layout {
-            self.pending.layouts.push(layout);
+        if let Some(measured) = layout {
+            self.record_measured(measured, span);
         }
     }
 
     /// How what `receiver`, a collection of `kind`, holds lies.
-    fn collection_layout(&self, kind: CollectionKind, receiver: Ty<'tcx>) -> Option<ElementLayout> {
+    fn collection_layout(
+        &self,
+        kind: CollectionKind,
+        receiver: Ty<'tcx>,
+    ) -> Option<Measured<'tcx>> {
         match kind {
-            CollectionKind::VecDeque | CollectionKind::BinaryHeap => self.row_layout(receiver),
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => row_layout(receiver),
             CollectionKind::LinkedList => self.link_layout(receiver),
             CollectionKind::HashMap | CollectionKind::HashSet => self.entry_layout(receiver, kind),
             CollectionKind::BTreeMap => self.node_layout(receiver),
@@ -191,7 +178,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// How what `holder` holds lies, where it is a collection of the standard library's.
-    fn held_layout(&self, holder: Ty<'tcx>) -> Option<ElementLayout> {
+    fn held_layout(&self, holder: Ty<'tcx>) -> Option<Measured<'tcx>> {
         std_type_of(self.resolver.tcx, holder)
             .and_then(CollectionKind::of_std)
             .and_then(|kind| self.collection_layout(kind, holder))
@@ -209,17 +196,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };
-        if borrowed.has_param() {
-            self.record_generic_row(*borrowed, span);
-            return;
-        }
         let layout = if row {
-            self.row_layout(*borrowed)
+            row_layout(*borrowed)
         } else {
             self.held_layout(*borrowed)
         };
-        if let Some(layout) = layout {
-            self.pending.layouts.push(layout);
+        if let Some(measured) = layout {
+            self.record_measured(measured, span);
         }
     }
 
@@ -268,39 +251,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Records how the elements lie of `holder`, a slice, an array or a vector of a generic type,
-    /// by the layout of one the item is handed at `span`.
-    fn record_generic_row(&mut self, holder: Ty<'tcx>, span: Span) {
-        let element = match holder.kind() {
-            TyKind::Slice(element) | TyKind::Array(element, _) => Some(*element),
-            TyKind::Adt(adt, arguments)
-                if self.resolver.tcx.is_diagnostic_item(sym::Vec, adt.did()) =>
-            {
-                arguments.types().next()
-            }
-            _ => None,
-        };
-        if let Some(within) = element.and_then(|element| self.handed_steps(element, &[], span)) {
-            self.pending.handed.push(within);
-        }
-    }
-
-    /// The elements of a slice, an array, a vector or a deque, in a row.
-    fn row_layout(&self, receiver: Ty<'tcx>) -> Option<ElementLayout> {
-        let element = match receiver.kind() {
-            TyKind::Slice(element) | TyKind::Array(element, _) => *element,
-            TyKind::Adt(_, arguments) => arguments.types().next()?,
-            _ => return None,
-        };
-        let laid = self.laid_out(element)?;
-        Some(ElementLayout::Row {
-            size: laid.size.bytes(),
-            align: laid.align.abi.bytes(),
-        })
-    }
-
     /// The entries of a hash map, `(K, V)`, or of a hash set, `(T, ())`, as hashbrown keeps them.
-    fn entry_layout(&self, receiver: Ty<'tcx>, kind: CollectionKind) -> Option<ElementLayout> {
+    fn entry_layout(&self, receiver: Ty<'tcx>, kind: CollectionKind) -> Option<Measured<'tcx>> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(_, arguments) = receiver.kind() else {
             return None;
@@ -312,17 +264,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else {
             parts.next()?
         };
-        let entry = self.laid_out(Ty::new_tup(tcx, &[key, value]))?;
-        Some(ElementLayout::Entries {
-            size: entry.size.bytes(),
-            align: entry.align.abi.bytes(),
-            key: entry.fields.offset(0).bytes(),
-            value: entry.fields.offset(1).bytes(),
+        let field = |field: usize| HandedBytes::Field {
+            layout: 0,
+            variant: 0,
+            field,
+        };
+        Some(Measured {
+            layouts: vec![Ty::new_tup(tcx, &[key, value])],
+            elements: ElementLayout::Entries {
+                size: HandedBytes::Size { layout: 0 },
+                align: HandedBytes::Align { layout: 0 },
+                key: field(0),
+                value: field(1),
+            },
         })
     }
 
     /// The nodes of a B-tree map: its `LeafNode<K, V>`, reached through its root's `NodeRef`.
-    fn node_layout(&self, map: Ty<'tcx>) -> Option<ElementLayout> {
+    fn node_layout(&self, map: Ty<'tcx>) -> Option<Measured<'tcx>> {
         let TyKind::Adt(_, arguments) = map.kind() else {
             return None;
         };
@@ -331,30 +290,21 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let root = self.field_named(map, "root")?;
         let node_ref = first_argument(root)?;
         let leaf = first_argument(self.field_named(node_ref, "node")?)?;
-        let laid = self.laid_out(leaf)?;
-        let offset = |name: &str| {
-            let TyKind::Adt(adt, _) = leaf.kind() else {
-                return None;
-            };
-            let index = adt
-                .non_enum_variant()
-                .fields
-                .iter()
-                .position(|field| field.name.as_str() == name)?;
-            Some(laid.fields.offset(index).bytes())
-        };
-        Some(ElementLayout::Nodes {
-            node: laid.size.bytes(),
-            key: self.size_of(key)?,
-            value: self.size_of(value)?,
-            keys: offset("keys")?,
-            values: offset("vals")?,
+        Some(Measured {
+            layouts: vec![leaf, key, value],
+            elements: ElementLayout::Nodes {
+                node: HandedBytes::Size { layout: 0 },
+                key: HandedBytes::Size { layout: 1 },
+                value: HandedBytes::Size { layout: 2 },
+                keys: struct_field(leaf, "keys")?,
+                values: struct_field(leaf, "vals")?,
+            },
         })
     }
 
     /// Where an element of the linked list `list` lies in its node, reached through its head's
     /// `Option<NonNull<Node<T>>>`.
-    fn link_layout(&self, list: Ty<'tcx>) -> Option<ElementLayout> {
+    fn link_layout(&self, list: Ty<'tcx>) -> Option<Measured<'tcx>> {
         let node = first_argument(first_argument(self.field_named(list, "head")?)?)?;
         self.cell_layout(node, "element")
     }

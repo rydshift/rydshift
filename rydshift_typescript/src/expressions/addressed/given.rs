@@ -17,7 +17,6 @@ use super::super::super::TsCodegen;
 use super::super::super::calls::string::placed_text::holds_text_pieces;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::iterator::IterMethod;
-use super::super::within::Within;
 use super::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -300,17 +299,8 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The size and alignment of the elements of the row the driver lays out at `span`.
     pub(crate) fn row_layout(&self, span: SpanId) -> Option<[JsExpression<'a>; 2]> {
-        let body = self.body.get()?;
-        // The elements of a generic row lie as the layout the item is handed says.
-        let Some(layout) = body.element_layout(span) else {
-            body.handed_within(span)?;
-            return self.element_layout(Within::Handed(span), None);
-        };
-        match layout {
-            ElementLayout::Row { size, align } => Some([
-                self.js.bigint(&size.to_string()),
-                self.js.bigint(&align.to_string()),
-            ]),
+        match self.layout_at(span)? {
+            ElementLayout::Row { size, align } => Some([size, align]),
             ElementLayout::Entries { .. }
             | ElementLayout::Nodes { .. }
             | ElementLayout::Payloads { .. } => None,
@@ -349,9 +339,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether the call at `span` is a getter of the standard library's whose elements the driver
     /// lays out, which the back end places what it gives in.
     pub(crate) fn placed_getter(&self, span: SpanId) -> bool {
-        self.body.get().is_some_and(|body| {
-            body.element_layout(span).is_some() || body.handed_within(span).is_some()
-        })
+        self.body.get().is_some_and(|body| body.lays_out(span))
     }
 }
 

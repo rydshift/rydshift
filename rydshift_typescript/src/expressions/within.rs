@@ -3,7 +3,7 @@
 //! runtime reads the offsets of fields and the sizes of elements out of.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::body::BoundWithin;
+use rydshift_ir::body::{BoundWithin, ElementLayout, HandedBytes};
 use rydshift_ir::coercion::{HandedPart, PlaceWithin};
 use rydshift_ir::symbol::SpanId;
 
@@ -137,5 +137,43 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js
                 .call(self.runtime_member(RuntimeValue::Ptr, "handedSize"), [root]),
         )
+    }
+
+    /// How what the standard call or the index at `span` gives references to lies: as rustc lays it
+    /// out, or, of a generic type, as the layouts the item is handed measure it.
+    pub(crate) fn layout_at(&self, span: SpanId) -> Option<ElementLayout<JsExpression<'a>>> {
+        let body = self.body.get()?;
+        if let Some(layout) = body.element_layout(span) {
+            return layout.measured(|bytes| Some(self.js.bigint(&bytes.to_string())));
+        }
+        let handed = body.handed_layout(span)?;
+        let pointers = |member: &str| self.runtime_member(RuntimeValue::Ptr, member);
+        let layout_of = |layout: usize| {
+            self.site_layouts(Some(handed.site), span)
+                .into_iter()
+                .nth(layout)
+        };
+        handed.elements.measured(|bytes| {
+            Some(match bytes {
+                HandedBytes::Size { layout } => {
+                    self.js.call(pointers("handedSize"), [layout_of(layout)?])
+                }
+                HandedBytes::Align { layout } => {
+                    self.js.call(pointers("handedAlign"), [layout_of(layout)?])
+                }
+                HandedBytes::Field {
+                    layout,
+                    variant,
+                    field,
+                } => self.js.call(
+                    pointers("handedField"),
+                    [
+                        layout_of(layout)?,
+                        self.js.number(f64::from(u32::try_from(variant).ok()?)),
+                        self.js.number(f64::from(u32::try_from(field).ok()?)),
+                    ],
+                ),
+            })
+        })
     }
 }

@@ -60,6 +60,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.framings.append(&mut inner.framings);
         self.promoted_borrows.append(&mut inner.promoted_borrows);
         self.element_layouts.append(&mut inner.element_layouts);
+        self.handed_layouts.append(&mut inner.handed_layouts);
         self.generic_operands.append(&mut inner.generic_operands);
     }
 

@@ -23,9 +23,8 @@ use rydshift_ir::types::{Ty, Type};
 
 use super::super::Lowering;
 use super::super::references::without_copy;
-use crate::body::within::Within;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
 /// What a getter of a row of elements gives: the member of `MutSlice` that gives it, and whether
 /// it is handed a position.
@@ -35,22 +34,12 @@ struct RowGetter {
     positioned: bool,
 }
 
-/// An unsigned integer literal, as a layout's sizes and offsets are written.
-pub(super) fn bytes(value: u64) -> SwiftExpression {
-    SwiftExpression::Literal(Literal::Integer {
-        magnitude: u128::from(value),
-        negative: false,
-    })
-}
-
 /// The runtime's `ElementRow` of `layout`, where it is a row.
-pub(super) fn element_row(layout: ElementLayout) -> Option<SwiftExpression> {
+pub(super) fn element_row(layout: ElementLayout<SwiftExpression>) -> Option<SwiftExpression> {
     match layout {
-        ElementLayout::Row { size, align } => Some(
-            Runtime::ElementRow
-                .value()
-                .call(vec![bytes(size), bytes(align)]),
-        ),
+        ElementLayout::Row { size, align } => {
+            Some(Runtime::ElementRow.value().call(vec![size, align]))
+        }
         ElementLayout::Entries { .. }
         | ElementLayout::Nodes { .. }
         | ElementLayout::Payloads { .. } => None,
@@ -208,14 +197,9 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// How the elements lie of the row the driver lays out at `at`: as rustc does, or as the layout
-    /// the item is handed says for a generic one.
+    /// How the elements lie of the row the driver lays out at `at`.
     fn row_at(&self, at: SpanId) -> Option<SwiftExpression> {
-        if let Some(layout) = self.body.element_layout(at) {
-            return element_row(layout);
-        }
-        self.body.handed_within(at)?;
-        self.element_row(Within::Handed(at), None)
+        self.layout_at(at).and_then(element_row)
     }
 
     /// The `MutSlice` of where the elements of `receiver` lie: a vector's own, an array's place,

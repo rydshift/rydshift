@@ -295,7 +295,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// Whether the call at `span` is a getter of the standard library's whose elements the driver
     /// lays out, which the back end places what it gives in.
     pub(crate) fn placed_getter(&self, span: SpanId) -> bool {
-        self.body.element_layout(span).is_some() || self.body.handed_within(span).is_some()
+        self.body.lays_out(span)
     }
 }
 

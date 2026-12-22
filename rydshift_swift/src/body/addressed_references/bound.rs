@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use super::super::patterns::Matched;
-use super::placed::bytes;
+use super::super::within::unsigned;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
@@ -227,7 +227,7 @@ fn element_address(
         .member("elementAddress")
         .call(vec![
             row.member("laidOut").call(vec![layout]),
-            bytes(element.index),
+            unsigned(element.index),
             SwiftExpression::Literal(Literal::Bool(element.from_end)),
         ])
 }
