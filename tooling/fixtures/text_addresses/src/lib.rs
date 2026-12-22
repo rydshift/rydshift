@@ -6,3 +6,4 @@
 
 pub mod lent_text;
 pub mod text_addresses;
+pub mod text_pieces;

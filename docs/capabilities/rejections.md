@@ -52,7 +52,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::swiftui_conformances` | n/a | held | n/a | n/a |
 | `fail::swiftui_opaque_types` | n/a | held | n/a | n/a |
 | `fail::swiftui_requirements` | n/a | held | n/a | n/a |
-| `fail::text_addresses` | held | n/a | n/a | n/a |
 | `fail::threads` | held | n/a | n/a | n/a |
 | `fail::track_caller_closure_function_pointer` | held | held | not held | not held |
 | `fail::relayed_elsewhere` | held | held | not held | not held |
