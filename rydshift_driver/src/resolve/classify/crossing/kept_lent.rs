@@ -4,14 +4,16 @@
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{
-    ClauseKind, GenericArgsRef, Region, Ty, TyKind, TypeVisitableExt, TypingEnv,
+    ClauseKind, GenericArgsRef, Region, TraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv, Upcast,
 };
+use rustc_span::sym;
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, HeldFor, Lend};
 use rydshift_ir::island::classification::refusals::{CannotCross, Why};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::proxies::values::is_values_module_of_any;
 use super::{Crosser, Refused, Walked};
+use crate::resolve::selection::{holds, std_trait_def};
 
 /// The parameters of a function and what it gives back, as their types cross.
 pub(super) struct Declared<'item, 'tcx> {
@@ -77,6 +79,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         lends: &mut [Lend],
     ) -> Result<(), Refused> {
         let tcx = self.tcx();
+        // What an `Arc` keeps may be let go of on another thread, where the island's copy of
+        // what it borrows then drops.
+        let across = output
+            .walk()
+            .filter_map(|part| part.as_type())
+            .any(|part| matches!(part.kind(), TyKind::Adt(adt, _) if tcx.is_diagnostic_item(sym::Arc, adt.did())));
         for part in output.walk().filter_map(|part| part.as_type()) {
             let never = match part.kind() {
                 TyKind::Adt(adt, _)
@@ -105,6 +113,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
             for (input, lend) in inputs.iter().zip(lends.iter_mut()) {
                 if !outlived.any(&lent_regions(*input, lend), &borrowed) {
                     continue;
+                }
+                if across && !self.is_send(input.peel_refs()) {
+                    return Err(Refused::of(
+                        tcx.erase_and_anonymize_regions(part),
+                        Some(Why::BorrowsLent),
+                    ));
                 }
                 let why = match &never {
                     Some(why) => why.clone(),
@@ -327,6 +341,21 @@ impl<'tcx> Outlived<'tcx> {
 }
 
 /// The lifetimes `ty` names, but for `'static`.
+impl<'tcx> Crosser<'_, 'tcx> {
+    /// Whether a value of `ty` may be dropped on another thread than the one that made it.
+    fn is_send(&self, ty: Ty<'tcx>) -> bool {
+        let tcx = self.tcx();
+        let ty = tcx.erase_and_anonymize_regions(ty);
+        std_trait_def(tcx, StdTrait::Send).is_some_and(|send| {
+            holds(
+                tcx,
+                TypingEnv::fully_monomorphized(),
+                TraitRef::new(tcx, send, [ty]).upcast(tcx),
+            )
+        })
+    }
+}
+
 fn regions(ty: Ty<'_>) -> Vec<Region<'_>> {
     ty.walk()
         .filter_map(|part| part.as_region())

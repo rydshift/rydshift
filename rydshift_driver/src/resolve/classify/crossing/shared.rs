@@ -35,8 +35,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
         {
             return Err(Refused::of(ty, None));
         }
-        // What an `Rc` borrows of the calls that gave it is kept until its value is dropped; an
-        // `Arc` may be let go of on another thread than the one that keeps that.
+        // What an `Rc` or an `Arc` borrows of the calls that gave it is kept until its value is
+        // dropped, on whichever thread that is (`wire/kept.rs`); a weak reference keeps none of it.
         let borrows = |part: GenericArg<'tcx>| part.as_region().is_some_and(|one| !one.is_static());
         if self.std_type(ty) != Some(StdType::Rc)
             && self.holds_kept(held)

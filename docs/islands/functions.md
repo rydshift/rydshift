@@ -348,8 +348,9 @@ generic over a lifetime, or a reference to one, may borrow what the island keeps
 program lends it shared as bytes, which a value made of them by a cast of its pointer points into, which the export then keeps for as long as the handle lives (`HeldFor::Values`,
 `wire/kept.rs`): every export enters a frame, what is kept is shared by the frame and each value
 the call gives, a value given back or lent hands what it keeps to the call it goes to, and the
-last of them to be dropped frees it. A shown value or slice keeps it until another is shown where
-it is. A value lent to change, or that may change through a shared reference, may store what
+last of them to be dropped frees it, on whichever thread drops it: an `Arc` may be let go of on
+another, so what it borrows has to be `Send`. A shown value or slice keeps it until another is
+shown where it is. A value lent to change, or that may change through a shared reference, may store what
 another parameter borrows for as long as the value's own lifetime, or for longer: it keeps what the
 call keeps from the end of the call (`Lend::Storing`, `kept::storing`, `crossing/kept_lent.rs`). A method of an island value of a family generic over lifetimes is an export whose frame
 keeps what it keeps in the frame of the call that bound the family's types, whose lifetimes those

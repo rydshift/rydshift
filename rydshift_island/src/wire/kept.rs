@@ -2,12 +2,13 @@
 //! answers borrow is kept for the call: the program's answer lives in the program, so a reference
 //! in it is read into a value the island keeps, and lent from there for as long as the reference
 //! may live, which is within the export's call. What a value the island keeps borrows of the
-//! export's arguments is kept by every value the call gives, until the last of them is dropped.
+//! export's arguments is kept by every value the call gives, until the last of them is dropped,
+//! on whichever thread that is: an `Arc` the call gives may be let go of on another.
 
 use crate::__rydshift_extern_std::any::Any;
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::collections::BTreeMap;
-use crate::__rydshift_extern_std::rc::Rc;
+use crate::__rydshift_extern_std::sync::{Arc, Mutex, PoisonError};
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::cells;
@@ -59,6 +60,13 @@ struct Shared {
     free: unsafe fn(*mut ()),
 }
 
+// SAFETY: a value the call kept reaches another thread only in what an `Arc` the call gives
+// keeps, which the driver lets cross only where each value it may borrow is `Send` and `Sync`
+// (`shared.rs` of the driver's crossing), so it may be read and dropped there.
+unsafe impl Send for Shared {}
+// SAFETY: as for `Send`: nothing reads the value through a `Shared`, which only frees it.
+unsafe impl Sync for Shared {}
+
 impl Drop for Shared {
     fn drop(&mut self) {
         // SAFETY: `free` is the one `keep_shared` paired with the box, which drops once here.
@@ -74,11 +82,21 @@ unsafe fn free_shared<Value>(at: *mut ()) {
 std::thread_local! {
     /// What each export on the thread that entered a frame keeps, innermost last.
     static FRAMES: RefCell<Vec<Kept>> = const { RefCell::new(Vec::new()) };
-    /// What each value the host holds by its address keeps, where it keeps anything.
-    static HANDLED: RefCell<BTreeMap<usize, Keeps>> = const { RefCell::new(BTreeMap::new()) };
-    /// What each value or slice of them the host was shown keeps, where it keeps anything, as
-    /// last shown: kept, at most, until another is shown at the same address.
-    static SHOWN: RefCell<BTreeMap<usize, Keeps>> = const { RefCell::new(BTreeMap::new()) };
+}
+
+/// What each value the host holds by its address keeps, where it keeps anything: a value given
+/// on one thread may be let go of on another.
+static HANDLED: Mutex<BTreeMap<usize, Keeps>> = Mutex::new(BTreeMap::new());
+/// What each value or slice of them the host was shown keeps, where it keeps anything, as last
+/// shown: kept, at most, until another is shown at the same address.
+static SHOWN: Mutex<BTreeMap<usize, Keeps>> = Mutex::new(BTreeMap::new());
+
+/// `body` of `table`, whole even where a holder panicked, as each change to it is made whole.
+fn with_table<Answer>(
+    table: &Mutex<BTreeMap<usize, Keeps>>,
+    body: impl FnOnce(&mut BTreeMap<usize, Keeps>) -> Answer,
+) -> Answer {
+    body(&mut table.lock().unwrap_or_else(PoisonError::into_inner))
 }
 
 /// The frame of an export's call, which drops what it kept as the call ends.
@@ -198,7 +216,7 @@ fn kept_at<Value>(value: Value) -> *mut Value {
 /// Where `value` is kept, as `keep_shared` keeps it, freed by `free`.
 fn kept_with<Value>(value: Value, free: unsafe fn(*mut ())) -> *mut Value {
     let at = Box::into_raw(Box::new(value));
-    let kept = Rc::new(Shared {
+    let kept = Arc::new(Shared {
         at: at.cast::<()>(),
         free,
     });
@@ -213,11 +231,11 @@ fn kept_with<Value>(value: Value, free: unsafe fn(*mut ())) -> *mut Value {
 /// What a value the island gives keeps of what its call's arguments were read into, each by where
 /// its count is, so that what two values both keep is kept once.
 #[derive(Clone, Default)]
-pub struct Keeps(BTreeMap<*const Shared, Rc<Shared>>);
+pub struct Keeps(BTreeMap<usize, Arc<Shared>>);
 
 impl Keeps {
-    fn add(&mut self, kept: Rc<Shared>) {
-        self.0.insert(Rc::as_ptr(&kept), kept);
+    fn add(&mut self, kept: Arc<Shared>) {
+        self.0.insert(Arc::as_ptr(&kept).expose_provenance(), kept);
     }
 
     /// Keeps what `other` keeps too.
@@ -253,7 +271,7 @@ impl Keeps {
 pub fn handed(address: usize) {
     let keeps = Keeps::now();
     if !keeps.0.is_empty() {
-        HANDLED.with_borrow_mut(|handled| handled.insert(address, keeps));
+        with_table(&HANDLED, |handled| handled.insert(address, keeps));
     }
 }
 
@@ -269,9 +287,7 @@ pub fn storing(address: usize) {
 
 /// What the value at `address`, which the host gave back or let go of, kept.
 pub fn handed_back(address: usize) -> Keeps {
-    HANDLED
-        .with_borrow_mut(|handled| handled.remove(&address))
-        .unwrap_or_default()
+    with_table(&HANDLED, |handled| handled.remove(&address)).unwrap_or_default()
 }
 
 /// Records what a value or the elements at `address`, which the host is shown, keep: what the
@@ -279,16 +295,15 @@ pub fn handed_back(address: usize) -> Keeps {
 pub fn shown(address: usize) {
     let keeps = Keeps::now();
     if !keeps.0.is_empty() {
-        SHOWN.with_borrow_mut(|shown| shown.insert(address, keeps));
+        with_table(&SHOWN, |shown| shown.insert(address, keeps));
     }
 }
 
 /// Hands what the value or the elements at `address`, which the host lends, keep to the
 /// innermost call too, for what the call gives that borrows the same.
 pub fn lent(address: usize) {
-    let keeps = HANDLED
-        .with_borrow(|handled| handled.get(&address).cloned())
-        .or_else(|| SHOWN.with_borrow(|shown| shown.get(&address).cloned()));
+    let keeps = with_table(&HANDLED, |handled| handled.get(&address).cloned())
+        .or_else(|| with_table(&SHOWN, |shown| shown.get(&address).cloned()));
     if let Some(keeps) = keeps {
         keeps.adopt();
     }
