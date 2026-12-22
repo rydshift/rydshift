@@ -40,6 +40,9 @@ pub(crate) use supertraits::declaring;
 #[derive(Clone, Copy)]
 pub(crate) enum Receiver {
     Shared,
+    /// `&self` whose place the method keeps, as the crate reads its address: a `MutRef` of the
+    /// value, at where the object's value lies.
+    Kept,
     /// `&mut self` the method keeps beyond the call: a `MutRef` of the value.
     Mutable,
     /// `&mut self` whose borrow ends with the call: the value's place, `inout`.
@@ -302,7 +305,9 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         let kind = match receiver_of(receiver)? {
             Receiver::Mutable if requirement_place(method, 0).is_some() => Receiver::Passed,
+            Receiver::Shared if self.kept_receiver(method) => Receiver::Kept,
             kind @ (Receiver::Shared
+            | Receiver::Kept
             | Receiver::Mutable
             | Receiver::Passed
             | Receiver::Boxed

@@ -17,16 +17,16 @@ pub(crate) mod signatures;
 
 use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::coercion::CoercionKind;
-use rydshift_ir::located::handed_location;
-use rydshift_ir::std_item::item::StdItem;
-use rydshift_ir::std_item::ops::OpsFunction;
-use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::{Code, Function, Param};
+use rydshift_ir::located::handed_location;
 use rydshift_ir::places::{
     Keeping, Parameter, PlaceRoot, Use, formatted_reference, place_root, read_again,
 };
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -79,7 +79,9 @@ impl SwiftCodegen<'_> {
     /// slice the `MutSlice` of where its elements lie.
     pub(crate) fn addressed_type(&self, pointee: &Type, span: SpanId) -> Option<SwiftType> {
         Some(match pointee {
-            Type::Slice(element) => Runtime::MutSlice.ty(vec![self.swift_type(element, Some(span))?]),
+            Type::Slice(element) => {
+                Runtime::MutSlice.ty(vec![self.swift_type(element, Some(span))?])
+            }
             _ => Runtime::MutRef.ty(vec![self.swift_type(pointee, Some(span))?]),
         })
     }
@@ -98,8 +100,7 @@ impl<'ir> Lowering<'ir, '_> {
             .index
             .function(symbol)
             .is_some_and(|(_, function)| {
-                self.module
-                    .addressed_parameter(function, &function.output)
+                self.module.addressed_parameter(function, &function.output)
             })
     }
 
@@ -183,9 +184,14 @@ impl<'ir> Lowering<'ir, '_> {
             }
             if let Type::Slice(_) = pointee.as_ref() {
                 let value = self.value(place, out)?;
-                return Some(self.unplaced_addressed(unplaced_slice(value), pointee, keeping, span));
+                return Some(self.unplaced_addressed(
+                    unplaced_slice(value),
+                    pointee,
+                    keeping,
+                    span,
+                ));
             }
-            let within = self.body.borrow_within(inner.span);
+            let within = self.place_within(inner.span);
             let lying = self.borrowed_address(inner, place, within);
             if lying.is_none()
                 && let Some(placed) = self.placed_element(place, out)
@@ -221,7 +227,9 @@ impl<'ir> Lowering<'ir, '_> {
             ]));
         }
         Some(match pointee.as_ref() {
-            Type::Slice(_) => self.unplaced_addressed(unplaced_slice(value), pointee, keeping, span),
+            Type::Slice(_) => {
+                self.unplaced_addressed(unplaced_slice(value), pointee, keeping, span)
+            }
             _ => self.unplaced_addressed(fixed(value), pointee, keeping, span),
         })
     }
@@ -252,7 +260,10 @@ impl<'ir> Lowering<'ir, '_> {
                 if matches!(call.item, CallItem::Std(StdItem::Ops(OpsFunction::Index)))
                     && let [base, index] = arguments.as_slice()
                     && !matches!(index.ty.peel_references(), Type::Int(_))
-                    && let Type::Reference { mutable, pointee: indexed } = &base.ty
+                    && let Type::Reference {
+                        mutable,
+                        pointee: indexed,
+                    } = &base.ty
                     && matches!(**indexed, Type::Slice(_))
                     && (*mutable || self.module.addressed_reference(&base.ty)) =>
             {
@@ -261,8 +272,7 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Coerce {
                 kind: CoercionKind::Unsize,
                 operand,
-            } if matches!(&operand.ty, Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Array { .. })) =>
-            {
+            } if matches!(&operand.ty, Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Array { .. })) => {
                 Some(self.addressed_array(operand, pointee, span, out))
             }
             _ => None,
@@ -327,7 +337,9 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let lying = self.literal_address(operand).or_else(|| self.referent_address(operand));
+        let lying = self
+            .literal_address(operand)
+            .or_else(|| self.referent_address(operand));
         let array = self.value(operand, out)?;
         let place = match lying {
             Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![
@@ -497,7 +509,9 @@ impl<'ir> Lowering<'ir, '_> {
 /// `MutSlice(slice: RawPointers.fixed(value))`: the `MutSlice` of a shared slice made of no place
 /// Swift names.
 pub(crate) fn unplaced_slice(value: SwiftExpression) -> SwiftExpression {
-    Runtime::MutSlice.value().call_labelled("slice", fixed(value))
+    Runtime::MutSlice
+        .value()
+        .call_labelled("slice", fixed(value))
 }
 
 /// `RawPointers.fixed(value)`: a `MutRef` of a shared reference made of no place Swift names.

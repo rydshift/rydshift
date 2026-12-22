@@ -1,0 +1,114 @@
+//! Where a place lies in what it is a part of: as rustc laid it out, or, where their types are
+//! generic, by the layouts the item is handed (`rydshift_ir::coercion::HandedWithin`), which the
+//! runtime reads the offsets of fields and the sizes of elements out of.
+
+use rydshift_ir::coercion::{HandedPart, PlaceWithin};
+use rydshift_ir::symbol::SpanId;
+
+use super::Lowering;
+use super::operators::infix;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Literal};
+
+/// Where a place lies in what it is a part of.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Within {
+    Laid(PlaceWithin),
+    /// By the layouts handed for the borrow at this span.
+    Handed(SpanId),
+}
+
+/// The literal `value`.
+fn unsigned(value: u64) -> SwiftExpression {
+    SwiftExpression::Literal(Literal::Integer {
+        magnitude: u128::from(value),
+        negative: false,
+    })
+}
+
+impl Lowering<'_, '_> {
+    /// Where the place the borrow at `span` borrows lies within what it is a part of.
+    pub(crate) fn place_within(&self, span: SpanId) -> Option<Within> {
+        self.body
+            .borrow_within(span)
+            .map(Within::Laid)
+            .or_else(|| self.body.handed_within(span).map(|_| Within::Handed(span)))
+    }
+
+    /// `within`, laid out by rustc, or else where the borrow at `span` lies by what is handed.
+    pub(crate) fn laid_or_handed(
+        &self,
+        within: Option<PlaceWithin>,
+        span: SpanId,
+    ) -> Option<Within> {
+        within.map(Within::Laid).or_else(|| self.place_within(span))
+    }
+
+    /// The layouts the borrow at `span` is handed, each as its metatype.
+    fn handed_kinds(&self, span: SpanId) -> Option<(Vec<SwiftExpression>, &[HandedPart])> {
+        let handed = self.body.handed_within(span)?;
+        let mut kinds = Vec::new();
+        for layout in self.module.site_layouts(handed.site, span)? {
+            kinds.push(SwiftExpression::Metatype(
+                self.module.layout_kind(layout, span)?,
+            ));
+        }
+        Some((kinds, &handed.parts))
+    }
+
+    /// The bytes into what it is a part of the place lies, a `Swift.UInt`.
+    pub(crate) fn within_offset(&self, within: Within) -> Option<SwiftExpression> {
+        let span = match within {
+            Within::Laid(laid) => return Some(unsigned(laid.offset)),
+            Within::Handed(span) => span,
+        };
+        let (kinds, parts) = self.handed_kinds(span)?;
+        let pointers = || Runtime::RawPointers.value();
+        let mut laid = 0u64;
+        let mut offset: Option<SwiftExpression> = None;
+        for part in parts {
+            let step = match *part {
+                HandedPart::Laid(bytes) => {
+                    laid = laid.checked_add(bytes)?;
+                    continue;
+                }
+                HandedPart::Field {
+                    layout,
+                    variant,
+                    field,
+                } => pointers().member("handedField").call(vec![
+                    kinds.get(layout)?.clone(),
+                    unsigned(u64::try_from(variant).ok()?),
+                    unsigned(u64::try_from(field).ok()?),
+                ]),
+                HandedPart::Element { layout, index } => pointers()
+                    .member("handedElement")
+                    .call(vec![kinds.get(layout)?.clone(), unsigned(index)]),
+            };
+            offset = Some(match offset {
+                Some(before) => infix("+", before, step),
+                None => step,
+            });
+        }
+        Some(match offset {
+            Some(handed) if laid == 0 => handed,
+            Some(handed) => infix("+", handed, unsigned(laid)),
+            None => unsigned(laid),
+        })
+    }
+
+    /// The bytes what the place is a part of spans, a `Swift.Int`.
+    pub(crate) fn within_size(&self, within: Within) -> Option<SwiftExpression> {
+        let span = match within {
+            Within::Laid(laid) => return Some(unsigned(laid.size)),
+            Within::Handed(span) => span,
+        };
+        let (kinds, _) = self.handed_kinds(span)?;
+        Some(
+            Runtime::RawPointers
+                .value()
+                .member("handedSize")
+                .call(vec![kinds.into_iter().next()?]),
+        )
+    }
+}

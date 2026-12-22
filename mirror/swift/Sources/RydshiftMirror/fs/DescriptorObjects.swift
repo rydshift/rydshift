@@ -2,7 +2,8 @@
 /// glue and its layout; and the witnesses of each through a view of an object, and of the program's
 /// value a function generic code holds.
 
-public struct DynAsFd: DynamicLayout {
+public struct DynAsFd: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let asFdCall: () throws(Panic) -> ProcessBorrowedFd
     let glue: () throws(Panic) -> Void
     let layout: RustLayout
@@ -24,7 +25,8 @@ public struct DynAsFd: DynamicLayout {
     }
 }
 
-public struct DynAsRawFd: DynamicLayout {
+public struct DynAsRawFd: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let asRawFdCall: () throws(Panic) -> Int32
     let glue: () throws(Panic) -> Void
     let layout: RustLayout
@@ -46,7 +48,8 @@ public struct DynAsRawFd: DynamicLayout {
     }
 }
 
-public struct DynIsTerminal: DynamicLayout {
+public struct DynIsTerminal: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let isTerminalCall: () throws(Panic) -> Swift.Bool
     let glue: () throws(Panic) -> Void
     let layout: RustLayout

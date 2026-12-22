@@ -123,6 +123,35 @@ impl Standard {
         }
     }
 
+    /// Whether the runtime's object says where the value it was made of lies, which a pointer to
+    /// it has as its address: each but a future, which is the runtime's future of what it gives.
+    pub(crate) fn placed(self) -> bool {
+        match self {
+            Standard::Future => false,
+            Standard::Format(_)
+            | Standard::Error
+            | Standard::Hasher
+            | Standard::BuildHasher
+            | Standard::IoWrite
+            | Standard::IoRead
+            | Standard::BufRead
+            | Standard::Seek
+            | Standard::FmtWrite
+            | Standard::View(_)
+            | Standard::ToString
+            | Standard::PartialEq
+            | Standard::PartialOrd
+            | Standard::Deref
+            | Standard::DerefMut
+            | Standard::Index
+            | Standard::IndexMut
+            | Standard::Assign(_)
+            | Standard::Any
+            | Standard::Auto
+            | Standard::Descriptor(_) => true,
+        }
+    }
+
     /// The runtime's type of the object.
     pub(super) fn runtime(self) -> Runtime {
         match self {

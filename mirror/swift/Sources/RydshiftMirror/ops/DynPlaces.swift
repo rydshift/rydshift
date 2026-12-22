@@ -3,7 +3,8 @@
 /// witness, and the glue that drops what it owns. A shared one reads the value it was made of; a
 /// mutable one lends through the place it was made from, or what its box holds.
 
-public struct DynDeref<Viewed>: DynamicLayout {
+public struct DynDeref<Viewed>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let view: () throws(Panic) -> Viewed
     let glue: () throws(Panic) -> Void
     let layout: RustLayout
@@ -33,7 +34,8 @@ public struct DynDeref<Viewed>: DynamicLayout {
     }
 }
 
-public struct DynDerefMut<Viewed, Held>: DynamicLayout {
+public struct DynDerefMut<Viewed, Held>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let view: () throws(Panic) -> Viewed
     let lend: () throws(Panic) -> Held
     let glue: () throws(Panic) -> Void
@@ -88,7 +90,8 @@ public struct DynDerefMut<Viewed, Held>: DynamicLayout {
     }
 }
 
-public struct DynIndex<Key, Read>: DynamicLayout {
+public struct DynIndex<Key, Read>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let reading: (Key, Location) throws(Panic) -> Read
     let glue: () throws(Panic) -> Void
     let layout: RustLayout
@@ -121,7 +124,8 @@ public struct DynIndex<Key, Read>: DynamicLayout {
     }
 }
 
-public struct DynIndexMut<Key, Read, Held>: DynamicLayout {
+public struct DynIndexMut<Key, Read, Held>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let reading: (Key, Location) throws(Panic) -> Read
     let lend: (Key, Location) throws(Panic) -> Held
     let glue: () throws(Panic) -> Void

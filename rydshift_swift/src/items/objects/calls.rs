@@ -202,9 +202,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 (made.clone(), Some(made))
             }
-            Receiver::Shared | Receiver::Mutable | Receiver::Passed | Receiver::Boxed => {
-                (reference, None)
-            }
+            Receiver::Shared
+            | Receiver::Kept
+            | Receiver::Mutable
+            | Receiver::Passed
+            | Receiver::Boxed => (reference, None),
         };
         let base = self.object_base(receiver, reference, span)?;
         let reached = self.supertrait_object(base, object, steps, None, span)?;

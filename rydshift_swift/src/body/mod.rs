@@ -41,6 +41,7 @@ mod slice_addresses;
 mod storage;
 mod suspend;
 mod temporaries;
+pub(crate) mod within;
 
 use crate::generics::crossed::adts::StructCrossing;
 use std::collections::{BTreeMap, BTreeSet};
@@ -172,8 +173,10 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The operands of the call being lowered handed as addressed references' `MutRef`s.
     pub(crate) kept_operands: Vec<&'ir rydshift_ir::expression::Expression>,
     /// Those of them handed to a parameter of a function of the crate's, with the parameter.
-    pub(crate) operand_parameters:
-        Vec<(&'ir rydshift_ir::expression::Expression, rydshift_ir::places::Parameter)>,
+    pub(crate) operand_parameters: Vec<(
+        &'ir rydshift_ir::expression::Expression,
+        rydshift_ir::places::Parameter,
+    )>,
     /// The parameter the addressed reference being lowered is handed to, where it is one of a
     /// function of the crate's.
     pub(crate) handed_to: Option<rydshift_ir::places::Parameter>,

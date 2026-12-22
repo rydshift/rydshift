@@ -350,6 +350,15 @@ impl<'ir> SwiftCodegen<'ir> {
                     },
                     Expression::name("param0").member("value"),
                 ),
+                // The object a kept receiver is handed the `MutRef` of is the object itself,
+                // which says where its value lies.
+                Receiver::Kept => (
+                    Type::Reference {
+                        mutable: true,
+                        pointee: Ty::new(dynamic.clone()),
+                    },
+                    Expression::name("param0").member("value"),
+                ),
                 Receiver::Passed => (dynamic.clone(), Expression::name("param0")),
                 Receiver::Boxed => (
                     Type::Std(StdType::Box, Tys::new(vec![dynamic.clone()])),
@@ -369,9 +378,11 @@ impl<'ir> SwiftCodegen<'ir> {
             let mut params = vec![receiver_param];
             let mut arguments = match method.receiver {
                 Receiver::Counted => vec![Expression::name("param0")],
-                Receiver::Shared | Receiver::Mutable | Receiver::Boxed | Receiver::Passed => {
-                    Vec::new()
-                }
+                Receiver::Shared
+                | Receiver::Kept
+                | Receiver::Mutable
+                | Receiver::Boxed
+                | Receiver::Passed => Vec::new(),
             };
             if method.bounded {
                 let declared = Declaration::Function(self.bounded_witness_method(

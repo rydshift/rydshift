@@ -1,6 +1,7 @@
 /// `dyn fmt::Write`: the place it was made from, written through the concrete writer's witness so
 /// that its own methods and Rust's defaults are kept, and the glue that drops what it owns.
-public struct DynFmtWrite: DynamicLayout {
+public struct DynFmtWrite: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let writeStrCall: (Str) throws(Panic) -> FmtResult
     let writeCharCall: (Unicode.Scalar) throws(Panic) -> FmtResult
     let writeFmtCall: (Arguments) throws(Panic) -> FmtResult

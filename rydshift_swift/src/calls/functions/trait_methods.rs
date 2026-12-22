@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use super::boxed_selves::BoxedToward;
 use crate::body::Lowering;
+use crate::body::addressed_references::signatures::names_parameter;
 use crate::generics::callables::{ErasedAs, ErasedOf, erased, owning_params};
 use crate::generics::handed::Callee;
 use crate::generics::type_params;
@@ -199,13 +200,13 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|position| declared_place(site.params, site.lending, position).is_some())
             .collect();
         // An addressed reference is handed as its `MutRef` where the requirement takes a type
-        // parameter's value.
+        // parameter's value, or a shared reference to one.
         let kept = arguments
             .iter()
             .zip(site.params)
             .filter(|(argument, declared)| {
-                matches!(declared, Type::Parameter(_) | Type::Projection { .. })
-                    && self.module.held_reference(&argument.ty)
+                self.module.refuse_unkept(declared, &argument.ty, span);
+                names_parameter(declared) && self.module.held_reference(&argument.ty)
             })
             .map(|(argument, _)| argument)
             .collect();

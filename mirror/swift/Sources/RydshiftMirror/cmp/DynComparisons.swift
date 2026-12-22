@@ -2,7 +2,8 @@
 /// the concrete type's witness, whose methods it does not override are the trait's defaults for
 /// that type, and the glue that drops what it owns.
 
-public struct DynPartialEq<Rhs>: DynamicLayout {
+public struct DynPartialEq<Rhs>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let equal: (Rhs, Location) throws(Panic) -> Swift.Bool
     let unequal: (Rhs) throws(Panic) -> Swift.Bool
     let glue: () throws(Panic) -> Void
@@ -40,7 +41,8 @@ public struct DynPartialEq<Rhs>: DynamicLayout {
     }
 }
 
-public struct DynPartialOrd<Rhs>: DynamicLayout {
+public struct DynPartialOrd<Rhs>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let equal: (Rhs, Location) throws(Panic) -> Swift.Bool
     let unequal: (Rhs) throws(Panic) -> Swift.Bool
     let compare: (Rhs, Location) throws(Panic) -> Ordering?

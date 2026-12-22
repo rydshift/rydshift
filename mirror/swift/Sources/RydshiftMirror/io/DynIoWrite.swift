@@ -1,6 +1,7 @@
 /// `dyn io::Write`: the place it was made from, written through the concrete writer's witness so
 /// that its own methods and Rust's defaults are kept, and the glue that drops what it owns.
-public struct DynIoWrite: DynamicLayout {
+public struct DynIoWrite: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let writeCall: (ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
     let flushCall: () throws(Panic) -> RustResult<(), IoError>
     let writeAllCall: (ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>

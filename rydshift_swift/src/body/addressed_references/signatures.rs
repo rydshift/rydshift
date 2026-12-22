@@ -1,7 +1,8 @@
 //! Which slots of a function's signature take or give an addressed reference as its `MutRef`:
 //! those of a function that keeps them (`addressed_parameter`), and those a trait declares of a
-//! type parameter or a projection, which generic code holds as what it is instantiated at. Any
-//! other slot takes and gives the value, as a trait's requirement declares it.
+//! type parameter or a projection, or a shared reference to one, which generic code holds as what
+//! it is instantiated at. Any other slot takes and gives the value, as a trait's requirement
+//! declares it.
 
 use rydshift_ir::item::{Function, TraitMethod};
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -67,9 +68,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 let trait_item = index.trait_item(trait_symbol)?;
                 let symbols = &self.context.krate.symbols;
                 let name = symbols.get(function).map(|symbol| &symbol.name);
-                trait_item.methods.iter().find(|method| {
-                    symbols.get(method.symbol).map(|symbol| &symbol.name) == name
-                })
+                trait_item
+                    .methods
+                    .iter()
+                    .find(|method| symbols.get(method.symbol).map(|symbol| &symbol.name) == name)
             }
             Owner::Trait(trait_item) => trait_item.methods.iter().find(|method| {
                 method
@@ -101,13 +103,81 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The Swift type of what a trait's requirement declares at a slot, `ty`: an addressed
-    /// reference of a concrete type is the value, which every impl takes and gives.
-    pub(crate) fn requirement_slot_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
+    /// reference of a concrete type is the value, which every impl takes and gives, and one of a
+    /// type parameter its `MutRef`, which every impl takes and gives of its own type.
+    pub(crate) fn requirement_slot_type(
+        &self,
+        ty: &Type,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
         match ty {
-            Type::Reference { pointee, .. } if self.held_reference(ty) => {
+            Type::Reference { pointee, .. } if self.held_reference(ty) && !names_parameter(ty) => {
                 self.swift_type(pointee, span)
             }
             _ => self.swift_type(ty, span),
+        }
+    }
+
+    /// Refuses `argument`, handed at `declared` of a trait's method, where that is a shared
+    /// reference to a type parameter whose address the crate reads and the argument's type is
+    /// held by value but not addressed: the method takes the `MutRef` of what it is handed, which
+    /// addressing that type makes.
+    pub(crate) fn refuse_unkept(&self, declared: &Type, argument: &Type, span: SpanId) {
+        if let Type::Reference {
+            mutable: false,
+            pointee: declared,
+        } = declared
+            && names_parameter(declared)
+            && self.held_reference(&Type::Reference {
+                mutable: false,
+                pointee: declared.clone(),
+            })
+            && let Type::Reference {
+                mutable: false,
+                pointee,
+            } = argument
+            && !matches!(
+                pointee.as_ref(),
+                Type::Slice(_) | Type::Str | Type::TraitObject(_)
+            )
+            && !self.addressed_pointee(pointee)
+            && matches!(
+                self.pointer_addressing(pointee),
+                Some(crate::types::Addressing::Valued)
+            )
+        {
+            self.context
+                .addresses
+                .borrow_mut()
+                .unplaced(pointee.as_ref().clone(), span);
+        }
+    }
+
+    /// Whether `method` takes its receiver `&Self` as the `MutRef` of the place it was made of:
+    /// where the crate reads the address of a pointer to `Self`, every impl of it does.
+    pub(crate) fn kept_receiver(&self, method: &TraitMethod) -> bool {
+        matches!(
+            method.params.first(),
+            Some(receiver @ Type::Reference { mutable: false, pointee })
+                if matches!(pointee.as_ref(), Type::Parameter(parameter) if parameter.is_self)
+                    && self.held_reference(receiver)
+        )
+    }
+
+    /// Refuses the parameters of `function`, an impl's method, that its trait's method declares
+    /// as shared references to a type parameter whose address the crate reads, where their types
+    /// are held by value but not addressed.
+    pub(crate) fn refuse_unkept_parameters(
+        &self,
+        function: &Function,
+        params: &[Type],
+        span: SpanId,
+    ) {
+        let Some(method) = self.trait_requirement_of(function.symbol) else {
+            return;
+        };
+        for (declared, param) in method.params.iter().zip(params) {
+            self.refuse_unkept(declared, param, span);
         }
     }
 }
@@ -120,7 +190,10 @@ fn declared_at(method: &TraitMethod, slot: Slot) -> Option<&Type> {
     }
 }
 
-/// Whether `declared` is a type parameter, `Self` among them, or a projection.
-fn names_parameter(declared: &Type) -> bool {
-    matches!(declared, Type::Parameter(_) | Type::Projection { .. })
+/// Whether `declared` is a type parameter, `Self` among them, or a projection, or a shared
+/// reference to one.
+pub(crate) fn names_parameter(declared: &Type) -> bool {
+    let parameter = |ty: &Type| matches!(ty, Type::Parameter(_) | Type::Projection { .. });
+    parameter(declared)
+        || matches!(declared, Type::Reference { mutable: false, pointee } if parameter(pointee))
 }

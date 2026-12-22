@@ -78,14 +78,17 @@ impl SwiftCodegen<'_> {
         matches!(pointee, Type::Slice(_)) && self.context.addressed.own().holds(pointee)
     }
 
-    /// How a pointer to `pointee` has an address, if it does: a slice, a string and a trait
-    /// object of the standard library's, each a view or a function of Swift's, have none.
+    /// How a pointer to `pointee` has an address, if it does: a slice, a string, a future and a
+    /// callable or an iterator of the standard library's, each a view or a function of Swift's,
+    /// have none.
     pub(crate) fn pointer_addressing(&self, pointee: &Type) -> Option<Addressing> {
         match pointee {
             Type::Unit => Some(Addressing::Erased),
-            Type::TraitObject(object) => {
-                matches!(object.trait_id, TraitId::User(_)).then_some(Addressing::Dynamic)
-            }
+            Type::TraitObject(object) => match object.trait_id {
+                TraitId::User(_) => Some(Addressing::Dynamic),
+                TraitId::Std(std_trait) => crate::items::objects::placed_standard_object(std_trait)
+                    .then_some(Addressing::Dynamic),
+            },
             Type::Slice(_) | Type::Str => None,
             Type::Adt(symbol, ..)
                 if self

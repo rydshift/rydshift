@@ -23,6 +23,20 @@ extension DynamicLayout {
     public var rustVtable: Swift.UInt { Swift.UInt(bitPattern: ObjectIdentifier(type(of: self))) }
 }
 
+/// A trait object of the standard library's, which says where the value it was made of lies.
+public protocol PlacedObject: DynamicLayout {
+    var placeAddress: PlaceAddress? { get set }
+}
+
+extension PlacedObject {
+    /// The same object, made of the value at `address`.
+    public func placed(at address: PlaceAddress?) -> Self {
+        var placed = self
+        placed.placeAddress = address
+        return placed
+    }
+}
+
 extension RustLayout {
     /// The layout of `value`, of a type generic code is handed `layout` of: the value's own where
     /// the type is a trait object's, unsized and so of no size of its own, and the value is the

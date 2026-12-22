@@ -1,7 +1,8 @@
 /// `dyn Hasher`: each call is dispatched through the witness of the concrete mutable hasher the
 /// object borrows. The witness supplies Rust's default methods where the impl does not override
 /// them.
-public struct DynHasher: DynamicLayout {
+public struct DynHasher: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let writeCall: (ArraySlice<UInt8>) throws(Panic) -> Void
     let finishCall: () throws(Panic) -> UInt64
     let writeU8Call: (UInt8) throws(Panic) -> Void

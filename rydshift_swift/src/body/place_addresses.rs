@@ -11,8 +11,8 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, place_root, pointer_local,
-    reborrowed, referring_local, scoped_value, temporary,
+    AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, place_root,
+    pointer_local, reborrowed, referring_local, scoped_value, temporary,
 };
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
@@ -20,6 +20,7 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use super::names::Names;
 use super::references::without_copy;
+use super::within::Within;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::Addressing;
@@ -121,7 +122,9 @@ impl crate::SwiftCodegen<'_> {
             Some((root, rest)) => rest
                 .iter()
                 .chain(std::iter::once(&name))
-                .fold(SwiftExpression::name(root), |path, member| path.member(member)),
+                .fold(SwiftExpression::name(root), |path, member| {
+                    path.member(member)
+                }),
             None => SwiftExpression::name(&name),
         }
     }
@@ -144,7 +147,12 @@ impl<'ir> Lowering<'ir, '_> {
         self.place_addresses
             .storage
             .values()
-            .chain(self.place_addresses.temporaries.iter().map(|(_, named)| named))
+            .chain(
+                self.place_addresses
+                    .temporaries
+                    .iter()
+                    .map(|(_, named)| named),
+            )
             .map(|(name, size)| Statement::Let {
                 name: name.clone(),
                 ty: None,
@@ -157,15 +165,14 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn place_address(
         &self,
         place: &'ir Expression,
-        within: Option<PlaceWithin>,
+        within: Option<Within>,
     ) -> Option<SwiftExpression> {
         let (root, part) = place_root(place)?;
         let lying = self.root_address(&root)?;
         if !part {
             return Some(lying);
         }
-        let within = within?;
-        Some(raw("at").call(vec![lying, unsigned(within.offset)]))
+        Some(raw("at").call(vec![lying, self.within_offset(within?)?]))
     }
 
     /// Where the place `place` the borrow `borrow` is made of lies, `within` its variable or
@@ -176,7 +183,7 @@ impl<'ir> Lowering<'ir, '_> {
         &self,
         borrow: &'ir Expression,
         place: &'ir Expression,
-        within: Option<PlaceWithin>,
+        within: Option<Within>,
     ) -> Option<SwiftExpression> {
         if !temporary(place) {
             return self.place_address(place, within);
@@ -194,18 +201,20 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return Some(SwiftExpression::name(name));
         }
-        let size = within.map_or(0, |within| within.size);
-        Some(raw("storage").call(vec![unsigned(size)]))
+        let size = match within {
+            Some(within) => self.within_size(within)?,
+            None => unsigned(0),
+        };
+        Some(raw("storage").call(vec![size]))
     }
 
     /// Where what the reference `reference` refers to lies: `None` where Swift cannot name it.
     pub(crate) fn referent_address(&self, reference: &'ir Expression) -> Option<SwiftExpression> {
         let reference = reborrowed(without_copy(reference));
         match &reference.kind {
-            ExpressionKind::Borrow { place, .. } if temporary(place) => {
-                self.borrowed_address(reference, place, self.body.borrow_within(reference.span))
+            ExpressionKind::Borrow { place, .. } => {
+                self.borrowed_address(reference, place, self.place_within(reference.span))
             }
-            ExpressionKind::Borrow { place, .. } => self.place_address(place, None),
             _ => self.root_address(&PlaceRoot::Referred(reference)),
         }
     }
@@ -301,6 +310,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.addressed(operand, Keeping::Elsewhere, out);
         }
         let made = self.unplaced_pointer(operand, span, out)?;
+        let within = self.laid_or_handed(within, without_copy(operand).span);
         let Type::Reference { pointee, .. } = &operand.ty else {
             return Some(made);
         };
@@ -343,7 +353,7 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return made;
         }
-        let within = self.body.borrow_within(borrow.span);
+        let within = self.place_within(borrow.span);
         match self.borrowed_address(borrow, place, within) {
             Some(lying) => made.member("placed").call_labelled("at", lying),
             None => {
@@ -385,7 +395,9 @@ impl<'ir> Lowering<'ir, '_> {
         }
         // A reference only written or read through where it is given has no address anything reads.
         let through = match output {
-            Type::Reference { pointee, .. } if self.place_addresses.dereferenced.contains(&span) => {
+            Type::Reference { pointee, .. }
+                if self.place_addresses.dereferenced.contains(&span) =>
+            {
                 Some(pointee.as_ref())
             }
             _ => None,

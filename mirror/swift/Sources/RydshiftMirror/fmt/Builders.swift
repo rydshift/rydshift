@@ -1,5 +1,6 @@
 /// `dyn Debug`: a value with how its `Debug` writes it and how its owner drops it.
-public struct DynDebug: DynamicLayout {
+public struct DynDebug: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let render: (Formatter) throws(Panic) -> FmtResult
     let glue: () throws(Panic) -> Void
     let layout: RustLayout

@@ -31,9 +31,11 @@ pub(super) fn counted_receiver(receiver: Receiver) -> (Vec<Generic>, Vec<Param>)
                 Runtime::Rc.ty(vec![SwiftType::named(super::COUNTED_OBJECT, &[])]),
             )],
         ),
-        Receiver::Shared | Receiver::Mutable | Receiver::Passed | Receiver::Boxed => {
-            (Vec::new(), Vec::new())
-        }
+        Receiver::Shared
+        | Receiver::Kept
+        | Receiver::Mutable
+        | Receiver::Passed
+        | Receiver::Boxed => (Vec::new(), Vec::new()),
     }
 }
 
@@ -58,6 +60,12 @@ pub(super) fn receiver(holder: Holder, kind: Receiver, value: SwiftType) -> Opti
             Some(held.member(VALUE_FIELD))
         }
         (Holder::Lent, Receiver::Shared) => Some(held),
+        // A kept receiver is the place of the value, at where the object says it lies.
+        (Holder::Lent, Receiver::Kept) => Some(placed_here(
+            Runtime::MutRef.value().call_labelled("holding", held),
+        )),
+        (Holder::Placed, Receiver::Kept) => Some(placed_here(held)),
+        (Holder::Boxed, Receiver::Kept) => Some(placed_here(mutable_box_reference(value))),
         (Holder::Boxed, Receiver::Mutable) => Some(mutable_box_reference(value)),
         (Holder::Placed, Receiver::Mutable) => Some(held),
         (Holder::Lent, Receiver::Mutable | Receiver::Passed) => None,
@@ -74,6 +82,14 @@ pub(super) fn receiver(holder: Holder, kind: Receiver, value: SwiftType) -> Opti
         }
         (Holder::Lent, Receiver::Boxed) => None,
     }
+}
+
+/// `reference` at where the object's value lies.
+fn placed_here(reference: Expression) -> Expression {
+    reference.member(super::placed::PLACED).call_labelled(
+        "at",
+        Expression::SelfValue.member(super::placed::PLACE_ADDRESS),
+    )
 }
 
 pub(super) fn mutable_box_reference(value: SwiftType) -> Expression {

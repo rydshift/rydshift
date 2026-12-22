@@ -49,6 +49,12 @@ use crate::swift::Type as SwiftType;
 /// The impl of a trait for a trait object of it, declared in the object's struct.
 const WITNESS: &str = "Witness";
 
+/// Whether an object of the standard library's trait `std_trait` is the runtime's that says where
+/// the value it was made of lies.
+pub(crate) fn placed_standard_object(std_trait: rydshift_ir::std_item::StdTrait) -> bool {
+    Standard::of(std_trait).is_some_and(Standard::placed)
+}
+
 /// The impl of `Error` for a trait object of a trait it is a supertrait of, in the object's
 /// namespace, which `DynError`'s is named as too.
 const ERROR_WITNESS: &str = "Error";

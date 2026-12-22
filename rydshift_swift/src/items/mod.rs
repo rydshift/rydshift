@@ -20,8 +20,8 @@ pub(crate) mod signature;
 mod standard;
 pub(crate) mod traits;
 
-pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use crate::body::addressed_references::signatures::Slot;
+pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::island::home::Reached;
@@ -226,16 +226,16 @@ impl<'ir> SwiftCodegen<'ir> {
                 let outer = self.island_signature.replace(true);
                 let binding = match &island.reached {
                     Reached::Whole(export) => self.island_binding(function, island, export, member),
-                    Reached::Proxies { body, proxied, .. } if self.makes_object_holder(function) => {
+                    Reached::Proxies { body, proxied, .. }
+                        if self.makes_object_holder(function) =>
+                    {
                         self.object_holder_binding(function, member, island, (body, proxied))
                     }
                     Reached::Proxies {
                         export,
                         body,
                         proxied,
-                    } => {
-                        self.proxied_binding(function, member, island, (export, body, proxied))
-                    }
+                    } => self.proxied_binding(function, member, island, (export, body, proxied)),
                     Reached::Instances(instances) => {
                         self.instances_binding(function, member, island, instances)
                     }
@@ -265,6 +265,8 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error_unplaced("rydshift: a function with no place in the source");
             return None;
         };
+        let param_types: Vec<Type> = params.iter().map(|param| param.ty.clone()).collect();
+        self.refuse_unkept_parameters(function, &param_types, place);
         // A fold an impl writes its own of takes its folder as the runtime's requirement does,
         // for the call alone, which Rust's types say it cannot outlive.
         let folding = match member {
@@ -293,7 +295,9 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                     self.slot_type(function, slot, ty, param.span)?
                 }
-                Type::Reference { pointee, .. } if self.addressed_parameter(function, &param.ty) => {
+                Type::Reference { pointee, .. }
+                    if self.addressed_parameter(function, &param.ty) =>
+                {
                     lowering.hold_addressed(param.local);
                     self.addressed_type(pointee, param.span)?
                 }

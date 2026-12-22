@@ -81,7 +81,8 @@ impl SwiftCodegen<'_> {
             pointee: Ty::new(viewed.clone()),
         };
         // What a dereference or an index gives, which the object's type binds.
-        let bound = |name: StdAssociatedType| match object.fixed_named(&AssociatedTypeId::Std(name)) {
+        let bound = |name: StdAssociatedType| match object.fixed_named(&AssociatedTypeId::Std(name))
+        {
             Some(ty) => Some(ty),
             None => {
                 if let Some(span) = span {
@@ -175,12 +176,50 @@ impl<'ir> Lowering<'ir, '_> {
         match principal {
             Principal::User(symbol) => self.object_value(symbol, proof, made, object, span, out),
             Principal::Standard(standard) => {
-                match self.module.impl_crossing(proof, object, span)? {
+                let value = match self.module.impl_crossing(proof, object, span)? {
                     Some(crossing) => {
                         self.standard_value_crossed(standard, proof, made, &crossing, span, out)
                     }
                     None => self.standard_value(standard, proof, made, span),
-                }
+                }?;
+                Some(self.placed_standard(value, standard, made, object, span))
+            }
+        }
+    }
+
+    /// `value`, the object of `standard` made over `made`, at where the value lies, where the
+    /// crate reads the address of a pointer to it: a box's value lies in the box, an object of the
+    /// runtime's in itself, and another value where it was borrowed.
+    fn placed_standard(
+        &self,
+        value: SwiftExpression,
+        standard: Standard,
+        made: &Made<'_>,
+        object: &TraitObject,
+        span: SpanId,
+    ) -> SwiftExpression {
+        if !standard.placed() {
+            return value;
+        }
+        // Where the crate does not address the object yet, the next generation does if it reads
+        // the address of a pointer to one.
+        let pointee = Type::TraitObject(Box::new(object.clone()));
+        if !self.module.context.addressed.own().holds(&pointee) {
+            self.unplaced(&pointee, span);
+            return value;
+        }
+        let lying = match made.pointer {
+            Pointer::Boxed => Some(Runtime::PlaceAddress.value().call(vec![made.held.clone()])),
+            Pointer::Shared | Pointer::Mutable if mutable_reference_is_object(made.concrete) => {
+                Some(Runtime::PlaceAddress.value().call(vec![made.held.clone()]))
+            }
+            Pointer::Shared | Pointer::Mutable => made.address.clone(),
+        };
+        match lying {
+            Some(lying) => value.member("placed").call_labelled("at", lying),
+            None => {
+                self.unplaced(&pointee, span);
+                value
             }
         }
     }
