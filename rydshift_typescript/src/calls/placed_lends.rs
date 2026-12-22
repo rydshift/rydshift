@@ -246,9 +246,15 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(Held::Value) => self.addressed_type(part),
             Some(Held::Object) | None => self.compile_type(part),
         };
+        // `as_mut` gives a value held by value as the `Ref` of its place already.
+        let read = if function == OptionResultFunction::OptionAsRef || !self.held_by_value(part) {
+            self.compile_type(part)
+        } else {
+            self.addressed_type(part)
+        };
         self.js.call_typed(
             self.runtime_member(RuntimeValue::Ptr, "optionPlaced"),
-            vec![self.compile_type(part), lent],
+            vec![read, lent],
             vec![made, payload, placing(0)],
         )
     }
@@ -377,6 +383,12 @@ impl<'a> TsCodegen<'_, 'a> {
         borrow: &Expression,
         place: &Expression,
     ) -> Option<JsExpression<'a>> {
+        // `*&mut p` is `p`, which its own borrow places.
+        if let ExpressionKind::Deref(borrowed) = &without_copy(place).kind
+            && matches!(without_copy(borrowed).kind, ExpressionKind::Borrow { .. })
+        {
+            return None;
+        }
         let (PlaceRoot::Referred(inner), true) = place_root(place)? else {
             return None;
         };

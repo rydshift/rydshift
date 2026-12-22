@@ -74,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(ElementLayout::Row { size, align }) = self.row_layout_at(span, element) else {
             return Err(self.placed_objects(value, receiver, element, span));
         };
+        self.views_slice(&receiver.ty, element);
         let size = self.js.bigint(&size.to_string());
         let align = self.js.bigint(&align.to_string());
         let lying = self.array_lying(receiver);
@@ -105,6 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.unplaced(element, span);
             return value;
         }
+        self.views_slice(&receiver.ty, element);
         let size = self.js.bigint(&size.to_string());
         let align = self.js.bigint(&align.to_string());
         let lying = self.array_lying(receiver);

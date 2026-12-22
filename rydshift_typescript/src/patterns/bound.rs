@@ -51,6 +51,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 given = self.given_reference(scrutinee);
             }
             let lying = if let Some(element) = &part.element {
+                self.views_slice(&matched.ty, pointee);
                 self.bound_element_address(matched, given.as_deref(), &part, element)
             } else if let Some(given) = &given {
                 self.given_address(given, &matched.ty, &part)
@@ -172,6 +173,19 @@ impl<'a> TsCodegen<'_, 'a> {
                     .chain(lying),
             ),
         )
+    }
+
+    /// A part of the slice `reference` refers to is bound, one of its elements of type `element`:
+    /// each part of such a slice is a view of it, which one made otherwise is a copy of.
+    pub(crate) fn views_slice(&self, reference: &Type, element: &Type) {
+        if let Type::Reference { pointee, .. } = reference
+            && matches!(**pointee, Type::Slice(_))
+            && !self.addressed.own().holds(pointee)
+        {
+            self.addresses
+                .borrow_mut()
+                .through(pointee.as_ref().clone(), element.clone());
+        }
     }
 
     /// Where what `part` is measured from lies.

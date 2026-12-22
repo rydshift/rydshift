@@ -23,6 +23,7 @@ mod process;
 mod ranges;
 mod records;
 mod released;
+mod shown;
 mod template;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -140,6 +141,21 @@ impl<'a> TsCodegen<'_, 'a> {
             return compared;
         }
         // An addressed reference the library takes as a value of a type parameter is its `Ref`.
+        let shown = shown::shown_fields(item, call.impls, arguments);
+        let fields: Vec<&Expression>;
+        let arguments = match &shown {
+            Some(shown) => {
+                fields = shown.iter().map(|(argument, _)| *argument).collect();
+                fields.as_slice()
+            }
+            None => arguments,
+        };
+        let is_field = |position: usize| {
+            shown
+                .as_ref()
+                .and_then(|shown| shown.get(position))
+                .is_some_and(|(_, field)| *field)
+        };
         let kept: Vec<bool> = arguments
             .iter()
             .enumerate()
@@ -149,6 +165,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .body
                         .get()
                         .is_some_and(|body| body.generic_operand(span, position))
+                        || is_field(position)
                         || position == 0 && self.hands_placed_text(item, arguments, output))
             })
             .collect();

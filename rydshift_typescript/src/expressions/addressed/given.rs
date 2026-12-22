@@ -106,7 +106,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             _ => None,
         };
+        // A string lends its text where its buffer lies (`lent_str`).
+        let of_string = handed
+            .iter()
+            .any(|handed| matches!(handed, Type::Std(StdType::String, _)));
         for pointee in &given {
+            if *pointee == Type::Str && of_string {
+                continue;
+            }
             if !handed.contains(pointee) && !self.placed_getter(span) && through != Some(pointee) {
                 self.unplaced(pointee, span);
             }
@@ -237,12 +244,17 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The size and alignment of the elements of the vector or the slice `place` is an element
     /// of, read by its position, as the driver lays them out.
-    pub(super) fn element_row(&self, place: &Expression) -> Option<[JsExpression<'a>; 2]> {
+    pub(crate) fn element_row(&self, place: &Expression) -> Option<[JsExpression<'a>; 2]> {
         let place = without_copy(place);
         if !matches!(place.kind, ExpressionKind::Index { .. }) {
             return None;
         }
-        match self.body.get()?.element_layout(place.span)? {
+        self.row_layout(place.span)
+    }
+
+    /// The size and alignment of the elements of the row the driver lays out at `span`.
+    pub(crate) fn row_layout(&self, span: SpanId) -> Option<[JsExpression<'a>; 2]> {
+        match self.body.get()?.element_layout(span)? {
             ElementLayout::Row { size, align } => Some([
                 self.js.bigint(&size.to_string()),
                 self.js.bigint(&align.to_string()),

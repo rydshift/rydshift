@@ -2,9 +2,11 @@
 //! object that is a part of another (`place_addresses.rs`).
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::{CallItem, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -103,6 +105,9 @@ impl<'a> TsCodegen<'_, 'a> {
         if !matches!(place.ty, Type::Adt(..)) || self.held_by_value(&place.ty) {
             return held(place);
         }
+        if let Some(row) = self.row_of_element(place) {
+            return self.placed_row_element(row, place, held);
+        }
         let Some(within) = self.place_within(borrow.span) else {
             return held(place);
         };
@@ -122,5 +127,75 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "placedPart"),
             [value, lying],
         )
+    }
+
+    /// The vector or the slice `place` is an element of, read by its position, as the driver lays
+    /// its elements out. None for any other place.
+    fn row_of_element<'ir>(
+        &self,
+        place: &'ir Expression,
+    ) -> Option<(&'ir Expression, [JsExpression<'a>; 2])> {
+        let (row, span) = match &place.kind {
+            ExpressionKind::Index { base, .. } => (base.as_ref(), place.span),
+            // `*Index::index(&row, position)`, as a vector is indexed.
+            ExpressionKind::Deref(element) => {
+                let element = without_copy(element);
+                let ExpressionKind::Call { call, arguments } = &element.kind else {
+                    return None;
+                };
+                let [row, index] = arguments.as_slice() else {
+                    return None;
+                };
+                let indexes = matches!(
+                    call.item,
+                    CallItem::TraitMethod {
+                        trait_id: TraitId::Std(StdTrait::Index | StdTrait::IndexMut),
+                        ..
+                    }
+                );
+                if !indexes || !matches!(index.ty, Type::Int(IntType::Usize)) {
+                    return None;
+                }
+                (row, element.span)
+            }
+            _ => return None,
+        };
+        if !matches!(
+            row.ty.peel_references(),
+            Type::Std(StdType::Vec, _) | Type::Slice(_)
+        ) {
+            return None;
+        }
+        Some((row, self.row_layout(span)?))
+    }
+
+    /// What `held` gives of `place`, an object that is an element of a row, which lies where the row
+    /// has it where the crate reads the addresses of references to its type.
+    fn placed_row_element(
+        &self,
+        (row, [size, align]): (&Expression, [JsExpression<'a>; 2]),
+        place: &Expression,
+        held: impl FnOnce(&Expression) -> JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        if !self.addressed.own().holds(&place.ty) {
+            self.unplaced(&place.ty, place.span);
+            return held(place);
+        }
+        let row = without_copy(row);
+        self.views_slice(&row.ty, &place.ty);
+        let laid = self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "placedRow"),
+            [self.compile_expr(row), size, align]
+                .into_iter()
+                .chain(self.array_lying(row)),
+        );
+        let name = self.temp("row");
+        self.push(self.js.let_decl(&name, None, Some(laid), true));
+        self.standing
+            .borrow_mut()
+            .push((std::ptr::from_ref(row).addr(), name));
+        let element = held(place);
+        self.standing.borrow_mut().pop();
+        element
     }
 }
