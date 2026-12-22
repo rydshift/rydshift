@@ -68,7 +68,7 @@ mod tests {
     use crate::symbol::{CrateKey, SpanId, SymbolId};
     use crate::types::Type;
 
-    fn parameter(index: u32) -> Parameter {
+    fn parameter(index: usize) -> Parameter {
         Parameter {
             function: SymbolId {
                 krate: CrateKey(0),
