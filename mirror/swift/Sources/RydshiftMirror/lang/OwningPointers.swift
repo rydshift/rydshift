@@ -40,6 +40,16 @@ extension RawPointers {
         }
     }
 
+    /// A function of the standard library's callable traits, beside the vtable it was made a
+    /// trait object with.
+    public enum FunctionPointee<Pointee: DanglingBox>: PointeeMetadata {
+        public static func fmt(
+            _ pointee: Pointee, at address: Swift.UInt, _ formatter: Formatter
+        ) throws(Panic) -> FmtResult {
+            try formatter.objectPointer(address, pointee.vtable)
+        }
+    }
+
     /// A slice, beside its length.
     public enum SlicePointee<Element>: PointeeMetadata {
         public static func fmt(

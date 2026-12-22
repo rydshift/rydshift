@@ -14,7 +14,6 @@ use super::super::runtime::javascript::ReferenceField;
 use super::super::types::is_bigint;
 use super::access::without_copy;
 use super::addressed::generic_pointee;
-use super::pointer_records::callable_object;
 use rydshift_ir::places::Keeping;
 
 /// What a pointer reads an address of: the object it is, a trait object's data, or the callable a
@@ -54,7 +53,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// How a pointer to `pointee` has an address, or `None` once it is refused at `span`. A
     /// `*const ()` is a pointer erased of its type, made only of one to an object.
     pub(crate) fn addressed(&self, pointee: &Type, span: SpanId) -> Option<Addressed> {
-        if callable_object(pointee) {
+        if pointee.is_callable_object() {
             return Some(Addressed::Callable);
         }
         if matches!(pointee, Type::TraitObject(_)) {

@@ -1,8 +1,9 @@
 //! What a type is made of and what holds it: its parameters, its iterator's item, the values it
 //! holds that a back end treats apart.
 
+use crate::call::TraitId;
 use crate::generics::GenericParamId;
-use crate::std_item::StdType;
+use crate::std_item::{StdTrait, StdType};
 
 use super::{ArrayLength, Captures, ObjectBinding, Type};
 
@@ -366,6 +367,35 @@ impl Type {
         match self {
             Type::Reference { pointee, .. } => pointee.peel_references(),
             other => other,
+        }
+    }
+
+    /// Whether it is a trait object of `Fn`, `FnMut` or `FnOnce`, which a `dyn Fn…` the driver
+    /// writes as a function whose captures only the closure behind it knows also is.
+    pub fn is_callable_object(&self) -> bool {
+        match self {
+            Type::TraitObject(object) => matches!(
+                object.trait_id,
+                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+            ),
+            Type::Function { captures, .. } => matches!(captures, Captures::Unknown),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::RawPointer { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => false,
         }
     }
 

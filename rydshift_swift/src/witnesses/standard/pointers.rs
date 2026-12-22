@@ -4,8 +4,8 @@
 //! the value an island keeps, it points at.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
@@ -158,27 +158,23 @@ impl SwiftCodegen<'_> {
                     "Counted"
                 };
                 let pointers = || Runtime::RawPointers.ty(Vec::new());
+                // A box of a function is its `Owning`, which lies where it is, or at its
+                // alignment where it holds a zero-sized function.
+                let function = held.is_callable_object();
+                if function && *owner == StdType::Box {
+                    self.box_address_read(ty, span);
+                    return Some(Some(
+                        pointers().member("BoxedFunction", vec![self.swift_type(ty, Some(span))?]),
+                    ));
+                }
                 let pointee = match held {
+                    _ if function => pointers()
+                        .member("FunctionPointee", vec![self.swift_type(held, Some(span))?]),
                     Type::Slice(element) => pointers()
                         .member("SlicePointee", vec![self.swift_type(element, Some(span))?]),
                     Type::Str => pointers().member("StrPointee", Vec::new()),
                     Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
                         pointers().member("ObjectPointee", vec![self.swift_type(held, Some(span))?])
-                    }
-                    // A box of a function is its `Owning`, which lies where it is, or at its
-                    // alignment where it holds a zero-sized function.
-                    Type::TraitObject(object)
-                        if *owner == StdType::Box
-                            && matches!(
-                                object.trait_id,
-                                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-                            ) =>
-                    {
-                        self.box_address_read(ty, span);
-                        return Some(Some(
-                            pointers()
-                                .member("BoxedFunction", vec![self.swift_type(ty, Some(span))?]),
-                        ));
                     }
                     // Another standard library's trait object is a value of Swift's, whose vtable is
                     // its concrete type's.

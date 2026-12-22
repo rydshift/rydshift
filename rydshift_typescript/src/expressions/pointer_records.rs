@@ -4,9 +4,8 @@
 
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::TraitId;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -87,7 +86,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Function { .. } => pointer,
             Type::Std(StdType::Rc, held) => {
                 return Some(record(match held.first() {
-                    Some(held) if callable_object(held) => "CountedCallablePointer",
+                    Some(held) if held.is_callable_object() => "CountedCallablePointer",
                     Some(Type::TraitObject(_)) => "CountedDynPointer",
                     Some(Type::Slice(_)) => "CountedSlicePointer",
                     Some(Type::Str) => "CountedStrPointer",
@@ -98,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // of a closure is the function: each lies in the object it is, and one of a
             // zero-sized value at its alignment (`Ptr.boxedCell`, `Ptr.boxedObject`).
             Type::Std(StdType::Box, held) if let Some(held) = held.first() => {
-                let function = callable_object(held);
+                let function = held.is_callable_object();
                 if function || self.held_by_value(held) && !matches!(held, Type::Slice(_)) {
                     self.address_read(pointer);
                     if !self.addressed.own().holds(pointer) {
@@ -157,17 +156,6 @@ impl<'a> TsCodegen<'_, 'a> {
 /// The name of the record of `member` of a pointer. A pointer's `Debug` is its `fmt::Pointer`, the
 /// address.
 /// Whether `held` is a trait object of a function trait, which is the callable it was made of.
-pub(super) fn callable_object(held: &Type) -> bool {
-    matches!(
-        held,
-        Type::TraitObject(object)
-            if matches!(
-                object.trait_id,
-                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
-            )
-    )
-}
-
 fn pointer_member(member: TraitRecordMember) -> Option<&'static str> {
     [
         (TraitRecordMember::Debug, "Pointer"),
