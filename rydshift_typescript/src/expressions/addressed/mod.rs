@@ -278,6 +278,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return self.literal_text(text, constant.body.value.span);
         }
+        if let Some(placed) = self.placed_lent(inner) {
+            return placed;
+        }
         let value = self.compile_expr(expression);
         let fixed = self
             .js

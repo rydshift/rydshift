@@ -169,6 +169,10 @@ pub enum ElementLayout {
         keys: u64,
         values: u64,
     },
+    /// In what holds one of them, of `size` bytes: an option's payload `first` bytes in, a
+    /// result's `Ok` payload `first` and its `Err` payload `second`, and a cell's value `first`.
+    /// Where there is one, `second` is `first`.
+    Payloads { size: u64, first: u64, second: u64 },
 }
 
 /// A borrow at `span` rustc promotes to a constant of its own, of `size` bytes.

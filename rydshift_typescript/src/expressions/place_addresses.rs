@@ -11,8 +11,8 @@ use rydshift_ir::body::Body;
 use rydshift_ir::call::{CallItem, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, place_root, pointer_local,
-    referring_local, scoped_value, temporary,
+    AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, guard_local, place_root,
+    pointer_local, referring_local, scoped_value, temporary,
 };
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -353,6 +353,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             },
             PlaceRoot::Referred(inner) => match pointer_local(inner) {
                 Some(local) => self.pointer_place(local),
+                None if let Some(local) = guard_local(inner) => Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "guardPlace"),
+                    [self.js.ident(&self.local_name(local)?)],
+                )),
                 None => Some(
                     self.js
                         .ident(addresses.known.get(&referring_local(inner)?)?),
@@ -394,107 +398,5 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// A pointer to `pointee` is made at `span` of a place that cannot be named.
     pub(crate) fn unplaced(&self, pointee: &Type, span: SpanId) {
         self.addresses.borrow_mut().unplaced(pointee.clone(), span);
-    }
-
-    /// `made`, the trait object `operand` is made into, of type `object`, at where the value it
-    /// refers to lies, where TypeScript holds that value by value.
-    pub(crate) fn placed_object(
-        &self,
-        made: JsExpression<'a>,
-        operand: &Expression,
-        object: &Type,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let (
-            Type::Reference { pointee, .. },
-            Type::Reference {
-                pointee: trait_object,
-                ..
-            },
-        ) = (&operand.ty, object)
-        else {
-            return made;
-        };
-        if !matches!(trait_object.as_ref(), Type::TraitObject(_)) {
-            return made;
-        }
-        if !self.reference_is_boxed(pointee) {
-            return made;
-        }
-        let Some(lying) = self.referent_address(operand) else {
-            self.unplaced(trait_object, span);
-            return made;
-        };
-        self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "dynPlaced"),
-            [made, lying],
-        )
-    }
-
-    /// `made`, the pointer `operand` is made as, at where its place lies, `within` what it is a
-    /// part of, where TypeScript holds what it points at by value.
-    pub(crate) fn placed_pointer(
-        &self,
-        made: JsExpression<'a>,
-        operand: &Expression,
-        within: Option<Within>,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let Type::Reference { pointee, .. } = &operand.ty else {
-            return made;
-        };
-        if !self.reference_is_boxed(pointee)
-            || matches!(pointee.as_ref(), Type::Str | Type::Slice(_))
-        {
-            return made;
-        }
-        let borrow = without_copy(operand);
-        let lying = match &borrow.kind {
-            ExpressionKind::Borrow { place, .. } => self.borrowed_address(borrow, place, within),
-            _ => self.referent_address(operand),
-        };
-        let Some(lying) = lying else {
-            self.unplaced(pointee, span);
-            return made;
-        };
-        let placing = if matches!(
-            pointee.as_ref(),
-            Type::Parameter(_) | Type::Projection { .. }
-        ) {
-            "placedGeneric"
-        } else {
-            "placed"
-        };
-        self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, placing),
-            [made, lying],
-        )
-    }
-
-    /// `value`, the object the borrow `borrow` of the part `place` of another gives, placed where
-    /// the part lies where the crate reads the addresses of references to its type: an object
-    /// otherwise lies where it alone does.
-    pub(crate) fn placed_part(
-        &self,
-        value: JsExpression<'a>,
-        borrow: &Expression,
-        place: &Expression,
-    ) -> JsExpression<'a> {
-        let place = without_copy(place);
-        if !matches!(place.ty, Type::Adt(..)) || self.held_by_value(&place.ty) {
-            return value;
-        }
-        let Some(within) = self.place_within(borrow.span) else {
-            return value;
-        };
-        let lying = self.place_address(place, Some(within));
-        let Some(lying) = lying.filter(|_| self.addressed.own().holds(&place.ty)) else {
-            self.unplaced(&place.ty, borrow.span);
-            return value;
-        };
-        self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "placedPart"),
-            [value, lying],
-        )
     }
 }

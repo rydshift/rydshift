@@ -193,10 +193,13 @@ gives the value, which a local holding it keeps. As a value, a function is adapt
 hand either (`Ptr.adapted`), and a closure takes either (`Ptr.kept`). What a getter of a slice, a
 vector, a map, a set or a deque gives is the `Ref` of where the element lies, by the layout of the
 elements the driver gives at the call (`rydshift_ir::body::ElementLayout`, `calls/placed_getters.rs`),
-and so is `&v[i]` of a vector or a slice. A reference that keeps no place, as a pattern's `ref`
-binding, is followed through the locals it reaches and refused where the address of its place is
-read (`rydshift_ir::places::KeptReferences`); one that cannot be followed, as what generic code
-gives nested in what it gives, is refused where it is made.
+and so is `&v[i]` of a vector or a slice. What an option's `as_ref`, a `RefCell`'s guard or a map's
+entry lends lies in what holds it, at the offset the driver gives at the call the same way
+(`calls/placed_lends.rs`): a borrow lays out its cell, whose guards and their maps say where they
+lend from (`cell/cell-places.ts`), and an entry's method its entry. A reference that keeps no place,
+as a pattern's `ref` binding, is followed through the locals it reaches and refused where the
+address of its place is read (`rydshift_ir::places::KeptReferences`); one that cannot be followed,
+as what generic code gives nested in what it gives, is refused where it is made.
 The address of a pointer to a shared slice, which may be a copy, or to a string has no form and is
 refused at its span. A mutable slice and a box of one
 keep their elements in one array, whose first lies at the array's `elementsAddress`, so a pointer to

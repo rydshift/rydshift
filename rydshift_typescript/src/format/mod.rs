@@ -220,6 +220,8 @@ impl<'a> TsCodegen<'_, 'a> {
             site,
         } = call;
         let js = &self.js;
+        let mut values = values;
+        self.lay_out_lender(item, arguments, &mut values, span);
         let mut values = values.into_iter();
         match item {
             StdItem::Any(function) => self.any_call(function, impls, arguments, values, span),

@@ -32,6 +32,7 @@ pub(crate) mod once;
 pub(super) mod option_result;
 mod owning;
 mod placed_getters;
+mod placed_lends;
 mod places;
 mod positional;
 pub(crate) mod range_bounds;

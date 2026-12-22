@@ -26,7 +26,7 @@ enum Given {
 }
 
 /// The layout of a collection of `kind`, as the runtime takes it.
-fn collection_row(kind: CollectionKind, layout: ElementLayout) -> Option<SwiftExpression> {
+pub(in crate::body::addressed_references) fn collection_row(kind: CollectionKind, layout: ElementLayout) -> Option<SwiftExpression> {
     match (kind, layout) {
         (CollectionKind::VecDeque, ElementLayout::Row { .. }) => element_row(layout),
         (
@@ -77,7 +77,10 @@ fn collection_row(kind: CollectionKind, layout: ElementLayout) -> Option<SwiftEx
             | CollectionKind::BTreeSet
             | CollectionKind::BinaryHeap
             | CollectionKind::LinkedList,
-            ElementLayout::Row { .. } | ElementLayout::Entries { .. } | ElementLayout::Nodes { .. },
+            ElementLayout::Row { .. }
+            | ElementLayout::Entries { .. }
+            | ElementLayout::Nodes { .. }
+            | ElementLayout::Payloads { .. },
         ) => None,
     }
 }

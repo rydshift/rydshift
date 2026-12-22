@@ -16,6 +16,8 @@ use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
 
+mod payloads;
+
 use super::super::selection::revealed;
 use super::site::CallSite;
 use crate::resolve::body::BodyResolver;
@@ -72,7 +74,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let Some(receiver) = site.operands.first().map(|ty| ty.peel_refs()) else {
             return;
         };
-        if receiver.has_param() || !gives_element_references(item) {
+        if receiver.has_param() {
+            return;
+        }
+        if let Some(layout) = self.lent_part_layout(item, receiver) {
+            self.pending.layouts.push(layout);
+            return;
+        }
+        if !gives_element_references(item) {
             return;
         }
         // The getters of slices and vectors give elements of a row.

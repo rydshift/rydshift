@@ -42,7 +42,7 @@ extension Ref {
     /// the cell's borrow. Rust writes nothing through a `Ref`.
     public func unsized<Object>(_ making: (MutRef<Element>) -> Object) -> Ref<Object> {
         let object = making(MutRef(get: read, set: { _ in }))
-        return Ref<Object>(read: { object }, retain: retain, release: release)
+        return Ref<Object>(read: { object }, retain: retain, release: release, lying: lying)
     }
 }
 
@@ -103,7 +103,7 @@ extension RefCell {
 extension Ref {
     public func viewed<Object>(_ making: (MutRef<Element>) -> MutRef<Object>) -> Ref<Object> {
         let place = making(MutRef(get: read, set: { _ in }))
-        return Ref<Object>(read: { place.value }, retain: retain, release: release)
+        return Ref<Object>(read: { place.value }, retain: retain, release: release, lying: lying)
     }
 }
 

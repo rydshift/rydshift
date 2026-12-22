@@ -16,6 +16,14 @@ export class BTreeEntry<K, V> {
     /** Where a vacant entry inserts; null where the map has no tree yet. */
     public readonly edge: Handle<K, V> | null,
   ) {}
+
+  /** Where it lends the value of a pair from, where the program reads that (`placed.ts`). */
+  placing?: (kv: Handle<K, V>) => Ref<V>;
+}
+
+/** The place of the value of `kv`, which `self` lends. */
+function lent<K, V>(self: BTreeEntry<K, V>, kv: Handle<K, V>): Ref<V> {
+  return self.placing === undefined ? place(kv) : self.placing(kv);
 }
 
 /** The entry of `key`: an occupied one drops `key`, as does a comparison that panics. */
@@ -31,16 +39,16 @@ export function keyBTreeEntry<K, V>(self: BTreeEntry<K, V>): K {
 }
 
 function inserted<K, V>(self: BTreeEntry<K, V>, value: V): Ref<V> {
-  return place(insertAtEdge(self.map, self.edge, self.entryKey, value));
+  return lent(self, insertAtEdge(self.map, self.edge, self.entryKey, value));
 }
 
 export function andModifyBTreeEntry<K, V>(self: BTreeEntry<K, V>, modifier: (value: Ref<V>) => void): BTreeEntry<K, V> {
-  if (self.kv !== null) modifier(place(self.kv));
+  if (self.kv !== null) modifier(lent(self, self.kv));
   return self;
 }
 
 export function andModifyValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, modifier: (value: V) => void): BTreeEntry<K, V> {
-  if (self.kv !== null) modifier(valueAt(self.kv));
+  if (self.kv !== null) modifier(lent(self, self.kv).v);
   return self;
 }
 
@@ -48,15 +56,15 @@ export function andModifyValueBTreeEntry<K, V>(self: BTreeEntry<K, V>, modifier:
 export function orInsertBTreeEntry<K, V>(self: BTreeEntry<K, V>, value: V, dropValue?: (value: V) => void): Ref<V> {
   if (self.kv === null) return inserted(self, value);
   dropValue?.(value);
-  return place(self.kv);
+  return lent(self, self.kv);
 }
 
 export function orInsertWithBTreeEntry<K, V>(self: BTreeEntry<K, V>, producer: () => V): Ref<V> {
-  return self.kv === null ? inserted(self, producer()) : place(self.kv);
+  return self.kv === null ? inserted(self, producer()) : lent(self, self.kv);
 }
 
 export function orInsertWithKeyBTreeEntry<K, V>(self: BTreeEntry<K, V>, producer: (key: K) => V): Ref<V> {
-  return self.kv === null ? inserted(self, producer(self.entryKey)) : place(self.kv);
+  return self.kv === null ? inserted(self, producer(self.entryKey)) : lent(self, self.kv);
 }
 
 export function orDefaultBTreeEntry<K, V>(self: BTreeEntry<K, V>, defaultRecord: Default<V>): Ref<V> {
@@ -122,11 +130,11 @@ function occupiedKv<K, V>(self: BTreeEntry<K, V>): Handle<K, V> {
 }
 
 export function occupiedGetBTreeEntry<K, V>(self: BTreeEntry<K, V>): V {
-  return valueAt(occupiedKv(self));
+  return lent(self, occupiedKv(self)).v;
 }
 
 export function occupiedGetMutBTreeEntry<K, V>(self: BTreeEntry<K, V>): Ref<V> {
-  return place(occupiedKv(self));
+  return lent(self, occupiedKv(self));
 }
 
 /** Sets the value, and gives back the one it held, which is not dropped. */

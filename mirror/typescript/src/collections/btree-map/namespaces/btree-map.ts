@@ -5,6 +5,7 @@ export {
 	getPlaced,
 	iterPlaced,
 	keysPlaced,
+	laidOutEntry,
 	laidOutNodes,
 	lastKeyValuePlaced,
 	valuesPlaced,

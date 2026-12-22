@@ -8,12 +8,14 @@
 mod addressed;
 mod dereferenced;
 mod formatted;
+mod guards;
 mod instances;
 mod kept;
 mod parameters;
 mod roots;
 mod storage;
 
+pub use guards::{dereferenced_guard, guard_local};
 pub use roots::{
     AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, place_root,
     pointer_local, reborrowed, referring_local, scoped_value, temporary,

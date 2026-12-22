@@ -1,4 +1,5 @@
 // The `RefCell` namespace: exactly the functions and records generated code reaches through it.
+export { laidOutCell as laidOut } from "../cell-places.ts";
 export {
 	borrowRefCell as borrow,
 	borrowMut,

@@ -10,7 +10,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::calls::string::placed_text::holds_text_pieces;
@@ -247,7 +247,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.bigint(&size.to_string()),
                 self.js.bigint(&align.to_string()),
             ]),
-            ElementLayout::Entries { .. } | ElementLayout::Nodes { .. } => None,
+            ElementLayout::Entries { .. }
+            | ElementLayout::Nodes { .. }
+            | ElementLayout::Payloads { .. } => None,
         }
     }
 
@@ -289,15 +291,20 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-/// What a value of type `receiver`, an iterator, an `Option` or a `Result`, yields or holds.
+/// What a value of type `receiver`, an iterator, an `Option`, a `Result` or a `Ref`, yields, holds
+/// or lends.
 fn fed_item(receiver: &Type) -> Option<Type> {
     if let Some(item) = receiver.iterator_item() {
         return Some(item.clone());
     }
-    if let Type::Std(StdType::Option | StdType::Result, held) = receiver.peel_references() {
-        held.first().cloned()
-    } else {
-        None
+    match receiver.peel_references() {
+        Type::Std(StdType::Option | StdType::Result, held) => held.first().cloned(),
+        // `Ref::map`'s closure is handed a reference to what the guard lends.
+        Type::Std(StdType::Ref, held) => held.first().map(|held| Type::Reference {
+            mutable: false,
+            pointee: Ty::new(held.clone()),
+        }),
+        _ => None,
     }
 }
 

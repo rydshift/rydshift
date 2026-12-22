@@ -50,6 +50,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::deep_bits` | held | held | not held | not held |
 | `testground::elements_pointed` | held | held | not held | not held |
 | `testground_addresses::generic_pointers` | held | held | not held | not held |
+| `testground_addresses::lent_addresses` | held | held | not held | not held |
 | `testground::layout_generics` | held | held | not held | not held |
 | `testground::layouts` | held | held | not held | not held |
 | `testground::layouts_framed` | held | held | not held | not held |

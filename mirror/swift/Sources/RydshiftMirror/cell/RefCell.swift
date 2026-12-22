@@ -139,6 +139,37 @@ public final class RefCell<Subject> {
         borrowedMutable().map { .ok($0) } ?? .err(BorrowMutError())
     }
 
+    /// `borrow` of a cell whose value lies `offset` bytes into it, where the program reads that.
+    public func borrowPlaced(_ offset: Swift.UInt, at location: Location) throws(Panic) -> Ref<Subject> {
+        placed(try borrow(at: location), offset)
+    }
+
+    /// `borrow_mut` of a cell whose value lies `offset` bytes into it.
+    public func borrowMutPlaced(_ offset: Swift.UInt, at location: Location) throws(Panic) -> RefMut<Subject> {
+        placed(try borrowMut(at: location), offset)
+    }
+
+    /// `try_borrow` of a cell whose value lies `offset` bytes into it.
+    public func tryBorrowPlaced(_ offset: Swift.UInt) -> RustResult<Ref<Subject>, BorrowError> {
+        borrowedShared().map { .ok(placed($0, offset)) } ?? .err(BorrowError())
+    }
+
+    /// `try_borrow_mut` of a cell whose value lies `offset` bytes into it.
+    public func tryBorrowMutPlaced(_ offset: Swift.UInt) -> RustResult<RefMut<Subject>, BorrowMutError> {
+        borrowedMutable().map { .ok(placed($0, offset)) } ?? .err(BorrowMutError())
+    }
+
+    /// `guarded`, a borrow of the value, at where the value lies: `offset` bytes into this cell.
+    private func placed(_ guarded: Ref<Subject>, _ offset: Swift.UInt) -> Ref<Subject> {
+        var placed = guarded
+        placed.lying = PlaceAddress(self, offset: offset)
+        return placed
+    }
+
+    private func placed(_ guarded: RefMut<Subject>, _ offset: Swift.UInt) -> RefMut<Subject> {
+        RefMut(place: guarded.place.placed(at: PlaceAddress(self, offset: offset)), release: guarded.release)
+    }
+
     public func intoInner() -> Subject { value }
 
     /// `RefCell::swap`: the values swapped, this cell borrowed mutably, then `other`, so a cell

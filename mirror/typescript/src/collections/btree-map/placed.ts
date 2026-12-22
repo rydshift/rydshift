@@ -7,8 +7,10 @@ import type { Ord } from "../../lang/traits.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { type Option, some } from "../../option/option.ts";
+import { objectPart } from "../../ptr/parts.ts";
 import { placed } from "../../ptr/ptr.ts";
 import { type Borrow, type BTreeMap, firstKv, handles, lastKv, searchBorrowed } from "./btree-map.ts";
+import type { BTreeEntry } from "./entry.ts";
 import type { Handle } from "./tree/node.ts";
 
 /**
@@ -31,6 +33,20 @@ const nodeLayouts = new WeakMap<object, NodeLayout>();
 export function laidOutNodes<K, V>(map: BTreeMap<K, V>, layout: NodeLayout): BTreeMap<K, V> {
   nodeLayouts.set(map, layout);
   return map;
+}
+
+/**
+ * `entry`, of a map whose nodes are laid out as `layout` says, which lends its value where it lies
+ * in its node; `object` says the value is an object, which lies there itself.
+ */
+export function laidOutEntry<K, V>(entry: BTreeEntry<K, V>, layout: NodeLayout, object: boolean): BTreeEntry<K, V> {
+  laidOutNodes(entry.map, layout);
+  entry.placing = (kv) => {
+    const place = valuePlace(entry.map, kv);
+    if (object) objectPart(place);
+    return place;
+  };
+  return entry;
 }
 
 /** `reference`, to the key or the value `kv` is the handle of, at where it lies in its node. */

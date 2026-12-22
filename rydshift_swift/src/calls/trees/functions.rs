@@ -2,6 +2,7 @@
 //! as an iterator, indexed by a key, and the methods of a map's entry.
 
 use crate::body::Lowering;
+use crate::calls::entries::lends_value;
 use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::changed_in_place;
@@ -41,6 +42,13 @@ impl<'ir> Lowering<'ir, '_> {
                 "rydshift: a function of a collection without what it is called on",
             );
             return None;
+        };
+        let receiver = if lends_value(function)
+            && let Some(entry) = arguments.first()
+        {
+            self.laid_out_entry(receiver, entry, span)
+        } else {
+            receiver
         };
         // A `&mut` of an entry's value is the value where that is an object.
         let objects = || match arguments.first().map(|entry| entry.ty.peel_references()) {

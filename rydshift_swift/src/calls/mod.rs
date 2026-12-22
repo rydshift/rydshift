@@ -64,6 +64,7 @@ mod waker_fn;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::HostCall;
+use rydshift_ir::places::dereferenced_guard;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::item::StdItem;
@@ -133,7 +134,10 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let span = expression.span;
-        self.unplaced_given(&call.item, &expression.ty, arguments, span);
+        // A cell's guard gives the place it was borrowed at (`RefCell.borrowMutPlaced`).
+        if dereferenced_guard(call, arguments).is_none() {
+            self.unplaced_given(&call.item, &expression.ty, arguments, span);
+        }
         match &call.item {
             // A raw pointer's `as_ref` gives the `MutRef` the pointer is, placed where it was made.
             CallItem::Std(StdItem::Mem(MemFunction::PointerAsRef)) => {}

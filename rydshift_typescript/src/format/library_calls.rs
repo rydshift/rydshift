@@ -145,6 +145,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.rejected(span, "rydshift: a placed cut of text without its text")
                 });
         }
+        if function == LibraryFunction::RefMap {
+            match self.mapped_guard(operands, arguments, output, span) {
+                Ok(mapped) => return mapped,
+                Err(unmapped) => operands = unmapped,
+            }
+        }
         js.call(self.runtime_member(namespace, member), operands)
     }
 }

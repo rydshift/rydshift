@@ -33,7 +33,8 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.unchecked() {
             self.caller_consumed.set(true);
         }
-        self.option_result_call(function, impls, arguments, output, span, values)
+        let made = self.option_result_call(function, impls, arguments, output, span, values);
+        self.placed_payloads(made, function, arguments, span)
     }
 
     fn option_result_call(

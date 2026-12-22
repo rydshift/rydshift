@@ -11,8 +11,8 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, place_root,
-    pointer_local, reborrowed, referring_local, scoped_value, temporary,
+    AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, guard_local,
+    place_root, pointer_local, reborrowed, referring_local, scoped_value, temporary,
 };
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
@@ -291,6 +291,12 @@ impl<'ir> Lowering<'ir, '_> {
                     let name = self.locals.get(&local)?;
                     return Some(
                         raw("placeAddress").call_labelled("ofBox", SwiftExpression::name(name)),
+                    );
+                }
+                if let Some(local) = guard_local(inner) {
+                    let name = self.locals.get(&local)?;
+                    return Some(
+                        raw("placeAddress").call_labelled("ofGuard", SwiftExpression::name(name)),
                     );
                 }
                 let name = self.place_addresses.known.get(&referring_local(inner)?)?;

@@ -26,6 +26,7 @@ pub(super) mod numeric;
 mod operands;
 mod path_conversions;
 pub(crate) mod place_addresses;
+mod placed_borrows;
 mod places;
 pub(crate) mod pointer_calls;
 pub(crate) mod pointer_records;

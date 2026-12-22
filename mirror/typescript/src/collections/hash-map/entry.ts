@@ -22,6 +22,14 @@ export class Entry<K, V> {
     /** What drops the key of a vacant entry dropped as a panic unwinds out of what it inserts. */
     public readonly dropKey?: (key: K) => void,
   ) {}
+
+  /** Where it lends the value of an entry from, where the program reads that (`placed.ts`). */
+  placing?: (located: Located<K, V>) => Ref<V>;
+}
+
+/** The place of the value of `located`, which `self` lends. */
+function lent<K, V>(self: Entry<K, V>, located: Located<K, V>): Ref<V> {
+  return self.placing === undefined ? placeOf(located.pair) : self.placing(located);
 }
 
 /**
@@ -45,16 +53,16 @@ export function keyEntry<K, V>(self: Entry<K, V>): K {
 
 function inserted<K, V>(self: Entry<K, V>, value: V): Ref<V> {
   self.found = self.store.insertNoGrow(self.hash, { key: self.entryKey, value, hash: self.hash });
-  return placeOf(self.found.pair);
+  return lent(self, self.found);
 }
 
 export function andModify<K, V>(self: Entry<K, V>, modifier: (value: Ref<V>) => void): Entry<K, V> {
-  if (self.found !== null) modifier(placeOf(self.found.pair));
+  if (self.found !== null) modifier(lent(self, self.found));
   return self;
 }
 
 export function andModifyValue<K, V>(self: Entry<K, V>, modifier: (value: V) => void): Entry<K, V> {
-  if (self.found !== null) modifier(self.found.pair.value);
+  if (self.found !== null) modifier(lent(self, self.found).v);
   return self;
 }
 
@@ -62,7 +70,7 @@ export function andModifyValue<K, V>(self: Entry<K, V>, modifier: (value: V) => 
 export function orInsert<K, V>(self: Entry<K, V>, value: V, dropValue?: (value: V) => void): Ref<V> {
   if (self.found === null) return inserted(self, value);
   dropValue?.(value);
-  return placeOf(self.found.pair);
+  return lent(self, self.found);
 }
 
 /** The value a vacant entry is given by `producer`: a panic in it drops the entry, and its key with it. */
@@ -71,11 +79,11 @@ function produced<K, V>(self: Entry<K, V>, producer: () => V): V {
 }
 
 export function orInsertWith<K, V>(self: Entry<K, V>, producer: () => V): Ref<V> {
-  return self.found === null ? inserted(self, produced(self, producer)) : placeOf(self.found.pair);
+  return self.found === null ? inserted(self, produced(self, producer)) : lent(self, self.found);
 }
 
 export function orInsertWithKey<K, V>(self: Entry<K, V>, producer: (key: K) => V): Ref<V> {
-  return self.found === null ? inserted(self, produced(self, () => producer(self.entryKey))) : placeOf(self.found.pair);
+  return self.found === null ? inserted(self, produced(self, () => producer(self.entryKey))) : lent(self, self.found);
 }
 
 export function orDefault<K, V>(self: Entry<K, V>, defaultRecord: Default<V>): Ref<V> {
@@ -141,11 +149,11 @@ function occupiedPair<K, V>(self: Entry<K, V>): Pair<K, V> {
 }
 
 export function occupiedGet<K, V>(self: Entry<K, V>): V {
-  return occupiedPair(self).value;
+  return lent(self, occupied(self)).v;
 }
 
 export function occupiedGetMut<K, V>(self: Entry<K, V>): Ref<V> {
-  return placeOf(occupiedPair(self));
+  return lent(self, occupied(self));
 }
 
 /** Sets the value, and gives back the one it held, which is not dropped. */

@@ -16,6 +16,18 @@ use crate::types::changed_in_place;
 pub(super) const KEY: usize = 0;
 pub(super) const VALUE: usize = 1;
 
+/// Whether `function`, a map's entry's, lends the value the entry holds or is given.
+pub(super) fn lends_value(function: CollectionFunction) -> bool {
+    matches!(
+        function,
+        CollectionFunction::OrInsert(_)
+            | CollectionFunction::OrInsertWith(_)
+            | CollectionFunction::OrInsertWithKey(_)
+            | CollectionFunction::OrDefault(_)
+            | CollectionFunction::AndModify(_)
+    )
+}
+
 /// The map an entry is of: a hash map's is handed the drops of what it drops, and a B-tree's
 /// drops by those its map was made with.
 #[derive(Clone, Copy)]
@@ -113,7 +125,10 @@ impl Lowering<'_, '_> {
             CollectionFunction::OccupiedGet(_) => object.member("get").call(Vec::new()),
             // A `&mut` of a value that is an object is the object.
             CollectionFunction::OccupiedGetMut(_) => {
-                let place = object.member("getMut").call(Vec::new());
+                let place = self
+                    .laid_out_entry(object, entry, span)
+                    .member("getMut")
+                    .call(Vec::new());
                 if parts.get(VALUE).is_some_and(changed_in_place) {
                     place.member("value")
                 } else {

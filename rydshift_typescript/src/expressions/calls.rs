@@ -9,6 +9,7 @@ use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
+use rydshift_ir::places::dereferenced_guard;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -43,7 +44,10 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         self.caller_consumed.set(false);
         self.hands_standard_callables(call, arguments);
-        if !self.places_its_borrows(&call.item) && !self.places_text(&call.item, arguments, output)
+        // A cell's guard gives the place it was borrowed at (`RefCell.laidOut`).
+        if !self.places_its_borrows(&call.item)
+            && !self.places_text(&call.item, arguments, output)
+            && dereferenced_guard(call, arguments).is_none()
         {
             self.unplaced_given(output, arguments, span);
         }

@@ -83,15 +83,18 @@ the offset rustc lays it out at, which the driver gives (`PlaceWithin`); one rea
 lies where that pointer's does, one a reference local of the body refers to where the place it was
 made of does, and the value of an `Rc` in its allocation (`body/place_addresses.rs`). A pointer
 `into_raw` gives so keeps the counts `from_raw` makes the `Rc` of again, and those of one that is an
-object of the runtime's are kept in a table by that object (`rc/RcPointers.swift`). A trait object of
-the crate's keeps where its value lies the same way (`placed(at:)` of its conformer), and its vtable,
-the impl's witness. A pointer made of a place Swift cannot name, as one a function is handed, is
-refused where it is made when the crate reads the address of a pointer to what it points at
-(`addresses.rs`). Each pointer type has a kind of the runtime's that says how its pointers have
-addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const ()`, and
+object of the runtime's are kept in a table by that object (`rc/RcPointers.swift`). A trait object
+of the crate's keeps where its value lies the same way (`placed(at:)` of its conformer), and its
+vtable, the impl's witness. What an option's `as_ref`, a `RefCell`'s guard or a map's entry lends
+lies in what holds it, at the offset the driver gives at the call
+(`rydshift_ir::body::ElementLayout`, `body/addressed_references/lent.rs`,
+`lang/PayloadPlaces.swift`). A pointer made of a place Swift cannot name, as one a pattern binds a
+reference to, is refused where it is made when the crate reads the address of a pointer to what it
+points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its pointers
+have addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const ()`, and
 `Unaddressed` of a slice or a string), and one with an address is compared, ordered, hashed, written
-by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an `AtomicPtr`, through
-`RawPointers.Thin` of its kind, a wide one by its metadata after its address; a `{:p}` of a
+by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an `AtomicPtr`,
+through `RawPointers.Thin` of its kind, a wide one by its metadata after its address; a `{:p}` of a
 reference to one is `RawPointers.Referenced`, `KeptReferenced` or `DynamicReferenced`. A shared
 reference to a value Swift holds by value is a copy of it, except where the crate reads the address
 of a pointer to its type: the crate is generated again with that type addressed
@@ -102,13 +105,12 @@ value everywhere else and handed on as itself, which `{:p}` writes through `Valu
 them so, as the crate that generated it keeps them, and one of a published translation that another
 crate reaches takes and gives values; as a value, the function is wrapped to take and give values.
 One that keeps no place, as one the standard library gives or a closure is handed, is refused where
-the address of its place is read. A
-pointer to a value an island keeps or to one Swift holds by value erased to `*const ()` is a
-`RawPointers.Placement`, the pointer beside its address. An `AtomicPtr` is
-the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries the driver's
-null check: `RawPointers.referenced` and `dereferenced` report the panic and abort as Rust's
-non-unwinding one does, and an unchecked read of a null pointer to a zero-sized value reads one
-made of nothing, as Rust defines.
+the address of its place is read. A pointer to a value an island keeps or to one Swift holds by
+value erased to `*const ()` is a `RawPointers.Placement`, the pointer beside its address. An
+`AtomicPtr` is the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries
+the driver's null check: `RawPointers.referenced` and `dereferenced` report the panic and abort as
+Rust's non-unwinding one does, and an unchecked read of a null pointer to a zero-sized value reads
+one made of nothing, as Rust defines.
 
 ## Slices
 

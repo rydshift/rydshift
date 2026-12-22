@@ -224,8 +224,29 @@ impl<'a> TsCodegen<'_, 'a> {
         kind: CollectionKind,
         layout: ElementLayout,
     ) -> Option<(JsExpression<'a>, Vec<JsExpression<'a>>)> {
+        let (namespace, member, operands) = self.collection_layout(kind, layout)?;
+        Some((self.runtime_member(namespace, member), operands))
+    }
+
+    /// The layout of the entries of a map of `kind` as `layout` says, as its namespace takes it.
+    pub(super) fn entry_layout(
+        &self,
+        kind: CollectionKind,
+        layout: ElementLayout,
+    ) -> Option<(RuntimeValue, Vec<JsExpression<'a>>)> {
+        self.collection_layout(kind, layout)
+            .map(|(namespace, _, operands)| (namespace, operands))
+    }
+
+    /// The namespace of a collection of `kind`, its member that lays out one, and the layout it
+    /// takes.
+    fn collection_layout(
+        &self,
+        kind: CollectionKind,
+        layout: ElementLayout,
+    ) -> Option<(RuntimeValue, &'static str, Vec<JsExpression<'a>>)> {
         let bigint = |value: u64| self.js.bigint(&value.to_string());
-        let (namespace, member, operands) = match (kind, layout) {
+        Some(match (kind, layout) {
             (
                 CollectionKind::HashMap,
                 ElementLayout::Entries {
@@ -283,10 +304,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CollectionKind::LinkedList,
                 ElementLayout::Row { .. }
                 | ElementLayout::Entries { .. }
-                | ElementLayout::Nodes { .. },
+                | ElementLayout::Nodes { .. }
+                | ElementLayout::Payloads { .. },
             ) => return None,
-        };
-        Some((self.runtime_member(namespace, member), operands))
+        })
     }
 }
 

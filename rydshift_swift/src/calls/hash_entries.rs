@@ -8,7 +8,7 @@ use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::entries::{KEY, VALUE};
+use super::entries::{KEY, VALUE, lends_value};
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -44,6 +44,13 @@ impl<'ir> Lowering<'ir, '_> {
                 "rydshift: a function of a collection without what it is called on",
             );
             return None;
+        };
+        let receiver = if lends_value(function)
+            && let Some(entry) = arguments.first()
+        {
+            self.laid_out_entry(receiver, entry, span)
+        } else {
+            receiver
         };
         // A `&mut` of an entry's value is the value where that is an object.
         let place = |lowering: &Self, value: SwiftExpression| -> Option<SwiftExpression> {

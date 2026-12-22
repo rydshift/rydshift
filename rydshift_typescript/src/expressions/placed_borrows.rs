@@ -1,0 +1,116 @@
+//! What a borrow gives placed where what it borrows lies: a pointer, a trait object, and the
+//! object that is a part of another (`place_addresses.rs`).
+
+use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
+use super::access::without_copy;
+use super::within::Within;
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// `made`, the trait object `operand` is made into, of type `object`, at where the value it
+    /// refers to lies, where TypeScript holds that value by value.
+    pub(crate) fn placed_object(
+        &self,
+        made: JsExpression<'a>,
+        operand: &Expression,
+        object: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let (
+            Type::Reference { pointee, .. },
+            Type::Reference {
+                pointee: trait_object,
+                ..
+            },
+        ) = (&operand.ty, object)
+        else {
+            return made;
+        };
+        if !matches!(trait_object.as_ref(), Type::TraitObject(_)) {
+            return made;
+        }
+        if !self.reference_is_boxed(pointee) {
+            return made;
+        }
+        let Some(lying) = self.referent_address(operand) else {
+            self.unplaced(trait_object, span);
+            return made;
+        };
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "dynPlaced"),
+            [made, lying],
+        )
+    }
+
+    /// `made`, the pointer `operand` is made as, at where its place lies, `within` what it is a
+    /// part of, where TypeScript holds what it points at by value.
+    pub(crate) fn placed_pointer(
+        &self,
+        made: JsExpression<'a>,
+        operand: &Expression,
+        within: Option<Within>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Type::Reference { pointee, .. } = &operand.ty else {
+            return made;
+        };
+        if !self.reference_is_boxed(pointee)
+            || matches!(pointee.as_ref(), Type::Str | Type::Slice(_))
+        {
+            return made;
+        }
+        let borrow = without_copy(operand);
+        let lying = match &borrow.kind {
+            ExpressionKind::Borrow { place, .. } => self.borrowed_address(borrow, place, within),
+            _ => self.referent_address(operand),
+        };
+        let Some(lying) = lying else {
+            self.unplaced(pointee, span);
+            return made;
+        };
+        let placing = if matches!(
+            pointee.as_ref(),
+            Type::Parameter(_) | Type::Projection { .. }
+        ) {
+            "placedGeneric"
+        } else {
+            "placed"
+        };
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, placing),
+            [made, lying],
+        )
+    }
+
+    /// `value`, the object the borrow `borrow` of the part `place` of another gives, placed where
+    /// the part lies where the crate reads the addresses of references to its type: an object
+    /// otherwise lies where it alone does.
+    pub(crate) fn placed_part(
+        &self,
+        value: JsExpression<'a>,
+        borrow: &Expression,
+        place: &Expression,
+    ) -> JsExpression<'a> {
+        let place = without_copy(place);
+        if !matches!(place.ty, Type::Adt(..)) || self.held_by_value(&place.ty) {
+            return value;
+        }
+        let Some(within) = self.place_within(borrow.span) else {
+            return value;
+        };
+        let lying = self.place_address(place, Some(within));
+        let Some(lying) = lying.filter(|_| self.addressed.own().holds(&place.ty)) else {
+            self.unplaced(&place.ty, borrow.span);
+            return value;
+        };
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "placedPart"),
+            [value, lying],
+        )
+    }
+}

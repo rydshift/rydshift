@@ -12,6 +12,7 @@
 mod elements;
 pub(crate) mod given;
 mod held;
+mod lent;
 mod literals;
 pub(crate) mod placed;
 pub(crate) mod signatures;
@@ -226,6 +227,9 @@ impl<'ir> Lowering<'ir, '_> {
             return viewed;
         }
         if let Some(placed) = self.placed_indexed_call(inner, out) {
+            return placed;
+        }
+        if let Some(placed) = self.placed_lent(inner, out) {
             return placed;
         }
         let value = self.value(expression, out)?;

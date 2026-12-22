@@ -6,12 +6,14 @@ import { fieldRef, type Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { type Option, some } from "../../option/option.ts";
+import { objectPart } from "../../ptr/parts.ts";
 import { placed } from "../../ptr/ptr.ts";
 import type { Hash, PartialEq } from "../../lang/traits.ts";
 import type { BuildHasher } from "../../hash/build.ts";
 import { type Borrow, locateBorrowed } from "./borrowed.ts";
 import type { HashMap } from "./hash-map.ts";
-import type { Located } from "./store/store.ts";
+import type { Entry } from "./entry.ts";
+import type { Located, Store } from "./store/store.ts";
 
 /** How each laid-out map's entries are laid out: their size and where the key and value lie in one. */
 interface EntryLayout {
@@ -34,8 +36,29 @@ export function laidOutEntries<M extends HashMap<unknown, unknown, unknown>>(
   return map;
 }
 
-/** The place of the key, or the value, of the entry `located` of `map`. */
-function entryPart<K, V, S, P extends "key" | "value">(map: HashMap<K, V, S>, located: Located<K, V>, part: P): Ref<Located<K, V>["pair"][P]> {
+/**
+ * `entry`, of a map whose entries are laid out so, which lends its value where it lies in the
+ * map's table; `object` says the value is an object, which lies there itself.
+ */
+export function laidOutEntry<K, V>(
+  entry: Entry<K, V>, size: bigint, align: bigint, key: bigint, value: bigint, object: boolean,
+): Entry<K, V> {
+  entryLayouts.set(entry, { size, align, key, value });
+  entry.placing = (located) => {
+    const place = entryPart(entry, located, "value");
+    if (object) objectPart(place);
+    return place;
+  };
+  return entry;
+}
+
+/** What keeps a map's entries: the map, or an entry of it. */
+interface Kept<K, V> {
+  readonly store: Store<K, V>;
+}
+
+/** The place of the key, or the value, of the entry `located` of what `map` keeps. */
+function entryPart<K, V, P extends "key" | "value">(map: Kept<K, V>, located: Located<K, V>, part: P): Ref<Located<K, V>["pair"][P]> {
   const reference = fieldRef(located.pair, part);
   const layout = entryLayouts.get(map);
   if (layout === undefined) return reference;

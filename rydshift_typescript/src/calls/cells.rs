@@ -137,6 +137,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(value) = values.next() else {
                     return self.rejected(span, "rydshift: dereference without a value");
                 };
+                // An object a cell's guard lends lies where the cell's value does.
+                let value = match arguments.first() {
+                    Some(guard) if held.is_some_and(|held| !self.held_by_value(held)) => {
+                        match self.guarded_place(value, guard) {
+                            Ok(object) => return object,
+                            Err(value) => value,
+                        }
+                    }
+                    Some(_) | None => value,
+                };
                 return js.member(value, GuardMember::Value.as_str());
             }
         };
@@ -166,6 +176,14 @@ impl<'a> TsCodegen<'_, 'a> {
         output: &Type,
     ) -> JsExpression<'a> {
         let operand_ty = operand.map(|operand| operand.ty.peel_references());
+        // What a cell's guard lends lies where the cell's value does.
+        let value = match operand {
+            Some(guard) => match self.guarded_place(value, guard) {
+                Ok(lent) => return lent,
+                Err(value) => value,
+            },
+            None => value,
+        };
         let value = if matches!(operand_ty, Some(Type::Std(StdType::PeekMut, _))) {
             self.js.call(
                 self.runtime_member(RuntimeValue::PeekMut, PeekMutMember::Place.as_str()),

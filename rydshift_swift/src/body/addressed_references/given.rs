@@ -7,7 +7,7 @@ use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::Lowering;
 use super::signatures::Slot;
@@ -158,14 +158,19 @@ impl<'ir> Lowering<'ir, '_> {
     }
 }
 
-/// What a value of type `receiver`, an iterator, an `Option` or a `Result`, yields or holds.
+/// What a value of type `receiver`, an iterator, an `Option`, a `Result` or a `Ref`, yields, holds
+/// or lends.
 pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
     if let Some(item) = crate::types::iterators::yielded(receiver.peel_references()) {
         return Some(item);
     }
-    if let Type::Std(StdType::Option | StdType::Result, held) = receiver.peel_references() {
-        held.first().cloned()
-    } else {
-        None
+    match receiver.peel_references() {
+        Type::Std(StdType::Option | StdType::Result, held) => held.first().cloned(),
+        // `Ref::map`'s closure is handed a reference to what the guard lends.
+        Type::Std(StdType::Ref, held) => held.first().map(|held| Type::Reference {
+            mutable: false,
+            pointee: Ty::new(held.clone()),
+        }),
+        _ => None,
     }
 }

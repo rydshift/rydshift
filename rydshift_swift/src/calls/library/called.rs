@@ -40,6 +40,13 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let called = match called {
+            Called::Made(Runtime::Ref, "map") => Called::Made(
+                Runtime::Ref,
+                self.mapped_guard(arguments.first().map(|guard| &guard.ty), output),
+            ),
+            Called::Made(..) | Called::Method(_) => called,
+        };
         let mut values = self.operands(arguments.iter(), out)?;
         let owned = self.owned_closures(&mut values, arguments, None, closures, span, out)?;
         let made = self.runtime_call_values(called, panics, values, span)?;

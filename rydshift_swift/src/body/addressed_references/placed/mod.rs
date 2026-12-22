@@ -4,7 +4,7 @@
 //! and so does a borrow of an element of a vector or a slice by its position. The collections'
 //! getters are in `collections.rs`.
 
-mod collections;
+pub(super) mod collections;
 
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::std_methods::StdTraitMethodName;
@@ -49,7 +49,9 @@ pub(super) fn element_row(layout: ElementLayout) -> Option<SwiftExpression> {
                 .value()
                 .call(vec![bytes(size), bytes(align)]),
         ),
-        ElementLayout::Entries { .. } | ElementLayout::Nodes { .. } => None,
+        ElementLayout::Entries { .. }
+        | ElementLayout::Nodes { .. }
+        | ElementLayout::Payloads { .. } => None,
     }
 }
 
@@ -119,7 +121,7 @@ impl<'ir> Lowering<'ir, '_> {
         if let StdItem::CollectionMethod(method) = item {
             return self.placed_collection_getter(method, call, arguments, span, out);
         }
-        None
+        self.placed_lending(item, arguments, span, out)
     }
 
     fn placed_row_getter(
