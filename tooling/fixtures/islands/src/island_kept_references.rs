@@ -2,7 +2,8 @@
 //! of one, of what holds some and of a cell of one, weak references to them, values that change
 //! through a shared reference in a slice lent for a call, errors with payloads of the island's, and
 //! a reference given back to a generic struct that holds one. An allocation of one that borrows
-//! the text it was lent outlives the call, and the text with it.
+//! the text it was lent outlives the call, and the text with it, an atomic one let go of on
+//! another thread among them.
 
 use std::cell::{Cell, RefCell};
 use std::fmt;
@@ -473,6 +474,19 @@ impl Cursor<'_> {
     }
 }
 
+// SAFETY: the pointer is into the text the cursor borrows, which any thread may read.
+unsafe impl Send for Cursor<'_> {}
+// SAFETY: as above.
+unsafe impl Sync for Cursor<'_> {}
+
+/// An atomic allocation of a cursor at the third byte of `text`, which it borrows.
+pub fn sent_cursor(text: &str) -> Arc<Cursor<'_>> {
+    Arc::new(Cursor {
+        text,
+        at: text.as_ptr().wrapping_add(2),
+    })
+}
+
 /// An allocation of a cursor at the third byte of `text`, which it borrows.
 pub fn shared_cursor(text: &str) -> Rc<Cursor<'_>> {
     Rc::new(Cursor {
@@ -492,8 +506,25 @@ fn borrows() {
     println!("{text}");
 }
 
+/// An atomic allocation of a cursor, whose last holder lets go of it on another thread.
+fn sends() {
+    let text = String::from("sent text");
+    let cursor = sent_cursor(&text);
+    let other = Arc::clone(&cursor);
+    println!("{} {}", other.rest(), Arc::strong_count(&other));
+    drop(other);
+    thread::scope(|scope| {
+        scope.spawn(move || {
+            println!("{} {}", cursor.rest(), Arc::strong_count(&cursor));
+            drop(cursor);
+        });
+    });
+    println!("{text}");
+}
+
 pub fn main() {
     borrows();
+    sends();
     shares();
     holds();
     changes();
