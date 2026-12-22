@@ -3,9 +3,12 @@
 //! element of that tuple refers to.
 
 use crate::body::{Body, Statement};
+use crate::call::CallItem;
 use crate::expression::{Expression, ExpressionKind};
 use crate::pattern::Pattern;
-use crate::symbol::LocalId;
+use crate::std_item::fmt::FmtFunction;
+use crate::std_item::item::StdItem;
+use crate::symbol::{LocalId, SpanId};
 use crate::types::Type;
 use crate::walk_ref::visit_expression;
 
@@ -25,14 +28,56 @@ pub fn formatted_reference<'ir>(
         return Some(place);
     };
     let borrowed = match &uncopied(inner).kind {
-        ExpressionKind::TupleField { base, index } => match &uncopied(base).kind {
-            ExpressionKind::Local(tuple) => uncopied(bound_element(body, *tuple, *index)?),
-            _ => return None,
-        },
+        ExpressionKind::TupleField { .. } => {
+            let (tuple, index) = tuple_element(inner)?;
+            uncopied(bound_element(body, tuple, index)?)
+        }
         _ => uncopied(inner),
     };
     match &borrowed.kind {
         ExpressionKind::Borrow { place, .. } => Some(uncopied(place)),
+        _ => None,
+    }
+}
+
+/// The spans of the elements of each tuple `format_args!` borrows its arguments into, whose
+/// places nothing reads: a placeholder reads each element's value, and `{:p}` the reference it
+/// was made of (`formatted_reference`).
+pub fn formatted_elements(body: &Body) -> Vec<SpanId> {
+    let mut tuples = Vec::new();
+    visit_expression(&body.value, &mut |expression| {
+        if let ExpressionKind::Call { call, arguments } = &expression.kind
+            && matches!(
+                call.item,
+                CallItem::Std(StdItem::Fmt(FmtFunction::ArgumentNew(_)))
+            )
+            && let [argument] = arguments.as_slice()
+            && let ExpressionKind::Borrow { place, .. } = &uncopied(argument).kind
+            && let ExpressionKind::Deref(inner) = &uncopied(place).kind
+            && let Some((tuple, _)) = tuple_element(inner)
+            && !tuples.contains(&tuple)
+        {
+            tuples.push(tuple);
+        }
+    });
+    let mut spans = Vec::new();
+    for tuple in tuples {
+        let mut index = 0;
+        while let Some(element) = bound_element(body, tuple, index) {
+            spans.push(element.span);
+            index = index.saturating_add(1);
+        }
+    }
+    spans
+}
+
+/// The local tuple and the position `args.N` reads.
+fn tuple_element(expression: &Expression) -> Option<(LocalId, usize)> {
+    let ExpressionKind::TupleField { base, index } = &uncopied(expression).kind else {
+        return None;
+    };
+    match &uncopied(base).kind {
+        ExpressionKind::Local(tuple) => Some((*tuple, *index)),
         _ => None,
     }
 }

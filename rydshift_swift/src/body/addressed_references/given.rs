@@ -160,8 +160,8 @@ impl<'ir> Lowering<'ir, '_> {
 
 /// What a value of type `receiver`, an iterator, an `Option` or a `Result`, yields or holds.
 pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
-    if let Some(item) = receiver.iterator_item() {
-        return Some(item.clone());
+    if let Some(item) = crate::types::iterators::yielded(receiver.peel_references()) {
+        return Some(item);
     }
     if let Type::Std(StdType::Option | StdType::Result, held) = receiver.peel_references() {
         held.first().cloned()

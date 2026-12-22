@@ -90,6 +90,36 @@ impl<'ir> Lowering<'ir, '_> {
         made
     }
 
+    /// `lower`, with the references `operands` are or borrow unread, as a witness that takes
+    /// values formats or calls them.
+    pub(crate) fn unread_in<Made>(
+        &mut self,
+        operands: &[Expression],
+        lower: impl FnOnce(&mut Self) -> Made,
+    ) -> Made {
+        let before = self.unread.len();
+        for operand in operands {
+            let mut reached = without_copy(operand.unscoped());
+            loop {
+                if self.module.held_reference(&reached.ty) {
+                    self.unread.push(reached.span);
+                }
+                reached = match &reached.kind {
+                    ExpressionKind::Borrow { place, .. } => without_copy(place.unscoped()),
+                    ExpressionKind::Coerce { operand, .. }
+                    | ExpressionKind::Deref(operand)
+                    | ExpressionKind::Temporary { value: operand, .. } => {
+                        without_copy(operand.unscoped())
+                    }
+                    _ => break,
+                };
+            }
+        }
+        let made = lower(self);
+        self.unread.truncate(before);
+        made
+    }
+
     /// Hands each of `parts` that is an addressed reference held as its `MutRef` in that form,
     /// as a construction stores it.
     pub(crate) fn keep_held(&mut self, parts: impl Iterator<Item = &'ir Expression>) {

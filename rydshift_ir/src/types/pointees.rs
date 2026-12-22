@@ -23,11 +23,26 @@ impl Type {
             }
             | Type::RawPointer { pointee, .. } => pointee.shared_pointees(found),
             Type::Slice(element) | Type::Array { element, .. } => element.shared_pointees(found),
-            // A slice's and an option's iterator name the element they lend each of.
-            Type::Std(StdType::SliceIter | StdType::OptionIter, parts) => {
+            // A slice's and an option's iterator name the element they lend each of, and a map's
+            // its keys and values that it lends.
+            Type::Std(StdType::SliceIter | StdType::OptionIter | StdType::MapKeys, parts) => {
                 if let Some(element) = parts.first() {
                     found.push(element.clone());
                 }
+                for part in parts.iter() {
+                    part.shared_pointees(found);
+                }
+            }
+            Type::Std(StdType::MapValues, parts) => {
+                if let Some(value) = parts.get(1) {
+                    found.push(value.clone());
+                }
+                for part in parts.iter() {
+                    part.shared_pointees(found);
+                }
+            }
+            Type::Std(StdType::HashMapIter | StdType::BTreeMapRange, parts) => {
+                found.extend(parts.iter().take(2).cloned());
                 for part in parts.iter() {
                     part.shared_pointees(found);
                 }

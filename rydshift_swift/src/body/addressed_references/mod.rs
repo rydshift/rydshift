@@ -147,7 +147,7 @@ impl<'ir> Lowering<'ir, '_> {
             return self.value(expression, out);
         };
         let span = expression.span;
-        let inner = without_copy(expression);
+        let inner = without_copy(without_copy(expression).unscoped());
         if self.holds_addressed(inner) {
             let raw = self.stored_value(inner, out)?;
             if let ExpressionKind::Local(local) = &inner.kind {
@@ -173,6 +173,14 @@ impl<'ir> Lowering<'ir, '_> {
                 {
                     return self.value(referent, out);
                 }
+            }
+            // A slice a closure borrows through a reference that keeps where it lies is that
+            // reference's `MutSlice`.
+            if let ExpressionKind::Local(local) = &without_copy(place).kind
+                && let Some(name) = self.locals.get(local)
+                && self.lent_rows.contains(name)
+            {
+                return Some(SwiftExpression::Name(name.clone()));
             }
             if let Some(viewed) = self.addressed_range(place, pointee, out) {
                 return viewed;
@@ -210,6 +218,9 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if let Some(viewed) = self.addressed_elements(inner, pointee, out) {
             return viewed;
+        }
+        if let Some(placed) = self.placed_indexed_call(inner, out) {
+            return placed;
         }
         let value = self.value(expression, out)?;
         if let Some(lying) = self.literal_address(inner) {
@@ -310,6 +321,7 @@ impl<'ir> Lowering<'ir, '_> {
                     self.refuse(used);
                 }
             }
+            Keeping::Elsewhere if self.unread.contains(&span) => {}
             Keeping::Elsewhere => self.refuse(Use {
                 pointee: pointee.clone(),
                 span,

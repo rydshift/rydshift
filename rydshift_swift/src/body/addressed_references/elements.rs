@@ -2,18 +2,16 @@
 //! range of a slice whose reference keeps where it lies, or an array borrowed whole.
 
 use rydshift_ir::coercion::CoercionKind;
-use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
 use rydshift_ir::places::{PlaceRoot, place_root};
-use rydshift_ir::std_item::item::StdItem;
-use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use super::super::references::without_copy;
 use super::fixed;
+use super::placed::indexes;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
@@ -41,7 +39,7 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             ExpressionKind::Call { call, arguments }
-                if matches!(call.item, CallItem::Std(StdItem::Ops(OpsFunction::Index)))
+                if indexes(call)
                     && let [base, index] = arguments.as_slice()
                     && !matches!(index.ty.peel_references(), Type::Int(_))
                     && let Type::Reference {
@@ -65,7 +63,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// A borrow of `place`, a part of what a shared reference refers to that Swift cannot name
     /// where it lies, is made: the part lies where the referent does once its reference keeps it.
-    pub(super) fn reached_through(&self, place: &Expression, pointee: &Type) {
+    pub(crate) fn reached_through(&self, place: &Expression, pointee: &Type) {
         if let Some((PlaceRoot::Referred(referred), true)) = place_root(place)
             && let Type::Reference {
                 mutable: false,

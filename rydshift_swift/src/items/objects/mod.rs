@@ -22,6 +22,7 @@ mod shape;
 mod standard;
 mod standard_kinds;
 mod standard_upcasts;
+mod supertrait_proofs;
 pub(crate) mod upcast;
 mod viewed;
 mod viewed_traits;
@@ -42,9 +43,9 @@ use rydshift_ir::types::{TraitObject, Type};
 
 use self::standard_kinds::Standard;
 use super::Placed;
-use crate::runtime::dyn_witness::DynWitness;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::swift::Type as SwiftType;
 
 /// The impl of a trait for a trait object of it, declared in the object's struct.

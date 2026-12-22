@@ -11,8 +11,10 @@ use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::located::handed_location;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
@@ -48,6 +50,21 @@ pub(super) fn element_row(layout: ElementLayout) -> Option<SwiftExpression> {
                 .call(vec![bytes(size), bytes(align)]),
         ),
         ElementLayout::Entries { .. } | ElementLayout::Nodes { .. } => None,
+    }
+}
+
+/// Whether `call` is a shared index, of the standard library's `Index`.
+pub(crate) fn indexes(call: &Call) -> bool {
+    match &call.item {
+        CallItem::Std(StdItem::Ops(OpsFunction::Index)) => true,
+        CallItem::TraitMethod {
+            method: TraitMethodId::Std(method),
+            ..
+        } => method.method == StdTraitMethodName::Index,
+        CallItem::Std(_)
+        | CallItem::Host(_)
+        | CallItem::Function(_)
+        | CallItem::TraitMethod { .. } => false,
     }
 }
 
@@ -277,6 +294,41 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(None);
         };
         Some(self.placed_index(base, index, *caller, &element, span, out))
+    }
+
+    /// `Index::index(base, position)` of a vector or a slice: the `MutRef` of where the element
+    /// lies, as the driver lays out the elements at the call. `None` for any other expression.
+    pub(crate) fn placed_indexed_call(
+        &mut self,
+        expression: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let ExpressionKind::Call { call, arguments } = &expression.kind else {
+            return None;
+        };
+        let [base, index] = arguments.as_slice() else {
+            return None;
+        };
+        if !indexes(call) || !matches!(index.ty.peel_references(), Type::Int(_)) {
+            return None;
+        }
+        let element = match base.ty.peel_references() {
+            Type::Slice(element) => element.as_ref().clone(),
+            Type::Std(StdType::Vec, arguments) => arguments.first()?.clone(),
+            _ => return None,
+        };
+        let span = expression.span;
+        if !self.held_part(&element) || self.body.element_layout(span).is_none() {
+            return None;
+        }
+        let Some(caller) = handed_location(call) else {
+            self.module.error(
+                span,
+                "rydshift: a checked index without its caller location",
+            );
+            return Some(None);
+        };
+        Some(self.placed_index(base, index, caller, &element, span, out))
     }
 
     fn placed_index(

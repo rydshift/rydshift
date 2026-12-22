@@ -172,7 +172,12 @@ impl<'ir> Lowering<'ir, '_> {
     /// Declares where `local`, the local a closure reads `lent`, a part of a local it borrows
     /// shared, through, lies: where that part does, or storage of its own where Swift cannot name
     /// that.
-    pub(crate) fn place_lent(&self, local: LocalId, lent: &'ir Expression, out: &mut Vec<Statement>) {
+    pub(crate) fn place_lent(
+        &self,
+        local: LocalId,
+        lent: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) {
         if !self.place_addresses.declared || self.suspending {
             return;
         }
@@ -414,7 +419,9 @@ impl<'ir> Lowering<'ir, '_> {
         let mut given = Vec::new();
         output.mutable_pointees(&mut given);
         given.retain(|pointee| self.module.addressed_pointee(pointee));
-        if given.is_empty() {
+        // A getter of the standard library's places what it lends where the driver lays out
+        // what it gets from, as it does what it gives shared.
+        if given.is_empty() || self.placed_getter(span) {
             return;
         }
         let mut handed = Vec::new();

@@ -1,9 +1,8 @@
 //! A trait object made as a witness-generic conformer over a box, a place or a lent value.
 
 use rydshift_ir::call::supertraits::SupertraitStep;
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -15,6 +14,7 @@ use super::standard::Principal;
 use super::within::Unsizing;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::body::references::without_copy;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -211,10 +211,33 @@ impl<'ir> Lowering<'ir, '_> {
             return self.unsized_pointer(value, (&operand.ty, ty), &unsizing, span, out);
         };
         let address = match pointer {
-            Pointer::Shared | Pointer::Mutable => self.referent_address(operand),
+            Pointer::Shared | Pointer::Mutable => {
+                let address = self.referent_address(operand);
+                // An object the crate reads the address of, made of a part of what a reference
+                // refers to, lies where the referent does once its reference keeps that.
+                if address.is_none()
+                    && let ExpressionKind::Borrow { place, .. } =
+                        &without_copy(operand.unscoped()).kind
+                    && let Type::Reference {
+                        pointee: object, ..
+                    } = ty
+                    && self.module.context.addressed.own().holds(object)
+                {
+                    self.reached_through(place, concrete);
+                }
+                address
+            }
             Pointer::Boxed => None,
         };
-        let value = self.value(operand, out)?;
+        // A standard trait's witness takes the value, so no place of a reference the object is
+        // made over is read through it.
+        let value = if matches!(principal, Principal::Standard(_)) {
+            self.unread_in(std::slice::from_ref(operand), |lowering| {
+                lowering.value(operand, out)
+            })?
+        } else {
+            self.value(operand, out)?
+        };
         let making = Making {
             pointer,
             pointer_type: &operand.ty,
@@ -328,81 +351,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let object = self.spill(object, out);
         Some(unwritten(object, self.ty(pointee, span)?))
-    }
-
-    /// The proof of the impl of the supertrait `step` is to that `proof`'s impl stands on: one the
-    /// impl's proof carries, or, of a bound, the bound's own, one step further up its supertraits.
-    pub(super) fn supertrait_proof(
-        &self,
-        proof: &Proof,
-        step: SupertraitStep,
-        span: SpanId,
-    ) -> Option<Proof> {
-        if let Some(found) = step.proof_of(&proof.supertraits) {
-            return Some(found.clone());
-        }
-        let stepped = |steps: &[SupertraitStep]| {
-            steps
-                .iter()
-                .copied()
-                .chain(std::iter::once(step))
-                .collect::<Vec<_>>()
-        };
-        let source = match &proof.source {
-            ProofSource::EnclosingBound { index, supertraits } => ProofSource::EnclosingBound {
-                index: *index,
-                supertraits: stepped(supertraits),
-            },
-            ProofSource::AssociatedTypeBound {
-                source,
-                associated,
-                bound_index,
-                supertraits,
-                own,
-                constants,
-                layouts,
-            } => ProofSource::AssociatedTypeBound {
-                source: source.clone(),
-                associated: associated.clone(),
-                bound_index: *bound_index,
-                supertraits: stepped(supertraits),
-                own: own.clone(),
-                constants: constants.clone(),
-                layouts: *layouts,
-            },
-            ProofSource::Vtable {
-                supertraits,
-                reached,
-            } => ProofSource::Vtable {
-                supertraits: stepped(supertraits),
-                reached: *reached,
-            },
-            ProofSource::Local(_)
-            | ProofSource::Standard
-            | ProofSource::Builtin
-            | ProofSource::TypeName(_)
-            | ProofSource::HandedTypeName(_)
-            | ProofSource::TypeIdentity(_)
-            | ProofSource::Platform
-            | ProofSource::OpaqueZip
-            | ProofSource::HandedTypeIdentity(_) => {
-                self.module.error(
-                    span,
-                    "rydshift: a trait object without the impl of a supertrait of its trait",
-                );
-                return None;
-            }
-        };
-        let mut inherited = Proof::standard(
-            TraitRef {
-                trait_id: step.trait_id,
-                self_ty: proof.trait_ref.self_ty.clone(),
-                arguments: Vec::new(),
-            },
-            Vec::new(),
-        );
-        inherited.source = source;
-        Some(inherited)
     }
 
     /// The closure of the vtable that formats the value `made` is over by the impl of

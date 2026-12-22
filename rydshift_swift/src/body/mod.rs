@@ -38,6 +38,7 @@ mod resume;
 mod returns;
 pub(crate) mod scope;
 mod slice_addresses;
+mod spills;
 mod storage;
 mod suspend;
 mod temporaries;
@@ -145,6 +146,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The Swift names an async block reads variables of the code around it by, each the `MutRef`
     /// of one.
     lent_locals: BTreeSet<String>,
+    /// The Swift names a closure reads a slice it borrows by, each the `MutSlice` of where its
+    /// elements lie that the reference it was borrowed through keeps.
+    pub(crate) lent_rows: BTreeSet<String>,
     /// Whether each alternative of each or-pattern matched holds, in order: the first that holds
     /// is the one that matched, which says what moved out through it.
     alternatives: BTreeMap<AlternativesId, Vec<SwiftExpression>>,
@@ -186,6 +190,10 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The closures handed to the standard call being lowered, each with what the call feeds it:
     /// what its receiver yields or holds (`addressed_references/given.rs`).
     pub(crate) std_closures: Vec<(SpanId, Option<Type>)>,
+    /// The spans of the references whose places nothing reads: the elements of a tuple
+    /// `format_args!` borrows its arguments into, and one a standard trait's object is made over,
+    /// whose witnesses take values.
+    pub(crate) unread: Vec<SpanId>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -222,6 +230,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             letting: Vec::new(),
             unset: BTreeSet::new(),
             lent_locals: BTreeSet::new(),
+            lent_rows: BTreeSet::new(),
             alternatives: BTreeMap::new(),
             caller_consumed: false,
             caller: locations::CALLER.to_owned(),
@@ -237,6 +246,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             handed_to: None,
             valued: BTreeSet::new(),
             std_closures: Vec::new(),
+            unread: rydshift_ir::places::formatted_elements(body),
         }
     }
 
@@ -401,6 +411,9 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         if self.lent_locals.contains(&name) {
             return SwiftExpression::Name(name).member("value");
         }
+        if self.lent_rows.contains(&name) {
+            return SwiftExpression::Name(name).member("shared");
+        }
         SwiftExpression::Name(name)
     }
 
@@ -422,54 +435,6 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             return None;
         }
         Some(named)
-    }
-
-    /// Declares `value` in a constant of its own, so what runs after it cannot change it.
-    pub(crate) fn spill(
-        &mut self,
-        value: SwiftExpression,
-        out: &mut Vec<Statement>,
-    ) -> SwiftExpression {
-        let name = self.fresh("value");
-        self.held.insert(name.clone());
-        out.push(Statement::Let {
-            name: name.clone(),
-            ty: None,
-            value: Some(value),
-        });
-        SwiftExpression::Name(name)
-    }
-
-    /// `value`, of `ty`, bound to a fresh constant of that type, which Swift would otherwise
-    /// warn of where it infers `()` or an optional of it.
-    pub(crate) fn spill_typed(
-        &mut self,
-        value: SwiftExpression,
-        ty: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let swift_type = self.ty(ty, span)?;
-        let name = self.fresh("value");
-        self.held.insert(name.clone());
-        out.push(Statement::Let {
-            name: name.clone(),
-            ty: Some(swift_type),
-            value: Some(value),
-        });
-        Some(SwiftExpression::Name(name))
-    }
-
-    /// Whether `value` can be evaluated later than written with the same result: nothing that
-    /// runs between can change a literal or a constant the lowering bound.
-    pub(crate) fn settled(&self, value: &SwiftExpression) -> bool {
-        matches!(
-            value,
-            SwiftExpression::Literal(_)
-                | SwiftExpression::Typed { .. }
-                | SwiftExpression::Implicit(_)
-        ) || matches!(value, SwiftExpression::Tuple(parts) if parts.is_empty())
-            || matches!(value, SwiftExpression::Name(name) if self.held.contains(name))
     }
 
     /// The static member a constant or a static of the crate is.

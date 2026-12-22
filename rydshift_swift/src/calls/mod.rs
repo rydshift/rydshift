@@ -67,6 +67,7 @@ use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -134,6 +135,8 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         self.unplaced_given(&call.item, &expression.ty, arguments, span);
         match &call.item {
+            // A raw pointer's `as_ref` gives the `MutRef` the pointer is, placed where it was made.
+            CallItem::Std(StdItem::Mem(MemFunction::PointerAsRef)) => {}
             CallItem::Std(_)
             | CallItem::Host(_)
             | CallItem::TraitMethod {

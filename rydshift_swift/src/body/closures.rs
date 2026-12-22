@@ -6,6 +6,7 @@
 mod called;
 mod copies;
 mod functions;
+mod lent;
 mod opaque;
 mod remade;
 
@@ -215,34 +216,6 @@ impl<'ir> Lowering<'ir, '_> {
             self.hold(capture, value, holder, span, out, &mut taken)?;
         }
         Some(taken)
-    }
-
-    /// Reads each part of a local the closure or async block borrows of `lent` into a constant
-    /// of its own where it is made, which its body reads through the part's local.
-    pub(super) fn lend(
-        &mut self,
-        lent: &'ir [Capture],
-        span: SpanId,
-        out: &mut Vec<Statement>,
-        taken: &mut Taken<'ir>,
-    ) -> Option<()> {
-        for capture in lent {
-            let value = self.value(&capture.value, out)?;
-            let ty = self.ty(&capture.value.ty, span)?;
-            let wanted = self
-                .body
-                .local(capture.local)
-                .map_or_else(|| "lent".to_owned(), |declared| declared.name.clone());
-            let name = self.fresh(&wanted);
-            out.push(Statement::Let {
-                name: name.clone(),
-                ty: Some(ty.clone()),
-                value: Some(value),
-            });
-            self.place_lent(capture.local, &capture.value, out);
-            taken.lent.push((capture.local, name, ty));
-        }
-        Some(())
     }
 
     /// Holds `value`, what `capture` takes, in a variable of its own, which the body reads

@@ -10,7 +10,7 @@ use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::Lowering;
 use super::operators::infix;
@@ -293,7 +293,13 @@ impl<'ir> Lowering<'ir, '_> {
                     Type::Std(StdType::Option, held)
                         if matches!(held.first(), Some(Type::Reference { mutable: false, .. }))
                 );
+                // A reference the crate keeps the place of is the pointer, which keeps it too.
+                let kept = self.module.held_reference(&Type::Reference {
+                    mutable: false,
+                    pointee: Ty::new(pointee.clone()),
+                });
                 if !shared
+                    || kept
                     || (mutable_reference_is_object(pointee) && !matches!(pointee, Type::Unit))
                 {
                     return Some(pointer);

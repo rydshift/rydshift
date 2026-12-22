@@ -8,6 +8,7 @@ use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgsRef, Instance, InstanceKind, Ty, TyKind, TypeVisitableExt};
 use rustc_span::sym;
 use rydshift_ir::body::ElementLayout;
+use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::item::StdItem;
@@ -106,6 +107,38 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             _ => false,
         };
         if !row || !self.thir[index].ty.is_usize() || indexed.has_param() {
+            return;
+        }
+        if let Some(layout) = self.row_layout(indexed) {
+            self.pending.layouts.push(layout);
+        }
+    }
+
+    /// Records how the elements lie of a vector or a slice whose `Index` or `IndexMut` the call
+    /// of `method` at `generic_args` reads one of by its position, which a borrow of what it
+    /// gives is placed by.
+    pub(super) fn record_overloaded_index_layout(
+        &mut self,
+        method: StdTraitMethodName,
+        generic_args: GenericArgsRef<'tcx>,
+    ) {
+        if !matches!(
+            method,
+            StdTraitMethodName::Index | StdTraitMethodName::IndexMut
+        ) {
+            return;
+        }
+        let tcx = self.resolver.tcx;
+        let mut types = generic_args.types();
+        let (Some(indexed), Some(index)) = (types.next(), types.next()) else {
+            return;
+        };
+        let row = match indexed.kind() {
+            TyKind::Slice(_) => true,
+            TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
+            _ => false,
+        };
+        if !row || !index.is_usize() || indexed.has_param() {
             return;
         }
         if let Some(layout) = self.row_layout(indexed) {

@@ -312,6 +312,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .then(|| generic_args.types().nth(1))
             .flatten();
         let hashing = hashed.map(|hashed| self.prove(StdTrait::Hash, hashed, &[], span));
+        self.record_overloaded_index_layout(method.method, generic_args);
         Ok(ExpressionKind::Call {
             call: Call {
                 item: CallItem::TraitMethod {

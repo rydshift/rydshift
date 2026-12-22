@@ -10,9 +10,9 @@ use rydshift_ir::std_item::fmt::{FmtFunction, Written};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use crate::runtime::dyn_witness::DynWitness;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
+use crate::runtime::dyn_witness::DynWitness;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
@@ -196,8 +196,13 @@ impl<'ir> Lowering<'ir, '_> {
                 // A `String`'s `write_str` and `write_char` push, which panics past its capacity.
                 Some(formatter.member(method).call(vec![value]).tried())
             }
+            // Each field is shown by its `Debug`, which takes the value.
             FmtFunction::DebugStructFinish(_) => {
-                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let mut values = self
+                    .unread_in(arguments, |lowering| {
+                        lowering.operands(arguments.iter(), out)
+                    })?
+                    .into_iter();
                 let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
                     self.module.error(
                         span,
@@ -227,7 +232,11 @@ impl<'ir> Lowering<'ir, '_> {
                 )
             }
             FmtFunction::DebugTupleFinish(_) => {
-                let mut values = self.operands(arguments.iter(), out)?.into_iter();
+                let mut values = self
+                    .unread_in(arguments, |lowering| {
+                        lowering.operands(arguments.iter(), out)
+                    })?
+                    .into_iter();
                 let (Some(formatter), Some(name)) = (values.next(), values.next()) else {
                     self.module
                         .error(span, "rydshift: a `Debug` of a tuple without its formatter");
@@ -351,7 +360,14 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let witness = self.witness(proof, span)?;
         let ty = &proof.trait_ref.self_ty;
-        self.written_by(Runtime::Dyn(DynWitness::Debug), &witness, value, ty, span, out)
+        self.written_by(
+            Runtime::Dyn(DynWitness::Debug),
+            &witness,
+            value,
+            ty,
+            span,
+            out,
+        )
     }
 
     /// The value of the one argument of a call.
