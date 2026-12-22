@@ -17,6 +17,7 @@ use super::shapes::Container;
 use super::signature::Declared;
 use crate::resolve::Resolver;
 use bounds::{Replacing, traits_of};
+use records::Reached;
 
 pub(super) mod bounds;
 mod given;
@@ -161,14 +162,26 @@ impl<'resolver, 'tcx> Converting<'resolver, 'tcx> {
 
     /// `value`, of what `container` holds, each part made by `convert` of the expression that
     /// is it, on `side`: a record is taken apart where it is made to cross, and made again where
-    /// it is taken.
-    fn mapped(&self, container: Container, side: Side, value: &str, convert: &[String]) -> String {
+    /// it is taken, where `reached` says.
+    fn mapped(
+        &self,
+        (container, reached): (Container, &Reached),
+        side: Side,
+        value: &str,
+        convert: &[String],
+    ) -> String {
         let only = convert.first().map_or("value", String::as_str);
         let second = convert.get(1).map_or("value", String::as_str);
         match container {
-            Container::Record(record) => match side {
-                Side::Made => self.record_split(record, value, convert),
-                Side::Taken => self.record_joined(record, value, convert),
+            Container::Record(record) => match (side, reached) {
+                (Side::Made, Reached::Inline) => self.record_split(record, value, convert),
+                (Side::Taken, Reached::Inline) => self.record_joined(record, value, convert),
+                (Side::Made, Reached::Helped { values, key }) => {
+                    self.record_split_helped(record, (values, key), value, convert)
+                }
+                (Side::Taken, Reached::Helped { values, key }) => {
+                    self.record_joined_helped(record, (values, key), value, convert)
+                }
             },
             Container::Option => format!(
                 "match {value} {{ {CORE}::option::Option::Some(value) => {CORE}::option::Option::Some({only}), {CORE}::option::Option::None => {CORE}::option::Option::None }}"

@@ -458,6 +458,9 @@ A struct or an enum of a crate's own that holds what crosses by an adapter, a fu
 trait object or a future, crosses by the adapter as its fields (`convert/records.rs`): a struct's
 as a tuple of them, an enum's as a `Result` of its first variant's fields or of the rest, each
 converted as it crosses. The side that has the value reads its fields out without dropping it,
-and the other makes the value again, so its destructor runs once, where the value ends. A record
-whose fields the function's module cannot reach, or that another crate may add to, is refused
-(`CannotCross::RecordUnreached`); one that holds itself has no conversion of a finite size.
+and the other makes the value again, so its destructor runs once, where the value ends. Where
+the function's module cannot reach a field, the record is taken apart and made by two functions
+over its generics and bounds, written in a module of island values inside the deepest module a
+field is private to (`Reached::Helped`). One of another crate's whose fields are private or that
+it may add to is refused (`CannotCross::RecordUnreached`); one that holds itself has no
+conversion of a finite size.

@@ -10,11 +10,11 @@ use rydshift_ir::island::shim::values::RUNTIME_OF;
 
 use super::super::values::named::{narrowest_module, visibility_within};
 use super::super::{clauses_written, printed};
+use super::convert::Unwritten;
 use super::convert::bounds::future_output;
-use super::convert::{CORE, Unwritten};
 use super::edits::Parameter;
 use super::number;
-use super::signature::Declared;
+use super::signature::{Declared, written_generics};
 
 /// The name of the function the program calls in place of the body of the function `number`.
 pub(in crate::resolve) fn runtime_name(number: u64) -> String {
@@ -45,29 +45,7 @@ pub(super) fn runtime_function<'tcx>(
             why: Box::new(Unproxied::OtherBound { bound: what }),
         })
     })?;
-    let generics: Vec<String> = declared
-        .lifetimes
-        .iter()
-        .cloned()
-        .chain(declared.types.iter().map(|parameter| {
-            if parameter.sized {
-                parameter.name.clone()
-            } else {
-                format!("{}: ?{CORE}::marker::Sized", parameter.name)
-            }
-        }))
-        .chain(
-            declared
-                .constants
-                .iter()
-                .map(|(name, ty, _)| format!("const {name}: {ty}")),
-        )
-        .collect();
-    let generics = if generics.is_empty() {
-        String::new()
-    } else {
-        format!("<{}>", generics.join(", "))
-    };
+    let generics = written_generics(&declared.lifetimes, &declared.types, &declared.constants);
     let parameters: Vec<String> = named
         .iter()
         .zip(&declared.inputs)

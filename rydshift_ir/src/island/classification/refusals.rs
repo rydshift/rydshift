@@ -310,7 +310,7 @@ impl fmt::Display for CannotCross {
             ),
             CannotCross::RecordUnreached { ty } => write!(
                 formatter,
-                "it takes or gives a `{ty}`, which holds a trait object, a future or a function pointer, and has fields its module cannot reach or is another crate's to add to"
+                "it takes or gives a `{ty}`, which holds a trait object, a future or a function pointer, and is another crate's with fields private to it or for it to add to"
             ),
             CannotCross::OutsideModule => {
                 formatter.write_str("it is not declared directly in a module")

@@ -12,6 +12,7 @@ use super::super::delegating::{Held, delegating};
 use super::super::functions::{Pointers, pointers};
 use super::super::shapes::{Container, Form, FutureHolder, Holder, Way, form};
 use super::bounds::{bounded, extras, future_output, object_clauses};
+use super::records::Reached;
 use super::{CORE, Converting, Crossed, STD, Side, Unwritten};
 
 impl<'tcx> Converting<'_, 'tcx> {
@@ -42,13 +43,20 @@ impl<'tcx> Converting<'_, 'tcx> {
                     made.push(crossed.made);
                     taken.push(crossed.taken);
                 }
-                if let Container::Record(record) = container {
-                    self.record_reached(ty, record)?;
-                }
+                let reached = match container {
+                    Container::Record(record) => self.record_reached(ty, record)?,
+                    Container::Option
+                    | Container::Result
+                    | Container::ControlFlow
+                    | Container::Boxed
+                    | Container::Vector
+                    | Container::Array
+                    | Container::Tuple => Reached::Inline,
+                };
                 Ok(Crossed {
                     ty: self.holding(ty, container, &types),
-                    made: self.mapped(container, Side::Made, value, &made),
-                    taken: self.mapped(container, Side::Taken, value, &taken),
+                    made: self.mapped((container, &reached), Side::Made, value, &made),
+                    taken: self.mapped((container, &reached), Side::Taken, value, &taken),
                 })
             }
             Form::Object { holder, object } => self.object_taken(ty, holder, object, value),

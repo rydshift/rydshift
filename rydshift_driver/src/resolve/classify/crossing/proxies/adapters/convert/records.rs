@@ -3,36 +3,202 @@
 //! of the rest, each converted as it crosses. The side that has the value takes it apart and the
 //! other makes it again, so its destructor runs once, where the value ends.
 
-use rustc_hir::def_id::DefId;
+use rustc_hir::def_id::{CRATE_DEF_ID, DefId};
 use rustc_middle::ty::{self, Ty};
 use rustc_span::sym;
-use rydshift_ir::island::classification::refusals::CannotCross;
+use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied};
 
-use super::super::super::{path_named, printed};
+use super::super::super::values::homes::{deeper, values_of};
+use super::super::super::{clauses_written, path_named, printed};
+use super::super::signature::Parameters;
+use super::super::{Helper, number};
 use super::{CORE, Converting, Unwritten};
 
+/// Where a value of a record is taken apart and made again.
+pub(super) enum Reached {
+    /// In the function's own code, which reaches every field.
+    Inline,
+    /// By the helpers of the record's in the module of island values at this path, which is
+    /// inside every module a field is private to.
+    Helped { values: String, key: String },
+}
+
 impl<'tcx> Converting<'_, 'tcx> {
-    /// Whether code of the function's module can take a value of `record` apart and make one,
-    /// as an adapter of it does.
-    pub(super) fn record_reached(&self, ty: Ty<'tcx>, record: DefId) -> Result<(), Unwritten> {
+    /// Where a value of `record` is taken apart and made, as an adapter of the function does.
+    pub(super) fn record_reached(
+        &mut self,
+        ty: Ty<'tcx>,
+        record: DefId,
+    ) -> Result<Reached, Unwritten> {
         let tcx = self.tcx();
         let module = tcx.parent_module_from_def_id(self.def).to_def_id();
         let adt = tcx.adt_def(record);
-        let foreign_closed = !record.is_local()
-            && (adt.is_variant_list_non_exhaustive()
+        let unreached = || {
+            Unwritten::Refused(CannotCross::RecordUnreached {
+                ty: printed(tcx.erase_and_anonymize_regions(ty)),
+            })
+        };
+        let hidden: Vec<_> = adt
+            .all_fields()
+            .filter(|field| !field.vis.is_accessible_from(module, tcx))
+            .filter_map(|field| match field.vis {
+                ty::Visibility::Restricted(within) => Some(within),
+                ty::Visibility::Public => None,
+            })
+            .collect();
+        let Some(local) = record.as_local() else {
+            let closed = adt.is_variant_list_non_exhaustive()
                 || adt
                     .variants()
                     .iter()
-                    .any(|variant| variant.is_field_list_non_exhaustive()));
-        let hidden = adt
-            .all_fields()
-            .any(|field| !field.vis.is_accessible_from(module, tcx));
-        if foreign_closed || hidden {
-            return Err(Unwritten::Refused(CannotCross::RecordUnreached {
-                ty: printed(tcx.erase_and_anonymize_regions(ty)),
-            }));
+                    .any(|variant| variant.is_field_list_non_exhaustive());
+            return if closed || !hidden.is_empty() {
+                Err(unreached())
+            } else {
+                Ok(Reached::Inline)
+            };
+        };
+        if hidden.is_empty() {
+            return Ok(Reached::Inline);
         }
-        Ok(())
+        // The helpers are written inside the deepest module a field is private to, which sees
+        // them all, and inside every module what the fields name is private to.
+        let parameters = Parameters::of(tcx, local);
+        let fields: Vec<Ty<'tcx>> = adt
+            .all_fields()
+            .map(|field| field.ty(tcx, parameters.arguments).skip_normalization())
+            .collect();
+        let home = hidden
+            .iter()
+            .filter_map(|within| within.as_local())
+            .map(|within| within.to_local_def_id())
+            .filter(|within| *within != CRATE_DEF_ID)
+            .fold(
+                self.resolver.home_of(fields.clone(), [record]),
+                |home, within| deeper(tcx, home, Some(within)),
+            )
+            .ok_or_else(unreached)?;
+        // The function's code names the helpers through each module around them.
+        let mut around = Some(home);
+        while let Some(current) = around.filter(|current| *current != CRATE_DEF_ID) {
+            if !tcx.visibility(current).is_accessible_from(module, tcx) {
+                return Err(unreached());
+            }
+            around = tcx.opt_local_parent(current);
+        }
+        self.resolver
+            .island_values
+            .borrow_mut()
+            .writable(tcx, home)
+            .map_err(|why| self.refused(ty, why))?;
+        let key = format!("record_{:016x}", number(tcx, local));
+        let code = self.record_helpers(record, &key, &parameters, &fields)?;
+        self.helpers.push((
+            key.clone(),
+            Helper {
+                program: code.clone(),
+                island: code,
+                home: Some(home),
+                ..Helper::default()
+            },
+        ));
+        Ok(Reached::Helped {
+            values: values_of(tcx, Some(home)),
+            key,
+        })
+    }
+
+    /// The functions that take a value of `record` apart into its fields, as it crosses, and make
+    /// one of them, over its generics.
+    fn record_helpers(
+        &self,
+        record: DefId,
+        key: &str,
+        parameters: &Parameters<'tcx>,
+        fields: &[Ty<'tcx>],
+    ) -> Result<String, Unwritten> {
+        let tcx = self.tcx();
+        let bounds = clauses_written(tcx, &parameters.clauses).map_err(|what| {
+            Unwritten::Refused(CannotCross::Unproxied {
+                parameter: what.clone(),
+                why: Box::new(Unproxied::OtherBound { bound: what }),
+            })
+        })?;
+        let bounds = if bounds.is_empty() {
+            String::new()
+        } else {
+            format!(" where {}", bounds.join(", "))
+        };
+        let generics = parameters.written();
+        let ty = printed(Ty::new_adt(tcx, tcx.adt_def(record), parameters.arguments));
+        let holding = printed(self.record_holding(
+            Ty::new_adt(tcx, tcx.adt_def(record), parameters.arguments),
+            record,
+            fields,
+        ));
+        Ok(format!(
+            "#[doc(hidden)] pub(crate) fn split_{key}{generics}(value: {ty}) -> {holding}{bounds} {{ {} }} #[doc(hidden)] pub(crate) fn join_{key}{generics}(parts: {holding}) -> {ty}{bounds} {{ {} }}",
+            self.record_split(record, "value", &[]),
+            self.record_joined(record, "parts", &[])
+        ))
+    }
+
+    /// `value`, of `record`, taken apart by its helpers into what its fields cross as, each made
+    /// by `convert` of the field.
+    pub(super) fn record_split_helped(
+        &self,
+        record: DefId,
+        reached: (&str, &str),
+        value: &str,
+        convert: &[String],
+    ) -> String {
+        let (values, key) = reached;
+        let arms = self.record_arms(record, convert);
+        format!("match {values}::split_{key}({value}) {{ {arms} }}")
+    }
+
+    /// A value of `record` made by its helpers of `value`, what its fields cross as, each made by
+    /// `convert` of what it crosses as.
+    pub(super) fn record_joined_helped(
+        &self,
+        record: DefId,
+        reached: (&str, &str),
+        value: &str,
+        convert: &[String],
+    ) -> String {
+        let (values, key) = reached;
+        let arms = self.record_arms(record, convert);
+        format!("{values}::join_{key}(match {value} {{ {arms} }})")
+    }
+
+    /// The arms that convert each field of each variant of `record` as its helpers have them, a
+    /// variant's fields as a tuple in the `Result` it crosses in.
+    fn record_arms(&self, record: DefId, convert: &[String]) -> String {
+        let adt = self.tcx().adt_def(record);
+        let count = adt.variants().len();
+        let mut convert = convert.iter();
+        adt.variants()
+            .iter()
+            .enumerate()
+            .map(|(index, variant)| {
+                let names: Vec<String> = (0..variant.fields.len())
+                    .map(|field| format!("field{field}"))
+                    .collect();
+                let bound: String = names.iter().map(|name| format!("{name},")).collect();
+                let made: String = names
+                    .iter()
+                    .map(|name| {
+                        let made = convert.next().map_or("value", String::as_str);
+                        format!("{{ let value = {name}; {made} }},")
+                    })
+                    .collect();
+                format!(
+                    "{} => {},",
+                    nested_result(index, count, &format!("({bound})")),
+                    nested_result(index, count, &format!("({made})"))
+                )
+            })
+            .collect()
     }
 
     /// The type a value of `record`, `ty`, crosses as, of `parts`, what each of its fields crosses

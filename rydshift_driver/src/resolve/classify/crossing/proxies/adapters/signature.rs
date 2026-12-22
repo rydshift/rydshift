@@ -9,6 +9,7 @@ use rustc_span::{Symbol, kw};
 
 use super::super::printed;
 use super::super::values::signature::stated_by_generics;
+use super::convert::CORE;
 
 /// A type parameter of a function, or of what it is declared in.
 pub(super) struct TypeParameter {
@@ -68,8 +69,18 @@ fn parameters(tcx: TyCtxt<'_>, def: LocalDefId) -> Vec<(&ty::GenericParamDef, bo
         .collect()
 }
 
-impl<'tcx> Declared<'tcx> {
-    pub(super) fn of(tcx: TyCtxt<'tcx>, def: LocalDefId) -> Declared<'tcx> {
+/// The generic parameters of an item and of what it is declared in, each by a name of its own,
+/// and its bounds but for how sized a type is.
+pub(super) struct Parameters<'tcx> {
+    pub(super) arguments: GenericArgsRef<'tcx>,
+    pub(super) lifetimes: Vec<String>,
+    pub(super) types: Vec<TypeParameter>,
+    pub(super) constants: Vec<(String, String, bool)>,
+    pub(super) clauses: Vec<ty::Clause<'tcx>>,
+}
+
+impl<'tcx> Parameters<'tcx> {
+    pub(super) fn of(tcx: TyCtxt<'tcx>, def: LocalDefId) -> Parameters<'tcx> {
         let mut lifetimes = Vec::new();
         let mut types = Vec::new();
         let mut constants = Vec::new();
@@ -142,6 +153,60 @@ impl<'tcx> Declared<'tcx> {
                 | ty::ClauseKind::UnstableFeature(_) => false,
             })
             .collect();
+        Parameters {
+            arguments,
+            lifetimes,
+            types,
+            constants,
+            clauses,
+        }
+    }
+
+    /// The parameters as a function declaring them writes them, between angle brackets.
+    pub(super) fn written(&self) -> String {
+        written_generics(&self.lifetimes, &self.types, &self.constants)
+    }
+}
+
+/// Lifetime, type and constant parameters as a function declaring them writes them, between angle
+/// brackets: nothing where there are none.
+pub(super) fn written_generics(
+    lifetimes: &[String],
+    types: &[TypeParameter],
+    constants: &[(String, String, bool)],
+) -> String {
+    let generics: Vec<String> = lifetimes
+        .iter()
+        .cloned()
+        .chain(types.iter().map(|parameter| {
+            if parameter.sized {
+                parameter.name.clone()
+            } else {
+                format!("{}: ?{CORE}::marker::Sized", parameter.name)
+            }
+        }))
+        .chain(
+            constants
+                .iter()
+                .map(|(name, ty, _)| format!("const {name}: {ty}")),
+        )
+        .collect();
+    if generics.is_empty() {
+        String::new()
+    } else {
+        format!("<{}>", generics.join(", "))
+    }
+}
+
+impl<'tcx> Declared<'tcx> {
+    pub(super) fn of(tcx: TyCtxt<'tcx>, def: LocalDefId) -> Declared<'tcx> {
+        let Parameters {
+            arguments,
+            mut lifetimes,
+            types,
+            constants,
+            clauses,
+        } = Parameters::of(tcx, def);
         let binder = tcx
             .fn_sig(def)
             .instantiate(tcx, arguments)
