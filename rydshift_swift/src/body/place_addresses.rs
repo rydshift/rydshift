@@ -38,6 +38,9 @@ pub(crate) struct PlaceAddresses {
     temporaries: Vec<(BorrowSite, (String, u64))>,
     /// The reference locals a pointer or a trait object is made of what they refer to through.
     referring: BTreeSet<LocalId>,
+    /// The locals closures read the parts they borrow shared through, which lie where the parts
+    /// do and are placed where each closure is made.
+    lent: BTreeSet<LocalId>,
     /// Each of those whose place is known, by the name of where it lies.
     known: BTreeMap<LocalId, String>,
     /// Whether the body's statements begin with the storage, which a body lowered as a function
@@ -63,6 +66,7 @@ impl PlaceAddresses {
             storage,
             referring,
             temporaries,
+            lent,
         } = AddressedPlaces::of(body, addressed, addressed_mutably);
         let storage = storage
             .into_iter()
@@ -81,6 +85,7 @@ impl PlaceAddresses {
             storage,
             temporaries,
             referring,
+            lent,
             known: BTreeMap::new(),
             declared: false,
             dereferenced: dereferenced_calls(body),
@@ -144,9 +149,12 @@ impl<'ir> Lowering<'ir, '_> {
     /// lowered as a function begins with.
     pub(crate) fn place_storage(&mut self) -> Vec<Statement> {
         self.place_addresses.declared = true;
+        let lent = &self.place_addresses.lent;
         self.place_addresses
             .storage
-            .values()
+            .iter()
+            .filter(|(local, _)| !lent.contains(local))
+            .map(|(_, named)| named)
             .chain(
                 self.place_addresses
                     .temporaries
@@ -159,6 +167,26 @@ impl<'ir> Lowering<'ir, '_> {
                 value: Some(raw("storage").call(vec![unsigned(*size)])),
             })
             .collect()
+    }
+
+    /// Declares where `local`, the local a closure reads `lent`, a part of a local it borrows
+    /// shared, through, lies: where that part does, or storage of its own where Swift cannot name
+    /// that.
+    pub(crate) fn place_lent(&self, local: LocalId, lent: &'ir Expression, out: &mut Vec<Statement>) {
+        if !self.place_addresses.declared || self.suspending {
+            return;
+        }
+        let Some((name, size)) = self.place_addresses.storage.get(&local) else {
+            return;
+        };
+        let lying = self
+            .place_address(lent, None)
+            .unwrap_or_else(|| raw("storage").call(vec![unsigned(*size)]));
+        out.push(Statement::Let {
+            name: name.clone(),
+            ty: None,
+            value: Some(lying),
+        });
     }
 
     /// Where `place` lies, `within` its variable or referent: `None` where Swift cannot name it.

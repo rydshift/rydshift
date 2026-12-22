@@ -83,6 +83,25 @@ impl<'ir> Lowering<'ir, '_> {
             let reference = self.place_reference(target, &place.ty, span)?;
             return Some(Runtime::MutSlice.value().call_labelled("slice", reference));
         }
+        // A shared slice a local keeps as its `MutSlice` is lent as the elements it reads, and a
+        // part of them written back narrows the same window.
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = &place.ty
+            && let Type::Slice(element) = pointee.as_ref()
+            && self.holds_addressed(place)
+        {
+            let target = self.place(place, out)?;
+            let kept = Runtime::MutSlice.ty(vec![self.ty(element, span)?]);
+            let written = self.fresh("written");
+            return Some(
+                Runtime::MutSlice
+                    .value()
+                    .member("reslicing")
+                    .call(vec![mut_ref(target, kept, written)]),
+            );
+        }
         let target = self.place(place, out)?;
         self.place_reference(target, &place.ty, span)
     }

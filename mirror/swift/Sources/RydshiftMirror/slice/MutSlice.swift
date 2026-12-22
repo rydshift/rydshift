@@ -333,6 +333,26 @@ public struct MutSlice<Subject> {
         }
     }
 
+    /// A `&mut &[T]` of `held`, a place that keeps a shared slice as its `MutSlice`: the slice
+    /// reads as its elements, and a part of them written back is that part of the same window, as
+    /// the standard library's readers narrow the slice they are handed.
+    public static func reslicing(_ held: MutRef<MutSlice<Subject>>) -> MutRef<ArraySlice<Subject>> {
+        MutRef(
+            get: { held.value.shared },
+            set: { (written: ArraySlice<Subject>) in held.value = held.value.narrowed(to: written) }
+        )
+    }
+
+    /// The window of these elements `written`, a part of `shared`, holds; elements of no part of
+    /// them are a slice of their own.
+    func narrowed(to written: ArraySlice<Subject>) -> MutSlice<Subject> {
+        if written.startIndex >= start && written.endIndex <= start + count {
+            return MutSlice(storage, written.startIndex, written.count, row)
+        }
+        var detached = Swift.Array(written)
+        return MutSlice(array: MutRef(get: { detached }, set: { (replaced: [Subject]) in detached = replaced }))
+    }
+
     /// The `&mut [T; N]` the rest of an array's pattern lends: the elements of the array `array`
     /// reaches past the first `prefix` and before the last `suffix`, written back in their place.
     public static func arrayRest(_ array: MutRef<[Subject]>, _ prefix: Swift.Int, _ suffix: Swift.Int) -> MutRef<[Subject]> {

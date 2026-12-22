@@ -239,6 +239,7 @@ impl<'ir> Lowering<'ir, '_> {
                 ty: Some(ty.clone()),
                 value: Some(value),
             });
+            self.place_lent(capture.local, &capture.value, out);
             taken.lent.push((capture.local, name, ty));
         }
         Some(())

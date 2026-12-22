@@ -21,6 +21,14 @@ use crate::swift::{Catch, Expression as SwiftExpression, Statement, Type as Swif
 /// own: Swift's parser takes no source nested more than 256 deep.
 const NESTED: usize = 48;
 
+/// The type an operand's value is spilled as.
+enum Spilled<'ir> {
+    /// Its Rust type's, or that of what it refers to where it is read for its value.
+    Read(&'ir Type),
+    /// That of the place a kept reference is handed as.
+    Kept(SwiftType),
+}
+
 /// Where an operand that owns a value is: the name of the optional it would be held in, until a
 /// later operand may leave early, and that optional from then on.
 enum Holding {
@@ -65,7 +73,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut values: Vec<SwiftExpression> = Vec::new();
         // The type of each value, which a value an async body holds across a suspension is
         // saved as.
-        let mut types: Vec<(&'ir Type, SpanId)> = Vec::new();
+        let mut types: Vec<(Spilled<'ir>, SpanId)> = Vec::new();
         let mut owned: Vec<OwningOperand<'ir>> = Vec::new();
         for operand in operands {
             let waiting = !owned.is_empty();
@@ -104,10 +112,17 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 _ => &operand.ty,
             };
+            // A kept reference is handed as the `MutRef`, or the `MutSlice`, of its place.
+            let spilled = match &operand.ty {
+                Type::Reference { pointee, .. } if kept => {
+                    Spilled::Kept(self.module.addressed_type(pointee, operand.span)?)
+                }
+                _ => Spilled::Read(read),
+            };
             let mut needed = Vec::new();
             let mut value = match self.value(operand, &mut needed) {
                 Some(nested) if nested.nests_past(NESTED) => {
-                    Some(self.spill_typed(nested, read, operand.span, &mut needed)?)
+                    Some(self.spill_as(nested, &spilled, operand.span, &mut needed)?)
                 }
                 value => value,
             };
@@ -165,10 +180,33 @@ impl<'ir> Lowering<'ir, '_> {
                 });
             }
             values.push(value?);
-            types.push((read, operand.span));
+            types.push((spilled, operand.span));
         }
         self.constant_unused_holders(&owned, &mut values, out)?;
         Some(values)
+    }
+
+    /// `value`, an operand's, bound to a fresh constant of the type `spilled` says it has.
+    fn spill_as(
+        &mut self,
+        value: SwiftExpression,
+        spilled: &Spilled<'ir>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        match spilled {
+            Spilled::Read(ty) => self.spill_typed(value, ty, span, out),
+            Spilled::Kept(ty) => {
+                let name = self.fresh("value");
+                self.held.insert(name.clone());
+                out.push(Statement::Let {
+                    name: name.clone(),
+                    ty: Some(ty.clone()),
+                    value: Some(value),
+                });
+                Some(SwiftExpression::Name(name))
+            }
+        }
     }
 
     /// Holds each of `values` before an operand that needs statements, in order: one that owns
@@ -177,7 +215,7 @@ impl<'ir> Lowering<'ir, '_> {
     fn hold_earlier(
         &mut self,
         values: &mut [SwiftExpression],
-        types: &[(&'ir Type, SpanId)],
+        types: &[(Spilled<'ir>, SpanId)],
         owned: &mut [OwningOperand<'ir>],
         exit: Exit,
         out: &mut Vec<Statement>,
@@ -198,7 +236,7 @@ impl<'ir> Lowering<'ir, '_> {
             } else if !self.settled(earlier) {
                 // The operand's Rust type avoids Swift's warnings for inferred optional unit.
                 *earlier = match types.get(position) {
-                    Some((ty, span)) => self.spill_typed(earlier.clone(), ty, *span, out)?,
+                    Some((spilled, span)) => self.spill_as(earlier.clone(), spilled, *span, out)?,
                     None => self.spill(earlier.clone(), out),
                 };
             }
