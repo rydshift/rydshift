@@ -91,7 +91,6 @@ pub(super) fn unlent(at: usize) {
     });
 }
 
-
 /// The payloads of the crate's types.
 fn payloads() -> &'static [Payload] {
     crate::__rydshift_payloads::PAYLOADS
@@ -124,7 +123,7 @@ pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malfor
     let read = (payload.decode)(&mut value)?;
     value.finish()?;
     drop(HostError::lent(handle));
-    if lending && let Some(at) = lying(&*read) {
+    if let Some(at) = lending.then(|| lying(&*read)).flatten() {
         with_lent(|lent| lent.push((at, handle)));
         if input.handing() == Handing::Borrowed {
             adopted::noted(Lent::Copy(at));

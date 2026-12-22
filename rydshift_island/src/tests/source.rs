@@ -73,3 +73,24 @@ fn the_codec_imports_by_paths_an_edition_2015_crate_resolves() {
         }
     }
 }
+
+#[test]
+fn the_codec_chains_no_lets_an_edition_2021_crate_refuses() {
+    // The codec is compiled in the program's crate, at the program's edition.
+    for (path, text) in crate::source::WIRE {
+        let mut condition = false;
+        for line in text.lines() {
+            let line = line.trim_start();
+            let chained = line.contains("&& let ")
+                || (condition && line.starts_with("&&"))
+                || ["if let ", "while let ", "} else if let "]
+                    .iter()
+                    .any(|start| line.starts_with(start) && line.contains(" && "));
+            assert!(!chained, "{path}: {line}");
+            condition = ["if ", "while ", "} else if "]
+                .iter()
+                .any(|start| line.starts_with(start))
+                && !line.ends_with('{');
+        }
+    }
+}
