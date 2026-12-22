@@ -19,9 +19,11 @@ use crate::__rydshift_extern_core::mem::{self, ManuallyDrop};
 use crate::__rydshift_extern_core::ptr;
 use crate::__rydshift_extern_std::io::{self, ErrorKind};
 use crate::__rydshift_extern_std::string::FromUtf8Error;
-use crate::__rydshift_extern_std::{borrow::ToOwned, cell::RefCell, string::ToString};
-use crate::__rydshift_extern_std::{boxed::Box, format, string::String, thread_local, vec::Vec};
+use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
+use crate::__rydshift_extern_std::{borrow::ToOwned, string::ToString};
+use crate::__rydshift_extern_std::{boxed::Box, format, string::String, vec::Vec};
 
+use super::cells::adopted::{self, Lent};
 use super::error::{self, HostError};
 use super::forget::Forget;
 use super::handle::Address;
@@ -104,23 +106,21 @@ impl Decode for ErrorKind {
     }
 }
 
-thread_local! {
-    /// Where the payload is of each error read as its bits, which is the host's to drop.
-    static COPIED: RefCell<Vec<*const ()>> = const { RefCell::new(Vec::new()) };
-}
+/// Where the payload is of each error read as its bits, which is the host's to drop. A cell's
+/// copy may be kept on another thread than the one that read it.
+static COPIED: Mutex<Vec<usize>> = Mutex::new(Vec::new());
 
 /// Where `error`'s payload is, where it has one and that takes room.
-fn payload_at(error: &io::Error) -> Option<*const ()> {
+fn payload_at(error: &io::Error) -> Option<usize> {
     let payload = error.get_ref()?;
-    (mem::size_of_val(payload) > 0).then(|| ptr::from_ref(payload).cast())
+    (mem::size_of_val(payload) > 0).then(|| ptr::from_ref(payload).cast::<()>().addr())
 }
 
 /// Whether the payload at `at` was one the host drops, which it is noted as no longer.
-fn uncopied(at: *const ()) -> bool {
-    COPIED.with_borrow_mut(|copied| {
-        let found = copied.iter().rposition(|one| *one == at);
-        found.map(|index| copied.swap_remove(index)).is_some()
-    })
+pub(super) fn uncopied(at: usize) -> bool {
+    let mut copied = COPIED.lock().unwrap_or_else(PoisonError::into_inner);
+    let found = copied.iter().rposition(|one| *one == at);
+    found.map(|index| copied.swap_remove(index)).is_some()
 }
 
 /// The error the island keeps at `address`, in what the host hands over as `handing` says but
@@ -137,7 +137,13 @@ fn lent(address: Address, handing: Handing) -> Result<io::Error, Malformed> {
         return Ok(io::Error::new(bits.kind(), copy));
     };
     if handing != Handing::Shared {
-        COPIED.with_borrow_mut(|copied| copied.push(at));
+        COPIED
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .push(at);
+        if handing == Handing::Borrowed {
+            adopted::noted(Lent::Copied(at));
+        }
     }
     Ok(ManuallyDrop::into_inner(bits))
 }
@@ -166,6 +172,9 @@ impl Decode for io::Error {
             4 => {
                 let kind = ErrorKind::decode(input)?;
                 let handle = u64::decode(input)?;
+                if input.handing() == Handing::Borrowed {
+                    adopted::noted(Lent::Handle(handle));
+                }
                 // Lent for a call, the host's error stays the host's.
                 let error = if is_lent(input) {
                     HostError::lent(handle)

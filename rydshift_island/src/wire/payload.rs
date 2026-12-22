@@ -10,10 +10,12 @@
 
 use crate::__rydshift_extern_core::{mem, ptr};
 use crate::__rydshift_extern_std::error::Error;
-use crate::__rydshift_extern_std::{boxed::Box, cell::RefCell, thread_local, vec::Vec};
+use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
+use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
+use super::cells::adopted::{self, Lent};
 use super::error::HostError;
-use super::{Decode, Encode, Input, Malformed, TooLong};
+use super::{Decode, Encode, Handing, Input, Malformed, TooLong};
 
 /// A payload as an `io::Error` holds it.
 pub type Boxed = Box<dyn Error + Send + Sync>;
@@ -55,26 +57,40 @@ fn known(identity: &str) -> bool {
     unsafe { host_payload_known(identity.as_ptr(), identity.len()) != 0 }
 }
 
-thread_local! {
-    /// Where each copy of a payload of the program's lent for a call lies, with the handle the
-    /// program lent it by, which a reference the island gives back to its error names it by.
-    static LENT: RefCell<Vec<(*const (), u64)>> = const { RefCell::new(Vec::new()) };
+/// Where each copy of a payload of the program's lent for a call lies, with the handle the
+/// program lent it by, which a reference the island gives back to its error names it by. A
+/// cell's copy may be kept on another thread than the one that read it.
+static LENT: Mutex<Vec<(usize, u64)>> = Mutex::new(Vec::new());
+
+fn with_lent<Answer>(body: impl FnOnce(&mut Vec<(usize, u64)>) -> Answer) -> Answer {
+    body(&mut LENT.lock().unwrap_or_else(PoisonError::into_inner))
 }
 
 /// Where `payload` lies, where it takes room: one that takes none lies nowhere it can be told by.
-fn lying(payload: &(dyn Error + 'static)) -> Option<*const ()> {
-    (mem::size_of_val(payload) > 0).then(|| ptr::from_ref(payload).cast())
+fn lying(payload: &(dyn Error + 'static)) -> Option<usize> {
+    (mem::size_of_val(payload) > 0).then(|| ptr::from_ref(payload).cast::<()>().addr())
 }
 
 /// The handle the program lent the payload `payload` is a copy of, where it is one.
 pub(super) fn lent_handle(payload: &(dyn Error + 'static)) -> Option<u64> {
     let at = lying(payload)?;
-    LENT.with_borrow(|lent| {
+    with_lent(|lent| {
         lent.iter()
             .rev()
             .find_map(|(lies, handle)| (*lies == at).then_some(*handle))
     })
 }
+
+/// The copy at `at` is no longer one of what the program lent: it is let go of, or kept as the
+/// island's own in a cell.
+pub(super) fn unlent(at: usize) {
+    with_lent(|lent| {
+        if let Some(index) = lent.iter().rposition(|(lies, _)| *lies == at) {
+            lent.swap_remove(index);
+        }
+    });
+}
+
 
 /// The payloads of the crate's types.
 fn payloads() -> &'static [Payload] {
@@ -95,6 +111,9 @@ pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malfor
         .iter()
         .find(|payload| payload.identity == identity)
     else {
+        if input.handing() == Handing::Borrowed {
+            adopted::noted(Lent::Handle(handle));
+        }
         return Ok(if lending {
             Box::new(HostError::lent(handle))
         } else {
@@ -106,7 +125,10 @@ pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malfor
     value.finish()?;
     drop(HostError::lent(handle));
     if lending && let Some(at) = lying(&*read) {
-        LENT.with_borrow_mut(|lent| lent.push((at, handle)));
+        with_lent(|lent| lent.push((at, handle)));
+        if input.handing() == Handing::Borrowed {
+            adopted::noted(Lent::Copy(at));
+        }
     }
     Ok(read)
 }
@@ -130,11 +152,7 @@ pub(super) fn give(payload: Boxed, output: &mut Vec<u8>) -> Given {
 /// it is of a type of the crate's; any other is the island's own handle or text, dropped.
 pub(super) fn forget(payload: Boxed) {
     if let Some(at) = lying(&*payload) {
-        LENT.with_borrow_mut(|lent| {
-            if let Some(index) = lent.iter().rposition(|(lies, _)| *lies == at) {
-                lent.swap_remove(index);
-            }
-        });
+        unlent(at);
     }
     let mut left = payload;
     for found in payloads() {

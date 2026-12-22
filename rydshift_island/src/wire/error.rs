@@ -20,7 +20,7 @@ use super::{Decode, Encode, Fault, Handing, Input, Malformed, TooLong};
 
 mod host;
 
-pub use self::host::HostError;
+pub use self::host::{HostError, adopt};
 
 /// An error trait object the island keeps for the host.
 pub enum Kept {

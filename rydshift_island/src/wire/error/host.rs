@@ -2,14 +2,15 @@
 //! description and its cause, and lets go of through functions the host gives the island.
 
 use crate::__rydshift_extern_core::mem::ManuallyDrop;
+use crate::__rydshift_extern_std::collections::BTreeSet;
 use crate::__rydshift_extern_std::error::Error;
 use crate::__rydshift_extern_std::fmt::{self, Debug, Display, Formatter};
-use crate::__rydshift_extern_std::sync::OnceLock;
+use crate::__rydshift_extern_std::sync::{Mutex, OnceLock, PoisonError};
 use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, string::String, vec, vec::Vec};
 
+use super::super::Encode;
 use super::super::format::Spec;
 use super::super::homes;
-use super::super::Encode;
 
 #[cfg(target_family = "wasm")]
 #[link(wasm_import_module = "rydshift")]
@@ -42,6 +43,18 @@ unsafe extern "C" {
     fn host_source(handle: u64) -> u64;
     #[link_name = "rydshift_error_release"]
     fn host_release(handle: u64, owned: u32);
+}
+
+/// The handles of errors the island was lent and owns now, as the copy of a cell that holds one
+/// does once the program's last borrow of it ends (`cells/adopted.rs`).
+static ADOPTED: Mutex<BTreeSet<u64>> = Mutex::new(BTreeSet::new());
+
+/// Makes the island the owner of the host's error at `handle`, which it was lent.
+pub fn adopt(handle: u64) {
+    ADOPTED
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .insert(handle);
 }
 
 /// An error of the host's, held by the handle the host gave it: the payload of an `io::Error`
@@ -82,7 +95,7 @@ impl HostError {
     /// The handle, which the host is given back with the error it owns: the island lets go of
     /// the source it found, which is its own, and not of the error. One it is lent stays.
     pub fn into_handle(self) -> Result<u64, HostError> {
-        if !self.owned {
+        if !self.owns() {
             return Err(self);
         }
         let mut held = ManuallyDrop::new(self);
@@ -90,6 +103,16 @@ impl HostError {
         drop(held.cause.take());
         drop(held.description.take());
         Ok(held.handle)
+    }
+
+    /// Whether the island owns the error: given it, or lent it and adopted it since, which it
+    /// is told once, as it gives it back or lets go of it.
+    fn owns(&self) -> bool {
+        self.owned
+            || ADOPTED
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .remove(&self.handle)
     }
 
     /// The handle, which the host reads the error by without taking it back.
@@ -146,7 +169,7 @@ impl Drop for HostError {
     fn drop(&mut self) {
         let _out = homes::Out::begin();
         // SAFETY: the handle is the host's, and the island holds it no longer.
-        unsafe { host_release(self.handle, u32::from(self.owned)) };
+        unsafe { host_release(self.handle, u32::from(self.owns())) };
     }
 }
 

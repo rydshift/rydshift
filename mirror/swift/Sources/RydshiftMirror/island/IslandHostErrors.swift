@@ -173,6 +173,9 @@ extension IslandWriter {
     /// Lends `error` to the island for the call this writes, which its answer may refer to, and
     /// writes its handle.
     mutating func lent(_ error: DynError) {
+        // Handed over, it is lent no further: the island's copy of the cell it is in keeps the
+        // handle it has.
+        if handing { return number(UInt64(0)) }
         let handle = IslandHostErrors.shared.lend(error)
         lentErrors[handle] = error
         number(handle)

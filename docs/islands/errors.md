@@ -9,7 +9,11 @@ it and drops there as its owner drops it. The island holds one of the program's 
 (`HostError`), and formats it, asks for its source and lets go of it through the host's functions
 (`wire/error.rs`): the module `rydshift`'s imports in a WebAssembly island, the C functions
 `rydshift_error_*` the Swift runtime exports to a native one. Letting go says whether the island
-owned it, as one it was lent stays the program's. The program holds one the island keeps by its
+owned it, as one it was lent stays the program's. A cell the program lends while it borrows it is
+lent as it is, and once the program's last borrow ends with the cell still lent the island's copy
+owns what it holds: the handles of the program's payloads it holds are its own from then on, and a
+copy of one, or the bits of one the island keeps, is no longer a copy (`cells/adopted.rs`). The
+program hands such a cell over without lending its payloads again. The program holds one the island keeps by its
 address, and formats it, asks for its source and drops it through the support's exports
 (`shim/entries.rs`). Handed back to the island that keeps it, by value, it is that island's again;
 another crate's island keeps it in a slot of its own crate's type, so to this one it is the

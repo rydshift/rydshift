@@ -171,8 +171,12 @@ const kinds: Wire<ErrorKind> = {
 };
 
 /** An `io::Error` that crosses to `island`, whose host holds the payloads of the program's it is handed. */
-/** Lends `error` to `island` for the call `writer` writes, which its answer may refer to. */
+/**
+ * Lends `error` to `island` for the call `writer` writes, which its answer may refer to. Handed
+ * over, it is lent no further: the island's copy of the cell it is in keeps the handle it has.
+ */
 function lent(island: Island, writer: Writer, error: Dyn<ErrorVtable>): bigint {
+	if (writer.handing) return 0n;
 	const handle = lend(island.instance.host.errors, error);
 	writer.lentErrors.set(handle, error);
 	return handle;

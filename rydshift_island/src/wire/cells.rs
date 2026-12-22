@@ -36,6 +36,7 @@ use super::shared::is_showing;
 use super::{Decode, Encode, Fault, Forget, Give, Input, Malformed, TooLong};
 
 mod acts;
+pub(super) mod adopted;
 mod atomics;
 mod foreign;
 pub mod homeward;
@@ -274,6 +275,7 @@ fn take<Kind: Celled>(
     let cell = match (is_new, known) {
         (true, None) => {
             let (reading, leaving) = (Reading::begin(), Leaving::begin());
+            let noting = adopted::Noting::begin();
             let (cell, borrows) = referred::celled(|| read(input, Loan::Lent))?;
             let inner =
                 with_local(|local| local.read.get(reading.0..).unwrap_or_default().to_vec());
@@ -285,6 +287,7 @@ fn take<Kind: Celled>(
                 entry.holds = inner;
                 cells.entries.insert(number, entry);
             });
+            noting.held_by(number);
             cell
         }
         // SAFETY: the cell is live, as its loan is not over, and is of this type.
@@ -341,7 +344,10 @@ pub fn over(numbers: Vec<u64>, body: impl FnOnce() + 'static) {
 pub(super) fn went_home(number: u64, write: impl FnOnce(&mut Vec<u8>) -> Result<(), TooLong>) {
     let mut written = Vec::new();
     // Written before the news is reached, as what it holds may be cells of its own.
-    match number.encode(&mut written).and_then(|()| write(&mut written)) {
+    match number
+        .encode(&mut written)
+        .and_then(|()| write(&mut written))
+    {
         Ok(()) => with_local(|local| local.news.append(&mut written)),
         Err(TooLong(_)) => unwritten_news(),
     }
@@ -383,13 +389,16 @@ fn sent_home(number: u64, output: &mut Vec<u8>) -> Result<(), TooLong> {
     let mut written = Vec::new();
     number.encode(&mut written)?;
     // SAFETY: the cell is where the walk found it, and its loan is over.
-    referred::celled(|| unsafe { go_home(ptr::with_exposed_provenance(at), guards, &mut written) })?;
+    referred::celled(|| unsafe {
+        go_home(ptr::with_exposed_provenance(at), guards, &mut written)
+    })?;
     output.append(&mut written);
     Ok(())
 }
 
 /// Takes a cell out of those the program reaches by number.
 fn forgotten(number: u64) -> Option<Entry> {
+    adopted::forgotten(number);
     with_cells(|cells| {
         let entry = cells.entries.remove(&number)?;
         // Another number may name what is there: one another crate's island lent this one.
@@ -480,6 +489,7 @@ fn kept_by(number: u64) {
         Some((mem::take(&mut entry.holds), mem::take(&mut entry.homes)))
     });
     let (inner, homes) = inner.unwrap_or_default();
+    adopted::kept(number, &inner);
     forget_all(&inner);
     drop(homes);
 }
