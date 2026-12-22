@@ -1,10 +1,11 @@
 //! Covers: fixtures::owner_addresses.
 //! `{:p}` of what owns what it points at: a box writes where its value lies, which a move of the
 //! box leaves as it is, and an `Rc` or an `Arc` where its clones' value does. A pointer to a trait
-//! object writes its vtable beside that, and one to a slice or text its length. A box of a value
-//! held by value lies where it is however it moves, and one of a zero-sized value or closure at its
-//! alignment, the one address printed; of the rest only what must hold of them. A box of a trait
-//! object of the standard library's writes where its value lies and its type's vtable.
+//! object, a closure's included, writes its vtable beside that, and one to a slice or text its
+//! length. A box of a value held by value lies where it is however it moves, and one of a
+//! zero-sized value or closure at its alignment, the one address printed; of the rest only what
+//! must hold of them. A box of a trait object of the standard library's writes where its value lies
+//! and its type's vtable.
 
 use std::pin::Pin;
 use std::rc::Rc;
@@ -98,6 +99,15 @@ fn counted() {
     println!("{}", erased(&format!("{words:p}")));
     let slice: Arc<[u8]> = Arc::from([1, 2, 3, 4]);
     println!("{}", erased(&format!("{slice:p}")));
+    let base = 3u8;
+    let called: Rc<dyn Fn() -> u8> = Rc::new(move || base);
+    let text = format!("{called:p}");
+    println!(
+        "{} {} {}",
+        erased(&text),
+        text == format!("{:p}", Rc::clone(&called)),
+        called()
+    );
 }
 
 fn raw_objects() {
