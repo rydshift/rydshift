@@ -374,7 +374,8 @@ impl SwiftCodegen<'_> {
                     ));
                 }
                 // The compiler's own `Clone` and `Copy` of a product are those of its fields,
-                // and the unit's the runtime's.
+                // and the unit's the runtime's. Its `clone_from` is as the library's: a tuple's
+                // the provided one, which drops what it replaces.
                 if let Some(witnessed @ (Witnessed::Clone | Witnessed::Copy)) =
                     Witnessed::of(proof.trait_ref.trait_id)
                     && matches!(
@@ -382,6 +383,9 @@ impl SwiftCodegen<'_> {
                         Type::Tuple(_) | Type::Array { .. } | Type::Unit
                     )
                 {
+                    if witnessed == Witnessed::Clone {
+                        return self.standard_clone_witness(proof, span);
+                    }
                     return self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span);
                 }
                 self.unsupported(
