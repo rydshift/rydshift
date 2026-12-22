@@ -233,7 +233,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .module
                     .signature_ref(function, Slot::Parameter(position), &ty);
             if taken {
-                let parameter = Parameter {
+                let parameter = Parameter::Function {
                     function: function.symbol,
                     position,
                 };

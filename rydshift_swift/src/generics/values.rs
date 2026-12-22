@@ -15,6 +15,8 @@ use super::callables::owning_params;
 use super::handed::Callee;
 use super::type_params;
 use crate::body::Lowering;
+use crate::body::addressed_references::signatures::Slot;
+use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::index::Owner;
 use crate::items::inout::handed;
 use crate::items::names::shim_name;
@@ -119,6 +121,28 @@ impl<'ir> Lowering<'ir, '_> {
             let passed = crate::items::inout::passed_place(self.module.context, function, position)
                 .is_some();
             let mut value = handed(self.module.context, function, position, value);
+            // The function keeps the place of what it is handed, or holds it as the value.
+            let keeps = self
+                .module
+                .signature_ref(function, Slot::Parameter(position), declared);
+            let held = self.module.held_reference(instantiated);
+            if let Type::Reference {
+                mutable: false,
+                pointee,
+            } = instantiated
+            {
+                let slice = matches!(**pointee, Type::Slice(_));
+                if keeps && !held {
+                    self.unplaced(pointee, span);
+                    value = if slice {
+                        unplaced_slice(value)
+                    } else {
+                        fixed(value)
+                    };
+                } else if held && !keeps {
+                    value = value.member(if slice { "shared" } else { "value" });
+                }
+            }
             if !passed {
                 self.lend_generic_place(&mut value, (instantiated, declared), span, &mut body)?;
             }

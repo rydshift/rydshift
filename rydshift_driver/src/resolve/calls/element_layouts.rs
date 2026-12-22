@@ -6,9 +6,10 @@ use rustc_hir::Mutability;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgsRef, Instance, InstanceKind, Ty, TyKind, TypeVisitableExt};
-use rustc_span::sym;
-use rydshift_ir::body::ElementLayout;
+use rustc_span::{Span, sym};
+use rydshift_ir::body::{ElementLayout, HandedBorrow};
 use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::coercion::HandedWithin;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::item::StdItem;
@@ -28,6 +29,8 @@ use crate::resolve::classify::crossing::std_type_of;
 #[derive(Default)]
 pub(in crate::resolve) struct Pending {
     layouts: Vec<ElementLayout>,
+    /// The same of a row of elements of a generic type, by the layouts the item is handed.
+    handed: Vec<HandedWithin>,
     operands: Vec<Vec<usize>>,
 }
 
@@ -35,6 +38,7 @@ pub(in crate::resolve) struct Pending {
 #[derive(Clone, Copy)]
 pub(in crate::resolve) struct PendingMark {
     layouts: usize,
+    handed: usize,
     operands: usize,
 }
 
@@ -43,6 +47,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn pending_mark(&self) -> PendingMark {
         PendingMark {
             layouts: self.pending.layouts.len(),
+            handed: self.pending.handed.len(),
             operands: self.pending.operands.len(),
         }
     }
@@ -56,12 +61,22 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .layouts
             .drain(mark.layouts.min(self.pending.layouts.len())..)
             .collect();
+        let handed: Vec<HandedWithin> = self
+            .pending
+            .handed
+            .drain(mark.handed.min(self.pending.handed.len())..)
+            .collect();
         let operands: Vec<Vec<usize>> = self
             .pending
             .operands
             .drain(mark.operands.min(self.pending.operands.len())..)
             .collect();
         if let Some(at) = at {
+            self.handed_borrows.extend(
+                handed
+                    .into_iter()
+                    .map(|within| HandedBorrow { span: at, within }),
+            );
             self.element_layouts
                 .extend(layouts.into_iter().map(|layout| (at, layout)));
             self.generic_operands
@@ -76,6 +91,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return;
         };
         if receiver.has_param() {
+            if gives_element_references(item) {
+                self.record_generic_row(receiver, site.span);
+            }
             return;
         }
         if let Some(layout) = self.lent_part_layout(item, receiver) {
@@ -106,7 +124,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };
-        if !row || !self.thir[index].ty.is_usize() || indexed.has_param() {
+        if !row || !self.thir[index].ty.is_usize() {
+            return;
+        }
+        if indexed.has_param() {
+            self.record_generic_row(indexed, self.thir[lhs].span);
             return;
         }
         if let Some(layout) = self.row_layout(indexed) {
@@ -121,6 +143,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         &mut self,
         method: StdTraitMethodName,
         generic_args: GenericArgsRef<'tcx>,
+        span: Span,
     ) {
         if !matches!(
             method,
@@ -134,6 +157,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return;
         };
         if indexed.has_param() {
+            if index.is_usize() {
+                self.record_generic_row(indexed, span);
+            }
             return;
         }
         let row = match indexed.kind() {
@@ -173,7 +199,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// Records how the elements lie of `collection`, a borrowed vector, slice, array or other
     /// collection a `for` loop goes over, which each item it lends is placed by.
-    pub(in crate::resolve) fn record_looped_layout(&mut self, collection: Ty<'tcx>) {
+    pub(in crate::resolve) fn record_looped_layout(&mut self, collection: Ty<'tcx>, span: Span) {
         let tcx = self.resolver.tcx;
         let TyKind::Ref(_, borrowed, _) = collection.kind() else {
             return;
@@ -184,6 +210,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             _ => false,
         };
         if borrowed.has_param() {
+            self.record_generic_row(*borrowed, span);
             return;
         }
         let layout = if row {
@@ -238,6 +265,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .collect();
         if !positions.is_empty() {
             self.pending.operands.push(positions);
+        }
+    }
+
+    /// Records how the elements lie of `holder`, a slice, an array or a vector of a generic type,
+    /// by the layout of one the item is handed at `span`.
+    fn record_generic_row(&mut self, holder: Ty<'tcx>, span: Span) {
+        let element = match holder.kind() {
+            TyKind::Slice(element) | TyKind::Array(element, _) => Some(*element),
+            TyKind::Adt(adt, arguments)
+                if self.resolver.tcx.is_diagnostic_item(sym::Vec, adt.did()) =>
+            {
+                arguments.types().next()
+            }
+            _ => None,
+        };
+        if let Some(within) = element.and_then(|element| self.handed_steps(element, &[], span)) {
+            self.pending.handed.push(within);
         }
     }
 

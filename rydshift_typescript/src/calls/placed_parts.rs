@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::expressions::access::without_copy;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::option_result::OptionResultMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The borrow `borrow` of `place`, held by value, as the `Ref` of where it lies: a part of what
@@ -153,5 +154,29 @@ impl<'a> TsCodegen<'_, 'a> {
         let lying = self.js.call(member("at"), [lying, offset]);
         let placed = if by_value { "placed" } else { "placedPart" };
         self.js.call(member(placed), [made, lying])
+    }
+
+    /// `given`, what a placed getter of a row of `element`s gives, `one` or an iterator of each, as
+    /// generic code holds references to a type parameter: an object as itself, where it lies.
+    pub(crate) fn generic_parts(
+        &self,
+        given: JsExpression<'a>,
+        element: Option<&Type>,
+        one: bool,
+    ) -> JsExpression<'a> {
+        if !matches!(element, Some(Type::Parameter(_) | Type::Projection { .. })) {
+            return given;
+        }
+        if one {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
+                [given, self.runtime_member(RuntimeValue::Ptr, "genericPart")],
+            )
+        } else {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "genericParts"),
+                [given],
+            )
+        }
     }
 }

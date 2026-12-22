@@ -17,6 +17,7 @@ use super::super::super::TsCodegen;
 use super::super::super::calls::string::placed_text::holds_text_pieces;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::iterator::IterMethod;
+use super::super::within::Within;
 use super::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -99,7 +100,13 @@ impl<'a> TsCodegen<'_, 'a> {
     /// mutable one anywhere in what it gives, and a shared one nested in it, which a getter of the
     /// standard library's places where the driver lays out what it gets from. A shared one the
     /// call gives on its own is followed where it is kept (`compile_addressed`).
-    pub(crate) fn unplaced_given(&self, output: &Type, arguments: &[Expression], span: SpanId) {
+    pub(crate) fn unplaced_given(
+        &self,
+        call: &Call,
+        output: &Type,
+        arguments: &[Expression],
+        span: SpanId,
+    ) {
         let mut given = Vec::new();
         output.mutable_pointees(&mut given);
         given.retain(|pointee| self.addressed_mutable_pointee(pointee));
@@ -154,10 +161,38 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         shared.retain(|pointee| self.addressed_pointee(pointee));
         for pointee in &shared {
-            if !self.handed_reference(pointee, arguments, span) && !self.placed_getter(span) {
+            if !self.handed_reference(pointee, arguments, span)
+                && !self.placed_getter(span)
+                && !self.given_kept(call, pointee)
+            {
                 self.unplaced(pointee, span);
             }
         }
+    }
+
+    /// Whether the function `call` calls gives its references to `pointee` as those it declares to a
+    /// type parameter whose place it keeps. Notes that it would once it does, where it does not.
+    fn given_kept(&self, call: &Call, pointee: &Type) -> bool {
+        let CallItem::Function(symbol) = &call.item else {
+            return false;
+        };
+        let Some(callee) = self.index.function(*symbol) else {
+            return false;
+        };
+        let mut declared = Vec::new();
+        callee.function.output.shared_pointees(&mut declared);
+        declared.retain(|declared| matches!(declared, Type::Parameter(_)));
+        for declared in &declared {
+            if !self.addressed.own().holds(declared) {
+                self.addresses
+                    .borrow_mut()
+                    .through(declared.clone(), pointee.clone());
+            }
+        }
+        !declared.is_empty()
+            && declared
+                .iter()
+                .all(|declared| self.addressed.own().holds(declared))
     }
 
     /// Refuses, at `span`, a call of generic code that gives `output` handed addressed references
@@ -172,16 +207,33 @@ impl<'a> TsCodegen<'_, 'a> {
         output: &Type,
         span: SpanId,
     ) {
+        if let CallItem::TraitMethod {
+            method: TraitMethodId::User(_),
+            ..
+        } = &call.item
+        {
+            for argument in arguments {
+                self.called_by(None, argument, span);
+            }
+            return;
+        }
         let CallItem::Function(symbol) = &call.item else {
             return;
         };
         let Some(callee) = self.index.function(*symbol) else {
             return;
         };
-        for (declared, argument) in callee.function.parameter_types().iter().zip(arguments) {
+        for (position, (declared, argument)) in callee
+            .function
+            .parameter_types()
+            .iter()
+            .zip(arguments)
+            .enumerate()
+        {
             if !declared.mentions_parameters() {
                 continue;
             }
+            self.called_by(Some((*symbol, position)), argument, span);
             let mut nested = Vec::new();
             match &argument.ty {
                 Type::Reference { pointee, .. } => pointee.shared_pointees(&mut nested),
@@ -248,7 +300,13 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The size and alignment of the elements of the row the driver lays out at `span`.
     pub(crate) fn row_layout(&self, span: SpanId) -> Option<[JsExpression<'a>; 2]> {
-        match self.body.get()?.element_layout(span)? {
+        let body = self.body.get()?;
+        // The elements of a generic row lie as the layout the item is handed says.
+        let Some(layout) = body.element_layout(span) else {
+            body.handed_within(span)?;
+            return self.element_layout(Within::Handed(span), None);
+        };
+        match layout {
             ElementLayout::Row { size, align } => Some([
                 self.js.bigint(&size.to_string()),
                 self.js.bigint(&align.to_string()),
@@ -291,9 +349,9 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether the call at `span` is a getter of the standard library's whose elements the driver
     /// lays out, which the back end places what it gives in.
     pub(crate) fn placed_getter(&self, span: SpanId) -> bool {
-        self.body
-            .get()
-            .is_some_and(|body| body.element_layout(span).is_some())
+        self.body.get().is_some_and(|body| {
+            body.element_layout(span).is_some() || body.handed_within(span).is_some()
+        })
     }
 }
 

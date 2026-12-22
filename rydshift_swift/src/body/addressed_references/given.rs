@@ -5,15 +5,16 @@
 
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::TraitRef;
-use rydshift_ir::pattern::Pattern;
-use rydshift_ir::places::{Callable, Parameter, Use, carried_back, named_callable};
+use rydshift_ir::generics::{Generics, TraitRef};
+use rydshift_ir::item::Code;
+use rydshift_ir::places::{Enclosing, Parameter, Receiving, bound_params, carried_back};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
 
 use super::super::Lowering;
 use super::signatures::Slot;
+use crate::index::Owner;
 
 impl<'ir> Lowering<'ir, '_> {
     /// Whether the call `call` gives the addressed reference `output` as its `MutRef`.
@@ -140,19 +141,17 @@ impl<'ir> Lowering<'ir, '_> {
         let Some((_, callee)) = self.module.context.index.function(*symbol) else {
             return;
         };
-        for (declared, argument) in callee.parameter_types().iter().zip(arguments) {
+        for (position, (declared, argument)) in
+            callee.parameter_types().iter().zip(arguments).enumerate()
+        {
             if !declared.mentions_parameters() {
                 continue;
             }
+            self.called_by(Some((*symbol, position)), argument, span);
             let mut nested = Vec::new();
             match &argument.ty {
                 Type::Reference { pointee, .. } => pointee.shared_pointees(&mut nested),
-                Type::Function {
-                    params,
-                    output: given,
-                    ..
-                } => {
-                    self.called_with_values(params, argument, span);
+                Type::Function { output: given, .. } => {
                     if let Type::Reference {
                         mutable: false,
                         pointee,
@@ -178,47 +177,136 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// `callable`, which takes `params`, is handed at `span` to code that calls it with values of
-    /// no place: each addressed reference it takes is refused where it reads its place.
-    fn called_with_values(&self, params: &[Type], callable: &Expression, span: SpanId) {
-        let named = named_callable(self.body, callable);
-        for (position, param) in params.iter().enumerate() {
-            let Type::Reference {
-                mutable: false,
-                pointee,
-            } = param
-            else {
-                continue;
-            };
-            if !self.module.addressed_pointee(pointee) {
-                continue;
-            }
-            match named {
-                Some(Callable::Closure(taken)) => {
-                    let Some(taken) = taken.get(position) else {
-                        continue;
-                    };
-                    self.taint_addressed(taken.local);
-                    for (local, _) in taken.pattern.iter().flat_map(Pattern::bound_locals) {
-                        self.taint_addressed(local);
-                    }
-                }
-                Some(Callable::Function(function)) => {
-                    self.module.context.addresses.borrow_mut().refuse(Use {
-                        pointee: pointee.as_ref().clone(),
-                        span,
-                        to: Some(Parameter { function, position }),
-                    });
-                }
-                None => self.unplaced(pointee, span),
+    /// The item being lowered, whose body calls callables and hands them on.
+    pub(crate) fn enclosing(&self) -> Option<Enclosing<'ir>> {
+        let (owner, function) = self.module.context.index.function(self.item)?;
+        let parent = owner_generics(owner);
+        Some(Enclosing {
+            item: self.item,
+            params: self.entered,
+            body: self.body,
+            bounds: parent
+                .into_iter()
+                .flat_map(|generics| &generics.bounds)
+                .chain(&function.generics.bounds)
+                .collect(),
+            through_trait: matches!(owner, Owner::TraitImpl(_) | Owner::Trait(_)),
+        })
+    }
+
+    /// `callable`, where it is one, is handed at `span` to the function and as the parameter at the
+    /// position `taking` says, or to a trait's method (`Enclosing::hand`).
+    pub(crate) fn called_by(
+        &self,
+        taking: Option<(SymbolId, usize)>,
+        callable: &Expression,
+        span: SpanId,
+    ) {
+        let Some(enclosing) = self.enclosing() else {
+            return;
+        };
+        let Some(params) = enclosing.callable_params(&callable.ty) else {
+            return;
+        };
+        let mut receiving = Receiving {
+            parameter: None,
+            declared: None,
+            copies: false,
+        };
+        if let Some((function, position)) = taking
+            && let Some((owner, declaration)) = self.module.context.index.function(function)
+        {
+            receiving.parameter = Some(Parameter::Function { function, position });
+            receiving.copies = matches!(declaration.code, Code::Island(_));
+            let types = declaration.parameter_types();
+            receiving.declared = types.get(position).and_then(|callable| {
+                let bounds = owner_generics(owner)
+                    .into_iter()
+                    .flat_map(|generics| &generics.bounds)
+                    .chain(&declaration.generics.bounds);
+                bound_params(bounds, callable.peel_references())
+            });
+        }
+        enclosing.hand(
+            &receiving,
+            (callable, &params),
+            span,
+            &|pointee| self.module.addressed_pointee(pointee),
+            &mut self.module.context.addresses.borrow_mut(),
+        );
+    }
+
+    /// Refuses, at `span`, what the generic function `call` calls gives nested in `output` of its
+    /// references to a type parameter whose place it does not keep, which it gives as values.
+    pub(crate) fn unkept_given(&self, call: &Call, output: &Type, span: SpanId) {
+        let CallItem::Function(symbol) = &call.item else {
+            return;
+        };
+        let Some((_, callee)) = self.module.context.index.function(*symbol) else {
+            return;
+        };
+        let mut given = Vec::new();
+        let mut declared = Vec::new();
+        if matches!(output, Type::Reference { .. }) {
+            return;
+        }
+        output.shared_pointees(&mut given);
+        callee.output.shared_pointees(&mut declared);
+        given.retain(|given| self.module.addressed_pointee(given));
+        declared.retain(|declared| {
+            matches!(declared, Type::Parameter(_)) && !self.module.addressed_pointee(declared)
+        });
+        for given in &given {
+            for holder in &declared {
+                self.module
+                    .context
+                    .addresses
+                    .borrow_mut()
+                    .through(holder.clone(), given.clone());
+                self.unplaced(given, span);
             }
         }
+    }
+
+    /// Where the call of `callee` at each position hands what it is given, for those the crate
+    /// reads the addresses of references to: to the parameter of the callable it names.
+    pub(crate) fn callable_operands(
+        &mut self,
+        callee: &'ir Expression,
+        arguments: &'ir [Expression],
+    ) -> Vec<&'ir Expression> {
+        let enclosing = self.enclosing();
+        let mut kept = Vec::new();
+        for (position, argument) in arguments.iter().enumerate() {
+            if !self.module.held_reference(&argument.ty) {
+                continue;
+            }
+            if let Some(parameter) = enclosing
+                .as_ref()
+                .and_then(|enclosing| enclosing.called_parameter(callee, position))
+            {
+                self.operand_parameters.push((argument, parameter));
+            }
+            kept.push(argument);
+        }
+        kept
     }
 
     /// Whether the call at `span` is a getter of the standard library's whose elements the driver
     /// lays out, which the back end places what it gives in.
     pub(crate) fn placed_getter(&self, span: SpanId) -> bool {
-        self.body.element_layout(span).is_some()
+        self.body.element_layout(span).is_some() || self.body.handed_within(span).is_some()
+    }
+}
+
+/// The generics of what `owner` is, which a function of it may name.
+fn owner_generics<'ir>(owner: Owner<'ir>) -> Option<&'ir Generics> {
+    match owner {
+        Owner::Module => None,
+        Owner::Inherent(implementation) | Owner::TraitImpl(implementation) => {
+            Some(&implementation.generics)
+        }
+        Owner::Trait(trait_item) => Some(&trait_item.generics),
     }
 }
 

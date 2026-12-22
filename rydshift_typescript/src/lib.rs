@@ -182,14 +182,18 @@ pub struct TsCodegen<'ir, 'a> {
     addressed_locals: RefCell<rydshift_ir::places::KeptReferences>,
     /// Whether the function being generated gives an addressed reference as its `Ref`.
     returns_addressed: Cell<bool>,
-    /// What the receiver of the standard call whose arguments are being generated yields or
-    /// holds, which a closure handed to it is called with.
-    fed_items: RefCell<Option<rydshift_ir::types::Type>>,
     /// The locals of the body being generated that hold addressed references as the values they
     /// refer to: the parameters its callers hand them so, and `ref` bindings of patterns.
     valued_locals: RefCell<Vec<LocalId>>,
-    /// The arguments of the call of a callable being generated, by where each is.
-    called: RefCell<Vec<SpanId>>,
+    /// The arguments of the call of a callable being generated, by where each is
+    /// (`expressions/addressed/called.rs`).
+    called: RefCell<Vec<(SpanId, expressions::addressed::called::Handed)>>,
+    /// The function being generated, whose body calls callables and hands them on.
+    enclosing: RefCell<Option<rydshift_ir::places::Enclosing<'ir>>>,
+    /// The callables the standard calls being generated call, with what each feeds them.
+    fed_callables: RefCell<Vec<(SpanId, Option<rydshift_ir::types::Type>)>>,
+    /// Whether what is being generated is what an island calls of the program's.
+    forwarding: Cell<bool>,
     /// The tuple the impl of a function trait being generated is called with.
     called_with: Cell<Option<LocalId>>,
     /// The name that stands for what an expression compiled already gives, by where that is.
@@ -390,9 +394,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             place_addresses: RefCell::default(),
             addressed_locals: RefCell::default(),
             returns_addressed: Cell::new(false),
-            fed_items: RefCell::new(None),
             valued_locals: RefCell::new(Vec::new()),
             called: RefCell::new(Vec::new()),
+            enclosing: RefCell::new(None),
+            fed_callables: RefCell::new(Vec::new()),
+            forwarding: Cell::new(false),
             called_with: Cell::new(None),
             standing: RefCell::new(Vec::new()),
             shared_places: RefCell::new(None),

@@ -72,12 +72,14 @@ impl<'a> TsCodegen<'_, 'a> {
         element: &Type,
         span: SpanId,
     ) -> Result<JsExpression<'a>, JsExpression<'a>> {
-        let Some(ElementLayout::Row { size, align }) = self.row_layout_at(span, element) else {
+        let row = self
+            .places_element(element)
+            .then(|| self.row_layout(span))
+            .flatten();
+        let Some([size, align]) = row else {
             return Err(self.placed_objects(value, receiver, element, span));
         };
         self.views_slice(&receiver.ty, element);
-        let size = self.js.bigint(&size.to_string());
-        let align = self.js.bigint(&align.to_string());
         let lying = self.array_lying(receiver);
         Ok(self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "laidOut"),
@@ -98,9 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if matches!(element, Type::Unit | Type::TraitObject(_)) || self.held_by_value(element) {
             return value;
         }
-        let Some(ElementLayout::Row { size, align }) =
-            self.body.get().and_then(|body| body.element_layout(span))
-        else {
+        let Some([size, align]) = self.row_layout(span) else {
             return value;
         };
         if !self.addressed.own().holds(element) {
@@ -108,8 +108,6 @@ impl<'a> TsCodegen<'_, 'a> {
             return value;
         }
         self.views_slice(&receiver.ty, element);
-        let size = self.js.bigint(&size.to_string());
-        let align = self.js.bigint(&align.to_string());
         let lying = self.array_lying(receiver);
         self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "placedRow"),
@@ -136,13 +134,6 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             None
         }
-    }
-
-    fn row_layout_at(&self, span: SpanId, element: &Type) -> Option<ElementLayout> {
-        if !self.places_element(element) {
-            return None;
-        }
-        self.body.get()?.element_layout(span)
     }
 
     /// The member of the placed getter of `call` at `span`, with `values`, its operands, given as

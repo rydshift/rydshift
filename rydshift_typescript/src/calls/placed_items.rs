@@ -36,10 +36,15 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         if let Some(element) = row {
             let laid_out = self.laid_out_row(borrowed, iterable, element, looped)?;
-            return Ok(self.js.call(
+            let given = self.js.call(
                 self.runtime_member(RuntimeValue::Vec, VecMethod::IterMut.as_str()),
                 [laid_out],
-            ));
+            );
+            return Ok(if *mutable {
+                given
+            } else {
+                self.generic_parts(given, Some(element), false)
+            });
         }
         let (Some(kind), Type::Std(_, parts)) = (CollectionKind::of(pointee), pointee.as_ref())
         else {

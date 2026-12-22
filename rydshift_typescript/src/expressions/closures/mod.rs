@@ -319,8 +319,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let handed_by_any = matches!(kind, ClosureKind::Function | ClosureKind::AsyncFunction)
             && !self.standard_callables.borrow().contains(&span);
         let mut taken = Vec::new();
-        // What the standard call it is handed to yields: references of it its items, placed.
-        let fed = self.fed_items.borrow().clone();
+        // The standard library calls it with what its call yields: references of it its items,
+        // placed, and any other the values they refer to. Other code hands it what it is given.
+        let fed = self.fed_at(span);
         let mut kept = Vec::new();
         let mut emitted: Vec<JsParam<'a>> = params
             .iter()
@@ -340,7 +341,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     let handed = self.temp("handed");
                     let name = self.bind_local(param.local, &wanted);
-                    if fed.as_ref() != Some(&param.ty) {
+                    if fed
+                        .as_ref()
+                        .is_some_and(|fed| fed.as_ref() != Some(&param.ty))
+                    {
                         self.taint_addressed(param.local);
                     }
                     kept.push((name, handed.clone(), param.ty.clone()));

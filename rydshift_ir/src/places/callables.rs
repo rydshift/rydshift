@@ -2,26 +2,191 @@
 //! values that have no place is refused only where that callable reads one.
 
 use crate::body::{Body, Statement};
-use crate::call::CallItem;
+use crate::call::{CallItem, TraitId};
 use crate::expression::{Expression, ExpressionKind};
+use crate::generics::TraitRef;
 use crate::item::Param;
 use crate::pattern::Pattern;
-use crate::symbol::{LocalId, SymbolId};
+use crate::std_item::StdTrait;
+use crate::symbol::{LocalId, SpanId, SymbolId};
 use crate::types::Type;
 use crate::walk_ref::visit_expression;
 
+use super::Addresses;
+use super::kept::KeptReferences;
+use super::parameters::{Parameter, Use};
+
 /// A callable a body names.
 #[derive(Clone, Copy, Debug)]
-pub enum Callable<'ir> {
+enum Callable<'ir> {
     /// A closure, by its parameters.
     Closure(&'ir [Param]),
     /// A function of the crate's or of one it links.
     Function(SymbolId),
+    /// What a local holds that no `let` of the body made: a parameter, or a part of a value.
+    Held(LocalId),
 }
 
-/// The callable `expression` is or borrows in `body`. None where another body made it, as one a
-/// parameter or a field holds.
-pub fn named_callable<'ir>(body: &'ir Body, expression: &'ir Expression) -> Option<Callable<'ir>> {
+/// The item whose body calls callables and hands them on.
+#[derive(Clone, Debug)]
+pub struct Enclosing<'ir> {
+    pub item: SymbolId,
+    pub params: &'ir [Param],
+    pub body: &'ir Body,
+    /// The bounds in scope, which say what a callable of a type parameter takes.
+    pub bounds: Vec<&'ir TraitRef>,
+    /// Whether it is a trait's method, which calls that name none of its impls reach.
+    pub through_trait: bool,
+}
+
+impl<'ir> Enclosing<'ir> {
+    /// What `callable`, called or handed on in the body, is handed at `position` where it is
+    /// called. None where the body does not say which callable it is.
+    pub fn called_parameter(&self, callable: &Expression, position: usize) -> Option<Parameter> {
+        match named_callable(self.body, callable)? {
+            Callable::Closure(params) => params.get(position).map(|param| Parameter::Closure {
+                item: self.item,
+                local: param.local,
+            }),
+            Callable::Function(function) => Some(Parameter::Function { function, position }),
+            Callable::Held(local) => self
+                .params
+                .iter()
+                .position(|param| param.local == local)
+                .map(|position| Parameter::Function {
+                    function: self.item,
+                    position,
+                }),
+        }
+    }
+
+    /// The types of what `callable` is called with, where it is a callable.
+    pub fn callable_params(&self, callable: &Type) -> Option<Vec<Type>> {
+        match callable.peel_references() {
+            Type::Function { params, .. } => Some(params.to_vec()),
+            parameter @ Type::Parameter(_) => bound_params(self.bounds.iter().copied(), parameter),
+            _ => None,
+        }
+    }
+
+    /// `callable`, which takes `params`, is handed on at `span` as `receiving` says: what it is
+    /// called with there goes where its own parameters say. An island calls it with values of no
+    /// place, and so does code that holds what it calls it with as a value of a type parameter,
+    /// until that keeps its place. `addressed` says which types' references keep theirs.
+    pub fn hand(
+        &self,
+        receiving: &Receiving,
+        (callable, params): (&Expression, &[Type]),
+        span: SpanId,
+        addressed: &dyn Fn(&Type) -> bool,
+        addresses: &mut Addresses,
+    ) {
+        for (position, param) in params.iter().enumerate() {
+            let Type::Reference {
+                mutable: false,
+                pointee,
+            } = param
+            else {
+                continue;
+            };
+            if !addressed(pointee) {
+                continue;
+            }
+            let used = Use {
+                pointee: pointee.as_ref().clone(),
+                span,
+                to: self.called_parameter(callable, position),
+            };
+            let declared = receiving
+                .declared
+                .as_ref()
+                .and_then(|declared| declared.get(position));
+            let valued = match declared {
+                Some(Type::Reference { pointee, .. }) if !addressed(pointee) => Some(pointee),
+                Some(_) | None => None,
+            };
+            if let Some(holder) = valued {
+                addresses.through(holder.as_ref().clone(), pointee.as_ref().clone());
+            }
+            if receiving.copies || valued.is_some() || receiving.parameter.is_none() {
+                addresses.refuse(used.clone());
+            }
+            if let Some(parameter) = receiving.parameter {
+                addresses.parameter(parameter, vec![used]);
+            }
+        }
+    }
+
+    /// What each closure of the body does with the places it is handed, as `kept` followed them. A
+    /// callable a trait's method is handed was refused, where it reads one, where it was handed.
+    pub fn closure_uses(&self, kept: &KeptReferences) -> Vec<(Parameter, Vec<Use>)> {
+        let mut found: Vec<(Parameter, Vec<Use>)> = self
+            .params
+            .iter()
+            .enumerate()
+            .filter(|(_, param)| self.through_trait && self.callable_params(&param.ty).is_some())
+            .map(|(position, _)| {
+                let parameter = Parameter::Function {
+                    function: self.item,
+                    position,
+                };
+                (parameter, Vec::new())
+            })
+            .collect();
+        visit_expression(&self.body.value, &mut |expression| {
+            let ExpressionKind::Closure { params, .. } = &expression.kind else {
+                return;
+            };
+            for param in params {
+                let mut uses = kept.uses_from(param.local);
+                for (local, _) in param.pattern.iter().flat_map(Pattern::bound_locals) {
+                    uses.extend(kept.uses_from(local));
+                }
+                let parameter = Parameter::Closure {
+                    item: self.item,
+                    local: param.local,
+                };
+                found.push((parameter, uses));
+            }
+        });
+        found
+    }
+}
+
+/// What takes a callable it is handed.
+#[derive(Clone, Debug)]
+pub struct Receiving {
+    /// `None` for a trait's method, which any impl may be: it may call it with values of no place.
+    pub parameter: Option<Parameter>,
+    /// What it declares the callable is called with, where that is a type parameter's.
+    pub declared: Option<Vec<Type>>,
+    /// Whether it calls the callable with copies, as an island does.
+    pub copies: bool,
+}
+
+/// What a callable of the type parameter `callable` is called with, as the function trait among
+/// `bounds` it is bound by says.
+pub fn bound_params<'bound>(
+    bounds: impl IntoIterator<Item = &'bound TraitRef>,
+    callable: &Type,
+) -> Option<Vec<Type>> {
+    let bound = bounds.into_iter().find(|bound| {
+        bound.self_ty == *callable
+            && matches!(
+                bound.trait_id,
+                TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+            )
+    })?;
+    Some(match bound.types().next() {
+        Some(Type::Tuple(params)) => params.to_vec(),
+        Some(Type::Unit) | None => Vec::new(),
+        Some(param) => vec![param.clone()],
+    })
+}
+
+/// The callable `expression` is or borrows in `body`. None where neither the body nor a local of it
+/// names one, as for one a field holds or a call gives.
+fn named_callable<'ir>(body: &'ir Body, expression: &'ir Expression) -> Option<Callable<'ir>> {
     match &expression.unscoped().kind {
         ExpressionKind::Closure { params, .. } => Some(Callable::Closure(params)),
         ExpressionKind::Function(call) => match call.item {
@@ -33,7 +198,10 @@ pub fn named_callable<'ir>(body: &'ir Body, expression: &'ir Expression) -> Opti
         | ExpressionKind::Copy { operand, .. }
         | ExpressionKind::Deref(operand)
         | ExpressionKind::Temporary { value: operand, .. } => named_callable(body, operand),
-        ExpressionKind::Local(local) => named_callable(body, bound_to(body, *local)?),
+        ExpressionKind::Local(local) => match bound_to(body, *local) {
+            Some(made) => named_callable(body, made),
+            None => Some(Callable::Held(*local)),
+        },
         _ => None,
     }
 }

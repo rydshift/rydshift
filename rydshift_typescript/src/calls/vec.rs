@@ -392,6 +392,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | VecFunction::ToVec
         ) {
             self.made_vec(made, layouts, span)
+        } else if placed {
+            self.generic_parts(made, element, function == VecFunction::First)
         } else {
             made
         }

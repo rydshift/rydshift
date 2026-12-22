@@ -149,11 +149,18 @@ impl<'ir> Lowering<'ir, '_> {
             } => {
                 self.unplaced_shared_given(&expression.ty, arguments, span);
             }
-            CallItem::Function(_) => self.unplaced_handed(call, arguments, &expression.ty, span),
+            CallItem::Function(_) => {
+                self.unplaced_handed(call, arguments, &expression.ty, span);
+                self.unkept_given(call, &expression.ty, span);
+            }
             CallItem::TraitMethod {
                 method: TraitMethodId::User(_),
                 ..
-            } => {}
+            } => {
+                for argument in arguments {
+                    self.called_by(None, argument, span);
+                }
+            }
         }
         match &call.item {
             CallItem::Function(symbol) => {
@@ -221,7 +228,8 @@ impl<'ir> Lowering<'ir, '_> {
         let fed = arguments
             .first()
             .and_then(|receiver| crate::body::addressed_references::given::fed_item(&receiver.ty));
-        for argument in arguments {
+        // One that comes first is what the call holds or makes something of, as `Box::new` does.
+        for argument in arguments.iter().skip(1) {
             if let Some(closure) = handed_closure(argument) {
                 self.std_closures.push((closure.span, fed.clone()));
             }

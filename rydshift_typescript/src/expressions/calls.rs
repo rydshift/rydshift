@@ -18,6 +18,7 @@ use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::names::value_case;
 use super::super::runtime::trait_records::TraitMethod;
+use super::addressed::called::Handed;
 use super::addressed::signatures::Slot;
 use super::program_callables::{Called, Turning};
 use super::trait_calls::OwnArguments;
@@ -49,17 +50,10 @@ impl<'a> TsCodegen<'_, 'a> {
             && !self.places_text(&call.item, arguments, output)
             && dereferenced_guard(call, arguments).is_none()
         {
-            self.unplaced_given(output, arguments, span);
+            self.unplaced_given(call, output, arguments, span);
         }
         self.unplaced_handed(call, arguments, output, span);
-        // A closure handed to a standard call is called with what its receiver yields or holds.
-        let fed = match &call.item {
-            CallItem::Std(_) => arguments
-                .first()
-                .and_then(|receiver| self.yielded_item(&receiver.ty)),
-            CallItem::Function(_) | CallItem::TraitMethod { .. } | CallItem::Host(_) => None,
-        };
-        let outer_fed = self.fed_items.replace(fed);
+        let callables = self.feed_callables(call, arguments);
         // What the arguments lend turned for the call is turned back as it ends.
         let outer = self.lent_restores.take();
         let called = call
@@ -69,12 +63,16 @@ impl<'a> TsCodegen<'_, 'a> {
             .unwrap_or_else(|| {
                 let dispatch = || self.dispatched_call(call, arguments, output, span);
                 if self.reads_no_place(&call.item) {
-                    self.calling_with(&arguments.iter().collect::<Vec<_>>(), dispatch)
+                    let handed = arguments
+                        .iter()
+                        .map(|argument| (argument, Handed::Unread))
+                        .collect();
+                    self.calling_with(handed, dispatch)
                 } else {
                     dispatch()
                 }
             });
-        self.fed_items.replace(outer_fed);
+        self.fed_callables.borrow_mut().truncate(callables);
         let restores = self.lent_restores.replace(outer);
         let called = self.restored_after(called, restores, output);
         self.given_back(called, call, output, span)

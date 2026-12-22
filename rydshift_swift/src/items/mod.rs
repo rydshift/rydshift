@@ -287,6 +287,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut statements = lowering.place_storage();
         // Each parameter, and what its pattern binds, is owned by the body.
         let mut layers = Vec::new();
+        lowering.entered = params;
         if matches!(member, Member::TraitImpl { trait_id, .. } if calls_through(trait_id)) {
             lowering.call_with(params.get(1));
         }

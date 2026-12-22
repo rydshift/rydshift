@@ -2,6 +2,7 @@
 //! its arguments, calls the program's, and writes what that gives and what it left of what the
 //! island lent it to change.
 
+use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
 use rydshift_ir::island::classification::proxies::{
     Answered, Handed, Place, Receiver, ReferenceIn,
@@ -71,7 +72,16 @@ impl<'ir> SwiftCodegen<'ir> {
         body: &mut Vec<Statement>,
     ) -> Option<Expression> {
         let calling = lowering.fresh("forwarded");
-        let closure = lowering.value(&method.call, body)?;
+        // What the island lends has no place of the program's.
+        if let ExpressionKind::Closure { params, .. } = &method.call.kind {
+            for param in params {
+                lowering.taint_addressed(param.local);
+            }
+        }
+        let outer = std::mem::replace(&mut lowering.forwarding, true);
+        let closure = lowering.value(&method.call, body);
+        lowering.forwarding = outer;
+        let closure = closure?;
         body.push(Statement::Let {
             name: calling.clone(),
             ty: None,

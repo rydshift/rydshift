@@ -3,6 +3,7 @@
 //! island lent it to change.
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
+use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
 use rydshift_ir::island::classification::proxies::{
     Answered, Handed, Place, Receiver, ReferenceIn,
@@ -83,7 +84,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> JsExpression<'a> {
         let calling = self.names.borrow_mut().fresh("forwarded");
         body.extend(self.collect(|| {
+            // What the island lends has no place of the program's.
+            if let ExpressionKind::Closure { params, .. } = &method.call.kind {
+                for param in params {
+                    self.taint_addressed(param.local);
+                }
+            }
+            let outer = self.forwarding.replace(true);
             let closure = self.compile_expr(&method.call);
+            self.forwarding.set(outer);
             self.push(self.js.let_decl(&calling, None, Some(closure), true));
         }));
         let receiver = self.names.borrow_mut().fresh("receiver");

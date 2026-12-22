@@ -367,7 +367,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         // A loop over a borrowed row of elements lends each where it lies, by the layout found
         // at the loop.
         if iterator.is_none() {
-            self.record_looped_layout(collection);
+            self.record_looped_layout(collection, span);
         }
         if let Some(scope) = scope {
             self.targets.remove(&scope);

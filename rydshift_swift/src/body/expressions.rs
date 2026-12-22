@@ -252,12 +252,20 @@ impl<'ir> Lowering<'ir, '_> {
                 None
             }
             // A callable takes an addressed reference as its `MutRef`, as its type writes it.
-            ExpressionKind::CallValue { arguments, .. } => {
-                let kept = arguments
-                    .iter()
-                    .filter(|argument| self.module.held_reference(&argument.ty))
-                    .collect();
-                self.keeping(kept, |lowering| lowering.call_value(expression, span, out))
+            ExpressionKind::CallValue {
+                callee, arguments, ..
+            } => {
+                let kept = self.callable_operands(callee, arguments);
+                let call = |lowering: &mut Self| {
+                    lowering.keeping(kept, |lowering| lowering.call_value(expression, span, out))
+                };
+                // What an island calls the program's callables with was refused where it was
+                // handed them.
+                if self.forwarding {
+                    self.unread_in(arguments, call)
+                } else {
+                    call(self)
+                }
             }
             // One a clone makes again is made by a function of what it takes.
             ExpressionKind::Closure {

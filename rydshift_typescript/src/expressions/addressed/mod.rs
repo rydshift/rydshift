@@ -13,17 +13,19 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::item::{Code, Function, Item};
-use rydshift_ir::places::{Keeping, KeptReferences, Use};
+use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 mod boxes;
-mod called;
+pub(crate) mod called;
+mod followed;
 pub(crate) mod given;
 pub(crate) mod signatures;
 
+use called::Handed;
 use signatures::Slot;
 
 use super::super::TsCodegen;
@@ -112,13 +114,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// Whether `ty` is an addressed reference.
     pub(crate) fn addressed_reference(&self, ty: &Type) -> bool {
         matches!(ty, Type::Reference { mutable: false, pointee } if self.addressed_pointee(pointee))
-    }
-
-    /// Starts the addressed locals of a body: none.
-    pub(crate) fn start_addressed_locals(&self) {
-        *self.addressed_locals.borrow_mut() = KeptReferences::default();
-        self.valued_locals.borrow_mut().clear();
-        self.returns_addressed.set(false);
     }
 
     /// Whether `function`, called directly, is handed and gives addressed references as `Ref`s:
@@ -234,8 +229,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             if let ExpressionKind::Local(local) = &inner.kind {
                 match keeping {
                     Keeping::Local(to) => self.copy_addressed(*local, to),
-                    Keeping::Elsewhere if self.called.borrow().contains(&inner.span) => {}
-                    Keeping::Elsewhere => self.use_addressed(*local, &pointee, expression.span),
+                    Keeping::Elsewhere => match self.handed_on(inner.span) {
+                        Some(Handed::Unread) => {}
+                        Some(Handed::To(parameter)) => {
+                            self.hand_addressed(*local, &pointee, expression.span, Some(parameter))
+                        }
+                        None => self.use_addressed(*local, &pointee, expression.span),
+                    },
                 }
             }
             return raw;
@@ -344,61 +344,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         placed
     }
 
-    /// `made`, a `Ref` of no address, kept where `keeping` says: a local that holds it is followed,
-    /// and one handed elsewhere is refused where the crate reads such addresses.
-    fn unplaced_addressed(
-        &self,
-        made: JsExpression<'a>,
-        pointee: &Type,
-        keeping: Keeping,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        match keeping {
-            Keeping::Local(local) => self.taint_addressed(local),
-            Keeping::Elsewhere if self.called.borrow().contains(&span) => {}
-            Keeping::Elsewhere => self.unplaced(pointee, span),
-        }
-        made
-    }
-
-    /// `to` is given the reference `from` holds.
-    fn copy_addressed(&self, from: LocalId, to: LocalId) {
-        let refused = self.addressed_locals.borrow_mut().copied(from, to);
-        for used in refused {
-            self.unplaced(&used.pointee, used.span);
-        }
-    }
-
-    /// The place `local` refers to is read, or `local` is handed on, at `span`.
-    pub(crate) fn use_addressed(&self, local: LocalId, pointee: &Type, span: SpanId) {
-        let used = Use {
-            pointee: pointee.clone(),
-            span,
-            to: None,
-        };
-        let refused = self.addressed_locals.borrow_mut().used(local, used);
-        if refused {
-            self.unplaced(pointee, span);
-        }
-    }
-
-    /// `local`, of an addressed reference, holds the value it refers to, which has no place the
-    /// back end names: a `Ref` made of it is followed to where its place is read.
-    pub(crate) fn value_addressed(&self, local: LocalId) {
-        let mut valued = self.valued_locals.borrow_mut();
-        if !valued.contains(&local) {
-            valued.push(local);
-        }
-    }
-
-    /// `local` may hold a reference of no address.
-    pub(crate) fn taint_addressed(&self, local: LocalId) {
-        let refused = self.addressed_locals.borrow_mut().unplaced_in(local);
-        for used in refused {
-            self.unplaced(&used.pointee, used.span);
-        }
-    }
-
     /// Where the place the addressed reference local `local` refers to lies, read at `span`.
     pub(crate) fn addressed_place(
         &self,
@@ -444,9 +389,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
 
     /// The function `symbol` as a value, which code calls with addressed references as their
     /// `Ref`s or, as the standard library and generic code do, as their values: one it takes as
-    /// the value is read through, and one it takes as its `Ref` is made one, of no address, unless
-    /// the standard call it is handed to feeds it the `Ref`s of what its receiver yields. One it
-    /// gives as the value is made a `Ref` of no address.
+    /// the value is read through, and one it takes as its `Ref` is made one, of no address, where
+    /// the standard call it is handed to feeds it other than the `Ref`s of what its receiver
+    /// yields. One it gives as the value is made a `Ref` of no address.
     pub(crate) fn function_as_value(
         &self,
         value: JsExpression<'a>,
@@ -456,7 +401,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let Some(callee) = self.index.function(symbol) else {
             return value;
         };
-        let fed = self.fed_items.borrow().clone();
+        let fed = self.fed_at(span);
         let (mut valued, mut refs) = (Vec::new(), Vec::new());
         for (position, ty) in callee.function.parameter_types().iter().enumerate() {
             let Type::Reference { pointee, .. } = ty.as_ref() else {
@@ -468,7 +413,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             let at = self.js.number(crate::index_number(position));
             if !self.signature_ref(callee.function, Slot::Parameter(position), ty) {
                 valued.push(at);
-            } else if let Some(refused) = self.unfed(fed.as_ref(), ty, pointee) {
+            } else if let Some(fed) = &fed
+                && let Some(refused) = self.unfed(fed.as_ref(), ty, pointee)
+            {
                 self.unplaced(refused, span);
                 refs.push(at);
             }

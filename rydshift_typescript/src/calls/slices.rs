@@ -319,6 +319,8 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::Concat | SliceFunction::Join | SliceFunction::Repeat
         ) {
             self.made_vec(made, layouts, span)
+        } else if placed && matches!(function, SliceFunction::Last | SliceFunction::Get) {
+            self.generic_parts(made, element, true)
         } else {
             made
         }

@@ -174,6 +174,7 @@ impl<'ir> Lowering<'ir, '_> {
             if let ExpressionKind::Local(local) = &inner.kind {
                 match keeping {
                     Keeping::Local(to) => self.copy_addressed(*local, to),
+                    Keeping::Elsewhere if self.unread.contains(&span) => {}
                     Keeping::Elsewhere => self.use_addressed(*local, pointee, span),
                 }
             }
@@ -441,10 +442,19 @@ impl<'ir> Lowering<'ir, '_> {
     /// addressed reference is handed.
     pub(crate) fn record_parameters(&self, function: SymbolId, params: &[Param]) {
         let kept = self.kept_references.borrow();
+        if let Some(enclosing) = self.enclosing() {
+            for (parameter, uses) in enclosing.closure_uses(&kept) {
+                self.module
+                    .context
+                    .addresses
+                    .borrow_mut()
+                    .parameter(parameter, uses);
+            }
+        }
         for (position, param) in params.iter().enumerate() {
             if kept.holds(param.local) {
                 self.module.context.addresses.borrow_mut().parameter(
-                    Parameter { function, position },
+                    Parameter::Function { function, position },
                     kept.uses_from(param.local),
                 );
             }
@@ -478,7 +488,7 @@ pub(crate) fn unplaced_slice(value: SwiftExpression) -> SwiftExpression {
 }
 
 /// `RawPointers.fixed(value)`: a `MutRef` of a shared reference made of no place Swift names.
-fn fixed(value: SwiftExpression) -> SwiftExpression {
+pub(crate) fn fixed(value: SwiftExpression) -> SwiftExpression {
     Runtime::RawPointers
         .value()
         .member("fixed")

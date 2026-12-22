@@ -185,6 +185,10 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The parameter the addressed reference being lowered is handed to, where it is one of a
     /// function of the crate's.
     pub(crate) handed_to: Option<rydshift_ir::places::Parameter>,
+    /// The parameters of the function being lowered.
+    pub(crate) entered: &'ir [rydshift_ir::item::Param],
+    /// Whether what is being lowered is what an island calls of the program's.
+    pub(crate) forwarding: bool,
     /// The locals of addressed references that hold the value they refer to
     /// (`addressed_references/`).
     pub(crate) valued: BTreeSet<LocalId>,
@@ -253,6 +257,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             kept_operands: Vec::new(),
             operand_parameters: Vec::new(),
             handed_to: None,
+            entered: &[],
+            forwarding: false,
             valued: BTreeSet::new(),
             standing: Vec::new(),
             yielding: None,

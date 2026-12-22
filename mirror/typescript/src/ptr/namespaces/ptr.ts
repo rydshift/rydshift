@@ -52,7 +52,7 @@ export {
 } from "../ptr.ts";
 export { elementAddress, guarded, guardPlace, mapGuardFromRef, mapGuardObjectToRef, mapGuardToRef, optionPlaced, placedValue, resultPlaced, unplacedPart } from "../payloads.ts";
 export { guardedObject } from "../../cell/borrow-guards.ts";
-export { keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
+export { genericPart, genericParts, keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
 export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq } from "../text.ts";
 export { genericPlace, handedAlign, handedElement, handedField, handedSize } from "../handed.ts";
 export {

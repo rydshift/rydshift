@@ -23,6 +23,7 @@ use rydshift_ir::types::{Ty, Type};
 
 use super::super::Lowering;
 use super::super::references::without_copy;
+use crate::body::within::Within;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
@@ -197,7 +198,7 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let source = self.row_source(receiver, element, at, out)?;
-        let row = self.body.element_layout(at).and_then(element_row);
+        let row = self.row_at(at);
         Some(match row {
             Some(row) => source.member("laidOut").call(vec![row]),
             None => {
@@ -205,6 +206,16 @@ impl<'ir> Lowering<'ir, '_> {
                 source
             }
         })
+    }
+
+    /// How the elements lie of the row the driver lays out at `at`: as rustc does, or as the layout
+    /// the item is handed says for a generic one.
+    fn row_at(&self, at: SpanId) -> Option<SwiftExpression> {
+        if let Some(layout) = self.body.element_layout(at) {
+            return element_row(layout);
+        }
+        self.body.handed_within(at)?;
+        self.element_row(Within::Handed(at), None)
     }
 
     /// The `MutSlice` of where the elements of `receiver` lie: a vector's own, an array's place,
@@ -381,7 +392,7 @@ impl<'ir> Lowering<'ir, '_> {
             _ => return None,
         };
         let span = expression.span;
-        if !self.held_part(&element) || self.body.element_layout(span).is_none() {
+        if !self.held_part(&element) || self.row_at(span).is_none() {
             return None;
         }
         let Some(caller) = handed_location(call) else {

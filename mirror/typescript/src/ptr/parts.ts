@@ -29,6 +29,16 @@ export function objectParts<T>(places: ArrayIter<Ref<T>>): ArrayIter<T> {
 	return of(places.asSlice().map(objectPart), undefined, places.reading);
 }
 
+/** A part a placed getter gives generic code: an object as itself, where it lies, and a value as its place. */
+export function genericPart<T>(reference: Ref<T>): T | Ref<T> {
+	return typeof reference.v === "object" && reference.v !== null ? objectPart(reference) : reference;
+}
+
+/** The parts an iterator of a placed getter gives generic code, an iterator of the same kind. */
+export function genericParts<T>(places: ArrayIter<Ref<T>>): ArrayIter<T | Ref<T>> {
+	return of(places.asSlice().map(genericPart), undefined, places.reading);
+}
+
 /** A part a placed getter gives as the value it refers to, where the program reads no place of it. */
 export function valuePart<T>(reference: Ref<T>): T {
 	return reference.v;

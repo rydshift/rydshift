@@ -1,17 +1,20 @@
-//! What the crate's functions do with the places of the addressed references their parameters
-//! are handed. A reference of no place handed to a parameter whose place is never read, there or
+//! What the crate's functions and closures do with the places of the addressed references their
+//! parameters are handed, and what a function does with those it calls a callable with. A reference of no place handed to a parameter whose place is never read, there or
 //! wherever the function hands it on, is no pointer made of an unnamed place.
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::symbol::{SpanId, SymbolId};
+use crate::symbol::{LocalId, SpanId, SymbolId};
 use crate::types::Type;
 
-/// A parameter of one of the crate's functions, by position.
+/// What is handed a reference: a parameter of one of the crate's functions or closures. One of a
+/// function that is a callable stands for what that callable is called with.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-pub struct Parameter {
-    pub function: SymbolId,
-    pub position: usize,
+pub enum Parameter {
+    /// The parameter of `function` at `position`.
+    Function { function: SymbolId, position: usize },
+    /// The parameter `local` of a closure written in the body of `item`.
+    Closure { item: SymbolId, local: LocalId },
 }
 
 /// Where a kept reference's place is read, or where it is handed on, at `span`: to `to`, a
@@ -69,7 +72,7 @@ mod tests {
     use crate::types::Type;
 
     fn parameter(index: usize) -> Parameter {
-        Parameter {
+        Parameter::Function {
             function: SymbolId {
                 krate: CrateKey(0),
                 index,

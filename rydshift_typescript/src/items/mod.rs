@@ -321,11 +321,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .chain(std::iter::once(&function.output)),
         );
         self.refuse_unkept_receiver(function, parameters.first().map(|param| &param.ty));
-        self.call_with(
-            parameters
-                .get(1)
-                .filter(|_| self.called_through(function.symbol)),
-        );
+        self.enter_function(function, (parameters, function_body));
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .enumerate()
@@ -384,6 +380,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }),
         };
         body.splice(0..0, storage);
+        self.leave_function();
         // A body whose value diverges ends in a call that never returns, which TypeScript does
         // not follow out of nested `try` blocks.
         let diverging = match returned_value {
