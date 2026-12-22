@@ -1,7 +1,8 @@
 //! Covers: fixtures::given_addresses.
 //! The addresses of references the standard library gives to values held by value: of the
 //! elements of a vector, a slice and an array, the values of hash and tree maps, the elements of
-//! sets and of a deque that wraps around its buffer, each where the element lies.
+//! sets and of a deque that wraps around its buffer, each where the element lies, also of a slice
+//! iterated in a closure another call is handed.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::fmt;
@@ -183,8 +184,22 @@ fn pointers() {
     );
 }
 
+/// A slice iterated in a closure another call is handed finds the element `first` or `last` gave
+/// by where it lies.
+fn in_closures() {
+    let held = cells(3);
+    let found = held
+        .first()
+        .is_some_and(|first| held.iter().any(|cell| ptr::eq(cell, first)));
+    let others = held.last().map_or(0, |last| {
+        held.iter().filter(|cell| !ptr::eq(*cell, last)).count()
+    });
+    println!("closures {found} {others}");
+}
+
 pub fn main() {
     pointers();
+    in_closures();
     vectors();
     arrays();
     hash_maps();

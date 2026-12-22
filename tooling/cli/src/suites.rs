@@ -126,6 +126,17 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // A program that reads the address of text, which TypeScript places wherever it is made and
+    // holds its strings as objects for, and lends where it lies to island functions.
+    Suite {
+        package: "testground_text_addresses",
+        directory: "tooling/testground/text_addresses",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // Every integer a number, its operators JavaScript's own.
     Suite {
         package: "testground_numbers",
@@ -266,6 +277,17 @@ pub const SUITES: &[Suite] = &[
         run: Run::Compared,
         platform: None,
         decides: &["strings"],
+        needs: &[],
+        facilities: &[],
+    },
+    // A program whose generic code makes pointers of places and reads their addresses, which
+    // reach any place of the crate.
+    Suite {
+        package: "fixtures_generic_addresses",
+        directory: "tooling/fixtures/generic_addresses",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
         needs: &[],
         facilities: &[],
     },

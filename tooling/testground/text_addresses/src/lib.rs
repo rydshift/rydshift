@@ -1,0 +1,6 @@
+//! The parity suite's cases that read the addresses of text. A crate that reads one places its
+//! text wherever it is made and holds its strings as objects, so they are a crate of their own.
+//! Its `rydshift.toml` opts in to islands, whose functions are lent text where it lies.
+
+pub mod text_lent_placed;
+pub mod text_placed;

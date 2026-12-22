@@ -4,8 +4,8 @@
 //! `get`, `first_key_value` and `iter`; an element of a set and of a deque, which wraps around its
 //! buffer once pushed at the front. Each lies where the element does, the next past it by the size
 //! of an element or of an entry, and an iterator's adapters, a closure fed its items and a
-//! function of the crate give the same, of integers as of records. `as_ptr` points where the first
-//! element lies.
+//! function of the crate give the same, of integers as of records, and so does a slice iterated
+//! in a closure another call is handed. `as_ptr` points where the first element lies.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 use std::fmt;
@@ -61,10 +61,7 @@ fn vectors() {
         ptr::eq(second, &held[1]),
         ptr::eq(heaviest(&held).unwrap(), last)
     );
-    let stepped: Vec<usize> = held
-        .iter()
-        .map(|cell| apart(first, cell))
-        .collect();
+    let stepped: Vec<usize> = held.iter().map(|cell| apart(first, cell)).collect();
     let mut looped = Vec::new();
     for cell in &held {
         looped.push(address(cell));
@@ -72,7 +69,9 @@ fn vectors() {
     let found = held.iter().find(|cell| cell.weight == 2).unwrap();
     println!(
         "stepped {stepped:?} {} {} {first} {:?}",
-        looped.windows(2).all(|pair| pair[1] - pair[0] == size_of::<Cell>()),
+        looped
+            .windows(2)
+            .all(|pair| pair[1] - pair[0] == size_of::<Cell>()),
         apart(first, found),
         held.iter().copied().map(|cell| cell.weight).sum::<u32>()
     );
@@ -136,7 +135,9 @@ fn trees() {
     let (_, first) = map.first_key_value().unwrap();
     let got = map.get(&3).unwrap();
     let stepped: Vec<usize> = map.values().map(|cell| apart(first, cell)).collect();
-    let paired = map.iter().all(|(weight, cell)| ptr::eq(map.get(weight).unwrap(), cell));
+    let paired = map
+        .iter()
+        .all(|(weight, cell)| ptr::eq(map.get(weight).unwrap(), cell));
     let set: BTreeSet<Cell> = cells(3).into_iter().collect();
     let least = set.first().unwrap();
     let greatest = set.last().unwrap();
@@ -158,7 +159,10 @@ fn deques() {
         "deque {} {} {:?}",
         apart(front, deque.get(1).unwrap()),
         apart(front, deque.back().unwrap()),
-        deque.iter().map(|cell| apart(front, cell)).collect::<Vec<_>>()
+        deque
+            .iter()
+            .map(|cell| apart(front, cell))
+            .collect::<Vec<_>>()
     );
     deque.push_front(Cell { weight: 9, mark: 9 });
     let wrapped = deque.front().unwrap();
@@ -205,9 +209,23 @@ fn numbers() {
     );
 }
 
+/// A slice iterated in a closure another call is handed finds the element `first` or `last` gave
+/// by where it lies.
+fn in_closures() {
+    let held = cells(3);
+    let found = held
+        .first()
+        .is_some_and(|first| held.iter().any(|cell| ptr::eq(cell, first)));
+    let others = held.last().map_or(0, |last| {
+        held.iter().filter(|cell| !ptr::eq(*cell, last)).count()
+    });
+    println!("closures {found} {others}");
+}
+
 pub fn main() {
     numbers();
     pointers();
+    in_closures();
     vectors();
     arrays();
     hash_maps();

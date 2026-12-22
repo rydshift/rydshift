@@ -5,5 +5,6 @@
 pub mod addresses_mutable;
 pub mod addresses_of_owners;
 pub mod addresses_shared;
+pub mod generic_pointers;
 pub mod raw_addresses;
 pub mod std_addresses;
