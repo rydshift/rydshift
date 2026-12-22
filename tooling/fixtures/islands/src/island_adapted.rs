@@ -5,8 +5,8 @@
 //! answering a trait object, a trait object by reference or lent mutably, and a cell, or give back
 //! a boxed trait object, one whose bound names the function's own type parameter, or a struct or an
 //! enum holding one, a generic struct whose fields are private to its module among them; one that
-//! tracks its caller; `const fn`s and functions a macro writes, an
-//! `async` one among them; and
+//! tracks its caller; `const fn`s, a method of a `const` trait's impl and one giving an `impl
+//! Trait` among them, and functions a macro writes, an `async` one among them; and
 //! statics and constants whose initializers read through raw pointers.
 
 use std::cell::Cell;
@@ -96,6 +96,27 @@ impl Picker {
     }
 }
 
+/// Picks one of two functions through a trait const code may call.
+const trait Picking {
+    fn picked_by(&self, first: fn(u32) -> u32, second: fn(u32) -> u32) -> fn(u32) -> u32;
+}
+
+const impl Picking for Picker {
+    fn picked_by(&self, first: fn(u32) -> u32, second: fn(u32) -> u32) -> fn(u32) -> u32 {
+        set_aside!();
+        if self.takes_first { first } else { second }
+    }
+}
+
+/// Gives what calls the function it is handed, which const code may make as well.
+const fn picked_opaquely(first: fn(u32) -> u32) -> impl Fn(u32) -> u32 {
+    set_aside!();
+    move |value| first(value)
+}
+
+const PICKED_BY_TRAIT: fn(u32) -> u32 =
+    Picker { takes_first: true }.picked_by(doubled, offset::<3>);
+
 /// Writes a function that applies the function it is handed twice, its body the macro's.
 macro_rules! applier {
     ($name:ident) => {
@@ -150,7 +171,11 @@ enum Change {
 
 fn scaled(scaling: Scaling, value: u32) -> String {
     set_aside!();
-    format!("{:?} {}", scaling.label, (scaling.scale)(value) + scaling.count)
+    format!(
+        "{:?} {}",
+        scaling.label,
+        (scaling.scale)(value) + scaling.count
+    )
 }
 
 fn changed(changes: Vec<Change>, value: u32) -> u32 {
@@ -186,7 +211,11 @@ mod sealing {
 
     impl<T: Copy> Sealed<T> {
         pub fn new(scale: fn(T) -> T, label: Box<dyn Debug>, count: T) -> Self {
-            Self { scale, label, count }
+            Self {
+                scale,
+                label,
+                count,
+            }
         }
 
         pub fn shown(&self, value: T) -> String
@@ -229,10 +258,16 @@ fn gives_a_boxed_object(value: u32) -> Box<dyn Debug> {
 
 /// A label of the program's, which the island's iterator gives back each of its items as.
 #[derive(Clone, Debug)]
-#[expect(dead_code, reason = "the label is read by its `Debug` alone, which the lint does not count")]
+#[expect(
+    dead_code,
+    reason = "the label is read by its `Debug` alone, which the lint does not count"
+)]
 struct Label(u32);
 
-fn repeated_items<Item: Clone + 'static>(item: Item, times: usize) -> Box<dyn Iterator<Item = Item>> {
+fn repeated_items<Item: Clone + 'static>(
+    item: Item,
+    times: usize,
+) -> Box<dyn Iterator<Item = Item>> {
     set_aside!();
     Box::new(std::iter::repeat_n(item, times))
 }
@@ -330,7 +365,11 @@ pub struct Reading {
 }
 
 const READING: Reading = Reading {
-    width: if std::ptr::null::<u32>().wrapping_add(3).is_null() { 0 } else { 12 },
+    width: if std::ptr::null::<u32>().wrapping_add(3).is_null() {
+        0
+    } else {
+        12
+    },
     label: "rows",
     marks: &[1, 2, 3],
     found: Some('x'),
@@ -377,62 +416,327 @@ pub fn main() {
     }
     println!("{}", takes_a_function(doubled));
     let offsets: Vec<fn(u32) -> u32> = vec![
-        offset::<0>, offset::<1>, offset::<2>, offset::<3>, offset::<4>, offset::<5>, offset::<6>,
-        offset::<7>, offset::<8>, offset::<9>, offset::<10>, offset::<11>, offset::<12>,
-        offset::<13>, offset::<14>, offset::<15>, offset::<16>, offset::<17>, offset::<18>,
-        offset::<19>, offset::<20>, offset::<21>, offset::<22>, offset::<23>, offset::<24>,
-        offset::<25>, offset::<26>, offset::<27>, offset::<28>, offset::<29>, offset::<30>,
-        offset::<31>, offset::<32>, offset::<33>, offset::<34>, offset::<35>, offset::<36>,
-        offset::<37>, offset::<38>, offset::<39>, offset::<40>, offset::<41>, offset::<42>,
-        offset::<43>, offset::<44>, offset::<45>, offset::<46>, offset::<47>, offset::<48>,
-        offset::<49>, offset::<50>, offset::<51>, offset::<52>, offset::<53>, offset::<54>,
-        offset::<55>, offset::<56>, offset::<57>, offset::<58>, offset::<59>, offset::<60>,
-        offset::<61>, offset::<62>, offset::<63>, offset::<64>, offset::<65>, offset::<66>,
-        offset::<67>, offset::<68>, offset::<69>, offset::<70>, offset::<71>, offset::<72>,
-        offset::<73>, offset::<74>, offset::<75>, offset::<76>, offset::<77>, offset::<78>,
-        offset::<79>, offset::<80>, offset::<81>, offset::<82>, offset::<83>, offset::<84>,
-        offset::<85>, offset::<86>, offset::<87>, offset::<88>, offset::<89>, offset::<90>,
-        offset::<91>, offset::<92>, offset::<93>, offset::<94>, offset::<95>, offset::<96>,
-        offset::<97>, offset::<98>, offset::<99>, offset::<100>, offset::<101>, offset::<102>,
-        offset::<103>, offset::<104>, offset::<105>, offset::<106>, offset::<107>, offset::<108>,
-        offset::<109>, offset::<110>, offset::<111>, offset::<112>, offset::<113>, offset::<114>,
-        offset::<115>, offset::<116>, offset::<117>, offset::<118>, offset::<119>, offset::<120>,
-        offset::<121>, offset::<122>, offset::<123>, offset::<124>, offset::<125>, offset::<126>,
-        offset::<127>, offset::<128>, offset::<129>, offset::<130>, offset::<131>, offset::<132>,
-        offset::<133>, offset::<134>, offset::<135>, offset::<136>, offset::<137>, offset::<138>,
-        offset::<139>, offset::<140>, offset::<141>, offset::<142>, offset::<143>, offset::<144>,
-        offset::<145>, offset::<146>, offset::<147>, offset::<148>, offset::<149>, offset::<150>,
-        offset::<151>, offset::<152>, offset::<153>, offset::<154>, offset::<155>, offset::<156>,
-        offset::<157>, offset::<158>, offset::<159>, offset::<160>, offset::<161>, offset::<162>,
-        offset::<163>, offset::<164>, offset::<165>, offset::<166>, offset::<167>, offset::<168>,
-        offset::<169>, offset::<170>, offset::<171>, offset::<172>, offset::<173>, offset::<174>,
-        offset::<175>, offset::<176>, offset::<177>, offset::<178>, offset::<179>, offset::<180>,
-        offset::<181>, offset::<182>, offset::<183>, offset::<184>, offset::<185>, offset::<186>,
-        offset::<187>, offset::<188>, offset::<189>, offset::<190>, offset::<191>, offset::<192>,
-        offset::<193>, offset::<194>, offset::<195>, offset::<196>, offset::<197>, offset::<198>,
-        offset::<199>, offset::<200>, offset::<201>, offset::<202>, offset::<203>, offset::<204>,
-        offset::<205>, offset::<206>, offset::<207>, offset::<208>, offset::<209>, offset::<210>,
-        offset::<211>, offset::<212>, offset::<213>, offset::<214>, offset::<215>, offset::<216>,
-        offset::<217>, offset::<218>, offset::<219>, offset::<220>, offset::<221>, offset::<222>,
-        offset::<223>, offset::<224>, offset::<225>, offset::<226>, offset::<227>, offset::<228>,
-        offset::<229>, offset::<230>, offset::<231>, offset::<232>, offset::<233>, offset::<234>,
-        offset::<235>, offset::<236>, offset::<237>, offset::<238>, offset::<239>, offset::<240>,
-        offset::<241>, offset::<242>, offset::<243>, offset::<244>, offset::<245>, offset::<246>,
-        offset::<247>, offset::<248>, offset::<249>, offset::<250>, offset::<251>, offset::<252>,
-        offset::<253>, offset::<254>, offset::<255>, offset::<256>, offset::<257>, offset::<258>,
-        offset::<259>, offset::<260>, offset::<261>, offset::<262>, offset::<263>, offset::<264>,
-        offset::<265>, offset::<266>, offset::<267>, offset::<268>, offset::<269>, offset::<270>,
-        offset::<271>, offset::<272>, offset::<273>, offset::<274>, offset::<275>, offset::<276>,
-        offset::<277>, offset::<278>, offset::<279>, offset::<280>, offset::<281>, offset::<282>,
-        offset::<283>, offset::<284>, offset::<285>, offset::<286>, offset::<287>, offset::<288>,
-        offset::<289>, offset::<290>, offset::<291>, offset::<292>, offset::<293>, offset::<294>,
-        offset::<295>, offset::<296>, offset::<297>, offset::<298>, offset::<299>
+        offset::<0>,
+        offset::<1>,
+        offset::<2>,
+        offset::<3>,
+        offset::<4>,
+        offset::<5>,
+        offset::<6>,
+        offset::<7>,
+        offset::<8>,
+        offset::<9>,
+        offset::<10>,
+        offset::<11>,
+        offset::<12>,
+        offset::<13>,
+        offset::<14>,
+        offset::<15>,
+        offset::<16>,
+        offset::<17>,
+        offset::<18>,
+        offset::<19>,
+        offset::<20>,
+        offset::<21>,
+        offset::<22>,
+        offset::<23>,
+        offset::<24>,
+        offset::<25>,
+        offset::<26>,
+        offset::<27>,
+        offset::<28>,
+        offset::<29>,
+        offset::<30>,
+        offset::<31>,
+        offset::<32>,
+        offset::<33>,
+        offset::<34>,
+        offset::<35>,
+        offset::<36>,
+        offset::<37>,
+        offset::<38>,
+        offset::<39>,
+        offset::<40>,
+        offset::<41>,
+        offset::<42>,
+        offset::<43>,
+        offset::<44>,
+        offset::<45>,
+        offset::<46>,
+        offset::<47>,
+        offset::<48>,
+        offset::<49>,
+        offset::<50>,
+        offset::<51>,
+        offset::<52>,
+        offset::<53>,
+        offset::<54>,
+        offset::<55>,
+        offset::<56>,
+        offset::<57>,
+        offset::<58>,
+        offset::<59>,
+        offset::<60>,
+        offset::<61>,
+        offset::<62>,
+        offset::<63>,
+        offset::<64>,
+        offset::<65>,
+        offset::<66>,
+        offset::<67>,
+        offset::<68>,
+        offset::<69>,
+        offset::<70>,
+        offset::<71>,
+        offset::<72>,
+        offset::<73>,
+        offset::<74>,
+        offset::<75>,
+        offset::<76>,
+        offset::<77>,
+        offset::<78>,
+        offset::<79>,
+        offset::<80>,
+        offset::<81>,
+        offset::<82>,
+        offset::<83>,
+        offset::<84>,
+        offset::<85>,
+        offset::<86>,
+        offset::<87>,
+        offset::<88>,
+        offset::<89>,
+        offset::<90>,
+        offset::<91>,
+        offset::<92>,
+        offset::<93>,
+        offset::<94>,
+        offset::<95>,
+        offset::<96>,
+        offset::<97>,
+        offset::<98>,
+        offset::<99>,
+        offset::<100>,
+        offset::<101>,
+        offset::<102>,
+        offset::<103>,
+        offset::<104>,
+        offset::<105>,
+        offset::<106>,
+        offset::<107>,
+        offset::<108>,
+        offset::<109>,
+        offset::<110>,
+        offset::<111>,
+        offset::<112>,
+        offset::<113>,
+        offset::<114>,
+        offset::<115>,
+        offset::<116>,
+        offset::<117>,
+        offset::<118>,
+        offset::<119>,
+        offset::<120>,
+        offset::<121>,
+        offset::<122>,
+        offset::<123>,
+        offset::<124>,
+        offset::<125>,
+        offset::<126>,
+        offset::<127>,
+        offset::<128>,
+        offset::<129>,
+        offset::<130>,
+        offset::<131>,
+        offset::<132>,
+        offset::<133>,
+        offset::<134>,
+        offset::<135>,
+        offset::<136>,
+        offset::<137>,
+        offset::<138>,
+        offset::<139>,
+        offset::<140>,
+        offset::<141>,
+        offset::<142>,
+        offset::<143>,
+        offset::<144>,
+        offset::<145>,
+        offset::<146>,
+        offset::<147>,
+        offset::<148>,
+        offset::<149>,
+        offset::<150>,
+        offset::<151>,
+        offset::<152>,
+        offset::<153>,
+        offset::<154>,
+        offset::<155>,
+        offset::<156>,
+        offset::<157>,
+        offset::<158>,
+        offset::<159>,
+        offset::<160>,
+        offset::<161>,
+        offset::<162>,
+        offset::<163>,
+        offset::<164>,
+        offset::<165>,
+        offset::<166>,
+        offset::<167>,
+        offset::<168>,
+        offset::<169>,
+        offset::<170>,
+        offset::<171>,
+        offset::<172>,
+        offset::<173>,
+        offset::<174>,
+        offset::<175>,
+        offset::<176>,
+        offset::<177>,
+        offset::<178>,
+        offset::<179>,
+        offset::<180>,
+        offset::<181>,
+        offset::<182>,
+        offset::<183>,
+        offset::<184>,
+        offset::<185>,
+        offset::<186>,
+        offset::<187>,
+        offset::<188>,
+        offset::<189>,
+        offset::<190>,
+        offset::<191>,
+        offset::<192>,
+        offset::<193>,
+        offset::<194>,
+        offset::<195>,
+        offset::<196>,
+        offset::<197>,
+        offset::<198>,
+        offset::<199>,
+        offset::<200>,
+        offset::<201>,
+        offset::<202>,
+        offset::<203>,
+        offset::<204>,
+        offset::<205>,
+        offset::<206>,
+        offset::<207>,
+        offset::<208>,
+        offset::<209>,
+        offset::<210>,
+        offset::<211>,
+        offset::<212>,
+        offset::<213>,
+        offset::<214>,
+        offset::<215>,
+        offset::<216>,
+        offset::<217>,
+        offset::<218>,
+        offset::<219>,
+        offset::<220>,
+        offset::<221>,
+        offset::<222>,
+        offset::<223>,
+        offset::<224>,
+        offset::<225>,
+        offset::<226>,
+        offset::<227>,
+        offset::<228>,
+        offset::<229>,
+        offset::<230>,
+        offset::<231>,
+        offset::<232>,
+        offset::<233>,
+        offset::<234>,
+        offset::<235>,
+        offset::<236>,
+        offset::<237>,
+        offset::<238>,
+        offset::<239>,
+        offset::<240>,
+        offset::<241>,
+        offset::<242>,
+        offset::<243>,
+        offset::<244>,
+        offset::<245>,
+        offset::<246>,
+        offset::<247>,
+        offset::<248>,
+        offset::<249>,
+        offset::<250>,
+        offset::<251>,
+        offset::<252>,
+        offset::<253>,
+        offset::<254>,
+        offset::<255>,
+        offset::<256>,
+        offset::<257>,
+        offset::<258>,
+        offset::<259>,
+        offset::<260>,
+        offset::<261>,
+        offset::<262>,
+        offset::<263>,
+        offset::<264>,
+        offset::<265>,
+        offset::<266>,
+        offset::<267>,
+        offset::<268>,
+        offset::<269>,
+        offset::<270>,
+        offset::<271>,
+        offset::<272>,
+        offset::<273>,
+        offset::<274>,
+        offset::<275>,
+        offset::<276>,
+        offset::<277>,
+        offset::<278>,
+        offset::<279>,
+        offset::<280>,
+        offset::<281>,
+        offset::<282>,
+        offset::<283>,
+        offset::<284>,
+        offset::<285>,
+        offset::<286>,
+        offset::<287>,
+        offset::<288>,
+        offset::<289>,
+        offset::<290>,
+        offset::<291>,
+        offset::<292>,
+        offset::<293>,
+        offset::<294>,
+        offset::<295>,
+        offset::<296>,
+        offset::<297>,
+        offset::<298>,
+        offset::<299>,
     ];
     println!("{}", applies_each(offsets));
     println!("{} {}", PICKED(5), picked(doubled, offset::<3>, false)(5));
     let picker = Picker { takes_first: true };
-    println!("{} {}", PICKED_BY_METHOD(5), picker.pick((doubled, offset::<3>))(5));
-    println!("{} {}", applied_twice(doubled, 3), picker.handed(offset::<3>));
+    println!(
+        "{} {}",
+        PICKED_BY_METHOD(5),
+        picker.pick((doubled, offset::<3>))(5)
+    );
+    println!(
+        "{} {}",
+        applied_twice(doubled, 3),
+        picker.handed(offset::<3>)
+    );
+    let other = Picker { takes_first: false };
+    println!(
+        "{} {}",
+        PICKED_BY_TRAIT(5),
+        other.picked_by(doubled, offset::<3>)(5)
+    );
+    println!("{}", picked_opaquely(doubled)(21));
     let scaling = Scaling {
         scale: offset::<3>,
         label: Box::new(7_u8),
@@ -463,7 +767,11 @@ pub fn main() {
     println!("{:?} {written:?}", meter.poured(&mut written));
     println!("{} {}", meter.provided(), meter.reading());
     println!("{}", provided_of(&meter));
-    println!("{} {}", Wrapper::<Inner>::width(), gauges::Gauge::from_a_macro());
+    println!(
+        "{} {}",
+        Wrapper::<Inner>::width(),
+        gauges::Gauge::from_a_macro()
+    );
     println!(
         "evaluated: {WIDTH} {} {} {:?} {:?} {:?} {} {}",
         READING.width,
