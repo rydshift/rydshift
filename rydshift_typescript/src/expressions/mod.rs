@@ -262,6 +262,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs),
             ExpressionKind::Let { scrutinee, pattern } => {
+                self.place_bound(scrutinee, std::iter::once(pattern));
                 self.declare_pattern_bindings(pattern);
                 self.pattern_expression_condition(pattern, scrutinee)
             }

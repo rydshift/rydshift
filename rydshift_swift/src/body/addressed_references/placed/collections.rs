@@ -16,6 +16,7 @@ use super::super::super::Lowering;
 use super::{bytes, element_row};
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::types::mutable_reference_is_object;
 
 /// Which parts of a collection's entries a getter gives references to.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -26,9 +27,16 @@ enum Given {
 }
 
 /// The layout of a collection of `kind`, as the runtime takes it.
-pub(in crate::body::addressed_references) fn collection_row(kind: CollectionKind, layout: ElementLayout) -> Option<SwiftExpression> {
+pub(in crate::body::addressed_references) fn collection_row(
+    kind: CollectionKind,
+    layout: ElementLayout,
+) -> Option<SwiftExpression> {
     match (kind, layout) {
-        (CollectionKind::VecDeque, ElementLayout::Row { .. }) => element_row(layout),
+        (CollectionKind::VecDeque | CollectionKind::BinaryHeap, ElementLayout::Row { .. }) => {
+            element_row(layout)
+        }
+        // A list's element lies in its node, which is an object of its own.
+        (CollectionKind::LinkedList, ElementLayout::Payloads { first, .. }) => Some(bytes(first)),
         (
             CollectionKind::HashMap | CollectionKind::HashSet,
             ElementLayout::Entries {
@@ -86,17 +94,24 @@ pub(in crate::body::addressed_references) fn collection_row(kind: CollectionKind
 }
 
 /// What the getter `operation` of a collection of `kind` gives references to, where it lends
-/// them shared. None for anything else.
+/// them. None for anything else.
 fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<Given> {
     let given = match operation {
         CollectionOperation::Get
+        | CollectionOperation::GetMut
         | CollectionOperation::Values
+        | CollectionOperation::ValuesMut
         | CollectionOperation::First
         | CollectionOperation::Last
         | CollectionOperation::Front
-        | CollectionOperation::Back => Given::Values,
+        | CollectionOperation::FrontMut
+        | CollectionOperation::Back
+        | CollectionOperation::BackMut
+        | CollectionOperation::Peek
+        | CollectionOperation::PeekMut => Given::Values,
         CollectionOperation::Keys => Given::Keys,
         CollectionOperation::Iter
+        | CollectionOperation::IterMut
         | CollectionOperation::FirstKeyValue
         | CollectionOperation::LastKeyValue => Given::Entries,
         _ => return None,
@@ -115,17 +130,24 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<G
 fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option<&'static str> {
     let map = matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap);
     Some(match (kind, operation) {
-        (CollectionKind::BinaryHeap | CollectionKind::LinkedList, _) => return None,
-        (_, CollectionOperation::Get) => "getPlaced",
-        (_, CollectionOperation::Iter) => "iterPlaced",
+        (CollectionKind::BinaryHeap, CollectionOperation::Peek) => "peekPlaced",
+        (CollectionKind::BinaryHeap, CollectionOperation::PeekMut) => "peekMutPlaced",
+        (_, CollectionOperation::Get | CollectionOperation::GetMut) => "getPlaced",
+        (_, CollectionOperation::Iter | CollectionOperation::IterMut) => "iterPlaced",
         (_, CollectionOperation::Keys) if map => "keysPlaced",
-        (_, CollectionOperation::Values) if map => "valuesPlaced",
+        (_, CollectionOperation::Values | CollectionOperation::ValuesMut) if map => "valuesPlaced",
         (CollectionKind::BTreeMap, CollectionOperation::FirstKeyValue) => "firstKeyValuePlaced",
         (CollectionKind::BTreeMap, CollectionOperation::LastKeyValue) => "lastKeyValuePlaced",
         (CollectionKind::BTreeSet, CollectionOperation::First) => "firstPlaced",
         (CollectionKind::BTreeSet, CollectionOperation::Last) => "lastPlaced",
-        (CollectionKind::VecDeque, CollectionOperation::Front) => "frontPlaced",
-        (CollectionKind::VecDeque, CollectionOperation::Back) => "backPlaced",
+        (
+            CollectionKind::VecDeque | CollectionKind::LinkedList,
+            CollectionOperation::Front | CollectionOperation::FrontMut,
+        ) => "frontPlaced",
+        (
+            CollectionKind::VecDeque | CollectionKind::LinkedList,
+            CollectionOperation::Back | CollectionOperation::BackMut,
+        ) => "backPlaced",
         _ => return None,
     })
 }
@@ -178,7 +200,11 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let collection = self.value(receiver, out)?;
         let mut handed = Vec::new();
-        if operation == CollectionOperation::Get {
+        let gets = matches!(
+            operation,
+            CollectionOperation::Get | CollectionOperation::GetMut
+        );
+        if gets {
             handed.push(self.value(arguments.get(1)?, out)?);
             let witnesses = match kind {
                 CollectionKind::HashMap | CollectionKind::HashSet => vec![
@@ -212,9 +238,14 @@ impl<'ir> Lowering<'ir, '_> {
                     .member(if kept { "keptPart" } else { "valuePart" })
             };
             handed.push(part(key_held));
-            handed.push(part(value_held));
+            // A `&mut` of a value held by value is the place, whether or not the crate reads it.
+            handed.push(part(
+                value_held
+                    || operation == CollectionOperation::IterMut
+                        && !value.is_some_and(mutable_reference_is_object),
+            ));
         }
-        let borrowed = operation == CollectionOperation::Get && kind != CollectionKind::VecDeque;
+        let borrowed = gets && kind != CollectionKind::VecDeque;
         let member = if borrowed {
             "getPlacedBorrowed"
         } else {

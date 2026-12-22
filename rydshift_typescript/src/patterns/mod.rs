@@ -1,5 +1,6 @@
 //! Pattern tests, bindings and match expressions.
 
+mod bound;
 mod condition;
 mod derefs;
 mod held;
@@ -19,6 +20,7 @@ use super::place::PatternPlace;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn bind_pattern_value(&self, pattern: &Pattern, scrutinee: &Expression) {
+        self.place_bound(scrutinee, std::iter::once(pattern));
         self.declare_pattern_bindings(pattern);
         let name = self.temp("patternValue");
         // An addressed reference is matched as the `Ref` where it is one.
@@ -43,6 +45,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.bind_pattern_value(pattern, initializer);
             return;
         }
+        self.place_bound(initializer, std::iter::once(pattern));
         self.declare_pattern_bindings(pattern);
         let place = PatternPlace::of_scrutinee(self, initializer);
         let condition = self.pattern_place_condition(pattern, &place);

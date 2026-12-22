@@ -1,4 +1,5 @@
 // The `LinkedList` namespace: exactly the functions and records generated code reaches through it.
+export { backPlaced, frontPlaced, iterPlaced, laidOutElements } from "../placed.ts";
 export {
 	append,
 	back,

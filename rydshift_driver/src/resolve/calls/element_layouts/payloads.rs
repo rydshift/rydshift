@@ -10,7 +10,7 @@ use rydshift_ir::body::ElementLayout;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::item::StdItem;
-use rydshift_ir::std_item::library::LibraryFunction;
+use rydshift_ir::std_item::library::{LibraryFunction, locks};
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 
 use crate::resolve::body::BodyResolver;
@@ -23,34 +23,50 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         item: StdItem,
         receiver: Ty<'tcx>,
     ) -> Option<ElementLayout> {
-        match item {
+        if matches!(
+            item,
             StdItem::OptionResult(
                 OptionResultFunction::OptionAsRef
-                | OptionResultFunction::OptionAsMut
-                | OptionResultFunction::ResultAsMut,
-            ) => self.payload_layout(receiver),
+                    | OptionResultFunction::OptionAsMut
+                    | OptionResultFunction::ResultAsMut,
+            )
+        ) {
+            return self.payload_layout(receiver);
+        }
+        if matches!(
+            item,
             StdItem::Cell(CellFunction::RefCellBorrow | CellFunction::RefCellBorrowMut)
-            | StdItem::Library(
-                LibraryFunction::RefCellTryBorrow | LibraryFunction::RefCellTryBorrowMut,
-            ) => self.cell_layout(receiver),
-            StdItem::Collection(
-                CollectionFunction::OrInsert(kind)
-                | CollectionFunction::OrInsertWith(kind)
-                | CollectionFunction::OrInsertWithKey(kind)
-                | CollectionFunction::OrDefault(kind)
-                | CollectionFunction::AndModify(kind)
-                | CollectionFunction::OccupiedGet(kind)
-                | CollectionFunction::OccupiedGetMut(kind),
-            ) => match kind {
-                CollectionKind::HashMap => self.entry_layout(receiver, kind),
-                CollectionKind::BTreeMap => self.node_layout(self.entered_tree(receiver)?),
-                CollectionKind::HashSet
-                | CollectionKind::BTreeSet
-                | CollectionKind::VecDeque
-                | CollectionKind::BinaryHeap
-                | CollectionKind::LinkedList => None,
-            },
-            _ => None,
+                | StdItem::Library(
+                    LibraryFunction::RefCellTryBorrow | LibraryFunction::RefCellTryBorrowMut,
+                )
+        ) {
+            return self.cell_layout(receiver, "value");
+        }
+        if let StdItem::Library(function) = item
+            && locks(function)
+        {
+            return self.cell_layout(receiver, "data");
+        }
+        let StdItem::Collection(
+            CollectionFunction::OrInsert(kind)
+            | CollectionFunction::OrInsertWith(kind)
+            | CollectionFunction::OrInsertWithKey(kind)
+            | CollectionFunction::OrDefault(kind)
+            | CollectionFunction::AndModify(kind)
+            | CollectionFunction::OccupiedGet(kind)
+            | CollectionFunction::OccupiedGetMut(kind),
+        ) = item
+        else {
+            return None;
+        };
+        match kind {
+            CollectionKind::HashMap => self.entry_layout(receiver, kind),
+            CollectionKind::BTreeMap => self.node_layout(self.entered_tree(receiver)?),
+            CollectionKind::HashSet
+            | CollectionKind::BTreeSet
+            | CollectionKind::VecDeque
+            | CollectionKind::BinaryHeap
+            | CollectionKind::LinkedList => None,
         }
     }
 
@@ -63,12 +79,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let laid = self.laid_out(holder)?;
         let cx = LayoutCx::new(tcx, self.typing_env);
         let payload = |name: Symbol| {
-            let variant = adt
-                .variants()
-                .iter_enumerated()
-                .find_map(|(index, variant): (VariantIdx, _)| {
-                    (variant.name == name).then_some(index)
-                })?;
+            let variant = adt.variants().iter_enumerated().find_map(
+                |(index, variant): (VariantIdx, _)| (variant.name == name).then_some(index),
+            )?;
             Some(laid.for_variant(&cx, variant).fields.offset(0).bytes())
         };
         let (first, second) = if tcx.is_diagnostic_item(sym::Option, adt.did()) {
@@ -86,9 +99,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         })
     }
 
-    /// Where the value of `cell`, a `RefCell`, lies in it. One of a value whose size only its
+    /// Where the value of `cell`, a `RefCell` or a lock whose field `held` it is, lies in it. One of a value whose size only its
     /// pointer knows has no one place for it.
-    fn cell_layout(&self, cell: Ty<'tcx>) -> Option<ElementLayout> {
+    pub(super) fn cell_layout(&self, cell: Ty<'tcx>, held: &str) -> Option<ElementLayout> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(adt, _) = cell.kind() else {
             return None;
@@ -100,7 +113,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .non_enum_variant()
             .fields
             .iter()
-            .position(|field| field.name == sym::value)?;
+            .position(|field| field.name.as_str() == held)?;
         let laid = self.laid_out(cell)?;
         let value = laid.fields.offset(field).bytes();
         Some(ElementLayout::Payloads {

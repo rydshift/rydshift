@@ -18,7 +18,10 @@ use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
 /// Whether `base` is `&*slice` of a mutable slice, which is the `MutSlice` of where it lies.
 fn reborrows_mutable_slice(base: &Expression) -> bool {
-    let ExpressionKind::Borrow { mutable: false, place } = &without_copy(base.unscoped()).kind
+    let ExpressionKind::Borrow {
+        mutable: false,
+        place,
+    } = &without_copy(base.unscoped()).kind
     else {
         return false;
     };
@@ -32,13 +35,12 @@ fn reborrows_mutable_slice(base: &Expression) -> bool {
 /// The vector `base` borrows, where it is a borrow of one: a range of it is a window of the
 /// vector's own elements, which no reference to it need place.
 fn borrowed_vector(base: &Expression) -> &Expression {
-    match &without_copy(base.unscoped()).kind {
-        ExpressionKind::Borrow { place, .. }
-            if matches!(place.ty, Type::Std(StdType::Vec, _)) =>
-        {
-            place
-        }
-        _ => base,
+    if let ExpressionKind::Borrow { place, .. } = &without_copy(base.unscoped()).kind
+        && matches!(place.ty, Type::Std(StdType::Vec, _))
+    {
+        place
+    } else {
+        base
     }
 }
 
@@ -107,11 +109,10 @@ impl<'ir> Lowering<'ir, '_> {
         else {
             return None;
         };
-        match &without_copy(place).kind {
-            ExpressionKind::Deref(referent) => {
-                self.addressed_elements(without_copy(referent), pointee, out)
-            }
-            _ => self.addressed_range(place, pointee, out),
+        if let ExpressionKind::Deref(referent) = &without_copy(place).kind {
+            self.addressed_elements(without_copy(referent), pointee, out)
+        } else {
+            self.addressed_range(place, pointee, out)
         }
     }
 
@@ -155,11 +156,13 @@ impl<'ir> Lowering<'ir, '_> {
             _ => base.as_ref(),
         };
         // A range of a vector's slice is a range of the vector's elements.
-        let reference = match &without_copy(reference).kind {
-            ExpressionKind::Call { call, arguments } if Self::vector_slice(call, arguments) => {
-                borrowed_vector(arguments.first()?)
-            }
-            _ => reference,
+        let reference = if let ExpressionKind::Call { call, arguments } =
+            &without_copy(reference).kind
+            && Self::vector_slice(call, arguments)
+        {
+            borrowed_vector(arguments.first()?)
+        } else {
+            reference
         };
         let viewed = matches!(pointee, Type::Slice(_))
             && !matches!(index.ty.peel_references(), Type::Int(_))

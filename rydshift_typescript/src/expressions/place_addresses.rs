@@ -221,10 +221,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         within: Option<Within>,
     ) -> Option<JsExpression<'a>> {
         let (root, part) = place_root(place)?;
-        let lying = match self.root_address(&root) {
-            Some(lying) => lying,
-            None => self.object_referent(&root, within)?,
-        };
+        let lying = self.named_root(&root, within)?;
         if !part {
             return Some(lying);
         }
@@ -233,6 +230,30 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "at"),
             [lying, offset],
         ))
+    }
+
+    /// Where `root` lies, of the size `within` gives where it is an object.
+    pub(crate) fn named_root(
+        &self,
+        root: &PlaceRoot<'_>,
+        within: Option<Within>,
+    ) -> Option<JsExpression<'a>> {
+        self.root_address(root)
+            .or_else(|| self.object_referent(root, within))
+    }
+
+    /// `name` holds where what `local` refers to lies.
+    pub(crate) fn know_place(&self, local: LocalId, name: String) {
+        self.place_addresses.borrow_mut().known.insert(local, name);
+    }
+
+    /// Where what `local` refers to lies, where a statement declared that.
+    pub(crate) fn known_place(&self, local: LocalId) -> Option<JsExpression<'a>> {
+        self.place_addresses
+            .borrow()
+            .known
+            .get(&local)
+            .map(|name| self.js.ident(name))
     }
 
     /// Where what the reference `reference` refers to lies: `None` where it cannot be named.
@@ -353,10 +374,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             },
             PlaceRoot::Referred(inner) => match pointer_local(inner) {
                 Some(local) => self.pointer_place(local),
-                None if let Some(local) = guard_local(inner) => Some(self.js.call(
-                    self.runtime_member(RuntimeValue::Ptr, "guardPlace"),
-                    [self.js.ident(&self.local_name(local)?)],
-                )),
+                // One of a value not addressed yet was borrowed with no place.
+                None if let Some(local) = guard_local(inner)
+                    && let Type::Reference { pointee, .. } = &inner.ty
+                    && self.addressed.own().holds(pointee) =>
+                {
+                    Some(self.js.call(
+                        self.runtime_member(RuntimeValue::Ptr, "guardPlace"),
+                        [self.js.ident(&self.local_name(local)?)],
+                    ))
+                }
                 None => Some(
                     self.js
                         .ident(addresses.known.get(&referring_local(inner)?)?),

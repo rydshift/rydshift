@@ -23,6 +23,7 @@ impl TsCodegen<'_, '_> {
         if self.reject_untracked_move(scrutinee) {
             return;
         }
+        self.place_bound(scrutinee, arms.iter().map(|arm| &arm.pattern));
         let scrutinee_place = PatternPlace::of_scrutinee(self, scrutinee);
         let matched = self.temp("matched");
         self.push(self.js.let_decl(

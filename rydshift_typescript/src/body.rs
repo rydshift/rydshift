@@ -305,6 +305,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 initializer,
                 otherwise: Some(otherwise),
             } => {
+                if let Some(initializer) = initializer {
+                    self.place_bound(initializer, std::iter::once(pattern));
+                }
                 self.declare_pattern_bindings(pattern);
                 let condition = initializer.as_ref().map_or_else(
                     || self.compile_pattern(pattern, self.js.undefined()),

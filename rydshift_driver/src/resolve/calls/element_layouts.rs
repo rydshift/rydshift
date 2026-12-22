@@ -87,7 +87,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // The getters of slices and vectors give elements of a row.
         let layout = if let StdItem::CollectionMethod(call) = item {
             match call.kind {
-                CollectionKind::VecDeque => self.row_layout(receiver),
+                CollectionKind::VecDeque | CollectionKind::BinaryHeap => self.row_layout(receiver),
+                CollectionKind::LinkedList => self.link_layout(receiver),
                 CollectionKind::HashMap | CollectionKind::HashSet => {
                     self.entry_layout(receiver, call.kind)
                 }
@@ -95,7 +96,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 CollectionKind::BTreeSet => self
                     .field_named(receiver, "map")
                     .and_then(|map| self.node_layout(map)),
-                CollectionKind::BinaryHeap | CollectionKind::LinkedList => None,
             }
         } else {
             self.row_layout(receiver)
@@ -288,6 +288,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The type of the field `name` of the struct `ty`.
+    /// Where an element of the linked list `list` lies in its node, reached through its head's
+    /// `Option<NonNull<Node<T>>>`.
+    fn link_layout(&self, list: Ty<'tcx>) -> Option<ElementLayout> {
+        let node = first_argument(first_argument(self.field_named(list, "head")?)?)?;
+        self.cell_layout(node, "element")
+    }
+
     fn field_named(&self, ty: Ty<'tcx>, name: &str) -> Option<Ty<'tcx>> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(adt, arguments) = ty.kind() else {
@@ -341,6 +348,8 @@ fn gives_element_references(item: StdItem) -> bool {
             call.operation,
             CollectionOperation::Get
                 | CollectionOperation::GetMut
+                | CollectionOperation::Peek
+                | CollectionOperation::PeekMut
                 | CollectionOperation::Keys
                 | CollectionOperation::Values
                 | CollectionOperation::ValuesMut

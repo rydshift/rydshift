@@ -48,6 +48,9 @@ impl<'ir> Lowering<'ir, '_> {
             Called::Made(..) | Called::Method(_) => called,
         };
         let mut values = self.operands(arguments.iter(), out)?;
+        if let (Some(value), Some(receiver)) = (values.first_mut(), arguments.first()) {
+            *value = self.laid_out_lock(value.clone(), &receiver.ty, span);
+        }
         let owned = self.owned_closures(&mut values, arguments, None, closures, span, out)?;
         let made = self.runtime_call_values(called, panics, values, span)?;
         if owned.is_empty() {

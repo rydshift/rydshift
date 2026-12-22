@@ -9,6 +9,7 @@
 //! made of no place the back end names is a `MutRef` of no address, followed through the locals
 //! that hold it to where its place is read (`places::KeptReferences`).
 
+mod bound;
 mod elements;
 pub(crate) mod given;
 mod held;
@@ -108,6 +109,13 @@ impl<'ir> Lowering<'ir, '_> {
         expression: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Some((_, standing)) = self
+            .standing
+            .iter()
+            .find(|(lowered, _)| std::ptr::eq(*lowered, expression))
+        {
+            return Some(standing.clone());
+        }
         if let Some(position) = self
             .kept_operands
             .iter()
@@ -208,6 +216,11 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 return placed;
             }
+            if lying.is_none()
+                && let Some(placed) = self.placed_guarded_part(place, within, out)
+            {
+                return placed;
+            }
             let value = self.value(place, out)?;
             return Some(match lying {
                 Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![
@@ -233,6 +246,18 @@ impl<'ir> Lowering<'ir, '_> {
             return placed;
         }
         let value = self.value(expression, out)?;
+        // What a pattern bound lies where the driver measured it, where that is named.
+        if let ExpressionKind::Local(local) = &inner.kind
+            && let Some(lying) = self.known_place(*local)
+        {
+            return Some(Runtime::RawPointers.value().member("fixed").call_with(vec![
+                Argument::unlabelled(value),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: lying,
+                },
+            ]));
+        }
         if let Some(lying) = self.literal_address(inner) {
             return Some(Runtime::RawPointers.value().member("fixed").call_with(vec![
                 Argument::unlabelled(value),

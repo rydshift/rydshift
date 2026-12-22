@@ -166,6 +166,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let arm = &thir[*arm];
                 // The pattern is resolved first: the guard and the body see its bindings.
                 let pattern = self.pattern(&arm.pattern);
+                self.record_bound_parts(&arm.pattern, scrutinee);
                 let guard = arm.guard.map(|guard| self.expr(guard));
                 let body = self.expr(arm.body);
                 MatchArm {

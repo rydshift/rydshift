@@ -191,19 +191,20 @@ it keeps them, and so does a trait's method where the trait declares it of a typ
 another trait's method, and a function of a published translation another crate reaches, takes and
 gives the value, which a local holding it keeps. As a value, a function is adapted to callers that
 hand either (`Ptr.adapted`), and a closure takes either (`Ptr.kept`). What a getter of a slice, a
-vector, a map, a set or a deque gives is the `Ref` of where the element lies, by the layout of the
-elements the driver gives at the call (`rydshift_ir::body::ElementLayout`, `calls/placed_getters.rs`),
-and so is `&v[i]` of a vector or a slice. What an option's `as_ref`, a `RefCell`'s guard or a map's
-entry lends lies in what holds it, at the offset the driver gives at the call the same way
-(`calls/placed_lends.rs`): a borrow lays out its cell, whose guards and their maps say where they
-lend from (`cell/cell-places.ts`), and an entry's method its entry. A reference that keeps no place,
-as a pattern's `ref` binding, is followed through the locals it reaches and refused where the
+vector, a map, a set, a deque, a heap or a linked list gives is the `Ref` of where the element lies,
+by the layout of the elements the driver gives at the call (`rydshift_ir::body::ElementLayout`,
+`calls/placed_getters.rs`), and so is `&v[i]` of a vector or a slice. What an option's `as_ref`, the
+guard of a `RefCell`, a `Mutex` or an `RwLock` or a map's entry lends lies in what holds it, at the
+offset the driver gives at the call the same way (`calls/placed_lends.rs`): a borrow lays out its
+cell, whose guards and their maps say where they lend from (`cell/cell-places.ts`), and an entry's
+method its entry. What a pattern binds by reference lies at its offset in what is matched, or at its
+index in the slice (`rydshift_ir::body::BoundPart`, `patterns/bound.rs`). A reference that keeps no
+place, as one a pattern binds of a slice only a call gives, is followed through the locals it reaches and refused where the
 address of its place is read (`rydshift_ir::places::KeptReferences`); one that cannot be followed,
 as what generic code gives nested in what it gives, is refused where it is made.
-The address of a pointer to a shared slice, which may be a copy, or to a string has no form and is
-refused at its span. A mutable slice and a box of one
-keep their elements in one array, whose first lies at the array's `elementsAddress`, so a pointer to
-one is the address of its first element, by the layout of the elements its proof hands, beside its
+A slice and a box of one keep their elements in one array, whose first lies at the array's
+`elementsAddress`, a part of one cut out as an array laid where its elements lie in the whole
+(`lang/address.ts`), so a pointer to one is the address of its first element, by the layout of the elements its proof hands, beside its
 length; the `Debug` of `chunks_mut` and its kin writes it. A box is written by `{:p}` as the object
 it holds, and refused where it holds a value held by value; an `Rc` as where its value lies. A
 pointer to a trait object is written with its vtable's address, as Rust's `DynMetadata` is; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set

@@ -19,10 +19,12 @@ impl<'ir> Lowering<'ir, '_> {
     fn matched<'pattern>(
         &mut self,
         scrutinee: &'ir Expression,
-        mut patterns: impl Iterator<Item = &'pattern Pattern>,
+        patterns: impl Iterator<Item = &'pattern Pattern>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let patterns: Vec<&Pattern> = patterns.collect();
+        self.place_bound(scrutinee, &patterns, out);
         let body = self.body;
         let writes = |local: LocalId| {
             body.local(local)
@@ -46,7 +48,10 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         }
-        if patterns.any(|pattern| binds_in_place(pattern, &writes)) {
+        if patterns
+            .iter()
+            .any(|pattern| binds_in_place(pattern, &writes))
+        {
             return self.place(scrutinee, out);
         }
         let value = self.held_operand(scrutinee, out)?;

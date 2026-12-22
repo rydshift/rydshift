@@ -1,3 +1,5 @@
+import Synchronization
+
 /// `sync::RwLock<T>`: shared reads or one write, each held by its guard until it drops, which
 /// another thread waits for, and Rust's poison flag, which only a write guard sets.
 final class RwLockState {
@@ -8,6 +10,8 @@ final class RwLockState {
 }
 
 public final class RwLock<Subject> {
+    /// Where the value lies in the lock, where the program reads that: one past its offset.
+    let laid = Atomic<Swift.UInt>(0)
     /// What it holds itself; none in one of an island's, until its value comes home.
     private var held: Subject?
     private let place: MutRef<Subject>?
@@ -238,6 +242,9 @@ public struct RwLockReadGuard<Element> {
     /// What it reads, which `Deref` reads.
     public var value: Element { owner.value }
 
+    /// What it reads, as a reference that keeps where it lies.
+    public var placed: MutRef<Element> { RawPointers.fixed(owner.value, at: owner.valuePlace) }
+
     /// The drop: one reader fewer.
     public func drop() {
         owner.endRead(reader)
@@ -272,8 +279,11 @@ public struct RwLockWriteGuard<Element> {
     /// The place it writes: `DerefMut`'s `&mut`.
     public var place: MutRef<Element> {
         let owner = owner
-        return MutRef(get: { owner.value }, set: { element in owner.value = element })
+        return MutRef(get: { owner.value }, set: { element in owner.value = element }).placed(at: owner.valuePlace)
     }
+
+    /// What it guards, as a reference that keeps where it lies.
+    public var placed: MutRef<Element> { place }
 
     /// The drop: the lock poisoned where a panic began to unwind since it was given, and then no
     /// longer written.

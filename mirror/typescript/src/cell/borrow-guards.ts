@@ -128,8 +128,25 @@ export function rootBorrowRefMut<T>(owner: RefCell<T>): BorrowRefMut<T> {
   });
 }
 
+/** A guard of a lock, which lends the lock's value. */
+interface LockGuard<T> {
+  readonly owner: object;
+  readonly v: T;
+}
+
+/** The guard of a heap's greatest, which keeps where that lies itself. */
+interface HeapGuard<T> {
+  readonly heap: object;
+  readonly v: T;
+}
+
+/** A guard that lends a value where what holds it was laid out: a cell's, a lock's or a heap's. */
+export type Lender<T> = BorrowRef<T> | BorrowRefMut<T> | LockGuard<T> | HeapGuard<T>;
+
 /** Where what `guard` lends lies, where the program reads that. */
-export function lendsAt<T>(guard: BorrowRef<T> | BorrowRefMut<T>): PlaceAddress | undefined {
+export function lendsAt<T>(guard: Lender<T>): PlaceAddress | undefined {
+  if ("heap" in guard) return valuePlace(guard);
+  if ("owner" in guard) return valuePlace(guard.owner);
   const { lying, owner } = guard.borrow;
   return lying === undefined ? valuePlace(owner) : lying();
 }
@@ -141,7 +158,7 @@ function lentPlace<T>(source: BorrowRefMut<T>): Ref<T> {
 }
 
 /** What `guard` lends, an object, which lies where the guard's place does. */
-export function guardedObject<T>(guard: BorrowRef<T> | BorrowRefMut<T>): T {
+export function guardedObject<T>(guard: Lender<T>): T {
   const value = guard.v;
   const lying = lendsAt(guard);
   if (lying !== undefined && typeof value === "object" && value !== null) placePart(value, lying);

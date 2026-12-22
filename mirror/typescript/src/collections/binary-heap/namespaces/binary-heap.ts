@@ -1,4 +1,5 @@
 // The `BinaryHeap` namespace: exactly the functions and records generated code reaches through it.
+export { iterPlaced, laidOutElements, peekMutPlaced, peekPlaced } from "../placed.ts";
 export {
 	push,
 	pop,

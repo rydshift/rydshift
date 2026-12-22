@@ -250,3 +250,16 @@ impl LibraryFunction {
         matches!(self, Self::CmpMaxByKey | Self::CmpMinByKey)
     }
 }
+
+/// Whether `function` gives a guard of the `Mutex` or the `RwLock` it is called on.
+pub fn locks(function: LibraryFunction) -> bool {
+    matches!(
+        function,
+        LibraryFunction::MutexLock
+            | LibraryFunction::MutexTryLock
+            | LibraryFunction::RwLockRead
+            | LibraryFunction::RwLockWrite
+            | LibraryFunction::RwLockTryRead
+            | LibraryFunction::RwLockTryWrite
+    )
+}

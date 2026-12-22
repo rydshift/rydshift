@@ -2,6 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use super::bound::{BoundRoot, bound_parts, bound_root, matches_of};
 use crate::body::{Block, Body, Statement};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind};
@@ -250,74 +251,98 @@ impl AddressedPlaces {
         let mut temporaries: Vec<(BorrowSite, u64)> = Vec::new();
         let mut initialized: Vec<(LocalId, Option<LocalId>, Option<LocalId>)> = Vec::new();
         let mut lent = BTreeSet::new();
-        visit_expression(&body.value, &mut |expression| match &expression.kind {
-            ExpressionKind::Closure { lent: parts, .. } => {
-                lent.extend(parts.iter().map(|part| part.local));
-            }
-            ExpressionKind::Borrow { mutable, place }
-                if if *mutable {
-                    addressed_mutably(&place.ty)
-                } else {
-                    addressed(&place.ty)
-                } =>
-            {
-                let size = body
-                    .borrow_within(expression.span)
-                    .map_or(0, |within| within.size);
-                if temporary(place) {
-                    hold_temporary(&mut temporaries, BorrowSite::of(expression), size);
-                } else if let Some(local) = borrowed_variable(expression) {
-                    let held = storage.entry(local).or_insert(0);
-                    *held = (*held).max(size);
-                } else if let Some(local) = borrowed_through(expression) {
-                    referring.insert(local);
-                }
-            }
-            ExpressionKind::Coerce { kind, operand } => {
-                let size = match kind {
-                    CoercionKind::ReferencePointer { within, .. } => {
-                        within.map_or(0, |within| within.size)
+        visit_expression(&body.value, &mut |expression| {
+            for (matched, patterns) in matches_of(expression) {
+                for (part, pointee, mutable) in bound_parts(body, patterns.into_iter()) {
+                    let is_addressed = if mutable {
+                        addressed_mutably(pointee)
+                    } else {
+                        addressed(pointee)
+                    };
+                    if !is_addressed {
+                        continue;
                     }
-                    CoercionKind::TraitObject { .. } => 0,
-                    // A borrow of an array as a slice whose address the crate reads, as the
-                    // `Debug` of its mutable runs does, lies where the array does.
-                    CoercionKind::Unsize
-                        if let Type::Reference { pointee, .. } = &operand.ty
-                            && let Type::Array { element, .. } = &**pointee
-                            && addressed(&Type::Slice(element.clone())) =>
-                    {
-                        0
-                    }
-                    _ => return,
-                };
-                let operand = reborrowed(operand);
-                if let Some(borrow) = borrowed_temporary(operand) {
-                    hold_temporary(&mut temporaries, BorrowSite::of(borrow), size);
-                } else if let Some(local) = borrowed_variable(operand) {
-                    let held = storage.entry(local).or_insert(0);
-                    *held = (*held).max(size);
-                } else if let Some(local) = borrowed_through(operand) {
-                    referring.insert(local);
-                }
-            }
-            ExpressionKind::Block(block) => {
-                for statement in &block.statements {
-                    if let Statement::Let {
-                        pattern: Pattern::Binding { local, .. },
-                        initializer: Some(initializer),
-                        otherwise: None,
-                    } = statement
-                    {
-                        let initializer = scoped_value(initializer);
-                        initialized.push((
-                            *local,
-                            borrowed_variable(initializer),
-                            referring_local(initializer),
-                        ));
+                    match bound_root(matched, &part) {
+                        Some(BoundRoot::Variable(local)) => {
+                            let held = storage.entry(local).or_insert(0);
+                            *held = (*held).max(part.within.size);
+                        }
+                        Some(BoundRoot::Referring(local)) => {
+                            referring.insert(local);
+                        }
+                        None => {}
                     }
                 }
             }
-            _ => {}
+            match &expression.kind {
+                ExpressionKind::Closure { lent: parts, .. } => {
+                    lent.extend(parts.iter().map(|part| part.local));
+                }
+                ExpressionKind::Borrow { mutable, place }
+                    if if *mutable {
+                        addressed_mutably(&place.ty)
+                    } else {
+                        addressed(&place.ty)
+                    } =>
+                {
+                    let size = body
+                        .borrow_within(expression.span)
+                        .map_or(0, |within| within.size);
+                    if temporary(place) {
+                        hold_temporary(&mut temporaries, BorrowSite::of(expression), size);
+                    } else if let Some(local) = borrowed_variable(expression) {
+                        let held = storage.entry(local).or_insert(0);
+                        *held = (*held).max(size);
+                    } else if let Some(local) = borrowed_through(expression) {
+                        referring.insert(local);
+                    }
+                }
+                ExpressionKind::Coerce { kind, operand } => {
+                    let size = match kind {
+                        CoercionKind::ReferencePointer { within, .. } => {
+                            within.map_or(0, |within| within.size)
+                        }
+                        CoercionKind::TraitObject { .. } => 0,
+                        // A borrow of an array as a slice whose address the crate reads, as the
+                        // `Debug` of its mutable runs does, lies where the array does.
+                        CoercionKind::Unsize
+                            if let Type::Reference { pointee, .. } = &operand.ty
+                                && let Type::Array { element, .. } = &**pointee
+                                && addressed(&Type::Slice(element.clone())) =>
+                        {
+                            0
+                        }
+                        _ => return,
+                    };
+                    let operand = reborrowed(operand);
+                    if let Some(borrow) = borrowed_temporary(operand) {
+                        hold_temporary(&mut temporaries, BorrowSite::of(borrow), size);
+                    } else if let Some(local) = borrowed_variable(operand) {
+                        let held = storage.entry(local).or_insert(0);
+                        *held = (*held).max(size);
+                    } else if let Some(local) = borrowed_through(operand) {
+                        referring.insert(local);
+                    }
+                }
+                ExpressionKind::Block(block) => {
+                    for statement in &block.statements {
+                        if let Statement::Let {
+                            pattern: Pattern::Binding { local, .. },
+                            initializer: Some(initializer),
+                            otherwise: None,
+                        } = statement
+                        {
+                            let initializer = scoped_value(initializer);
+                            initialized.push((
+                                *local,
+                                borrowed_variable(initializer),
+                                referring_local(initializer),
+                            ));
+                        }
+                    }
+                }
+                _ => {}
+            }
         });
         // A reference local made of a borrow of a variable needs that variable's storage, and one
         // made of another reference local needs that one's place, as far as they chain.

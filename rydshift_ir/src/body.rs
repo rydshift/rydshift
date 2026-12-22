@@ -128,6 +128,9 @@ pub struct Body {
     /// item is handed.
     #[serde(default)]
     pub handed_borrows: Vec<HandedBorrow>,
+    /// Where each part a pattern binds by reference lies in what the pattern matches.
+    #[serde(default)]
+    pub bound_parts: Vec<BoundPart>,
     /// What each call hands the program's members the code it calls reaches (`Framing`).
     #[serde(default)]
     pub framings: Vec<Framing>,
@@ -170,7 +173,8 @@ pub enum ElementLayout {
         values: u64,
     },
     /// In what holds one of them, of `size` bytes: an option's payload `first` bytes in, a
-    /// result's `Ok` payload `first` and its `Err` payload `second`, and a cell's value `first`.
+    /// result's `Ok` payload `first` and its `Err` payload `second`, and a cell's or a lock's value
+    /// `first`, as a linked list's element does in its node.
     /// Where there is one, `second` is `first`.
     Payloads { size: u64, first: u64, second: u64 },
 }
@@ -203,6 +207,27 @@ pub struct PlacedBorrow {
     pub within: crate::coercion::PlaceWithin,
 }
 
+/// The part of what a pattern matches that it binds to `local` by reference, which lies `within`
+/// what is matched is a part of, or, `referred`, what it refers to: that itself, or the `element`
+/// of the slice it is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct BoundPart {
+    pub local: LocalId,
+    pub referred: bool,
+    pub element: Option<BoundElement>,
+    pub within: crate::coercion::PlaceWithin,
+}
+
+/// An element of a slice a pattern matches, of `size` bytes at `align`: the one at `index`, or
+/// `index` past the last back from the end.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct BoundElement {
+    pub index: u64,
+    pub from_end: bool,
+    pub size: u64,
+    pub align: u64,
+}
+
 /// A borrow at `span` of a part of a place whose type is generic, which lies `within` it as the
 /// layouts its item is handed say.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
@@ -219,6 +244,14 @@ impl Body {
             .iter()
             .find(|promoted| promoted.span == span)
             .map(|promoted| promoted.size)
+    }
+
+    /// Where the part a pattern binds to `local` by reference lies, where every alternative that
+    /// binds it binds the same part.
+    pub fn bound_part(&self, local: LocalId) -> Option<BoundPart> {
+        let mut found = self.bound_parts.iter().filter(|part| part.local == local);
+        let first = found.next()?;
+        found.all(|other| other == first).then_some(*first)
     }
 
     /// How the elements lie that the call of a standard getter at `span` gives references to.
@@ -300,6 +333,7 @@ impl Body {
             erased: Vec::new(),
             placed_borrows: Vec::new(),
             handed_borrows: Vec::new(),
+            bound_parts: Vec::new(),
             framings: Vec::new(),
             promoted_borrows: Vec::new(),
             element_layouts: Vec::new(),

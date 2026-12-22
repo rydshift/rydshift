@@ -5,10 +5,10 @@
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{Keeping, dereferenced_guard};
+use rydshift_ir::places::{Keeping, PlaceRoot, dereferenced_guard, entered_map, place_root};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
-use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
+use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -16,22 +16,37 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
+use super::super::references::without_copy;
+use super::super::within::Within;
 use super::placed::bytes;
 use super::placed::collections::collection_row;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 
 /// The placed borrow of a `RefCell` `item` is, and whether it panics where the cell is borrowed.
 fn placed_borrow(item: StdItem) -> Option<(&'static str, bool)> {
-    match item {
-        StdItem::Cell(CellFunction::RefCellBorrow) => Some(("borrowPlaced", true)),
-        StdItem::Cell(CellFunction::RefCellBorrowMut) => Some(("borrowMutPlaced", true)),
-        StdItem::Library(LibraryFunction::RefCellTryBorrow) => Some(("tryBorrowPlaced", false)),
-        StdItem::Library(LibraryFunction::RefCellTryBorrowMut) => {
-            Some(("tryBorrowMutPlaced", false))
-        }
-        _ => None,
-    }
+    const BORROWS: [(StdItem, (&str, bool)); 4] = [
+        (
+            StdItem::Cell(CellFunction::RefCellBorrow),
+            ("borrowPlaced", true),
+        ),
+        (
+            StdItem::Cell(CellFunction::RefCellBorrowMut),
+            ("borrowMutPlaced", true),
+        ),
+        (
+            StdItem::Library(LibraryFunction::RefCellTryBorrow),
+            ("tryBorrowPlaced", false),
+        ),
+        (
+            StdItem::Library(LibraryFunction::RefCellTryBorrowMut),
+            ("tryBorrowMutPlaced", false),
+        ),
+    ];
+    BORROWS
+        .into_iter()
+        .find_map(|(borrow, placed)| (borrow == item).then_some(placed))
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -63,10 +78,14 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let values = self.own_caller(|lowering| lowering.operands(arguments.iter(), out));
-        Some(values.and_then(|values| values.into_iter().next()).map(|cell| {
-            let borrowed = cell.member(member).call(vec![bytes(first)]);
-            if panics { borrowed.tried() } else { borrowed }
-        }))
+        Some(
+            values
+                .and_then(|values| values.into_iter().next())
+                .map(|cell| {
+                    let borrowed = cell.member(member).call(vec![bytes(first)]);
+                    if panics { borrowed.tried() } else { borrowed }
+                }),
+        )
     }
 
     /// `as_ref` or `as_mut` of an option or a result, each payload placed in it. What holds the
@@ -127,12 +146,31 @@ impl<'ir> Lowering<'ir, '_> {
         Some(place.map(|place| place.member(member).call(offsets)))
     }
 
+    /// `lock`, which a call at `span` gives a guard of where the driver lays it out there, whose
+    /// guards lend the value where it lies where the crate reads the addresses of references to it.
+    pub(crate) fn laid_out_lock(
+        &self,
+        lock: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> SwiftExpression {
+        let Type::Std(StdType::Mutex | StdType::RwLock, held) = ty.peel_references() else {
+            return lock;
+        };
+        let Some(ElementLayout::Payloads { first, .. }) = self.body.element_layout(span) else {
+            return lock;
+        };
+        if held.first().is_some_and(|held| self.held_part(held)) {
+            lock.member("laidOut").call(vec![bytes(first)])
+        } else {
+            lock
+        }
+    }
+
     /// The runtime's `Ref::map` of `guard` to the borrow `output`, whose closure takes and gives
     /// references that keep where they lie where the crate reads the addresses of such.
     pub(crate) fn mapped_guard(&self, guard: Option<&Type>, output: &Type) -> &'static str {
-        let held = |ty: Option<&Type>| {
-            matches!(ty, Some(Type::Std(StdType::Ref, lent)) if lent.first().is_some_and(|lent| self.held_part(lent)))
-        };
+        let held = |ty: Option<&Type>| matches!(ty, Some(Type::Std(StdType::Ref, lent)) if lent.first().is_some_and(|lent| self.held_part(lent)));
         match (held(guard), held(Some(output))) {
             (true, true) => "mapPlaced",
             (true, false) => "mapFromPlaced",
@@ -154,7 +192,11 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(reference) = dereferenced_guard(call, arguments) {
             let mutable = matches!(reference.ty, Type::Reference { mutable: true, .. });
             return Some(self.value(reference, out).map(|guard| {
-                let guard = if mutable { guard.member("value") } else { guard };
+                let guard = if mutable {
+                    guard.member("value")
+                } else {
+                    guard
+                };
                 guard.member("placed")
             }));
         }
@@ -172,6 +214,52 @@ impl<'ir> Lowering<'ir, '_> {
         ))
     }
 
+    /// The borrow of `place`, a part `within` what a guard no local holds lends, as the `MutRef` of
+    /// where it lies: the guard is asked once, for the value and for where that lies. `None` for
+    /// any other place, and where what the guard lends is not addressed yet.
+    pub(super) fn placed_guarded_part(
+        &mut self,
+        place: &'ir Expression,
+        within: Option<Within>,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let (PlaceRoot::Referred(inner), true) = place_root(place)? else {
+            return None;
+        };
+        let call = without_copy(inner);
+        let ExpressionKind::Call {
+            call: derefs,
+            arguments,
+        } = &call.kind
+        else {
+            return None;
+        };
+        dereferenced_guard(derefs, arguments)?;
+        if !self.module.addressed_reference(&inner.ty) {
+            return None;
+        }
+        let offset = self.within_offset(within?)?;
+        let lent = self.placed_lent(call, out)??;
+        let lent = self.spill(lent, out);
+        self.standing.push((inner, lent.clone().member("value")));
+        let value = self.value(place, out);
+        self.standing.pop();
+        let pointers = || Runtime::RawPointers.value();
+        let lying = pointers().member("at").call(vec![
+            pointers().member("placeAddress").call(vec![lent]),
+            offset,
+        ]);
+        Some(value.map(|value| {
+            pointers().member("fixed").call_with(vec![
+                Argument::unlabelled(value),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: lying,
+                },
+            ])
+        }))
+    }
+
     /// `lent`, the runtime's entry of a map that `entry` is, which lends its value where it lies
     /// in the map where the crate reads the addresses of references to one.
     pub(crate) fn laid_out_entry(
@@ -180,10 +268,8 @@ impl<'ir> Lowering<'ir, '_> {
         entry: &Expression,
         span: SpanId,
     ) -> SwiftExpression {
-        let (kind, parts) = match entry.ty.peel_references() {
-            Type::Std(StdType::HashEntry(_), parts) => (CollectionKind::HashMap, parts),
-            Type::Std(StdType::BTreeEntry(_), parts) => (CollectionKind::BTreeMap, parts),
-            _ => return lent,
+        let Some((kind, parts)) = entered_map(&entry.ty) else {
+            return lent;
         };
         let Some(value) = parts.get(1).filter(|value| self.held_part(value)) else {
             return lent;

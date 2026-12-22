@@ -324,6 +324,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ExprKind::Let { expr: value, pat } => {
                 let scrutinee = self.expr(*value);
                 let pattern = self.pattern(pat);
+                self.record_bound_parts(pat, *value);
                 let consumed = self.pattern_consumes(pat);
                 let scrutinee = Box::new(self.matched(*value, scrutinee, [&pattern], consumed));
                 ExpressionKind::Let { scrutinee, pattern }

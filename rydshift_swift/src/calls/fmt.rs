@@ -360,15 +360,16 @@ impl<'ir> Lowering<'ir, '_> {
             if reached.ty == *shown {
                 return self.value(reached, out);
             }
-            reached = match &reached.kind {
-                ExpressionKind::Borrow { place, .. } => without_copy(place.unscoped()),
-                ExpressionKind::Coerce { operand, .. }
-                | ExpressionKind::Deref(operand)
-                | ExpressionKind::Temporary { value: operand, .. } => {
-                    without_copy(operand.unscoped())
-                }
-                _ => return self.value(field, out),
+            let (ExpressionKind::Borrow { place: within, .. }
+            | ExpressionKind::Coerce {
+                operand: within, ..
+            }
+            | ExpressionKind::Deref(within)
+            | ExpressionKind::Temporary { value: within, .. }) = &reached.kind
+            else {
+                return self.value(field, out);
             };
+            reached = without_copy(within.unscoped());
         }
     }
 

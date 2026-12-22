@@ -188,6 +188,8 @@ pub struct TsCodegen<'ir, 'a> {
     /// The locals of the body being generated that hold addressed references as the values they
     /// refer to: the parameters its callers hand them so, and `ref` bindings of patterns.
     valued_locals: RefCell<Vec<LocalId>>,
+    /// The name that stands for what an expression compiled already gives, by where that is.
+    standing: RefCell<Vec<(usize, String)>>,
     /// Whether anything in this module could not be generated.
     failed: Cell<bool>,
     js: Js<'a>,
@@ -383,6 +385,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             returns_addressed: Cell::new(false),
             fed_items: RefCell::new(None),
             valued_locals: RefCell::new(Vec::new()),
+            standing: RefCell::new(Vec::new()),
             failed: Cell::new(false),
             js: Js::new(allocator),
             runtime_values: RefCell::default(),

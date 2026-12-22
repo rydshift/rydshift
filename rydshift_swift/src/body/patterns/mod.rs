@@ -367,7 +367,11 @@ impl<'ir> Lowering<'ir, '_> {
                 if lends_itself(pointee) {
                     Some(place)
                 } else {
-                    self.place_reference(place, pointee, span)
+                    let made = self.place_reference(place, pointee, span)?;
+                    Some(match self.known_place(local) {
+                        Some(lying) => made.member("placed").call_labelled("at", lying),
+                        None => made,
+                    })
                 }
             }
         }

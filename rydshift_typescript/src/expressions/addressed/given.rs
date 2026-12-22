@@ -297,15 +297,18 @@ fn fed_item(receiver: &Type) -> Option<Type> {
     if let Some(item) = receiver.iterator_item() {
         return Some(item.clone());
     }
-    match receiver.peel_references() {
-        Type::Std(StdType::Option | StdType::Result, held) => held.first().cloned(),
-        // `Ref::map`'s closure is handed a reference to what the guard lends.
-        Type::Std(StdType::Ref, held) => held.first().map(|held| Type::Reference {
+    let receiver = receiver.peel_references();
+    if let Type::Std(StdType::Option | StdType::Result, held) = receiver {
+        return held.first().cloned();
+    }
+    // `Ref::map`'s closure is handed a reference to what the guard lends.
+    if let Type::Std(StdType::Ref, held) = receiver {
+        return held.first().map(|held| Type::Reference {
             mutable: false,
             pointee: Ty::new(held.clone()),
-        }),
-        _ => None,
+        });
     }
+    None
 }
 
 /// Whether `ty` is a shared reference to text.

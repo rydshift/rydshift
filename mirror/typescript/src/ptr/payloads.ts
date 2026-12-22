@@ -1,11 +1,12 @@
 // What an option, a result and a cell's guard lend where the program reads the addresses of
 // references to it: each part at the place it lies at in what holds it.
-import { BorrowRef, type BorrowRefMut, guardedObject, lendsAt, map as mapBorrowRef, transferBorrowRef } from "../cell/borrow-guards.ts";
-import type { PlaceAddress } from "../lang/address.ts";
+import { BorrowRef, guardedObject, type Lender, lendsAt, map as mapBorrowRef, transferBorrowRef } from "../cell/borrow-guards.ts";
+import { elementPlace, type PlaceAddress } from "../lang/address.ts";
 import { isRef, placeOfRef, type Ref } from "../lang/ref.ts";
 import { type Option, some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
-import { fixed, placed } from "./ptr.ts";
+import { SliceMut } from "../vec/slice-mut.ts";
+import { fixed, laidOut, placed } from "./ptr.ts";
 
 /** A part as what refers to it at the place it lies at: a `Ref`, or the object it is. */
 type Placing<T, P> = (part: T, place: PlaceAddress) => P;
@@ -38,14 +39,14 @@ export function resultPlaced<T, E, P, F>(
 }
 
 /** Where what `guard` lends lies. The back end refuses a crate that reads that of one no borrow placed. */
-export function guardPlace<T>(guard: BorrowRef<T> | BorrowRefMut<T>): PlaceAddress {
+export function guardPlace<T>(guard: Lender<T>): PlaceAddress {
 	const lying = lendsAt(guard);
 	if (lying !== undefined) return lying;
 	throw new Error("rydshift: the address of what a guard lends, which no borrow placed");
 }
 
 /** What `guard` lends, held by value, as the reference to where it lies. */
-export function guarded<T>(guard: BorrowRef<T> | BorrowRefMut<T>): Ref<T> {
+export function guarded<T>(guard: Lender<T>): Ref<T> {
 	return placed(isRef(guard) ? guard : fixed(guard.v), guardPlace(guard));
 }
 
@@ -68,4 +69,17 @@ export function mapGuardToRef<T, U>(source: BorrowRef<T>, operation: (lent: T | 
 /** `Ref::map` of what is held by value, whose reference `operation` takes, to any other part. */
 export function mapGuardFromRef<T, U>(source: BorrowRef<T>, operation: (lent: Ref<T>) => U): BorrowRef<U> {
 	return mapBorrowRef(source, () => operation(guarded(source)));
+}
+
+/**
+ * Where the element of `row` at `index`, or `index` past the last back from the end where
+ * `fromEnd`, lies, its elements `size` bytes at `align`; none where there is no such element.
+ */
+export function elementAddress(
+	row: readonly unknown[] | SliceMut<unknown>, index: number, fromEnd: boolean, size: bigint, align: bigint, lying?: PlaceAddress,
+): PlaceAddress | undefined {
+	if (index >= row.length) return undefined;
+	const [array, start] = row instanceof SliceMut ? [row.array, row.start] : [row, 0];
+	laidOut(row, size, align, lying);
+	return elementPlace(array, start + (fromEnd ? row.length - 1 - index : index));
 }

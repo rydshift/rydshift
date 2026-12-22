@@ -2,7 +2,8 @@
 //! what holds it, where rustc lays it out, and is where every other reference to it says.
 
 use std::cell::{Ref, RefCell, RefMut};
-use std::collections::{BTreeMap, HashMap, btree_map, hash_map};
+use std::collections::{BTreeMap, BinaryHeap, HashMap, LinkedList, btree_map, hash_map};
+use std::sync::{Mutex, RwLock};
 
 #[derive(Clone, Copy, Debug)]
 struct Point {
@@ -81,8 +82,11 @@ fn guards() {
             std::ptr::eq(&*part, &point.borrow().y),
         );
     }
+    println!("part {}", address(&point.borrow().y) - point_at,);
     let tried = number.try_borrow().map(|held| address(&*held) - number_at);
-    let taken = number.try_borrow_mut().map(|held| address(&*held) - number_at);
+    let taken = number
+        .try_borrow_mut()
+        .map(|held| address(&*held) - number_at);
     println!("try {tried:?} {taken:?} {:?}", point.borrow());
 }
 
@@ -113,7 +117,10 @@ fn ordered() {
     let mut map: BTreeMap<u32, u16> = BTreeMap::new();
     let second = address(map.entry(2).or_insert(20));
     let third = address(map.entry(3).or_default());
-    let keyed = address(map.entry(4).or_insert_with_key(|key| u16::try_from(*key).unwrap_or(0)));
+    let keyed = address(
+        map.entry(4)
+            .or_insert_with_key(|key| u16::try_from(*key).unwrap_or(0)),
+    );
     let occupied = match map.entry(3) {
         btree_map::Entry::Occupied(entry) => address(entry.into_mut()) == third,
         btree_map::Entry::Vacant(_) => false,
@@ -126,10 +133,148 @@ fn ordered() {
     );
 }
 
+fn locks() {
+    let mutex = Mutex::new(Point { x: 1, y: 2 });
+    let lock = RwLock::new(6u32);
+    let (mutex_at, lock_at) = (address(&mutex), address(&lock));
+    let first = {
+        let mut held = mutex.lock().unwrap();
+        held.x += 1;
+        address(&*held)
+    };
+    let second = mutex.try_lock().map(|held| address(&*held)).ok();
+    let read = address(&*lock.read().unwrap());
+    let written = {
+        let mut held = lock.write().unwrap();
+        *held += 1;
+        address(&*held)
+    };
+    println!(
+        "locks {} {} {} {:?}",
+        Some(first) == second,
+        read == written,
+        first >= mutex_at && read >= lock_at,
+        lock.read().map(|held| *held).ok(),
+    );
+}
+
+enum Shape {
+    Dot(Point),
+    Line { from: Point, to: Point },
+}
+
+/// The elements a pattern binds of a slice lie where the slice's do, counted from either end.
+fn ends(points: &[Point]) {
+    if let [first, .., Point { y, .. }] = points {
+        println!(
+            "ends {} {}",
+            std::ptr::eq(first, &points[0]),
+            address(y) - address(first),
+        );
+    }
+}
+
+/// What a pattern binds by reference lies in what it matches, through a reference or not.
+fn bound() {
+    let held = Some(Point { x: 5, y: 6 });
+    let held_at = address(&held);
+    if let Some(point) = &held {
+        println!(
+            "some {} {}",
+            address(point) - held_at,
+            address(&point.y) - held_at
+        );
+    }
+    let shape = Shape::Line {
+        from: Point { x: 0, y: 1 },
+        to: Point { x: 2, y: 3 },
+    };
+    let shape_at = address(&shape);
+    match &shape {
+        Shape::Dot(at) => println!("dot {}", address(at) - shape_at),
+        Shape::Line { from, to } => println!(
+            "line {} {} {}",
+            address(from) - shape_at,
+            address(to) - address(from),
+            from.x + to.y,
+        ),
+    }
+    let mut pair = (7u32, Point { x: 8, y: 9 });
+    let pair_at = address(&pair);
+    let (number, ref point) = pair;
+    println!("pair {number} {}", address(point) - pair_at);
+    let (number, point) = &mut pair;
+    *number += 1;
+    point.x += 1;
+    println!(
+        "pair {} {} {}",
+        address(number) - pair_at,
+        address(point) - pair_at,
+        pair.0,
+    );
+    let points = vec![
+        Point { x: 1, y: 2 },
+        Point { x: 3, y: 4 },
+        Point { x: 5, y: 6 },
+    ];
+    ends(&points);
+    let row = [1u16, 2, 3, 4];
+    let [first, .., last] = &row;
+    println!(
+        "row {} {}",
+        address(first) - address(&row),
+        address(last) - address(first)
+    );
+}
+
+fn linked() {
+    let mut list = LinkedList::from([1u32, 2, 3]);
+    let front = list.front().map(address);
+    let walked: Vec<usize> = list.iter().map(address).collect();
+    let changed = list.back_mut().map(|last| {
+        *last += 1;
+        address(last)
+    });
+    println!(
+        "list {} {} {list:?}",
+        front == walked.first().copied(),
+        changed == walked.last().copied(),
+    );
+    let mut heap = BinaryHeap::from([4u32, 9, 2]);
+    let greatest = heap.peek().map(address);
+    let each: Vec<usize> = heap.iter().map(address).collect();
+    let guarded = heap.peek_mut().map(|mut held| {
+        *held -= 1;
+        address(&*held)
+    });
+    println!(
+        "heap {} {} {} {:?}",
+        greatest == each.first().copied(),
+        guarded == greatest,
+        each[1] - each[0],
+        heap.peek(),
+    );
+    let mut map = HashMap::from([(1u8, 5u32)]);
+    let got = map.get(&1).map(address);
+    let changing = map.get_mut(&1).map(|value| address(value));
+    let each = map.iter_mut().map(|(_, value)| address(value)).next();
+    println!("mutable {} {}", got == changing, got == each);
+}
+
 pub fn main() {
+    linked();
     options();
     results();
     guards();
     hashed();
     ordered();
+    locks();
+    bound();
+    dot();
+}
+
+fn dot() {
+    let shape = Shape::Dot(Point { x: 1, y: 1 });
+    let (Shape::Dot(at) | Shape::Line { from: at, .. }) = &shape;
+    println!("dot {}", at.x + at.y);
 }

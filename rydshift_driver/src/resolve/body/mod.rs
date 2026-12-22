@@ -1,6 +1,7 @@
 //! One body: its locals, blocks, statements and patterns.
 
 mod bindings;
+mod bound_parts;
 mod deref_patterns;
 mod erased;
 mod moves;
@@ -68,6 +69,8 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) placed_borrows: Vec<rydshift_ir::body::PlacedBorrow>,
     /// The same of each borrow of a part of a generic place (`Body::handed_borrows`).
     pub(in crate::resolve) handed_borrows: Vec<rydshift_ir::body::HandedBorrow>,
+    /// Where each part a pattern binds by reference lies (`Body::bound_parts`).
+    pub(in crate::resolve) bound_parts: Vec<rydshift_ir::body::BoundPart>,
     /// What each call hands the program's members the code it calls reaches (`Body::framings`).
     pub(in crate::resolve) framings: Vec<rydshift_ir::body::Framing>,
     /// The spans of the borrows rustc promotes to a constant of their own, once a borrow of a
@@ -142,6 +145,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             given: None,
             placed_borrows: Vec::new(),
             handed_borrows: Vec::new(),
+            bound_parts: Vec::new(),
             framings: Vec::new(),
             promoted_spans: std::cell::OnceCell::new(),
             promoted_borrows: Vec::new(),
@@ -216,6 +220,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             erased,
             placed_borrows: self.placed_borrows,
             handed_borrows: self.handed_borrows,
+            bound_parts: self.bound_parts,
             framings: self.framings,
             promoted_borrows: self.promoted_borrows,
             element_layouts: self.element_layouts,
@@ -448,6 +453,9 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     let consumed = self.pattern_consumes(pattern);
                     let declared = pattern;
                     let pattern = self.pattern(pattern);
+                    if let Some(initializer) = initializer {
+                        self.record_bound_parts(declared, *initializer);
+                    }
                     self.extend_local(declared, *remainder_scope);
                     let initializer = match (*initializer, value) {
                         (Some(id), Some(value)) => {

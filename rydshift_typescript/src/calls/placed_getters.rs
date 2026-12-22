@@ -213,7 +213,9 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         Some(PlacedGetter {
             member: placed_member(call.kind, operation)?,
-            objects: objects.then(|| gives_one(operation)),
+            // A heap's guard lends the object where it lies itself (`Ptr.guardedObject`).
+            objects: (objects && operation != CollectionOperation::PeekMut)
+                .then(|| gives_one(operation)),
         })
     }
 
@@ -270,6 +272,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 "laidOutElements",
                 vec![bigint(size), bigint(align)],
             ),
+            (CollectionKind::BinaryHeap, ElementLayout::Row { size, align }) => (
+                RuntimeValue::BinaryHeap,
+                "laidOutElements",
+                vec![bigint(size), bigint(align)],
+            ),
+            (CollectionKind::LinkedList, ElementLayout::Payloads { size, first, .. }) => (
+                RuntimeValue::LinkedList,
+                "laidOutElements",
+                vec![bigint(size), bigint(first)],
+            ),
             (
                 CollectionKind::BTreeMap | CollectionKind::BTreeSet,
                 ElementLayout::Nodes {
@@ -322,6 +334,7 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<(
             | CollectionOperation::Last
             | CollectionOperation::Front
             | CollectionOperation::Back
+            | CollectionOperation::Peek
     ) {
         (Given::Values, Lent::Shared)
     } else if matches!(
@@ -330,6 +343,7 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<(
             | CollectionOperation::ValuesMut
             | CollectionOperation::FrontMut
             | CollectionOperation::BackMut
+            | CollectionOperation::PeekMut
     ) {
         (Given::Values, Lent::Mutable)
     } else if operation == CollectionOperation::Keys {
@@ -366,6 +380,7 @@ fn gives_one(operation: CollectionOperation) -> ObjectsGiven {
             | CollectionOperation::Back
             | CollectionOperation::FrontMut
             | CollectionOperation::BackMut
+            | CollectionOperation::Peek
             | CollectionOperation::FirstKeyValue
             | CollectionOperation::LastKeyValue
     ) {
@@ -377,23 +392,21 @@ fn gives_one(operation: CollectionOperation) -> ObjectsGiven {
 
 /// The member of the placed getter `operation` of a collection of `kind`.
 fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option<&'static str> {
-    let laid_out = !matches!(
-        kind,
-        CollectionKind::BinaryHeap | CollectionKind::LinkedList
-    );
     let map = matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap);
-    let member = if laid_out
-        && matches!(
-            operation,
-            CollectionOperation::Get | CollectionOperation::GetMut
-        ) {
+    let linked = matches!(kind, CollectionKind::VecDeque | CollectionKind::LinkedList);
+    let member = if operation == CollectionOperation::Peek {
+        "peekPlaced"
+    } else if operation == CollectionOperation::PeekMut {
+        "peekMutPlaced"
+    } else if matches!(
+        operation,
+        CollectionOperation::Get | CollectionOperation::GetMut
+    ) {
         "getPlaced"
-    } else if laid_out
-        && matches!(
-            operation,
-            CollectionOperation::Iter | CollectionOperation::IterMut
-        )
-    {
+    } else if matches!(
+        operation,
+        CollectionOperation::Iter | CollectionOperation::IterMut
+    ) {
         "iterPlaced"
     } else if map && operation == CollectionOperation::Keys {
         "keysPlaced"
@@ -412,14 +425,14 @@ fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option
         "firstPlaced"
     } else if kind == CollectionKind::BTreeSet && operation == CollectionOperation::Last {
         "lastPlaced"
-    } else if kind == CollectionKind::VecDeque
+    } else if linked
         && matches!(
             operation,
             CollectionOperation::Front | CollectionOperation::FrontMut
         )
     {
         "frontPlaced"
-    } else if kind == CollectionKind::VecDeque
+    } else if linked
         && matches!(
             operation,
             CollectionOperation::Back | CollectionOperation::BackMut

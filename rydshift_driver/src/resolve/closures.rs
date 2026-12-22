@@ -56,6 +56,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.temporary_scopes = inner.temporary_scopes;
         self.placed_borrows.append(&mut inner.placed_borrows);
         self.handed_borrows.append(&mut inner.handed_borrows);
+        self.bound_parts.append(&mut inner.bound_parts);
         self.framings.append(&mut inner.framings);
         self.promoted_borrows.append(&mut inner.promoted_borrows);
         self.element_layouts.append(&mut inner.element_layouts);

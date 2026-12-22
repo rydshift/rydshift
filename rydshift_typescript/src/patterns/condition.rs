@@ -180,7 +180,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     [place.read(self)],
                 )
             }
-            BindingRead::Move | BindingRead::Shared => place.read(self),
+            BindingRead::Move => place.read(self),
+            BindingRead::Shared => {
+                let read = place.read(self);
+                if let Type::Reference { pointee, .. } = &declared.ty {
+                    self.bound_reference(read, local, pointee, false)
+                } else {
+                    read
+                }
+            }
             BindingRead::Relocated(storage) => {
                 self.relocated(place.read(self), storage, declared.span)
             }
@@ -224,7 +232,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             BindingRead::Mutable => match &declared.ty {
-                Type::Reference { pointee, .. } => place.borrow_mut(self, pointee),
+                Type::Reference { pointee, .. } => {
+                    self.bound_reference(place.borrow_mut(self, pointee), local, pointee, true)
+                }
                 Type::Unit
                 | Type::RawPointer { .. }
                 | Type::Never

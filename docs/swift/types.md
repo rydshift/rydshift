@@ -85,19 +85,21 @@ made of does, and the value of an `Rc` in its allocation (`body/place_addresses.
 `into_raw` gives so keeps the counts `from_raw` makes the `Rc` of again, and those of one that is an
 object of the runtime's are kept in a table by that object (`rc/RcPointers.swift`). A trait object
 of the crate's keeps where its value lies the same way (`placed(at:)` of its conformer), and its
-vtable, the impl's witness. What an option's `as_ref`, a `RefCell`'s guard or a map's entry lends
-lies in what holds it, at the offset the driver gives at the call
-(`rydshift_ir::body::ElementLayout`, `body/addressed_references/lent.rs`,
-`lang/PayloadPlaces.swift`). A pointer made of a place Swift cannot name, as one a pattern binds a
-reference to, is refused where it is made when the crate reads the address of a pointer to what it
-points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its pointers
-have addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const ()`, and
-`Unaddressed` of a slice or a string), and one with an address is compared, ordered, hashed, written
-by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an `AtomicPtr`,
-through `RawPointers.Thin` of its kind, a wide one by its metadata after its address; a `{:p}` of a
-reference to one is `RawPointers.Referenced`, `KeptReferenced` or `DynamicReferenced`. A shared
-reference to a value Swift holds by value is a copy of it, except where the crate reads the address
-of a pointer to its type: the crate is generated again with that type addressed
+vtable, the impl's witness. What an option's `as_ref`, the guard of a `RefCell`, a `Mutex` or an
+`RwLock`, a map's entry or a collection's getter lends lies in what holds it, at the offset the
+driver gives at the call (`rydshift_ir::body::ElementLayout`, `body/addressed_references/lent.rs`,
+`lang/PayloadPlaces.swift`, `lang/LinkedPlaces.swift`), and what a pattern binds by reference at its
+offset in what is matched, or at its index in the slice (`rydshift_ir::body::BoundPart`,
+`body/addressed_references/bound.rs`). A pointer made of a place Swift cannot name, as one a pattern
+binds of a slice only a call gives, is refused where it is made when the crate reads the address of
+a pointer to what it points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its
+pointers have addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const
+()`, and `Unaddressed` of a slice or a string), and one with an address is compared, ordered,
+hashed, written by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an
+`AtomicPtr`, through `RawPointers.Thin` of its kind, a wide one by its metadata after its address; a
+`{:p}` of a reference to one is `RawPointers.Referenced`, `KeptReferenced` or `DynamicReferenced`. A
+shared reference to a value Swift holds by value is a copy of it, except where the crate reads the
+address of a pointer to its type: the crate is generated again with that type addressed
 (`rydshift_ir::places::Addressed`), and a shared reference to it a local, a function's parameter or
 its result keeps is the `RawPointers.fixed(_:at:)` `MutRef` of the place it was made of, read as the
 value everywhere else and handed on as itself, which `{:p}` writes through `ValuedReferenced`

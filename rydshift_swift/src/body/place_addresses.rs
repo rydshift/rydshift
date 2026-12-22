@@ -252,7 +252,20 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    fn root_address(&self, root: &PlaceRoot<'ir>) -> Option<SwiftExpression> {
+    /// `name` holds where what `local` refers to lies.
+    pub(crate) fn know_place(&mut self, local: LocalId, name: String) {
+        self.place_addresses.known.insert(local, name);
+    }
+
+    /// Where what `local` refers to lies, where a statement declared that.
+    pub(crate) fn known_place(&self, local: LocalId) -> Option<SwiftExpression> {
+        self.place_addresses
+            .known
+            .get(&local)
+            .map(|name| SwiftExpression::name(name))
+    }
+
+    pub(crate) fn root_address(&self, root: &PlaceRoot<'ir>) -> Option<SwiftExpression> {
         // An async body's machine is declared apart from the function that begins with storage.
         if !self.place_addresses.declared || self.suspending {
             return None;
@@ -293,7 +306,11 @@ impl<'ir> Lowering<'ir, '_> {
                         raw("placeAddress").call_labelled("ofBox", SwiftExpression::name(name)),
                     );
                 }
-                if let Some(local) = guard_local(inner) {
+                // One of a value not addressed yet was borrowed with no place.
+                if let Some(local) = guard_local(inner)
+                    && let Type::Reference { pointee, .. } = &inner.ty
+                    && self.module.addressed_pointee(pointee)
+                {
                     let name = self.locals.get(&local)?;
                     return Some(
                         raw("placeAddress").call_labelled("ofGuard", SwiftExpression::name(name)),

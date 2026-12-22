@@ -43,15 +43,16 @@ impl<'ir> Lowering<'ir, '_> {
         // A half the pattern leaves out, or matches with `_`, binds nothing.
         let mut halves: [Option<LocalId>; 2] = [None, None];
         for (position, field) in fields {
-            let bound = match field {
-                Pattern::Binding {
-                    local,
-                    read: BindingRead::Move | BindingRead::Copy { .. },
-                } => Some(*local),
-                Pattern::Wildcard => None,
-                _ => return None,
-            };
-            *halves.get_mut(*position)? = bound;
+            let half = halves.get_mut(*position)?;
+            if let Pattern::Binding {
+                local,
+                read: BindingRead::Move | BindingRead::Copy { .. },
+            } = field
+            {
+                *half = Some(*local);
+            } else if !matches!(field, Pattern::Wildcard) {
+                return None;
+            }
         }
         let [head, tail] = &halves;
         let placed = |local: &Option<LocalId>| {

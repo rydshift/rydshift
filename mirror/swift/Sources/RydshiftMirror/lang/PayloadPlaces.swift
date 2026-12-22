@@ -64,7 +64,46 @@ extension Ref {
     }
 }
 
+extension Mutex {
+    /// The same lock, whose value lies `offset` bytes into it, which its guards lend it at.
+    public func laidOut(_ offset: Swift.UInt) -> Mutex<Subject> {
+        laid.store(offset &+ 1, ordering: .relaxed)
+        return self
+    }
+
+    /// Where the value lies, where a call of the program's laid the lock out.
+    var valuePlace: PlaceAddress? { RawPointers.laidIn(self, laid.load(ordering: .relaxed)) }
+}
+
+extension RwLock {
+    /// The same lock, whose value lies `offset` bytes into it, which its guards lend it at.
+    public func laidOut(_ offset: Swift.UInt) -> RwLock<Subject> {
+        laid.store(offset &+ 1, ordering: .relaxed)
+        return self
+    }
+
+    /// Where the value lies, where a call of the program's laid the lock out.
+    var valuePlace: PlaceAddress? { RawPointers.laidIn(self, laid.load(ordering: .relaxed)) }
+}
+
 extension RawPointers {
+    /// Where the value of `lock` lies, `laid` one past its offset there, or 0 where nothing says.
+    static func laidIn(_ lock: AnyObject, _ laid: Swift.UInt) -> PlaceAddress? {
+        laid == 0 ? nil : PlaceAddress(lock, offset: laid &- 1)
+    }
+
+    public static func placeAddress<Element>(ofGuard guarded: MutexGuard<Element>) -> PlaceAddress? {
+        guarded.owner.valuePlace
+    }
+
+    public static func placeAddress<Element>(ofGuard guarded: RwLockReadGuard<Element>) -> PlaceAddress? {
+        guarded.owner.valuePlace
+    }
+
+    public static func placeAddress<Element>(ofGuard guarded: RwLockWriteGuard<Element>) -> PlaceAddress? {
+        guarded.owner.valuePlace
+    }
+
     /// Where what a guard of a `RefCell` borrows lies.
     public static func placeAddress<Element>(ofGuard guarded: Ref<Element>) -> PlaceAddress? { guarded.lying }
 

@@ -237,6 +237,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             {
                 return placed;
             }
+            if lying.is_none() {
+                if let Some(placed) = self.placed_guarded_part(inner, place) {
+                    return placed;
+                }
+                self.reached_through(place, &pointee);
+            }
             let value = self.compile_expr(place);
             let fixed = self
                 .js
@@ -285,6 +291,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let fixed = self
             .js
             .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value]);
+        // What a pattern bound lies where the driver measured it, where that is named.
+        if let ExpressionKind::Local(local) = &inner.kind
+            && let Some(lying) = self.known_place(*local)
+        {
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "placed"),
+                [fixed, lying],
+            );
+        }
         self.unplaced_addressed(fixed, &pointee, keeping, expression.span)
     }
 
