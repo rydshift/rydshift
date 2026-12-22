@@ -63,6 +63,11 @@ impl<'a> TsCodegen<'_, 'a> {
             && self.addressed.own().holds(part)
     }
 
+    /// Whether the crate reads where an element of type `element` lies.
+    pub(crate) fn places_item(&self, element: &Type) -> bool {
+        self.places_element(element) || self.places_object(element)
+    }
+
     /// The row of elements `value` is, the receiver of the getter at `span` of a slice, a vector
     /// or an array `receiver`, laid out as the driver gives where the crate reads the addresses of
     /// references to its elements, `element`. None where it does not, or where no layout is given.
@@ -82,6 +87,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         self.views_slice(&receiver.ty, element);
         let lying = self.array_lying(receiver);
+        self.reaches_sliced(receiver, element, span);
         Ok(self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "laidOut"),
             [value, size, align].into_iter().chain(lying),
@@ -110,10 +116,38 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         self.views_slice(&receiver.ty, element);
         let lying = self.array_lying(receiver);
+        self.reaches_sliced(receiver, element, span);
         self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "placedRow"),
             [value, size, align].into_iter().chain(lying),
         )
+    }
+
+    /// Where `receiver` borrows an array that is a part of something as the slice of its elements,
+    /// they lie in it once references to its type keep where it lies, until which its elements, of
+    /// type `element`, have no place at `span`.
+    fn reaches_sliced(&self, receiver: &Expression, element: &Type, span: SpanId) {
+        let ExpressionKind::Coerce {
+            kind: CoercionKind::Unsize,
+            operand,
+        } = &without_copy(receiver).kind
+        else {
+            return;
+        };
+        let ExpressionKind::Borrow { place, .. } = &without_copy(operand).kind else {
+            return;
+        };
+        let place = without_copy(place);
+        if matches!(place.ty, Type::Array { .. })
+            && !matches!(place.kind, ExpressionKind::Local(_))
+            && self.array_lying(receiver).is_none()
+            && !self.addressed.own().holds(&place.ty)
+        {
+            self.addresses
+                .borrow_mut()
+                .through(place.ty.clone(), element.clone());
+            self.unplaced(element, span);
+        }
     }
 
     /// Where the elements of `receiver` lie where it borrows an array, perhaps made a slice: in

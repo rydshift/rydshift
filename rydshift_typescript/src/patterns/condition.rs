@@ -6,7 +6,7 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::pattern::{BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
 use rydshift_ir::symbol::{LocalId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::expressions::program_callables::references::FieldPlace;
@@ -320,10 +320,15 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let (SliceRestView::Shared(ty) | SliceRestView::Mutable(ty)) = &rest.view;
             let name = self.temp("rest");
-            self.push(
-                self.js
-                    .let_decl(&name, Some(self.compile_type(ty)), None, false),
-            );
+            // One the crate reads the elements of is a view of them, as a reference to it is.
+            let held = Type::Reference {
+                mutable: false,
+                pointee: Ty::new(ty.peel_references().clone()),
+            };
+            let viewed = matches!(rest.view, SliceRestView::Shared(_))
+                && self.addressed.own().holds(ty.peel_references());
+            let written = self.compile_type(if viewed { &held } else { ty });
+            self.push(self.js.let_decl(&name, Some(written), None, false));
             let value = self.slice_rest_value(kind, place, &rest.view, prefix.len(), suffix.len());
             conditions.push(self.js.sequence([
                 self.js.assign(self.js.target_ident(&name), value),
@@ -413,8 +418,12 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.number(super::super::index_number(suffix)),
         );
         let method = match (kind, view) {
-            (SliceKind::Array { .. } | SliceKind::Slice, SliceRestView::Shared(_)) => {
-                VecMethod::Slice
+            (SliceKind::Array { .. } | SliceKind::Slice, SliceRestView::Shared(rest)) => {
+                if self.addressed.own().holds(rest.peel_references()) {
+                    VecMethod::SliceMut
+                } else {
+                    VecMethod::Slice
+                }
             }
             // An array is an array wherever generated code reads one, so the rest of one that
             // borrows its elements mutably is an array over them.

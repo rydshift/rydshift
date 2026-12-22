@@ -11,6 +11,19 @@ use super::super::runtime::types::RuntimeType;
 use crate::locations::caller_parameter;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The type of what a callable that takes a `param` is called with: the value, for an addressed
+    /// reference, where the standard library calls it.
+    pub(super) fn called_with_type(&self, param: &Type) -> TSType<'a> {
+        match param {
+            Type::Reference { pointee, .. }
+                if self.valued_callables.get() && self.addressed_reference(param) =>
+            {
+                self.compile_type(pointee)
+            }
+            _ => self.taken_type(param),
+        }
+    }
+
     /// A function of `params` giving `output`, as a call of a closure is written: the caller's
     /// locations last, which a closure that tracks nothing ignores. A method signature checks
     /// its parameters both ways, so a callable that ignores the optional locations or keeps a

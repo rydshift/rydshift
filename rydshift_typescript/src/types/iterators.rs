@@ -97,14 +97,12 @@ impl<'a> TsCodegen<'_, 'a> {
             )
         };
         Some(match std_type {
-            StdType::SliceIter
-            | StdType::OptionIter
-            | StdType::Iterator
+            StdType::Iterator
             | StdType::Iterated(_)
             | StdType::VecSplice
             | StdType::Peekable
             | StdType::MapIntoKeys => part(0),
-            StdType::MapKeys => lent(0),
+            StdType::SliceIter | StdType::OptionIter | StdType::MapKeys => lent(0),
             // Each item is a slice of the elements.
             StdType::Windows | StdType::Chunks => js.ty_array(part(0)),
             StdType::SliceIterMut => arguments.first().map_or_else(

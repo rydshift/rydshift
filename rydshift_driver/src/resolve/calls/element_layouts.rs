@@ -109,11 +109,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// Records how the elements of a vector, a slice or an array indexed as one lie that
     /// `lhs[index]` reads one of by its position, which a borrow of it is placed by.
-    pub(in crate::resolve) fn record_indexed_layout(&mut self, lhs: ExprId, index: ExprId) {
+    pub(in crate::resolve) fn record_indexed_layout(
+        &mut self,
+        lhs: ExprId,
+        index: ExprId,
+        sliced: bool,
+    ) {
         let tcx = self.resolver.tcx;
         let indexed = self.thir[lhs].ty.peel_refs();
         let row = match indexed.kind() {
-            TyKind::Slice(_) | TyKind::Array(..) => true,
+            TyKind::Slice(_) => true,
+            TyKind::Array(..) => sliced,
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };

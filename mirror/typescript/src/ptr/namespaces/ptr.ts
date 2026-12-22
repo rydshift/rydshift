@@ -38,6 +38,8 @@ export {
 	placeAddress,
 	placed,
 	placedGeneric,
+	placedGenericPart,
+	takesEither,
 	placedPart,
 	placedRow,
 	placeOf,
@@ -81,3 +83,4 @@ export {
 } from "../callables.ts";
 export { boxPlace, CellClone, CellDefault, CellError, danglingCell, danglingObject } from "../boxes.ts";
 export { laidOutElement } from "../../lang/ref.ts";
+export { slicedArray } from "../../lang/address.ts";

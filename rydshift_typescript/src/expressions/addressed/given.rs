@@ -353,8 +353,13 @@ fn fed_item(receiver: &Type) -> Option<Type> {
     if let Type::Std(StdType::Option | StdType::Result, held) = receiver {
         return held.first().cloned();
     }
-    // `Ref::map`'s closure is handed a reference to what the guard lends.
-    if let Type::Std(StdType::Ref, held) = receiver {
+    // An iterator over what a slice or an option holds lends each, and `Ref::map`'s closure is
+    // handed a reference to what the guard lends.
+    if let Type::Std(
+        StdType::Ref | StdType::SliceIter | StdType::OptionIter | StdType::MapKeys,
+        held,
+    ) = receiver
+    {
         return held.first().map(|held| Type::Reference {
             mutable: false,
             pointee: Ty::new(held.clone()),

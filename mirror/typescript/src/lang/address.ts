@@ -128,11 +128,25 @@ const layouts = new WeakMap<
 	{ readonly size: bigint; readonly align: bigint; readonly lying: PlaceAddress | undefined }
 >();
 
+/** The arrays the program made slices of, whose elements start where each does. */
+const sliced = new WeakSet<object>();
+
+/** `array`, an array of the program's, made the slice of its elements. */
+export function slicedArray<A extends object>(array: A): A {
+	sliced.add(array);
+	return array;
+}
+
 /**
  * `array`'s elements are `size` bytes each at `align`, and lie at `lying` where a variable holds
- * it.
+ * it, or, those of an array made a slice, where that is.
  */
 export function layElements(array: readonly unknown[], size: bigint, align: bigint, lying: PlaceAddress | undefined): void {
+	if (lying === undefined && sliced.has(array)) {
+		reserved(array, size * BigInt(array.length));
+		layouts.set(array, { size, align, lying: new PlaceAddress(array, 0n) });
+		return;
+	}
 	layouts.set(array, { size, align, lying });
 }
 

@@ -108,11 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(required)
             .collect::<Option<_>>()?;
         let arguments = [indexed, key];
-        let mut values = self.operands(&arguments);
-        if !traits.is_empty() {
-            values = self.borrowed_keys(values, &arguments);
-        }
-        let mut values = values.into_iter();
+        let mut values = self.operands(&arguments).into_iter();
         let laid_out = self
             .js
             .call(lays_out, values.next().into_iter().chain(operands));

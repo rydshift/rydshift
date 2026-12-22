@@ -35,6 +35,7 @@ mod either;
 mod extras;
 pub(super) mod lent;
 mod named;
+mod read_through;
 mod type_arguments;
 
 use caller::member_caller;
@@ -153,6 +154,9 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             // What hashes a value hands the member the runtime's hasher, whose record is known.
             let hashes = trait_ref.trait_id == TraitId::Std(StdTrait::Hash);
+            // The standard library calls what it hands the method with values.
+            let standard = matches!(trait_ref.trait_id, TraitId::Std(_));
+            let outer = self.valued_callables.replace(standard);
             let mut own = self
                 .member_generics(
                     member_generics,
@@ -172,6 +176,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }),
                     &self.js,
                 );
+            self.valued_callables.set(outer);
             if hashes {
                 own.dictionaries.clear();
                 own.glue.clear();
@@ -231,15 +236,26 @@ impl<'a> TsCodegen<'_, 'a> {
                 .zip(&object_behind_generic)
                 .zip(made_by_generic)
                 .zip(lent)
-                .map(|(((param, either), made), lent)| {
+                .enumerate()
+                .map(|(position, (((param, either), made), lent))| {
                     let argument = self.js.ident(&param.name);
                     if let Some(how) = lent {
                         self.lent_argument(how, argument)
                     } else if *either {
                         self.js.call(self.runtime(RuntimeValue::Deref), [argument])
                     } else {
-                        match made {
+                        let argument = match made {
                             Some(mapping) => self.js.call(mapping, [argument]),
+                            None => argument,
+                        };
+                        match standard
+                            .then(|| parameter_types.get(position))
+                            .flatten()
+                            .and_then(|ty| self.read_through(ty, implementation, function))
+                        {
+                            Some((valued, ty)) => {
+                                self.adapted_callable(argument, (&valued, &[]), ty)
+                            }
                             None => argument,
                         }
                     }

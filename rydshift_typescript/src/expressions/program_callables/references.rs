@@ -58,6 +58,20 @@ impl<'a> TsCodegen<'_, 'a> {
             let placed = self.js.call(self.runtime(RuntimeValue::AsRef), [value]);
             return self.turned_references(placed, declared, actual, origin, span);
         }
+        // A reference to a type parameter it keeps the place of is the `Ref`, or the object where
+        // what it is instantiated at is one, which its caller knows.
+        let mut lent = Vec::new();
+        if !matches!(declared, Type::Reference { .. }) {
+            declared.shared_pointees(&mut lent);
+        }
+        let kept = lent
+            .iter()
+            .any(|lent| matches!(lent, Type::Parameter(_)) && self.addressed.own().holds(lent));
+        let value = if origin == Origin::Declared && kept {
+            self.js.as_type(value, self.compile_type(actual))
+        } else {
+            value
+        };
         let retyped = match origin {
             Origin::Declared => {
                 self.names_generic_reference(declared) && self.names_known_reference(actual)

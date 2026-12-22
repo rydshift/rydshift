@@ -1,6 +1,7 @@
 //! What callables are called with: a reference of no place is refused by the callable that reads
 //! its place, not where it is handed on.
 
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::Body;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -11,6 +12,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use super::super::access::without_copy;
 
 /// How an argument of a call is handed on, where the call says more than that it is.
@@ -22,7 +24,7 @@ pub(crate) enum Handed {
     To(Parameter),
 }
 
-impl<'ir> TsCodegen<'ir, '_> {
+impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// `compile`, which compiles what is called with `arguments`, each and what it is made of
     /// handed as it says.
     pub(crate) fn calling_with<Made>(
@@ -77,6 +79,18 @@ impl<'ir> TsCodegen<'ir, '_> {
         self.calling_with(handed, compile)
     }
 
+    /// Whether `argument` is a callable.
+    fn callable(&self, argument: &Expression) -> bool {
+        self.enclosing
+            .borrow()
+            .as_ref()
+            .is_some_and(|enclosing| enclosing.callable_params(&argument.ty).is_some())
+            || matches!(
+                argument.kind,
+                ExpressionKind::Closure { .. } | ExpressionKind::Function(_)
+            )
+    }
+
     /// Notes each callable among `arguments` of `call`, where it is a standard call, with what its
     /// receiver yields or holds, which the call calls it with. Gives how many were noted before.
     /// One that comes first is what the call holds or makes something of, as `Box::new` does.
@@ -98,15 +112,98 @@ impl<'ir> TsCodegen<'ir, '_> {
             arguments
                 .iter()
                 .skip(1)
-                .filter(|argument| {
-                    matches!(
-                        argument.kind,
-                        ExpressionKind::Closure { .. } | ExpressionKind::Function(_)
-                    )
-                })
+                .filter(|argument| self.callable(argument))
                 .map(|argument| (argument.span, fed.clone())),
         );
         before
+    }
+
+    /// The positions at which the standard library calls the callable `expression` with values where
+    /// it takes `Ref`s: those it feeds other than what it takes.
+    fn fed_other(&self, expression: &Expression) -> Vec<usize> {
+        let Some(fed) = self.fed_at(expression.span) else {
+            return Vec::new();
+        };
+        let params = self
+            .enclosing
+            .borrow()
+            .as_ref()
+            .and_then(|enclosing| enclosing.callable_params(&expression.ty));
+        params
+            .into_iter()
+            .flatten()
+            .enumerate()
+            .filter(|(_, param)| self.addressed_reference(param) && fed.as_ref() != Some(param))
+            .map(|(position, _)| position)
+            .collect()
+    }
+
+    /// `write`, which writes the type of the callable `expression` is, as the standard library calls
+    /// it.
+    pub(crate) fn typed_as_fed<Made>(
+        &self,
+        expression: &Expression,
+        write: impl FnOnce() -> Made,
+    ) -> Made {
+        let fed = !self.fed_other(expression).is_empty();
+        let outer = self
+            .valued_callables
+            .replace(fed || self.valued_callables.get());
+        let made = write();
+        self.valued_callables.set(outer);
+        made
+    }
+
+    /// `made`, the callable `expression` is, as the standard library calls it where it feeds it other
+    /// than the `Ref`s it takes: with the values. One written there takes either.
+    pub(crate) fn fed_values(
+        &self,
+        made: JsExpression<'a>,
+        expression: &Expression,
+    ) -> JsExpression<'a> {
+        let refs = self.fed_other(expression);
+        if refs.is_empty() {
+            return made;
+        }
+        let ty = self.typed_as_fed(expression, || self.compile_type(&expression.ty));
+        if matches!(
+            expression.kind,
+            ExpressionKind::Closure { .. } | ExpressionKind::Function(_)
+        ) {
+            let either = self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "takesEither"),
+                [made],
+            );
+            return self.js.as_type(either, ty);
+        }
+        self.adapted_callable(made, (&[], &refs), ty)
+    }
+
+    /// `called` as code that calls it otherwise takes it, of type `ty`: with the values at `valued`
+    /// read through, and those at `refs` made `Ref`s.
+    pub(crate) fn adapted_callable(
+        &self,
+        called: JsExpression<'a>,
+        (valued, refs): (&[usize], &[usize]),
+        ty: oxc_ast::ast::TSType<'a>,
+    ) -> JsExpression<'a> {
+        let positions = |positions: &[usize]| {
+            self.js.array(
+                positions
+                    .iter()
+                    .map(|position| self.js.number(crate::index_number(*position))),
+            )
+        };
+        let adapted = self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "adapted"),
+            [
+                called,
+                positions(valued),
+                positions(refs),
+                self.js.bool(false),
+            ],
+        );
+        self.js.as_type(adapted, ty)
     }
 
     /// What the standard call being generated that is handed the callable at `span` calls it with:

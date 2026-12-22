@@ -362,6 +362,16 @@ function isAdapter<G extends object>(known: object | undefined): known is G {
   return known !== undefined;
 }
 
+/** `made`, a function that calls `called`, which owns and holds what that does. */
+export function standingFor<F extends object>(made: F, called: object): F {
+  const dropOwned = owned.get(called);
+  if (dropOwned !== undefined) owned.set(made, dropOwned);
+  if (callables.has(called)) callables.set(made, callables.get(called));
+  const dropHeld = drops.get(called);
+  if (dropHeld !== undefined) drops.set(made, dropHeld);
+  return made;
+}
+
 /** The functions made of a value of the program's whose value a call by `FnOnce` took. */
 const taken = new WeakSet<object>();
 

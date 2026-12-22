@@ -97,6 +97,20 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.reference_pointer(operand, *within, expression.span);
         }
         let value = self.compile_expr(operand);
+        // An array made a slice, whose elements start where the array does, where that is read.
+        if let (
+            CoercionKind::Unsize,
+            Type::Reference { pointee: array, .. },
+            Type::Reference { pointee: slice, .. },
+        ) = (kind, &operand.ty, &expression.ty)
+            && let (Type::Array { element, .. }, Type::Slice(_)) = (array.as_ref(), slice.as_ref())
+            && self.places_item(element)
+        {
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
+                [value],
+            );
+        }
         if let CoercionKind::FunctionTraitObject { trait_id, vtable } = kind {
             return self.callable_with_vtable(
                 (value, &expression.ty),

@@ -148,7 +148,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .enumerate()
             .map(|(index, part)| JsParam {
                 name: Positional::Argument.name(index),
-                ty: Some(self.compile_type(part)),
+                ty: Some(match part {
+                    Type::Reference { pointee, .. } if self.addressed_reference(part) => self
+                        .js
+                        .ty_union(vec![self.compile_type(pointee), self.compile_type(part)]),
+                    _ => self.compile_type(part),
+                }),
                 optional: false,
             })
             .collect();
@@ -156,9 +161,15 @@ impl<'a> TsCodegen<'_, 'a> {
         let handed = if taken.is_empty() {
             self.js.undefined()
         } else {
-            self.js.array(
-                (0..taken.len()).map(|index| self.js.ident(&Positional::Argument.name(index))),
-            )
+            self.js.array(taken.iter().enumerate().map(|(index, part)| {
+                let argument = self.js.ident(&Positional::Argument.name(index));
+                if self.addressed_reference(part) {
+                    self.js
+                        .call(self.runtime_member(RuntimeValue::Ptr, "kept"), [argument])
+                } else {
+                    argument
+                }
+            }))
         };
         let made = self.temp("callable");
         // A call by `FnOnce` takes the value, which the function holds no more after it.

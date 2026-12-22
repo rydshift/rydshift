@@ -104,7 +104,11 @@ impl<'a> TsCodegen<'_, 'a> {
         held: impl FnOnce(&Expression) -> JsExpression<'a>,
     ) -> JsExpression<'a> {
         let place = without_copy(place);
-        if !matches!(place.ty, Type::Adt(..)) || self.held_by_value(&place.ty) {
+        let part = matches!(
+            place.ty,
+            Type::Adt(..) | Type::Array { .. } | Type::Tuple(_)
+        );
+        if !part || self.held_by_value(&place.ty) {
             return held(place);
         }
         if let Some(row) = self.row_of_element(place) {

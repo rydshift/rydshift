@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if kept.get(position).copied().unwrap_or(false) {
                     self.compile_addressed(expression, Keeping::Elsewhere)
                 } else {
-                    self.compile_expr(expression)
+                    self.fed_values(self.compile_expr(expression), expression)
                 }
             };
             // A range of `usize` is the program's wherever it is written, as the runtime reads one

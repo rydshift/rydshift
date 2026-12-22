@@ -4,25 +4,26 @@
  */
 import { PlaceAddress } from "../lang/address.ts";
 import { isRef, placeOfRef, type Ref } from "../lang/ref.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 import { exactSize, fieldOffset, type RustLayout } from "../slice/sort/rust-layout.ts";
 
 /** The bytes the field `field` of the variant `variant` lies into a value of `layout`. */
-export function handedField(layout: RustLayout, variant: number, field: number): bigint {
+export function handedField(layout: RustLayout | SortLayout, variant: number, field: number): bigint {
 	return exactSize(fieldOffset(layout, variant, field));
 }
 
 /** The bytes the element `index` of an array of elements of `layout` lies into it. */
-export function handedElement(layout: RustLayout, index: bigint): bigint {
+export function handedElement(layout: RustLayout | SortLayout, index: bigint): bigint {
 	return exactSize(layout.size) * index;
 }
 
 /** What a value of `layout` is aligned at. */
-export function handedAlign(layout: RustLayout): bigint {
+export function handedAlign(layout: RustLayout | SortLayout): bigint {
 	return exactSize(layout.align);
 }
 
 /** The bytes a value of `layout` spans. */
-export function handedSize(layout: RustLayout): bigint {
+export function handedSize(layout: RustLayout | SortLayout): bigint {
 	return exactSize(layout.size);
 }
 

@@ -75,7 +75,7 @@ pub(super) fn index_expression(
         &[body.thir[index].ty],
         body.thir[lhs].span,
     );
-    body.record_indexed_layout(lhs, index);
+    body.record_indexed_layout(lhs, index, sliced.is_some());
     let base = match sliced {
         Some(mutable) => body.array_sliced(lhs, indexed, mutable),
         None => body.place_operand(lhs),

@@ -120,6 +120,15 @@ impl<'a> TsCodegen<'_, 'a> {
             return Vec::new();
         };
         let mut placed = Vec::new();
+        if let (Pattern::Slice { rest: Some(_), .. }, Type::Slice(element)) = (pattern, pointee)
+            && self.places_item(element)
+        {
+            let reference = Type::Reference {
+                mutable: false,
+                pointee: Ty::new(pointee.clone()),
+            };
+            self.views_slice(&reference, element);
+        }
         for (part, bound) in parts_behind(body, pattern) {
             let Some(declared) = body.local(part.local) else {
                 continue;

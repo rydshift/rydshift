@@ -329,7 +329,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 captures: _,
             } => {
                 let function = self.call_type(
-                    params.iter().map(|param| self.taken_type(param)).collect(),
+                    params
+                        .iter()
+                        .map(|param| self.called_with_type(param))
+                        .collect(),
                     self.compile_type(output),
                 );
                 match cloning {

@@ -61,7 +61,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 name
             } else {
                 // A closure is the program's, wherever the call that takes it is.
-                self.as_program(|| self.spill("closure", made, ty))
+                self.as_program(|| self.typed_as_fed(argument, || self.spill("closure", made, ty)))
             };
             *value = self.js.ident(&name);
             released.push((name, ty.clone()));

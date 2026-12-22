@@ -36,7 +36,8 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.addressed_pointee(part) {
             return Some(Held::Value);
         }
-        if !matches!(part, Type::Adt(..)) || self.held_by_value(part) {
+        let object = matches!(part, Type::Adt(..) | Type::Array { .. } | Type::Tuple(_));
+        if !object || self.held_by_value(part) {
             return None;
         }
         if self.addressed.own().holds(part) {
@@ -209,7 +210,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(Type::Parameter(_) | Type::Projection { .. })
             );
             let member = match held.get(position).copied().flatten() {
-                Some(Held::Value) if generic => "placedGeneric",
+                Some(Held::Value) if generic => "placedGenericPart",
                 Some(Held::Value) if function == OptionResultFunction::OptionAsRef => "placedValue",
                 Some(Held::Value) => "placed",
                 Some(Held::Object) => "placedPart",

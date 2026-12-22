@@ -124,9 +124,9 @@ impl<'a> TsCodegen<'_, 'a> {
             IterFunction::Copied | IterFunction::Cloned | IterFunction::Sum | IterFunction::Product
         ) && let Some(item) = source_arguments
             .first()
-            .and_then(|iterator| iterator.ty.iterator_item())
+            .and_then(|iterator| self.yielded_item(&iterator.ty))
         {
-            receiver = self.read_items(receiver, item);
+            receiver = self.read_items(receiver, &item);
         }
         let mut arguments: Vec<JsExpression<'a>> = values.collect();
         // A fold hands an impl's own the codecs it needs of what its type parameters build.

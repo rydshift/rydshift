@@ -1,3 +1,4 @@
+import { standingFor } from "../lang/closure.ts";
 import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
 import type { Formatter } from "../fmt/fmt.ts";
@@ -68,7 +69,7 @@ export function placedRow<V extends readonly unknown[] | SliceMut<unknown>>(
 	values: V, size: bigint, align: bigint, lying?: PlaceAddress,
 ): V {
 	const array = elementsOf(values);
-	if (lying !== undefined) layElements(array, size, align, lying);
+	layElements(array, size, align, lying);
 	placeElements(array, rowAddress(array, size, align), size);
 	return values;
 }
@@ -169,7 +170,19 @@ export function adapted(
 		return returns ? fixed(result) : result;
 	};
 	adaptations.set(adaptation, made);
-	return made;
+	return standingFor(made, called);
+}
+
+/** `called`, which takes each reference as its `Ref` or as the value, for code that hands it values. */
+export function takesEither(called: (...handed: never[]) => unknown): (...handed: unknown[]) => unknown;
+export function takesEither(called: unknown): unknown {
+	return called;
+}
+
+/** `value`, the part of a type parameter's that lies at `place`: an object lies there itself. */
+export function placedGenericPart<T>(value: T | Ref<T>, place: PlaceAddress): T | Ref<T> {
+	if (isRef(value)) return new PlacedRef(value, place);
+	return typeof value === "object" && value !== null ? placedPart(value, place) : new PlacedRef(fixed(value), place);
 }
 
 /** The trait object `object`, made of a place that lies at `place`. */
