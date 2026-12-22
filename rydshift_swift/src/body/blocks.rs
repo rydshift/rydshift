@@ -363,7 +363,13 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             }
         }
+        // One whose place the crate reads keeps where that lies, which an alias has none for.
+        let is_read = matches!(
+            ty,
+            Type::Reference { pointee, .. } if self.module.addressed_pointee(pointee)
+        );
         if self.place_only.contains(&local)
+            && !is_read
             && let Some(initializer) = initializer
             && let ExpressionKind::Borrow {
                 mutable: true,

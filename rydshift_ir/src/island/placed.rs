@@ -8,7 +8,12 @@ impl Island {
     /// Whether text it is lent may cross with where it lies in the program: an export of it
     /// reads addresses, and a parameter may hold text.
     pub fn places_lent_text(&self) -> bool {
-        let placed = match &self.reached {
+        self.reads_addresses() && self.params.iter().any(|param| param.ty.may_hold_text())
+    }
+
+    /// Whether an export of it reads the addresses of what it is lent.
+    pub fn reads_addresses(&self) -> bool {
+        match &self.reached {
             Reached::Whole(export) | Reached::Proxies { export, .. } => {
                 export.lent_text == LentText::Placed
             }
@@ -16,8 +21,7 @@ impl Island {
                 .each
                 .iter()
                 .any(|instance| instance.export.lent_text == LentText::Placed),
-        };
-        placed && self.params.iter().any(|param| param.ty.may_hold_text())
+        }
     }
 }
 

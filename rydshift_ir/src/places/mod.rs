@@ -25,7 +25,7 @@ pub use roots::{
 
 pub use addressed::{Addressed, CrateAddresses};
 pub use dereferenced::dereferenced_calls;
-pub use formatted::{formatted_elements, formatted_reference, read_again};
+pub use formatted::{formatted_elements, formatted_guard, formatted_reference, read_again};
 pub use instances::ParameterInstances;
 pub use kept::{Keeping, KeptReferences};
 pub use parameters::{Parameter, Use};
@@ -41,6 +41,9 @@ use crate::types::Type;
 #[derive(Default)]
 pub struct Addresses {
     read: Vec<Type>,
+    /// What the crate's shared references keep the places of already, which a pointer to each is
+    /// made of a named place for, whatever reads its address.
+    addressed: Vec<Type>,
     unplaced: Vec<(Type, SpanId)>,
     /// What a reference reaches a part of where a pointer to the part is made of no place the
     /// back end can name, with the part.
@@ -53,6 +56,26 @@ pub struct Addresses {
 }
 
 impl Addresses {
+    /// What a generation that keeps the places of references to `addressed` finds, the reads of
+    /// addresses the generations before it found being `read`.
+    pub fn of(addressed: &Addressed, read: Vec<Type>) -> Self {
+        Self {
+            read,
+            addressed: addressed.types().to_vec(),
+            ..Self::default()
+        }
+    }
+
+    /// The types the crate reads the addresses of pointers to.
+    pub fn reads(&self) -> &[Type] {
+        &self.read
+    }
+
+    /// Whether the address of a pointer to `made` may be read, or what is reached through one.
+    fn may_be_read(&self, made: &Type) -> bool {
+        self.addressed.contains(made) || self.read.iter().any(|read| meets(read, made))
+    }
+
     /// The address of a pointer to `pointee` is read.
     pub fn read(&mut self, pointee: &Type) {
         if !self.read.contains(pointee) {
@@ -92,7 +115,7 @@ impl Addresses {
     /// The pointers made of places the back end cannot name whose addresses the crate may read,
     /// with where each was made.
     fn made(&self) -> Vec<(&Type, SpanId)> {
-        let read = |made: &Type| self.read.iter().any(|read| meets(read, made));
+        let read = |made: &Type| self.may_be_read(made);
         let placed = parameters::placed(
             &self.parameters,
             read,
@@ -121,14 +144,13 @@ impl Addresses {
     /// may read, and of what they were reached through, which a generation of the crate that
     /// addresses them makes of named places.
     pub fn refused(&self) -> Vec<Type> {
-        let read = |made: &Type| self.read.iter().any(|read| meets(read, made));
         self.made()
             .into_iter()
             .map(|(made, _)| made.clone())
             .chain(
                 self.through
                     .iter()
-                    .filter(|(_, part)| read(part))
+                    .filter(|(_, part)| self.may_be_read(part))
                     .map(|(holder, _)| holder.clone()),
             )
             .collect()
@@ -212,7 +234,7 @@ fn meets(read: &Type, made: &Type) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Addresses, meets};
+    use super::{Addressed, Addresses, meets};
     use crate::call::TraitId;
     use crate::generics::{GenericArgument, GenericParamId, ParamOwner, Placeholder};
     use crate::std_item::{StdTrait, StdType};
@@ -273,5 +295,20 @@ mod tests {
         assert!(addresses.refused().is_empty());
         addresses.read(&Type::Char);
         assert_eq!(addresses.refused(), vec![Type::Char, Type::Bool]);
+    }
+    #[test]
+    fn a_generic_type_kept_already_is_a_read_of_nothing_else() {
+        let span = SpanId {
+            krate: CrateKey(0),
+            index: 0,
+        };
+        let addressed = Addressed::default()
+            .grown(vec![parameter()])
+            .unwrap_or_default();
+        let mut addresses = Addresses::of(&addressed, vec![Type::Char]);
+        addresses.unplaced(Type::Bool, span);
+        assert!(addresses.refused().is_empty());
+        addresses.unplaced(parameter(), span);
+        assert_eq!(addresses.refused(), vec![parameter()]);
     }
 }

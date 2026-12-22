@@ -354,6 +354,18 @@ impl<'ir> Lowering<'ir, '_> {
         proof: &Proof,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // The proof writes the field's value, whichever reference it is reached through.
+        self.unread_in(std::slice::from_ref(field), |lowering| {
+            lowering.shown_value(field, proof, out)
+        })
+    }
+
+    fn shown_value(
+        &mut self,
+        field: &'ir Expression,
+        proof: &Proof,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let shown = &proof.trait_ref.self_ty;
         let mut reached = without_copy(field.unscoped());
         loop {

@@ -12,7 +12,8 @@ use crate::symbol::{LocalId, SpanId};
 use crate::types::Type;
 use crate::walk_ref::visit_expression;
 
-use super::roots::{scoped_value, uncopied};
+use super::guards::dereferenced_guard;
+use super::roots::{PlaceRoot, place_root, scoped_value, uncopied};
 
 /// The reference whose referent `argument`, the `&T` a formatting argument is made of, borrows:
 /// `r` of `&r`, and of `&*args.N` the reference the tuple `args` was given at `N` as `&r`.
@@ -65,6 +66,12 @@ pub fn formatted_elements(body: &Body) -> Vec<SpanId> {
         let mut index = 0;
         while let Some(element) = bound_element(body, tuple, index) {
             spans.push(element.span);
+            // `&r` of a reference `r` hands the placeholder `r`, which it reads through.
+            if let ExpressionKind::Borrow { place, .. } = &uncopied(element).kind
+                && matches!(place.ty, Type::Reference { .. })
+            {
+                spans.push(uncopied(place).span);
+            }
             index = index.saturating_add(1);
         }
     }
@@ -103,6 +110,21 @@ fn bound_element(body: &Body, local: LocalId, index: usize) -> Option<&Expressio
         }
     });
     found
+}
+
+/// Whether `reference` borrows what a guard lends, or a part of it, whose place the guard says once
+/// it is asked: the tuple `format_args!` binds holds it where it lies.
+pub fn formatted_guard(reference: &Expression) -> bool {
+    let ExpressionKind::Borrow { place, .. } = &uncopied(reference).kind else {
+        return false;
+    };
+    let Some((PlaceRoot::Referred(inner), _)) = place_root(place) else {
+        return false;
+    };
+    matches!(
+        &uncopied(inner).kind,
+        ExpressionKind::Call { call, arguments } if dereferenced_guard(call, arguments).is_some()
+    )
 }
 
 /// Whether the reference `reference` reads only places, so making it again where it is formatted

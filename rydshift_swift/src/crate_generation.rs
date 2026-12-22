@@ -11,7 +11,7 @@ use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::host::swift::isolation::MainActorItems;
-use rydshift_ir::places::{CrateAddresses, ParameterInstances};
+use rydshift_ir::places::{Addresses, CrateAddresses, ParameterInstances};
 use rydshift_ir::plugin::Kept;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::translation::Panics;
@@ -34,6 +34,8 @@ pub(crate) fn generated(
     let nothrow = nothrow::infer(krate, &index, &decisions, items);
     let mut addressed = CrateAddresses::of(krate);
     let instances = ParameterInstances::of(krate);
+    // A reference to what a linked crate reads the address of may reach that reading.
+    let mut read = addressed.own().types().to_vec();
     // The crate is generated again with shared references to what a generation refused
     // pointers to places it cannot name of addressed, until it refuses none.
     let (mut files, kept) = loop {
@@ -48,17 +50,15 @@ pub(crate) fn generated(
             main_actor: &main_actor,
             decisions: decisions.clone(),
             nothrow: nothrow.clone(),
-            addresses: RefCell::new(rydshift_ir::places::Addresses::default()),
+            addresses: RefCell::new(Addresses::of(addressed.own(), std::mem::take(&mut read))),
             addressed: &addressed,
         };
-        // What a generation addressed is read as it was, though the reading is now placed.
-        for pointee in addressed.own().types() {
-            context.addresses.borrow_mut().read(pointee);
-        }
         let files = generated_modules(&context, krate, items);
         context.addresses.borrow_mut().instance(&instances);
         let refused = context.addresses.borrow().refused();
         if let Some(grown) = addressed.grown(refused) {
+            // What this one read is read still, though the reading is placed in the next.
+            read = context.addresses.borrow().reads().to_vec();
             drop(context);
             addressed = grown;
             continue;

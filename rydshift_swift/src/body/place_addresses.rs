@@ -470,6 +470,10 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// Records that a pointer to `pointee` was made at `span` of a place Swift cannot name.
     pub(crate) fn unplaced(&self, pointee: &Type, span: SpanId) {
+        if let Some(item) = self.yielding {
+            self.taint_addressed(item);
+            return;
+        }
         self.module
             .context
             .addresses

@@ -70,6 +70,9 @@ impl<'a> TsCodegen<'_, 'a> {
             _ => self.referent_address(operand),
         };
         let Some(lying) = lying else {
+            if let ExpressionKind::Borrow { place, .. } = &borrow.kind {
+                self.reached_through(place, pointee);
+            }
             self.unplaced(pointee, span);
             return made;
         };

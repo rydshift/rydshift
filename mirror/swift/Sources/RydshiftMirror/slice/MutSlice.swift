@@ -181,7 +181,7 @@ public struct MutSlice<Subject> {
                     all.replaceSubrange(bounds, with: written)
                 }
             },
-            exchange: nil, placeAddress: nil, window: HeldWindow(self))
+            exchange: nil, placeAddress: row.flatMap { elementPlace(start, $0) }, window: HeldWindow(self))
     }
 
     public var genericPlace: MutRef<ArraySlice<Subject>> { lent }

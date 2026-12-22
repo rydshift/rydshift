@@ -213,6 +213,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let Type::Reference { pointee, .. } = &expression.ty else {
             return self.compile_expr(expression);
         };
+        // An object, and the array a slice is, lies in itself wherever it is handed.
+        if matches!(**pointee, Type::Slice(_)) || !self.held_by_value(pointee) {
+            return self.compile_expr(expression);
+        }
         let pointee = pointee.as_ref().clone();
         let inner = without_copy(expression);
         if self.holds_addressed(inner) {
@@ -245,6 +249,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             if lying.is_none() {
                 if let Some(placed) = self.placed_guarded_part(inner, place) {
                     return placed;
+                }
+                // `&*r` of what only a call gives as a `&mut` is that `Ref`, which keeps its place.
+                if let ExpressionKind::Deref(referent) = &without_copy(place).kind
+                    && matches!(referent.ty, Type::Reference { mutable: true, .. })
+                    && self.addressed_mutable_pointee(&pointee)
+                {
+                    return self.compile_expr(referent);
                 }
                 self.reached_through(place, &pointee);
             }
@@ -292,6 +303,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if let Some(placed) = self.placed_lent(inner) {
             return placed;
         }
+        self.given_through(inner, &pointee);
         let value = self.compile_expr(expression);
         let fixed = self
             .js
@@ -396,6 +408,28 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         ))
     }
 
+    /// What the parameter of type `ty`, a reference to `pointee`, is handed no place of where the
+    /// call its function is handed to feeds it `fed`. `None` where it is handed the `Ref` of a
+    /// value held by value or, as a reference to a type parameter, an object.
+    fn unfed<'ty>(
+        &self,
+        fed: Option<&'ty Type>,
+        ty: &Type,
+        pointee: &'ty Type,
+    ) -> Option<&'ty Type> {
+        if fed == Some(ty) {
+            return None;
+        }
+        let Some(Type::Reference { pointee: item, .. }) = fed.filter(|_| generic_pointee(pointee))
+        else {
+            return Some(pointee);
+        };
+        let placed = !self.held_by_value(item)
+            || matches!(**item, Type::Slice(_))
+            || self.addressed_pointee(item);
+        (!placed).then_some(item.as_ref())
+    }
+
     /// The function `symbol` as a value, which code calls with addressed references as their
     /// `Ref`s or, as the standard library and generic code do, as their values: one it takes as
     /// the value is read through, and one it takes as its `Ref` is made one, of no address, unless
@@ -422,8 +456,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             let at = self.js.number(crate::index_number(position));
             if !self.signature_ref(callee.function, Slot::Parameter(position), ty) {
                 valued.push(at);
-            } else if fed.as_ref() != Some(ty.as_ref()) {
-                self.unplaced(pointee, span);
+            } else if let Some(refused) = self.unfed(fed.as_ref(), ty, pointee) {
+                self.unplaced(refused, span);
                 refs.push(at);
             }
         }

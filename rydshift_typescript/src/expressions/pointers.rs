@@ -183,6 +183,12 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return self.compile_addressed(operand, Keeping::Elsewhere);
         }
+        if let ExpressionKind::Borrow { place, .. } = &without_copy(operand).kind
+            && self.held_by_value(&place.ty)
+            && let Some(placed) = self.placed_guarded_part(without_copy(operand), place)
+        {
+            return placed;
+        }
         let made = self.unplaced_pointer(operand, span);
         let within = self.laid_or_handed(within, without_copy(operand).span);
         self.placed_pointer(made, operand, within, span)

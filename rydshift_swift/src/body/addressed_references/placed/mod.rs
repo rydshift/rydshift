@@ -231,6 +231,8 @@ impl<'ir> Lowering<'ir, '_> {
         } = &inner.kind
             && let Type::Reference { pointee: array, .. } = &operand.ty
             && matches!(**array, Type::Array { .. })
+            && !self.module.addressed_pointee(array)
+            && self.literal_address(operand).is_none()
             && self.referent_address(operand).is_none()
         {
             self.through_row(array, element, at);

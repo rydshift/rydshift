@@ -3,10 +3,12 @@
 
 use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::item::Param;
 use rydshift_ir::places::Keeping;
 use rydshift_ir::symbol::LocalId;
 
 use super::super::Lowering;
+use super::super::patterns::bound::bound_locals;
 use super::super::references::without_copy;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -76,6 +78,17 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// `called` is the tuple an impl of a function trait is called with: each reference it holds,
+    /// and each its pattern binds, may have no place.
+    pub(crate) fn call_with(&mut self, called: Option<&Param>) {
+        self.called_with = called.map(|called| called.local);
+        if let Some(pattern) = called.and_then(|called| called.pattern.as_ref()) {
+            for (local, _) in bound_locals(pattern) {
+                self.taint_addressed(local);
+            }
+        }
+    }
+
     /// `lower`, with each of `kept` handed as an addressed reference's `MutRef`; those it did not
     /// read are forgotten after it.
     pub(crate) fn keeping<Made>(
@@ -98,21 +111,19 @@ impl<'ir> Lowering<'ir, '_> {
         lower: impl FnOnce(&mut Self) -> Made,
     ) -> Made {
         let before = self.unread.len();
-        for operand in operands {
-            let mut reached = without_copy(operand.unscoped());
-            loop {
-                if self.module.held_reference(&reached.ty) {
-                    self.unread.push(reached.span);
-                }
-                reached = match &reached.kind {
-                    ExpressionKind::Borrow { place, .. } => without_copy(place.unscoped()),
-                    ExpressionKind::Coerce { operand, .. }
-                    | ExpressionKind::Deref(operand)
-                    | ExpressionKind::Temporary { value: operand, .. } => {
-                        without_copy(operand.unscoped())
-                    }
-                    _ => break,
-                };
+        let mut reached: Vec<&Expression> = operands.iter().collect();
+        while let Some(operand) = reached.pop() {
+            let operand = without_copy(operand.unscoped());
+            if self.module.held_reference(&operand.ty) {
+                self.unread.push(operand.span);
+            }
+            match &operand.kind {
+                ExpressionKind::Borrow { place, .. } => reached.push(place),
+                ExpressionKind::Coerce { operand, .. }
+                | ExpressionKind::Deref(operand)
+                | ExpressionKind::Temporary { value: operand, .. } => reached.push(operand),
+                ExpressionKind::Tuple(parts) => reached.extend(parts),
+                _ => {}
             }
         }
         let made = lower(self);

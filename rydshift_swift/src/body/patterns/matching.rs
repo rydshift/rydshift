@@ -68,7 +68,15 @@ impl<'ir> Lowering<'ir, '_> {
         {
             return self.place(scrutinee, out);
         }
-        let value = self.held_operand(scrutinee, out)?;
+        // A reference patterns only take apart is no place of theirs: each part they bind says
+        // where it lies (`place_bound`).
+        let value = if patterns.iter().all(|pattern| takes_apart(pattern)) {
+            self.unread_in(std::slice::from_ref(scrutinee), |lowering| {
+                lowering.held_operand(scrutinee, out)
+            })?
+        } else {
+            self.held_operand(scrutinee, out)?
+        };
         self.spill_typed(value, &scrutinee.ty, span, out)
     }
 
@@ -422,4 +430,22 @@ fn held(scrutinee: &Expression) -> &Expression {
 /// it is a part, or by the scope of a temporary.
 fn keeps_rest(scrutinee: &Expression) -> bool {
     held(scrutinee).part_of_local().is_some()
+}
+
+/// Whether `pattern`, matched against a reference, goes through it and binds nothing to the
+/// reference itself.
+fn takes_apart(pattern: &Pattern) -> bool {
+    match pattern {
+        Pattern::Deref { .. } | Pattern::Wildcard | Pattern::Never => true,
+        Pattern::Or { alternatives, .. } => alternatives.iter().all(takes_apart),
+        Pattern::Binding { .. }
+        | Pattern::BindingAt { .. }
+        | Pattern::DerefCall { .. }
+        | Pattern::Literal { .. }
+        | Pattern::Range { .. }
+        | Pattern::Slice { .. }
+        | Pattern::Tuple(_)
+        | Pattern::Adt { .. }
+        | Pattern::StdAdt { .. } => false,
+    }
 }

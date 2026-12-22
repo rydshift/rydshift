@@ -17,7 +17,7 @@ use rydshift_ir::types::{Type, Tys};
 use super::Lowering;
 use super::adts::VariantOf;
 use super::operators::infix;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 use alternatives::Alternative;
 use derefs::DerefCall;
@@ -377,6 +377,17 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// The Swift type of what a pattern binds to `local`, of type `ty`: of a reference held as the
+    /// value it refers to, that value's.
+    fn bound_type(&self, local: LocalId, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        match ty {
+            Type::Reference { pointee, .. } if self.valued.contains(&local) => {
+                self.ty(pointee, span)
+            }
+            _ => self.ty(ty, span),
+        }
+    }
+
     /// Declares each local `matched` binds, and gives those with glue, which the code the
     /// pattern guards owns.
     pub(crate) fn bind(
@@ -397,12 +408,7 @@ impl<'ir> Lowering<'ir, '_> {
             let ty = declared.ty.clone();
             let glue = self.module.has_glue(&ty, declared.span)?;
             let mutable = self.variable(local);
-            let swift_type = match &ty {
-                Type::Reference { pointee, .. } if self.valued.contains(&local) => {
-                    self.ty(pointee, span)?
-                }
-                _ => self.ty(&ty, span)?,
-            };
+            let swift_type = self.bound_type(local, &ty, span)?;
             let name = self.declare(local, span);
             if glue {
                 owned.push((local, name.clone()));

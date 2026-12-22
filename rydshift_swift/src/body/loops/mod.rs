@@ -11,6 +11,7 @@ use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{CallItem, Proof, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
+use rydshift_ir::places::names_reference;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::path::PathType;
@@ -89,7 +90,9 @@ impl<'ir> Lowering<'ir, '_> {
         if self.module.has_glue(&item.ty, item.span)? || self.module.has_glue(&iterable.ty, span)? {
             return self.owned_loop(looped, out);
         }
-        let iterated = self.iterated(iterable, iterator, at, out)?;
+        let iterated = self.yielding(item, iterable, |lowering| {
+            lowering.iterated(iterable, iterator, at, out)
+        })?;
         let label = self.label();
         self.targets.insert(
             id,
@@ -171,6 +174,21 @@ impl<'ir> Lowering<'ir, '_> {
         }
         self.targets.remove(&id);
         Some(())
+    }
+
+    /// `lower`, which lowers `iterable` for a loop of `item`: where naming the iterable runs
+    /// nothing, one of no place is refused where the item's place is read.
+    pub(super) fn yielding<Made>(
+        &mut self,
+        item: &Param,
+        iterable: &Expression,
+        lower: impl FnOnce(&mut Self) -> Made,
+    ) -> Made {
+        let item = names_reference(iterable).then_some(item.local);
+        let outer = std::mem::replace(&mut self.yielding, item);
+        let made = lower(self);
+        self.yielding = outer;
+        made
     }
 
     /// How the loop reaches the items of `iterable`, whose value is held where it must be.

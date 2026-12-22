@@ -23,7 +23,9 @@ pub(crate) mod standing;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::{Code, Function, Param};
-use rydshift_ir::places::{Keeping, Parameter, Use, formatted_reference, read_again};
+use rydshift_ir::places::{
+    Keeping, Parameter, Use, formatted_guard, formatted_reference, read_again,
+};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
@@ -163,6 +165,12 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if self.holds_addressed(inner) {
             let raw = self.stored_value(inner, out)?;
+            if let ExpressionKind::TupleField { base, .. } = &inner.kind
+                && let ExpressionKind::Local(called) = &without_copy(base).kind
+                && self.called_with == Some(*called)
+            {
+                return Some(self.unplaced_addressed(raw, pointee, keeping, span));
+            }
             if let ExpressionKind::Local(local) = &inner.kind {
                 match keeping {
                     Keeping::Local(to) => self.copy_addressed(*local, to),
@@ -224,7 +232,16 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 return placed;
             }
+            // `&*r` of what only a call gives as a `&mut` is that `MutRef`, which keeps its place.
+            if lying.is_none()
+                && let ExpressionKind::Deref(referent) = &without_copy(place).kind
+                && matches!(referent.ty, Type::Reference { mutable: true, .. })
+                && self.module.addressed_pointee(pointee)
+            {
+                return self.value(referent, out);
+            }
             let value = self.value(place, out)?;
+            let lying = lying.or_else(|| self.object_address(&value, pointee));
             return Some(match lying {
                 Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![
                     Argument::unlabelled(value),
@@ -248,7 +265,17 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(placed) = self.placed_lent(inner, out) {
             return placed;
         }
+        self.given_through(inner, pointee);
         let value = self.value(expression, out)?;
+        if let Some(lying) = self.object_address(&value, pointee) {
+            return Some(Runtime::RawPointers.value().member("fixed").call_with(vec![
+                Argument::unlabelled(value),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: lying,
+                },
+            ]));
+        }
         // What a pattern bound lies where the driver measured it, where that is named.
         if let ExpressionKind::Local(local) = &inner.kind
             && let Some(lying) = self.known_place(*local)
@@ -336,9 +363,17 @@ impl<'ir> Lowering<'ir, '_> {
         if let [argument] = arguments
             && let Some(reference) = formatted_reference(self.body, argument)
             && reference.ty == *formatted
-            && read_again(reference)
         {
-            return self.addressed(reference, Keeping::Elsewhere, out);
+            if read_again(reference) {
+                // The tuple's other readers read its value alone; this one reads its place.
+                let unread = std::mem::take(&mut self.unread);
+                let made = self.addressed(reference, Keeping::Elsewhere, out);
+                self.unread = unread;
+                return made;
+            }
+            if formatted_guard(reference) {
+                return None;
+            }
         }
         self.unplaced(pointee, span);
         None
@@ -353,12 +388,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> SwiftExpression {
         match keeping {
-            Keeping::Local(local) => {
-                let refused = self.kept_references.borrow_mut().unplaced_in(local);
-                for used in refused {
-                    self.refuse(used);
-                }
-            }
+            Keeping::Local(local) => self.taint_addressed(local),
             Keeping::Elsewhere if self.unread.contains(&span) => {}
             Keeping::Elsewhere => self.refuse(Use {
                 pointee: pointee.clone(),
@@ -367,6 +397,14 @@ impl<'ir> Lowering<'ir, '_> {
             }),
         }
         made
+    }
+
+    /// `local` may hold a reference of no place, which each use of its place then refuses.
+    pub(crate) fn taint_addressed(&self, local: LocalId) {
+        let refused = self.kept_references.borrow_mut().unplaced_in(local);
+        for used in refused {
+            self.module.context.addresses.borrow_mut().refuse(used);
+        }
     }
 
     /// `to` is given the reference `from` holds.
@@ -392,6 +430,10 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// A use of a reference of no place, refused where its place may be read.
     fn refuse(&self, used: Use) {
+        if let Some(item) = self.yielding {
+            self.taint_addressed(item);
+            return;
+        }
         self.module.context.addresses.borrow_mut().refuse(used);
     }
 

@@ -74,12 +74,13 @@ impl<'ir> TsCodegen<'ir, '_> {
         if !names_parameter(declared) || !self.addressed.own().holds(declared) {
             return;
         }
-        self.refuse_unaddressed(&argument.ty, argument.span);
+        self.refuse_unaddressed(&argument.ty, declared, argument.span);
     }
 
     /// Refuses the shared reference type `ty` at `span` where what it points at is held by value
     /// but not addressed, and has no place of its own as a slice, text or a trait object does.
-    fn refuse_unaddressed(&self, ty: &Type, span: rydshift_ir::symbol::SpanId) {
+    /// `declared` is what the trait declares there, whose place every impl takes, whatever reads it.
+    fn refuse_unaddressed(&self, ty: &Type, declared: &Type, span: rydshift_ir::symbol::SpanId) {
         let Type::Reference {
             mutable: false,
             pointee,
@@ -97,6 +98,9 @@ impl<'ir> TsCodegen<'ir, '_> {
             return;
         }
         self.unplaced(pointee, span);
+        self.addresses
+            .borrow_mut()
+            .through(pointee.as_ref().clone(), declared.clone());
     }
 
     /// Refuses the receiver `receiver` of `function`, an impl's method, where its trait's method
@@ -112,7 +116,12 @@ impl<'ir> TsCodegen<'ir, '_> {
             return;
         };
         if self.kept_receiver(method) {
-            self.refuse_unaddressed(receiver, span);
+            if let Some(Type::Reference {
+                pointee: declared, ..
+            }) = method.params.first()
+            {
+                self.refuse_unaddressed(receiver, declared, span);
+            }
             return;
         }
         if let (
@@ -129,6 +138,9 @@ impl<'ir> TsCodegen<'ir, '_> {
             && self.addressed_pointee(kept)
         {
             self.unplaced(declared, span);
+            self.addresses
+                .borrow_mut()
+                .through(declared.as_ref().clone(), kept.as_ref().clone());
         }
     }
 

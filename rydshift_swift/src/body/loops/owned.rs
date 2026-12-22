@@ -32,7 +32,9 @@ impl<'ir> Lowering<'ir, '_> {
             let made = self.iterator_of(value, &iterable.ty, &[], span)?;
             Iterated::Stepped(self.spill(made, out))
         } else {
-            self.iterated(iterable, iterator, at, out)?
+            self.yielding(item, iterable, |lowering| {
+                lowering.iterated(iterable, iterator, at, out)
+            })?
         };
         let (next, dropped) = match iterated {
             Iterated::Stepped(stepped) => {

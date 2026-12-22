@@ -7,12 +7,13 @@ use rydshift_ir::body::{BoundElement, BoundPart};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::places::{
-    Keeping, bound_parts, names_reference, place_root, scoped_value, temporary,
+    Keeping, PlaceRoot, bound_parts, names_reference, place_root, scoped_value, temporary,
 };
 use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::calls::placed_lends::Held;
 use super::super::names::value_case;
 use super::super::place::PatternPlace;
 use super::super::runtime::RuntimeValue;
@@ -42,9 +43,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut given: Option<String> = None;
         let mut made: Option<String> = None;
         for (part, pointee, _) in bound_parts(body, patterns) {
-            if self.lent_part(pointee, matched.span).is_none() {
+            let Some(held) = self.lent_part(pointee, matched.span) else {
                 continue;
-            }
+            };
             // A reference only running `matched` gives is asked for once, before it is matched.
             if part.referred && !names_reference(matched) && given.is_none() {
                 given = self.given_reference(scrutinee);
@@ -70,6 +71,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.bound_root_address(matched, &part)
             };
             let Some(lying) = lying else {
+                if held == Held::Object {
+                    self.unplaced(pointee, matched.span);
+                }
                 // What the reference refers to is addressed for the part, where it is not yet.
                 if part.referred
                     && part.element.is_none()
@@ -177,7 +181,9 @@ impl<'a> TsCodegen<'_, 'a> {
         part: &BoundPart,
     ) -> Option<JsExpression<'a>> {
         if part.referred {
-            self.referent_address(matched)
+            self.referent_address(matched).or_else(|| {
+                self.named_root(&PlaceRoot::Referred(matched), Some(part.within.into()))
+            })
         } else {
             self.named_root(&place_root(matched)?.0, Some(part.within.into()))
         }

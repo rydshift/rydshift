@@ -51,13 +51,23 @@ enum Storage {
 }
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    /// Whether `pointee` is an object that lies, as a part of another, where the part does, as the
+    /// crate reads the addresses of references to its type.
+    fn placed_object_part(&self, pointee: &Type) -> bool {
+        matches!(pointee, Type::Adt(..))
+            && !self.held_by_value(pointee)
+            && self.addressed.own().holds(pointee)
+    }
+
     /// Starts what `body` reserves storage for and keeps the places of.
     pub(crate) fn start_place_addresses(&self, body: &Body) {
         *self.place_addresses.borrow_mut() = PlaceAddresses {
             places: AddressedPlaces::of(
                 body,
-                &|pointee| self.addressed_pointee(pointee),
-                &|pointee| self.addressed_mutable_pointee(pointee),
+                &|pointee| self.addressed_pointee(pointee) || self.placed_object_part(pointee),
+                &|pointee| {
+                    self.addressed_mutable_pointee(pointee) || self.placed_object_part(pointee)
+                },
             ),
             storage: BTreeMap::new(),
             known: BTreeMap::new(),

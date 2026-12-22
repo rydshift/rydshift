@@ -23,7 +23,7 @@ use super::placed::bytes;
 use super::placed::collections::collection_row;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
-use crate::types::mutable_reference_is_object;
+use crate::types::{Addressing, mutable_reference_is_object};
 
 /// The placed borrow of a `RefCell` `item` is, and whether it panics where the cell is borrowed.
 fn placed_borrow(item: StdItem) -> Option<(&'static str, bool)> {
@@ -290,6 +290,38 @@ impl<'ir> Lowering<'ir, '_> {
                 value: lying,
             },
         ]))
+    }
+
+    /// Where `value`, what a reference to `pointee` refers to, lies where it is an object of the
+    /// runtime's: in itself. `None` for a value of any other type.
+    pub(super) fn object_address(
+        &self,
+        value: &SwiftExpression,
+        pointee: &Type,
+    ) -> Option<SwiftExpression> {
+        (self.module.pointer_addressing(pointee) == Some(Addressing::Object))
+            .then(|| Runtime::PlaceAddress.value().call(vec![value.clone()]))
+    }
+
+    /// `call`, a call of a function of the crate's that gives a reference to one of its type
+    /// parameters, gives a reference to `part`: where that lies, once the function keeps it.
+    pub(super) fn given_through(&self, call: &Expression, part: &Type) {
+        if let ExpressionKind::Call { call, .. } = &call.kind
+            && let CallItem::Function(symbol) = &call.item
+            && let Some((_, callee)) = self.module.context.index.function(*symbol)
+            && let Type::Reference {
+                mutable: false,
+                pointee: declared,
+            } = &callee.output
+            && matches!(**declared, Type::Parameter(_))
+            && !self.module.addressed_pointee(declared)
+        {
+            self.module
+                .context
+                .addresses
+                .borrow_mut()
+                .through(declared.as_ref().clone(), part.clone());
+        }
     }
 
     /// `lent`, the runtime's entry of a map that `entry` is, which lends its value where it lies

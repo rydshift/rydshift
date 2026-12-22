@@ -3,7 +3,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::places::{Keeping, formatted_reference, read_again};
+use rydshift_ir::places::{Keeping, formatted_guard, formatted_reference, read_again};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, Written};
@@ -46,9 +46,13 @@ impl<'a> TsCodegen<'_, 'a> {
             .and_then(|(body, argument)| formatted_reference(body, argument));
         if let Some(reference) = reference
             && reference.ty == *formatted
-            && read_again(reference)
         {
-            return self.compile_addressed(reference, Keeping::Elsewhere);
+            if read_again(reference) {
+                return self.compile_addressed(reference, Keeping::Elsewhere);
+            }
+            if formatted_guard(reference) {
+                return value;
+            }
         }
         self.unplaced(pointee, span);
         value

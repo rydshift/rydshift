@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use oxc_allocator::Allocator;
 use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
-use rydshift_ir::places::{Addressed, CrateAddresses, ParameterInstances};
+use rydshift_ir::places::{Addressed, Addresses, CrateAddresses, ParameterInstances};
 use rydshift_ir::plugin::{Islands, Kept};
 
 use super::decisions::{ItemDecisions, TsProgram};
@@ -41,6 +41,8 @@ pub(super) fn generated(
     // What the crates it links address, its code hands and takes addressed as they do.
     let mut addressed = CrateAddresses::of(lowered.krate);
     let instances = ParameterInstances::of(lowered.krate);
+    // A reference to what a linked crate reads the address of may reach that reading.
+    let mut read = addressed.own().types().to_vec();
     loop {
         let kept = Kept::default();
         let context = CrateContext {
@@ -57,18 +59,15 @@ pub(super) fn generated(
                 lowered.items,
             ),
             kernels: KernelUse::new(lowered.islands),
-            addresses: RefCell::default(),
+            addresses: RefCell::new(Addresses::of(addressed.own(), std::mem::take(&mut read))),
             addressed: &addressed,
         };
-        // A reference to what a linked crate reads the address of may reach that reading, and
-        // one a generation addressed is read as it was, though the reading is now placed.
-        for pointee in addressed.own().types() {
-            context.addresses.borrow_mut().read(pointee);
-        }
         let files = modules(&context);
         context.addresses.borrow_mut().instance(&instances);
         let refused = context.addresses.borrow().refused();
         if let Some(grown) = addressed.grown(refused) {
+            // What this one read is read still, though the reading is placed in the next.
+            read = context.addresses.borrow().reads().to_vec();
             drop(context);
             addressed = grown;
             continue;

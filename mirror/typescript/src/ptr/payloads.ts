@@ -1,7 +1,7 @@
 // What an option, a result and a cell's guard lend where the program reads the addresses of
 // references to it: each part at the place it lies at in what holds it.
 import { BorrowRef, guardedObject, type Lender, lendsAt, map as mapBorrowRef, transferBorrowRef } from "../cell/borrow-guards.ts";
-import { elementPlace, type PlaceAddress } from "../lang/address.ts";
+import { type PlaceAddress, rowPlace } from "../lang/address.ts";
 import { isRef, placeOfRef, type Ref } from "../lang/ref.ts";
 import { type Option, some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
@@ -51,12 +51,21 @@ export function guarded<T>(guard: Lender<T>): Ref<T> {
 }
 
 /**
- * `Ref::map` to a part held by value whose address the program reads: `operation` gives the
- * reference to where it lies, and takes one of what `source` lends where `byValue` says that is
- * held by value, or the object it is.
+ * `Ref::map` of what is held by value to a part held so whose address the program reads:
+ * `operation` takes the reference to where the one lies and gives that to where the other does.
  */
-export function mapGuardToRef<T, U>(source: BorrowRef<T>, operation: (lent: T | Ref<T>) => Ref<U>, byValue: boolean): BorrowRef<U> {
-	const held = { part: operation(byValue ? guarded(source) : guardedObject(source)) };
+export function mapGuardToRef<T, U>(source: BorrowRef<T>, operation: (lent: Ref<T>) => Ref<U>): BorrowRef<U> {
+	return guardOfPart(source, operation(guarded(source)));
+}
+
+/** The same of an object, which `operation` takes. */
+export function mapGuardObjectToRef<T, U>(source: BorrowRef<T>, operation: (lent: T) => Ref<U>): BorrowRef<U> {
+	return guardOfPart(source, operation(guardedObject(source)));
+}
+
+/** The guard of `part`, a part of what `source` lends, which it takes the borrow of. */
+function guardOfPart<T, U>(source: BorrowRef<T>, part: Ref<U>): BorrowRef<U> {
+	const held = { part };
 	transferBorrowRef(source);
 	return new BorrowRef({
 		owner: source.borrow.owner,
@@ -73,13 +82,13 @@ export function mapGuardFromRef<T, U>(source: BorrowRef<T>, operation: (lent: Re
 
 /**
  * Where the element of `row` at `index`, or `index` past the last back from the end where
- * `fromEnd`, lies, its elements `size` bytes at `align`; none where there is no such element.
+ * `fromEnd`, lies, its elements `size` bytes at `align`. A pattern that binds the element reads
+ * it only where there is one.
  */
 export function elementAddress(
 	row: readonly unknown[] | SliceMut<unknown>, index: number, fromEnd: boolean, size: bigint, align: bigint, lying?: PlaceAddress,
-): PlaceAddress | undefined {
-	if (index >= row.length) return undefined;
+): PlaceAddress {
 	const [array, start] = row instanceof SliceMut ? [row.array, row.start] : [row, 0];
 	laidOut(row, size, align, lying);
-	return elementPlace(array, start + (fromEnd ? row.length - 1 - index : index));
+	return rowPlace(array, size, align, BigInt(start + (fromEnd ? row.length - 1 - index : index)) * size);
 }

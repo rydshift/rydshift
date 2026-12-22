@@ -57,6 +57,9 @@ impl<'ir> Lowering<'ir, '_> {
         if !matches!(pointee, Type::Slice(_)) {
             return None;
         }
+        if let Some(half) = self.placed_half(expression, pointee, out) {
+            return Some(half);
+        }
         let span = expression.span;
         match &expression.kind {
             // A vector's slice is every element it holds.

@@ -4,7 +4,9 @@
 //! it is instantiated at. Any other slot takes and gives the value, as a trait's requirement
 //! declares it.
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{Function, TraitMethod};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -152,11 +154,28 @@ impl<'ir> SwiftCodegen<'ir> {
                 Some(crate::types::Addressing::Valued)
             )
         {
-            self.context
-                .addresses
-                .borrow_mut()
-                .unplaced(pointee.as_ref().clone(), span);
+            let mut addresses = self.context.addresses.borrow_mut();
+            addresses.unplaced(pointee.as_ref().clone(), span);
+            // Every impl takes the place its trait's method does, whatever reads it.
+            addresses.through(pointee.as_ref().clone(), declared.as_ref().clone());
         }
+    }
+
+    /// Whether `function` takes or gives as `declared`, an addressed reference to one of its type
+    /// parameters, what is a shared slice at the call, `handed`: the `MutRef` of the window
+    /// (`MutSlice.lent`), which keeps where its elements lie.
+    pub(crate) fn keeps_generic_slice(
+        &self,
+        function: &Function,
+        declared: &Type,
+        handed: &Type,
+    ) -> bool {
+        names_parameter(declared)
+            && self.addressed_parameter(function, declared)
+            && matches!(
+                handed,
+                Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Slice(_))
+            )
     }
 
     /// Whether `method` takes its receiver `&Self` as the `MutRef` of the place it was made of:
@@ -200,12 +219,22 @@ impl<'ir> SwiftCodegen<'ir> {
             && !self.held_reference(declared)
             && self.held_reference(param)
         {
-            self.context
-                .addresses
-                .borrow_mut()
-                .unplaced(pointee.as_ref().clone(), span);
+            let mut addresses = self.context.addresses.borrow_mut();
+            addresses.unplaced(pointee.as_ref().clone(), span);
+            if let Type::Reference { pointee: kept, .. } = param {
+                addresses.through(pointee.as_ref().clone(), kept.as_ref().clone());
+            }
         }
     }
+}
+
+/// Whether `trait_id` is a function trait, whose impls take what they are called with as a tuple
+/// a caller makes of references of any place or none.
+pub(crate) fn calls_through(trait_id: TraitId) -> bool {
+    matches!(
+        trait_id,
+        TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+    )
 }
 
 /// What `method` declares at `slot`.

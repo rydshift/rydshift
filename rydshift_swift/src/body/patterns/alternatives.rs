@@ -141,7 +141,7 @@ impl Lowering<'_, '_> {
                 );
                 return None;
             };
-            let output = self.ty(&declared.ty, span)?;
+            let output = self.bound_type(*local, &declared.ty, span)?;
             let bound = |alternative: &Alternative| {
                 alternative
                     .bindings

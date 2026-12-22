@@ -188,6 +188,12 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The locals of addressed references that hold the value they refer to
     /// (`addressed_references/`).
     pub(crate) valued: BTreeSet<LocalId>,
+    /// The item of the loop whose iterable is being lowered: one of no place is refused where the
+    /// item's is read.
+    pub(crate) yielding: Option<LocalId>,
+    /// The parameter an impl of a function trait takes what it is called with as, a tuple whose
+    /// references may have no place.
+    pub(crate) called_with: Option<LocalId>,
     /// What stands for the expressions lowered already, which lowering one again reads.
     pub(crate) standing: Vec<Standing<'ir>>,
     /// The closures handed to the standard call being lowered, each with what the call feeds it:
@@ -249,6 +255,8 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             handed_to: None,
             valued: BTreeSet::new(),
             standing: Vec::new(),
+            yielding: None,
+            called_with: None,
             std_closures: Vec::new(),
             unread: rydshift_ir::places::formatted_elements(body),
         }

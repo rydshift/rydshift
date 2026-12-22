@@ -20,7 +20,7 @@ pub(crate) mod signature;
 mod standard;
 pub(crate) mod traits;
 
-use crate::body::addressed_references::signatures::Slot;
+use crate::body::addressed_references::signatures::{Slot, calls_through};
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
@@ -287,6 +287,9 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut statements = lowering.place_storage();
         // Each parameter, and what its pattern binds, is owned by the body.
         let mut layers = Vec::new();
+        if matches!(member, Member::TraitImpl { trait_id, .. } if calls_through(trait_id)) {
+            lowering.call_with(params.get(1));
+        }
         for (position, param) in params.iter().enumerate() {
             // An addressed reference is taken as its `MutRef`, or as the value where code that
             // holds it as one calls the function.

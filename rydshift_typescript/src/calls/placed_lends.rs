@@ -238,9 +238,18 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "at"),
             [lying, bigint(first)],
         );
-        self.js.call(
+        // An option written `None` tells TypeScript nothing of what it holds.
+        let Some(part) = parts.first() else {
+            return made;
+        };
+        let lent = match held.first().copied().flatten() {
+            Some(Held::Value) => self.addressed_type(part),
+            Some(Held::Object) | None => self.compile_type(part),
+        };
+        self.js.call_typed(
             self.runtime_member(RuntimeValue::Ptr, "optionPlaced"),
-            [made, payload, placing(0)],
+            vec![self.compile_type(part), lent],
+            vec![made, payload, placing(0)],
         )
     }
 
@@ -277,9 +286,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 .call(self.runtime_member(RuntimeValue::Ptr, member), handed)
         };
         if self.addressed_pointee(part) {
-            let mut handed = operands;
-            handed.push(self.js.bool(from));
-            Ok(call("mapGuardToRef", handed))
+            let member = if from {
+                "mapGuardToRef"
+            } else {
+                "mapGuardObjectToRef"
+            };
+            Ok(call(member, operands))
         } else if from {
             Ok(call("mapGuardFromRef", operands))
         } else {
@@ -430,6 +442,25 @@ impl<'a> TsCodegen<'_, 'a> {
             self.addresses
                 .borrow_mut()
                 .through(holder.as_ref().clone(), part.clone());
+        }
+    }
+
+    /// `call`, a call of a function of the crate's that gives a reference to one of its type
+    /// parameters, gives a reference to `part`: where that lies, once the function keeps it.
+    pub(crate) fn given_through(&self, call: &Expression, part: &Type) {
+        if let ExpressionKind::Call { call, .. } = &call.kind
+            && let CallItem::Function(symbol) = &call.item
+            && let Some(callee) = self.index.function(*symbol)
+            && let Type::Reference {
+                mutable: false,
+                pointee: declared,
+            } = &callee.function.output
+            && matches!(**declared, Type::Parameter(_))
+            && !self.addressed.own().holds(declared)
+        {
+            self.addresses
+                .borrow_mut()
+                .through(declared.as_ref().clone(), part.clone());
         }
     }
 }

@@ -10,11 +10,11 @@ mod boxed_selves;
 mod glues;
 pub(super) mod trait_methods;
 
-use crate::body::addressed_references::signatures::Slot;
+use crate::body::addressed_references::signatures::{Slot, calls_through};
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
-use rydshift_ir::item::Function;
+use rydshift_ir::item::{Code, Function};
 use rydshift_ir::places::Parameter;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -27,6 +27,7 @@ use crate::index::Owner;
 use crate::items::folds;
 use crate::items::inout::member_place;
 use crate::items::names::method_name;
+use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::substituted::substituted;
 use crate::witnesses::Instantiated;
@@ -245,9 +246,24 @@ impl<'ir> Lowering<'ir, '_> {
                 kept.push(argument);
             }
         }
-        let passed_arguments = self.keeping(kept, |lowering| {
-            lowering.passed_arguments(&passed, arguments, span, out)
-        });
+        let pass = |lowering: &mut Self| {
+            lowering.keeping(kept, |lowering| {
+                lowering.passed_arguments(&passed, arguments, span, out)
+            })
+        };
+        // An island reads a copy of what each argument holds, where it reads no address, and an
+        // impl of a function trait refuses where it reads the place of one (`called_with`).
+        let copied = matches!(&function.code, Code::Island(island) if !island.reads_addresses())
+            || matches!(owner, Owner::TraitImpl(implementation)
+                if implementation
+                    .trait_ref
+                    .as_ref()
+                    .is_some_and(|trait_ref| calls_through(trait_ref.trait_id)));
+        let passed_arguments = if copied {
+            self.unread_in(arguments, pass)
+        } else {
+            pass(self)
+        };
         self.operand_parameters.retain(|(operand, _)| {
             !arguments
                 .iter()
@@ -255,6 +271,15 @@ impl<'ir> Lowering<'ir, '_> {
         });
         let mut passed_arguments = passed_arguments?;
         let values = &mut passed_arguments.values;
+        for ((value, argument), ty) in values
+            .iter_mut()
+            .zip(arguments)
+            .zip(function.parameter_types())
+        {
+            if self.module.keeps_generic_slice(function, &ty, &argument.ty) {
+                *value = value.clone().member("lent");
+            }
+        }
         self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
             parent,
@@ -389,6 +414,19 @@ impl<'ir> Lowering<'ir, '_> {
             called.tried()
         };
         let called = self.given_back(called, given, span, out)?;
+        let called = if self
+            .module
+            .keeps_generic_slice(function, &function.output, output)
+        {
+            let kept = Runtime::MutSlice.value().call_labelled("slice", called);
+            if self.module.addressed_reference(output) {
+                kept
+            } else {
+                kept.member("shared")
+            }
+        } else {
+            called
+        };
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }
 
