@@ -42,7 +42,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
 | [Closures and function values](closures.md) | 40 of 40 | 40 of 40 | 0 of 40 | 0 of 40 |
 | [Collections and slices](collections.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
-| [Crates, dependencies and layouts](crates.md) | 41 of 41 | 41 of 41 | 0 of 41 | 0 of 41 |
+| [Crates, dependencies and layouts](crates.md) | 43 of 43 | 43 of 43 | 0 of 43 | 0 of 43 |
 | [Drops and ownership](drops.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
 | [Expressions, items and values](language.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Files, processes, I/O and the environment](system.md) | 33 of 33 | 33 of 33 | 0 of 33 | 0 of 33 |
@@ -50,15 +50,15 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Islands](islands.md) | 166 of 166 | 166 of 166 | 0 of 166 | 0 of 166 |
 | [Iterators](iterators.md) | 69 of 69 | 69 of 69 | 0 of 69 | 0 of 69 |
-| [Memory, layouts and pointers](memory.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
+| [Memory, layouts and pointers](memory.md) | 63 of 63 | 63 of 63 | 0 of 63 | 0 of 63 |
 | [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
-| [Rejections](rejections.md) | 45 of 45 | 37 of 37 | 0 of 20 | 0 of 20 |
+| [Rejections](rejections.md) | 44 of 44 | 37 of 37 | 0 of 20 | 0 of 20 |
 | [Text](text.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
-| [Translation settings and decisions](settings.md) | 39 of 39 | 25 of 25 | 0 of 23 | 0 of 23 |
+| [Translation settings and decisions](settings.md) | 44 of 44 | 30 of 30 | 0 of 28 | 0 of 28 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1143 of 1143 | 1142 of 1142 | 0 of 1084 | 0 of 1084 |
+| Total | 1150 of 1150 | 1150 of 1150 | 0 of 1092 | 0 of 1092 |
 <!-- capabilities: end -->
