@@ -52,6 +52,7 @@ The bindings of a platform, and the projects built as a user's would be. A back 
 | `fixtures_browser::tuples_and_bigints` | held | n/a | n/a | n/a |
 | `fixtures_browser::union_fallback` | held | n/a | n/a | n/a |
 | `fixtures_browser::workers` | held | n/a | n/a | n/a |
+| `fixtures_browser_strings::string_objects` | held | n/a | n/a | n/a |
 | `fixtures_swiftui::shapes` | n/a | held | n/a | n/a |
 | `fixtures_swiftui::views` | n/a | held | n/a | n/a |
 | `project::apple/catalyst` | n/a | held | n/a | n/a |

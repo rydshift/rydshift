@@ -413,6 +413,16 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // The same in a crate that holds each string as an object.
+    Suite {
+        package: "fixtures_browser_strings",
+        directory: "tooling/fixtures/browser_strings",
+        run: Run::Never,
+        platform: Some(HostPlatform::Web),
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // Apple's bindings, as `rydshift::apple` generates them, over what Foundation does on every
     // platform.
     Suite {
