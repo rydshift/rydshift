@@ -14,6 +14,7 @@ use super::callables::{Called, Erased, ErasedAs, ErasedOf, erased};
 use super::crossed::Toward;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::body::addressed_references::fixed;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
@@ -36,6 +37,9 @@ pub(crate) struct ProgramCallable {
     pub(crate) called: Option<SwiftType>,
     /// The witness of its `Clone`, where the call hands one.
     pub(crate) cloned: Option<SwiftType>,
+    /// The positions its impl takes the `MutRef` of a reference at that the callee calls it with
+    /// the value of, as one to a type parameter's.
+    kept: Vec<usize>,
 }
 
 impl ProgramCallable {
@@ -118,6 +122,22 @@ impl SwiftCodegen<'_> {
                 Some(clone) => Some(self.witness_type(clone, span)?),
                 None => None,
             };
+            let taken = program_proof(proofs, function.called.trait_of(), &program)
+                .and_then(|proof| proof.trait_ref.types().next());
+            let taken = match taken {
+                Some(Type::Tuple(taken)) => taken.as_slice(),
+                Some(taken) => std::slice::from_ref(taken),
+                None => &[],
+            };
+            let kept = taken
+                .iter()
+                .zip(&function.params)
+                .enumerate()
+                .filter(|(_, (taken, declared))| {
+                    self.held_reference(taken) && !self.held_reference(declared)
+                })
+                .map(|(position, _)| position)
+                .collect();
             let erased = Erased {
                 params: function
                     .params
@@ -128,6 +148,7 @@ impl SwiftCodegen<'_> {
                 ..function
             };
             programs.push(ProgramCallable {
+                kept,
                 param: erased.param.clone(),
                 program,
                 erased,
@@ -335,7 +356,13 @@ impl SwiftCodegen<'_> {
         for param in &program.erased.params {
             let name = format!("argument{}", taken.len());
             params.push((name.clone(), self.swift_type(param, Some(span))?));
-            taken.push(SwiftExpression::name(&name));
+            let argument = SwiftExpression::name(&name);
+            // One of no place was refused where the program handed the callee the value.
+            taken.push(if program.kept.contains(&taken.len()) {
+                fixed(argument)
+            } else {
+                argument
+            });
         }
         if program.erased.located {
             params.push(("caller".to_owned(), Runtime::Location.ty(Vec::new())));

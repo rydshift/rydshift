@@ -23,6 +23,15 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// `write`, which writes the type of a callable: one an island takes is the program's, called as
+    /// the program calls it.
+    pub(crate) fn called_by_program<Made>(&self, write: impl FnOnce() -> Made) -> Made {
+        let outer = self.island_signature.replace(false);
+        let made = write();
+        self.island_signature.set(outer);
+        made
+    }
+
     /// The Swift type of a function of `params` giving `output`, which may panic.
     pub(crate) fn function_type(
         &self,
@@ -30,14 +39,16 @@ impl SwiftCodegen<'_> {
         output: &Type,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
-        let mut swift_params = Vec::new();
-        for param in params {
-            swift_params.push(self.swift_type(param, span)?);
-        }
-        Some(SwiftType::Function {
-            params: swift_params,
-            throws: Some(Box::new(panic_type())),
-            output: Box::new(self.swift_type(output, span)?),
+        self.called_by_program(|| {
+            let swift_params: Option<Vec<SwiftType>> = params
+                .iter()
+                .map(|param| self.swift_type(param, span))
+                .collect();
+            Some(SwiftType::Function {
+                params: swift_params?,
+                throws: Some(Box::new(panic_type())),
+                output: Box::new(self.swift_type(output, span)?),
+            })
         })
     }
 }

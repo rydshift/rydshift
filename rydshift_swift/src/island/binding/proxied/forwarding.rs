@@ -15,6 +15,7 @@ use super::super::island_member;
 use super::{CallProxies, SLOT_MOVING, SLOT_READING, inout};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::runtime::island::IslandMember;
 use crate::runtime::thrown::panics;
 use crate::runtime::{IslandType, Runtime};
@@ -185,6 +186,20 @@ impl<'ir> SwiftCodegen<'ir> {
                         .call(vec![inout(input())])
                         .tried()
                 }
+            };
+            // What the island lends has no place of the program's.
+            let value = match ty {
+                Type::Reference {
+                    mutable: false,
+                    pointee,
+                } if self.held_reference(ty) => {
+                    if matches!(**pointee, Type::Slice(_)) {
+                        unplaced_slice(value)
+                    } else {
+                        fixed(value)
+                    }
+                }
+                _ => value,
             };
             let name = lowering.fresh(&format!("argument{index}"));
             if index == 0 {

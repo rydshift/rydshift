@@ -293,7 +293,7 @@ impl SwiftCodegen<'_> {
 
     /// The Swift type of a value of the type parameter `erased`.
     pub(crate) fn erased_type(&self, erased: &Erased, span: Option<SpanId>) -> Option<SwiftType> {
-        match erased.held {
+        self.called_by_program(|| match erased.held {
             ErasedAs::Function => {
                 let mut function = self.function_type(&erased.params, &erased.output, span)?;
                 if erased.located
@@ -316,7 +316,7 @@ impl SwiftCodegen<'_> {
                 parts.push(self.swift_type(&erased.output, span)?);
                 Some(Runtime::Owning.ty(parts))
             }
-        }
+        })
     }
 
     /// What a value of `ty` takes and gives where it is a function value: a closure, a function,

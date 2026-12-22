@@ -402,7 +402,10 @@ impl<'ir> Lowering<'ir, '_> {
                     self.value_local(param.local);
                     Some(pointee.as_ref())
                 }
-                _ => None,
+                _ => {
+                    self.refer_local(param.local);
+                    None
+                }
             };
             let bound = self.bound_param(param)?;
             // Swift infers the hidden concrete type of an opaque result when the closure leaves

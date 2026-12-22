@@ -63,12 +63,14 @@ impl SwiftCodegen<'_> {
         output: &Type,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let mut parts = Vec::new();
-        for param in params {
-            parts.push(self.swift_type(param, Some(span))?);
-        }
-        parts.push(self.swift_type(output, Some(span))?);
-        Some(Runtime::Owning.ty(parts))
+        self.called_by_program(|| {
+            let mut parts = Vec::new();
+            for param in params {
+                parts.push(self.swift_type(param, Some(span))?);
+            }
+            parts.push(self.swift_type(output, Some(span))?);
+            Some(Runtime::Owning.ty(parts))
+        })
     }
 
     /// The runtime's `Owning` of a function that takes `params` and the two locations a call
@@ -90,13 +92,15 @@ impl SwiftCodegen<'_> {
         output: &Type,
         span: SpanId,
     ) -> Option<Vec<SwiftType>> {
-        let mut parts = Vec::new();
-        for param in params {
-            parts.push(self.swift_type(param, Some(span))?);
-        }
-        parts.push(Runtime::Location.ty(Vec::new()));
-        parts.push(Runtime::Location.ty(Vec::new()));
-        parts.push(self.swift_type(output, Some(span))?);
-        Some(parts)
+        self.called_by_program(|| {
+            let mut parts = Vec::new();
+            for param in params {
+                parts.push(self.swift_type(param, Some(span))?);
+            }
+            parts.push(Runtime::Location.ty(Vec::new()));
+            parts.push(Runtime::Location.ty(Vec::new()));
+            parts.push(self.swift_type(output, Some(span))?);
+            Some(parts)
+        })
     }
 }

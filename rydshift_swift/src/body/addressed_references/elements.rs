@@ -4,7 +4,7 @@
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
-use rydshift_ir::places::part_holder;
+use rydshift_ir::places::{Keeping, part_holder};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -185,6 +185,11 @@ impl<'ir> Lowering<'ir, '_> {
         let lying = self
             .literal_address(operand)
             .or_else(|| self.referent_address(operand));
+        // One that is a part of something lies where a reference to it says.
+        if lying.is_none() && self.module.held_reference(&operand.ty) {
+            let place = self.addressed(operand, Keeping::Elsewhere, out)?;
+            return Some(Runtime::MutSlice.value().call_labelled("array", place));
+        }
         let array = self.value(operand, out)?;
         let place = match lying {
             Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![

@@ -33,6 +33,11 @@ impl<'ir> Lowering<'ir, '_> {
         self.valued.insert(local);
     }
 
+    /// `local`, a parameter of a closure lowered again, is handed as its `MutRef` this time.
+    pub(crate) fn refer_local(&mut self, local: LocalId) {
+        self.valued.remove(&local);
+    }
+
     /// Whether `expression`, an addressed reference, is the `MutRef` where it is stored.
     pub(crate) fn holds_addressed(&self, expression: &Expression) -> bool {
         if !self.module.addressed_reference(&expression.ty) {
