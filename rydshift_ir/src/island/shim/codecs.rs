@@ -4,12 +4,13 @@
 use std::collections::BTreeMap;
 
 use super::super::classification::homes::Place;
-use super::super::classification::records::{Record, RecordCodec, RecordCrossing};
+use super::super::classification::records::{Celled, Record, RecordCodec, RecordCrossing};
 use super::super::manifest::{Injection, Position};
 use super::bridged::{bridged_impls, host_wire, relayed_impls};
 use super::lent::{kept_codec, lent_codec, lent_forgetting};
 use super::records::{
-    borrowing_giving, record_decoding, record_encoding, record_forgetting, record_giving,
+    borrowing_decoding, borrowing_giving, record_decoding, record_encoding, record_forgetting,
+    record_giving,
 };
 use super::relays::Declaring;
 use super::wide::wide_codec;
@@ -58,16 +59,25 @@ pub fn codecs_module(records: &[&Record]) -> String {
             }
             RecordCodec::Fields {
                 shape,
-                crossing: RecordCrossing::Borrowing { lifetimes, .. },
+                crossing:
+                    RecordCrossing::Borrowing {
+                        lifetimes, cells, ..
+                    },
             } => {
-                if gives {
+                // A cell holding one reads it, writes it and lends it whole.
+                let celled = *cells == Celled::Held;
+                if gives || celled {
                     source.push_str(&borrowing_giving(record, shape, *lifetimes));
                     source.push(' ');
                 }
-                if lends {
+                if lends || celled {
                     source.push_str(&lent_codec(record, shape, *lifetimes));
                     source.push(' ');
                     source.push_str(&lent_forgetting(record, shape, *lifetimes));
+                    source.push(' ');
+                }
+                if celled {
+                    source.push_str(&borrowing_decoding(record, shape, *lifetimes));
                 }
             }
             RecordCodec::Kept {

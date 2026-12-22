@@ -8,8 +8,8 @@ use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_middle::ty::{AdtDef, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, VariantDef};
 use rydshift_ir::island::classification::homes::{Place, Relay};
 use rydshift_ir::island::classification::records::{
-    Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordParameter, RecordShape, Ways,
-    Writer,
+    Celled, Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordParameter, RecordShape,
+    Ways, Writer,
 };
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::symbol::SymbolId;
@@ -151,14 +151,19 @@ impl<'tcx> Crosser<'_, 'tcx> {
         // checked at each of its instantiations. One known to cross some ways is walked again
         // for the ways it crosses with these. One known to borrow, lent or given back field by
         // field, is walked as if unknown, which refuses what it borrows: one changed in place
-        // keeps its borrows where they are only in the island.
+        // keeps its borrows where they are only in the island. One lent field by field that a
+        // cell holds is read and written whole there too.
         let instantiated = arguments.types().next().is_some();
         let (known, covered) = match self.records.get(&key).map(Record::crossing) {
             Some(RecordCrossing::Bytes { ways: known }) => (Some(known), known.and(ways) == known),
-            // One lent field by field has no codec that reads it out of a cell.
-            Some(RecordCrossing::Borrowing { .. }) if self.celled => {
-                return Err(Refused::of(ty, None));
-            }
+            Some(RecordCrossing::Borrowing {
+                cells: Celled::Held,
+                ..
+            }) if self.celled => return Ok(()),
+            Some(RecordCrossing::Borrowing {
+                cells: Celled::Never,
+                ..
+            }) if self.celled => return self.borrowing_celled(adt, arguments, walked, &key),
             Some(RecordCrossing::Borrowing { .. }) | None => (None, false),
         };
         // One found to cross moved, with a value the island keeps in it, may not cross here.
@@ -237,6 +242,39 @@ impl<'tcx> Crosser<'_, 'tcx> {
             }
         }
         self.records.insert(key, record);
+    }
+
+    /// Checks that `adt`, a record that borrows, which crosses field by field, crosses whole in the
+    /// cell that holds it, as each of its fields does there, and has its codec read it so. It is
+    /// marked first, which ends a walk that reaches it again.
+    fn borrowing_celled(
+        &mut self,
+        adt: AdtDef<'tcx>,
+        arguments: GenericArgsRef<'tcx>,
+        walked: &mut Walked,
+        key: &RecordKey,
+    ) -> Result<(), Refused> {
+        if let Some(Record {
+            codec:
+                RecordCodec::Fields {
+                    crossing: RecordCrossing::Borrowing { cells, .. },
+                    ..
+                },
+            ..
+        }) = self.records.get_mut(key)
+        {
+            *cells = Celled::Held;
+        }
+        self.using.push(BTreeSet::new());
+        let walk = adt.variants().iter().try_for_each(|variant| {
+            self.fields(variant, arguments, walked, Ways::Both)
+                .map(drop)
+        });
+        let uses = self.using.pop().unwrap_or_default();
+        if let Some(record) = self.records.get_mut(key) {
+            record.uses.extend(uses);
+        }
+        walk
     }
 
     /// Whether the fields of `record` are being walked for `ways` already, which a walk of them
@@ -320,10 +358,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if self.walked_for(&key, way) {
             return Ok(());
         }
-        let known = match self.records.get(&key).map(Record::crossing) {
-            Some(RecordCrossing::Borrowing { ways, .. }) => Some(ways),
-            Some(RecordCrossing::Bytes { .. }) => return Err(Refused::of(ty, None)),
-            None => None,
+        // One a cell holds was walked whole there, as a cell reads it, and is walked field by
+        // field now beside that.
+        let (known, cells) = match self.records.get(&key).map(Record::crossing) {
+            Some(RecordCrossing::Borrowing { ways, cells, .. }) => (Some(ways), cells),
+            Some(RecordCrossing::Bytes { .. }) => (None, Celled::Held),
+            None => (None, Celled::Never),
         };
         if known.is_some_and(|ways| ways.and(way) == ways) {
             return Ok(());
@@ -407,6 +447,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     crossing: RecordCrossing::Borrowing {
                         lifetimes,
                         ways: known.map_or(way, |ways| ways.and(way)),
+                        cells,
                     },
                 },
                 uses,

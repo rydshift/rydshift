@@ -2,7 +2,9 @@
 //! crate's: a linked type only its own crate can build, through that crate's codec, and a type of
 //! the crate that a linked crate's type holds, which that crate's codec reaches through this one's.
 
-use super::super::classification::records::{Record, RecordCodec, RecordCrossing, RecordParameter};
+use super::super::classification::records::{
+    Celled, Record, RecordCodec, RecordCrossing, RecordParameter,
+};
 use super::WIRE_MODULE;
 use super::lent::{kept_referred, read_lending};
 use super::records::generics;
@@ -79,9 +81,24 @@ pub(super) fn relayed_impls(record: &Record) -> String {
     let (lifetimes, gives, lends) = match record.codec {
         RecordCodec::Kept { lifetimes, .. } => (lifetimes, true, true),
         RecordCodec::Fields {
-            crossing: RecordCrossing::Borrowing { lifetimes, ways },
+            crossing:
+                RecordCrossing::Borrowing {
+                    lifetimes,
+                    ways,
+                    cells: Celled::Never,
+                },
             ..
         } => (lifetimes, ways.gives(), false),
+        // A cell holding one reads and writes it whole.
+        RecordCodec::Fields {
+            crossing:
+                RecordCrossing::Borrowing {
+                    lifetimes,
+                    cells: Celled::Held,
+                    ..
+                },
+            ..
+        } => (lifetimes, true, true),
         RecordCodec::Fields {
             crossing: RecordCrossing::Bytes { ways },
             ..

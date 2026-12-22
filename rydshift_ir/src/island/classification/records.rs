@@ -192,8 +192,31 @@ pub enum RecordCrossing {
     Bytes { ways: Ways },
     /// A type generic over `lifetimes` lifetimes and nothing else, whose fields borrow: lent to
     /// a function as what each field borrows, which the export holds for the call, or given
-    /// back field by field, each as what it borrows, or both.
-    Borrowing { lifetimes: usize, ways: Ways },
+    /// back field by field, each as what it borrows, or both; and read and written whole where
+    /// `cells` says a cell holds it.
+    Borrowing {
+        lifetimes: usize,
+        ways: Ways,
+        cells: Celled,
+    },
+}
+
+/// Whether a cell that crosses holds values of a record that borrows, which it reads and writes
+/// whole, each field as a cell holds it.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Celled {
+    Never,
+    Held,
+}
+
+impl Celled {
+    /// Held where either is.
+    pub fn and(self, other: Celled) -> Celled {
+        match (self, other) {
+            (Celled::Never, Celled::Never) => Celled::Never,
+            (Celled::Held, _) | (_, Celled::Held) => Celled::Held,
+        }
+    }
 }
 
 impl RecordCrossing {
@@ -213,14 +236,20 @@ impl RecordCrossing {
                 })
             }
             (
-                RecordCrossing::Borrowing { lifetimes, ways },
+                RecordCrossing::Borrowing {
+                    lifetimes,
+                    ways,
+                    cells,
+                },
                 RecordCrossing::Borrowing {
                     lifetimes: others_lifetimes,
                     ways: others,
+                    cells: other_cells,
                 },
             ) if lifetimes == others_lifetimes => Some(RecordCrossing::Borrowing {
                 lifetimes,
                 ways: ways.and(others),
+                cells: cells.and(other_cells),
             }),
             (RecordCrossing::Bytes { .. } | RecordCrossing::Borrowing { .. }, _) => None,
         }

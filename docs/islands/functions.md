@@ -256,7 +256,8 @@ iterator that measures what it yields by its addresses, as unicode-segmentation'
 handles, and keep what they borrow of what was lent. A copy behind a shared reference is let go of after the
 call as the holder's boxes are. Given back, a value that borrows is written field by field, each as
 what it borrows, for `'static` among it (`Ways`), and so is one that is not generic but holds such a
-field at any depth. A `Cow` is which it is, then what it borrows or what `ToOwned` makes of it. A mutable
+field at any depth. One a cell holds is read and written whole in the cell, each reference in it as
+a cell holds one, also where the same type is lent directly beside it (`Celled`). A `Cow` is which it is, then what it borrows or what `ToOwned` makes of it. A mutable
 reference may be a parameter or inside one. What it refers to is written back when the call ends, also
 when it ends in a panic, parameter by parameter and in each the last read first, since what borrows
 was read after what it borrows (`Held::give_back`). The host reads each into the place that was lent

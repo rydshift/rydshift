@@ -156,28 +156,46 @@ pub(super) fn record_giving(record: &Record, shape: &RecordShape) -> String {
 /// does, what it borrows as it is written.
 pub(super) fn borrowing_giving(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    // One generic over types names its lifetimes as it declares them, beside its types.
-    let (generics, ty, required) = if record.parameters.is_empty() {
-        let declared: Vec<String> = (0..lifetimes)
-            .map(|index| format!("'__rydshiftr{index}"))
-            .collect();
-        if declared.is_empty() {
-            (String::new(), record.name.clone(), String::new())
-        } else {
-            let generics = format!("<{}>", declared.join(", "));
-            (
-                generics.clone(),
-                format!("{}{generics}", record.name),
-                String::new(),
-            )
-        }
-    } else {
-        generics(record, &format!("{wire}::Encode + {wire}::Give"))
-    };
+    let (generics, ty, required) =
+        borrowing_generics(record, lifetimes, &format!("{wire}::Encode + {wire}::Give"));
     format!(
         "impl{generics} {wire}::Encode for {ty}{required} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }} impl{generics} {wire}::Give for {ty}{required} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
         written(shape, Writing::Encode),
         written(shape, Writing::Give)
+    )
+}
+
+/// The parameters of an impl of `bound` for a record that borrows, its type at them, and what
+/// they require: one generic over lifetimes alone names them afresh, as its writer elides them,
+/// and one generic over types as it declares them, beside its types.
+fn borrowing_generics(record: &Record, lifetimes: usize, bound: &str) -> (String, String, String) {
+    if !record.parameters.is_empty() {
+        return generics(record, bound);
+    }
+    let declared: Vec<String> = (0..lifetimes)
+        .map(|index| format!("'__rydshiftr{index}"))
+        .collect();
+    if declared.is_empty() {
+        return (String::new(), record.name.clone(), String::new());
+    }
+    let generics = format!("<{}>", declared.join(", "));
+    (
+        generics.clone(),
+        format!("{}{generics}", record.name),
+        String::new(),
+    )
+}
+
+/// The island's half of the codec of a struct or an enum that borrows and that a cell holds,
+/// which reads it whole: each reference in it to what the island keeps for the rest of the run,
+/// as a cell holds one.
+pub(super) fn borrowing_decoding(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let (decoding, decoded, required) =
+        borrowing_generics(record, lifetimes, &format!("{wire}::Decode"));
+    format!(
+        "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ {} }} }}",
+        read(shape, &|_, _| format!("{wire}::Decode::decode(input)?"))
     )
 }
 

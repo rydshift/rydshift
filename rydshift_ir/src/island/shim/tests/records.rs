@@ -9,6 +9,7 @@ use crate::adt::Pointer;
 use crate::island::classification::handles::Instances;
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
+    Celled,
     Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 use crate::island::manifest::Position;
@@ -162,6 +163,7 @@ fn a_struct_that_borrows_is_lent_from_what_is_held_for_each_field_at_every_lifet
         RecordCrossing::Borrowing {
             lifetimes: 2,
             ways: Ways::Lent,
+            cells: Celled::Never,
         },
     );
     let written = codecs_module(&[&rules]);
@@ -193,6 +195,7 @@ fn an_enum_that_borrows_reads_the_fields_of_the_variant_it_is() {
         RecordCrossing::Borrowing {
             lifetimes: 1,
             ways: Ways::Lent,
+            cells: Celled::Never,
         },
     );
     let written = codecs_module(&[&shape]);
@@ -218,6 +221,7 @@ fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read
         RecordCrossing::Borrowing {
             lifetimes: 0,
             ways: Ways::Given,
+            cells: Celled::Never,
         },
     );
     let written = codecs_module(&[&finding]);
@@ -238,6 +242,7 @@ fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read
         RecordCrossing::Borrowing {
             lifetimes: 1,
             ways: Ways::Both,
+            cells: Celled::Never,
         },
     );
     let both = codecs_module(&[&finding]);
@@ -285,6 +290,7 @@ fn an_enum_that_borrows_generic_over_a_type_given_back_names_its_lifetimes_as_de
         RecordCrossing::Borrowing {
             lifetimes: 2,
             ways: Ways::Given,
+            cells: Celled::Never,
         },
     );
     let written = codecs_module(&[&reference]);

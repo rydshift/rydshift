@@ -6,7 +6,8 @@ use super::record;
 use crate::adt::Pointer;
 use crate::island::classification::handles::Instances;
 use crate::island::classification::records::{
-    Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Celled, Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape,
+    Ways,
 };
 
 #[test]
@@ -25,6 +26,7 @@ fn a_record_generic_over_what_only_a_marker_names_is_lent_at_any_of_it() {
         *crossing = RecordCrossing::Borrowing {
             lifetimes: 0,
             ways: Ways::Lent,
+            cells: Celled::Never,
         };
     }
     let written = codecs_module(&[&failure]);
@@ -50,6 +52,7 @@ fn rules() -> Record {
         *crossing = RecordCrossing::Borrowing {
             lifetimes: 1,
             ways: Ways::Lent,
+            cells: Celled::Never,
         };
     }
     rules

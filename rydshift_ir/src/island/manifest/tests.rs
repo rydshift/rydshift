@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use super::{Injection, LayoutFact, Misplaced, Position, inject, merge_records};
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
-    Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordShape, Ways, Writer,
+    Celled, Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordShape, Ways, Writer,
 };
 use crate::symbol::{CrateKey, SymbolId};
 
@@ -87,6 +87,7 @@ fn a_type_two_crates_write_differently_is_a_bug() {
     let borrowing = fields(RecordCrossing::Borrowing {
         lifetimes: 1,
         ways: Ways::Lent,
+        cells: Celled::Never,
     });
     let bridged = RecordCodec::Bridged {
         host: "crate::__rydshift_extern_notes::__rydshift_wire".to_owned(),
