@@ -445,7 +445,9 @@ functions do (`const_eval_select`): the body it has in the crate, which rustc ev
 constant, and the call of its island function, which the program makes
 (`proxies/adapters/constant.rs`). The translated function calls the second. A method of a trait's
 impl has nowhere beside it to write them, and one that gives an `impl Trait` would give two
-types, so those two are refused.
+types: the body of either stays as the crate has it, which const code and the island run, and
+the translated function calls a function of its module in its place, as for a body a macro
+writes.
 
 Where a macro writes the body of a function that crosses by an adapter, nothing can be written in
 the body's place: the adapter writes a function of the module beside its island function, which

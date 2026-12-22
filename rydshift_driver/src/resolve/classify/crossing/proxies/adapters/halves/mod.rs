@@ -17,7 +17,7 @@ use super::super::printed;
 use super::super::values::Family;
 use super::super::values::named::{narrowest_module, visibility_within};
 use super::super::values::visible::Visible;
-use super::constant::selecting;
+use super::constant::{selecting, selects_itself};
 use super::convert::{CORE, Converting, Crossed, Unwritten};
 use super::edits::{Parameter, body_edits, parameters, written_body};
 use super::runtime::{runtime_function, runtime_parameter};
@@ -36,7 +36,8 @@ pub(super) struct Halves<'tcx> {
     /// What the function's body is where the program runs it.
     pub(super) body: String,
     /// The function the program calls in place of the function's body, where a macro writes that
-    /// body and nothing can be written in its place (`runtime.rs`).
+    /// body, or it is a `const fn` that cannot select between its body and the island's call,
+    /// and nothing can be written in its place (`runtime.rs`).
     runtime: Option<String>,
     found: Found<'tcx>,
 }
@@ -190,8 +191,11 @@ impl<'tcx> Halves<'tcx> {
         let module = tcx.parent_module_from_def_id(def).to_local_def_id();
         let place = place(module)?;
         let macro_written = written_body(tcx, def)?.from_expansion();
+        let is_const = tcx.is_const_fn(def.to_def_id());
+        // The program calls a function in place of a body nothing can be written into.
+        let called_instead = macro_written || is_const && !selects_itself(tcx, def)?;
         let mut named = parameters(tcx, def)?;
-        if macro_written {
+        if called_instead {
             for parameter in &mut named {
                 parameter.name = runtime_parameter(&parameter.name);
             }
@@ -209,7 +213,7 @@ impl<'tcx> Halves<'tcx> {
         if converting.polling.is_some() {
             found.helpers.push(polls::helper());
         }
-        if tcx.is_const_fn(def.to_def_id()) && !macro_written {
+        if is_const && !called_instead {
             found.helpers.push(selecting());
         }
         let (taken, given) = match converted {
@@ -238,7 +242,7 @@ impl<'tcx> Halves<'tcx> {
             given.taken,
             if is_async { ".await" } else { "" }
         );
-        let runtime = macro_written
+        let runtime = called_instead
             .then(|| {
                 let call = format!("{}::{runtime_called}", module_path(tcx, module));
                 let value = if converting.declared.is_unsafe {

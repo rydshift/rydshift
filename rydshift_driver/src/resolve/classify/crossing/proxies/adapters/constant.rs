@@ -30,6 +30,17 @@ pub(super) fn selecting() -> (String, Helper) {
     )
 }
 
+/// Whether the `const fn` `def` selects between its body and the island's call itself. Beside a
+/// method of a trait's impl no function can be written, and the two bodies of one that gives an
+/// `impl Trait` would give two types: the body of either stays as the crate has it, which const
+/// code runs, and the program calls a function in its place (`runtime.rs`).
+pub(super) fn selects_itself(tcx: TyCtxt<'_>, def: LocalDefId) -> Result<bool, CannotCross> {
+    Ok(matches!(
+        tcx.def_kind(tcx.local_parent(def)),
+        DefKind::Mod | DefKind::Impl { of_trait: false }
+    ) && answered(tcx, def)?.is_some())
+}
+
 /// The edits that have the `const fn` `def` select between its body and `program`.
 pub(super) fn const_body_edits(
     resolver: &Resolver<'_>,
@@ -37,16 +48,7 @@ pub(super) fn const_body_edits(
     program: &str,
 ) -> Result<Vec<SourceEdit>, CannotCross> {
     let tcx = resolver.tcx;
-    // Beside a method of a trait's impl no function can be written, and the two bodies of one
-    // that gives an `impl Trait` give two types.
     let parent = tcx.local_parent(def);
-    if !matches!(
-        tcx.def_kind(parent),
-        DefKind::Mod | DefKind::Impl { of_trait: false }
-    ) || answered(tcx, def)?.is_none()
-    {
-        return Err(CannotCross::AdaptedConst);
-    }
     let Bodied {
         file,
         span,
