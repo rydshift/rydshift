@@ -11,6 +11,7 @@ use crate::__rydshift_extern_std::{convert::TryFrom, vec::Vec};
 #[cfg(any(unix, target_os = "wasi"))]
 use crate::__rydshift_extern_std::os::unix::ffi::OsStringExt;
 
+use super::input::RunLength;
 use super::lend::{Held, Lent};
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
 
@@ -71,7 +72,7 @@ pub struct LentOsString(OsString);
 
 impl LentOsString {
     fn read(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let length = input.length()?;
+        let RunLength { length, .. } = input.run_length()?;
         Ok(LentOsString(OsString::from_vec(
             input.take(length)?.to_vec(),
         )))

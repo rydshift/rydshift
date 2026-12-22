@@ -2,7 +2,8 @@
 /// and if so which and where in it (`rydshift_island`'s `wire/allocations.rs`). The program lends
 /// text with the array storage it is in, so the island reads text lent again where it read it
 /// before; text the island gives back from its copy of one is the program's own text there, a
-/// slice of what the call lent.
+/// slice of what the call lent. A run of plain values crosses the same way, a bit of its length
+/// saying that where it is follows.
 struct IslandLentTexts {
     private var byAllocation: [UInt64: [Str]] = [:]
 
@@ -31,6 +32,30 @@ struct IslandLentTexts {
     var isEmpty: Swift.Bool { byAllocation.isEmpty }
 }
 
+/// The bit of a run's length that says where the run is follows it.
+let placedRun: UInt32 = 1 << 31
+
+/// A value of the machine, whose bytes are all it is, a run of which the island reads where the
+/// program's storage of it is (`rydshift_island`'s `wire/lend/runs.rs`).
+protocol IslandPlain {}
+
+extension Swift.Bool: IslandPlain {}
+extension Unicode.Scalar: IslandPlain {}
+extension Int8: IslandPlain {}
+extension Int16: IslandPlain {}
+extension Int32: IslandPlain {}
+extension Int64: IslandPlain {}
+extension Int128: IslandPlain {}
+extension Swift.Int: IslandPlain {}
+extension UInt8: IslandPlain {}
+extension UInt16: IslandPlain {}
+extension UInt32: IslandPlain {}
+extension UInt64: IslandPlain {}
+extension UInt128: IslandPlain {}
+extension Swift.UInt: IslandPlain {}
+extension Swift.Float: IslandPlain {}
+extension Swift.Double: IslandPlain {}
+
 /// The byte before text in no allocation the island keeps a copy of.
 private let unplaced: UInt8 = 0
 /// The byte before text in one, which the allocation and where in it follow.
@@ -52,6 +77,27 @@ extension IslandWriter {
         }
         try length(value.bytes.count)
         raw(value.bytes)
+    }
+
+    /// Writes how many `elements` there are, with the array storage they are in where the call
+    /// places what it lends and they are plain values, which hold nothing of their own.
+    mutating func runLength<Element>(_ elements: ArraySlice<Element>) throws(Panic) {
+        guard placesText, Element.self is any IslandPlain.Type, let start = Self.lying(elements) else {
+            return try length(elements.count)
+        }
+        let first = Swift.UInt(bitPattern: elements.startIndex)
+        number(checkedLength(elements.count) | placedRun)
+        number(placed)
+        number(UInt64(start &- first &* Swift.UInt(MemoryLayout<Element>.stride)))
+        number(UInt64(first))
+    }
+
+    /// Where the first of `elements` lies in their storage, or none where they have none.
+    private static func lying<Element>(_ elements: ArraySlice<Element>) -> Swift.UInt? {
+        guard !elements.isEmpty else { return nil }
+        return elements.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<Element>) -> Swift.UInt? in
+            buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
+        }
     }
 
     /// Writes text that is a value of its own, in no allocation the island keeps a copy of.

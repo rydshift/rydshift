@@ -4,15 +4,17 @@
 
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::marker::PhantomData;
-use crate::__rydshift_extern_std::{boxed::Box, slice, string::String, vec::Vec};
+use crate::__rydshift_extern_std::{boxed::Box, slice, vec::Vec};
 
 use super::cells::{self, Reading, Walker};
 use super::forget::Forget;
 use super::located::Target;
+use super::input::RunLength;
 use super::parts::take_elements;
 use super::{Decode, Give, Input, Malformed, TooLong};
 
 mod homes;
+mod runs;
 mod slices;
 mod text;
 
@@ -255,7 +257,7 @@ pub trait Lent<'held>: Sized {
         // How many elements come before the first that has a cell in it.
         let mut plain = 0_usize;
         let elements = held.lending(input, |input| {
-            let length = input.length()?;
+            let RunLength { length, .. } = input.run_length()?;
             take_elements(input, length, |input| {
                 let element = Self::lend(input, held)?;
                 if !reading.any() {
@@ -277,6 +279,26 @@ pub trait Lent<'held>: Sized {
     {
         let elements = input.giving_up(|input| LentVec::read(input, held))?;
         Ok(held.hold_changed(elements).into_mut().0.as_mut_slice())
+    }
+
+    /// A vector of these behind a shared reference, as `lend_shared` lends one value.
+    fn lend_vec(input: &mut Input<'_>, held: &'held Held) -> Result<&'held Vec<Self>, Malformed>
+    where
+        Vec<Self>: Forget + 'held,
+    {
+        let reading = Reading::begin();
+        let elements = held.lending(input, |input| Vec::<Self>::lend(input, held))?;
+        held.hold_shared(elements, reading)
+    }
+
+    /// A boxed slice of these behind a shared reference, as `lend_shared` lends one value.
+    fn lend_box(input: &mut Input<'_>, held: &'held Held) -> Result<&'held Box<[Self]>, Malformed>
+    where
+        Box<[Self]>: Forget + 'held,
+    {
+        let reading = Reading::begin();
+        let elements = held.lending(input, |input| Box::<[Self]>::lend(input, held))?;
+        held.hold_shared(elements, reading)
     }
 }
 
@@ -362,24 +384,6 @@ macro_rules! lent_as_read {
 
 lent_as_read!(
     (),
-    bool,
-    char,
-    i8,
-    i16,
-    i32,
-    i64,
-    i128,
-    isize,
-    u8,
-    u16,
-    u32,
-    u64,
-    u128,
-    usize,
-    f32,
-    f64,
-    String,
-    Box<str>,
     std::io::Error,
     std::io::ErrorKind,
     std::fmt::Error,

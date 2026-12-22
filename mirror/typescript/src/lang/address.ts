@@ -167,6 +167,20 @@ export function rowPlace(array: readonly unknown[], size: bigint, align: bigint,
 	return BigInt(heldElements(array)) * size === 0n ? new FixedPlace(align + offset) : new ElementPlace(array, size, offset);
 }
 
+/**
+ * The allocation the elements of `array`, of `size` bytes each where nothing laid them out, are
+ * in, and which of its elements the one at `start` is, so what is lent of them again is found
+ * there. None of elements of no size or of an array that holds none, which are in none.
+ */
+export function runPlace(array: readonly unknown[], start: number, size: bigint): { readonly storage: object; readonly allocation: bigint; readonly first: bigint } | undefined {
+	const layout = layouts.get(array);
+	const stride = layout?.size ?? size;
+	const place = rowPlace(array, stride, layout?.align ?? size, BigInt(start) * stride);
+	const allocation = placedAllocation(place);
+	if (allocation === undefined || stride === 0n) return undefined;
+	return { storage: place.storage, allocation, first: place.offset / stride };
+}
+
 /** A place at `at`, an address no storage of the runtime's stands for, as a dangling pointer's. */
 class FixedPlace extends PlaceAddress {
 	constructor(private readonly fixed: bigint) {

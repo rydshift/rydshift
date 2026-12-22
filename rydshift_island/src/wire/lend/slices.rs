@@ -4,6 +4,7 @@ use crate::__rydshift_extern_std::vec::Vec;
 
 use super::super::cells::{self, Walker};
 use super::super::forget::Forget;
+use super::super::input::RunLength;
 use super::super::parts::take_elements;
 use super::super::{Give, Input, Malformed, TooLong, encode_length};
 use super::{Held, Lent};
@@ -13,7 +14,7 @@ pub(super) struct LentVec<Element>(pub(super) Vec<Element>);
 
 impl<'held, Element: Lent<'held>> LentVec<Element> {
     pub(super) fn read(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        let length = input.length()?;
+        let RunLength { length, .. } = input.run_length()?;
         take_elements(input, length, |input| Element::lend(input, held)).map(LentVec)
     }
 }

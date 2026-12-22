@@ -1,3 +1,4 @@
+import { Releases } from "./releases.ts";
 import { abort, inProcess, writeStderr } from "../io/io.ts";
 import { flushStdout } from "../io/streams.ts";
 import { atMainThreadEnd } from "../process/main-thread-end.ts";
@@ -365,10 +366,18 @@ export function begin(): Writer {
 	return new Writer();
 }
 
-/** What the arguments of a call of a function that reads addresses are written into: text it lends crosses with where it lies. */
-export function beginPlacing(): Writer {
+/** What each crate of an instance was lent of the program's allocations. */
+const RELEASES = new WeakMap<Instance, Map<string, Releases>>();
+
+/** What the arguments of a call of a function of `island` that reads addresses are written into: what it lends crosses with where it lies. */
+export function beginPlacing(island: Island): Writer {
 	const writer = new Writer();
 	writer.placesText = true;
+	const crates = RELEASES.get(island.instance) ?? new Map<string, Releases>();
+	RELEASES.set(island.instance, crates);
+	const releases = crates.get(island.key) ?? new Releases();
+	crates.set(island.key, releases);
+	writer.releases = releases;
 	return writer;
 }
 

@@ -153,6 +153,19 @@ impl<'bytes> Input<'bytes> {
         usize::try_from(u32::decode(self)?).map_err(|_| Malformed::Truncated)
     }
 
+    /// How many elements of a vector or a slice follow, and where in the program's allocation they
+    /// are, where the length says that follows it (`lend/runs.rs`).
+    pub(super) fn run_length(&mut self) -> Result<RunLength, Malformed> {
+        let length = u32::decode(self)?;
+        let placement = if length & PLACED_RUN == 0 {
+            None
+        } else {
+            super::allocations::read_placement(self)?
+        };
+        let length = usize::try_from(length & !PLACED_RUN).map_err(|_| Malformed::Truncated)?;
+        Ok(RunLength { length, placement })
+    }
+
     /// That every byte was read: a call is handed its arguments and nothing more.
     pub fn finish(self) -> Result<(), Malformed> {
         match self.bytes.len() {
@@ -160,4 +173,15 @@ impl<'bytes> Input<'bytes> {
             left => Err(Malformed::Trailing(left)),
         }
     }
+}
+
+/// The bit of a run's length that says where the run is follows it, past any length a program
+/// writes.
+pub(super) const PLACED_RUN: u32 = 1 << 31;
+
+/// The length of a run of elements, and the program's allocation they are in and the element of
+/// it they start at, where the program placed them.
+pub(super) struct RunLength {
+    pub(super) length: usize,
+    pub(super) placement: Option<(u64, usize)>,
 }

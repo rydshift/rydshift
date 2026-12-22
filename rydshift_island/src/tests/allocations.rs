@@ -2,6 +2,7 @@
 //! long as the run lasts, so text lent again is where it was. Each test names allocations of its
 //! own, since the copies are the run's.
 
+use std::string::String;
 use std::vec::Vec;
 
 use super::lend::lent;
@@ -140,5 +141,97 @@ fn text_borrowed_past_its_call_keeps_its_bytes_where_another_allocation_takes_it
     let held_on: &str = lent(&placed_text(0x5901, 0, "tide"), &lasting)?;
     let same: &'static str = decoded(&placed_text(0x5901, 0, "tide"))?;
     assert_eq!(same.as_ptr(), held_on.as_ptr());
+    Ok(())
+}
+
+/// `elements` as the program lends a run of them, from the element `first` of `allocation`.
+fn placed_run(allocation: u64, first: u64, elements: &[u32]) -> Vec<u8> {
+    let length = u32::try_from(elements.len()).unwrap_or(u32::MAX) | (1 << 31);
+    let mut written = [
+        &length.to_le_bytes()[..],
+        &[1],
+        &allocation.to_le_bytes(),
+        &first.to_le_bytes(),
+    ]
+    .concat();
+    for element in elements {
+        written.extend_from_slice(&element.to_le_bytes());
+    }
+    written
+}
+
+/// What follows the elements of a vector of `u32`s with room for `capacity`.
+fn vector_layout(capacity: u64) -> Vec<u8> {
+    [capacity, 4, 4].map(u64::to_le_bytes).concat()
+}
+
+#[test]
+fn runs_of_one_allocation_are_as_far_apart_as_in_the_program() -> Result<(), Malformed> {
+    let held = Held::new();
+    let whole: &[u32] = lent(&placed_run(0x5801, 0, &[1, 2, 3]), &held)?;
+    let piece: &[u32] = lent(&placed_run(0x5801, 1, &[2, 3]), &held)?;
+    assert_eq!((whole, piece), (&[1, 2, 3][..], &[2, 3][..]));
+    assert_eq!(whole.as_ptr().wrapping_add(1), piece.as_ptr());
+    let bytes = [&vector_layout(8)[..]].concat();
+    let vector: &Vec<u32> = lent(
+        &[placed_run(0x5801, 0, &[1, 2, 3]), bytes].concat(),
+        &held,
+    )?;
+    assert_eq!((vector.as_slice(), vector.capacity()), (&[1, 2, 3][..], 8));
+    Ok(())
+}
+
+#[test]
+fn a_run_lent_to_change_is_changed_where_it_is_and_given_back() -> Result<(), Malformed> {
+    let (before, during) = (Held::new(), Held::new());
+    let shared: &[u32] = lent(&placed_run(0x5901, 0, &[1, 2]), &before)?;
+    let at = shared.as_ptr();
+    drop(before);
+    let changed: &mut [u32] = lent(&placed_run(0x5901, 0, &[1, 2]), &during)?;
+    assert_eq!(changed.as_ptr(), at);
+    changed.reverse();
+    let mut output = Vec::new();
+    assert_eq!(during.give_back(&mut output), Ok(()));
+    assert_eq!(encoded(&[2_u32, 1][..]), Ok(output));
+    Ok(())
+}
+
+#[test]
+fn text_lent_to_change_is_where_it_was_and_goes_back_as_text_of_its_own() -> Result<(), Malformed> {
+    let (before, during) = (Held::new(), Held::new());
+    let shared: &str = lent(&placed_text(0x5A01, 1, "ab"), &before)?;
+    let at = shared.as_ptr();
+    drop(before);
+    let changed: &mut str = lent(&placed_text(0x5A01, 1, "ab"), &during)?;
+    assert_eq!(changed.as_ptr(), at);
+    changed.make_ascii_uppercase();
+    let mut output = Vec::new();
+    assert_eq!(during.give_back(&mut output), Ok(()));
+    assert_eq!(output, unplaced_text("AB"));
+    Ok(())
+}
+
+#[test]
+fn a_string_behind_a_reference_is_where_its_text_is() -> Result<(), Malformed> {
+    let held = Held::new();
+    let bytes = [&placed_text(0x5B01, 0, "owned")[..], &9_u64.to_le_bytes()].concat();
+    let string: &String = lent(&bytes, &held)?;
+    let piece: &str = lent(&placed_text(0x5B01, 2, "ned"), &held)?;
+    assert_eq!((string.as_str(), string.capacity()), ("owned", 9));
+    assert_eq!(string.as_ptr().wrapping_add(2), piece.as_ptr());
+    Ok(())
+}
+
+#[test]
+fn an_allocation_the_program_let_go_of_is_no_longer_found() -> Result<(), Malformed> {
+    let (before, after) = (Held::new(), Held::new());
+    let gone: &str = lent(&placed_text(0x5C01, 0, "gone"), &before)?;
+    assert_eq!(encoded(&gone), Ok(placed_text(0x5C01, 0, "gone")));
+    drop(before);
+    let released = [&[2][..], &0x5C01_u64.to_le_bytes(), &unplaced_text("next")].concat();
+    let next: &str = lent(&released, &after)?;
+    assert_eq!(next, "next");
+    let again: &str = lent(&placed_text(0x5C01, 0, "back"), &after)?;
+    assert_eq!(encoded(&again), Ok(placed_text(0x5C01, 0, "back")));
     Ok(())
 }

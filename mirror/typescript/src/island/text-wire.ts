@@ -6,10 +6,11 @@
 
 import { placedAllocation } from "../lang/address.ts";
 import { cell, PlacedRef, placeOfRef, type Ref } from "../lang/ref.ts";
+import { stringText } from "../str/placed.ts";
 import { textLength } from "../str/utf8.ts";
 import { RustString } from "../string/rust-string.ts";
 import { textParts } from "./parts.ts";
-import { readU32, readU64, readU8, take, type Reader, type Wire, writeBytes, writeLength, writeU64, writeU8, type Writer } from "./wire.ts";
+import { PLACED, readU32, readU64, readU8, take, type Reader, UNPLACED, type Wire, writeBytes, writeLength, writePlaced, writeU64, writeU8, type Writer } from "./wire.ts";
 
 const encoder = new TextEncoder();
 
@@ -23,11 +24,6 @@ export const text: Wire<string> = {
     return decodeText(reader);
   },
 };
-
-/** The byte before text in no allocation the island keeps a copy of. */
-const UNPLACED = 0;
-/** The byte before text in one, which the allocation and where in it follow. */
-const PLACED = 1;
 
 function encodeText(writer: Writer, value: string): number {
   writeU8(writer, UNPLACED);
@@ -83,9 +79,7 @@ export const placedText: Wire<Ref<string>> = {
       encodeText(writer, value.v);
       return;
     }
-    writeU8(writer, PLACED);
-    writeU64(writer, allocation);
-    writeU64(writer, lying.offset);
+    writePlaced(writer, lying.storage, allocation, lying.offset);
     writeTextBytes(writer, value.v);
     const lent = writer.lentTexts.get(allocation);
     if (lent === undefined) writer.lentTexts.set(allocation, [value]);
@@ -126,7 +120,9 @@ export const string: Wire<string> = {
 export const rustString: Wire<RustString> = {
   ...textParts,
   encode(writer, value) {
-    encodeText(writer, value.text);
+    // One behind a shared reference is read where its buffer is.
+    if (writer.placesText) placedText.encode(writer, stringText(value));
+    else encodeText(writer, value.text);
     writeU64(writer, BigInt(value.cap));
   },
   decode(reader) {

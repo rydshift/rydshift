@@ -241,16 +241,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let call = self.names.borrow_mut().fresh("call");
         let answer = self.names.borrow_mut().fresh("answer");
         let changed = self.names.borrow_mut().fresh("changed");
-        // Text lent to a function that reads addresses crosses with where it lies, where the
-        // crate keeps where each `&str` lies; elsewhere TypeScript text has no place to give.
-        let begin = match export.lent_text {
-            LentText::Placed if self.addressed_pointee(&Type::Str) => IslandMember::BeginPlacing,
-            LentText::Placed | LentText::Copied => IslandMember::Begin,
+        // What is lent to a function that reads addresses crosses with where it lies: a run of
+        // plain values in the array that holds it, and text where the crate keeps where each
+        // `&str` lies, as TypeScript text has no place to give elsewhere.
+        let begun = match export.lent_text {
+            LentText::Placed => self
+                .js
+                .call(member(IslandMember::BeginPlacing), [self.island_instance()]),
+            LentText::Copied => self.js.call(member(IslandMember::Begin), []),
         };
-        body.push(
-            self.js
-                .let_decl(&call, None, Some(self.js.call(member(begin), [])), true),
-        );
+        body.push(self.js.let_decl(&call, None, Some(begun), true));
         // The entries of the parameters' implementations come first.
         if let Some(proxies) = proxies {
             body.push(self.js.expr_stmt(self.js.call(

@@ -21,6 +21,39 @@ pub fn start_of(text: &str) -> usize {
     text.as_ptr() as usize
 }
 
+/// How far into `whole` `piece` starts, in elements.
+pub fn elements_in(whole: &[u32], piece: &[u32]) -> usize {
+    set_aside!();
+    (piece.as_ptr() as usize).wrapping_sub(whole.as_ptr() as usize) / size_of::<u32>()
+}
+
+/// Whether a vector's elements are where the slice of it is, both read in one call that also
+/// takes text, so none of them crosses as itself.
+pub fn same_buffer(name: &str, held: &Vec<u16>, slice: &[u16]) -> String {
+    set_aside!();
+    format!("{name} {} {}", held.as_ptr() == slice.as_ptr(), held.len())
+}
+
+/// Reverses `changed` where it is, and says where that was.
+pub fn reversed_at(changed: &mut [u32]) -> usize {
+    set_aside!();
+    changed.reverse();
+    changed.as_ptr() as usize
+}
+
+/// Whether a string's text is where `text` is, which it was made of.
+pub fn same_text(string: &String, text: &str) -> bool {
+    set_aside!();
+    string.as_ptr() == text.as_ptr()
+}
+
+/// Raises `changed` where it is, and says where that was.
+pub fn raised_at(changed: &mut str) -> usize {
+    set_aside!();
+    changed.make_ascii_uppercase();
+    changed.as_ptr() as usize
+}
+
 pub fn main() {
     let placed = String::from("placed text");
     println!("{}", offset_in(&placed, &placed[7..]));
@@ -34,4 +67,14 @@ pub fn main() {
     let first = start_of(&placed);
     let between = start_of(&other);
     println!("{} {}", first == start_of(&placed), first == between);
+    let mut numbers = vec![1u32, 2, 3, 4];
+    println!("{}", elements_in(&numbers, &numbers[..]));
+    let shorts = vec![5u16, 6, 7];
+    println!("{}", same_buffer("shorts", &shorts, &shorts));
+    let at = reversed_at(&mut numbers);
+    println!("{} {numbers:?}", at == reversed_at(&mut numbers));
+    println!("{}", same_text(&placed, &placed));
+    let mut raised = String::from("raised");
+    let first = raised_at(&mut raised);
+    println!("{} {raised}", first == raised_at(&mut raised));
 }

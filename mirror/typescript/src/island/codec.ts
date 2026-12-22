@@ -29,36 +29,42 @@ function wide(raw: unknown): bigint {
 }
 
 export const i8: Codec<number> = {
+	plain: 1n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeI8,
 	decode: readI8,
 };
 export const i16: Codec<number> = {
+	plain: 2n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeI16,
 	decode: readI16,
 };
 export const i32: Codec<number> = {
+	plain: 4n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeI32,
 	decode: readI32,
 };
 export const u8: Codec<number> = {
+	plain: 1n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeU8,
 	decode: readU8,
 };
 export const u16: Codec<number> = {
+	plain: 2n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeU16,
 	decode: readU16,
 };
 export const u32: Codec<number> = {
+	plain: 4n,
 	lower: (value) => value,
 	/** WebAssembly has no unsigned type: the bits come back as a signed integer. */
 	lift: (raw) => number(raw) >>> 0,
@@ -66,24 +72,28 @@ export const u32: Codec<number> = {
 	decode: readU32,
 };
 export const i64: Codec<bigint> = {
+	plain: 8n,
 	lower: (value) => value,
 	lift: wide,
 	encode: writeI64,
 	decode: readI64,
 };
 export const u64: Codec<bigint> = {
+	plain: 8n,
 	lower: (value) => value,
 	lift: (raw) => BigInt.asUintN(64, wide(raw)),
 	encode: writeU64,
 	decode: readU64,
 };
 export const f32: Codec<number> = {
+	plain: 4n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeF32,
 	decode: readF32,
 };
 export const f64: Codec<number> = {
+	plain: 8n,
 	lower: (value) => value,
 	lift: number,
 	encode: writeF64,
@@ -98,6 +108,7 @@ function writeHalves(writer: Writer, value: bigint): undefined {
 
 /** A 128-bit integer is no one value of the machine, and crosses only as bytes. */
 export const i128: Wire<bigint> = {
+	plain: 16n,
 	encode: writeHalves,
 	decode(reader) {
 		const low = readU64(reader);
@@ -105,6 +116,7 @@ export const i128: Wire<bigint> = {
 	},
 };
 export const u128: Wire<bigint> = {
+	plain: 16n,
 	encode: writeHalves,
 	decode(reader) {
 		const low = readU64(reader);
@@ -118,6 +130,7 @@ export const u128: Wire<bigint> = {
  */
 function numbered(codec: Codec<bigint>, big: (value: number) => bigint): Codec<number> {
 	return {
+		plain: codec.plain,
 		lower: (value) => codec.lower(big(value)),
 		lift: (raw) => rounded(codec.lift(raw)),
 		encode: (writer, value) => codec.encode(writer, big(value)),
@@ -128,6 +141,7 @@ function numbered(codec: Codec<bigint>, big: (value: number) => bigint): Codec<n
 /** The bytes of `wire`'s integers held as numbers, as `numbered` crosses them. */
 function numberedWire(wire: Wire<bigint>, big: (value: number) => bigint): Wire<number> {
 	return {
+		plain: wire.plain,
 		encode: (writer, value) => wire.encode(writer, big(value)),
 		decode: (reader) => rounded(wire.decode(reader)),
 	};
@@ -140,6 +154,7 @@ function numberedWire(wire: Wire<bigint>, big: (value: number) => bigint): Wire<
  */
 function pointerSized(codec: Codec<bigint>): Codec<Integer> {
 	return {
+		plain: codec.plain,
 		lower: (value) => codec.lower(BigInt(value)),
 		lift: (raw) => hybrid(codec.lift(raw)),
 		encode: (writer, value) => codec.encode(writer, BigInt(value)),
@@ -155,6 +170,7 @@ export const i128Number: Wire<number> = numberedWire(i128, bigI128);
 export const u128Number: Wire<number> = numberedWire(u128, bigU128);
 
 export const bool: Codec<boolean> = {
+	plain: 1n,
 	lower: (value) => (value ? 1 : 0),
 	lift: (raw) => number(raw) !== 0,
 	encode(writer, value) { writeU8(writer, value ? 1 : 0); },
@@ -173,6 +189,7 @@ function scalarOf(value: string): number {
 
 /** A `char` is a string of one scalar in the program and the scalar's number in the island. */
 export const char: Codec<string> = {
+	plain: 4n,
 	lower: scalarOf,
 	lift: (raw) => String.fromCodePoint(number(raw)),
 	encode(writer, value) { writeU32(writer, scalarOf(value)); },

@@ -8,7 +8,10 @@ import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
+import { runPlace } from "../lang/address.ts";
 import type { Slice } from "../vec/indexing.ts";
+import { SliceMut } from "../vec/slice-mut.ts";
+import type { Releases } from "./releases.ts";
 
 /**
  * How a value that is more than one value of the machine crosses to an island: as bytes,
@@ -29,6 +32,11 @@ export interface Wire<T, Input = T> extends Encoder<Input>, Parted {
    * makes a weak reference to it of once it is dropped.
    */
   extent?(value: T): bigint;
+  /**
+   * The bytes of a value of the machine, whose bytes are all it is: a run of them is lent where
+   * the program's allocation of it is.
+   */
+  readonly plain?: bigint | undefined;
 }
 
 
@@ -71,6 +79,8 @@ export class Writer {
    * addresses lends it (`text-wire.ts`).
    */
   placesText = false;
+  /** What tells the island which allocations it was lent something of are gone, of a call that places what it lends. */
+  releases: Releases | undefined;
   /** The text the call lends, by the allocation each lies in. */
   lentTexts = new Map<bigint, Ref<string>[]>();
   /** The program's errors the call lends, by their handles, which an answer may refer to. */
@@ -115,6 +125,7 @@ export function within(writer: Writer): Writer {
   part.handing = writer.handing;
   part.inside = writer.inside;
   part.placesText = writer.placesText;
+  part.releases = writer.releases;
   part.lentTexts = writer.lentTexts;
   part.lentErrors = writer.lentErrors;
   return part;
@@ -276,10 +287,52 @@ export function of<T>(wire: Wire<T>): Wire<T> {
 
 /** The length of a text or a sequence, which goes before it. */
 export function writeLength(writer: Writer, length: number): undefined {
-  if (length > 0xFFFF_FFFF) {
+  writeU32(writer, checkedLength(length));
+}
+
+/** The bit of a run's length that says where the run is follows it. */
+const PLACED_RUN = 0x8000_0000;
+
+function checkedLength(length: number): number {
+  if (length >= PLACED_RUN) {
     throw new Error(`a length of ${length} is too long to cross to an island`);
   }
-  writeU32(writer, length);
+  return length;
+}
+
+/** The byte before what is in no allocation the island keeps a copy of. */
+export const UNPLACED = 0;
+/** The byte before what is in one, which the allocation and where in it follow. */
+export const PLACED = 1;
+/** The byte before an allocation the program let go of, which another placement follows. */
+const RELEASED = 2;
+
+/** Writes that what follows is at `offset` in `allocation`, which `storage` is, after what of the others is gone. */
+export function writePlaced(writer: Writer, storage: object, allocation: bigint, offset: bigint): undefined {
+  for (const gone of writer.releases?.collected() ?? []) {
+    writeU8(writer, RELEASED);
+    writeU64(writer, gone);
+  }
+  writer.releases?.note(storage, allocation);
+  writeU8(writer, PLACED);
+  writeU64(writer, allocation);
+  writeU64(writer, offset);
+}
+
+/**
+ * How many elements `run` has, with where they are where the call places what it lends and they
+ * are plain values, which hold nothing of their own.
+ */
+function writeRunLength(writer: Writer, run: Slice<unknown>, plain: bigint | undefined): undefined {
+  const place = writer.placesText && plain !== undefined && run.length > 0
+    ? run instanceof SliceMut ? runPlace(run.array, run.start, plain) : runPlace(run, 0, plain)
+    : undefined;
+  if (place === undefined) {
+    writeLength(writer, run.length);
+    return;
+  }
+  writeU32(writer, checkedLength(run.length) + PLACED_RUN);
+  writePlaced(writer, place.storage, place.allocation, place.first);
 }
 
 /** A value of no bytes. */
@@ -299,7 +352,7 @@ export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Inpu
   return {
     ...elementParts(element),
     encode(writer, value) {
-      writeLength(writer, value.length);
+      writeRunLength(writer, value, element.plain);
       for (const item of value) element.encode(writer, item);
     },
     decode(reader) {
@@ -324,7 +377,7 @@ export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
   return {
     ...elementParts(element),
     encode(writer, value) {
-      writeLength(writer, value.length);
+      writeRunLength(writer, value, element.plain);
       for (const item of value) element.encode(writer, item);
       const buffer = bufferOf(value);
       if (buffer === undefined) {

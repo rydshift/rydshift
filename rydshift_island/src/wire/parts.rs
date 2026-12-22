@@ -6,6 +6,7 @@ use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
 use crate::__rydshift_extern_std::ops::{ControlFlow, Range};
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
+use super::input::RunLength;
 use super::{
     Decode, Input, Malformed, TooLong, encode_length, encode_vector_layout, valid_capacity,
 };
@@ -64,9 +65,18 @@ pub fn take_vec<Element>(
     input: &mut Input<'_>,
     element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
 ) -> Result<Vec<Element>, Malformed> {
-    let length = input.length()?;
+    let RunLength { length, .. } = input.run_length()?;
     let elements = take_elements(input, length, element)?;
     let capacity = take_vector_layout::<Element>(input, length)?;
+    exact_vec(elements, capacity)
+}
+
+/// `elements` in a buffer of `capacity`. A capacity there is no room for is malformed, not a
+/// reason to abort.
+pub(super) fn exact_vec<Element>(
+    elements: Vec<Element>,
+    capacity: usize,
+) -> Result<Vec<Element>, Malformed> {
     let mut exact = Vec::new();
     exact
         .try_reserve_exact(capacity)
@@ -98,7 +108,7 @@ pub fn take_slice<Element>(
     input: &mut Input<'_>,
     element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
 ) -> Result<Box<[Element]>, Malformed> {
-    let length = input.length()?;
+    let RunLength { length, .. } = input.run_length()?;
     take_elements(input, length, element).map(Vec::into_boxed_slice)
 }
 

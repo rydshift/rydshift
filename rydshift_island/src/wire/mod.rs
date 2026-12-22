@@ -358,20 +358,33 @@ impl Encode for String {
 
 impl Decode for String {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        allocations::skip_placement(input)?;
-        let length = input.length()?;
-        let bytes = input.take(length)?;
-        let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;
-        let capacity = usize::try_from(u64::decode(input)?).map_err(|_| Malformed::Capacity)?;
-        valid_capacity::<u8>(length, capacity)?;
-        // A capacity there is no room for is malformed, not a reason to abort.
-        let mut owned = String::new();
-        owned
-            .try_reserve_exact(capacity)
-            .map_err(|_| Malformed::Capacity)?;
-        owned.push_str(text);
-        Ok(owned)
+        let (_, text, capacity) = read_string(input)?;
+        owned_string(text, capacity)
     }
+}
+
+/// The text of a string as it crosses, where the program's buffer of it is, where that says, and
+/// the capacity of the buffer.
+fn read_string<'bytes>(
+    input: &mut Input<'bytes>,
+) -> Result<(Option<(u64, usize)>, &'bytes str, usize), Malformed> {
+    let placement = allocations::read_placement(input)?;
+    let length = input.length()?;
+    let text = std::str::from_utf8(input.take(length)?).map_err(|_| Malformed::Text)?;
+    let capacity = usize::try_from(u64::decode(input)?).map_err(|_| Malformed::Capacity)?;
+    valid_capacity::<u8>(length, capacity)?;
+    Ok((placement, text, capacity))
+}
+
+/// `text` in a buffer of `capacity` bytes. A capacity there is no room for is malformed, not a
+/// reason to abort.
+fn owned_string(text: &str, capacity: usize) -> Result<String, Malformed> {
+    let mut owned = String::new();
+    owned
+        .try_reserve_exact(capacity)
+        .map_err(|_| Malformed::Capacity)?;
+    owned.push_str(text);
+    Ok(owned)
 }
 
 impl<Element: Encode> Encode for [Element] {

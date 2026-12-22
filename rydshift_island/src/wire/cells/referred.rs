@@ -16,6 +16,7 @@ use crate::__rydshift_extern_std::convert::TryFrom;
 use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
 use crate::__rydshift_extern_std::{string::String, thread_local, vec::Vec};
 
+use super::super::input::RunLength;
 use super::super::parts::take_elements;
 use super::super::shared::showing;
 use super::super::{Decode, Encode, Forget, Give, Input, Malformed, TooLong};
@@ -277,7 +278,7 @@ pub fn read_slice_numbered<'place, Element>(
     element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
     home: Option<Homing>,
 ) -> Result<&'place mut [Element], Malformed> {
-    let length = input.length()?;
+    let RunLength { length, .. } = input.run_length()?;
     let elements = take_elements(input, length, element)?;
     if let Some(at) = address(number)? {
         let place =

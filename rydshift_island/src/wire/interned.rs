@@ -61,7 +61,7 @@ impl Decode for &str {
         let length = input.length()?;
         let text = std::str::from_utf8(input.take(length)?).map_err(|_| Malformed::Text)?;
         if let Some((allocation, offset)) = placement {
-            return super::allocations::placed(allocation, offset, text, Lasting::Longer);
+            return super::allocations::placed_text(allocation, offset, text, Lasting::Longer);
         }
         let found = kept::<str>(text.as_bytes(), || {
             let leaked: &'static mut str = Box::leak(Box::from(text));

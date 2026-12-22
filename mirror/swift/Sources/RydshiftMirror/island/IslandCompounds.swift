@@ -17,7 +17,8 @@ extension IslandCodecs {
     public static var string: IslandCodec<RustString> {
         IslandCodec(
             encode: { (value: RustString, writer: inout IslandWriter) throws(Panic) in
-                try writer.ownText(value.bytes[...])
+                // One behind a shared reference is read where its buffer is.
+                try writer.lentText(Str(bytes: value.bytes[...]))
                 guard let cap = value.cap else {
                     fatalError("rydshift: a string whose buffer capacity is unknown cannot cross an island")
                 }
@@ -56,7 +57,7 @@ extension IslandCodecs {
     public static func vec<Element>(_ element: IslandCodec<Element>) -> IslandCodec<Vec<Element>> {
         IslandCodec(
             encode: { (value: Vec<Element>, writer: inout IslandWriter) throws(Panic) in
-                try IslandCodecs.sequence(value.elements[...], element, &writer)
+                try IslandCodecs.run(value.elements[...], element, &writer)
                 guard let layout = value.growth.element, let cap = value.cap else {
                     fatalError("rydshift: a vector whose buffer capacity is unknown cannot cross an island")
                 }
@@ -85,7 +86,7 @@ extension IslandCodecs {
     public static func slice<Element>(_ element: IslandCodec<Element>) -> IslandCodec<ArraySlice<Element>> {
         IslandCodec(
             encode: { (value: ArraySlice<Element>, writer: inout IslandWriter) throws(Panic) in
-                try IslandCodecs.sequence(value, element, &writer)
+                try IslandCodecs.run(value, element, &writer)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> ArraySlice<Element> in
                 let length = try reader.length()
@@ -110,6 +111,16 @@ extension IslandCodecs {
                 try IslandCodecs.repeated(element, length, &reader)
             },
             parts: IslandParts.array(element))
+    }
+
+    /// The length of `elements`, with where they are where the call places them, then each of them.
+    static func run<Element>(
+        _ elements: ArraySlice<Element>, _ element: IslandCodec<Element>, _ writer: inout IslandWriter
+    ) throws(Panic) {
+        try writer.runLength(elements)
+        for item in elements {
+            try element.encode(item, &writer)
+        }
     }
 
     /// The length of `elements`, then each of them.

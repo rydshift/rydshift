@@ -11,7 +11,7 @@ use crate::__rydshift_extern_std::ops::{
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::lend::{Held, Lent};
-use super::{Decode, Input, Malformed, parts, sequences, wrapped};
+use super::{Decode, Forget, Input, Malformed, parts, sequences, wrapped};
 
 /// Each container that reads one kind of part, by what reads it.
 macro_rules! lent_by_part {
@@ -26,12 +26,36 @@ macro_rules! lent_by_part {
 
 lent_by_part! {
     Option<Part>: parts::take_option;
-    Vec<Part>: parts::take_vec;
-    Box<[Part]>: parts::take_slice;
     Range<Part>: parts::take_range;
     LinkedList<Part>: sequences::take_list;
     BinaryHeap<Part>: sequences::take_heap;
     Bound<Part>: wrapped::take_bound;
+}
+
+impl<'held, Part: Lent<'held>> Lent<'held> for Vec<Part> {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        parts::take_vec(input, |input| Part::lend(input, held))
+    }
+
+    fn lend_shared(input: &mut Input<'_>, held: &'held Held) -> Result<&'held Self, Malformed>
+    where
+        Self: Forget + 'held,
+    {
+        Part::lend_vec(input, held)
+    }
+}
+
+impl<'held, Part: Lent<'held>> Lent<'held> for Box<[Part]> {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        parts::take_slice(input, |input| Part::lend(input, held))
+    }
+
+    fn lend_shared(input: &mut Input<'_>, held: &'held Held) -> Result<&'held Self, Malformed>
+    where
+        Self: Forget + 'held,
+    {
+        Part::lend_box(input, held)
+    }
 }
 
 /// Each container that is the one value it holds, by what makes one.
