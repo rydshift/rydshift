@@ -7,7 +7,6 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::body::Dest;
-use super::super::place::PatternPlace;
 
 impl TsCodegen<'_, '_> {
     fn mark_matched(&self, matched: &str) {
@@ -23,8 +22,7 @@ impl TsCodegen<'_, '_> {
         if self.reject_untracked_move(scrutinee) {
             return;
         }
-        self.place_bound(scrutinee, arms.iter().map(|arm| &arm.pattern));
-        let scrutinee_place = PatternPlace::of_scrutinee(self, scrutinee);
+        let scrutinee_place = self.matched_place(scrutinee, arms.iter().map(|arm| &arm.pattern));
         let matched = self.temp("matched");
         self.push(self.js.let_decl(
             &matched,

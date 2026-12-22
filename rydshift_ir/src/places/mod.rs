@@ -16,7 +16,7 @@ mod parameters;
 mod roots;
 mod storage;
 
-pub use bound::{bound_parts, names_slice};
+pub use bound::{bound_parts, names_reference};
 pub use guards::{dereferenced_guard, entered_map, guard_local};
 pub use roots::{
     AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, place_root,

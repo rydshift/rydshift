@@ -18,6 +18,7 @@ mod literals;
 pub(crate) mod placed;
 pub(crate) mod signatures;
 mod split;
+pub(crate) mod standing;
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -109,12 +110,8 @@ impl<'ir> Lowering<'ir, '_> {
         expression: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if let Some((_, standing)) = self
-            .standing
-            .iter()
-            .find(|(lowered, _)| std::ptr::eq(*lowered, expression))
-        {
-            return Some(standing.clone());
+        if let Some(standing) = self.standing_for(expression) {
+            return Some(standing.value.clone());
         }
         if let Some(position) = self
             .kept_operands
@@ -158,6 +155,12 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let span = expression.span;
         let inner = without_copy(without_copy(expression).unscoped());
+        if let Some(standing) = self
+            .standing_for(expression)
+            .or_else(|| self.standing_for(inner))
+        {
+            return Some(standing.stored.clone());
+        }
         if self.holds_addressed(inner) {
             let raw = self.stored_value(inner, out)?;
             if let ExpressionKind::Local(local) = &inner.kind {
@@ -217,7 +220,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return placed;
             }
             if lying.is_none()
-                && let Some(placed) = self.placed_guarded_part(place, within, out)
+                && let Some(placed) = self.placed_guarded_part(inner, place, out)
             {
                 return placed;
             }

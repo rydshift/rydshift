@@ -5,7 +5,9 @@
 use rydshift_ir::body::{BoundElement, BoundPart};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
-use rydshift_ir::places::{bound_parts, names_slice, place_root, scoped_value};
+use rydshift_ir::places::{
+    Keeping, bound_parts, names_reference, place_root, scoped_value, temporary,
+};
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
@@ -15,20 +17,53 @@ use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as Sw
 
 impl<'ir> Lowering<'ir, '_> {
     /// Before `matched` is matched against `patterns`, declares where each part they bind by
-    /// reference lies, where the crate reads that and Swift names what the part lies in.
+    /// reference lies, where the crate reads that and Swift names what the part lies in. What it
+    /// ran of `matched` to say so stands for it until `standing` is cut short.
     pub(crate) fn place_bound(
         &mut self,
         matched: &'ir Expression,
         patterns: &[&Pattern],
         out: &mut Vec<Statement>,
     ) {
+        let scrutinee = matched;
         let matched = scoped_value(matched);
+        let mut given = None;
+        let mut made = None;
         for (part, pointee, _) in bound_parts(self.body, patterns.iter().copied()) {
             if !self.module.addressed_pointee(pointee) {
                 continue;
             }
+            // A reference only running `matched` gives is asked for once, before it is matched.
+            if part.referred && !names_reference(matched) && given.is_none() {
+                given = self.given_reference(scrutinee, out);
+            }
             let lying = if let Some(element) = &part.element {
-                self.bound_element_address(matched, pointee, element, out)
+                let row = match &given {
+                    Some(given) => Some(given.clone()),
+                    None => self.row_source(matched, pointee, matched.span, out),
+                };
+                let layout = self.element_row(part.within.into(), element.align);
+                row.zip(layout)
+                    .map(|(row, layout)| element_address(row, element, layout))
+            } else if let Some(given) = &given {
+                Some(
+                    Runtime::RawPointers
+                        .value()
+                        .member("placeAddress")
+                        .call(vec![given.clone()]),
+                )
+            } else if !part.referred && temporary(matched) {
+                // A value matched where it is made lies where nothing else does.
+                if made.is_none()
+                    && let Some(size) = self.within_size(part.within.into())
+                {
+                    let storage = Runtime::RawPointers
+                        .value()
+                        .member("storage")
+                        .call(vec![size]);
+                    made = Some(self.spill(storage, out));
+                }
+                made.clone()
             } else {
                 self.bound_root_address(matched, &part)
             };
@@ -49,6 +84,9 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 continue;
             };
+            let Some(offset) = self.within_offset(part.within.into()) else {
+                continue;
+            };
             let wanted = self
                 .body
                 .local(part.local)
@@ -64,39 +102,51 @@ impl<'ir> Lowering<'ir, '_> {
                     Runtime::RawPointers
                         .value()
                         .member("at")
-                        .call(vec![lying, bytes(part.within.offset)]),
+                        .call(vec![lying, offset]),
                 ),
             });
             self.know_place(part.local, name);
         }
     }
 
-    /// Where `element` of the slice `matched` refers to lies, where naming that again runs
-    /// nothing.
-    fn bound_element_address(
+    /// `scrutinee`, a reference naming which again would run what gives it, as the `MutSlice` or the
+    /// `MutRef` that keeps where what it refers to lies, which stands for it where it is matched.
+    /// `None` where no reference to that keeps its place.
+    fn given_reference(
         &mut self,
-        matched: &'ir Expression,
-        pointee: &Type,
-        element: &BoundElement,
+        scrutinee: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        if !names_slice(matched) {
+        let Type::Reference { mutable, pointee } = &scrutinee.ty else {
+            return None;
+        };
+        if let Type::Slice(element) = pointee.as_ref() {
+            let row = self.row_source(scrutinee, element, scrutinee.span, out)?;
+            let row = self.spill(row, out);
+            let value = if *mutable {
+                row.clone()
+            } else {
+                row.clone().member("shared")
+            };
+            self.stand(scrutinee, row.clone(), value);
+            return Some(row);
+        }
+        if !self.module.addressed_pointee(pointee) {
             return None;
         }
-        let row = self.row_source(matched, pointee, matched.span, out)?;
-        let layout = Runtime::ElementRow
-            .value()
-            .call(vec![bytes(element.size), bytes(element.align)]);
-        Some(
-            Runtime::RawPointers
-                .value()
-                .member("elementAddress")
-                .call(vec![
-                    row.member("laidOut").call(vec![layout]),
-                    bytes(element.index),
-                    SwiftExpression::Literal(Literal::Bool(element.from_end)),
-                ]),
-        )
+        let kept = if *mutable {
+            self.value(scrutinee, out)?
+        } else {
+            self.addressed(scrutinee, Keeping::Elsewhere, out)?
+        };
+        let kept = self.spill(kept, out);
+        let value = if *mutable {
+            kept.clone()
+        } else {
+            kept.clone().member("value")
+        };
+        self.stand(scrutinee, kept.clone(), value);
+        Some(kept)
     }
 
     /// Where what `part` is measured from lies.
@@ -111,4 +161,20 @@ impl<'ir> Lowering<'ir, '_> {
             self.root_address(&place_root(matched)?.0)
         }
     }
+}
+
+/// Where `element` of `row`, whose elements lie as `layout` says, lies.
+fn element_address(
+    row: SwiftExpression,
+    element: &BoundElement,
+    layout: SwiftExpression,
+) -> SwiftExpression {
+    Runtime::RawPointers
+        .value()
+        .member("elementAddress")
+        .call(vec![
+            row.member("laidOut").call(vec![layout]),
+            bytes(element.index),
+            SwiftExpression::Literal(Literal::Bool(element.from_end)),
+        ])
 }

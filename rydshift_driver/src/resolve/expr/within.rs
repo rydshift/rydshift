@@ -33,10 +33,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// only running computes, or a type is generic.
     pub(in crate::resolve) fn within(&self, place: ExprId) -> Option<PlaceWithin> {
         let (root, steps) = self.steps(place)?;
+        self.laid_within(root, &steps)
+    }
+
+    /// Where what `steps` lead to from a `root` lies in it: `None` where a type is generic.
+    pub(in crate::resolve) fn laid_within(
+        &self,
+        root: Ty<'tcx>,
+        steps: &[Step<'tcx>],
+    ) -> Option<PlaceWithin> {
         let cx = LayoutCx::new(self.resolver.tcx, self.typing_env);
         let size = self.size_of(root)?;
         let mut offset = 0u64;
-        for step in &steps {
+        for step in steps {
             offset = offset.checked_add(self.laid_step(&cx, step)?)?;
         }
         Some(PlaceWithin { offset, size })
@@ -50,17 +59,25 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         place: ExprId,
         span: Span,
     ) -> Option<HandedWithin> {
-        if !self.resolver.makes_addresses() {
-            return None;
-        }
         let (root, steps) = self.steps(place)?;
-        if !root.has_param() {
+        self.handed_steps(root, &steps, span)
+    }
+
+    /// Where what `steps` lead to from a `root` of a generic type lies in it, as `handed_within`
+    /// says it.
+    pub(in crate::resolve) fn handed_steps(
+        &self,
+        root: Ty<'tcx>,
+        steps: &[Step<'tcx>],
+        span: Span,
+    ) -> Option<HandedWithin> {
+        if !self.resolver.makes_addresses() || !root.has_param() {
             return None;
         }
         let cx = LayoutCx::new(self.resolver.tcx, self.typing_env);
         let mut handed = vec![root];
         let mut parts = Vec::new();
-        for step in &steps {
+        for step in steps {
             let generic = match step {
                 Step::Field(parent, ..) => *parent,
                 Step::Element(element, _) => *element,
@@ -90,7 +107,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// What `place` is a part of, with the steps from it to `place`, the first from it.
-    fn steps(&self, place: ExprId) -> Option<(Ty<'tcx>, Vec<Step<'tcx>>)> {
+    pub(in crate::resolve) fn steps(&self, place: ExprId) -> Option<(Ty<'tcx>, Vec<Step<'tcx>>)> {
         let thir = self.thir;
         let mut steps: Vec<Step<'tcx>> = Vec::new();
         let mut current = place;
@@ -207,7 +224,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 }
 
 /// A step from what a place is a part of to the place.
-enum Step<'tcx> {
+#[derive(Clone, Copy)]
+pub(in crate::resolve) enum Step<'tcx> {
     /// A field of a variant of a struct, an enum or a tuple.
     Field(Ty<'tcx>, VariantIdx, FieldIdx),
     /// The element of an array of these at a constant index.

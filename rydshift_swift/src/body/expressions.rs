@@ -171,6 +171,11 @@ impl<'ir> Lowering<'ir, '_> {
                 mutable: true,
                 place,
             } => {
+                if self.module.addressed_pointee(&place.ty)
+                    && let Some(placed) = self.placed_guarded_part(expression, place, out)
+                {
+                    return placed;
+                }
                 let made = self.mutable_borrow(place, span, out)?;
                 Some(self.placed_mutable_borrow(made, expression, place))
             }

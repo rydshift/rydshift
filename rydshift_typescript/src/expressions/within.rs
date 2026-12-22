@@ -3,6 +3,7 @@
 //! runtime reads the offsets of fields and the sizes of elements out of.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
+use rydshift_ir::body::BoundWithin;
 use rydshift_ir::coercion::{HandedPart, PlaceWithin};
 use rydshift_ir::symbol::SpanId;
 
@@ -15,6 +16,15 @@ pub(crate) enum Within {
     Laid(PlaceWithin),
     /// By the layouts handed for the borrow at this span.
     Handed(SpanId),
+}
+
+impl From<BoundWithin> for Within {
+    fn from(within: BoundWithin) -> Self {
+        match within {
+            BoundWithin::Laid(laid) => Self::Laid(laid),
+            BoundWithin::Handed(span) => Self::Handed(span),
+        }
+    }
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -85,6 +95,31 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(handed) => self.js.binary(handed, BinaryOperator::Addition, laid),
             None => laid,
         })
+    }
+
+    /// The size and the alignment of elements a part is measured from, aligned at `align` where
+    /// rustc lays them out.
+    pub(crate) fn element_layout(
+        &self,
+        within: Within,
+        align: Option<u64>,
+    ) -> Option<[JsExpression<'a>; 2]> {
+        let size = self.within_size(within)?;
+        let align = match within {
+            Within::Laid(_) => self.js.bigint(&align?.to_string()),
+            Within::Handed(span) => {
+                let handed = self.body.get()?.handed_within(span)?;
+                let root = self
+                    .site_layouts(Some(handed.site), span)
+                    .into_iter()
+                    .next()?;
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "handedAlign"),
+                    [root],
+                )
+            }
+        };
+        Some([size, align])
     }
 
     /// The bytes what the place is a part of spans, a `bigint`.

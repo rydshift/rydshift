@@ -54,7 +54,7 @@ export { elementAddress, guarded, guardPlace, mapGuardFromRef, mapGuardToRef, op
 export { guardedObject } from "../../cell/borrow-guards.ts";
 export { keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
 export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq } from "../text.ts";
-export { genericPlace, handedElement, handedField, handedSize } from "../handed.ts";
+export { genericPlace, handedAlign, handedElement, handedField, handedSize } from "../handed.ts";
 export {
 	elementsObject,
 	elementsPointer,

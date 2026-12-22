@@ -265,7 +265,7 @@ impl AddressedPlaces {
                     match bound_root(matched, &part) {
                         Some(BoundRoot::Variable(local)) => {
                             let held = storage.entry(local).or_insert(0);
-                            *held = (*held).max(part.within.size);
+                            *held = (*held).max(part.within.laid_size().unwrap_or(0));
                         }
                         Some(BoundRoot::Referring(local)) => {
                             referring.insert(local);

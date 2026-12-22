@@ -90,8 +90,10 @@ vtable, the impl's witness. What an option's `as_ref`, the guard of a `RefCell`,
 driver gives at the call (`rydshift_ir::body::ElementLayout`, `body/addressed_references/lent.rs`,
 `lang/PayloadPlaces.swift`, `lang/LinkedPlaces.swift`), and what a pattern binds by reference at its
 offset in what is matched, or at its index in the slice (`rydshift_ir::body::BoundPart`,
-`body/addressed_references/bound.rs`). A pointer made of a place Swift cannot name, as one a pattern
-binds of a slice only a call gives, is refused where it is made when the crate reads the address of
+`body/addressed_references/bound.rs`). A reference only a call gives, and a guard no local
+holds, is evaluated once, for its value and for where that lies (`body/addressed_references/standing.rs`).
+A pointer made of a place Swift cannot name, as one a pattern binds behind a reference that is a part
+of what is matched, is refused where it is made when the crate reads the address of
 a pointer to what it points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its
 pointers have addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const
 ()`, and `Unaddressed` of a slice or a string), and one with an address is compared, ordered,

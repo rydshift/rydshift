@@ -44,11 +44,11 @@ mod suspend;
 mod temporaries;
 pub(crate) mod within;
 
+use self::addressed_references::standing::Standing;
 use crate::generics::crossed::adts::StructCrossing;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::body::{Body, PartStep};
-use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
@@ -188,8 +188,8 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The locals of addressed references that hold the value they refer to
     /// (`addressed_references/`).
     pub(crate) valued: BTreeSet<LocalId>,
-    /// What stands for an expression lowered already, which reading a part of it reads.
-    pub(crate) standing: Vec<(&'ir Expression, SwiftExpression)>,
+    /// What stands for the expressions lowered already, which lowering one again reads.
+    pub(crate) standing: Vec<Standing<'ir>>,
     /// The closures handed to the standard call being lowered, each with what the call feeds it:
     /// what its receiver yields or holds (`addressed_references/given.rs`).
     pub(crate) std_closures: Vec<(SpanId, Option<Type>)>,

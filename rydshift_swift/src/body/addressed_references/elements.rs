@@ -116,13 +116,12 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// A borrow of `place`, a part of what a shared reference refers to that Swift cannot name
+    /// A borrow of `place`, a part of what a reference refers to that Swift cannot name
     /// where it lies, is made: the part lies where the referent does once its reference keeps it.
     pub(crate) fn reached_through(&self, place: &Expression, pointee: &Type) {
         if let Some((PlaceRoot::Referred(referred), true)) = place_root(place)
             && let Type::Reference {
-                mutable: false,
-                pointee: holder,
+                pointee: holder, ..
             } = &referred.ty
             && !self.module.addressed_pointee(holder)
         {

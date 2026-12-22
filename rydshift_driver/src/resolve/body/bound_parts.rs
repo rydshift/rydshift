@@ -1,23 +1,58 @@
 //! Where each part a pattern binds by reference lies in what the pattern matches, as rustc lays
-//! it out, which a back end that holds the part by value places the reference by.
+//! it out or, where the types are generic, as the layouts the item is handed say, which a back end
+//! that holds the part by value places the reference by.
 
-use rustc_abi::FIRST_VARIANT;
+use rustc_abi::{FIRST_VARIANT, FieldIdx, VariantIdx};
 use rustc_ast::ByRef;
-use rustc_middle::thir::{ExprId, Pat, PatKind};
-use rustc_middle::ty::layout::LayoutCx;
-use rustc_middle::ty::{Ty, TyKind, TypeVisitableExt};
-use rydshift_ir::body::{BoundElement, BoundPart};
-use rydshift_ir::coercion::PlaceWithin;
+use rustc_middle::thir::{ExprId, FieldPat, Pat, PatKind};
+use rustc_middle::ty::{Ty, TyKind};
+use rustc_span::Span;
+use rydshift_ir::body::{BoundElement, BoundPart, BoundWithin, HandedBorrow};
+use rydshift_ir::symbol::LocalId;
 
 use super::BodyResolver;
+use crate::resolve::expr::within::Step;
 
-/// What a pattern's parts are measured from.
+/// What a pattern's part is measured from, with the steps from that to the part.
+#[derive(Clone)]
+struct Measured<'tcx> {
+    root: MeasuredFrom<'tcx>,
+    steps: Vec<Step<'tcx>>,
+}
+
+/// What a pattern's parts are measured from, of each type.
 #[derive(Clone, Copy)]
-struct Measured {
-    /// Whether that is what the value matched refers to, rather than the place matched.
-    referred: bool,
-    element: Option<BoundElement>,
-    within: PlaceWithin,
+enum MeasuredFrom<'tcx> {
+    /// What the place matched is a part of.
+    Matched(Ty<'tcx>),
+    /// What the reference matched refers to.
+    Referred(Ty<'tcx>),
+    /// The element of the slice the reference matched refers to that is `index` from its start, or
+    /// `index` back from the last where `from_end`.
+    Element {
+        element: Ty<'tcx>,
+        index: u64,
+        from_end: bool,
+    },
+}
+
+impl<'tcx> Measured<'tcx> {
+    fn from(root: MeasuredFrom<'tcx>) -> Self {
+        Self {
+            root,
+            steps: Vec::new(),
+        }
+    }
+
+    /// What `step` leads to.
+    fn then(&self, step: Step<'tcx>) -> Self {
+        let mut steps = self.steps.clone();
+        steps.push(step);
+        Self {
+            root: self.root,
+            steps,
+        }
+    }
 }
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -25,17 +60,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// `matched` lie: in what `matched` is a part of, or in what it refers to where the pattern
     /// goes through that reference.
     pub(in crate::resolve) fn record_bound_parts(&mut self, pattern: &Pat<'tcx>, matched: ExprId) {
-        let root = self.within(matched).map(|within| Measured {
-            referred: false,
-            element: None,
-            within,
+        let root = self.steps(matched).map(|(root, steps)| Measured {
+            root: MeasuredFrom::Matched(root),
+            steps,
         });
-        self.bound_parts_of(pattern, root, true);
+        self.bound_parts_of(pattern, root.as_ref(), true);
     }
 
     /// The parts `pattern` binds, which matches what lies at `at`, or nowhere that can be said.
     /// `whole` says it matches the value matched itself.
-    fn bound_parts_of(&mut self, pattern: &Pat<'tcx>, at: Option<Measured>, whole: bool) {
+    fn bound_parts_of(&mut self, pattern: &Pat<'tcx>, at: Option<&Measured<'tcx>>, whole: bool) {
         match &pattern.kind {
             PatKind::Binding {
                 var,
@@ -46,12 +80,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 if let (ByRef::Yes(..), Some(measured), Some(local)) =
                     (mode.0, at, self.local(*var))
                 {
-                    self.bound_parts.push(BoundPart {
-                        local,
-                        referred: measured.referred,
-                        element: measured.element,
-                        within: measured.within,
-                    });
+                    self.record_bound_part(local, measured, pattern.span);
                 }
                 if let Some(subpattern) = subpattern {
                     self.bound_parts_of(subpattern, at, whole);
@@ -66,69 +95,61 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     } = &subpattern.kind
                     && let TyKind::Slice(element) = subpattern.ty.kind() =>
             {
+                let element = |index: usize, from_end: bool| {
+                    Some(Measured::from(MeasuredFrom::Element {
+                        element: *element,
+                        index: u64::try_from(index).ok()?,
+                        from_end,
+                    }))
+                };
                 for (index, part) in prefix.iter().enumerate() {
-                    self.bound_parts_of(part, self.element_at(*element, index, false), false);
+                    self.bound_parts_of(part, element(index, false).as_ref(), false);
                 }
                 // The rest is a slice of its own, which lies where no reference to a value does.
                 if let Some(rest) = slice {
                     self.bound_parts_of(rest, None, false);
                 }
                 for (index, part) in suffix.iter().rev().enumerate() {
-                    self.bound_parts_of(part, self.element_at(*element, index, true), false);
+                    self.bound_parts_of(part, element(index, true).as_ref(), false);
                 }
             }
             PatKind::Deref { subpattern, .. } => {
                 // The value matched is a reference the back end names; one within it is not.
-                let referred = whole
-                    .then(|| self.size_of(subpattern.ty))
-                    .flatten()
-                    .filter(|_| !subpattern.ty.has_param())
-                    .map(|size| Measured {
-                        referred: true,
-                        element: None,
-                        within: PlaceWithin { offset: 0, size },
-                    });
-                self.bound_parts_of(subpattern, referred, false);
+                let referred = whole.then(|| Measured::from(MeasuredFrom::Referred(subpattern.ty)));
+                self.bound_parts_of(subpattern, referred.as_ref(), false);
             }
             PatKind::Leaf { subpatterns } => {
-                for field in subpatterns {
-                    let part = self.part_at(at, pattern.ty, FIRST_VARIANT, field.field.as_usize());
-                    self.bound_parts_of(&field.pattern, part, false);
-                }
+                self.bound_fields(subpatterns, pattern.ty, FIRST_VARIANT, at);
             }
             PatKind::Variant {
                 variant_index,
                 subpatterns,
                 ..
-            } => {
-                for field in subpatterns {
-                    let part = self.part_at(at, pattern.ty, *variant_index, field.field.as_usize());
-                    self.bound_parts_of(&field.pattern, part, false);
-                }
-            }
+            } => self.bound_fields(subpatterns, pattern.ty, *variant_index, at),
             PatKind::Array {
                 prefix,
                 slice,
                 suffix,
             } => {
-                let row = self.array_row(pattern.ty);
-                let element = |index: usize| {
-                    let (size, _) = row?;
-                    moved(at?, u64::try_from(index).ok()?.checked_mul(size)?)
+                let TyKind::Array(element, length) = pattern.ty.kind() else {
+                    return;
                 };
-                for (index, element_pattern) in prefix.iter().enumerate() {
-                    self.bound_parts_of(element_pattern, element(index), false);
+                let length = length
+                    .try_to_target_usize(self.resolver.tcx)
+                    .and_then(|length| usize::try_from(length).ok());
+                let element = |index: Option<usize>| {
+                    Some(at?.then(Step::Element(*element, u64::try_from(index?).ok()?)))
+                };
+                for (index, part) in prefix.iter().enumerate() {
+                    self.bound_parts_of(part, element(Some(index)).as_ref(), false);
                 }
                 if let Some(rest) = slice {
-                    self.bound_parts_of(rest, element(prefix.len()), false);
+                    self.bound_parts_of(rest, element(Some(prefix.len())).as_ref(), false);
                 }
-                for (index, element_pattern) in suffix.iter().rev().enumerate() {
-                    let from_end = row.and_then(|(_, length)| {
-                        usize::try_from(length)
-                            .ok()?
-                            .checked_sub(index.checked_add(1)?)
-                    });
-                    self.bound_parts_of(element_pattern, from_end.and_then(element), false);
+                for (index, part) in suffix.iter().rev().enumerate() {
+                    let from_start =
+                        length.and_then(|length| length.checked_sub(index.checked_add(1)?));
+                    self.bound_parts_of(part, element(from_start).as_ref(), false);
                 }
             }
             // A slice reached through more than the reference matched is one the back end does not
@@ -160,81 +181,79 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Where the field `field` of the variant `variant` of `holder`, which lies at `at`, lies.
-    fn part_at(
-        &self,
-        at: Option<Measured>,
+    /// The parts `fields` bind of the variant `variant` of `holder`, which lies at `at`.
+    fn bound_fields(
+        &mut self,
+        fields: &[FieldPat<'tcx>],
         holder: Ty<'tcx>,
-        variant: rustc_abi::VariantIdx,
-        field: usize,
-    ) -> Option<Measured> {
-        let at = at?;
-        if holder.has_param() {
-            return None;
+        variant: VariantIdx,
+        at: Option<&Measured<'tcx>>,
+    ) {
+        for field in fields {
+            let index: FieldIdx = field.field;
+            let part = at.map(|at| at.then(Step::Field(holder, variant, index)));
+            self.bound_parts_of(&field.pattern, part.as_ref(), false);
         }
-        let tcx = self.resolver.tcx;
-        let laid = tcx
-            .layout_of(
-                self.typing_env
-                    .as_query_input(tcx.erase_and_anonymize_regions(holder)),
-            )
-            .ok()?;
-        let cx = LayoutCx::new(tcx, self.typing_env);
-        let laid = if holder.is_enum() {
-            laid.for_variant(&cx, variant)
-        } else {
-            laid
-        };
-        moved(at, laid.fields.offset(field).bytes())
     }
 
-    /// The element `index` of a slice of `element`s, `from_end` counted back from the last.
-    fn element_at(&self, element: Ty<'tcx>, index: usize, from_end: bool) -> Option<Measured> {
-        if element.has_param() {
-            return None;
-        }
-        let tcx = self.resolver.tcx;
-        let laid = tcx
-            .layout_of(
-                self.typing_env
-                    .as_query_input(tcx.erase_and_anonymize_regions(element)),
-            )
-            .ok()?;
-        let size = laid.size.bytes();
-        Some(Measured {
-            referred: true,
-            element: Some(BoundElement {
-                index: u64::try_from(index).ok()?,
+    /// Records that the binding of `local` at `span` is of the part at `measured`.
+    fn record_bound_part(&mut self, local: LocalId, measured: &Measured<'tcx>, span: Span) {
+        let (referred, element, root) = match measured.root {
+            MeasuredFrom::Matched(root) => (false, None, root),
+            MeasuredFrom::Referred(root) => (true, None, root),
+            MeasuredFrom::Element {
+                element,
+                index,
                 from_end,
-                size,
-                align: laid.align.abi.bytes(),
-            }),
-            within: PlaceWithin { offset: 0, size },
-        })
-    }
-
-    /// The size of the elements of the array `array`, and how many it has.
-    fn array_row(&self, array: Ty<'tcx>) -> Option<(u64, u64)> {
-        let TyKind::Array(element, length) = array.kind() else {
-            return None;
+            } => {
+                let align = self.align_of(element);
+                let bound = BoundElement {
+                    index,
+                    from_end,
+                    align,
+                };
+                (true, Some(bound), element)
+            }
         };
-        if element.has_param() {
-            return None;
-        }
-        Some((
-            self.size_of(*element)?,
-            length.try_to_target_usize(self.resolver.tcx)?,
-        ))
+        let within = if let Some(laid) = self.laid_within(root, &measured.steps) {
+            BoundWithin::Laid(laid)
+        } else if let Some(within) = self.handed_steps(root, &measured.steps, span) {
+            // Alternatives that bind the same part are handed it once.
+            let same = self.bound_parts.iter().any(|part| {
+                part.local == local
+                    && part.referred == referred
+                    && part.element == element
+                    && matches!(part.within, BoundWithin::Handed(at) if self
+                        .handed_borrows
+                        .iter()
+                        .any(|handed| handed.span == at && handed.within.parts == within.parts))
+            });
+            if same {
+                return;
+            }
+            let at = self.resolver.span(span);
+            self.handed_borrows.push(HandedBorrow { span: at, within });
+            BoundWithin::Handed(at)
+        } else {
+            return;
+        };
+        self.bound_parts.push(BoundPart {
+            local,
+            referred,
+            element,
+            within,
+        });
     }
-}
 
-/// `at`, `offset` bytes further.
-fn moved(at: Measured, offset: u64) -> Option<Measured> {
-    Some(Measured {
-        within: PlaceWithin {
-            offset: at.within.offset.checked_add(offset)?,
-            size: at.within.size,
-        },
-        ..at
-    })
+    /// The alignment of a value of `ty`, as rustc lays it out: `None` where it is generic.
+    fn align_of(&self, ty: Ty<'tcx>) -> Option<u64> {
+        let tcx = self.resolver.tcx;
+        let laid = tcx
+            .layout_of(
+                self.typing_env
+                    .as_query_input(tcx.erase_and_anonymize_regions(ty)),
+            )
+            .ok()?;
+        Some(laid.align.abi.bytes())
+    }
 }

@@ -2,6 +2,7 @@
 //! generic, by the layouts the item is handed (`rydshift_ir::coercion::HandedWithin`), which the
 //! runtime reads the offsets of fields and the sizes of elements out of.
 
+use rydshift_ir::body::BoundWithin;
 use rydshift_ir::coercion::{HandedPart, PlaceWithin};
 use rydshift_ir::symbol::SpanId;
 
@@ -24,6 +25,15 @@ fn unsigned(value: u64) -> SwiftExpression {
         magnitude: u128::from(value),
         negative: false,
     })
+}
+
+impl From<BoundWithin> for Within {
+    fn from(within: BoundWithin) -> Self {
+        match within {
+            BoundWithin::Laid(laid) => Self::Laid(laid),
+            BoundWithin::Handed(span) => Self::Handed(span),
+        }
+    }
 }
 
 impl Lowering<'_, '_> {
@@ -95,6 +105,28 @@ impl Lowering<'_, '_> {
             Some(handed) => infix("+", handed, unsigned(laid)),
             None => unsigned(laid),
         })
+    }
+
+    /// The `ElementRow` of elements `part` is measured from, aligned at `align` where rustc lays
+    /// them out.
+    pub(crate) fn element_row(
+        &self,
+        within: Within,
+        align: Option<u64>,
+    ) -> Option<SwiftExpression> {
+        let row = Runtime::ElementRow.value();
+        match within {
+            Within::Laid(laid) => Some(row.call(vec![unsigned(laid.size), unsigned(align?)])),
+            Within::Handed(span) => {
+                let (kinds, _) = self.handed_kinds(span)?;
+                Some(row.call(vec![
+                    Runtime::RawPointers
+                        .value()
+                        .member("handedLayout")
+                        .call(vec![kinds.into_iter().next()?]),
+                ]))
+            }
+        }
     }
 
     /// The bytes what the place is a part of spans, a `Swift.Int`.

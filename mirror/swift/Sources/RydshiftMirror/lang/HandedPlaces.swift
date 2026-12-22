@@ -14,6 +14,11 @@ extension RawPointers {
         Swift.UInt(Kind.rust.size) * index
     }
 
+    /// How a value of `Kind` lies.
+    @inlinable public static func handedLayout<Kind: SortLayoutKind>(_ kind: Kind.Type) -> RustLayout {
+        Kind.rust
+    }
+
     /// The bytes a value of `Kind` spans.
     @inlinable public static func handedSize<Kind: SortLayoutKind>(_ kind: Kind.Type) -> Swift.Int {
         Kind.rust.size

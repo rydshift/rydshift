@@ -47,15 +47,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.addressed_pointee(pointee)
     }
 
-    /// `made`, the `Ref` of the mutable borrow `borrow` of `place`, placed where that place lies
-    /// where the reference keeps it, and refused where the place cannot be named.
+    /// The `Ref` of the mutable borrow `borrow` of `place`, placed where that place lies where the
+    /// reference keeps it, and refused where the place cannot be named.
     pub(crate) fn placed_mutable_borrow(
         &self,
-        made: JsExpression<'a>,
         borrow: &Expression,
         place: &Expression,
     ) -> JsExpression<'a> {
-        if !self.addressed_mutable_pointee(&place.ty) {
+        let addressed = self.addressed_mutable_pointee(&place.ty);
+        if addressed && let Some(placed) = self.placed_guarded_part(borrow, place) {
+            return placed;
+        }
+        let made = self.mutable_borrow(place, borrow.span);
+        if !addressed {
             return made;
         }
         // A reborrow `&mut *reference` is the `Ref` it borrows again, placed where that was.
@@ -75,6 +79,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     [made, size, align],
                 ),
                 None => {
+                    self.reached_through(place, &place.ty);
                     self.unplaced(&place.ty, borrow.span);
                     made
                 }

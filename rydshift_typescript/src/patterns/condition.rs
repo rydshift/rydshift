@@ -2,7 +2,6 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use rydshift_ir::adt::AdtKind;
-use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::{BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
 use rydshift_ir::symbol::{LocalId, SymbolId};
 use rydshift_ir::types::Type;
@@ -25,16 +24,7 @@ impl<'a> TsCodegen<'_, 'a> {
         self.pattern_place_condition(pattern, &PatternPlace::Local(name))
     }
 
-    pub(crate) fn pattern_expression_condition(
-        &self,
-        pattern: &Pattern,
-        expression: &Expression,
-    ) -> JsExpression<'a> {
-        let place = PatternPlace::of_scrutinee(self, expression);
-        self.pattern_place_condition(pattern, &place)
-    }
-
-    pub(super) fn pattern_place_condition(
+    pub(crate) fn pattern_place_condition(
         &self,
         pattern: &Pattern,
         place: &PatternPlace,

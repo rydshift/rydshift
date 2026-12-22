@@ -20,17 +20,19 @@ use super::place::PatternPlace;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn bind_pattern_value(&self, pattern: &Pattern, scrutinee: &Expression) {
-        self.place_bound(scrutinee, std::iter::once(pattern));
+        let given = self.place_bound(scrutinee, std::iter::once(pattern));
         self.declare_pattern_bindings(pattern);
-        let name = self.temp("patternValue");
-        // An addressed reference is matched as the `Ref` where it is one.
-        let value = if self.holds_addressed(scrutinee) {
-            self.expression(scrutinee)
-        } else {
-            self.compile_expr(scrutinee)
-        };
-        self.push(self.js.let_decl(&name, None, Some(value), true));
-        let place = PatternPlace::spilled(self, scrutinee, name);
+        let place = given.unwrap_or_else(|| {
+            let name = self.temp("patternValue");
+            // An addressed reference is matched as the `Ref` where it is one.
+            let value = if self.holds_addressed(scrutinee) {
+                self.expression(scrutinee)
+            } else {
+                self.compile_expr(scrutinee)
+            };
+            self.push(self.js.let_decl(&name, None, Some(value), true));
+            PatternPlace::spilled(self, scrutinee, name)
+        });
         let condition = self.pattern_place_condition(pattern, &place);
         if !matches!(&condition, JsExpression::BooleanLiteral(literal) if literal.value) {
             self.push(self.js.expr_stmt(condition));
@@ -45,9 +47,8 @@ impl<'a> TsCodegen<'_, 'a> {
             self.bind_pattern_value(pattern, initializer);
             return;
         }
-        self.place_bound(initializer, std::iter::once(pattern));
+        let place = self.matched_place(initializer, std::iter::once(pattern));
         self.declare_pattern_bindings(pattern);
-        let place = PatternPlace::of_scrutinee(self, initializer);
         let condition = self.pattern_place_condition(pattern, &place);
         if !matches!(&condition, JsExpression::BooleanLiteral(literal) if literal.value) {
             self.push(self.js.expr_stmt(condition));

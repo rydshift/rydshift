@@ -24,7 +24,21 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let patterns: Vec<&Pattern> = patterns.collect();
+        let depth = self.standing.len();
         self.place_bound(scrutinee, &patterns, out);
+        let matched = self.matched_value(scrutinee, &patterns, span, out);
+        self.standing.truncate(depth);
+        matched
+    }
+
+    /// `matched`, where the parts the patterns bind lie said.
+    fn matched_value(
+        &mut self,
+        scrutinee: &'ir Expression,
+        patterns: &[&Pattern],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let body = self.body;
         let writes = |local: LocalId| {
             body.local(local)

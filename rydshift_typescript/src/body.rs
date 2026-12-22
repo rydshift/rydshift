@@ -305,14 +305,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 initializer,
                 otherwise: Some(otherwise),
             } => {
-                if let Some(initializer) = initializer {
-                    self.place_bound(initializer, std::iter::once(pattern));
-                }
+                let place = initializer
+                    .as_ref()
+                    .map(|value| self.matched_place(value, std::iter::once(pattern)));
                 self.declare_pattern_bindings(pattern);
-                let condition = initializer.as_ref().map_or_else(
-                    || self.compile_pattern(pattern, self.js.undefined()),
-                    |value| self.pattern_expression_condition(pattern, value),
-                );
+                let condition = match place {
+                    Some(place) => self.pattern_place_condition(pattern, &place),
+                    None => self.compile_pattern(pattern, self.js.undefined()),
+                };
                 let body = self.compile_block(otherwise);
                 self.push(self.js.if_stmt(self.js.not(condition), body, None));
                 if let Some(initializer) = initializer {

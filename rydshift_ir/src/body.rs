@@ -215,17 +215,36 @@ pub struct BoundPart {
     pub local: LocalId,
     pub referred: bool,
     pub element: Option<BoundElement>,
-    pub within: crate::coercion::PlaceWithin,
+    pub within: BoundWithin,
 }
 
-/// An element of a slice a pattern matches, of `size` bytes at `align`: the one at `index`, or
-/// `index` past the last back from the end.
+/// How the part a pattern binds lies in what it is measured from.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum BoundWithin {
+    Laid(crate::coercion::PlaceWithin),
+    /// By the layouts its item is handed for the binding at this span (`Body::handed_within`),
+    /// where the types are generic.
+    Handed(SpanId),
+}
+
+impl BoundWithin {
+    /// The size of what the part is measured from, where rustc lays that out.
+    pub fn laid_size(self) -> Option<u64> {
+        match self {
+            Self::Laid(within) => Some(within.size),
+            Self::Handed(_) => None,
+        }
+    }
+}
+
+/// An element of a slice a pattern matches, aligned at `align`, where rustc lays it out: the one
+/// at `index`, or `index` past the last back from the end. What the part it holds is measured from
+/// is the element, whose size that says.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub struct BoundElement {
     pub index: u64,
     pub from_end: bool,
-    pub size: u64,
-    pub align: u64,
+    pub align: Option<u64>,
 }
 
 /// A borrow at `span` of a part of a place whose type is generic, which lies `within` it as the

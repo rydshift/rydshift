@@ -199,7 +199,7 @@ offset the driver gives at the call the same way (`calls/placed_lends.rs`): a bo
 cell, whose guards and their maps say where they lend from (`cell/cell-places.ts`), and an entry's
 method its entry. What a pattern binds by reference lies at its offset in what is matched, or at its
 index in the slice (`rydshift_ir::body::BoundPart`, `patterns/bound.rs`). A reference that keeps no
-place, as one a pattern binds of a slice only a call gives, is followed through the locals it reaches and refused where the
+place, as one a pattern binds behind a reference that is a part of what is matched, is followed through the locals it reaches and refused where the
 address of its place is read (`rydshift_ir::places::KeptReferences`); one that cannot be followed,
 as what generic code gives nested in what it gives, is refused where it is made.
 A slice and a box of one keep their elements in one array, whose first lies at the array's

@@ -262,9 +262,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             ExpressionKind::Logical { op, lhs, rhs } => self.logical(*op, lhs, rhs),
             ExpressionKind::Let { scrutinee, pattern } => {
-                self.place_bound(scrutinee, std::iter::once(pattern));
+                let place = self.matched_place(scrutinee, std::iter::once(pattern));
                 self.declare_pattern_bindings(pattern);
-                self.pattern_expression_condition(pattern, scrutinee)
+                self.pattern_place_condition(pattern, &place)
             }
             ExpressionKind::Call { call, arguments } => {
                 let called = self.call_expression(call, arguments, &expression.ty, expression.span);
@@ -364,8 +364,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let Some(promoted) = self.promoted_object(expression, place) {
                     return promoted;
                 }
-                let held = self.compile_held(without_copy(place));
-                self.placed_part(held, expression, place)
+                self.placed_part(expression, place, |place| self.compile_held(place))
             }
             ExpressionKind::Borrow {
                 mutable: true,
@@ -396,16 +395,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Adt(..) | Type::Std(StdType::Vec, _) | Type::Slice(_)
             ) && !self.reference_is_boxed(&place.ty) =>
             {
-                let object = self.compile_expr(without_copy(place));
-                self.placed_part(object, expression, place)
+                self.placed_part(expression, place, |place| self.compile_expr(place))
             }
             ExpressionKind::Borrow {
                 mutable: true,
                 place,
-            } => {
-                let made = self.mutable_borrow(place, expression.span);
-                self.placed_mutable_borrow(made, expression, place)
-            }
+            } => self.placed_mutable_borrow(expression, place),
             ExpressionKind::Deref(inner) => self.dereferenced(inner),
             ExpressionKind::Tuple(fields) => self.tuple_literal(fields, expression),
             ExpressionKind::Array(elements) => self.array_literal(elements, expression),

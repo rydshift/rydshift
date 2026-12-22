@@ -82,12 +82,21 @@ fn guards() {
             std::ptr::eq(&*part, &point.borrow().y),
         );
     }
-    println!("part {}", address(&point.borrow().y) - point_at,);
+    println!("part {}", address(&point.borrow().y) - point_at);
+    println!(
+        "mutable part {}",
+        raised(&mut point.borrow_mut().y) - point_at
+    );
     let tried = number.try_borrow().map(|held| address(&*held) - number_at);
     let taken = number
         .try_borrow_mut()
         .map(|held| address(&*held) - number_at);
     println!("try {tried:?} {taken:?} {:?}", point.borrow());
+}
+
+fn raised(place: &mut i32) -> usize {
+    *place += 1;
+    address(place)
 }
 
 fn hashed() {
@@ -174,6 +183,71 @@ fn ends(points: &[Point]) {
     }
 }
 
+/// Counts what gives a reference, which matching it runs once.
+fn asked<'held, Held: ?Sized>(count: &RefCell<u32>, held: &'held Held) -> &'held Held {
+    *count.borrow_mut() += 1;
+    held
+}
+
+/// What a pattern binds of what a call gives lies where that does, and the call runs once.
+fn given(points: &[Point]) {
+    let count = RefCell::new(0u32);
+    match asked(&count, points).split_at(1).1 {
+        [first, .., last] => println!(
+            "given {} {}",
+            address(first) - address(&points[0]),
+            address(&last.y) - address(first),
+        ),
+        rest => println!("given {}", rest.len()),
+    }
+    let Point { y, .. } = asked(&count, &points[1]);
+    println!("given y {} {y}", address(y) - address(&points[1]));
+    let Point { x, y } = &made();
+    println!("made {}", address(y) - address(x));
+    let mut changed = points.to_vec();
+    let start = address(&changed[0]);
+    if let [_, Point { x, .. }, ..] = changed.split_at_mut(1).1 {
+        *x += 10;
+        println!("changed {}", address(x) - start);
+    }
+    println!("asked {} {changed:?}", count.borrow());
+    let small = Pair {
+        first: 1u16,
+        second: 2u64,
+    };
+    println!("handed {:?}", handed(&[4u16, 5, 6], &small));
+    let whole = Pair {
+        first: points[0],
+        second: 'a',
+    };
+    println!("handed {:?}", handed(points, &whole));
+}
+
+struct Pair<First, Second> {
+    first: First,
+    second: Second,
+}
+
+/// The same in generic code, where only the layouts it is handed say where a part lies.
+fn handed<First, Second>(row: &[First], pair: &Pair<First, Second>) -> [usize; 4] {
+    let Pair { first, second } = pair;
+    let (start, end) = match row {
+        [only] => (address(only), address(only)),
+        [first, .., last] => (address(first), address(last)),
+        [] => (0, 0),
+    };
+    [
+        start - row.as_ptr().addr(),
+        end - start,
+        address(first) - address(pair),
+        address(second) - address(pair),
+    ]
+}
+
+fn made() -> Point {
+    Point { x: 7, y: 8 }
+}
+
 /// What a pattern binds by reference lies in what it matches, through a reference or not.
 fn bound() {
     let held = Some(Point { x: 5, y: 6 });
@@ -218,6 +292,7 @@ fn bound() {
         Point { x: 5, y: 6 },
     ];
     ends(&points);
+    given(&points);
     let row = [1u16, 2, 3, 4];
     let [first, .., last] = &row;
     println!(

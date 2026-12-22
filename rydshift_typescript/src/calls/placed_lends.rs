@@ -6,7 +6,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{PlaceRoot, dereferenced_guard, entered_map, place_root};
+use rydshift_ir::places::{PlaceRoot, dereferenced_guard, entered_map, guard_local, place_root};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::CollectionFunction;
@@ -356,9 +356,10 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(_, name)| self.js.ident(name))
     }
 
-    /// The borrow `borrow` of `place`, a part of what a guard no local holds lends, as the `Ref` of
-    /// where it lies: the guard is asked once, for the value and for where that lies. `None` for
-    /// any other place, and where what the guard lends is not addressed yet.
+    /// The borrow `borrow` of `place`, a part of what a guard no local holds lends, placed where it
+    /// lies: the `Ref` of a value held by value, or an object. The guard is asked once, for the
+    /// value and for where that lies. `None` for any other place, and where what the guard lends
+    /// is not addressed yet.
     pub(crate) fn placed_guarded_part(
         &self,
         borrow: &Expression,
@@ -371,10 +372,10 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         };
         let reference = dereferenced_guard(call, arguments)?;
-        let Type::Reference { pointee, .. } = &inner.ty else {
+        let Type::Reference { mutable, pointee } = &inner.ty else {
             return None;
         };
-        if !self.addressed.own().holds(pointee) {
+        if guard_local(inner).is_some() || !self.addressed.own().holds(pointee) {
             return None;
         }
         let offset = self.within_offset(self.place_within(borrow.span)?)?;
@@ -384,13 +385,27 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js
                 .let_decl(&guard, None, Some(self.compile_expr(reference)), true),
         );
-        let lent = self.temp("lent");
-        let read = self.js.member(self.js.ident(&guard), "v");
-        self.push(self.js.let_decl(&lent, None, Some(read), true));
+        // A guard is the `Ref` of what it lends, which a `&mut` of a value held by value is.
+        let lent = if *mutable && self.reference_is_boxed(pointee) {
+            guard.clone()
+        } else {
+            let lent = self.temp("lent");
+            let read = self.js.member(self.js.ident(&guard), "v");
+            self.push(self.js.let_decl(&lent, None, Some(read), true));
+            lent
+        };
         self.standing
             .borrow_mut()
             .push((std::ptr::from_ref(inner).addr(), lent));
-        let value = self.compile_expr(place);
+        let by_value = self.held_by_value(&place.ty);
+        let mutable = matches!(borrow.kind, ExpressionKind::Borrow { mutable: true, .. });
+        let made = if by_value && mutable {
+            self.mutable_borrow(place, borrow.span)
+        } else if by_value {
+            self.js.call(member("fixed"), [self.compile_expr(place)])
+        } else {
+            self.compile_expr(without_copy(place))
+        };
         self.standing.borrow_mut().pop();
         let lying = self.js.call(
             member("at"),
@@ -399,19 +414,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 offset,
             ],
         );
-        Some(self.js.call(
-            member("placed"),
-            [self.js.call(member("fixed"), [value]), lying],
-        ))
+        let placed = if by_value { "placed" } else { "placedPart" };
+        Some(self.js.call(member(placed), [made, lying]))
     }
 
-    /// A borrow of `place`, a part of what a shared reference refers to that cannot be named where
+    /// A borrow of `place`, a part of what a reference refers to that cannot be named where
     /// it lies, is made: the part lies where the referent does once its reference keeps it.
     pub(crate) fn reached_through(&self, place: &Expression, part: &Type) {
         if let Some((PlaceRoot::Referred(referred), true)) = place_root(place)
             && let Type::Reference {
-                mutable: false,
-                pointee: holder,
+                pointee: holder, ..
             } = &referred.ty
             && !self.addressed.own().holds(holder)
         {

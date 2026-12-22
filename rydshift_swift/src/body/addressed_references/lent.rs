@@ -5,7 +5,9 @@
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{Keeping, PlaceRoot, dereferenced_guard, entered_map, place_root};
+use rydshift_ir::places::{
+    Keeping, PlaceRoot, dereferenced_guard, entered_map, guard_local, place_root,
+};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::CollectionFunction;
@@ -17,7 +19,6 @@ use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use super::super::references::without_copy;
-use super::super::within::Within;
 use super::placed::bytes;
 use super::placed::collections::collection_row;
 use crate::runtime::Runtime;
@@ -214,13 +215,13 @@ impl<'ir> Lowering<'ir, '_> {
         ))
     }
 
-    /// The borrow of `place`, a part `within` what a guard no local holds lends, as the `MutRef` of
-    /// where it lies: the guard is asked once, for the value and for where that lies. `None` for
-    /// any other place, and where what the guard lends is not addressed yet.
-    pub(super) fn placed_guarded_part(
+    /// The borrow `borrow` of `place`, a part of what a guard no local holds lends, as the `MutRef`
+    /// of where it lies: the guard is asked once, for the value and for where that lies. `None`
+    /// for any other place, and where what the guard lends is not addressed yet.
+    pub(crate) fn placed_guarded_part(
         &mut self,
+        borrow: &'ir Expression,
         place: &'ir Expression,
-        within: Option<Within>,
         out: &mut Vec<Statement>,
     ) -> Option<Option<SwiftExpression>> {
         let (PlaceRoot::Referred(inner), true) = place_root(place)? else {
@@ -234,30 +235,61 @@ impl<'ir> Lowering<'ir, '_> {
         else {
             return None;
         };
-        dereferenced_guard(derefs, arguments)?;
-        if !self.module.addressed_reference(&inner.ty) {
+        let guard = dereferenced_guard(derefs, arguments)?;
+        let Type::Reference { pointee, .. } = &inner.ty else {
+            return None;
+        };
+        if guard_local(inner).is_some() || !self.module.addressed_pointee(pointee) {
             return None;
         }
-        let offset = self.within_offset(within?)?;
-        let lent = self.placed_lent(call, out)??;
-        let lent = self.spill(lent, out);
-        self.standing.push((inner, lent.clone().member("value")));
-        let value = self.value(place, out);
-        self.standing.pop();
+        let offset = self.within_offset(self.place_within(borrow.span)?)?;
+        let depth = self.standing.len();
+        let made = self.guarded_part(borrow, place, (inner, guard), offset, out);
+        self.standing.truncate(depth);
+        Some(made)
+    }
+
+    /// `borrow` of `place`, `offset` bytes into what `inner`, the deref of `guard`, refers to.
+    fn guarded_part(
+        &mut self,
+        borrow: &'ir Expression,
+        place: &'ir Expression,
+        (inner, guard): (&'ir Expression, &'ir Expression),
+        offset: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let pointers = || Runtime::RawPointers.value();
+        let mutable = |ty: &Type| matches!(ty, Type::Reference { mutable: true, .. });
+        let held = self.value(guard, out)?;
+        let held = self.spill(held, out);
+        self.stand(guard, held.clone(), held.clone());
+        let lender = if mutable(&guard.ty) {
+            held.member("value")
+        } else {
+            held
+        };
         let lying = pointers().member("at").call(vec![
-            pointers().member("placeAddress").call(vec![lent]),
+            pointers()
+                .member("placeAddress")
+                .call_labelled("ofGuard", lender),
             offset,
         ]);
-        Some(value.map(|value| {
-            pointers().member("fixed").call_with(vec![
-                Argument::unlabelled(value),
-                Argument {
-                    label: Some("at".to_owned()),
-                    value: lying,
-                },
-            ])
-        }))
+        // The deref is of the guard that was read, and stands for itself in the part.
+        let lent = self.value(inner, out)?;
+        let lent = self.spill(lent, out);
+        self.stand(inner, lent.clone(), lent);
+        if mutable(&borrow.ty) {
+            let made = self.mutable_borrow(place, borrow.span, out)?;
+            return Some(made.member("placed").call_labelled("at", lying));
+        }
+        let value = self.value(place, out)?;
+        Some(pointers().member("fixed").call_with(vec![
+            Argument::unlabelled(value),
+            Argument {
+                label: Some("at".to_owned()),
+                value: lying,
+            },
+        ]))
     }
 
     /// `lent`, the runtime's entry of a map that `entry` is, which lends its value where it lies

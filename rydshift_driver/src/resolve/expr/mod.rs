@@ -7,7 +7,7 @@ pub(in crate::resolve) mod helpers;
 pub(in crate::resolve) mod pointers;
 mod std_aggregate;
 mod tries;
-mod within;
+pub(in crate::resolve) mod within;
 
 use rustc_hir::def::DefKind;
 use rustc_middle::mir::{BorrowKind, UnOp};

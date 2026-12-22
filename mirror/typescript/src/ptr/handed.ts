@@ -16,6 +16,11 @@ export function handedElement(layout: RustLayout, index: bigint): bigint {
 	return exactSize(layout.size) * index;
 }
 
+/** What a value of `layout` is aligned at. */
+export function handedAlign(layout: RustLayout): bigint {
+	return exactSize(layout.align);
+}
+
 /** The bytes a value of `layout` spans. */
 export function handedSize(layout: RustLayout): bigint {
 	return exactSize(layout.size);

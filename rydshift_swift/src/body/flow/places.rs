@@ -16,6 +16,9 @@ impl<'ir> Lowering<'ir, '_> {
         expression: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Some(standing) = self.standing_for(expression) {
+            return Some(standing.value.clone());
+        }
         let span = expression.span;
         if let ExpressionKind::Temporary {
             value,

@@ -71,15 +71,14 @@ pub fn bound_parts<'pattern>(
         .collect()
 }
 
-/// Whether naming `matched`, a reference to a slice, again runs nothing: a local, or a borrow of a
-/// place.
-pub fn names_slice(matched: &Expression) -> bool {
+/// Whether naming `matched`, a reference, again runs nothing: a local, or a borrow of a place.
+pub fn names_reference(matched: &Expression) -> bool {
     let matched = scoped_value(matched);
     if referring_local(matched).is_some() {
         return true;
     }
     if let ExpressionKind::Coerce { operand, .. } = &matched.kind {
-        return names_slice(operand);
+        return names_reference(operand);
     }
     if let ExpressionKind::Borrow { place, .. } = &matched.kind {
         return place_root(place).is_some_and(|(root, _)| match root {

@@ -413,6 +413,7 @@ impl<'ir> Lowering<'ir, '_> {
         match self.borrowed_address(borrow, place, within) {
             Some(lying) => made.member("placed").call_labelled("at", lying),
             None => {
+                self.reached_through(place, pointee);
                 self.unplaced(pointee, borrow.span);
                 made
             }

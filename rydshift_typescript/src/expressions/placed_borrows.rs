@@ -87,24 +87,31 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// `value`, the object the borrow `borrow` of the part `place` of another gives, placed where
-    /// the part lies where the crate reads the addresses of references to its type: an object
-    /// otherwise lies where it alone does.
+    /// What `held` gives of `place`, which the borrow `borrow` is of: an object that is a part of
+    /// another placed where the part lies where the crate reads the addresses of references to its
+    /// type, as an object otherwise lies where it alone does.
     pub(crate) fn placed_part(
         &self,
-        value: JsExpression<'a>,
         borrow: &Expression,
         place: &Expression,
+        held: impl FnOnce(&Expression) -> JsExpression<'a>,
     ) -> JsExpression<'a> {
         let place = without_copy(place);
         if !matches!(place.ty, Type::Adt(..)) || self.held_by_value(&place.ty) {
-            return value;
+            return held(place);
         }
         let Some(within) = self.place_within(borrow.span) else {
-            return value;
+            return held(place);
         };
+        if self.addressed.own().holds(&place.ty)
+            && let Some(placed) = self.placed_guarded_part(borrow, place)
+        {
+            return placed;
+        }
+        let value = held(place);
         let lying = self.place_address(place, Some(within));
         let Some(lying) = lying.filter(|_| self.addressed.own().holds(&place.ty)) else {
+            self.reached_through(place, &place.ty);
             self.unplaced(&place.ty, borrow.span);
             return value;
         };
