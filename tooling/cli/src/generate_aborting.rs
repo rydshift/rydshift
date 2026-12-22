@@ -284,6 +284,40 @@ fn compute_scope(
     Ok(Some(dirty))
 }
 
+/// The rewriter's executable, built. `swift run` resets every signal before it runs the
+/// product, and prints a warning for each that glibc reserves.
+fn rewriter(root: &Path) -> Result<PathBuf, String> {
+    let swift = || {
+        let mut command = Command::new("swift");
+        command
+            .args(["build", "--package-path", "tooling/aborting"])
+            .args(["--scratch-path", "target/swift/aborting"])
+            .args(["-c", "release", "--product", "Aborting"])
+            .current_dir(root);
+        command
+    };
+    let built = swift()
+        .status()
+        .map_err(|error| format!("cannot run swift: {error}"))?;
+    if !built.success() {
+        return Err(format!("the rewriter did not build: {built}"));
+    }
+    let shown = swift()
+        .arg("--show-bin-path")
+        .output()
+        .map_err(|error| format!("cannot run swift: {error}"))?;
+    if !shown.status.success() {
+        return Err(format!(
+            "swift names no bin path: {}: {}",
+            shown.status,
+            String::from_utf8_lossy(&shown.stderr)
+        ));
+    }
+    let directory = String::from_utf8(shown.stdout)
+        .map_err(|error| format!("swift's bin path is not UTF-8: {error}"))?;
+    Ok(root.join(directory.trim()).join("Aborting"))
+}
+
 /// Writes `part`, where it is stale (or forced via `--full` / explicit scope), and records its
 /// hash and incremental per-file state.
 fn generate(part: Part, options: &Options, scoped_inputs: &[String]) -> Result<(), String> {
@@ -296,13 +330,8 @@ fn generate(part: Part, options: &Options, scoped_inputs: &[String]) -> Result<(
     }
     let sources = part.sources_hash(root)?;
     let scope = compute_scope(part, options, scoped_inputs)?;
-    let mut command = Command::new("swift");
-    command
-        .args(["run", "--package-path", "tooling/aborting"])
-        .args(["--scratch-path", "target/swift/aborting"])
-        .args(["-c", "release", "Aborting"])
-        .arg(root)
-        .arg(part.name());
+    let mut command = Command::new(rewriter(root)?);
+    command.arg(root).arg(part.name());
     if let Some(files) = &scope {
         command.arg("--scoped");
         for file in files {
