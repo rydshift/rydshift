@@ -173,7 +173,7 @@ How each lowers Rust is in [docs/typescript](docs/typescript/README.md) and
 ## Installing
 
 ```bash
-cargo install --locked cargo_rydshift        # the launcher, on stable Rust
+cargo install --locked cargo-rydshift        # the launcher, on stable Rust
 cargo rydshift install rydshift_typescript   # a back end: rydshift_typescript or rydshift_swift
 ```
 
@@ -324,7 +324,7 @@ back end. The rest is [docs/testing.md](docs/testing.md).
 ## Project structure
 
 ```
-cargo_rydshift/      cargo rydshift, the launcher: installs the toolchain, the driver
+cargo-rydshift/      cargo rydshift, the launcher: installs the toolchain, the driver
                      and plugins, and runs the driver
 rydshift_driver/     the compiler: a rustc driver
   src/driver/        command line, cargo integration, rustc callbacks, island builds

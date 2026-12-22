@@ -2,7 +2,7 @@
 
 The launcher and the compiler: a rustc driver and its pipeline of stages.
 
-## `cargo_rydshift/`
+## `cargo-rydshift/`
 
 `cargo rydshift`, the launcher, on a stable toolchain. It installs the
 nightly the driver is built against, with its components, where rustup has not

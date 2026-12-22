@@ -20,7 +20,7 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
 
 ## Map
 
-- `cargo_rydshift/`: `cargo rydshift`, the launcher, on a stable toolchain: installs the pinned
+- `cargo-rydshift/`: `cargo rydshift`, the launcher, on a stable toolchain: installs the pinned
   nightly and the driver, runs the driver, and installs plugins (`docs/driver.md`).
 - `rydshift_driver/`: the compiler. `src/pipeline/` is its stages as types (`Analyzed` →
   `Classified` → `Selected` → `Resolved` → `Generated`); `src/resolve/` is the only code that

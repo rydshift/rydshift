@@ -10,7 +10,7 @@ const PREFIX: &str = "rydshift: ";
 const LISTED: &str = "tests/diagnostics.txt";
 /// The crates of the compiler, whose sources give the diagnostics.
 const COMPILER: [&str; 7] = [
-    "cargo_rydshift",
+    "cargo-rydshift",
     "rydshift_csharp",
     "rydshift_driver",
     "rydshift_ir",
