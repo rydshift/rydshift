@@ -148,8 +148,8 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A local that keeps an addressed reference is given the `MutRef` of its new place.
             ExpressionKind::Assign { target, value }
-                if let ExpressionKind::Local(local) = &without_copy(unscoped(target)).kind
-                    && self.holds_addressed(unscoped(target)) =>
+                if let ExpressionKind::Local(local) = &without_copy(target.unscoped()).kind
+                    && self.holds_addressed(target.unscoped()) =>
             {
                 let kept = self.addressed(value, Keeping::Local(*local), out)?;
                 let name = self.local(*local, span)?;
@@ -378,19 +378,10 @@ fn discarded(value: SwiftExpression, ty: &Type) -> Statement {
     }
 }
 
-/// `expression` under the scopes around it.
-fn unscoped(expression: &Expression) -> &Expression {
-    if let ExpressionKind::Scope { value, .. } = &expression.kind {
-        unscoped(value)
-    } else {
-        expression
-    }
-}
-
 /// `target`, the place an assignment writes, as the local it is where scopes are all that is
 /// around one, which a local declared without its value is given whole through.
 fn scoped_local(target: &Expression) -> &Expression {
-    let inner = unscoped(target);
+    let inner = target.unscoped();
     if matches!(inner.kind, ExpressionKind::Local(_)) {
         inner
     } else {

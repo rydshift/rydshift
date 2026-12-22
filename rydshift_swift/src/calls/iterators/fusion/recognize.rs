@@ -63,13 +63,6 @@ pub(super) fn is_shared_scalar(ty: &Type) -> bool {
     }
 }
 
-fn unwrap_scope(expression: &Expression) -> &Expression {
-    match &expression.kind {
-        ExpressionKind::Scope { value, .. } => unwrap_scope(value),
-        _ => expression,
-    }
-}
-
 fn has_own_return(expression: &Expression) -> bool {
     let mut found = false;
     visit_expression_shallow(expression, &mut |node| {
@@ -92,7 +85,7 @@ pub(super) fn pure_closure(
         lent,
         clone,
         ..
-    } = &unwrap_scope(expression).kind
+    } = &expression.unscoped().kind
     else {
         return None;
     };
@@ -109,7 +102,7 @@ pub(super) fn pure_closure(
 }
 
 fn direct_sequence_operand(expression: &Expression) -> Option<(&Expression, SequenceKind, Type)> {
-    let expr = unwrap_scope(expression);
+    let expr = expression.unscoped();
     match &expr.ty {
         Type::Reference {
             mutable: false,
@@ -128,7 +121,7 @@ fn direct_sequence_operand(expression: &Expression) -> Option<(&Expression, Sequ
 }
 
 fn unwrap_sequence_slice(expression: &Expression) -> Option<(&Expression, SequenceKind, Type)> {
-    let expr = unwrap_scope(expression);
+    let expr = expression.unscoped();
     match &expr.kind {
         ExpressionKind::Coerce {
             kind: CoercionKind::Unsize,
@@ -152,7 +145,7 @@ fn unwrap_sequence_slice(expression: &Expression) -> Option<(&Expression, Sequen
 }
 
 pub(super) fn recognize_chain(expression: &Expression) -> Option<Chain<'_>> {
-    let expr = unwrap_scope(expression);
+    let expr = expression.unscoped();
     match &expr.kind {
         ExpressionKind::Range { start, end } => {
             let Type::Int(int) = start.ty else {

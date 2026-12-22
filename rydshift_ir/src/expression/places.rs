@@ -65,6 +65,15 @@ impl Expression {
 }
 
 impl Expression {
+    /// This expression under the scopes around it.
+    pub fn unscoped(&self) -> &Self {
+        if let ExpressionKind::Scope { value, .. } = &self.kind {
+            value.unscoped()
+        } else {
+            self
+        }
+    }
+
     /// The local this place is a part of, and the fields that lead from the local to it. A
     /// box is the value it holds, so what it holds is reached with no step. None when the
     /// place is reached through anything else: a dereference of a reference, an index.
