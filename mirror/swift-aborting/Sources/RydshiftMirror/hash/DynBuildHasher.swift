@@ -2,7 +2,8 @@
 // A trait object of `BuildHasher`: the hasher the value it was made of makes, by that value's
 // impl, and the value's glue where the object owns it.
 
-public struct DynBuildHasher<Hashed>: DynamicLayout {
+public struct DynBuildHasher<Hashed>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let build: () -> Hashed
     let glue: () -> Void
     let layout: RustLayout

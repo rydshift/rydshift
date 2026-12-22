@@ -153,7 +153,7 @@ extension Cow {
 extension Ref {
     public func crossed<Other>(_ crossing: @escaping (Element) -> Other) -> Ref<Other> {
         let read = read
-        return Ref<Other>(read: { crossing(read()) }, retain: retain, release: release)
+        return Ref<Other>(read: { crossing(read()) }, retain: retain, release: release, lying: lying)
     }
 }
 

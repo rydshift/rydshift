@@ -16,6 +16,11 @@ extension RawPointers {
         @inlinable public static func extent(_ pointer: MutSlice<Element>?) -> Swift.UInt? {
             pointer.map { (slice: MutSlice<Element>) in Swift.UInt(slice.count) }
         }
+
+        /// `as_ptr`: the place of the first element, or where it would lie where there is none.
+        public static func first(_ slice: MutSlice<Element>) -> MutRef<Element> {
+            RawPointers.elementsPointer(slice.laidOut(ElementRow(Kind.rust)))
+        }
     }
 
     /// `fmt::Pointer` of a reference to a slice that keeps where its elements lie.

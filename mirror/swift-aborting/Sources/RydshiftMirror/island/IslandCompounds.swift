@@ -18,7 +18,8 @@ extension IslandCodecs {
     public static var string: IslandCodec<RustString> {
         IslandCodec(
             encode: { (value: RustString, writer: inout IslandWriter) in
-                writer.ownText(value.bytes[...])
+                // One behind a shared reference is read where its buffer is.
+                writer.lentText(Str(bytes: value.bytes[...]))
                 guard let cap = value.cap else {
                     fatalError("rydshift: a string whose buffer capacity is unknown cannot cross an island")
                 }
@@ -57,7 +58,7 @@ extension IslandCodecs {
     public static func vec<Element>(_ element: IslandCodec<Element>) -> IslandCodec<Vec<Element>> {
         IslandCodec(
             encode: { (value: Vec<Element>, writer: inout IslandWriter) in
-                IslandCodecs.sequence(value.elements[...], element, &writer)
+                IslandCodecs.run(value.elements[...], element, &writer)
                 guard let layout = value.growth.element, let cap = value.cap else {
                     fatalError("rydshift: a vector whose buffer capacity is unknown cannot cross an island")
                 }
@@ -86,11 +87,18 @@ extension IslandCodecs {
     public static func slice<Element>(_ element: IslandCodec<Element>) -> IslandCodec<ArraySlice<Element>> {
         IslandCodec(
             encode: { (value: ArraySlice<Element>, writer: inout IslandWriter) in
-                IslandCodecs.sequence(value, element, &writer)
+                IslandCodecs.run(value, element, &writer)
             },
             decode: { (reader: inout IslandReader) -> ArraySlice<Element> in
-                let length = reader.length()
-                return ArraySlice(IslandCodecs.repeated(element, length, &reader))
+                let (length, placement) = reader.runLength()
+                let elements = IslandCodecs.repeated(element, length, &reader)
+                // What it is of what the call lent is the program's own.
+                if let (allocation, first) = placement, let first = Swift.Int(exactly: first),
+                    let found: ArraySlice<Element> = reader.lentTexts.found(allocation, run: first, length)
+                {
+                    return found
+                }
+                return ArraySlice(elements)
             },
             // A slice lent to change is where its elements are.
             parts: IslandParts.elements(element, MutSlice<Element>.self) { $0 })
@@ -111,6 +119,16 @@ extension IslandCodecs {
                 IslandCodecs.repeated(element, length, &reader)
             },
             parts: IslandParts.array(element))
+    }
+
+    /// The length of `elements`, with where they are where the call places them, then each of them.
+    static func run<Element>(
+        _ elements: ArraySlice<Element>, _ element: IslandCodec<Element>, _ writer: inout IslandWriter
+    ) {
+        writer.runLength(elements)
+        for item in elements {
+            element.encode(item, &writer)
+        }
     }
 
     /// The length of `elements`, then each of them.

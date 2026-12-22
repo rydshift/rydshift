@@ -7,6 +7,16 @@ public protocol IndexWitness {
     associatedtype Idx
     associatedtype Output
     static func index(_ value: Value, _ index: Idx, at location: Location) -> Output
+    /// The same, as the place of what it lends where the impl keeps that.
+    static func indexLent(_ value: MutRef<Value>, _ index: Idx, at location: Location) -> MutRef<Output>
+}
+
+extension IndexWitness {
+    public static func indexLent(_ value: MutRef<Value>, _ index: Idx, at location: Location)
+        -> MutRef<Output>
+    {
+        RawPointers.lent(self.index(value.value, index, at: location))
+    }
 }
 
 /// `IndexMut<Idx>` of `Value`, whose `Lent` is a `&mut` of the `Output` of `Bound0`, its impl of

@@ -9,7 +9,8 @@ extension DynFormat {
     public func drop() { glue() }
 }
 
-public struct DynOctal: DynFormat, DynamicLayout {
+public struct DynOctal: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout
@@ -30,7 +31,8 @@ public struct DynOctal: DynFormat, DynamicLayout {
     }
 }
 
-public struct DynLowerHex: DynFormat, DynamicLayout {
+public struct DynLowerHex: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout
@@ -51,7 +53,8 @@ public struct DynLowerHex: DynFormat, DynamicLayout {
     }
 }
 
-public struct DynUpperHex: DynFormat, DynamicLayout {
+public struct DynUpperHex: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout
@@ -72,7 +75,8 @@ public struct DynUpperHex: DynFormat, DynamicLayout {
     }
 }
 
-public struct DynBinary: DynFormat, DynamicLayout {
+public struct DynBinary: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout
@@ -93,7 +97,8 @@ public struct DynBinary: DynFormat, DynamicLayout {
     }
 }
 
-public struct DynLowerExp: DynFormat, DynamicLayout {
+public struct DynLowerExp: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout
@@ -114,7 +119,8 @@ public struct DynLowerExp: DynFormat, DynamicLayout {
     }
 }
 
-public struct DynUpperExp: DynFormat, DynamicLayout {
+public struct DynUpperExp: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout
@@ -135,7 +141,8 @@ public struct DynUpperExp: DynFormat, DynamicLayout {
     }
 }
 
-public struct DynPointer: DynFormat, DynamicLayout {
+public struct DynPointer: DynFormat, PlacedObject {
+    public var placeAddress: PlaceAddress?
     public let render: (Formatter) -> FmtResult
     public let glue: () -> Void
     let layout: RustLayout

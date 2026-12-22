@@ -118,10 +118,15 @@ public struct IslandWriter {
 
     /// The length of a text or a sequence, which goes before it.
     mutating func length(_ count: Swift.Int) {
-        guard let length = UInt32(exactly: count) else {
+        number(checkedLength(count))
+    }
+
+    /// `count` as it crosses, below the bit that says where a run is.
+    func checkedLength(_ count: Swift.Int) -> UInt32 {
+        guard let length = UInt32(exactly: count), length < placedRun else {
             fatalError("rydshift: a length of \(count) is too long to cross to an island")
         }
-        number(length)
+        return length
     }
 
     /// Bytes as they are, which their length already went before.

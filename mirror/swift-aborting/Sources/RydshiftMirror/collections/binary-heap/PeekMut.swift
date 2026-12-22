@@ -12,6 +12,9 @@ public final class PeekMut<Element> {
     /// elements otherwise was handed or gave back one: what it reads and writes is that guard's.
     var viewed: PeekMutView<Element>?
 
+    /// Where the greatest lies, where the program reads that (`BinaryHeap.peekMutPlaced`).
+    var lying: PlaceAddress?
+
     init(_ heap: BinaryHeap<Element>) {
         self.heap = heap
     }
@@ -40,13 +43,17 @@ public final class PeekMut<Element> {
     /// `DerefMut`: the place of the greatest element, the rest of the heap set aside the first
     /// time while there is a rest.
     public func place() -> MutRef<Element> {
-        if let viewed { return viewed.place() }
+        if let viewed { return viewed.place().placed(at: lying) }
         if heap.values.count > 1 {
             setAside = heap.values
             heap.values = [value]
         }
         return MutRef(get: { self.value }, set: { (written: Element) in self.heap.values[0] = written })
+            .placed(at: lying)
     }
+
+    /// The greatest, as a reference that keeps where it lies.
+    public var placed: MutRef<Element> { RawPointers.fixed(value, at: lying) }
 
     /// Puts back what a mutable borrow set aside: whether there was any.
     func restore() -> Swift.Bool {

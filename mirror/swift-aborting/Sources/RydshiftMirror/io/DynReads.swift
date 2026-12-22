@@ -37,7 +37,8 @@ struct ReadCalls {
     }
 }
 
-public struct DynIoRead: DynamicLayout {
+public struct DynIoRead: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let calls: ReadCalls
     let glue: () -> Void
     let layout: RustLayout
@@ -114,7 +115,8 @@ public struct DynIoRead: DynamicLayout {
     }
 }
 
-public struct DynBufRead: DynamicLayout {
+public struct DynBufRead: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let calls: ReadCalls
     let fillBufCall: () -> RustResult<ArraySlice<UInt8>, IoError>
     let consumeCall: (Swift.UInt) -> Void
@@ -236,7 +238,8 @@ public struct DynBufRead: DynamicLayout {
     }
 }
 
-public struct DynSeek: DynamicLayout {
+public struct DynSeek: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let seekCall: (SeekFrom) -> RustResult<Swift.UInt64, IoError>
     let rewindCall: () -> RustResult<(), IoError>
     let streamPositionCall: () -> RustResult<Swift.UInt64, IoError>

@@ -3,7 +3,8 @@
 /// from, or what its box holds, changed through the concrete type's witness, and the glue that
 /// drops what it owns. One runtime type holds each, made by the constructor of its operator.
 
-public struct DynAssign<Right>: DynamicLayout {
+public struct DynAssign<Right>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let assign: (Right, Location) -> Void
     let glue: () -> Void
     let layout: RustLayout

@@ -4,7 +4,8 @@
 /// owns. A shared view reads the value it was made of, which nothing changes while it is borrowed;
 /// a mutable one lends through the place it was made from, or what its box holds.
 
-public struct DynAsRef<Viewed>: DynamicLayout {
+public struct DynAsRef<Viewed>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let view: () -> Viewed
     let glue: () -> Void
     let layout: RustLayout
@@ -34,7 +35,8 @@ public struct DynAsRef<Viewed>: DynamicLayout {
     }
 }
 
-public struct DynBorrow<Viewed>: DynamicLayout {
+public struct DynBorrow<Viewed>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let view: () -> Viewed
     let glue: () -> Void
     let layout: RustLayout
@@ -64,7 +66,8 @@ public struct DynBorrow<Viewed>: DynamicLayout {
     }
 }
 
-public struct DynAsMut<Held>: DynamicLayout {
+public struct DynAsMut<Held>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let lend: () -> Held
     let glue: () -> Void
     let layout: RustLayout
@@ -106,7 +109,8 @@ public struct DynAsMut<Held>: DynamicLayout {
     }
 }
 
-public struct DynBorrowMut<Viewed, Held>: DynamicLayout {
+public struct DynBorrowMut<Viewed, Held>: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let view: () -> Viewed
     let lend: () -> Held
     let glue: () -> Void
@@ -161,7 +165,8 @@ public struct DynBorrowMut<Viewed, Held>: DynamicLayout {
     }
 }
 
-public struct DynToString: DynamicLayout {
+public struct DynToString: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let toStringCall: () -> RustString
     let glue: () -> Void
     let layout: RustLayout

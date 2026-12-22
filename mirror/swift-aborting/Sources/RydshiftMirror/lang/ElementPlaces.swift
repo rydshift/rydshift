@@ -82,6 +82,14 @@ extension VecDeque {
         index < count ? placedElement(Swift.Int(index), row) : nil
     }
 
+    /// `Index` and `IndexMut`, of the place where the element lies, which there must be.
+    public func indexPlaced(_ index: Swift.UInt, _ row: ElementRow, at location: Location) -> MutRef<Held> {
+        guard let place = getPlaced(index, row) else {
+            Panics.raise("out of bounds access", at: location)
+        }
+        return place
+    }
+
     /// `front` and `front_mut`, of the place where the element lies.
     public func frontPlaced(_ row: ElementRow) -> MutRef<Held>? { getPlaced(0, row) }
 
@@ -153,6 +161,31 @@ extension HashMap {
     {
         locatedBorrowed(key, borrowing, hashing, comparing, building)
             .map { (bucket: Swift.Int) in rowValuePlace(bucket, row) }
+    }
+
+    /// `Index`, of the place where the value of `key` lies, which there must be.
+    public func indexPlaced(_ key: MapKey, _ row: EntryRow, at location: Location) -> MutRef<Payload> {
+        guard let place = getPlaced(key, row) else {
+            Panics.raise("no entry found for key", at: location)
+        }
+        return place
+    }
+
+    /// `Index` by a key the map's keys borrow as, of the place where the value lies.
+    public func indexBorrowedPlaced<
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness
+    >(
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type, _ row: EntryRow, at location: Location
+    ) -> MutRef<Payload>
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
+    {
+        guard let place = getPlacedBorrowed(key, borrowing, hashing, comparing, building, row) else {
+            Panics.raise("no entry found for key", at: location)
+        }
+        return place
     }
 
     /// `keys`, of the place of each key.
@@ -247,6 +280,25 @@ extension BTreeMap {
     ) -> MutRef<Payload>?
     where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Ordered.Value == Query {
         foundBorrowed(key, borrowing, ordered).map { (kv: TreeHandle<MapKey, Payload>) in rowValuePlace(kv, row) }
+    }
+
+    /// `Index`, of the place where the value of `key` lies, which there must be.
+    public func indexPlaced(_ key: MapKey, _ row: NodeRow, at location: Location) -> MutRef<Payload> {
+        guard let place = getPlaced(key, row) else {
+            Panics.raise("no entry found for key", at: location)
+        }
+        return place
+    }
+
+    /// `Index` by a key the map's keys borrow as, of the place where the value lies.
+    public func indexBorrowedPlaced<Query, Borrowing: BorrowWitness, Ordered: OrdWitness>(
+        _ key: Query, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type, _ row: NodeRow, at location: Location
+    ) -> MutRef<Payload>
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Ordered.Value == Query {
+        guard let place = getPlacedBorrowed(key, borrowing, ordered, row) else {
+            Panics.raise("no entry found for key", at: location)
+        }
+        return place
     }
 
     /// `keys`, of the place of each key.

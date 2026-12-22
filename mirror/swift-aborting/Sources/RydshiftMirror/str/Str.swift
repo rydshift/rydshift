@@ -160,3 +160,19 @@ extension Str: Comparable {
     public typealias PartialOrd = Ordered<Str>
     public typealias Ord = Ordered<Str>
 }
+
+/// Where Swift keeps the elements of every array it has given no storage of its own.
+private let emptyStorage: Swift.UInt? = [UInt8]().withUnsafeBufferPointer { (buffer) -> Swift.UInt? in
+    buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
+}
+
+extension Str {
+    /// Where the first byte lies in the storage of the bytes it is a view of, or none where the
+    /// bytes have no storage, as Rust's text of a string that allocated nothing has none.
+    var lying: Swift.UInt? {
+        let start = bytes.withUnsafeBufferPointer { (buffer) -> Swift.UInt? in
+            buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
+        }
+        return start == emptyStorage ? nil : start
+    }
+}

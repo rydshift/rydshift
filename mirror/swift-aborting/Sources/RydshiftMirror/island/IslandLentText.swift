@@ -3,9 +3,12 @@
 /// and if so which and where in it (`rydshift_island`'s `wire/allocations.rs`). The program lends
 /// text with the array storage it is in, so the island reads text lent again where it read it
 /// before; text the island gives back from its copy of one is the program's own text there, a
-/// slice of what the call lent.
+/// slice of what the call lent. A run of elements crosses the same way, a bit of its length
+/// saying that where it is follows.
 struct IslandLentTexts {
     private var byAllocation: [UInt64: [Str]] = [:]
+    /// The runs lent, each an `ArraySlice` of its elements.
+    private var runs: [UInt64: [Any]] = [:]
 
     /// Notes that `text`, in `allocation`, was lent.
     mutating func lent(_ allocation: UInt64, _ text: Str) {
@@ -21,16 +24,36 @@ struct IslandLentTexts {
         return nil
     }
 
+    /// Notes that `elements`, in `allocation`, were lent.
+    mutating func lent<Element>(_ allocation: UInt64, run elements: ArraySlice<Element>) {
+        runs[allocation, default: []].append(elements)
+    }
+
+    /// The program's `count` elements from `first` in `allocation`, within a run lent.
+    func found<Element>(_ allocation: UInt64, run first: Swift.Int, _ count: Swift.Int) -> ArraySlice<Element>? {
+        let end = first + count
+        for lent in runs[allocation] ?? [] {
+            if let run = lent as? ArraySlice<Element>, run.startIndex <= first, end <= run.endIndex {
+                return run[first..<end]
+            }
+        }
+        return nil
+    }
+
     /// These and what `other` holds.
     func merged(_ other: IslandLentTexts) -> IslandLentTexts {
         var merged = self
         for (allocation, texts) in other.byAllocation { merged.byAllocation[allocation, default: []] += texts }
+        for (allocation, lent) in other.runs { merged.runs[allocation, default: []] += lent }
         return merged
     }
 
     /// Whether it holds no text.
-    var isEmpty: Swift.Bool { byAllocation.isEmpty }
+    var isEmpty: Swift.Bool { byAllocation.isEmpty && runs.isEmpty }
 }
+
+/// The bit of a run's length that says where the run is follows it.
+let placedRun: UInt32 = 1 << 31
 
 /// The byte before text in no allocation the island keeps a copy of.
 private let unplaced: UInt8 = 0
@@ -40,22 +63,42 @@ private let placed: UInt8 = 1
 extension IslandWriter {
     /// Writes `value` with the array storage it is in, which the call notes it lent.
     mutating func lentText(_ value: Str) {
-        let start: Swift.UInt = value.bytes.withUnsafeBufferPointer { (buffer) -> Swift.UInt in
-            buffer.baseAddress.map { Swift.UInt(bitPattern: $0) } ?? 0
-        }
         let offset = Swift.UInt(bitPattern: value.bytes.startIndex)
         // An empty slice may have no storage, which is no allocation.
-        if start == 0 || !placesText {
-            number(unplaced)
-        } else {
+        if let start = value.lying, placesText {
             let allocation = UInt64(start &- offset)
             number(placed)
             number(allocation)
             number(UInt64(offset))
             lentTexts.lent(allocation, value)
+        } else {
+            number(unplaced)
         }
         length(value.bytes.count)
         raw(value.bytes)
+    }
+
+    /// Writes how many `elements` there are, with the array storage they are in where the call
+    /// places what it lends.
+    mutating func runLength<Element>(_ elements: ArraySlice<Element>) {
+        guard placesText, let start = Self.lying(elements) else {
+            return length(elements.count)
+        }
+        let first = Swift.UInt(bitPattern: elements.startIndex)
+        number(checkedLength(elements.count) | placedRun)
+        number(placed)
+        let allocation = UInt64(start &- first &* Swift.UInt(MemoryLayout<Element>.stride))
+        number(allocation)
+        number(UInt64(first))
+        lentTexts.lent(allocation, run: elements)
+    }
+
+    /// Where the first of `elements` lies in their storage, or none where they have none.
+    private static func lying<Element>(_ elements: ArraySlice<Element>) -> Swift.UInt? {
+        guard !elements.isEmpty, MemoryLayout<Element>.size > 0 else { return nil }
+        return elements.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<Element>) -> Swift.UInt? in
+            buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
+        }
     }
 
     /// Writes text that is a value of its own, in no allocation the island keeps a copy of.
@@ -78,6 +121,14 @@ extension IslandReader {
             return found
         }
         return Str(bytes: bytes[...])
+    }
+
+    /// How many elements of a run follow, and where in the program's allocation they are where
+    /// the length says so.
+    mutating func runLength() -> (count: Swift.Int, placement: (UInt64, UInt64)?) {
+        let length = number(UInt32.self)
+        let placement = length & placedRun == 0 ? nil : self.placement()
+        return (Swift.Int(length & ~placedRun), placement)
     }
 
     /// The bytes of text the island wrote, made a value of its own.

@@ -28,118 +28,6 @@ final class IslandLinking<Link: AnyObject>: @unchecked Sendable {
     }
 }
 
-/// An atomic with a number.
-final class LinkedAtomic<Subject: RustAtomicValue>: LinkedSubject<Subject>, NumberedCell {
-    private weak var atomic: RustAtomic<Subject>?
-
-    init(_ cells: IslandCells, _ number: UInt64, _ value: IslandCodec<Subject>, _ atomic: RustAtomic<Subject>) {
-        self.atomic = atomic
-        super.init(cells, number, value, shared: true)
-        cells.name(self, number)
-    }
-
-    var named: RustAtomic<Subject>? { atomic }
-
-    func link() {
-        live = true
-        atomic?.linking.set(self)
-    }
-
-    /// The value, or none where it came home.
-    func load() -> Subject? {
-        let value = self.value
-        return asked(.get, { (_: inout IslandWriter) in }) { (reader: inout IslandReader) in
-            value.decode(&reader)
-        }
-    }
-
-    /// Whether the island stored `held`; not where the value came home.
-    func store(_ held: Subject) -> Swift.Bool {
-        let value = self.value
-        let stored: Void? = asked(
-            .set, { (writer: inout IslandWriter) in value.encode(held, &writer) },
-            { (_: inout IslandReader) in })
-        return stored != nil
-    }
-
-    /// `current` replaced by `new` where it is still the value, and what the value was.
-    func exchange(_ current: Subject, _ new: Subject) -> (exchanged: Swift.Bool, original: Subject)? {
-        let value = self.value
-        return asked(
-            .exchange,
-            { (writer: inout IslandWriter) in
-                value.encode(current, &writer)
-                value.encode(new, &writer)
-            },
-            { (reader: inout IslandReader) in
-                let exchanged = reader.tag(of: "whether an atomic was exchanged")
-                return (exchanged, value.decode(&reader))
-            })
-    }
-
-    func home(_ reader: inout IslandReader) {
-        let held = value.decode(&reader)
-        if let atomic {
-            atomic.linking.set(nil)
-            Subject.atomicStore(atomic, held, .SeqCst)
-        }
-        homed()
-    }
-}
-
-/// A `OnceCell` or a `OnceLock` with a number.
-final class LinkedOnce<Subject>: LinkedSubject<Subject>, NumberedCell {
-    private weak var cell: OnceCell<Subject>?
-    /// What it holds, once it holds a value, which never changes while it is lent.
-    private var held: Subject?
-
-    init(_ cells: IslandCells, _ number: UInt64, _ value: IslandCodec<Subject>, _ cell: OnceCell<Subject>) {
-        self.cell = cell
-        super.init(cells, number, value, shared: true)
-        cells.name(self, number)
-    }
-
-    var named: OnceCell<Subject>? { cell }
-
-    func link() {
-        live = true
-        cell?.linking.set(self)
-    }
-
-    /// What it holds, which is none where it holds nothing, and none at all where it came home.
-    func slot() -> Subject?? {
-        if let held = homing.locked({ held }) { return .some(held) }
-        let value = self.value
-        let read: Subject?? = asked(.get, { (_: inout IslandWriter) in }) {
-            (reader: inout IslandReader) -> Subject? in
-            guard reader.tag(of: "whether a once cell holds a value") else { return nil }
-            return reader.shown { (reader: inout IslandReader) in value.decode(&reader) }
-        }
-        if case .some(.some(let found)) = read { homing.locked { held = found } }
-        return read
-    }
-
-    /// Whether the island set it to `held`; none where it came home.
-    func set(_ set: Subject) -> Swift.Bool? {
-        let value = self.value
-        let answer: Swift.Bool? = asked(
-            .set, { (writer: inout IslandWriter) in value.encode(set, &writer) },
-            { (reader: inout IslandReader) in reader.tag(of: "whether a once cell was set") })
-        if answer == true { homing.locked { held = set } }
-        return answer
-    }
-
-    func home(_ reader: inout IslandReader) {
-        let slot = reader.tag(of: "whether a once cell holds a value") ? value.decode(&reader) : nil
-        homing.locked { held = nil }
-        if let cell {
-            cell.linking.set(nil)
-            cell.slot = slot
-        }
-        homed()
-    }
-}
-
 /// What a lock of the program's asks of the island its value is in, which is none where the
 /// loan is over and the lock is the program's own again.
 protocol IslandLockLink: AnyObject {
@@ -277,10 +165,11 @@ final class LinkedLock<Lock: IslandLockable>: LinkedSubject<Lock.Subject>, Numbe
         let poisoned = reader.tag(of: "whether a lock is poisoned")
         let held = reader.tag(of: "whether a lock holds its value") ? value.decode(&reader) : nil
         if let lock {
-            lock.linking.set(nil)
             lock.holdAsLeft(state, poisoned: poisoned)
             // A lock the program holds still has its value already.
             if let held { lock.value = held }
+            // A thread that finds it linked to none lends the value it has, so it has it first.
+            lock.linking.set(nil)
         }
         homed()
     }

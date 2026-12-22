@@ -130,7 +130,8 @@ public enum Identified<Held, Identity: TypeIdentity>: AnyWitness {
 
 /// `dyn Any`: the value it was made of, read as Swift's `Any` and told apart by the identity of
 /// its type, with the glue that drops it where the object owns it.
-public struct DynAny: DynamicLayout {
+public struct DynAny: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let identity: TypeId
     let read: () -> Any
     /// What writes the value, where the object was made of a place that changes through it.

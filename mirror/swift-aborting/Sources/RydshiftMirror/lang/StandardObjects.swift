@@ -4,7 +4,8 @@
 // its `drop` runs. A shared borrow of one is the object itself.
 
 /// `dyn Display`.
-public struct DynDisplay: DynamicLayout {
+public struct DynDisplay: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let format: (Formatter) -> FmtResult
     let glue: () -> Void
     let layout: RustLayout
@@ -38,7 +39,8 @@ public struct DynDisplay: DynamicLayout {
 
 /// `dyn Error`: it writes the error by its `Display` and its `Debug`, and gives its source and its
 /// deprecated description and cause.
-public struct DynError: DynamicLayout {
+public struct DynError: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let display: (Formatter) -> FmtResult
     let debug: (Formatter) -> FmtResult
     let sourced: () -> DynError?
@@ -260,7 +262,8 @@ extension Box where Subject == DynError {
 /// An object of auto traits alone, such as `dyn Send + Sync`, or of a trait whose methods take
 /// the value by value: nothing of the value it was made of is called through it, which it only
 /// drops, where it owns it, and whose layout it keeps.
-public struct DynAuto: DynamicLayout {
+public struct DynAuto: PlacedObject {
+    public var placeAddress: PlaceAddress?
     let glue: () -> Void
     let layout: RustLayout
 

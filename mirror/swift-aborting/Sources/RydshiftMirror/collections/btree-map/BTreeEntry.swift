@@ -8,6 +8,8 @@ public final class BTreeEntry<Key, Payload> {
     var kv: TreeHandle<Key, Payload>?
     /// Where a vacant entry inserts; nil where the map has no tree yet.
     var edge: TreeHandle<Key, Payload>?
+    /// How the map's nodes are laid out, where the program reads where a value it lends lies.
+    var row: NodeRow?
 
     init(_ map: BTreeMap<Key, Payload>, _ given: Key, _ kv: TreeHandle<Key, Payload>?, _ edge: TreeHandle<Key, Payload>?) {
         self.map = map
@@ -18,16 +20,28 @@ public final class BTreeEntry<Key, Payload> {
 
     public var key: Key { kv?.key ?? given }
 
+    /// The same entry, whose value it lends where it lies in nodes laid out as `row`.
+    public func laidOut(_ row: NodeRow) -> BTreeEntry<Key, Payload> {
+        self.row = row
+        return self
+    }
+
+    /// The place of the value of `kv`.
+    func lentPlace(_ kv: TreeHandle<Key, Payload>) -> MutRef<Payload> {
+        guard let row else { return map.place(kv) }
+        return map.rowValuePlace(kv, row)
+    }
+
     func inserted(_ value: Payload) -> MutRef<Payload> {
         defer { map.wrote() }
-        return map.place(map.insert(at: edge, given, value))
+        return lentPlace(map.insert(at: edge, given, value))
     }
 
     /// The entry's value, or `value` inserted; an occupied entry drops `value`.
     public func orInsert(_ value: Payload) -> MutRef<Payload> {
         guard let kv else { return inserted(value) }
         map.drops.dropValue(value)
-        return map.place(kv)
+        return lentPlace(kv)
     }
 
     /// The drop of an entry no method consumed: the key a vacant one holds.
@@ -44,12 +58,12 @@ public final class BTreeEntry<Key, Payload> {
 
     public func orInsertWith(_ make: () -> Payload) -> MutRef<Payload> {
         guard let kv else { return inserted(making(make)) }
-        return map.place(kv)
+        return lentPlace(kv)
     }
 
     public func orInsertWithKey(_ make: (Key) -> Payload) -> MutRef<Payload> {
         guard let kv else { return inserted(making { () in make(given) }) }
-        return map.place(kv)
+        return lentPlace(kv)
     }
 
     public func orDefault<Making: DefaultWitness>(_ making: Making.Type) -> MutRef<Payload>
@@ -58,7 +72,7 @@ public final class BTreeEntry<Key, Payload> {
     }
 
     public func andModify(_ modify: (MutRef<Payload>) -> Void) -> BTreeEntry<Key, Payload> {
-        if let kv { modify(map.place(kv)) }
+        if let kv { modify(lentPlace(kv)) }
         return self
     }
 
@@ -85,7 +99,7 @@ extension BTreeEntry {
     public func get() -> Payload { pair.value }
 
     /// `OccupiedEntry::get_mut` and `into_mut`.
-    public func getMut() -> MutRef<Payload> { map.place(pair) }
+    public func getMut() -> MutRef<Payload> { lentPlace(pair) }
 
     /// `OccupiedEntry::insert`: the value replaced, given back.
     public func insert(_ value: Payload) -> Payload {

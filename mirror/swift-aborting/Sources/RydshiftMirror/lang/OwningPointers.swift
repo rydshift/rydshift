@@ -41,6 +41,16 @@ extension RawPointers {
         }
     }
 
+    /// A function of the standard library's callable traits, beside the vtable it was made a
+    /// trait object with.
+    public enum FunctionPointee<Pointee: DanglingBox>: PointeeMetadata {
+        public static func fmt(
+            _ pointee: Pointee, at address: Swift.UInt, _ formatter: Formatter
+        ) -> FmtResult {
+            formatter.objectPointer(address, pointee.vtable)
+        }
+    }
+
     /// A slice, beside its length.
     public enum SlicePointee<Element>: PointeeMetadata {
         public static func fmt(
@@ -84,13 +94,10 @@ extension RawPointers {
 
     /// `fmt::Pointer` of a reference to text: where its first byte lies in the storage of the
     /// bytes it is a view of, or, where it has none, at the alignment of a byte, as Rust's empty
-    /// string's does.
+    /// string's does, beside its length in bytes.
     public enum TextReferenced: PointerWitness {
         public static func fmt(_ value: Str, _ formatter: Formatter) -> FmtResult {
-            let start = value.bytes.withUnsafeBufferPointer { (buffer) -> Swift.UInt? in
-                buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
-            }
-            return formatter.pointer(start ?? 1)
+            formatter.lengthPointer(value.lying ?? 1, value.len)
         }
     }
 

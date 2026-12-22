@@ -9,6 +9,8 @@ public protocol ToOwnedWitness {
     /// drops that part, as the guard of Rust's `to_owned` leaves it to that value's drop.
     static func toOwned(_ value: Value, _ dropping: ((Owned) -> Void)?) -> Owned
     static func borrow(_ owned: Owned) -> Value
+    /// The same, as the place of what `owned` lends.
+    static func borrowLent(_ owned: MutRef<Owned>) -> MutRef<Value>
     /// `clone_into` of `value` over what `target` refers to, where `dropping` drops what it
     /// writes over.
     static func cloneInto(
@@ -27,6 +29,10 @@ public enum OwnedBorrow<Owning: ToOwnedWitness>: BorrowWitness {
 }
 
 extension ToOwnedWitness {
+    public static func borrowLent(_ owned: MutRef<Owned>) -> MutRef<Value> {
+        RawPointers.lent(borrow(owned.value))
+    }
+
     /// An impl of the crate's cleans up its own partially made value as its translated body
     /// unwinds. Standard witnesses override this requirement where the runtime makes the value.
     public static func toOwned(

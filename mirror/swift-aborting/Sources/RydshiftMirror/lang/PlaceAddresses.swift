@@ -32,6 +32,22 @@ extension RawPointers {
         PlaceAddress(ManagedBuffer<Void, Swift.UInt8>.create(minimumCapacity: size) { _ in () })
     }
 
+    /// `text` as the reference to a value of a type parameter that generic code takes: it lies where
+    /// its first byte does, or, where it has none, at the alignment of a byte.
+    public static func placedText(_ text: Str) -> MutRef<Str> {
+        fixed(text, at: place(of: text))
+    }
+
+    /// The bytes of `text` as the same.
+    public static func placedBytes(_ text: Str) -> MutRef<ArraySlice<Swift.UInt8>> {
+        fixed(text.bytes, at: place(of: text))
+    }
+
+    private static func place(of text: Str) -> PlaceAddress {
+        let kept = ManagedBuffer<Str, Swift.UInt8>.create(minimumCapacity: 0) { _ in text }
+        return PlaceAddress(kept, dangling: text.lying ?? 1)
+    }
+
     /// Pointers to a value Swift holds by value, each the `MutRef` of the place it was made of,
     /// which keeps where that place lies.
     public enum Valued<Element>: AddressedPointer {

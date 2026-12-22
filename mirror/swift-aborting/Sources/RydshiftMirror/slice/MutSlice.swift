@@ -182,7 +182,7 @@ public struct MutSlice<Subject> {
                     all.replaceSubrange(bounds, with: written)
                 }
             },
-            exchange: nil, placeAddress: nil, window: HeldWindow(self))
+            exchange: nil, placeAddress: row.flatMap { elementPlace(start, $0) }, window: HeldWindow(self))
     }
 
     public var genericPlace: MutRef<ArraySlice<Subject>> { lent }
@@ -332,6 +332,31 @@ public struct MutSlice<Subject> {
             let rotated = Swift.Array(held[split..<bounds.upperBound]) + Swift.Array(held[bounds.lowerBound..<split])
             held.replaceSubrange(bounds, with: rotated)
         }
+    }
+
+    /// A `&mut &[T]` of `held`, a place that keeps a shared slice as its `MutSlice`: the slice
+    /// reads as its elements, and a part of them written back is that part of the same window, as
+    /// the standard library's readers narrow the slice they are handed.
+    public static func reslicing(_ held: MutRef<MutSlice<Subject>>) -> MutRef<ArraySlice<Subject>> {
+        MutRef(
+            get: { held.value.shared },
+            set: { (written: ArraySlice<Subject>) in held.value = held.value.narrowed(to: written) }
+        )
+    }
+
+    /// The runs `runs` gives of `shared`, each as the window of these elements it is.
+    public func placing(_ runs: Iter<ArraySlice<Subject>>) -> MapIter<ArraySlice<Subject>, MutSlice<Subject>> {
+        runs.map { (run: ArraySlice<Subject>) in self.narrowed(to: run) }
+    }
+
+    /// The window of these elements `written`, a part of `shared`, holds; elements of no part of
+    /// them are a slice of their own.
+    func narrowed(to written: ArraySlice<Subject>) -> MutSlice<Subject> {
+        if written.startIndex >= start && written.endIndex <= start + count {
+            return MutSlice(storage, written.startIndex, written.count, row)
+        }
+        var detached = Swift.Array(written)
+        return MutSlice(array: MutRef(get: { detached }, set: { (replaced: [Subject]) in detached = replaced }))
     }
 
     /// The `&mut [T; N]` the rest of an array's pattern lends: the elements of the array `array`

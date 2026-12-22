@@ -56,7 +56,17 @@ public final class RustString {
 
     /// `as_mut_str`: a `&mut` of its text, whose writes are the string's.
     public func lentStr() -> MutRef<Str> {
-        MutRef(get: { self.str }, set: { (written: Str) in self.bytes = Array(written.bytes) })
+        MutRef(get: { self.str }, set: { (written: Str) in self.overwrite(with: written.bytes) })
+    }
+
+    /// Writes `written` where its bytes are, in the buffer it has: a `&mut str` changes none of
+    /// how many there are.
+    private func overwrite(with written: ArraySlice<UInt8>) {
+        guard written.count == bytes.count else {
+            bytes = Array(written)
+            return
+        }
+        bytes.replaceSubrange(bytes.startIndex..<bytes.endIndex, with: written)
     }
 
     /// `len`: how many bytes.

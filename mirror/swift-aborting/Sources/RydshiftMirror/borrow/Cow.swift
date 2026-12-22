@@ -12,6 +12,15 @@ public enum Cow<Borrow, Owner> {
 
     public var isOwned: Swift.Bool { !isBorrowed }
 
+    /// What either holds as another type holds it: a crate's that keeps where a borrow lies, or
+    /// one's that keeps the value.
+    public func crossed<Lent, Held>(_ lent: (Borrow) -> Lent, _ held: (Owner) -> Held) -> Cow<Lent, Held> {
+        switch self {
+        case .Borrowed(let value): .Borrowed(lent(value))
+        case .Owned(let value): .Owned(held(value))
+        }
+    }
+
     /// What a `Borrowed` holds, which a pattern reads once it matched one.
     public var borrowedValue: Borrow {
         get {
@@ -87,10 +96,10 @@ extension Cow {
     /// The vector a `Cow` of a slice converts to: the one it owns, or `to_vec` of what it borrows.
     public func intoVec<Element, Cloned: CloneWitness>(
         _ witness: Cloned.Type, _ growth: VecGrowth, _ dropping: ((Element) -> Void)? = nil
-    ) -> Vec<Element> where Borrow == ArraySlice<Element>, Owner == Vec<Element>, Cloned.Value == Element {
+    ) -> Vec<Element> where Borrow: RowBorrow, Borrow.Element == Element, Owner == Vec<Element>, Cloned.Value == Element {
         switch self {
         case .Owned(let owned): return owned
-        case .Borrowed(let borrowed): return Vec.cloned(borrowed, witness, growth, dropping)
+        case .Borrowed(let borrowed): return Vec.cloned(borrowed.borrowedRow, witness, growth, dropping)
         }
     }
 
@@ -98,11 +107,11 @@ extension Cow {
     /// it owns, or a clone of each it borrows, called `at` the standard library's call of it.
     public func intoElements<Element, Cloned: CloneWitness>(
         _ witness: Cloned.Type, at location: Location, _ dropping: ((Element) -> Void)? = nil
-    ) -> ArraySlice<Element> where Borrow == ArraySlice<Element>, Owner == Vec<Element>, Cloned.Value == Element {
+    ) -> ArraySlice<Element> where Borrow: RowBorrow, Borrow.Element == Element, Owner == Vec<Element>, Cloned.Value == Element {
         switch self {
         case .Owned(let owned): return owned.elements[...]
         case .Borrowed(let borrowed):
-            return Vec<Element>.clonedElements(borrowed, witness, at: location, dropping)[...]
+            return Vec<Element>.clonedElements(borrowed.borrowedRow, witness, at: location, dropping)[...]
         }
     }
 }
