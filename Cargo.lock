@@ -413,12 +413,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "fixtures_islands_reexporting_module"
+version = "0.1.0"
+dependencies = [
+ "fixtures_islands_dependency",
+]
+
+[[package]]
 name = "fixtures_islands_released"
 version = "0.1.0"
 dependencies = [
  "fixtures_islands_counted_dependency 0.1.0",
  "fixtures_islands_counted_dependency 0.2.0",
  "fixtures_islands_reexporting",
+ "fixtures_islands_reexporting_module",
 ]
 
 [[package]]
@@ -1457,6 +1465,7 @@ dependencies = [
  "fixtures_islands_counted_dependency 0.1.0",
  "fixtures_islands_counted_dependency 0.2.0",
  "fixtures_islands_reexporting",
+ "fixtures_islands_reexporting_module",
 ]
 
 [[package]]

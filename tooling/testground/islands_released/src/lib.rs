@@ -3,4 +3,5 @@
 
 pub mod cells_lent_beside;
 pub mod reexported_beside;
+pub mod reexported_generics;
 pub mod released_beside;

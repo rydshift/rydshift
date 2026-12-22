@@ -14,6 +14,8 @@ macro_rules! set_aside {
     };
 }
 
+pub mod converting;
+
 static TOTAL: AtomicU32 = AtomicU32::new(0);
 
 /// A dependency-owned value whose bytes cross into the program's island.

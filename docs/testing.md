@@ -278,7 +278,8 @@ build, so that the codecs a crate's island writes into it are its only island so
 `islands_plain_dependency/` has nothing written into it, so the island compiles it as cargo asks,
 and its generic code holds only where traits are proved as stable Rust proves them. `islands_released/` (`fixtures_islands_released`) uses `islands_counted_dependency/`
 beside a later version of it, in `tooling/fixture_releases/` as a workspace has one member of a
-name, each with statics of its own. `threads/` (`fixtures_threads`) opts in to islands and runs
+name, each with statics of its own, and `islands_dependency/`'s module of generic island functions
+through `islands_reexporting_module/`, which re-exports it whole. `threads/` (`fixtures_threads`) opts in to islands and runs
 threads: a back end that expresses them (Swift) translates them, and for one that does not
 (TypeScript) its island is compiled for threads, apart from `fixtures_islands`, whose island
 is not.
