@@ -275,6 +275,8 @@ impl<'ir> Lowering<'ir, '_> {
                 let (name, _) = self.place_addresses.storage.get(local)?;
                 Some(SwiftExpression::name(name))
             }
+            // An element of a slice is placed as its index is.
+            PlaceRoot::Element(_) => None,
             PlaceRoot::Referred(inner) => {
                 // A reference local that keeps the place it was made of says where it lies.
                 if let Some(local) = referring_local(inner)
@@ -365,6 +367,15 @@ impl<'ir> Lowering<'ir, '_> {
         if self.module.held_reference(&operand.ty) {
             return self.addressed(operand, Keeping::Elsewhere, out);
         }
+        let borrow = without_copy(operand);
+        if let ExpressionKind::Borrow { place, .. } = &borrow.kind
+            && self.module.pointer_addressing(&place.ty) == Some(Addressing::Valued)
+            && let Some(placed) = self
+                .placed_guarded_part(borrow, place, out)
+                .or_else(|| self.placed_place(place, out))
+        {
+            return placed;
+        }
         let made = self.unplaced_pointer(operand, span, out)?;
         let within = self.laid_or_handed(within, without_copy(operand).span);
         let Type::Reference { pointee, .. } = &operand.ty else {
@@ -373,7 +384,6 @@ impl<'ir> Lowering<'ir, '_> {
         if self.module.pointer_addressing(pointee) != Some(Addressing::Valued) {
             return Some(made);
         }
-        let borrow = without_copy(operand);
         let lying = match &borrow.kind {
             ExpressionKind::Borrow { place, .. } => self.borrowed_address(borrow, place, within),
             _ => self.referent_address(operand),

@@ -9,7 +9,7 @@
 //! made of no place the back end names is a `MutRef` of no address, followed through the locals
 //! that hold it to where its place is read (`places::KeptReferences`).
 
-mod bound;
+pub(crate) mod bound;
 mod elements;
 pub(crate) mod given;
 mod held;

@@ -4,16 +4,19 @@
 
 use rydshift_ir::body::{BoundElement, BoundPart};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::pattern::Pattern;
+use rydshift_ir::pattern::{Pattern, ReferenceMutability};
 use rydshift_ir::places::{
-    Keeping, bound_parts, names_reference, place_root, scoped_value, temporary,
+    Keeping, bound_parts, names_reference, parts_behind, place_root, scoped_value, temporary,
 };
+use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
+use super::super::patterns::Matched;
 use super::placed::bytes;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// Before `matched` is matched against `patterns`, declares where each part they bind by
@@ -87,25 +90,75 @@ impl<'ir> Lowering<'ir, '_> {
             let Some(offset) = self.within_offset(part.within.into()) else {
                 continue;
             };
-            let wanted = self
-                .body
-                .local(part.local)
-                .map_or("bound", |declared| declared.name.as_str());
-            let name = self.fresh(&format!("{wanted}Address"));
-            out.push(Statement::Let {
-                name: name.clone(),
-                ty: Some(SwiftType::Named {
-                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                    arguments: vec![Runtime::PlaceAddress.ty(Vec::new())],
-                }),
-                value: Some(
-                    Runtime::RawPointers
-                        .value()
-                        .member("at")
-                        .call(vec![lying, offset]),
-                ),
-            });
-            self.know_place(part.local, name);
+            let lying = Runtime::RawPointers
+                .value()
+                .member("at")
+                .call(vec![lying, offset]);
+            self.declare_place(part.local, lying, out);
+        }
+    }
+
+    /// Declares where what `local` refers to lies, `lying`, for what is made of the local.
+    pub(crate) fn declare_place(
+        &mut self,
+        local: LocalId,
+        lying: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) {
+        let wanted = self
+            .body
+            .local(local)
+            .map_or("bound", |declared| declared.name.as_str());
+        let name = self.fresh(&format!("{wanted}Address"));
+        out.push(Statement::Let {
+            name: name.clone(),
+            ty: Some(optional_place()),
+            value: Some(lying),
+        });
+        self.know_place(local, name);
+    }
+
+    /// Says, as `pattern` goes through the reference `place` to a `pointee`, where each part it
+    /// binds there lies, where the crate reads that.
+    pub(crate) fn place_behind(
+        &mut self,
+        pattern: &Pattern,
+        place: &SwiftExpression,
+        mutability: ReferenceMutability,
+        pointee: &Type,
+        matched: &mut Matched,
+    ) {
+        for (part, bound) in parts_behind(self.body, pattern) {
+            if !self.module.addressed_pointee(bound) {
+                continue;
+            }
+            let kept = match mutability {
+                ReferenceMutability::Mutable => {
+                    matches!(pointee, Type::Slice(_)) || !mutable_reference_is_object(pointee)
+                }
+                ReferenceMutability::Shared => self.held_part(pointee),
+            };
+            let pointers = || Runtime::RawPointers.value();
+            let lying = if !kept {
+                None
+            } else if let Some(element) = &part.element {
+                self.element_row(part.within.into(), element.align)
+                    .map(|layout| element_address(place.clone(), element, layout))
+            } else {
+                Some(pointers().member("placeAddress").call(vec![place.clone()]))
+            };
+            let Some((lying, offset)) = lying.zip(self.within_offset(part.within.into())) else {
+                self.module
+                    .context
+                    .addresses
+                    .borrow_mut()
+                    .through(pointee.clone(), bound.clone());
+                continue;
+            };
+            matched.places.push((
+                part.local,
+                pointers().member("at").call(vec![lying, offset]),
+            ));
         }
     }
 
@@ -177,4 +230,12 @@ fn element_address(
             bytes(element.index),
             SwiftExpression::Literal(Literal::Bool(element.from_end)),
         ])
+}
+
+/// `Swift.Optional<PlaceAddress>`.
+pub(crate) fn optional_place() -> SwiftType {
+    SwiftType::Named {
+        path: vec!["Swift".to_owned(), "Optional".to_owned()],
+        arguments: vec![Runtime::PlaceAddress.ty(Vec::new())],
+    }
 }

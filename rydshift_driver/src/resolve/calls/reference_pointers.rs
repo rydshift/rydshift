@@ -1,6 +1,7 @@
 //! `ptr::from_ref` and `ptr::from_mut`: the reference as a raw pointer, as `r as *const T` and
 //! `&raw const *r` make one.
 
+use rustc_middle::mir::BorrowKind;
 use rustc_middle::thir::ExprKind;
 use rustc_span::def_id::DefId;
 use rydshift_ir::coercion::CoercionKind;
@@ -29,7 +30,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // raw borrow of it does.
         let within = match &operands {
             CallOperands::Thir([argument]) => match &self.thir[self.strip_scopes(*argument)].kind {
-                ExprKind::Borrow { arg, .. } => self.within(*arg),
+                ExprKind::Borrow { arg, borrow_kind } => {
+                    self.note_sliced(*arg, matches!(borrow_kind, BorrowKind::Mut { .. }));
+                    self.within(*arg)
+                }
                 _ => None,
             },
             CallOperands::Thir(_) | CallOperands::Resolved(_) => None,

@@ -3,6 +3,7 @@ export {
 	firstKeyValuePlaced,
 	getKeyValuePlaced,
 	getPlaced,
+	indexPlaced,
 	iterPlaced,
 	keysPlaced,
 	laidOutEntry,

@@ -7,7 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::TargetId;
+use rydshift_ir::symbol::{SpanId, TargetId};
 use rydshift_ir::types::{Type, Tys};
 
 use super::TsCodegen;
@@ -24,11 +24,11 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         id: TargetId,
         item: &Param,
-        iterable: &Expression,
+        (iterable, looped): (&Expression, SpanId),
         body: &Expression,
         iterator: Option<&Proof>,
     ) {
-        if self.try_fast_for_loop(id, item, iterable, body) {
+        if self.try_fast_for_loop(id, item, (iterable, looped), body) {
             return;
         }
         let js = &self.js;
@@ -60,10 +60,15 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             None => compiled,
         };
-        // A loop over a `&mut` of a collection lends each item it holds as a value through a
-        // reference to its place.
+        // A loop over a borrowed collection lends each item where it lies, where the crate reads
+        // that, and one over a `&mut` of one lends each it holds as a value through a reference to
+        // its place.
+        let (compiled, placed) = match self.placed_items(compiled, iterable, looped) {
+            Ok(placed) => (placed, true),
+            Err(compiled) => (compiled, false),
+        };
         let compiled = match lent_items(&iterable.ty)
-            .filter(|(_, held)| boxed_mutable_reference(held, self.index))
+            .filter(|(_, held)| !placed && boxed_mutable_reference(held, self.index))
         {
             Some((namespace, _)) => js.call(
                 self.runtime_member(namespace, collection_member(CollectionOperation::IterMut)),

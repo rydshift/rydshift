@@ -1,6 +1,8 @@
 // A map's keys and values where the program reads the addresses of references to them: each lies
 // in its entry, the entries in the buckets of Rust's table, the last bucket first, as hashbrown
 // keeps them below its control bytes.
+import type { Location } from "../../lang/location.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import { layElements, elementPlace } from "../../lang/address.ts";
 import { fieldRef, type Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
@@ -85,6 +87,16 @@ export function getPlaced<K, V, S, Q>(
 ): Option<Ref<V>> {
   const located = entryBorrowed(self, key, borrowing, hashing, comparing, building);
   return located === null ? null : some(entryPart(self, located, "value"));
+}
+
+/** `Index`, giving the place of the value, which there must be. */
+export function indexPlaced<K, V, S, Q>(
+  self: HashMap<K, V, S>, key: Q, borrowing: Borrow<K, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>, at?: Location,
+): Ref<V> {
+  const located = entryBorrowed(self, key, borrowing, hashing, comparing, building);
+  if (located === null) return panic("no entry found for key", LITERAL, "report", at);
+  return entryPart(self, located, "value");
 }
 
 /** `get_key_value`, its key and value each given as `keyPart` and `valuePart` give its place. */

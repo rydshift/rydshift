@@ -8,28 +8,42 @@ use crate::pattern::{BindingRead, Pattern};
 use crate::symbol::LocalId;
 use crate::types::Type;
 
-/// The locals `pattern` binds by reference.
-fn reference_bindings(pattern: &Pattern, found: &mut Vec<LocalId>) {
+/// Which of what a pattern binds is asked for.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Reaching {
+    /// All of it.
+    All,
+    /// What no further reference is gone through to.
+    Beside,
+}
+
+/// The locals `pattern` binds by reference, of those `reaching` says.
+fn reference_bindings(pattern: &Pattern, reaching: Reaching, found: &mut Vec<LocalId>) {
+    if reaching == Reaching::Beside
+        && matches!(pattern, Pattern::Deref { .. } | Pattern::DerefCall { .. })
+    {
+        return;
+    }
     match pattern {
         Pattern::Binding { local, read } | Pattern::BindingAt { local, read, .. } => {
             if matches!(read, BindingRead::Shared | BindingRead::Mutable) {
                 found.push(*local);
             }
             if let Pattern::BindingAt { pattern, .. } = pattern {
-                reference_bindings(pattern, found);
+                reference_bindings(pattern, reaching, found);
             }
         }
         Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
-            reference_bindings(pattern, found);
+            reference_bindings(pattern, reaching, found);
         }
         Pattern::Or { alternatives, .. } => {
             for alternative in alternatives {
-                reference_bindings(alternative, found);
+                reference_bindings(alternative, reaching, found);
             }
         }
         Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
             for (_, field) in fields {
-                reference_bindings(field, found);
+                reference_bindings(field, reaching, found);
             }
         }
         Pattern::Slice {
@@ -39,10 +53,10 @@ fn reference_bindings(pattern: &Pattern, found: &mut Vec<LocalId>) {
             ..
         } => {
             for part in prefix.iter().chain(suffix) {
-                reference_bindings(part, found);
+                reference_bindings(part, reaching, found);
             }
             if let Some(rest) = rest {
-                reference_bindings(&rest.pattern, found);
+                reference_bindings(&rest.pattern, reaching, found);
             }
         }
         Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {}
@@ -55,8 +69,29 @@ pub fn bound_parts<'pattern>(
     body: &Body,
     patterns: impl Iterator<Item = &'pattern Pattern>,
 ) -> Vec<(BoundPart, &Type, bool)> {
+    parts_of(body, patterns, Reaching::All)
+        .into_iter()
+        .filter(|(part, _, _)| !part.nested)
+        .collect()
+}
+
+/// The parts `pattern` binds by reference of what a reference refers to that it is matched
+/// against behind, with the type of each: those no further reference is gone through to.
+pub fn parts_behind<'body>(body: &'body Body, pattern: &Pattern) -> Vec<(BoundPart, &'body Type)> {
+    parts_of(body, std::iter::once(pattern), Reaching::Beside)
+        .into_iter()
+        .filter(|(part, _, _)| part.nested)
+        .map(|(part, pointee, _)| (part, pointee))
+        .collect()
+}
+
+fn parts_of<'body, 'pattern>(
+    body: &'body Body,
+    patterns: impl Iterator<Item = &'pattern Pattern>,
+    reaching: Reaching,
+) -> Vec<(BoundPart, &'body Type, bool)> {
     let mut locals = Vec::new();
-    patterns.for_each(|pattern| reference_bindings(pattern, &mut locals));
+    patterns.for_each(|pattern| reference_bindings(pattern, reaching, &mut locals));
     locals.sort_unstable();
     locals.dedup();
     locals
@@ -84,6 +119,7 @@ pub fn names_reference(matched: &Expression) -> bool {
         return place_root(place).is_some_and(|(root, _)| match root {
             PlaceRoot::Variable(_) => true,
             PlaceRoot::Referred(inner) => referring_local(inner).is_some(),
+            PlaceRoot::Element(_) => false,
         });
     }
     false
@@ -135,6 +171,7 @@ pub(super) fn bound_root(matched: &Expression, part: &BoundPart) -> Option<Bound
     match place_root(place)?.0 {
         PlaceRoot::Variable(local) => Some(BoundRoot::Variable(local)),
         PlaceRoot::Referred(inner) => referring_local(inner).map(BoundRoot::Referring),
+        PlaceRoot::Element(_) => None,
     }
 }
 

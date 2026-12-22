@@ -2,6 +2,7 @@
 //! through the impl of the reference, and Swift's own copy of a shared one.
 
 use rydshift_ir::call::Proof;
+use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -13,6 +14,40 @@ use crate::swift::Type as SwiftType;
 use crate::types;
 
 impl SwiftCodegen<'_> {
+    /// Whether Swift holds the reference `ty` as where what it refers to lies.
+    fn held_as_place(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => !types::mutable_reference_is_object(pointee),
+            _ => self.held_reference(ty),
+        }
+    }
+
+    /// How the reference `ty` is held where it is compared.
+    fn referring(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let Type::Reference { pointee, .. } = ty else {
+            return self
+                .swift_type(ty, Some(span))
+                .map(|whole| runtime_type(Runtime::HeldWhole, vec![whole]));
+        };
+        Some(match &**pointee {
+            Type::Slice(element) if self.held_as_place(ty) => runtime_type(
+                Runtime::HeldSlice,
+                vec![self.swift_type(element, Some(span))?],
+            ),
+            _ if self.held_as_place(ty) => runtime_type(
+                Runtime::HeldPlace,
+                vec![self.swift_type(pointee, Some(span))?],
+            ),
+            _ => runtime_type(
+                Runtime::HeldWhole,
+                vec![self.swift_type(pointee, Some(span))?],
+            ),
+        })
+    }
+
     /// The witness of `witnessed` of the reference `ty`.
     pub(super) fn reference_witness(
         &self,
@@ -57,6 +92,46 @@ impl SwiftCodegen<'_> {
                 // of a value that is not changed in place, and a shared reference that keeps
                 // where its place lies, is a `MutRef` of it.
                 let held = !*mutable && self.held_reference(ty);
+                if matches!(
+                    witnessed,
+                    Witnessed::PartialEq | Witnessed::PartialOrd | Witnessed::Ord
+                ) {
+                    let other = match proof.trait_ref.arguments.first() {
+                        Some(GenericArgument::Type(other)) => other,
+                        Some(GenericArgument::Const(_)) | None => ty,
+                    };
+                    if self.held_as_place(ty) || self.held_as_place(other) {
+                        let sites = if *mutable {
+                            Runtime::MutableReference
+                        } else {
+                            Runtime::SharedReference
+                        };
+                        return Some(
+                            runtime_type(
+                                Runtime::Compared,
+                                vec![
+                                    self.referring(ty, span)?,
+                                    self.referring(other, span)?,
+                                    runtime_type(sites, Vec::new()),
+                                ],
+                            )
+                            .member(name, vec![inner]),
+                        );
+                    }
+                }
+                // A slice held as where its elements lie is hashed as those.
+                if let Type::Slice(element) = &**pointee
+                    && witnessed == Witnessed::Hash
+                    && self.held_as_place(ty)
+                {
+                    return Some(
+                        runtime_type(
+                            Runtime::HeldSlice,
+                            vec![self.swift_type(element, Some(span))?],
+                        )
+                        .member(name, vec![inner]),
+                    );
+                }
                 if (!*mutable && !held) || types::mutable_reference_is_object(pointee) {
                     let sites = if *mutable {
                         Runtime::MutableReference
@@ -109,15 +184,17 @@ impl SwiftCodegen<'_> {
                             ],
                         )
                     }
-                    Witnessed::Format(_)
-                    | Witnessed::PartialEq
-                    | Witnessed::PartialOrd
-                    | Witnessed::Ord
-                    | Witnessed::Hash => {
+                    Witnessed::Format(_) | Witnessed::Hash => {
                         runtime_type(Runtime::MutRef, vec![self.swift_type(pointee, Some(span))?])
                             .member(name, vec![inner])
                     }
-                    Witnessed::Clone | Witnessed::Copy | Witnessed::Hasher => return absent(),
+                    // Compared above, each held as the place it is.
+                    Witnessed::PartialEq
+                    | Witnessed::PartialOrd
+                    | Witnessed::Ord
+                    | Witnessed::Clone
+                    | Witnessed::Copy
+                    | Witnessed::Hasher => return absent(),
                 }
             }
             // A shared reference is copied by Swift's copy of it.

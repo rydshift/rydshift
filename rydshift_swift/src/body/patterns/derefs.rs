@@ -86,6 +86,7 @@ impl<'ir> Lowering<'ir, '_> {
         matched.stages.extend(inner.stages);
         matched.conditions.extend(inner.conditions);
         matched.bindings.extend(inner.bindings);
+        matched.places.extend(inner.places);
         Some(())
     }
 }

@@ -382,6 +382,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     ],
                 )),
             },
+            // An element of a slice is placed as its index is.
+            PlaceRoot::Element(_) => None,
             PlaceRoot::Referred(inner) => match pointer_local(inner) {
                 Some(local) => self.pointer_place(local),
                 // One of a value not addressed yet was borrowed with no place.

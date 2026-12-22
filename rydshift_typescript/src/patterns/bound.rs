@@ -7,16 +7,18 @@ use rydshift_ir::body::{BoundElement, BoundPart};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::places::{
-    Keeping, PlaceRoot, bound_parts, names_reference, place_root, scoped_value, temporary,
+    Keeping, PlaceRoot, bound_parts, names_reference, parts_behind, place_root, scoped_value,
+    temporary,
 };
 use rydshift_ir::symbol::LocalId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::calls::placed_lends::Held;
 use super::super::names::value_case;
 use super::super::place::PatternPlace;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What `patterns` are matched against, where `scrutinee` is, once where each part they bind by
@@ -106,6 +108,90 @@ impl<'a> TsCodegen<'_, 'a> {
         given.map(PatternPlace::Local)
     }
 
+    /// What says, as `pattern` goes through the reference at `reference` to a `pointee`, where each
+    /// part it binds there lies, where the crate reads that: each a condition that holds.
+    pub(super) fn place_behind(
+        &self,
+        pattern: &Pattern,
+        pointee: &Type,
+        reference: &PatternPlace,
+    ) -> Vec<JsExpression<'a>> {
+        let Some(body) = self.body.get() else {
+            return Vec::new();
+        };
+        let mut placed = Vec::new();
+        for (part, bound) in parts_behind(body, pattern) {
+            let Some(declared) = body.local(part.local) else {
+                continue;
+            };
+            if self.lent_part(bound, declared.span).is_none() {
+                continue;
+            }
+            let reference_type = Type::Reference {
+                mutable: false,
+                pointee: Ty::new(pointee.clone()),
+            };
+            // A reference held as the value it refers to keeps no place of it.
+            let valued = matches!(reference, PatternPlace::Valued(_))
+                || self.held_by_value(pointee)
+                    && !matches!(pointee, Type::Slice(_))
+                    && !self.addressed_pointee(pointee);
+            let lying = if valued {
+                None
+            } else if let Some(element) = &part.element {
+                self.views_slice(&reference_type, bound);
+                self.element_address_in(reference.read(self), None, &part, element)
+            } else {
+                self.referred_address(reference.read(self), pointee, &part)
+            };
+            let lying = lying.zip(self.within_offset(part.within.into()));
+            let Some((lying, offset)) = lying else {
+                self.addresses
+                    .borrow_mut()
+                    .through(pointee.clone(), bound.clone());
+                if !self.held_by_value(bound) {
+                    self.unplaced(bound, declared.span);
+                }
+                continue;
+            };
+            let name = self.behind_name(part.local, &value_case(&declared.name));
+            let lying = self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "at"),
+                [lying, offset],
+            );
+            placed.push(self.js.sequence([
+                self.js.assign(self.js.target_ident(&name), lying),
+                self.js.bool(true),
+            ]));
+            self.know_place(part.local, name);
+        }
+        placed
+    }
+
+    /// The name of the variable that says where what `local`, called `wanted`, refers to lies, which
+    /// the alternatives of an or-pattern share: the one that matches sets it.
+    fn behind_name(&self, local: LocalId, wanted: &str) -> String {
+        let shared = self
+            .shared_places
+            .borrow()
+            .as_ref()
+            .and_then(|shared| shared.get(&local).cloned());
+        if let Some(shared) = shared {
+            return shared;
+        }
+        let name = self.temp(&format!("{wanted}Address"));
+        self.push(self.js.let_decl(
+            &name,
+            Some(self.runtime_type(RuntimeType::PlaceAddress)),
+            None,
+            false,
+        ));
+        if let Some(shared) = self.shared_places.borrow_mut().as_mut() {
+            shared.insert(local, name.clone());
+        }
+        name
+    }
+
     /// The name of what `scrutinee`, a reference naming which again would run what gives it, gives,
     /// held as a reference of its type is. `None` where it keeps no place of what it refers to.
     fn given_reference(&self, scrutinee: &Expression) -> Option<String> {
@@ -137,14 +223,26 @@ impl<'a> TsCodegen<'_, 'a> {
         let Type::Reference { pointee, .. } = reference else {
             return None;
         };
-        let given = self.js.ident(given);
+        self.referred_address(self.js.ident(given), pointee, part)
+    }
+
+    /// Where the `pointee` that `reference`, the `Ref` of a value held by value or an object, refers
+    /// to lies, which `part` is measured from.
+    fn referred_address(
+        &self,
+        reference: JsExpression<'a>,
+        pointee: &Type,
+        part: &BoundPart,
+    ) -> Option<JsExpression<'a>> {
         Some(if self.held_by_value(pointee) {
-            self.js
-                .call(self.runtime_member(RuntimeValue::Ptr, "placeOf"), [given])
+            self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "placeOf"),
+                [reference],
+            )
         } else {
             self.js.call(
                 self.runtime_member(RuntimeValue::Ptr, "objectPlace"),
-                [given, self.within_size(part.within.into())?],
+                [reference, self.within_size(part.within.into())?],
             )
         })
     }
@@ -157,14 +255,25 @@ impl<'a> TsCodegen<'_, 'a> {
         part: &BoundPart,
         element: &BoundElement,
     ) -> Option<JsExpression<'a>> {
-        let [size, align] = self.element_layout(part.within.into(), element.align)?;
-        let index = self
-            .js
-            .number(crate::index_number(usize::try_from(element.index).ok()?));
         let (row, lying) = match given {
             Some(given) => (self.js.ident(given), None),
             None => (self.compile_expr(matched), self.array_lying(matched)),
         };
+        self.element_address_in(row, lying, part, element)
+    }
+
+    /// Where `element` of `row`, which lies at `lying` where a variable holds it, lies.
+    fn element_address_in(
+        &self,
+        row: JsExpression<'a>,
+        lying: Option<JsExpression<'a>>,
+        part: &BoundPart,
+        element: &BoundElement,
+    ) -> Option<JsExpression<'a>> {
+        let [size, align] = self.element_layout(part.within.into(), element.align)?;
+        let index = self
+            .js
+            .number(crate::index_number(usize::try_from(element.index).ok()?));
         Some(
             self.js.call(
                 self.runtime_member(RuntimeValue::Ptr, "elementAddress"),

@@ -127,6 +127,11 @@ impl<'ir> Lowering<'ir, '_> {
                         SwiftExpression::index(suffix),
                     ])
                 }
+                // One held where it lies is rested as a mutable one is.
+                (Held::Elements, SliceRestView::Shared(_)) if self.held_part(ty) => place
+                    .clone()
+                    .member("rest")
+                    .call(vec![start, SwiftExpression::index(suffix)]),
                 (Held::Elements, SliceRestView::Shared(_)) => {
                     SwiftExpression::TypeName(Runtime::Slices.ty(vec![self.ty(element, span)?]))
                         .member("rest")

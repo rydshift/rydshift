@@ -214,6 +214,9 @@ pub struct PlacedBorrow {
 pub struct BoundPart {
     pub local: LocalId,
     pub referred: bool,
+    /// Whether the reference is one the pattern goes through inside what is matched, or the item
+    /// or parameter the pattern takes apart: the innermost it goes through to the part.
+    pub nested: bool,
     pub element: Option<BoundElement>,
     pub within: BoundWithin,
 }

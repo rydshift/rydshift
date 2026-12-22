@@ -125,9 +125,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     current = *lhs;
                 }
                 ExprKind::Index { lhs, index } => {
+                    // A part of an element of a slice is measured from the element.
                     let TyKind::Array(element, _) = thir[*lhs].ty.kind() else {
-                        return None;
+                        if steps.is_empty() {
+                            return None;
+                        }
+                        break current;
                     };
+                    if self.sliced_indexes.contains_key(&current) {
+                        if steps.is_empty() {
+                            return None;
+                        }
+                        break current;
+                    }
                     steps.push(Step::Element(*element, self.constant_index(*index)?));
                     current = *lhs;
                 }
@@ -196,6 +206,36 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .reborrowed(*arg)
                 .is_some_and(|place| self.is_part(place)),
             _ => false,
+        }
+    }
+
+    /// Notes each array that `place`, which a borrow is made of, `mutable` or shared, indexes by
+    /// what only running computes: it is indexed as the slice of its elements, `(&array)[..][i]`,
+    /// whose elements lie where a back end places a slice's.
+    pub(in crate::resolve) fn note_sliced(&mut self, place: ExprId, mutable: bool) {
+        if !self.resolver.makes_addresses() {
+            return;
+        }
+        let thir = self.thir;
+        let mut current = place;
+        loop {
+            match &thir[current].kind {
+                ExprKind::Scope { value, .. } => current = *value,
+                ExprKind::PlaceTypeAscription { source, .. }
+                | ExprKind::PlaceUnwrapUnsafeBinder { source } => current = *source,
+                ExprKind::Field { lhs, .. } => current = *lhs,
+                ExprKind::Index { lhs, index } => {
+                    let array = thir[*lhs].ty;
+                    if matches!(array.kind(), TyKind::Array(..))
+                        && !array.has_param()
+                        && self.constant_index(*index).is_none()
+                    {
+                        self.sliced_indexes.insert(current, mutable);
+                    }
+                    current = *lhs;
+                }
+                _ => return,
+            }
         }
     }
 

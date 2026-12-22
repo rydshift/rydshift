@@ -7,14 +7,16 @@ use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::range::RangeFunction;
-use rydshift_ir::symbol::TargetId;
+use rydshift_ir::symbol::{SpanId, TargetId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::TsCodegen;
 use crate::body::Dest;
 use crate::decisions::IntegerHolding;
 use crate::expressions::properties::is_constant;
+use crate::runtime::RuntimeValue;
 use crate::runtime::javascript::ArrayMember;
+use crate::runtime::vec::VecMethod;
 
 /// How an integer range cursor steps in a direct `for` loop.
 #[derive(Clone, Copy)]
@@ -86,13 +88,13 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         id: TargetId,
         item: &Param,
-        iterable: &Expression,
+        (iterable, looped): (&Expression, SpanId),
         body: &Expression,
     ) -> bool {
         if self.try_fast_range_loop(id, item, iterable, body) {
             return true;
         }
-        self.try_fast_array_loop(id, item, iterable, body)
+        self.try_fast_array_loop(id, item, (iterable, looped), body)
     }
 
     fn try_fast_range_loop(
@@ -159,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         id: TargetId,
         item: &Param,
-        iterable: &Expression,
+        (iterable, looped): (&Expression, SpanId),
         body: &Expression,
     ) -> bool {
         let Some(element_ty) = direct_array_element(&iterable.ty) else {
@@ -172,6 +174,15 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let js = &self.js;
         let compiled = self.compile_expr(iterable);
+        // Each element of a borrowed array is lent where it lies, where the crate reads that.
+        let (compiled, placed) = if owned {
+            (compiled, false)
+        } else {
+            match self.laid_out_row(compiled, iterable, element_ty, looped) {
+                Ok(laid_out) => (laid_out, true),
+                Err(compiled) => (compiled, false),
+            }
+        };
         let array_name = match &compiled {
             JsExpression::Identifier(identifier) => identifier.name.to_string(),
             _ => self.spill("items", compiled, &iterable.ty),
@@ -188,10 +199,17 @@ impl<'a> TsCodegen<'_, 'a> {
         self.break_targets
             .borrow_mut()
             .insert(id, (label.clone(), Dest::Discard));
-        let element = js.as_type(
-            js.index(js.ident(&array_name), js.ident(&index)),
-            self.compile_type(element_ty),
-        );
+        let element = if placed {
+            js.call(
+                self.runtime_member(RuntimeValue::Vec, VecMethod::IndexMutUnchecked.as_str()),
+                [js.ident(&array_name), js.ident(&index)],
+            )
+        } else {
+            js.as_type(
+                js.index(js.ident(&array_name), js.ident(&index)),
+                self.compile_type(element_ty),
+            )
+        };
         let statements = self.bind_item(item, element, || {
             self.expression_into(body, &Dest::Discard);
         });

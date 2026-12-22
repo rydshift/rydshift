@@ -314,7 +314,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The type the generics of the item being lowered fix `projected` to, where they fix it.
-    fn fixed_projection(&self, projected: &Type) -> Option<Type> {
+    pub(crate) fn fixed_projection(&self, projected: &Type) -> Option<Type> {
         let (owner, function) = self.module.context.index.function(self.item)?;
         let parent = match owner {
             Owner::Module => None,

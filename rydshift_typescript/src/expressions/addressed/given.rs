@@ -6,8 +6,9 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::places::carried_back;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
@@ -16,7 +17,6 @@ use super::super::super::TsCodegen;
 use super::super::super::calls::string::placed_text::holds_text_pieces;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::iterator::IterMethod;
-use super::super::access::without_copy;
 use super::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -82,6 +82,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             let mut held = Vec::new();
             argument.ty.shared_pointees(&mut held);
+            // An iterator of a type parameter holds the items the parameter's bounds name.
+            if matches!(
+                argument.ty.peel_references(),
+                Type::Parameter(_) | Type::Projection { .. }
+            ) && let Some(item) = self.yielded_item(&argument.ty)
+            {
+                item.shared_pointees(&mut held);
+            }
             held.contains(pointee)
         })
     }
@@ -152,10 +160,18 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Refuses, at `span`, a call of generic code handed addressed references nested in what it
-    /// takes, which it holds as the values they refer to, or a callable that takes or gives one,
-    /// which it calls with and takes the values.
-    pub(crate) fn unplaced_handed(&self, call: &Call, arguments: &[Expression], span: SpanId) {
+    /// Refuses, at `span`, a call of generic code that gives `output` handed addressed references
+    /// nested in what it takes, which it may hold as the values they refer to and give back so, or
+    /// a callable that gives one, which it takes the value of. One that takes one is called with the value, which has no place: a
+    /// closure is refused where it reads that, and a function where it is made a value
+    /// (`function_as_value`).
+    pub(crate) fn unplaced_handed(
+        &self,
+        call: &Call,
+        arguments: &[Expression],
+        output: &Type,
+        span: SpanId,
+    ) {
         let CallItem::Function(symbol) = &call.item else {
             return;
         };
@@ -169,18 +185,21 @@ impl<'a> TsCodegen<'_, 'a> {
             let mut nested = Vec::new();
             match &argument.ty {
                 Type::Reference { pointee, .. } => pointee.shared_pointees(&mut nested),
-                Type::Function { params, output, .. } => {
-                    for ty in params.iter().chain(std::iter::once(output.as_ref())) {
-                        if let Type::Reference {
-                            mutable: false,
-                            pointee,
-                        } = ty
-                        {
-                            nested.push(pointee.as_ref().clone());
-                        }
+                Type::Function { output: given, .. } => {
+                    if let Type::Reference {
+                        mutable: false,
+                        pointee,
+                    } = given.as_ref()
+                        && self.addressed_pointee(pointee)
+                    {
+                        self.unplaced(pointee, span);
                     }
                 }
-                other => other.shared_pointees(&mut nested),
+                // What an iterator goes over is its own: generic code takes what it yields.
+                other => other
+                    .iterator_item()
+                    .unwrap_or(other)
+                    .shared_pointees(&mut nested),
             }
             for pointee in nested {
                 // Text is the `Ref` of where it lies in whatever holds it, in a crate that places
@@ -188,7 +207,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if pointee == Type::Str && self.places_pieces() {
                     continue;
                 }
-                if self.addressed_pointee(&pointee) {
+                if self.addressed_pointee(&pointee) && carried_back(&pointee, output, arguments) {
                     self.unplaced(&pointee, span);
                 }
             }
@@ -225,31 +244,6 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Iter, IterMethod::Map.as_str()),
             [iterator, self.runtime(RuntimeValue::Deref)],
         )
-    }
-
-    /// The `Ref` of `place`, an element of a vector or a slice read by its position, which a borrow
-    /// at `span` makes, placed in the row of elements the driver lays out. None for any other.
-    pub(super) fn placed_element(
-        &self,
-        place: &Expression,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        let [size, align] = self.element_row(place)?;
-        let made = self.mutable_borrow(place, span);
-        Some(self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "laidOutElement"),
-            [made, size, align],
-        ))
-    }
-
-    /// The size and alignment of the elements of the vector or the slice `place` is an element
-    /// of, read by its position, as the driver lays them out.
-    pub(crate) fn element_row(&self, place: &Expression) -> Option<[JsExpression<'a>; 2]> {
-        let place = without_copy(place);
-        if !matches!(place.kind, ExpressionKind::Index { .. }) {
-            return None;
-        }
-        self.row_layout(place.span)
     }
 
     /// The size and alignment of the elements of the row the driver lays out at `span`.

@@ -172,7 +172,9 @@ impl<'ir> Lowering<'ir, '_> {
                 place,
             } => {
                 if self.module.addressed_pointee(&place.ty)
-                    && let Some(placed) = self.placed_guarded_part(expression, place, out)
+                    && let Some(placed) = self
+                        .placed_guarded_part(expression, place, out)
+                        .or_else(|| self.placed_place(place, out))
                 {
                     return placed;
                 }

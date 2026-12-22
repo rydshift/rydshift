@@ -4,6 +4,7 @@
 //! is a fixture module, as in `fixtures`. Its `rydshift.toml` opts in to islands, whose functions
 //! are lent text where it lies.
 
+pub mod byte_closures;
 pub mod lent_text;
 pub mod text_addresses;
 pub mod text_pieces;

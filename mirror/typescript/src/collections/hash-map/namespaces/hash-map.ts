@@ -1,6 +1,6 @@
 // The `HashMap` namespace: exactly the functions and records generated code reaches through it.
 export { indexBorrowed } from "../borrowed-index.ts";
-export { getKeyValuePlaced, getPlaced, iterPlaced, keysPlaced, laidOutEntries, laidOutEntry, valuesPlaced } from "../placed.ts";
+export { getKeyValuePlaced, getPlaced, indexPlaced, iterPlaced, keysPlaced, laidOutEntries, laidOutEntry, valuesPlaced } from "../placed.ts";
 export {
 	get,
 	getMut,

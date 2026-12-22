@@ -21,6 +21,7 @@ mod payloads;
 use super::super::selection::revealed;
 use super::site::CallSite;
 use crate::resolve::body::BodyResolver;
+use crate::resolve::classify::crossing::std_type_of;
 
 /// What calls and indexes record before their expressions have span ids: a back end finds each
 /// by the span id of the expression it writes, which is made once the expression is.
@@ -86,17 +87,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
         // The getters of slices and vectors give elements of a row.
         let layout = if let StdItem::CollectionMethod(call) = item {
-            match call.kind {
-                CollectionKind::VecDeque | CollectionKind::BinaryHeap => self.row_layout(receiver),
-                CollectionKind::LinkedList => self.link_layout(receiver),
-                CollectionKind::HashMap | CollectionKind::HashSet => {
-                    self.entry_layout(receiver, call.kind)
-                }
-                CollectionKind::BTreeMap => self.node_layout(receiver),
-                CollectionKind::BTreeSet => self
-                    .field_named(receiver, "map")
-                    .and_then(|map| self.node_layout(map)),
-            }
+            self.collection_layout(call.kind, receiver)
         } else {
             self.row_layout(receiver)
         };
@@ -105,13 +96,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Records how the elements of a vector or a slice lie that `lhs[index]` reads one
-    /// of by its position, which a borrow of it is placed by.
+    /// Records how the elements of a vector, a slice or an array indexed as one lie that
+    /// `lhs[index]` reads one of by its position, which a borrow of it is placed by.
     pub(in crate::resolve) fn record_indexed_layout(&mut self, lhs: ExprId, index: ExprId) {
         let tcx = self.resolver.tcx;
         let indexed = self.thir[lhs].ty.peel_refs();
         let row = match indexed.kind() {
-            TyKind::Slice(_) => true,
+            TyKind::Slice(_) | TyKind::Array(..) => true,
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };
@@ -123,8 +114,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Records how the elements lie of a vector or a slice whose `Index` or `IndexMut` the call
-    /// of `method` at `generic_args` reads one of by its position, which a borrow of what it
+    /// Records how the elements lie of a vector, a slice or another collection whose `Index` or
+    /// `IndexMut` the call of `method` at `generic_args` reads one of, which a borrow of what it
     /// gives is placed by.
     pub(super) fn record_overloaded_index_layout(
         &mut self,
@@ -142,21 +133,46 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let (Some(indexed), Some(index)) = (types.next(), types.next()) else {
             return;
         };
+        if indexed.has_param() {
+            return;
+        }
         let row = match indexed.kind() {
             TyKind::Slice(_) => true,
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };
-        if !row || !index.is_usize() || indexed.has_param() {
-            return;
-        }
-        if let Some(layout) = self.row_layout(indexed) {
+        let layout = if row {
+            index.is_usize().then(|| self.row_layout(indexed)).flatten()
+        } else {
+            self.held_layout(indexed)
+        };
+        if let Some(layout) = layout {
             self.pending.layouts.push(layout);
         }
     }
 
-    /// Records how the elements lie of `collection`, a borrowed vector, slice or array a `for`
-    /// loop goes over, which each item it lends is placed by.
+    /// How what `receiver`, a collection of `kind`, holds lies.
+    fn collection_layout(&self, kind: CollectionKind, receiver: Ty<'tcx>) -> Option<ElementLayout> {
+        match kind {
+            CollectionKind::VecDeque | CollectionKind::BinaryHeap => self.row_layout(receiver),
+            CollectionKind::LinkedList => self.link_layout(receiver),
+            CollectionKind::HashMap | CollectionKind::HashSet => self.entry_layout(receiver, kind),
+            CollectionKind::BTreeMap => self.node_layout(receiver),
+            CollectionKind::BTreeSet => self
+                .field_named(receiver, "map")
+                .and_then(|map| self.node_layout(map)),
+        }
+    }
+
+    /// How what `holder` holds lies, where it is a collection of the standard library's.
+    fn held_layout(&self, holder: Ty<'tcx>) -> Option<ElementLayout> {
+        std_type_of(self.resolver.tcx, holder)
+            .and_then(CollectionKind::of_std)
+            .and_then(|kind| self.collection_layout(kind, holder))
+    }
+
+    /// Records how the elements lie of `collection`, a borrowed vector, slice, array or other
+    /// collection a `for` loop goes over, which each item it lends is placed by.
     pub(in crate::resolve) fn record_looped_layout(&mut self, collection: Ty<'tcx>) {
         let tcx = self.resolver.tcx;
         let TyKind::Ref(_, borrowed, _) = collection.kind() else {
@@ -167,10 +183,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(adt, _) => tcx.is_diagnostic_item(sym::Vec, adt.did()),
             _ => false,
         };
-        if !row || borrowed.has_param() {
+        if borrowed.has_param() {
             return;
         }
-        if let Some(layout) = self.row_layout(*borrowed) {
+        let layout = if row {
+            self.row_layout(*borrowed)
+        } else {
+            self.held_layout(*borrowed)
+        };
+        if let Some(layout) = layout {
             self.pending.layouts.push(layout);
         }
     }
@@ -287,7 +308,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         })
     }
 
-    /// The type of the field `name` of the struct `ty`.
     /// Where an element of the linked list `list` lies in its node, reached through its head's
     /// `Option<NonNull<Node<T>>>`.
     fn link_layout(&self, list: Ty<'tcx>) -> Option<ElementLayout> {
@@ -295,6 +315,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.cell_layout(node, "element")
     }
 
+    /// The type of the field `name` of the struct `ty`.
     fn field_named(&self, ty: Ty<'tcx>, name: &str) -> Option<Ty<'tcx>> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(adt, arguments) = ty.kind() else {

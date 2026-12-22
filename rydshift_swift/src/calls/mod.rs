@@ -149,7 +149,7 @@ impl<'ir> Lowering<'ir, '_> {
             } => {
                 self.unplaced_shared_given(&expression.ty, arguments, span);
             }
-            CallItem::Function(_) => self.unplaced_handed(call, arguments, span),
+            CallItem::Function(_) => self.unplaced_handed(call, arguments, &expression.ty, span),
             CallItem::TraitMethod {
                 method: TraitMethodId::User(_),
                 ..

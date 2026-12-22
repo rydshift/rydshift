@@ -17,6 +17,8 @@ use crate::resolve::expr::within::Step;
 #[derive(Clone)]
 struct Measured<'tcx> {
     root: MeasuredFrom<'tcx>,
+    /// Whether the reference the root is reached through is one inside what is matched.
+    nested: bool,
     steps: Vec<Step<'tcx>>,
 }
 
@@ -37,9 +39,10 @@ enum MeasuredFrom<'tcx> {
 }
 
 impl<'tcx> Measured<'tcx> {
-    fn from(root: MeasuredFrom<'tcx>) -> Self {
+    fn from(root: MeasuredFrom<'tcx>, nested: bool) -> Self {
         Self {
             root,
+            nested,
             steps: Vec::new(),
         }
     }
@@ -50,6 +53,7 @@ impl<'tcx> Measured<'tcx> {
         steps.push(step);
         Self {
             root: self.root,
+            nested: self.nested,
             steps,
         }
     }
@@ -62,9 +66,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn record_bound_parts(&mut self, pattern: &Pat<'tcx>, matched: ExprId) {
         let root = self.steps(matched).map(|(root, steps)| Measured {
             root: MeasuredFrom::Matched(root),
+            nested: false,
             steps,
         });
         self.bound_parts_of(pattern, root.as_ref(), true);
+    }
+
+    /// The same of `pattern`, which takes a parameter or a loop's item apart: only what it binds
+    /// behind a reference lies where that is said.
+    pub(super) fn record_taken_parts(&mut self, pattern: &Pat<'tcx>) {
+        self.bound_parts_of(pattern, None, false);
     }
 
     /// The parts `pattern` binds, which matches what lies at `at`, or nowhere that can be said.
@@ -87,20 +98,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
             PatKind::Deref { subpattern, .. }
-                if whole
-                    && let PatKind::Slice {
-                        prefix,
-                        slice,
-                        suffix,
-                    } = &subpattern.kind
+                if let PatKind::Slice {
+                    prefix,
+                    slice,
+                    suffix,
+                } = &subpattern.kind
                     && let TyKind::Slice(element) = subpattern.ty.kind() =>
             {
                 let element = |index: usize, from_end: bool| {
-                    Some(Measured::from(MeasuredFrom::Element {
+                    let root = MeasuredFrom::Element {
                         element: *element,
                         index: u64::try_from(index).ok()?,
                         from_end,
-                    }))
+                    };
+                    Some(Measured::from(root, !whole))
                 };
                 for (index, part) in prefix.iter().enumerate() {
                     self.bound_parts_of(part, element(index, false).as_ref(), false);
@@ -114,9 +125,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
             PatKind::Deref { subpattern, .. } => {
-                // The value matched is a reference the back end names; one within it is not.
-                let referred = whole.then(|| Measured::from(MeasuredFrom::Referred(subpattern.ty)));
-                self.bound_parts_of(subpattern, referred.as_ref(), false);
+                // The value matched is a reference the back end names before it is matched; one
+                // within it, where the pattern reads it.
+                let referred = Measured::from(MeasuredFrom::Referred(subpattern.ty), !whole);
+                self.bound_parts_of(subpattern, Some(&referred), false);
             }
             PatKind::Leaf { subpatterns } => {
                 self.bound_fields(subpatterns, pattern.ty, FIRST_VARIANT, at);
@@ -152,8 +164,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     self.bound_parts_of(part, element(from_start).as_ref(), false);
                 }
             }
-            // A slice reached through more than the reference matched is one the back end does not
-            // name.
+            // A slice no reference is gone through to is a box's, which lies in what the box holds.
             PatKind::Slice {
                 prefix,
                 slice,
@@ -222,6 +233,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             let same = self.bound_parts.iter().any(|part| {
                 part.local == local
                     && part.referred == referred
+                    && part.nested == measured.nested
                     && part.element == element
                     && matches!(part.within, BoundWithin::Handed(at) if self
                         .handed_borrows
@@ -240,6 +252,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.bound_parts.push(BoundPart {
             local,
             referred,
+            nested: measured.nested,
             element,
             within,
         });

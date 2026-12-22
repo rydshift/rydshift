@@ -8,7 +8,6 @@ use rydshift_ir::places::Keeping;
 use rydshift_ir::symbol::LocalId;
 
 use super::super::Lowering;
-use super::super::patterns::bound::bound_locals;
 use super::super::references::without_copy;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -83,7 +82,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn call_with(&mut self, called: Option<&Param>) {
         self.called_with = called.map(|called| called.local);
         if let Some(pattern) = called.and_then(|called| called.pattern.as_ref()) {
-            for (local, _) in bound_locals(pattern) {
+            for (local, _) in pattern.bound_locals() {
                 self.taint_addressed(local);
             }
         }

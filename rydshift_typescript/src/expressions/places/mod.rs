@@ -17,6 +17,9 @@ use super::program_callables::references::FieldPlace;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn compile_place(&self, place: &Expression) -> oxc_ast::ast::Expression<'a> {
+        if let Some(standing) = self.standing_for(place) {
+            return standing;
+        }
         match &place.kind {
             ExpressionKind::Copy { operand: inner, .. } => self.compile_place(inner),
             ExpressionKind::Borrow { place, .. } => self.compile_place(place),

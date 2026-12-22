@@ -1,5 +1,7 @@
 // A deque's elements where the program reads the addresses of references to them: each lies in
 // its slot of the ring, as Rust's lies in its slot of the buffer.
+import type { Location } from "../../lang/location.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import { layElements } from "../../lang/address.ts";
 import { indexRefUnchecked, type Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
@@ -26,6 +28,13 @@ export function slotPlace<T>(deque: VecDeque<T>, index: number): Ref<T> {
 /** `get`, giving the place of the element. */
 export function getPlaced<T>(self: VecDeque<T>, index: number): Option<Ref<T>> {
   return index < 0 || index >= self.len ? null : some(slotPlace(self, index));
+}
+
+/** `Index`, giving the place of the element, which there must be. */
+export function indexPlaced<T>(self: VecDeque<T>, index: number | bigint, at?: Location): Ref<T> {
+  const position = Number(index);
+  if (position >= 0 && position < self.len) return slotPlace(self, position);
+  return panic("out of bounds access", LITERAL, "report", at);
 }
 
 /** `front`, giving the place of the element. */

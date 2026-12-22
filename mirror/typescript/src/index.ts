@@ -104,6 +104,7 @@ export type { BuildHasher, HasherRecord } from "./hash/index.ts";
 export type { MessageCodec } from "./island/messages.ts";
 export type { Wire } from "./island/wire.ts";
 export type { Lent as IslandLent } from "./island/parts.ts";
+export type { PlaceAddress } from "./lang/address.ts";
 export {
   arg,
   DebugList,

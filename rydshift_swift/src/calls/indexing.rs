@@ -3,7 +3,7 @@
 //! (`text.rs`), the value of a deque's position or of a map's key (`collections.rs`), and an
 //! index by a type generic code is handed (`generic.rs`) or of a trait object (`objects.rs`).
 
-mod collections;
+pub(crate) mod collections;
 mod generic;
 mod objects;
 mod ranges;
@@ -161,7 +161,12 @@ impl<'ir> Lowering<'ir, '_> {
             return self.text_sliced(base, index, TextSlice::Index, location, span, out);
         }
         if let Some(kind) = CollectionKind::of(&base.ty) {
-            return self.collection_index(kind, site, location, proof, span, out);
+            let looked = collections::Looked {
+                location,
+                proof,
+                row: None,
+            };
+            return self.collection_index(kind, site, looked, span, out);
         }
         // A `CString` indexed by `..` is the bytes of the `CStr` it owns, and a `CStr` indexed
         // from a position the C string from there, which panics where it is indexed, as

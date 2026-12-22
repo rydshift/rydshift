@@ -1,6 +1,8 @@
 // A map's keys and values where the program reads the addresses of references to them: each lies
 // in its node, the keys in a row at one offset and the values in a row at another, as the arrays
 // of Rust's `LeafNode` hold them.
+import type { Location } from "../../lang/location.ts";
+import { LITERAL, panic } from "../../lang/panic.ts";
 import { PlaceAddress, reserved } from "../../lang/address.ts";
 import { indexRefUnchecked, type Ref } from "../../lang/ref.ts";
 import type { Ord } from "../../lang/traits.ts";
@@ -72,6 +74,15 @@ function valuePlace<K, V>(map: BTreeMap<K, V>, kv: Handle<K, V>): Ref<V> {
 export function getPlaced<K, V, Q>(self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>): Option<Ref<V>> {
   const result = searchBorrowed(self, key, borrowing, ordered);
   return result.found ? some(valuePlace(self, result.kv)) : null;
+}
+
+/** `Index`, giving the place of the value, which there must be. */
+export function indexPlaced<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>, at?: Location,
+): Ref<V> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
+  if (!result.found) return panic("no entry found for key", LITERAL, "report", at);
+  return valuePlace(self, result.kv);
 }
 
 /** `get_key_value`, its key and value each given as `keyPart` and `valuePart` give its place. */

@@ -188,8 +188,15 @@ pub struct TsCodegen<'ir, 'a> {
     /// The locals of the body being generated that hold addressed references as the values they
     /// refer to: the parameters its callers hand them so, and `ref` bindings of patterns.
     valued_locals: RefCell<Vec<LocalId>>,
+    /// The arguments of the call of a callable being generated, by where each is.
+    called: RefCell<Vec<SpanId>>,
+    /// The tuple the impl of a function trait being generated is called with.
+    called_with: Cell<Option<LocalId>>,
     /// The name that stands for what an expression compiled already gives, by where that is.
     standing: RefCell<Vec<(usize, String)>>,
+    /// The variables that say where what the alternatives of the or-pattern being matched bind
+    /// lies, by the local each binds.
+    shared_places: RefCell<Option<BTreeMap<LocalId, String>>>,
     /// Whether anything in this module could not be generated.
     failed: Cell<bool>,
     js: Js<'a>,
@@ -385,7 +392,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             returns_addressed: Cell::new(false),
             fed_items: RefCell::new(None),
             valued_locals: RefCell::new(Vec::new()),
+            called: RefCell::new(Vec::new()),
+            called_with: Cell::new(None),
             standing: RefCell::new(Vec::new()),
+            shared_places: RefCell::new(None),
             failed: Cell::new(false),
             js: Js::new(allocator),
             runtime_values: RefCell::default(),

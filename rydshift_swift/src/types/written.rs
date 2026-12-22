@@ -60,9 +60,10 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if !self.island_signature.get() && self.held_reference(ty) => {
-                Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?])
-            }
+            } if !self.island_signature.get() && self.held_reference(ty) => match &**pointee {
+                Type::Slice(element) => Runtime::MutSlice.ty(vec![self.swift_type(element, span)?]),
+                _ => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
+            },
             // A shared reference is the value it refers to: Rust keeps that from changing while
             // it is borrowed.
             Type::Reference {

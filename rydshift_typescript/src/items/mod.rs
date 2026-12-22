@@ -321,6 +321,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .chain(std::iter::once(&function.output)),
         );
         self.refuse_unkept_receiver(function, parameters.first().map(|param| &param.ty));
+        self.call_with(
+            parameters
+                .get(1)
+                .filter(|_| self.called_through(function.symbol)),
+        );
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .enumerate()

@@ -175,6 +175,7 @@ runtime_names! {
         MessageCodec => "MessageCodec",
         Wire => "Wire",
         IslandLent => "IslandLent",
+        PlaceAddress => "PlaceAddress",
         Peekable => "Peekable",
         Future => "FutureType",
         Context => "ContextType",

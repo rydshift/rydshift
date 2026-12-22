@@ -185,7 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if let ExpressionKind::Borrow { place, .. } = &without_copy(operand).kind
             && self.held_by_value(&place.ty)
-            && let Some(placed) = self.placed_guarded_part(without_copy(operand), place)
+            && let Some(placed) = self.placed_by_index(without_copy(operand), place)
         {
             return placed;
         }

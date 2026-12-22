@@ -7,6 +7,7 @@
 
 mod addressed;
 mod bound;
+mod callables;
 mod dereferenced;
 mod formatted;
 mod guards;
@@ -16,10 +17,11 @@ mod parameters;
 mod roots;
 mod storage;
 
-pub use bound::{bound_parts, names_reference};
+pub use bound::{bound_parts, names_reference, parts_behind};
+pub use callables::{Callable, carried_back, named_callable};
 pub use guards::{dereferenced_guard, entered_map, guard_local};
 pub use roots::{
-    AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, place_root,
+    AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, part_holder, place_root,
     pointer_local, reborrowed, referring_local, scoped_value, temporary,
 };
 

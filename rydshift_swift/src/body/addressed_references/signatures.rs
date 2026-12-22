@@ -23,13 +23,15 @@ pub(crate) enum Slot {
 
 impl<'ir> SwiftCodegen<'ir> {
     /// Whether `ty` is a shared reference held as the `MutRef` of its place wherever its type is
-    /// written: one to a value Swift holds by value whose address the crate reads.
+    /// written: one to a value Swift holds by value whose address the crate reads, or to a slice of
+    /// such, held as its `MutSlice`.
     pub(crate) fn held_reference(&self, ty: &Type) -> bool {
         matches!(
             ty,
             Type::Reference { mutable: false, pointee }
-                if !matches!(**pointee, Type::Str | Type::Slice(_) | Type::TraitObject(_))
-                    && self.addressed_pointee(pointee)
+                if self.addressed_slice(pointee)
+                    || !matches!(**pointee, Type::Str | Type::Slice(_) | Type::TraitObject(_))
+                        && self.addressed_pointee(pointee)
         )
     }
 

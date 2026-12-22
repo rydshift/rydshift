@@ -33,6 +33,8 @@ pub(crate) struct Matched {
     conditions: Vec<SwiftExpression>,
     /// Each local the pattern binds, with what it binds it to.
     bindings: Vec<(LocalId, SwiftExpression)>,
+    /// Where what each local bound behind a reference refers to lies, an optional `PlaceAddress`.
+    pub(in crate::body) places: Vec<(LocalId, SwiftExpression)>,
 }
 
 /// The conditions tested before a deref of a deref pattern, and the deref, which runs once they
@@ -130,7 +132,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(())
             }
             Pattern::Binding { local, read } => {
-                let bound = self.bound(*local, read, place, span)?;
+                let bound = self.bound(*local, read, place, span, matched)?;
                 matched.bindings.push((*local, bound));
                 Some(())
             }
@@ -139,7 +141,7 @@ impl<'ir> Lowering<'ir, '_> {
                 read,
                 pattern,
             } => {
-                let bound = self.bound(*local, read, place.clone(), span)?;
+                let bound = self.bound(*local, read, place.clone(), span, matched)?;
                 matched.bindings.push((*local, bound));
                 self.pattern(pattern, place, ty, span, matched)
             }
@@ -156,9 +158,13 @@ impl<'ir> Lowering<'ir, '_> {
                     mutable: false,
                     pointee: rydshift_ir::types::Ty::new(pointee.clone()),
                 });
+                self.place_behind(pattern, &place, *mutability, pointee, matched);
                 let referred = match mutability {
                     ReferenceMutability::Mutable if !lends_itself(pointee) => place.member("value"),
-                    ReferenceMutability::Shared if held => place.member("value"),
+                    // A slice held where it lies is matched as a mutable one is.
+                    ReferenceMutability::Shared if held && !matches!(pointee, Type::Slice(_)) => {
+                        place.member("value")
+                    }
                     ReferenceMutability::Mutable | ReferenceMutability::Shared => place,
                 };
                 self.pattern(pattern, referred, pointee, span, matched)
@@ -205,6 +211,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .map(|inner| Alternative {
                             holds: all(inner.conditions),
                             bindings: inner.bindings,
+                            places: inner.places,
                         })
                         .collect()
                 };
@@ -325,58 +332,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// What `local` binds of `place` as `read` says: the value, which a shared reference is, or
-    /// by mutable reference the `MutRef` of the place, or the object of the runtime's or the
-    /// `MutSlice` it holds.
-    fn bound(
-        &mut self,
-        local: LocalId,
-        read: &BindingRead,
-        place: SwiftExpression,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        match read {
-            // A binding by reference of a value held by value holds the value, which has no
-            // place the back end names.
-            BindingRead::Shared
-                if self
-                    .body
-                    .local(local)
-                    .is_some_and(|declared| self.module.held_reference(&declared.ty)) =>
-            {
-                self.value_local(local);
-                Some(place)
-            }
-            BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => Some(place),
-            BindingRead::Relocated(storage) => {
-                let ty = self.body.local(local)?.ty.clone();
-                self.relocated(place, &ty, storage, span)
-            }
-            BindingRead::Mutable => {
-                let Some(Type::Reference {
-                    mutable: true,
-                    pointee,
-                }) = self.body.local(local).map(|declared| &declared.ty)
-                else {
-                    self.module.error(
-                        span,
-                        "rydshift: a binding by mutable reference of what is no mutable reference",
-                    );
-                    return None;
-                };
-                if lends_itself(pointee) {
-                    Some(place)
-                } else {
-                    let made = self.place_reference(place, pointee, span)?;
-                    Some(match self.known_place(local) {
-                        Some(lying) => made.member("placed").call_labelled("at", lying),
-                        None => made,
-                    })
-                }
-            }
-        }
-    }
-
     /// The Swift type of what a pattern binds to `local`, of type `ty`: of a reference held as the
     /// value it refers to, that value's.
     fn bound_type(&self, local: LocalId, ty: &Type, span: SpanId) -> Option<SwiftType> {
@@ -397,6 +352,9 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Vec<(LocalId, String)>> {
         let mut owned = Vec::new();
+        for (local, lying) in matched.places {
+            self.declare_place(local, lying, out);
+        }
         for (local, value) in matched.bindings {
             let Some(declared) = self.body.local(local) else {
                 self.module.error(

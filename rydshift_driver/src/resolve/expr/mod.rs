@@ -354,6 +354,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             ExprKind::Borrow { borrow_kind, arg } => {
                 let mutable = matches!(borrow_kind, BorrowKind::Mut { .. });
+                self.note_sliced(*arg, mutable);
                 let place = Box::new(self.place_operand(*arg));
                 // The borrow is found by its span, so it and the borrow share one.
                 let borrowed = Expression {
@@ -394,6 +395,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             ExprKind::Deref { arg } => ExpressionKind::Deref(Box::new(self.place_operand(*arg))),
             ExprKind::RawBorrow { mutability, arg } => {
+                self.note_sliced(*arg, mutability.is_mut());
                 let place = self.raw_place(*arg);
                 ExpressionKind::Coerce {
                     kind: CoercionKind::ReferencePointer {
@@ -409,7 +411,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | ExprKind::Field { .. } => {
                 return self.aggregate_expression(id, copied_place);
             }
-            ExprKind::Index { lhs, index } => index_expression(self, *lhs, *index, span),
+            ExprKind::Index { lhs, index } => index_expression(self, id, (*lhs, *index), span),
             _ => return self.unresolved(id, "this expression"),
         };
         let expression = Expression {

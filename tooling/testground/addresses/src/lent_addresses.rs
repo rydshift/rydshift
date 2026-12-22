@@ -2,10 +2,12 @@
 //! what holds it, where rustc lays it out, and is where every other reference to it says.
 
 use std::cell::{Ref, RefCell, RefMut};
-use std::collections::{BTreeMap, BinaryHeap, HashMap, LinkedList, btree_map, hash_map};
+use std::collections::{
+    BTreeMap, BTreeSet, BinaryHeap, HashMap, LinkedList, VecDeque, btree_map, hash_map,
+};
 use std::sync::{Mutex, RwLock};
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 struct Point {
     x: i32,
     y: i32,
@@ -302,6 +304,146 @@ fn bound() {
     );
 }
 
+/// What a parameter's pattern binds behind a reference lies where that does.
+fn taken((label, Point { y, .. }): (&str, &Point), at: usize) {
+    println!("taken {label} {}", address(y) - at);
+}
+
+/// How far `right` lies after `left`, by functions of the elements' own type.
+fn apart(left: &u32, right: &u32) -> usize {
+    std::ptr::from_ref(right).addr() - std::ptr::from_ref(left).addr()
+}
+
+fn lies(changed: &mut u32) -> usize {
+    *changed += 1;
+    std::ptr::from_mut(changed).addr()
+}
+
+/// An element of a vector, a slice, an array or a deque handed by its position lies in its row.
+fn indexed() {
+    let mut listed = vec![10u32, 20, 30];
+    let row = listed.as_slice();
+    println!(
+        "indexed {} {}",
+        apart(&listed[0], &listed[2]),
+        apart(&row[0], &row[1])
+    );
+    let points = vec![Point { x: 1, y: 2 }, Point { x: 3, y: 4 }];
+    println!(
+        "part {} {}",
+        address(&points[1].y) - address(&points[0]),
+        address(&points.as_slice()[1].y) - address(&points[1]),
+    );
+    let start = lies(&mut listed[0]);
+    println!("changed {} {listed:?}", lies(&mut listed[1]) - start);
+    let array = [1u32, 2, 3];
+    let queue = VecDeque::from(array);
+    println!(
+        "held {} {}",
+        apart(&array[0], &array[2]),
+        apart(&queue[0], &queue[1])
+    );
+}
+
+/// What a map gives at a key, its own or one it borrows as, is where its getters say it is.
+fn keyed() {
+    let counts = BTreeMap::from([(1u32, 10u32), (2, 20)]);
+    println!(
+        "counts {:?}",
+        counts.get(&2).map(|count| apart(&counts[&1], count))
+    );
+    let named = HashMap::from([(String::from("one"), 1u32), (String::from("two"), 2)]);
+    println!(
+        "named {:?}",
+        named
+            .get("two")
+            .map(|count| address(&named["two"]) == address(count))
+    );
+    let points = BTreeMap::from([
+        ("near", Point { x: 1, y: 2 }),
+        ("far", Point { x: 3, y: 4 }),
+    ]);
+    println!(
+        "points {:?} {}",
+        points
+            .get("far")
+            .map(|point| address(&points["far"]) == address(point)),
+        address(&points["near"].y) - address(&points["near"]),
+    );
+}
+
+/// What a pattern binds behind a reference inside what it matches lies where that reference says:
+/// in an option, a tuple, a loop's item, a closure's parameter and either side of an alternative.
+fn nested() {
+    let points = vec![
+        Point { x: 1, y: 2 },
+        Point { x: 3, y: 4 },
+        Point { x: 5, y: 6 },
+    ];
+    let start = address(&points[0]);
+    let lent: Option<&[Point]> = Some(&points[1..]);
+    if let Some([first, rest @ ..]) = lent {
+        println!(
+            "behind {} {} {:?}",
+            address(first) - start,
+            rest.as_ptr().addr() - start,
+            lent.map(<[Point]>::len),
+        );
+    }
+    let pair = (&points[0], points.get(2));
+    let (Point { y, .. }, Some(Point { x, .. })) = pair else {
+        return;
+    };
+    println!("pair {} {}", address(y) - start, address(x) - start);
+    for (index, Point { y, .. }) in points.iter().enumerate() {
+        println!("item {index} {}", address(y) - start);
+    }
+    let map = BTreeMap::from([(1u8, Point { x: 7, y: 8 })]);
+    for (key, Point { x, y }) in &map {
+        println!("entry {key} {}", address(y) - address(x));
+    }
+    let numbers = [10u32, 20, 30];
+    let base = address(&numbers[0]);
+    for number in &numbers {
+        println!("number {number} {}", address(number) - base);
+    }
+    let listed = numbers.to_vec();
+    for number in listed.as_slice() {
+        println!("listed {number} {}", address(number) - address(&listed[0]));
+    }
+    for number in &listed {
+        println!("vector {number} {}", address(number) - address(&listed[0]));
+    }
+    let queue: VecDeque<u32> = numbers.into_iter().collect();
+    for number in &queue {
+        println!("queued {number} {}", address(number) - address(&queue[0]));
+    }
+    let mut counts = BTreeMap::from([(1u32, 5u32), (2, 6)]);
+    let first = counts.first_key_value().map_or(0, |(key, _)| address(key));
+    for (key, count) in &mut counts {
+        *count += 1;
+        println!("count {key} {count} {}", address(key) - first);
+    }
+    let ordered = BTreeSet::from(numbers);
+    let least = ordered.first().map_or(0, address);
+    for number in &ordered {
+        println!("ordered {number} {}", address(number) - least);
+    }
+    let either: (Option<&u32>, Option<&u32>) = (None, Some(&numbers[2]));
+    let ((Some(found), _) | (None, Some(found))) = either else {
+        return;
+    };
+    println!("either {}", address(found) - base);
+    let far: Vec<usize> = points
+        .iter()
+        .map(|Point { y, .. }| address(y) - start)
+        .collect();
+    println!("closure {far:?}");
+    taken(("second", &points[1]), start);
+    let same = lent == Some(&points[1..]);
+    println!("same {same} {lent:?}");
+}
+
 fn linked() {
     let mut list = LinkedList::from([1u32, 2, 3]);
     let front = list.front().map(address);
@@ -338,6 +480,9 @@ fn linked() {
 
 pub fn main() {
     linked();
+    nested();
+    indexed();
+    keyed();
     options();
     results();
     guards();

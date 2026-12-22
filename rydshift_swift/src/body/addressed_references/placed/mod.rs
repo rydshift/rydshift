@@ -13,6 +13,7 @@ use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
@@ -70,6 +71,21 @@ pub(crate) fn indexes(call: &Call) -> bool {
     }
 }
 
+/// Whether `call` is a mutable index, of the standard library's `IndexMut`.
+fn indexes_to_change(call: &Call) -> bool {
+    match &call.item {
+        CallItem::Std(StdItem::Ops(OpsFunction::IndexMut)) => true,
+        CallItem::TraitMethod {
+            method: TraitMethodId::Std(method),
+            ..
+        } => method.method == StdTraitMethodName::IndexMut,
+        CallItem::Std(_)
+        | CallItem::Host(_)
+        | CallItem::Function(_)
+        | CallItem::TraitMethod { .. } => false,
+    }
+}
+
 /// The getter of a row of elements `item` is, where it gives references to them.
 fn row_getter(item: StdItem) -> Option<RowGetter> {
     let getter = |member: &'static str, positioned: bool| Some(RowGetter { member, positioned });
@@ -98,7 +114,7 @@ pub(crate) fn row_element(row: &Type) -> Option<&Type> {
 
 impl<'ir> Lowering<'ir, '_> {
     /// Whether a shared reference to `part` is the `MutRef` of its place.
-    pub(super) fn held_part(&self, part: &Type) -> bool {
+    pub(crate) fn held_part(&self, part: &Type) -> bool {
         self.module.held_reference(&Type::Reference {
             mutable: false,
             pointee: Ty::new(part.clone()),
@@ -205,6 +221,26 @@ impl<'ir> Lowering<'ir, '_> {
             let vector = self.value(receiver, out)?;
             return Some(Runtime::MutSlice.value().call_labelled("vector", vector));
         }
+        // A boxed slice owns its elements.
+        if let Type::Std(StdType::Box, held) = receiver.ty.peel_references()
+            && matches!(held.first(), Some(Type::Slice(_)))
+        {
+            let boxed = self.value(receiver, out)?;
+            return Some(Runtime::MutSlice.value().call_labelled("boxed", boxed));
+        }
+        if let ExpressionKind::Coerce {
+            kind: CoercionKind::Unsize,
+            operand,
+        } = &inner.kind
+            && let Type::Reference {
+                mutable: true,
+                pointee: array,
+            } = &operand.ty
+            && matches!(**array, Type::Array { .. })
+            && !self.module.addressed_pointee(array)
+        {
+            self.through_row(array, element, at);
+        }
         match &receiver.ty {
             Type::Reference { mutable: true, .. } => return self.value(receiver, out),
             Type::Reference { mutable: false, .. } => {}
@@ -304,6 +340,19 @@ impl<'ir> Lowering<'ir, '_> {
         Some(self.placed_index(base, index, *caller, &element, span, out))
     }
 
+    /// `&mut place`, where `place` is an element of a slice, or what a mutable index of a
+    /// collection gives: the `MutRef` of where it lies. `None` for any other.
+    pub(crate) fn placed_place(
+        &mut self,
+        place: &'ir Expression,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        if let ExpressionKind::Deref(element) = &without_copy(place).kind {
+            return self.placed_indexed_call(without_copy(element), out);
+        }
+        self.placed_element(place, out)
+    }
+
     /// `Index::index(base, position)` of a vector or a slice: the `MutRef` of where the element
     /// lies, as the driver lays out the elements at the call. `None` for any other expression.
     pub(crate) fn placed_indexed_call(
@@ -317,7 +366,13 @@ impl<'ir> Lowering<'ir, '_> {
         let [base, index] = arguments.as_slice() else {
             return None;
         };
-        if !indexes(call) || !matches!(index.ty.peel_references(), Type::Int(_)) {
+        if !indexes(call) && !indexes_to_change(call) {
+            return None;
+        }
+        if CollectionKind::of(&base.ty).is_some() {
+            return self.placed_collection_index(call, [base, index], expression.span, out);
+        }
+        if !matches!(index.ty.peel_references(), Type::Int(_)) {
             return None;
         }
         let element = match base.ty.peel_references() {

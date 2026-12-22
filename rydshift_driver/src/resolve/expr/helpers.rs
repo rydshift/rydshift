@@ -1,5 +1,6 @@
 //! Expression analysis helpers.
 
+use rustc_hir::Mutability;
 use rustc_hir::def::{CtorOf, DefKind};
 use rustc_hir::def_id::DefId;
 use rustc_middle::mir::BinOp;
@@ -7,6 +8,7 @@ use rustc_middle::thir::{AdtExprBase, ArmId, ExprId, ExprKind, Thir};
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::call::{Call, Proof};
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{ClosureKind, Expression, ExpressionKind, Literal};
 use rydshift_ir::item::Param;
@@ -49,27 +51,35 @@ pub(in crate::resolve) fn binary_op(op: BinOp) -> Option<BinaryOp> {
 
 pub(super) fn index_expression(
     body: &mut BodyResolver<'_, '_>,
-    lhs: ExprId,
-    index: ExprId,
+    id: ExprId,
+    (lhs, index): (ExprId, ExprId),
     span: Span,
 ) -> ExpressionKind {
     let caller = (body.resolver.decided_for(body.owner.expect_local()).bounds == Bounds::Checked
         && built_in_index(body, body.thir[lhs].ty))
     .then(|| body.caller(span));
+    let sliced = body.sliced_indexes.get(&id).copied();
+    let indexed = match body.thir[lhs].ty.kind() {
+        TyKind::Array(element, _) if sliced.is_some() => Ty::new_slice(body.resolver.tcx, *element),
+        _ => body.thir[lhs].ty,
+    };
     let proof = body.prove(
         StdTrait::Index,
-        body.thir[lhs].ty,
+        indexed,
         &[body.thir[index].ty],
         body.thir[lhs].span,
     );
     let mutable = body.try_prove(
         StdTrait::IndexMut,
-        body.thir[lhs].ty,
+        indexed,
         &[body.thir[index].ty],
         body.thir[lhs].span,
     );
     body.record_indexed_layout(lhs, index);
-    let base = body.place_operand(lhs);
+    let base = match sliced {
+        Some(mutable) => body.array_sliced(lhs, indexed, mutable),
+        None => body.place_operand(lhs),
+    };
     let index = body.expr(index);
     ExpressionKind::Index {
         base: Box::new(base),
@@ -77,6 +87,42 @@ pub(super) fn index_expression(
         proof: Box::new(proof),
         mutable: mutable.map(Box::new),
         caller,
+    }
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The place `array` as the slice `slice` of all its elements, `*(&array as &[T])`.
+    fn array_sliced(&mut self, array: ExprId, slice: Ty<'tcx>, mutable: bool) -> Expression {
+        let tcx = self.resolver.tcx;
+        let (ty, span) = (self.thir[array].ty, self.thir[array].span);
+        let mutability = if mutable {
+            Mutability::Mut
+        } else {
+            Mutability::Not
+        };
+        let reference = |referred| Ty::new_ref(tcx, tcx.lifetimes.re_erased, referred, mutability);
+        let borrowed = Expression {
+            kind: ExpressionKind::Borrow {
+                mutable,
+                place: Box::new(self.place_operand(array)),
+            },
+            ty: self.ty(reference(ty), span),
+            span: self.resolver.span(span),
+        };
+        self.record_borrowed_part(array, borrowed.span, span);
+        let sliced = Expression {
+            ty: self.ty(reference(slice), span),
+            span: borrowed.span,
+            kind: ExpressionKind::Coerce {
+                kind: CoercionKind::Unsize,
+                operand: Box::new(borrowed),
+            },
+        };
+        Expression {
+            ty: self.ty(slice, span),
+            span: sliced.span,
+            kind: ExpressionKind::Deref(Box::new(sliced)),
+        }
     }
 }
 

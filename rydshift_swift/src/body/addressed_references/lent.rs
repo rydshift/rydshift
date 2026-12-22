@@ -215,17 +215,33 @@ impl<'ir> Lowering<'ir, '_> {
         ))
     }
 
-    /// The borrow `borrow` of `place`, a part of what a guard no local holds lends, as the `MutRef`
-    /// of where it lies: the guard is asked once, for the value and for where that lies. `None`
-    /// for any other place, and where what the guard lends is not addressed yet.
+    /// The borrow `borrow` of `place`, a part of what a guard no local holds lends or of what an
+    /// index of a collection gives, as the `MutRef` of where it lies: the guard is asked, or the
+    /// collection indexed, once, for the value and for where that lies. `None` for any other
+    /// place, and where what holds the part is not addressed yet.
     pub(crate) fn placed_guarded_part(
         &mut self,
         borrow: &'ir Expression,
         place: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<Option<SwiftExpression>> {
-        let (PlaceRoot::Referred(inner), true) = place_root(place)? else {
+        let (root, true) = place_root(place)? else {
             return None;
+        };
+        let inner = match root {
+            PlaceRoot::Referred(inner) => inner,
+            PlaceRoot::Element(element) => {
+                let offset = self.within_offset(self.place_within(borrow.span)?)?;
+                let placed = match self.placed_element(element, out)? {
+                    Some(placed) => placed,
+                    None => return Some(None),
+                };
+                let depth = self.standing.len();
+                let made = self.indexed_part(borrow, place, (element, placed), offset, out);
+                self.standing.truncate(depth);
+                return Some(made);
+            }
+            PlaceRoot::Variable(_) => return None,
         };
         let call = without_copy(inner);
         let ExpressionKind::Call {
@@ -235,9 +251,22 @@ impl<'ir> Lowering<'ir, '_> {
         else {
             return None;
         };
-        let guard = dereferenced_guard(derefs, arguments)?;
         let Type::Reference { pointee, .. } = &inner.ty else {
             return None;
+        };
+        let Some(guard) = dereferenced_guard(derefs, arguments) else {
+            if !self.module.addressed_pointee(pointee) {
+                return None;
+            }
+            let offset = self.within_offset(self.place_within(borrow.span)?)?;
+            let element = match self.placed_indexed_call(call, out)? {
+                Some(element) => element,
+                None => return Some(None),
+            };
+            let depth = self.standing.len();
+            let made = self.indexed_part(borrow, place, (inner, element), offset, out);
+            self.standing.truncate(depth);
+            return Some(made);
         };
         if guard_local(inner).is_some() || !self.module.addressed_pointee(pointee) {
             return None;
@@ -247,6 +276,33 @@ impl<'ir> Lowering<'ir, '_> {
         let made = self.guarded_part(borrow, place, (inner, guard), offset, out);
         self.standing.truncate(depth);
         Some(made)
+    }
+
+    /// `borrow` of `place`, `offset` bytes into what `inner`, an index of a collection that gives
+    /// `element`, refers to.
+    fn indexed_part(
+        &mut self,
+        borrow: &'ir Expression,
+        place: &'ir Expression,
+        (inner, element): (&'ir Expression, SwiftExpression),
+        offset: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let pointers = || Runtime::RawPointers.value();
+        let element = self.spill(element, out);
+        let lying = pointers().member("at").call(vec![
+            pointers()
+                .member("placeAddress")
+                .call(vec![element.clone()]),
+            offset,
+        ]);
+        let read = if matches!(inner.ty, Type::Reference { mutable: true, .. }) {
+            element.clone()
+        } else {
+            element.clone().member("value")
+        };
+        self.stand(inner, element, read);
+        self.part_lying(borrow, place, lying, out)
     }
 
     /// `borrow` of `place`, `offset` bytes into what `inner`, the deref of `guard`, refers to.
@@ -278,12 +334,23 @@ impl<'ir> Lowering<'ir, '_> {
         let lent = self.value(inner, out)?;
         let lent = self.spill(lent, out);
         self.stand(inner, lent.clone(), lent);
-        if mutable(&borrow.ty) {
+        self.part_lying(borrow, place, lying, out)
+    }
+
+    /// `borrow` of `place`, which lies at `lying`, what holds it standing for itself.
+    fn part_lying(
+        &mut self,
+        borrow: &'ir Expression,
+        place: &'ir Expression,
+        lying: SwiftExpression,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if matches!(borrow.ty, Type::Reference { mutable: true, .. }) {
             let made = self.mutable_borrow(place, borrow.span, out)?;
             return Some(made.member("placed").call_labelled("at", lying));
         }
         let value = self.value(place, out)?;
-        Some(pointers().member("fixed").call_with(vec![
+        Some(Runtime::RawPointers.value().member("fixed").call_with(vec![
             Argument::unlabelled(value),
             Argument {
                 label: Some("at".to_owned()),

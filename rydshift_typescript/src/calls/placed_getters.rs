@@ -14,6 +14,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::expressions::access::without_copy;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::option_result::OptionResultMethod;
 
 /// Which parts of an entry a getter gives references to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -26,7 +27,7 @@ enum Given {
 /// How the result of a placed getter holds the `Ref`s of objects it gives, which are mapped to
 /// the objects, each placed where its `Ref` lies.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum ObjectsGiven {
+enum ObjectsGiven {
     /// An option of one.
     One,
     /// An iterator of each.
@@ -35,8 +36,8 @@ pub(crate) enum ObjectsGiven {
 
 /// The placed getter of a collection's call: its member, and how what it gives holds objects.
 pub(crate) struct PlacedGetter {
-    pub(crate) member: &'static str,
-    pub(crate) objects: Option<ObjectsGiven>,
+    member: &'static str,
+    objects: Option<ObjectsGiven>,
 }
 
 /// How a getter lends what it gives.
@@ -221,9 +222,34 @@ impl<'a> TsCodegen<'_, 'a> {
         })
     }
 
+    /// The call of `placed`, a placed getter of a collection of `kind`, with `values`.
+    pub(crate) fn placed_getter_call(
+        &self,
+        kind: CollectionKind,
+        placed: PlacedGetter,
+        values: Vec<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        let given = self.js.call(
+            self.runtime_member(collection_namespace(kind), placed.member),
+            values,
+        );
+        match placed.objects {
+            None => given,
+            Some(ObjectsGiven::One) => self.js.call(
+                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
+                [given, self.runtime_member(RuntimeValue::Ptr, "objectPart")],
+            ),
+            // An iterator of them is the same kind of iterator, of the objects.
+            Some(ObjectsGiven::Each) => self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "objectParts"),
+                [given],
+            ),
+        }
+    }
+
     /// The function that lays out a collection of `kind` as `layout` says, and what it takes after
     /// the collection.
-    fn laid_out_collection(
+    pub(crate) fn laid_out_collection(
         &self,
         kind: CollectionKind,
         layout: ElementLayout,
@@ -367,6 +393,19 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<(
         Some(given)
     } else {
         Some((Given::Keys, given.1))
+    }
+}
+
+/// The namespace of a collection of `kind`.
+pub(crate) fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
+    match kind {
+        CollectionKind::HashMap => RuntimeValue::HashMap,
+        CollectionKind::HashSet => RuntimeValue::HashSet,
+        CollectionKind::BTreeMap => RuntimeValue::BTreeMap,
+        CollectionKind::BTreeSet => RuntimeValue::BTreeSet,
+        CollectionKind::VecDeque => RuntimeValue::VecDeque,
+        CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
+        CollectionKind::LinkedList => RuntimeValue::LinkedList,
     }
 }
 

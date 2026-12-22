@@ -78,6 +78,9 @@ pub struct BodyResolver<'r, 'tcx> {
     promoted_spans: std::cell::OnceCell<FxHashSet<Span>>,
     /// The borrows of this body that are promoted (`Body::promoted_borrows`).
     pub(in crate::resolve) promoted_borrows: Vec<rydshift_ir::body::PromotedBorrow>,
+    /// The indexes of arrays that are made of their slices (`note_sliced`), each with whether what
+    /// borrows the element is a mutable borrow.
+    pub(in crate::resolve) sliced_indexes: FxHashMap<ExprId, bool>,
     /// How the elements lie that each standard getter call gives references to
     /// (`Body::element_layouts`).
     pub(in crate::resolve) element_layouts: Vec<(
@@ -149,6 +152,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             framings: Vec::new(),
             promoted_spans: std::cell::OnceCell::new(),
             promoted_borrows: Vec::new(),
+            sliced_indexes: FxHashMap::default(),
             element_layouts: Vec::new(),
             generic_operands: Vec::new(),
             pending: crate::resolve::calls::element_layouts::Pending::default(),
@@ -420,7 +424,11 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             }
             Some(_) => {
                 let local = self.declare(None, synthetic, ty.clone(), false, span);
-                (local, pattern.map(|pattern| self.pattern(pattern)))
+                let resolved = pattern.map(|pattern| self.pattern(pattern));
+                if let Some(pattern) = pattern {
+                    self.record_taken_parts(pattern);
+                }
+                (local, resolved)
             }
         };
         Param {

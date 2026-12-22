@@ -51,7 +51,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             self.unplaced_given(output, arguments, span);
         }
-        self.unplaced_handed(call, arguments, span);
+        self.unplaced_handed(call, arguments, output, span);
         // A closure handed to a standard call is called with what its receiver yields or holds.
         let fed = match &call.item {
             CallItem::Std(_) => arguments
@@ -66,7 +66,14 @@ impl<'a> TsCodegen<'_, 'a> {
             .provided
             .as_deref()
             .and_then(|provided| self.provided_call(provided, call, arguments, output, span))
-            .unwrap_or_else(|| self.dispatched_call(call, arguments, output, span));
+            .unwrap_or_else(|| {
+                let dispatch = || self.dispatched_call(call, arguments, output, span);
+                if self.reads_no_place(&call.item) {
+                    self.calling_with(&arguments.iter().collect::<Vec<_>>(), dispatch)
+                } else {
+                    dispatch()
+                }
+            });
         self.fed_items.replace(outer_fed);
         let restores = self.lent_restores.replace(outer);
         let called = self.restored_after(called, restores, output);

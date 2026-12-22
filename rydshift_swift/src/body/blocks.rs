@@ -6,7 +6,6 @@ use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, ScopeId};
 use rydshift_ir::types::Type;
 
-use super::patterns::bound::bound_locals;
 use super::temporaries::{hoisted, some};
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
@@ -276,7 +275,7 @@ impl<'ir> Lowering<'ir, '_> {
             // `let _: T;`, which a derive writes to check a type, declares none.
             (_, None, None) => {
                 let mut owned = Vec::new();
-                for (local, read) in bound_locals(pattern) {
+                for (local, read) in pattern.bound_locals() {
                     owned.extend(self.binding(local, read, None, out)?);
                 }
                 Some(owned)

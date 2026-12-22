@@ -20,6 +20,7 @@ use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 mod boxes;
+mod called;
 pub(crate) mod given;
 pub(crate) mod signatures;
 
@@ -58,6 +59,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if addressed && let Some(placed) = self.placed_guarded_part(borrow, place) {
             return placed;
         }
+        if addressed && let Some(placed) = self.placed_slice_element(place) {
+            return placed;
+        }
+        if addressed
+            && let ExpressionKind::Deref(element) = &without_copy(place).kind
+            && let Some(placed) = self.placed_index(without_copy(element))
+        {
+            return placed;
+        }
         let made = self.mutable_borrow(place, borrow.span);
         if !addressed {
             return made;
@@ -73,17 +83,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.runtime_member(RuntimeValue::Ptr, "placed"),
                 [made, lying],
             ),
-            None => match self.element_row(place) {
-                Some([size, align]) => self.js.call(
-                    self.runtime_member(RuntimeValue::Ptr, "laidOutElement"),
-                    [made, size, align],
-                ),
-                None => {
-                    self.reached_through(place, &place.ty);
-                    self.unplaced(&place.ty, borrow.span);
-                    made
-                }
-            },
+            None => {
+                self.reached_through(place, &place.ty);
+                self.unplaced(&place.ty, borrow.span);
+                made
+            }
         }
     }
 
@@ -221,9 +225,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let inner = without_copy(expression);
         if self.holds_addressed(inner) {
             let raw = self.expression(inner);
+            if let ExpressionKind::TupleField { base, .. } = &inner.kind
+                && let ExpressionKind::Local(tuple) = &without_copy(base).kind
+                && self.called_with.get() == Some(*tuple)
+            {
+                return self.unplaced_addressed(raw, &pointee, keeping, inner.span);
+            }
             if let ExpressionKind::Local(local) = &inner.kind {
                 match keeping {
                     Keeping::Local(to) => self.copy_addressed(*local, to),
+                    Keeping::Elsewhere if self.called.borrow().contains(&inner.span) => {}
                     Keeping::Elsewhere => self.use_addressed(*local, &pointee, expression.span),
                 }
             }
@@ -242,7 +253,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }
             let lying = self.borrowed_address(inner, place, self.place_within(inner.span));
             if lying.is_none()
-                && let Some(placed) = self.placed_element(place, inner.span)
+                && let Some(placed) = self.placed_slice_element(place)
             {
                 return placed;
             }
@@ -268,7 +279,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     self.runtime_member(RuntimeValue::Ptr, "placed"),
                     [fixed, lying],
                 ),
-                None => self.unplaced_addressed(fixed, &pointee, keeping, expression.span),
+                None => self.unplaced_addressed(fixed, &pointee, keeping, inner.span),
             };
         }
         // What a block-like expression gives is delivered to a `Ref` local in each of its arms.
@@ -300,7 +311,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return self.literal_text(text, constant.body.value.span);
         }
-        if let Some(placed) = self.placed_lent(inner) {
+        if let Some(placed) = self.placed_lent(inner).or_else(|| self.placed_index(inner)) {
             return placed;
         }
         self.given_through(inner, &pointee);
@@ -317,7 +328,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 [fixed, lying],
             );
         }
-        self.unplaced_addressed(fixed, &pointee, keeping, expression.span)
+        self.unplaced_addressed(fixed, &pointee, keeping, inner.span)
     }
 
     /// The type of an addressed reference to `pointee`: the `Ref` of its place, or, of a type
@@ -344,6 +355,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> JsExpression<'a> {
         match keeping {
             Keeping::Local(local) => self.taint_addressed(local),
+            Keeping::Elsewhere if self.called.borrow().contains(&span) => {}
             Keeping::Elsewhere => self.unplaced(pointee, span),
         }
         made

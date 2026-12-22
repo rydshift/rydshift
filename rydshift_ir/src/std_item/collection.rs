@@ -19,13 +19,7 @@ impl CollectionKind {
     /// The collection `ty` is, behind any references.
     pub fn of(ty: &Type) -> Option<Self> {
         match ty.peel_references() {
-            Type::Std(StdType::HashMap, _) => Some(Self::HashMap),
-            Type::Std(StdType::HashSet, _) => Some(Self::HashSet),
-            Type::Std(StdType::BTreeMap, _) => Some(Self::BTreeMap),
-            Type::Std(StdType::BTreeSet, _) => Some(Self::BTreeSet),
-            Type::Std(StdType::VecDeque, _) => Some(Self::VecDeque),
-            Type::Std(StdType::BinaryHeap, _) => Some(Self::BinaryHeap),
-            Type::Std(StdType::LinkedList, _) => Some(Self::LinkedList),
+            Type::Std(standard, _) => Self::of_std(*standard),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -42,10 +36,24 @@ impl CollectionKind {
             | Type::TraitObject(_)
             | Type::Host(_)
             | Type::Adt(..)
-            | Type::Std(_, _)
             | Type::Parameter(_)
             | Type::Projection { .. } => None,
         }
+    }
+
+    /// The collection the type `standard` of the standard library is.
+    pub fn of_std(standard: StdType) -> Option<Self> {
+        [
+            (StdType::HashMap, Self::HashMap),
+            (StdType::HashSet, Self::HashSet),
+            (StdType::BTreeMap, Self::BTreeMap),
+            (StdType::BTreeSet, Self::BTreeSet),
+            (StdType::VecDeque, Self::VecDeque),
+            (StdType::BinaryHeap, Self::BinaryHeap),
+            (StdType::LinkedList, Self::LinkedList),
+        ]
+        .into_iter()
+        .find_map(|(named, kind)| (named == standard).then_some(kind))
     }
 }
 

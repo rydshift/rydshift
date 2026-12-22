@@ -12,10 +12,12 @@ use crate::symbol::LocalId;
 use crate::types::Type;
 use crate::walk_ref::visit_expression;
 
-/// What a place is reached through: a variable, or what a reference or pointer refers to.
+/// What a place is reached through: a variable, what a reference or pointer refers to, or the
+/// element of a slice an index reads.
 pub enum PlaceRoot<'ir> {
     Variable(LocalId),
     Referred(&'ir Expression),
+    Element(&'ir Expression),
 }
 
 /// `expression` without the copies around it.
@@ -53,6 +55,9 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
                 part = true;
                 place = uncopied(base);
             }
+            ExpressionKind::Index { base, .. } if matches!(base.ty, Type::Slice(_)) => {
+                return Some((PlaceRoot::Element(place), part));
+            }
             ExpressionKind::Local(local) => return Some((PlaceRoot::Variable(*local), part)),
             // What a borrow of a place refers to, as the reborrow `&*&variable.field`, is that
             // place, where the driver measures the offset through it.
@@ -68,6 +73,19 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
             }
             _ => return None,
         }
+    }
+}
+
+/// What the part `place` is of is held as: what the reference it is reached through refers to, or
+/// the element of a slice. `None` for a part of a variable, and for what is no part.
+pub fn part_holder(place: &Expression) -> Option<&Type> {
+    match place_root(place)? {
+        (PlaceRoot::Referred(referred), true) => match &referred.ty {
+            Type::Reference { pointee, .. } => Some(pointee.as_ref()),
+            _ => None,
+        },
+        (PlaceRoot::Element(element), true) => Some(&element.ty),
+        (PlaceRoot::Referred(_) | PlaceRoot::Element(_) | PlaceRoot::Variable(_), _) => None,
     }
 }
 
@@ -200,7 +218,7 @@ fn borrowed_variable(reference: &Expression) -> Option<LocalId> {
     };
     match place_root(place)? {
         (PlaceRoot::Variable(local), _) => Some(local),
-        (PlaceRoot::Referred(_), _) => None,
+        (PlaceRoot::Referred(_) | PlaceRoot::Element(_), _) => None,
     }
 }
 
@@ -211,7 +229,7 @@ fn borrowed_through(reference: &Expression) -> Option<LocalId> {
     };
     match place_root(place)? {
         (PlaceRoot::Referred(inner), _) => referring_local(inner),
-        (PlaceRoot::Variable(_), _) => None,
+        (PlaceRoot::Variable(_) | PlaceRoot::Element(_), _) => None,
     }
 }
 

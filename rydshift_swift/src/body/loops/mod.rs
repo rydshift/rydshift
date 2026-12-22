@@ -215,6 +215,10 @@ impl<'ir> Lowering<'ir, '_> {
             let walked = row.member("iterMut").call(Vec::new());
             return Some(Iterated::Stepped(self.spill(walked, out)));
         }
+        if let Some(placed) = self.placed_items(iterable, at, out) {
+            let placed = placed?;
+            return Some(Iterated::Stepped(self.spill(placed, out)));
+        }
         if let Some(proof) = iterator {
             // An iterator is its own `IntoIterator`: the loop takes the iterator itself.
             let taken = into_iterator_argument(iterable).unwrap_or(iterable);

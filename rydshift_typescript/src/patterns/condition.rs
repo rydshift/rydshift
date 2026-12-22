@@ -1,5 +1,7 @@
 //! Pattern tests and bindings against Rust places.
 
+use std::collections::BTreeMap;
+
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, LogicalOperator};
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::pattern::{BindingRead, Pattern, SliceKind, SliceRest, SliceRestView};
@@ -47,8 +49,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutability,
                 pointee,
             } => {
+                let placed = self.place_behind(pattern, pointee, place);
                 let inner = place.clone().dereference(*mutability, pointee, self);
-                self.pattern_place_condition(pattern, &inner)
+                let condition = self.pattern_place_condition(pattern, &inner);
+                self.conjunction(placed.into_iter().chain([condition]))
             }
             Pattern::DerefCall {
                 operand,
@@ -99,27 +103,37 @@ impl<'a> TsCodegen<'_, 'a> {
                 // Where an alternative moves a part the others do not, which one matched is
                 // kept, for the code it guards to say which parts moved.
                 let matched = self.matched_alternative(*id);
-                patterns
-                    .iter()
-                    .enumerate()
-                    .fold(js.bool(false), |left, (index, pattern)| {
-                        let condition = self.pattern_place_condition(pattern, place);
-                        let right = match &matched {
-                            Some(matched) => js.logical(
-                                condition,
-                                LogicalOperator::And,
-                                js.sequence([
-                                    js.assign(
-                                        js.target_ident(matched),
-                                        js.number(super::super::index_number(index)),
-                                    ),
-                                    js.bool(true),
-                                ]),
-                            ),
-                            None => condition,
-                        };
-                        js.logical(left, LogicalOperator::Or, right)
-                    })
+                // The outermost or-pattern's alternatives share where what they bind lies.
+                let outermost = self.shared_places.borrow().is_none();
+                if outermost {
+                    self.shared_places.replace(Some(BTreeMap::new()));
+                }
+                let condition =
+                    patterns
+                        .iter()
+                        .enumerate()
+                        .fold(js.bool(false), |left, (index, pattern)| {
+                            let condition = self.pattern_place_condition(pattern, place);
+                            let right = match &matched {
+                                Some(matched) => js.logical(
+                                    condition,
+                                    LogicalOperator::And,
+                                    js.sequence([
+                                        js.assign(
+                                            js.target_ident(matched),
+                                            js.number(super::super::index_number(index)),
+                                        ),
+                                        js.bool(true),
+                                    ]),
+                                ),
+                                None => condition,
+                            };
+                            js.logical(left, LogicalOperator::Or, right)
+                        });
+                if outermost {
+                    self.shared_places.replace(None);
+                }
+                condition
             }
             Pattern::Tuple(fields) => self.field_conditions(fields, place, |index, place| {
                 place.index(PatternIndex::Number(index))

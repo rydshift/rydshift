@@ -7,6 +7,7 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 
 use super::{Matched, Stage, all, not, tested};
 use crate::body::Lowering;
+use crate::body::addressed_references::bound::optional_place;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
@@ -14,6 +15,7 @@ use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as Sw
 pub(crate) struct Alternative {
     pub(crate) holds: SwiftExpression,
     pub(crate) bindings: Vec<(LocalId, SwiftExpression)>,
+    pub(crate) places: Vec<(LocalId, SwiftExpression)>,
 }
 
 impl Lowering<'_, '_> {
@@ -110,7 +112,12 @@ impl Lowering<'_, '_> {
                     (local, value)
                 })
                 .collect();
-            results.push(Alternative { holds, bindings });
+            // Where what a staged deref gives lies is the call's to say, which it does not.
+            results.push(Alternative {
+                holds,
+                bindings,
+                places: Vec::new(),
+            });
         }
         matched.stages.push(Stage {
             conditions: std::mem::take(&mut matched.conditions),
@@ -130,6 +137,38 @@ impl Lowering<'_, '_> {
         let Some((last, leading)) = each.split_last() else {
             return Some(());
         };
+        for (local, _) in &last.places {
+            let lying = |alternative: &Alternative| {
+                alternative
+                    .places
+                    .iter()
+                    .find_map(|(placed, lying)| (placed == local).then(|| lying.clone()))
+            };
+            let mut body = Vec::new();
+            for alternative in leading {
+                let Some(lying) = lying(alternative) else {
+                    body.clear();
+                    break;
+                };
+                body.push(Statement::If {
+                    condition: alternative.holds.clone(),
+                    then: vec![Statement::Return(Some(lying))],
+                    otherwise: None,
+                });
+            }
+            // One an alternative names no place of is refused where it is read.
+            if body.is_empty() {
+                continue;
+            }
+            body.push(Statement::Return(lying(last)));
+            let chosen = SwiftExpression::Closure {
+                params: Vec::new(),
+                throws: None,
+                output: optional_place(),
+                body,
+            };
+            matched.places.push((*local, chosen.call(Vec::new())));
+        }
         if last.bindings.is_empty() {
             return Some(());
         }

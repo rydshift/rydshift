@@ -126,3 +126,48 @@ pub enum Pattern {
         pattern: Box<Pattern>,
     },
 }
+
+impl Pattern {
+    /// Each local the pattern binds, with how it binds it, in the order the pattern writes them.
+    pub fn bound_locals(&self) -> Vec<(LocalId, &BindingRead)> {
+        match self {
+            Pattern::Wildcard
+            | Pattern::Never
+            | Pattern::Literal { .. }
+            | Pattern::Range { .. } => Vec::new(),
+            Pattern::Binding { local, read } => vec![(*local, read)],
+            Pattern::BindingAt {
+                local,
+                read,
+                pattern,
+            } => std::iter::once((*local, read))
+                .chain(pattern.bound_locals())
+                .collect(),
+            Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
+                pattern.bound_locals()
+            }
+            // Every alternative binds the same locals.
+            Pattern::Or { alternatives, .. } => alternatives
+                .first()
+                .map(Self::bound_locals)
+                .unwrap_or_default(),
+            Pattern::Tuple(fields)
+            | Pattern::Adt { fields, .. }
+            | Pattern::StdAdt { fields, .. } => fields
+                .iter()
+                .flat_map(|(_, field)| field.bound_locals())
+                .collect(),
+            Pattern::Slice {
+                prefix,
+                rest,
+                suffix,
+                ..
+            } => prefix
+                .iter()
+                .chain(rest.iter().map(|rest| rest.pattern.as_ref()))
+                .chain(suffix)
+                .flat_map(Self::bound_locals)
+                .collect(),
+        }
+    }
+}
