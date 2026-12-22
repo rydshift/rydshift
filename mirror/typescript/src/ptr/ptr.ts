@@ -4,7 +4,7 @@ import type { Formatter } from "../fmt/fmt.ts";
 import { lengthPointer, objectPointer, pointer } from "../fmt/pointer.ts";
 import type { Hasher } from "../hash/hash.ts";
 import { address as objectAddress, layElements, PlaceAddress, Placed, placeElements, placePart, reserved, rowAddress } from "../lang/address.ts";
-import type { Dyn } from "../lang/dyn.ts";
+import { type Dyn, isDyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
 import { deref, isRef, PlacedRef, placeOfRef, type Ref, ref } from "../lang/ref.ts";
@@ -218,8 +218,9 @@ function vtableAddress(target: Dyn<unknown> | null): bigint {
 }
 
 /** The data a pointer to a trait object points at, as a thin pointer: `ptr as *const T`. */
-export function dynData(target: Dyn<unknown> | null): Thin {
+export function dynData(target: unknown): Thin {
 	if (target === null) return null;
+	if (!isDyn(target)) return target;
 	if (target.place === undefined) return target.data;
 	// Data held by value lies where the object was made of it.
 	const data = target.data;
@@ -238,6 +239,17 @@ export function asRef<T>(target: T | null): Option<T> {
 /** A part a placed getter gives as the reference to its place, where the program keeps that. */
 export function keptPart<T>(reference: Ref<T>): Ref<T> {
 	return reference;
+}
+
+/**
+ * A part a placed getter gives as the object it refers to, which lies where its `Ref` is placed:
+ * the program reads the addresses of references to it.
+ */
+export function objectPart<T>(reference: Ref<T>): T {
+	const value = reference.v;
+	const place = placeOfRef(reference);
+	if (typeof value === "object" && value !== null && place !== undefined) placePart(value, place);
+	return value;
 }
 
 /** A part a placed getter gives as the value it refers to, where the program reads no place of it. */

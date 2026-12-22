@@ -2,6 +2,7 @@
 
 mod called;
 mod crossing;
+mod lent;
 mod taken;
 mod trait_functions;
 
@@ -14,7 +15,7 @@ use rydshift_ir::expression::{Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{LocalId, SpanId, StdPanicSite};
-use rydshift_ir::types::{Ty, Type, Tys};
+use rydshift_ir::types::{Type, Tys};
 
 use super::super::body::Dest;
 use super::super::js::Param as JsParam;
@@ -113,31 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 flag,
             });
         }
-        // What it borrows of a part of a local it reads through a binding of its own, which
-        // owns nothing.
-        for capture in lent {
-            let hint = self
-                .body
-                .get()
-                .and_then(|body| body.local(capture.local))
-                .map_or_else(|| "lent".to_string(), |declared| value_case(&declared.name));
-            let value = match self.supplied(capture.local) {
-                Some(param) => js.ident(&param),
-                None => self.compile_expr(&capture.value),
-            };
-            let read = self.temp(&hint);
-            // A slice is held as a reference to it is, which may be a mutable one's view.
-            let held = if self.resolved_slice_element(&capture.value.ty).is_some() {
-                Type::Reference {
-                    mutable: false,
-                    pointee: Ty::new(capture.value.ty.clone()),
-                }
-            } else {
-                capture.value.ty.clone()
-            };
-            self.push(js.let_decl(&read, Some(self.compile_type(&held)), Some(value), true));
-            taken.push((capture.local, self.local_name(capture.local), read));
-        }
+        taken.extend(self.lent_reads(lent));
         for (local, _, captured) in &taken {
             self.locals.borrow_mut().insert(*local, captured.clone());
         }

@@ -15,4 +15,5 @@ export type Utf8ChunkType = Utf8ChunkObject;
 export type { StrPattern } from "./str.ts";
 export type { DecodeUtf16, EncodeUtf16 } from "./utf16.ts";
 export type { Utf8Chunks } from "./lossy.ts";
+export type { PlacedIndices, PlacedPieces } from "./placed-pieces.ts";
 export { measureInUtf16 } from "./utf8.ts";

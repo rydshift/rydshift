@@ -98,7 +98,12 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let value = self.compile_expr(operand);
         if let CoercionKind::FunctionTraitObject { trait_id, vtable } = kind {
-            return self.callable_with_vtable(value, *trait_id, *vtable, expression.span);
+            return self.callable_with_vtable(
+                (value, &expression.ty),
+                *trait_id,
+                *vtable,
+                expression.span,
+            );
         }
         if let CoercionKind::TraitObject {
             trait_id,

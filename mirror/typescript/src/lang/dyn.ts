@@ -19,6 +19,11 @@ export interface Dyn<Vtable, Data = unknown> {
 	readonly vtable: Vtable;
 }
 
+/** Whether `value`, a trait object of a type TypeScript writes as `unknown`, is a `Dyn`. */
+export function isDyn(value: unknown): value is Dyn<unknown> {
+  return typeof value === "object" && value !== null && "data" in value && "vtable" in value;
+}
+
 interface FormatRecord {
   fmt(value: unknown, formatter: Formatter): unknown;
 }

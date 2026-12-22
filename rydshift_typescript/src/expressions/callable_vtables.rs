@@ -3,17 +3,19 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::coercion::CallableVtable;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// `callable` made a trait object of `trait_id`, with the vtable of the type `vtable` names.
+    /// `callable`, of `ty`, made a trait object of `trait_id`, with the vtable of the type `vtable`
+    /// names: an `Rc` or an `Arc` of one keeps it on the callable it shares.
     pub(super) fn callable_with_vtable(
         &self,
-        callable: JsExpression<'a>,
+        (callable, ty): (JsExpression<'a>, &Type),
         trait_id: StdTrait,
         vtable: CallableVtable,
         span: SpanId,
@@ -33,8 +35,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         };
+        let made = match ty {
+            Type::Std(StdType::Rc, _) => "countedCallableObject",
+            _ => "callableObject",
+        };
         self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "callableObject"),
+            self.runtime_member(RuntimeValue::Ptr, made),
             [callable, identity, self.js.string(&format!("{trait_id:?}"))],
         )
     }

@@ -216,6 +216,8 @@ runtime_names! {
         EncodeUtf16 => "EncodeUtf16",
         DecodeUtf16 => "DecodeUtf16",
         Utf8Chunks => "Utf8Chunks",
+        PlacedPieces => "PlacedPieces",
+        PlacedIndices => "PlacedIndices",
         CStrBytes => "CStrBytes",
         RepeatIter => "RepeatIter",
         RepeatNIter => "RepeatNIter",

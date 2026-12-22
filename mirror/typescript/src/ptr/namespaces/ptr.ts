@@ -35,6 +35,7 @@ export {
 	kept,
 	keptPart,
 	laidOut,
+	objectPart,
 	objectPlace,
 	placeAddress,
 	placed,
@@ -74,6 +75,7 @@ export {
 	CallablePartialEq,
 	CallablePartialOrd,
 	CallablePointer,
+	countedCallableObject,
 	CountedCallablePointer,
 } from "../callables.ts";
 export { boxPlace, CellClone, CellDefault, CellError, danglingCell, danglingObject } from "../boxes.ts";

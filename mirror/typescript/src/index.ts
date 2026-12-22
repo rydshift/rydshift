@@ -143,7 +143,7 @@ export {
 export type { CharTryFromErrorType, ParseCharErrorType, ToLowercaseType, ToUppercaseType, TryFromCharErrorType } from "./char/index.ts";
 export { DecodeUtf16Error, FromUtf8Error, measureInUtf16, Str, Utf8Chunk, Utf8Error } from "./str/index.ts";
 export type { DecodeUtf16ErrorType, FromUtf8ErrorType, Utf8ChunkType, Utf8ErrorType } from "./str/index.ts";
-export type { DecodeUtf16, EncodeUtf16, StrPattern, Utf8Chunks } from "./str/index.ts";
+export type { DecodeUtf16, EncodeUtf16, PlacedIndices, PlacedPieces, StrPattern, Utf8Chunks } from "./str/index.ts";
 export { RustString } from "./string/index.ts";
 export type { RustStringType } from "./string/index.ts";
 export { Ascii, Cast } from "./num/index.ts";

@@ -105,6 +105,18 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .insert(site, name);
         }
         for (local, size) in sizes {
+            // A closure's lent local lies where what it lends does, which the closure names.
+            if self.place_addresses.borrow().places.lent.contains(&local) {
+                continue;
+            }
+            self.reserve_storage(local, size, &mut statements);
+        }
+        statements
+    }
+
+    /// Reserves the storage of `local`, of `size` bytes, declaring it in `statements`.
+    fn reserve_storage(&self, local: LocalId, size: u64, statements: &mut Vec<Statement<'a>>) {
+        {
             let declared = self.body.get().and_then(|body| body.local(local));
             // An object has an address of its own, which `&local` is too.
             if declared.is_some_and(|declared| !self.held_by_value(&declared.ty)) {
@@ -112,7 +124,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .borrow_mut()
                     .storage
                     .insert(local, Storage::Object(size));
-                continue;
+                return;
             }
             let wanted =
                 declared.map_or_else(|| "place".to_owned(), |declared| value_case(&declared.name));
@@ -126,7 +138,40 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .storage
                 .insert(local, Storage::Reserved(name));
         }
-        statements
+    }
+
+    /// Where `local`, the local a closure reads `lent`, a part of a local it borrows shared,
+    /// through, lies: where that part does, or storage of its own where that cannot be named.
+    pub(crate) fn place_lent(&self, local: LocalId, lent: &Expression) {
+        let Some(size) = self
+            .place_addresses
+            .borrow()
+            .places
+            .storage
+            .get(&local)
+            .copied()
+        else {
+            return;
+        };
+        let Some(lying) = self.place_address(lent, None) else {
+            let mut statements = Vec::new();
+            self.reserve_storage(local, size, &mut statements);
+            for statement in statements {
+                self.push(statement);
+            }
+            return;
+        };
+        let wanted = self
+            .body
+            .get()
+            .and_then(|body| body.local(local))
+            .map_or_else(|| "lent".to_owned(), |declared| value_case(&declared.name));
+        let name = self.temp(&format!("{wanted}Address"));
+        self.push(self.js.let_decl(&name, None, Some(lying), true));
+        self.place_addresses
+            .borrow_mut()
+            .storage
+            .insert(local, Storage::Reserved(name));
     }
 
     /// `Ptr.storage(size)`: storage of `size` bytes no other place shares.
@@ -259,33 +304,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.within_size(within?)?,
             ],
         ))
-    }
-
-    /// Where the borrow at `span` lies where rustc promotes it to a constant of its own: in
-    /// storage the module reserves once, as Rust's static is one wherever the borrow is made.
-    pub(crate) fn promoted_place(&self, span: SpanId) -> Option<JsExpression<'a>> {
-        let size = self.body.get()?.promoted(span)?;
-        let key = format!("promoted:{}:{}", span.krate.0, span.index);
-        let known = self
-            .hoisted_pointers
-            .borrow()
-            .iter()
-            .find(|(hoisted, _)| *hoisted == key)
-            .map(|(_, name)| name.clone());
-        if let Some(name) = known {
-            return Some(self.js.ident(&name));
-        }
-        // Module-level, named by the borrow, as no name of the program's can be.
-        let name = format!("promoted${}_{}", span.krate.0, span.index);
-        let reserved = self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, "storage"),
-            [self.js.bigint(&size.to_string())],
-        );
-        self.object_registrations
-            .borrow_mut()
-            .push(self.js.let_decl(&name, None, Some(reserved), true));
-        self.hoisted_pointers.borrow_mut().push((key, name.clone()));
-        Some(self.js.ident(&name))
     }
 
     /// `ptr.placeAddress(local)`, of the pointer `local`.

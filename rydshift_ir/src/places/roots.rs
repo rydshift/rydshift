@@ -223,6 +223,9 @@ pub struct AddressedPlaces {
     pub storage: BTreeMap<LocalId, u64>,
     pub referring: BTreeSet<LocalId>,
     pub temporaries: Vec<(BorrowSite, u64)>,
+    /// The locals closures read the parts of locals they borrow shared through, which lie where
+    /// those parts do.
+    pub lent: BTreeSet<LocalId>,
 }
 
 /// Notes that the temporary the borrow at `site` is of takes `size` bytes.
@@ -246,7 +249,11 @@ impl AddressedPlaces {
         let mut referring = BTreeSet::new();
         let mut temporaries: Vec<(BorrowSite, u64)> = Vec::new();
         let mut initialized: Vec<(LocalId, Option<LocalId>, Option<LocalId>)> = Vec::new();
+        let mut lent = BTreeSet::new();
         visit_expression(&body.value, &mut |expression| match &expression.kind {
+            ExpressionKind::Closure { lent: parts, .. } => {
+                lent.extend(parts.iter().map(|part| part.local));
+            }
             ExpressionKind::Borrow { mutable, place }
                 if if *mutable {
                     addressed_mutably(&place.ty)
@@ -336,6 +343,7 @@ impl AddressedPlaces {
             storage,
             referring,
             temporaries,
+            lent,
         }
     }
 }

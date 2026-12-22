@@ -234,6 +234,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if let ExpressionKind::Call { call, arguments } = &inner.kind {
             return self.gives_ref(call, arguments, &inner.ty, inner.span);
         }
+        // The crate's constant gives the `Ref` its value is made as.
+        if let ExpressionKind::Constant { symbol, .. } = &inner.kind {
+            return matches!(self.index.item_of(*symbol), Some(Item::Constant(_)));
+        }
         // A place is held where it lies, and what a callable gives is as its signature holds it.
         matches!(
             inner.kind,

@@ -14,9 +14,12 @@ use rydshift_ir::types::{Type, Tys};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
+use super::super::runtime::iterator::IterMethod;
+use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::types::boxed::boxed_mutable_reference;
 use super::deque_members::deque_object_member;
+use super::placed_getters::ObjectsGiven;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn collection_method(
@@ -415,11 +418,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         }
-        // A getter gives the places of what it gives where the crate reads their addresses.
-        let member = self
-            .placed_collection_getter(call, parts, &mut values, span)
-            .unwrap_or(member);
-        js.call(self.runtime_member(namespace, member), values)
+        // A getter gives the places of what it gives where the crate reads their addresses: an
+        // object as itself, placed where it lies.
+        let Some(placed) = self.placed_collection_getter(call, parts, &mut values, span) else {
+            return js.call(self.runtime_member(namespace, member), values);
+        };
+        let given = js.call(self.runtime_member(namespace, placed.member), values);
+        let mapped = match placed.objects {
+            None => return given,
+            Some(ObjectsGiven::One) => {
+                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str())
+            }
+            Some(ObjectsGiven::Each) => {
+                self.runtime_member(RuntimeValue::Iter, IterMethod::Map.as_str())
+            }
+        };
+        js.call(
+            mapped,
+            [given, self.runtime_member(RuntimeValue::Ptr, "objectPart")],
+        )
     }
 }
 

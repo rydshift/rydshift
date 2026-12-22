@@ -32,6 +32,15 @@ export function callableObject<T extends object>(callable: T, identity: string, 
 	return callable;
 }
 
+/**
+ * `shared`, an `Rc` or an `Arc` of a callable made a trait object of `trait`: the vtable is the
+ * callable's, which every clone of the pointer shares.
+ */
+export function countedCallableObject<T extends Rc<object>>(shared: T, identity: string, trait: string): T {
+	callableObject(shared.value, identity, trait);
+	return shared;
+}
+
 /** The vtable of each trait of functions the vtable of a trait object holds, by trait. */
 const held = new WeakMap<object, Map<string, object>>();
 

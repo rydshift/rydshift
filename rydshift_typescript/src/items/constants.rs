@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression, Statement};
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead, ThreadLocalInit};
+use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -61,7 +62,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.start_body(&constant.body);
         let exported = self.naming.exports.contains(&constant.symbol);
         let mut value = None;
-        let computed = self.collect(|| value = Some(self.expression(&constant.body.value)));
+        // An addressed reference is made as the `Ref` of where its referent lies.
+        let computed = self.collect(|| {
+            value = Some(if self.addressed_reference(&constant.ty) {
+                self.compile_addressed(&constant.body.value, Keeping::Elsewhere)
+            } else {
+                self.expression(&constant.body.value)
+            });
+        });
         let value = match value {
             Some(value) => value,
             None => self.rejected(

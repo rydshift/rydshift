@@ -400,6 +400,17 @@ impl<'a> Js<'a> {
         Expression::new_assignment_expression(SPAN, AssignmentOperator::Assign, target, value, self)
     }
 
+    /// `name ??= value`: `value` the first time, and what it was then after.
+    pub fn assign_once(&self, name: &str, value: Expression<'a>) -> Expression<'a> {
+        Expression::new_assignment_expression(
+            SPAN,
+            AssignmentOperator::LogicalNullish,
+            self.target_ident(name),
+            value,
+            self,
+        )
+    }
+
     pub fn target_ident(&self, name: &str) -> AssignmentTarget<'a> {
         AssignmentTarget::new_assignment_target_identifier(SPAN, self.ident_str(name), self)
     }

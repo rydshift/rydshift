@@ -31,6 +31,7 @@ pub(crate) mod pointer_calls;
 pub(crate) mod pointer_records;
 pub(crate) mod pointers;
 pub(crate) mod program_callables;
+mod promoted;
 pub(crate) mod properties;
 mod provided;
 mod ranges;
@@ -358,6 +359,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: false,
                 place,
             } => {
+                if let Some(promoted) = self.promoted_object(expression, place) {
+                    return promoted;
+                }
                 let held = self.compile_held(without_copy(place));
                 self.placed_part(held, expression, place)
             }

@@ -147,6 +147,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 (RuntimeType::MapIter, vec![source, output])
             }
             StdIterator::BTreeSetRange => (RuntimeType::UncountedIter, vec![item]),
+            // Placed text is searched by the runtime's class that places each piece it finds,
+            // whose match offsets are numbers unless every integer is a bigint.
+            StdIterator::StrPieces if self.places_pieces() => {
+                if matches!(arguments.first(), Some(Type::Tuple(_))) {
+                    let index = if self.program.integers == IntegerHolding::Bigint {
+                        js.ty_bigint()
+                    } else {
+                        js.ty_number()
+                    };
+                    (RuntimeType::PlacedIndices, vec![index])
+                } else {
+                    (RuntimeType::PlacedPieces, Vec::new())
+                }
+            }
             // The pieces of a search of text are each the runtime's class of its own.
             StdIterator::StrPieces => (RuntimeType::Iter, vec![item]),
             StdIterator::BTreeSetDifference => (RuntimeType::BTreeSetDifference, vec![item]),

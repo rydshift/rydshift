@@ -101,15 +101,34 @@ impl<'ir> TsCodegen<'ir, '_> {
 
     /// Refuses the receiver `receiver` of `function`, an impl's method, where its trait's method
     /// keeps the place of its receiver and the type is held by value but not addressed: a call
-    /// through a trait object hands it the place, which addressing its type takes.
+    /// through a trait object hands it the place, which addressing its type takes. Where the impl
+    /// keeps it and the trait does not, the trait's `Self` is refused, which addressing keeps.
     pub(crate) fn refuse_unkept_receiver(&self, function: &Function, receiver: Option<&Type>) {
-        if let Some(receiver) = receiver
-            && self
-                .requirement_of(function.symbol)
-                .is_some_and(|method| self.kept_receiver(method))
-            && let Some(span) = self.body.get().map(|body| body.value.span)
-        {
+        let (Some(receiver), Some(method), Some(span)) = (
+            receiver,
+            self.requirement_of(function.symbol),
+            self.body.get().map(|body| body.value.span),
+        ) else {
+            return;
+        };
+        if self.kept_receiver(method) {
             self.refuse_unaddressed(receiver, span);
+            return;
+        }
+        if let (
+            Type::Reference {
+                mutable: false,
+                pointee: kept,
+            },
+            Some(Type::Reference {
+                mutable: false,
+                pointee: declared,
+            }),
+        ) = (receiver, method.params.first())
+            && matches!(declared.as_ref(), Type::Parameter(parameter) if parameter.is_self)
+            && self.addressed_pointee(kept)
+        {
+            self.unplaced(declared, span);
         }
     }
 

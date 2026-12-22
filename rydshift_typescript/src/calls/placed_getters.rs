@@ -23,6 +23,22 @@ enum Given {
     Entries,
 }
 
+/// How the result of a placed getter holds the `Ref`s of objects it gives, which are mapped to
+/// the objects, each placed where its `Ref` lies.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum ObjectsGiven {
+    /// An option of one.
+    One,
+    /// An iterator of each.
+    Each,
+}
+
+/// The placed getter of a collection's call: its member, and how what it gives holds objects.
+pub(crate) struct PlacedGetter {
+    pub(crate) member: &'static str,
+    pub(crate) objects: Option<ObjectsGiven>,
+}
+
 /// How a getter lends what it gives.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Lent {
@@ -35,6 +51,14 @@ impl<'a> TsCodegen<'_, 'a> {
     /// the addresses of references to it.
     fn places_element(&self, element: &Type) -> bool {
         self.addressed_pointee(element)
+    }
+
+    /// Whether a getter that lends `part`, an object, places it where it lies: where the crate
+    /// reads the addresses of references to it, which are otherwise where it alone lies.
+    fn places_object(&self, part: &Type) -> bool {
+        !matches!(part, Type::Unit | Type::TraitObject(_))
+            && !self.held_by_value(part)
+            && self.addressed.own().holds(part)
     }
 
     /// The row of elements `value` is, the receiver of the getter at `span` of a slice, a vector
@@ -127,7 +151,7 @@ impl<'a> TsCodegen<'_, 'a> {
         parts: &[Type],
         values: &mut Vec<JsExpression<'a>>,
         span: SpanId,
-    ) -> Option<&'static str> {
+    ) -> Option<PlacedGetter> {
         let operation = call.operation;
         let (given, lent) = given_parts(call.kind, operation)?;
         let (key, value) = match call.kind {
@@ -138,7 +162,10 @@ impl<'a> TsCodegen<'_, 'a> {
             | CollectionKind::BinaryHeap
             | CollectionKind::LinkedList => (parts.first(), None),
         };
-        let placed = |part: Option<&Type>| part.is_some_and(|part| self.places_element(part));
+        let object = |part: Option<&Type>| part.is_some_and(|part| self.places_object(part));
+        let placed = |part: Option<&Type>| {
+            part.is_some_and(|part| self.places_element(part)) || object(part)
+        };
         let places = match given {
             Given::Keys => placed(key),
             Given::Values => placed(value),
@@ -167,15 +194,27 @@ impl<'a> TsCodegen<'_, 'a> {
                     (Lent::Shared, Some(part)) => self.places_element(part),
                     (Lent::Mutable | Lent::Shared, None) => false,
                 };
-                self.runtime_member(
-                    RuntimeValue::Ptr,
-                    if kept { "keptPart" } else { "valuePart" },
-                )
+                let member = if kept {
+                    "keptPart"
+                } else if object(part) {
+                    "objectPart"
+                } else {
+                    "valuePart"
+                };
+                self.runtime_member(RuntimeValue::Ptr, member)
             };
             values.push(part(key, Lent::Shared));
             values.push(part(value, lent));
         }
-        placed_member(call.kind, operation)
+        let objects = match given {
+            Given::Keys => object(key),
+            Given::Values => object(value),
+            Given::Entries => false,
+        };
+        Some(PlacedGetter {
+            member: placed_member(call.kind, operation)?,
+            objects: objects.then(|| gives_one(operation)),
+        })
     }
 
     /// The function that lays out a collection of `kind` as `layout` says, and what it takes after
@@ -291,6 +330,27 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<(
         Some(given)
     } else {
         Some((Given::Keys, given.1))
+    }
+}
+
+/// How the placed getter `operation` gives what it gives: one, or each of an iterator.
+fn gives_one(operation: CollectionOperation) -> ObjectsGiven {
+    if matches!(
+        operation,
+        CollectionOperation::Get
+            | CollectionOperation::GetMut
+            | CollectionOperation::First
+            | CollectionOperation::Last
+            | CollectionOperation::Front
+            | CollectionOperation::Back
+            | CollectionOperation::FrontMut
+            | CollectionOperation::BackMut
+            | CollectionOperation::FirstKeyValue
+            | CollectionOperation::LastKeyValue
+    ) {
+        ObjectsGiven::One
+    } else {
+        ObjectsGiven::Each
     }
 }
 
