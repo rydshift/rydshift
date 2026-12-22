@@ -33,6 +33,12 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdType::Chars | StdType::CharIndices => RuntimeType::TextIter,
             StdType::BTreeMapRange => RuntimeType::UncountedIter,
+            // A search of text the crate reads the addresses of places each piece it finds.
+            StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines
+                if self.places_pieces() =>
+            {
+                return self.runtime_type(RuntimeType::PlacedPieces);
+            }
             StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => RuntimeType::Iter,
             StdType::VecSplice => RuntimeType::SpliceIter,
             StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => RuntimeType::Iter,
