@@ -1,20 +1,24 @@
 // The entries of a map whose hasher no program sees (`RandomState`'s), in the order they were
 // inserted, which is one order that hasher gives. The store keeps the shape of Rust's table, how
 // many buckets it has and how much room is left, so it grows, and hashes every key again, when
-// Rust's does.
+// Rust's does. An entry whose place the program reads takes a free bucket of the table then, and
+// keeps it while the table lasts: one placement that hasher gives.
 
 import { unwinding } from "../../../lang/panic.ts";
 import type { Group } from "../raw/group.ts";
 import { bucketMaskToCapacity } from "../raw/table.ts";
 import { bucketsFor, checkedBuckets, hashCapacityOverflow, reservation } from "../raw/capacity.ts";
 import { type Count, exactCount } from "../../../vec/capacity.ts";
-import type { Located, Pair, Rehash, Store } from "./store.ts";
+import type { Bucket, Located, Pair, Rehash, Store } from "./store.ts";
 
 export class InsertedStore<K, V> implements Store<K, V> {
   /** The entries of keys hashing cannot show and JavaScript compares as Rust does, by key. */
   readonly native: Map<unknown, Pair<K, V>> | null;
   readonly buckets = new Map<bigint, Pair<K, V>[]>();
   readonly pairs = new Set<Pair<K, V>>();
+  /** The table's buckets, once the program reads the place of an entry, and the entry in each. */
+  private laid: (Pair<K, V> | undefined)[] | null = null;
+  private readonly bucketOf = new Map<Pair<K, V>, number>();
 
   constructor(
     readonly group: Group,
@@ -93,10 +97,30 @@ export class InsertedStore<K, V> implements Store<K, V> {
     }
     this.pairs.delete(pair);
     this.growthLeft += 1;
+    const index = this.bucketOf.get(pair);
+    if (this.laid !== null && index !== undefined) this.laid[index] = undefined;
+    this.bucketOf.delete(pair);
   }
 
   entries(): Located<K, V>[] {
     return Array.from(this.pairs, (pair) => ({ pair, index: -1 }));
+  }
+
+  bucket(entry: Located<K, V>): Bucket {
+    this.laid ??= new Array<Pair<K, V> | undefined>(this.bucketMask + 1).fill(undefined);
+    const known = this.bucketOf.get(entry.pair);
+    if (known !== undefined) return { slots: this.laid, index: known };
+    const index = this.laid.indexOf(undefined);
+    if (index === -1) throw new Error("a hash map's table has no bucket free for an entry it holds");
+    this.laid[index] = entry.pair;
+    this.bucketOf.set(entry.pair, index);
+    return { slots: this.laid, index };
+  }
+
+  /** The entries move to a table made again, and take their buckets as their places are read. */
+  private relay(): undefined {
+    this.laid = null;
+    this.bucketOf.clear();
   }
 
   /**
@@ -115,6 +139,7 @@ export class InsertedStore<K, V> implements Store<K, V> {
   shrinkTo(minimum: number, rehash: Rehash<K, V>): undefined {
     const wanted = Math.max(this.pairs.size, minimum);
     if (wanted === 0) {
+      this.relay();
       this.bucketMask = 0;
       this.growthLeft = 0;
       return;
@@ -128,6 +153,7 @@ export class InsertedStore<K, V> implements Store<K, V> {
   private resize(capacity: number, rehash: Rehash<K, V>): undefined {
     for (const pair of this.pairs) rehash(pair);
     const buckets = bucketsFor(capacity, this.group, this.entrySize);
+    this.relay();
     this.bucketMask = buckets - 1;
     this.growthLeft = bucketMaskToCapacity(buckets - 1) - this.pairs.size;
   }
@@ -136,11 +162,14 @@ export class InsertedStore<K, V> implements Store<K, V> {
     this.native?.clear();
     this.buckets.clear();
     this.pairs.clear();
+    this.laid?.fill(undefined);
+    this.bucketOf.clear();
     this.growthLeft = bucketMaskToCapacity(this.bucketMask);
   }
 
   forsake(): undefined {
     this.clearNoDrop();
+    this.relay();
     this.bucketMask = 0;
     this.growthLeft = 0;
   }

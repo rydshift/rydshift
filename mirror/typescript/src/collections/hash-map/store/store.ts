@@ -13,6 +13,12 @@ export interface Located<K, V> {
   readonly index: number;
 }
 
+/** The buckets of Rust's table, as an array of one slot each, and the one an entry is in. */
+export interface Bucket {
+  readonly slots: readonly unknown[];
+  readonly index: number;
+}
+
 /** What hashes an entry's key again when the store moves it. */
 export type Rehash<K, V> = (pair: Pair<K, V>) => bigint;
 
@@ -39,6 +45,8 @@ export interface Store<K, V> {
   remove(entry: Located<K, V>): undefined;
   /** The entries in the order the map iterates. */
   entries(): Located<K, V>[];
+  /** The bucket `entry` is in, where the program reads its place. */
+  bucket(entry: Located<K, V>): Bucket;
   /**
    * Makes room for `additional` more entries, hashing each key again when entries move: whether
    * the room can be counted and laid out, the store left as it was where it cannot.

@@ -20,7 +20,7 @@ import {
 } from "../raw/table.ts";
 import type { Count } from "../../../vec/capacity.ts";
 import { EMPTY } from "../raw/group.ts";
-import type { Located, Pair, Rehash, Store } from "./store.ts";
+import type { Bucket, Located, Pair, Rehash, Store } from "./store.ts";
 
 export class ProbedStore<K, V> implements Store<K, V> {
   readonly hashed = true;
@@ -74,6 +74,10 @@ export class ProbedStore<K, V> implements Store<K, V> {
 
   entries(): Located<K, V>[] {
     return fullIndices(this.table).map((index) => this.held(index));
+  }
+
+  bucket(entry: Located<K, V>): Bucket {
+    return { slots: this.table.slots, index: entry.index };
   }
 
   tryReserve(additional: Count, rehash: Rehash<K, V>, drop?: (pair: Pair<K, V>) => void): boolean {

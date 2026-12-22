@@ -3,8 +3,8 @@ import { indexRef } from "../src/lang/ref.ts";
 import { address, at, fixed, laidOut, placeAddress, placed, storage } from "../src/ptr/ptr.ts";
 import { unwrapSome } from "../src/option/option.ts";
 import { firstMut, iterMut } from "../src/vec/indexing.ts";
-import { insert, newHashMap } from "../src/collections/hash-map/hash-map.ts";
-import { getPlaced as getMapPlaced, keysPlaced, laidOutEntries } from "../src/collections/hash-map/placed.ts";
+import { insert, newHashMap, remove } from "../src/collections/hash-map/hash-map.ts";
+import { getPlaced as getMapPlaced, keysPlaced, laidOutEntries, valuesPlaced } from "../src/collections/hash-map/placed.ts";
 import { WIDE } from "../src/collections/hash-map/raw/group.ts";
 import { newVecDeque, pushBack } from "../src/collections/vec-deque/vec-deque.ts";
 import { frontPlaced, getPlaced, laidOutElements } from "../src/collections/vec-deque/placed.ts";
@@ -75,6 +75,26 @@ describe("entry places", () => {
 		if (value === null || again === null || key === null) return;
 		expect(address(unwrapSome(value))).toBe(address(unwrapSome(again)));
 		expect(address(unwrapSome(value)) - address(unwrapSome(key))).toBe(4n);
+	});
+
+	it("places the entries of a map whose hasher no program sees in the buckets of one table", () => {
+		const map = laidOutEntries(newHashMap<number, number>(NumberHash, NumberEq, undefined, WIDE), 12n, 4n, 0n, 4n);
+		for (const key of [1, 2, 3, 4, 5]) insert(map, key, key * 10);
+		const spaced = (): void => {
+			const lying = valuesPlaced(map).asSlice().map(address).sort((left, right) => (left < right ? -1 : 1));
+			for (const [index, here] of lying.entries()) {
+				const before = lying[index - 1];
+				if (before === undefined) continue;
+				expect(here > before).toBe(true);
+				expect((here - before) % 12n).toBe(0n);
+			}
+		};
+		spaced();
+		remove(map, 3);
+		insert(map, 6, 60);
+		spaced();
+		for (const key of [7, 8, 9, 10, 11, 12, 13, 14]) insert(map, key, key * 10);
+		spaced();
 	});
 
 	it("places a deque's element in its slot, as each producer of it gives", () => {

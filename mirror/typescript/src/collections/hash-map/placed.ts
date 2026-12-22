@@ -1,8 +1,7 @@
 // A map's keys and values where the program reads the addresses of references to them: each lies
 // in its entry, the entries in the buckets of Rust's table, the last bucket first, as hashbrown
-// keeps them below its control bytes. A map whose hasher no program sees keeps no buckets, and
-// its entries lie apart, each where it was first read.
-import { layElements, PlaceAddress, elementPlace, reserved } from "../../lang/address.ts";
+// keeps them below its control bytes.
+import { layElements, elementPlace } from "../../lang/address.ts";
 import { fieldRef, type Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
@@ -12,7 +11,6 @@ import type { Hash, PartialEq } from "../../lang/traits.ts";
 import type { BuildHasher } from "../../hash/build.ts";
 import { type Borrow, locateBorrowed } from "./borrowed.ts";
 import type { HashMap } from "./hash-map.ts";
-import { ProbedStore } from "./store/probed.ts";
 import type { Located } from "./store/store.ts";
 
 /** How each laid-out map's entries are laid out: their size and where the key and value lie in one. */
@@ -42,15 +40,10 @@ function entryPart<K, V, S, P extends "key" | "value">(map: HashMap<K, V, S>, lo
   const layout = entryLayouts.get(map);
   if (layout === undefined) return reference;
   const offset = part === "key" ? layout.key : layout.value;
-  const store = map.store;
-  if (store instanceof ProbedStore) {
-    const slots = store.table.slots;
-    layElements(slots, layout.size, layout.align, undefined);
-    const lying = elementPlace(slots, slots.length - 1 - located.index);
-    return lying === undefined ? reference : placed(reference, lying.at(offset));
-  }
-  reserved(located.pair, layout.size);
-  return placed(reference, new PlaceAddress(located.pair, offset));
+  const { slots, index } = map.store.bucket(located);
+  layElements(slots, layout.size, layout.align, undefined);
+  const lying = elementPlace(slots, slots.length - 1 - index);
+  return lying === undefined ? reference : placed(reference, lying.at(offset));
 }
 
 /** The entry `key` borrows as, or null: an empty map hashes nothing, as `get` does. */
