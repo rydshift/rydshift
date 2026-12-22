@@ -36,7 +36,7 @@ impl Decode for Following {
 
 macro_rules! weak {
     ($module:ident, $pointer:ident, $dead:ident) => {
-        mod $module {
+        pub mod $module {
             use crate::__rydshift_extern_std::convert::TryFrom;
             use crate::__rydshift_extern_std::$module::{Weak, $pointer as Pointer};
             use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
@@ -54,10 +54,11 @@ macro_rules! weak {
             fn dropped<Value: ?Sized + Held + 'static>(
                 number: u64,
                 weak: u64,
+                extent: usize,
             ) -> Result<Weak<Value>, Malformed> {
                 with_links(|links| {
                     if found::<Value>(links, number).is_none() {
-                        let dead = Value::$dead();
+                        let dead = Value::$dead(extent);
                         let made: Link<Value> = Link::default();
                         links.name(number, address(dead.as_ptr()), Entry(Box::new(made)));
                         let link = found::<Value>(links, number).ok_or(Malformed::Shared)?;
@@ -76,7 +77,7 @@ macro_rules! weak {
             {
                 fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
                     if !bool::decode(input)? {
-                        return Ok(Weak::dangling());
+                        return Weak::dangling().ok_or(Malformed::Shared);
                     }
                     let number = u64::decode(input)?;
                     let lent = bool::decode(input)?;
@@ -84,7 +85,7 @@ macro_rules! weak {
                         Following::Foreign => return read_weak(input, lent),
                         Following::Dropped => {
                             let (_, weak): (u64, u64) = Decode::decode(input)?;
-                            dropped(number, weak)?
+                            dropped(number, weak, Value::dropped_extent(input)?)?
                         }
                         Following::Nothing => {
                             let _counted: (u64, u64) = Decode::decode(input)?;
@@ -129,13 +130,18 @@ macro_rules! weak {
                     let held = Self::decode(input)?;
                     let at = held.as_ptr();
                     held.forget();
-                    Ok(Some(aliased::<Self>(
-                        at.cast::<u8>().addr(),
-                        |found: &Self| crate::__rydshift_extern_core::ptr::eq(found.as_ptr(), at),
-                        // SAFETY: the program holds a weak reference to the allocation for as
-                        // long as the borrow lasts, and the one made is never dropped.
-                        || unsafe { Weak::from_raw(at) },
-                    ).cast_const()))
+                    Ok(Some(
+                        aliased::<Self>(
+                            at.cast::<u8>().addr(),
+                            |found: &Self| {
+                                crate::__rydshift_extern_core::ptr::eq(found.as_ptr(), at)
+                            },
+                            // SAFETY: the program holds a weak reference to the allocation for as
+                            // long as the borrow lasts, and the one made is never dropped.
+                            || unsafe { Weak::from_raw(at) },
+                        )
+                        .cast_const(),
+                    ))
                 }
             }
 
@@ -149,28 +155,30 @@ macro_rules! weak {
                 })
             }
 
-            /// A weak reference that points nowhere, which `Weak::new` makes of a sized type.
-            pub trait Dangling {
-                fn dangling() -> Self;
+            /// A weak reference that points nowhere, which `Weak::new` makes of a sized type. None
+            /// of a type whose metadata no pointer to nowhere has, of which the program holds no
+            /// such reference.
+            pub trait Dangling: Sized {
+                fn dangling() -> Option<Self>;
             }
 
             impl<Value> Dangling for Weak<Value> {
-                fn dangling() -> Self {
-                    Weak::new()
+                fn dangling() -> Option<Self> {
+                    Some(Weak::new())
                 }
             }
 
             impl Dangling for Weak<str> {
-                fn dangling() -> Self {
+                fn dangling() -> Option<Self> {
                     let nowhere: *const [u8] = Weak::<[u8; 0]>::new().into_raw();
                     // SAFETY: a pointer to nowhere names no allocation, whatever it points to.
-                    unsafe { Weak::from_raw(nowhere as *const str) }
+                    Some(unsafe { Weak::from_raw(nowhere as *const str) })
                 }
             }
 
             impl<Element> Dangling for Weak<[Element]> {
-                fn dangling() -> Self {
-                    Weak::<[Element; 0]>::new()
+                fn dangling() -> Option<Self> {
+                    Some(Weak::<[Element; 0]>::new())
                 }
             }
 

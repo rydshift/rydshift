@@ -24,6 +24,11 @@ export interface Wire<T, Input = T> extends Encoder<Input>, Parted {
    * names, as the allocation's last strong reference is let go of.
    */
   letGo?(link: bigint): undefined;
+  /**
+   * The metadata of a pointer to the value, where only a pointer knows its size: what the island
+   * makes a weak reference to it of once it is dropped.
+   */
+  extent?(value: T): bigint;
 }
 
 

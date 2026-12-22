@@ -235,7 +235,7 @@ mod aliased;
 mod foreign;
 mod link;
 mod pointers;
-mod weak;
+pub mod weak;
 
 /// What the support's export `shared_hold` answers: the host wrote a link, a reference the
 /// program made or let go of and whether the value has parts to give back, and is told whether

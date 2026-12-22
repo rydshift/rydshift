@@ -406,6 +406,8 @@ export function weak<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Weak<T
 			const within = writer.inside.get(link.id);
 			if (lent && within !== undefined) within.weak += 1;
 			link.counted(allocation, writer, 0, 1, follows === VALUE);
+			// The island makes its reference to a value dropped before it saw it of the pointer's metadata.
+			if (follows === DROPPED && value.extent !== undefined) writeU64(writer, value.extent(allocation.value));
 			if (!lent) weakHandedOver(handed, allocation);
 		},
 		decode(reader: Reader): Weak<T> {

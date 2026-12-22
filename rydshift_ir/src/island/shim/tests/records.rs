@@ -9,8 +9,8 @@ use crate::adt::Pointer;
 use crate::island::classification::handles::Instances;
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
-    Celled,
-    Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Celled, Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape,
+    Ways,
 };
 use crate::island::manifest::Position;
 
@@ -390,6 +390,13 @@ fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
             "impl<'held> {wire}::Give for crate::__rydshift_extern_std::boxed::Box<super::Words<'held>> {{"
         ),
         format!("{wire}::handle::Placed::of_words(address, extent)"),
+        // An `Rc` or an `Arc` of one is the box it is kept in, and a dead one is made of its
+        // pointer's metadata.
+        format!("impl<'held> {wire}::held::Held for super::Words<'held> {{"),
+        format!("{wire}::held::wide::dead_rc::<Self>(extent)"),
+        format!(
+            "impl<'held> {wire}::shared::weak::sync::Dangling for crate::__rydshift_extern_std::sync::Weak<super::Words<'held>> {{"
+        ),
     ] {
         assert!(wide.contains(&expected), "{expected} in {wide}");
     }

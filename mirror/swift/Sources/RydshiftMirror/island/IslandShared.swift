@@ -422,6 +422,9 @@ extension IslandCodecs {
                     writer.number(IslandFollowing.dropped.rawValue)
                     writer.number(UInt64(0))
                     writer.number(UInt64(first.weak &- 1))
+                    // The island makes its reference to a value dropped before it saw it of the
+                    // pointer's metadata.
+                    if let extent = value.extent { writer.number(extent(allocation.value)) }
                 } else {
                     writer.number(IslandFollowing.nothing.rawValue)
                     writer.uncounted()

@@ -128,7 +128,8 @@ public enum IslandCodecs {
                 reader.parts += 1
                 let address = try reader.number(Swift.UInt.self)
                 return IslandWideHandle(address: address, extent: try reader.number(Swift.UInt.self))
-            })
+            },
+            extent: { (value: IslandWideHandle) -> Swift.UInt in value.extent })
     }
 
     /// A slice of values that stay in the island, as where its elements are and how many, each

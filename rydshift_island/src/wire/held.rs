@@ -1,10 +1,13 @@
 //! The value of an allocation the program and the island share, as it crosses: read, written,
 //! and let go of without the program's destructors (`shared.rs`).
 
-use crate::__rydshift_extern_std::convert::TryFrom;
 use super::cells;
 use super::forget::Forget;
+use super::handle::Address;
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
+use crate::__rydshift_extern_std::convert::TryFrom;
+
+pub mod wide;
 
 use crate::__rydshift_extern_core::mem::{ManuallyDrop, MaybeUninit};
 use crate::__rydshift_extern_core::ptr;
@@ -47,8 +50,9 @@ macro_rules! pointed_declared {
         /// the program's, where it was the last: true where it was.
         fn $let_go(held: $module::$pointer<Self>, parted: Parted<'_>) -> Result<bool, TooLong>;
 
-        /// A weak reference to an allocation whose value was dropped.
-        fn $dead() -> $module::Weak<Self>;
+        /// A weak reference to an allocation whose value was dropped, of the value the metadata
+        /// `extent` is the word of, where only a pointer knows its size.
+        fn $dead(extent: usize) -> $module::Weak<Self>;
     )*};
 }
 
@@ -62,6 +66,17 @@ pub trait Held {
     /// Where the value `input` has next is already, the only value of an allocation.
     fn kept(_input: &Input<'_>) -> Option<*const Self> {
         None
+    }
+
+    /// Reads past where the value `kept` found is.
+    fn skip_kept(input: &mut Input<'_>) -> Result<(), Malformed> {
+        Address::decode(input).map(drop)
+    }
+
+    /// The word of the metadata of the program's pointer to a value it dropped before the island
+    /// saw it, which follows the counts of its allocation where only a pointer knows its size.
+    fn dropped_extent(_input: &mut Input<'_>) -> Result<usize, Malformed> {
+        Ok(0)
     }
 
     fn write(&self, output: &mut Vec<u8>) -> Result<(), TooLong>;
@@ -105,7 +120,7 @@ macro_rules! pointed {
             }
         }
 
-        fn $dead() -> $module::Weak<Value> {
+        fn $dead(_extent: usize) -> $module::Weak<Value> {
             let reserved = $module::$pointer::<Value>::new_uninit();
             let dead: *const MaybeUninit<Value> = $module::$pointer::downgrade(&reserved).into_raw();
             // SAFETY: a `MaybeUninit<Value>` is laid out as a `Value`, which a weak reference
@@ -175,7 +190,7 @@ macro_rules! pointed_unsized {
             Ok(last)
         }
 
-        fn $dead() -> $module::Weak<Self> {
+        fn $dead(_extent: usize) -> $module::Weak<Self> {
             $module::$pointer::downgrade(&$module::$pointer::<Self>::default())
         }
     )*};

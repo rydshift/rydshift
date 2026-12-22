@@ -6,7 +6,7 @@
 //! so are the references it holds. Of a value the island keeps by itself, the allocation is made
 //! where the value is kept.
 
-use rustc_middle::ty::{GenericArg, GenericArgsRef, Ty, TyKind, TypingEnv};
+use rustc_middle::ty::{GenericArg, GenericArgsRef, Ty, TyKind};
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::std_item::StdType;
@@ -46,9 +46,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         if self.handle(held, &mut Walked::default()) {
             return match held.kind() {
-                TyKind::Adt(adt, _) if held.is_sized(tcx, TypingEnv::fully_monomorphized()) => {
-                    self.kept_codec(held, *adt, walked)
-                }
+                TyKind::Adt(adt, _) => self.kept_codec(held, *adt, walked),
                 _ => Err(Refused::of(ty, Some(Why::Held))),
             };
         }

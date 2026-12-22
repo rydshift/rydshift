@@ -8,15 +8,15 @@
 //! The box is one an `Arc` or an `Rc` of the value is made of where it is (`shared`): each is laid
 //! out as two counts, one while the host holds the value, and then the value.
 
-use crate::__rydshift_extern_core::alloc::Layout;
 use crate::__rydshift_extern_core::mem::ManuallyDrop;
 use crate::__rydshift_extern_core::ptr::Pointee;
-use crate::__rydshift_extern_std::{alloc, boxed::Box, sync::Arc, vec::Vec};
+use crate::__rydshift_extern_std::{boxed::Box, sync::Arc, vec::Vec};
 use crate::__rydshift_extern_std::{ptr, slice};
 
 use super::homes::{self, Home};
 use super::{Decode, Encode, Handing, Input, Malformed, TooLong, cells, kept};
 
+pub(super) mod bits;
 mod extent;
 mod instances;
 
@@ -237,37 +237,9 @@ where
     // SAFETY: the box at `placed` was made for a `Value`, and the caller hands it over: nothing
     // else holds it, and its value is moved out before it is freed.
     unsafe {
-        let moved = boxed_bits(placed);
+        let moved = bits::copied_box(placed.pointer());
         drop(Arc::from_raw(placed.home() as *const ManuallyDrop<Value>));
         moved
-    }
-}
-
-/// A box of its own of the bits of the value at `placed`.
-///
-/// # Safety
-///
-/// `placed` is a live value's, and only one of it and the box given is dropped.
-unsafe fn boxed_bits<Value: ?Sized>(placed: Placed<Value>) -> Box<Value>
-where
-    <Value as Pointee>::Metadata: Extent,
-{
-    let from = placed.pointer();
-    // SAFETY: the value is live, as the caller promises.
-    let layout = Layout::for_value(unsafe { &*from });
-    let into = if layout.size() == 0 {
-        ptr::without_provenance_mut(layout.align())
-    } else {
-        // SAFETY: the layout is of a size that is not zero.
-        unsafe { alloc::alloc(layout) }
-    };
-    if into.is_null() {
-        alloc::handle_alloc_error(layout);
-    }
-    // SAFETY: `into` has room for the value, and is what a box of it is made of.
-    unsafe {
-        ptr::copy_nonoverlapping(from.cast::<u8>(), into, layout.size());
-        Box::from_raw(ptr::from_raw_parts_mut(into.cast::<()>(), placed.extent))
     }
 }
 
@@ -289,7 +261,7 @@ where
             Handing::Lent | Handing::Answered => Box::from_raw(placed.pointer()),
             Handing::Borrowed | Handing::Shared => {
                 homes::leave(Home::of(placed));
-                boxed_bits(placed)
+                bits::copied_box(placed.pointer())
             }
         }
     }

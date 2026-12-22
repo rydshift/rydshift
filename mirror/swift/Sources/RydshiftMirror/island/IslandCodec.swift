@@ -10,17 +10,22 @@ public struct IslandCodec<Value> {
     /// Lets go of what the program handed the island of the value of the shared allocation a
     /// link names, as the allocation's last strong reference is let go of.
     let letGo: ((UInt64) -> Void)?
+    /// The metadata of a pointer to the value, where only a pointer knows its size: what the
+    /// island makes a weak reference to it of once it is dropped.
+    let extent: ((Value) -> Swift.UInt)?
 
     public init(
         encode: @escaping (Value, inout IslandWriter) throws(Panic) -> Void,
         decode: @escaping (inout IslandReader) throws(Panic) -> Value,
         parts: IslandParts? = nil,
-        letGo: ((UInt64) -> Void)? = nil
+        letGo: ((UInt64) -> Void)? = nil,
+        extent: ((Value) -> Swift.UInt)? = nil
     ) {
         encoding = encode
         decoding = decode
         self.parts = parts
         self.letGo = letGo
+        self.extent = extent
     }
 
     public func encode(_ value: Value, _ writer: inout IslandWriter) throws(Panic) {

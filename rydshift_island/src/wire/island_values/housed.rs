@@ -183,7 +183,7 @@ macro_rules! housed {
             Ok(true)
         }
 
-        fn $dead() -> $module::Weak<dyn Valued> {
+        fn $dead(_extent: usize) -> $module::Weak<dyn Valued> {
             let made: $pointer<()> = $pointer::new(());
             let dead: $module::Weak<()> = $pointer::downgrade(&made);
             dead

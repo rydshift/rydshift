@@ -54,6 +54,9 @@ export const wideHandle: Wire<WideHandle> = {
 		reader.parts += 1;
 		return new WideHandle(readU64(reader), readU64(reader));
 	},
+	extent(value) {
+		return value.extent;
+	},
 };
 
 /**

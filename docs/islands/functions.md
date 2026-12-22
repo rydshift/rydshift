@@ -187,7 +187,10 @@ value back as it lets go, which poisons the lock where it was panicking. A lock 
 as it lends it holds nothing in the island until the program lets go.
 
 A value the island keeps is in a box an `Arc` or an `Rc` of it is made of where it is, so one the
-program shares never moves (`handle::give`, `Held::kept`). One inside another value the program
+program shares never moves (`handle::give`, `Held::kept`). So is one whose size only a pointer to it
+knows; let go of, it moves into a box of its own, and a weak reference to one the program dropped
+before the island saw it is made of the metadata the program wrote after its counts, in an allocation
+of the value's layout whose value nothing drops (`held/wide.rs`). One inside another value the program
 shares is read into the island's copy as its bits, and its box, its home, is freed as the
 allocation's value comes back or is let go of (`wire/homes.rs`). Where nothing changes it through a
 shared reference, the bits at home are the same value, which the program goes on reading there. One

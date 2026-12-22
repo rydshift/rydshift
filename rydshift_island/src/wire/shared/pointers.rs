@@ -2,12 +2,11 @@
 
 use super::super::cells::{Reading, Walker};
 use super::super::forget::Forget;
-use super::super::handle::Address;
 use super::super::held::{Held, Parted};
 use super::super::homes::Leaving;
+use super::super::kept::Keeps;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
-use super::super::kept::Keeps;
 use super::aliased::aliased;
 use super::{
     Entry, ISLAND_LINK, Links, READ, foreign, is_showing, link, showing, with_links,
@@ -20,11 +19,14 @@ macro_rules! shared {
             use crate::__rydshift_extern_std::$module::$pointer as Pointer;
             use crate::__rydshift_extern_std::{boxed::Box, thread, vec::Vec};
 
-            use super::foreign::{self, $module::{forgotten, read_strong}};
+            use super::foreign::{
+                self,
+                $module::{forgotten, read_strong},
+            };
             use super::link::$module::Link;
             use super::{
-                Address, Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Leaving,
-                Keeps, Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, aliased,
+                Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Keeps, Leaving,
+                Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, aliased,
                 is_showing, lend, showing, with_links, with_links_once,
             };
 
@@ -70,7 +72,7 @@ macro_rules! shared {
                 let (reading, leaving) = (Reading::begin(), Leaving::begin());
                 let held = match (reserved, Value::kept(input)) {
                     (Some(at), Some(_)) => {
-                        Address::decode(input)?;
+                        Value::skip_kept(input)?;
                         // SAFETY: the program gives up the box the value is in, whose one
                         // strong reference this is.
                         unsafe { Pointer::from_raw(at) }
@@ -188,13 +190,18 @@ macro_rules! shared {
                     let held = Self::decode(input)?;
                     let at = Pointer::as_ptr(&held);
                     held.forget();
-                    Ok(Some(aliased::<Self>(
-                        address(at),
-                        |found: &Self| crate::__rydshift_extern_core::ptr::eq(Pointer::as_ptr(found), at),
-                        // SAFETY: the program holds a strong reference to the allocation for as
-                        // long as the borrow lasts, and the one made is never dropped.
-                        || unsafe { Pointer::from_raw(at) },
-                    ).cast_const()))
+                    Ok(Some(
+                        aliased::<Self>(
+                            address(at),
+                            |found: &Self| {
+                                crate::__rydshift_extern_core::ptr::eq(Pointer::as_ptr(found), at)
+                            },
+                            // SAFETY: the program holds a strong reference to the allocation for as
+                            // long as the borrow lasts, and the one made is never dropped.
+                            || unsafe { Pointer::from_raw(at) },
+                        )
+                        .cast_const(),
+                    ))
                 }
             }
 
