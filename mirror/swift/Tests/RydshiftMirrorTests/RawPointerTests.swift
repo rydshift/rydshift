@@ -137,3 +137,9 @@ private let here = Location(file: "src/lib.rs", line: 1, column: 1)
     }
     #expect(try atomic.load(.SeqCst) == nil)
 }
+
+@Test func aPointerIsNullOnlyWhereItIsNil() {
+    let none: MutRef<Int>? = nil
+    #expect(RawPointers.isNull(none))
+    #expect(!RawPointers.isNull(RawPointers.elementsPointer(Vec<Int>(growth: VecGrowth(size: 8, align: 8)))))
+}

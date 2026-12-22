@@ -9,6 +9,12 @@ public enum RawPointers {
         return pointer
     }
 
+    /// `pointer.is_null()`, of a pointer held as one that may be `nil` or as one that is not,
+    /// which is what the elements of a slice are pointed at by.
+    public static func isNull<Pointer>(_ pointer: Pointer?) -> Bool {
+        pointer == nil
+    }
+
     /// `*pointer` of a pointee not zero-sized, which those checks refuse null.
     public static func dereferenced<Pointer>(_ pointer: Pointer?, at location: Location) -> Pointer {
         guard let pointer else {

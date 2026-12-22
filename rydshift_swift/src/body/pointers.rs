@@ -283,11 +283,8 @@ impl<'ir> Lowering<'ir, '_> {
                 literal: Literal::Nil,
                 ty: self.ty(ty, span)?,
             }),
-            MemFunction::PointerIsNull => Some(SwiftExpression::Binary {
-                operator: "==",
-                lhs: Box::new(next("`is_null`")?),
-                rhs: Box::new(SwiftExpression::Literal(Literal::Nil)),
-            }),
+            // What points at a slice's elements is never `nil`, which Swift knows by its type.
+            MemFunction::PointerIsNull => Some(raw("isNull").call(vec![next("`is_null`")?])),
             MemFunction::PointerAsRef => {
                 let pointer = next("`as_ref`")?;
                 let pointee = first?;
