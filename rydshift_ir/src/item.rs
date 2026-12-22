@@ -45,6 +45,8 @@ pub enum ConstantKind {
     Const(ConstantRead),
     Static {
         mutable: bool,
+        /// How many bytes rustc lays it out in.
+        size: u64,
     },
     /// A `thread_local!`: its type is the `LocalKey` of each thread's value, and its body is the
     /// initializer that makes a thread's value the first time the thread reads it.

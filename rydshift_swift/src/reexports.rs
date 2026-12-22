@@ -191,12 +191,12 @@ impl<'ir> SwiftCodegen<'ir> {
                     }),
                 ));
             }
-            ConstantKind::Static { mutable: true } => Some(vec![Statement::Assign {
+            ConstantKind::Static { mutable: true, .. } => Some(vec![Statement::Assign {
                 target: read.clone(),
                 value: Expression::name("newValue"),
             }]),
             ConstantKind::Const(ConstantRead::Shared | ConstantRead::Copied)
-            | ConstantKind::Static { mutable: false }
+            | ConstantKind::Static { mutable: false, .. }
             | ConstantKind::ThreadLocal(_) => None,
         };
         Some(self.isolated_made(

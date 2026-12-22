@@ -1,7 +1,7 @@
 //! The items of a module as Swift declarations.
 
 pub(crate) mod adts;
-mod constants;
+pub(crate) mod constants;
 pub(crate) mod consts;
 mod defaults;
 pub(crate) mod folds;
@@ -96,9 +96,14 @@ impl<'ir> SwiftCodegen<'ir> {
             {
                 Some(Vec::new())
             }
-            rydshift_ir::item::Item::Constant(constant) => self
-                .constant(constant)
-                .map(|constant| vec![Placed::Member(constant)]),
+            rydshift_ir::item::Item::Constant(constant) => {
+                self.constant(constant).map(|declared| {
+                    std::iter::once(declared)
+                        .chain(self.static_place(constant))
+                        .map(Placed::Member)
+                        .collect()
+                })
+            }
             rydshift_ir::item::Item::Trait(trait_item) => self.trait_protocol(trait_item),
         };
         placed.unwrap_or_default()

@@ -90,7 +90,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             Visibility::Local
         };
         let mut statements = Vec::new();
-        let mutable = constant.kind == ConstantKind::Static { mutable: true };
+        let mutable = matches!(constant.kind, ConstantKind::Static { mutable: true, .. });
         let held = ReferenceField::Value.as_str();
         let cell_type = || {
             js.ty_object(vec![(

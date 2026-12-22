@@ -212,9 +212,20 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
         DefKind::Const | DefKind::AssocConst => {
             ConstantKind::Const(constant_read(resolver, rust_ty, &ty))
         }
-        DefKind::Static { mutability, .. } => ConstantKind::Static {
-            mutable: mutability.is_mut(),
-        },
+        DefKind::Static { mutability, .. } => {
+            let typing_env = TypingEnv::post_analysis(tcx, def_id.to_def_id());
+            let Ok(layout) = tcx.layout_of(typing_env.as_query_input(rust_ty)) else {
+                resolver.error(
+                    tcx.def_span(def_id),
+                    "rydshift: a static rustc lays out in no size",
+                );
+                return None;
+            };
+            ConstantKind::Static {
+                mutable: mutability.is_mut(),
+                size: layout.size.bytes(),
+            }
+        }
         _ => return None,
     };
     Some(Constant {

@@ -41,7 +41,13 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         self.trait_requirement_of(function.symbol)
             .and_then(|method| declared_at(method, slot))
-            .is_some_and(names_parameter)
+            .is_some_and(|declared| self.kept_requirement(declared))
+    }
+
+    /// Whether a trait's requirement takes or gives what it declares, `declared`, as a `MutRef`:
+    /// a shared reference to a type parameter or a projection the crate reads the address of.
+    fn kept_requirement(&self, declared: &Type) -> bool {
+        names_parameter(declared) && self.held_reference(declared)
     }
 
     /// Whether a call of the trait's method `method` hands or takes the addressed reference `ty`
@@ -53,7 +59,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 .index
                 .trait_method(method)
                 .and_then(|declared| declared_at(declared, slot))
-                .is_some_and(names_parameter)
+                .is_some_and(|declared| self.kept_requirement(declared))
     }
 
     /// The method of a trait that `function` is an impl's of, or the default of.
@@ -178,6 +184,26 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         for (declared, param) in method.params.iter().zip(params) {
             self.refuse_unkept(declared, param, span);
+            self.refuse_unkept_requirement(declared, param, span);
+        }
+    }
+
+    /// Refuses what a trait's requirement declares, `declared`, a shared reference to a type
+    /// parameter or a projection, where an impl keeps the place of its own type there, `param`:
+    /// generic code then hands every impl the place, which addressing the parameter makes.
+    fn refuse_unkept_requirement(&self, declared: &Type, param: &Type, span: SpanId) {
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = declared
+            && names_parameter(declared)
+            && !self.held_reference(declared)
+            && self.held_reference(param)
+        {
+            self.context
+                .addresses
+                .borrow_mut()
+                .unplaced(pointee.as_ref().clone(), span);
         }
     }
 }

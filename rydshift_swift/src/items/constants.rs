@@ -10,14 +10,17 @@
 
 use rydshift_ir::item::{Constant, ConstantKind, ConstantRead, ThreadLocalInit};
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::types::Type;
+use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::types::{Ty, Type};
 
 use crate::SwiftCodegen;
+use crate::body::references::mut_ref;
 use crate::body::{Dest, Lowering};
 use crate::runtime::thrown::panics;
 use crate::runtime::{Concurrency, Runtime};
 use crate::swift::{
-    Argument, Declaration, Expression, Function as SwiftFunction, Statement, Type as SwiftType,
+    Argument, Declaration, Expression, Function as SwiftFunction, Literal, Statement,
+    Type as SwiftType,
 };
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -52,6 +55,55 @@ impl<'ir> SwiftCodegen<'ir> {
                 },
             ),
         })
+    }
+
+    /// The place of `constant`, a static whose address the crate reads, a static of the module
+    /// beside it: the static's `MutRef`, in storage of its size reserved once, as Rust's static
+    /// lies in one place for as long as the program runs.
+    pub(crate) fn static_place(&self, constant: &Constant) -> Option<Declaration> {
+        let ConstantKind::Static {
+            mutable: false,
+            size,
+        } = constant.kind
+        else {
+            return None;
+        };
+        let reference = Type::Reference {
+            mutable: false,
+            pointee: Ty::new(constant.ty.clone()),
+        };
+        if !self.held_reference(&reference) {
+            return None;
+        }
+        let span = self.symbol_span(constant.symbol);
+        let path = self
+            .context
+            .index
+            .path(self.context.krate, constant.symbol)?;
+        let ty = self.swift_type(&constant.ty, span)?;
+        let storage =
+            Runtime::RawPointers
+                .value()
+                .member("storage")
+                .call(vec![Expression::Literal(Literal::Integer {
+                    magnitude: u128::from(size),
+                    negative: false,
+                })]);
+        let place = mut_ref(
+            Expression::qualified(&path)?,
+            ty.clone(),
+            "written".to_owned(),
+        )
+        .member("placed")
+        .call_labelled("at", storage);
+        Some(self.isolated_made(
+            constant.symbol,
+            Declaration::Static {
+                name: static_place_name(constant.symbol),
+                ty: Runtime::MutRef.ty(vec![ty]),
+                value: place,
+            },
+        ))
     }
 
     /// A `thread_local!`: the runtime's `LocalKey`, a static of the module, of the initializer of
@@ -149,4 +201,10 @@ fn constant_function(name: String, ty: SwiftType, body: Vec<Statement>) -> Decla
         requirements: Vec::new(),
         body: Some(body),
     })
+}
+
+/// The name of the place of the static `symbol` (`static_place`), which no Rust item of the
+/// module is named.
+pub(crate) fn static_place_name(symbol: SymbolId) -> String {
+    format!("staticPlace{}_{}", symbol.krate.0, symbol.index)
 }
