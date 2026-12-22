@@ -1,10 +1,12 @@
 //! Cells that hold mutable references: a `RefCell` of a reference to the program's count, lent to
 //! an island function that adds to it, and one moved into a function, whose change the program
 //! sees once the call is over; a lock of a reference to the program's elements, which the island
-//! sorts where they are; text the island makes uppercase; and a cell of a reference to the island's
-//! own count, which the program adds to and the island reads.
+//! sorts where they are; text the island makes uppercase; a cell of a reference to the island's
+//! own count, which the program adds to and the island reads; and cells of references to the
+//! program's strong and weak references, which the island replaces, changes alone and upgrades.
 
 use std::cell::{Cell, RefCell};
+use std::rc::{Rc, Weak};
 use std::sync::Mutex;
 
 /// Reads through a raw pointer, which sets the function around it aside.
@@ -57,6 +59,47 @@ pub fn shouted(cell: &Cell<Option<&mut str>>) -> bool {
     true
 }
 
+/// A level that says when it drops.
+pub struct Tide(pub u32);
+
+impl Drop for Tide {
+    fn drop(&mut self) {
+        println!("tide {} drops", self.0);
+    }
+}
+
+/// Puts a new tide where the slot's reference refers: how many held the one it replaced.
+pub fn retided(slot: &RefCell<Option<&mut Rc<Tide>>>, level: u32) -> usize {
+    set_aside!();
+    let mut held = slot.borrow_mut();
+    let Some(shared) = held.as_mut() else {
+        return 0;
+    };
+    let before = Rc::strong_count(shared);
+    **shared = Rc::new(Tide(level));
+    before
+}
+
+/// Raises the tide the cell moved into the call refers to, where nothing else holds it.
+pub fn raised(cell: RefCell<&mut Rc<Tide>>) -> bool {
+    set_aside!();
+    let mut shared = cell.borrow_mut();
+    let Some(tide) = Rc::get_mut(&mut shared) else {
+        return false;
+    };
+    tide.0 += 1;
+    true
+}
+
+/// The level of the tide the weak reference the cell refers to reaches, where it reaches one.
+pub fn reached(cell: &Cell<Option<&mut Weak<Tide>>>) -> Option<u32> {
+    set_aside!();
+    let weak = cell.take()?;
+    let level = weak.upgrade().map(|tide| tide.0);
+    cell.set(Some(weak));
+    level
+}
+
 /// A cell of a reference to a count of the island's own, for the rest of the run.
 pub fn counter() -> RefCell<&'static mut u32> {
     set_aside!();
@@ -104,5 +147,37 @@ pub fn main() {
     **counter.borrow_mut() += 2;
     println!("counted: {}", counted(&counter));
     **counter.borrow_mut() *= 10;
-    println!("counted again: {} {}", counted(&counter), **counter.borrow());
+    println!(
+        "counted again: {} {}",
+        counted(&counter),
+        **counter.borrow()
+    );
+    let mut tide = Rc::new(Tide(1));
+    let watcher = Rc::clone(&tide);
+    {
+        let slot = RefCell::new(Some(&mut tide));
+        println!("retided: {}", retided(&slot, 2));
+        if let Some(held) = slot.borrow().as_ref() {
+            println!("held: {} {}", held.0, Rc::strong_count(held));
+        }
+    }
+    println!(
+        "tides: {} {} {}",
+        tide.0,
+        Rc::strong_count(&tide),
+        Rc::strong_count(&watcher)
+    );
+    drop(watcher);
+    println!("raised: {}", raised(RefCell::new(&mut tide)));
+    println!("tide after raising: {}", tide.0);
+    let mut weak = Rc::downgrade(&tide);
+    {
+        let cell = Cell::new(Some(&mut weak));
+        println!("reached: {:?}", reached(&cell));
+    }
+    drop(tide);
+    {
+        let cell = Cell::new(Some(&mut weak));
+        println!("reached after dropping: {:?}", reached(&cell));
+    }
 }
