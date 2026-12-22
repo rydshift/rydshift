@@ -51,6 +51,7 @@ export {
 	ThinPointer,
 } from "../ptr.ts";
 export { keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
+export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq } from "../text.ts";
 export { genericPlace, handedElement, handedField, handedSize } from "../handed.ts";
 export {
 	elementsObject,

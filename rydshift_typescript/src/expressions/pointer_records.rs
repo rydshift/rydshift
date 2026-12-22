@@ -1,6 +1,6 @@
 //! The records of raw pointers and function pointers, and of references, boxes and counted
 //! pointers for `fmt::Pointer`: functions of the pointer type in the runtime's `Ptr`, of its
-//! address and, for a trait object, its vtable or, for a slice, its length.
+//! address and, for a trait object, its vtable or, for a slice or text, its length.
 
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::Expression as JsExpression;
@@ -145,6 +145,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(made(&format!("Slice{name}"), layout));
         }
         let kind = match self.addressed(pointee, span)? {
+            // Text is the one thin pointee whose pointer has metadata, its length.
+            Addressed::Thin if matches!(pointee, Type::Str) => "Str",
             Addressed::Thin => "Thin",
             Addressed::Object => "Dyn",
             Addressed::Callable => "Callable",

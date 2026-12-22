@@ -328,7 +328,7 @@ function dynOrdered(left: Dyn<unknown> | null, right: Dyn<unknown> | null): Orde
  * The metadata of a pointer to a value an island keeps whose size only the pointer knows, which
  * Rust compares, orders and hashes after the address.
  */
-function extent(target: Thin): bigint | undefined {
+export function extent(target: Thin): bigint | undefined {
 	return target instanceof Placed ? target.extent : undefined;
 }
 

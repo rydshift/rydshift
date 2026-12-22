@@ -271,6 +271,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                 }
                 let member = match self.addressed(&pointee, span) {
+                    // Pointers to text are equal where they start at one address and are as long.
+                    Some(Addressed::Thin) if matches!(pointee, Type::Str) => "textEq",
                     Some(Addressed::Thin) => "eq",
                     Some(Addressed::Object) => "dynEq",
                     Some(Addressed::Callable) => "callableEq",
