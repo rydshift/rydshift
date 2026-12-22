@@ -7,7 +7,7 @@ import type { ArrayIter } from "../../iter/iter.ts";
 import type { Option } from "../../option/option.ts";
 import type { Borrow } from "../hash-map/borrowed.ts";
 import { getKeyValuePlaced, keysPlaced, laidOutEntries } from "../hash-map/placed.ts";
-import { keptPart, valuePart } from "../../ptr/ptr.ts";
+import { keptPart, valuePart } from "../../ptr/parts.ts";
 import type { HashSet } from "./hash-set.ts";
 
 /** `set`, whose elements are `size` bytes each at `align`. */

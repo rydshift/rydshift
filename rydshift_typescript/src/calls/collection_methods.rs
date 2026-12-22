@@ -14,7 +14,6 @@ use rydshift_ir::types::{Type, Tys};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
-use super::super::runtime::iterator::IterMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::types::boxed::boxed_mutable_reference;
@@ -424,19 +423,18 @@ impl<'a> TsCodegen<'_, 'a> {
             return js.call(self.runtime_member(namespace, member), values);
         };
         let given = js.call(self.runtime_member(namespace, placed.member), values);
-        let mapped = match placed.objects {
-            None => return given,
-            Some(ObjectsGiven::One) => {
-                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str())
-            }
-            Some(ObjectsGiven::Each) => {
-                self.runtime_member(RuntimeValue::Iter, IterMethod::Map.as_str())
-            }
-        };
-        js.call(
-            mapped,
-            [given, self.runtime_member(RuntimeValue::Ptr, "objectPart")],
-        )
+        match placed.objects {
+            None => given,
+            Some(ObjectsGiven::One) => js.call(
+                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
+                [given, self.runtime_member(RuntimeValue::Ptr, "objectPart")],
+            ),
+            // An iterator of them is the same kind of iterator, of the objects.
+            Some(ObjectsGiven::Each) => js.call(
+                self.runtime_member(RuntimeValue::Ptr, "objectParts"),
+                [given],
+            ),
+        }
     }
 }
 

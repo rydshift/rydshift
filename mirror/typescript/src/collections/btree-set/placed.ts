@@ -8,7 +8,7 @@ import type { Borrow } from "../btree-map/btree-map.ts";
 import {
   firstKeyValuePlaced, getKeyValuePlaced, keysPlaced, lastKeyValuePlaced, laidOutNodes, type NodeLayout,
 } from "../btree-map/placed.ts";
-import { keptPart, valuePart } from "../../ptr/ptr.ts";
+import { keptPart, valuePart } from "../../ptr/parts.ts";
 import type { BTreeSet } from "./btree-set.ts";
 
 /** `set`, whose nodes are laid out as `layout` says. */

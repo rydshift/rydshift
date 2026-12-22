@@ -33,9 +33,7 @@ export {
 	intoRaw,
 	intoRawGeneric,
 	kept,
-	keptPart,
 	laidOut,
-	objectPart,
 	objectPlace,
 	placeAddress,
 	placed,
@@ -51,8 +49,8 @@ export {
 	ThinPartialEq,
 	ThinPartialOrd,
 	ThinPointer,
-	valuePart,
 } from "../ptr.ts";
+export { keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
 export { genericPlace, handedElement, handedField, handedSize } from "../handed.ts";
 export {
 	elementsObject,

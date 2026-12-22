@@ -232,36 +232,15 @@ export function asRef<T>(target: T | null): Option<T> {
 	return target === null ? null : some(target);
 }
 
-/**
- * A pointer to a value held by value that no place a later write reaches holds: one made of a
- * shared reference, or of a place Rust never writes. Writing through it is undefined in Rust.
- */
-/** A part a placed getter gives as the reference to its place, where the program keeps that. */
-export function keptPart<T>(reference: Ref<T>): Ref<T> {
-	return reference;
-}
-
-/**
- * A part a placed getter gives as the object it refers to, which lies where its `Ref` is placed:
- * the program reads the addresses of references to it.
- */
-export function objectPart<T>(reference: Ref<T>): T {
-	const value = reference.v;
-	const place = placeOfRef(reference);
-	if (typeof value === "object" && value !== null && place !== undefined) placePart(value, place);
-	return value;
-}
-
-/** A part a placed getter gives as the value it refers to, where the program reads no place of it. */
-export function valuePart<T>(reference: Ref<T>): T {
-	return reference.v;
-}
-
 /** A reference generic code or the runtime hands as the value or as the `Ref` of its place. */
 export function kept<T>(handed: T | Ref<T>): Ref<T> {
 	return isRef(handed) ? handed : fixed(handed);
 }
 
+/**
+ * A pointer to a value held by value that no place a later write reaches holds: one made of a
+ * shared reference, or of a place Rust never writes. Writing through it is undefined in Rust.
+ */
 export function fixed<T>(value: T): Ref<T> {
 	return ref(
 		() => value,
