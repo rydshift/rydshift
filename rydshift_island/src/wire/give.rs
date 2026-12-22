@@ -79,7 +79,23 @@ impl<Value: Encode + ?Sized> Give for &Value {
     }
 }
 
-impl<Value: Encode + ?Sized> Give for &mut Value {
+/// One a cell holds gives the value of a place of the program's back with it (`cells/referred.rs`).
+impl<Value: Encode + Give> Give for &mut Value {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        if super::cells::referred::in_cell() {
+            return super::cells::referred::give(self, output);
+        }
+        self.encode(output)
+    }
+}
+
+impl Give for &mut str {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self.encode(output)
+    }
+}
+
+impl<Element: Encode> Give for &mut [Element] {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         self.encode(output)
     }

@@ -90,19 +90,17 @@ impl<'tcx> Crosser<'_, 'tcx> {
 
     /// Checks that `ty`, a mutable reference to `borrowed` a cell holds, crosses as the place it
     /// refers to: a number each side keeps it by, and what is there, which the other side puts
-    /// back in the place as the cell's value comes back (`cells/referred.rs` of the codec). One to
-    /// a value the island keeps changes it where it is kept.
+    /// back in the place as the cell's value comes back (`cells/referred.rs` of the codec). What is
+    /// there moves out of the island's copy as it goes back, the strong and weak references in it
+    /// with it. One to a value the island keeps changes it where it is kept.
     pub(super) fn changed_in_cell(
         &mut self,
         ty: Ty<'tcx>,
         borrowed: Ty<'tcx>,
         walked: &mut Walked,
     ) -> Result<(), Refused> {
-        let shared = self.holds_within(borrowed, &mut Vec::new(), &|part| {
-            matches!(self.std_type(part), Some(StdType::Rc | StdType::Weak))
-        });
         let kept = self.handle(borrowed, &mut Walked::default());
-        if shared || !kept && self.holds_kept(borrowed) {
+        if !kept && self.holds_kept(borrowed) {
             return Err(Refused::of(ty, None));
         }
         self.addressed(ty, borrowed)?;

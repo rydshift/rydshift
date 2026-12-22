@@ -85,7 +85,21 @@ impl<Referred: ?Sized> Forget for &Referred {
     fn forget(self) {}
 }
 
-impl<Referred: ?Sized> Forget for &mut Referred {
+/// One a cell holds lets go of what the value of a place of the program's holds
+/// (`cells/referred.rs`).
+impl<Referred: Forget> Forget for &mut Referred {
+    fn forget(self) {
+        if super::cells::referred::in_cell() {
+            super::cells::referred::forget(self);
+        }
+    }
+}
+
+impl Forget for &mut str {
+    fn forget(self) {}
+}
+
+impl<Element> Forget for &mut [Element] {
     fn forget(self) {}
 }
 

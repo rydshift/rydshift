@@ -161,8 +161,10 @@ keeps the value once for its cells, and finds it again by them, so both sides re
 A mutable reference in a cell crosses as the place it refers to (`wire/cells/referred.rs`,
 `island/changing.ts`, `IslandChanging.swift`): a number, then what is there. The island keeps what
 a place of the program's holds in a box for the rest of the run, and writes it back under its
-number, which the program puts in the place; a place of the island's is numbered by its address,
-and what the program writes back under that number goes there. Where the cell moves into the call
+number, which the program puts in the place: the value moves out of the box as it goes, so an
+`Rc` or a `Weak` there counts once, and the next read writes one into the box again. A place of
+the island's is numbered by its address and shown, as the island owns what is there, and what the
+program writes back under that number goes there. Where the cell moves into the call
 the program waits for the place among the news, which the island writes as the call is over, as
 Rust's borrow of the place ends with it.
 
