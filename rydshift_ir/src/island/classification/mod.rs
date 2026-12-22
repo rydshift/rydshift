@@ -109,6 +109,9 @@ pub struct Classification {
     /// The functions whose code, or the code of the crate's they call, reads an address: what
     /// they are lent of text crosses with where it lies in the program.
     pub reads_addresses: BTreeSet<SymbolId>,
+    /// The functions whose answer may borrow text or a run they are lent, which is the program's
+    /// own where it is.
+    pub gives_lent: BTreeSet<SymbolId>,
     /// The constructors of the types whose values may stay in the island, each with its type:
     /// each builds a value there of fields that cross, for code that cannot run in the island.
     /// One is a candidate, reached by what builds such a value.

@@ -109,7 +109,7 @@ impl SwiftCodegen<'_> {
         }
         let begin = match export.lent_text {
             LentText::Copied => IslandMember::Begin,
-            LentText::Placed => IslandMember::BeginPlacing,
+            LentText::GivenBack | LentText::Placed => IslandMember::BeginPlacing,
         };
         let begun = Some(island_member(begin).call(Vec::new()));
         let mut body = vec![if written.is_empty() {

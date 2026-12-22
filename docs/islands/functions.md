@@ -234,8 +234,11 @@ byte that says whether it is in an allocation the island keeps a copy of, and wh
 length (`wire/lend/runs.rs`, `wire/lend/rows.rs`). Both are placed so only for a function
 whose code, or the crate's code it calls, reads the address of text, of a run or of an element of
 one: makes a raw pointer of it, writes one with `{:p}`, or calls a function that gives a raw pointer
-of text it is lent (`IslandExport::lent_text`); another crate's code is not read, as text libraries
-make raw pointers of the text they search. The Swift runtime lends each with the array storage it is
+of text it is lent (`IslandExport::lent_text`). A pointer it only reads through, offsets, casts to
+another or tests for null says nothing of where the text lies (`classify/scan/observed.rs`), and
+another crate's code is not read, as text libraries make raw pointers of the text they search. A
+function that may give back some of what it is lent is lent it so too, where the program keeps the
+place of it already (`LentText::GivenBack`). The Swift runtime lends each with the array storage it is
 in, and the island keeps one copy of each allocation, written again where its bytes changed: what is
 lent again, or lent to change, is where it was, a `&str`, a `&'static str` and the borrowed half of a
 `Cow` alike, so addresses the island reads of what the program lends compare and subtract as Rust's

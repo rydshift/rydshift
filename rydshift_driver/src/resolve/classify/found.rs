@@ -30,6 +30,8 @@ pub(super) struct Found<'r, 'tcx> {
     pub(super) addressed: BTreeSet<SymbolId>,
     /// What has code that may read an address.
     pub(super) reads_addresses: BTreeSet<Owner>,
+    /// The functions whose answer may borrow a run they are lent.
+    pub(super) gives_lent: BTreeSet<SymbolId>,
     /// What reaches the impls of traits through the traits.
     pub(super) required: Required<'tcx>,
     /// For each struct and enum of the crate, what builds a value of it of fields alone.

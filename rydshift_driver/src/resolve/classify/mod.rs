@@ -76,6 +76,7 @@ pub fn scan_crate<'tcx>(
         mentioned: BTreeMap::new(),
         addressed: BTreeSet::new(),
         reads_addresses: BTreeSet::new(),
+        gives_lent: BTreeSet::new(),
         required: Required::default(),
         built: BTreeMap::new(),
     };
@@ -147,6 +148,11 @@ pub fn scan_crate<'tcx>(
         let by = found.owner(def);
         if scanned.reads_address {
             found.reads_addresses.insert(by);
+        }
+        if let Owner::Item(symbol) = by
+            && scan::gives_lent_run(tcx, def)
+        {
+            found.gives_lent.insert(symbol);
         }
         if let (Owner::Item(item), Some((binding, span))) = (by, scanned.platform.first()) {
             platform.entry(item).or_insert_with(|| PlatformCall {
@@ -311,6 +317,7 @@ pub fn scan_crate<'tcx>(
             mentioned: found.mentioned,
             addressed: found.addressed,
             reads_addresses: found.reads_addresses,
+            gives_lent: found.gives_lent,
             required: found.required,
             built: found.built,
         },

@@ -2,6 +2,7 @@
 
 use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_data_structures::fx::FxHashSet;
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
@@ -19,7 +20,10 @@ use crate::resolve::host::has_host_attribute;
 use crate::resolve::selection::revealed;
 
 mod bounds;
+mod observed;
 mod recorded;
+
+use self::observed::Unobserved;
 
 /// The standard functions that read which variant a value is, which is its representation.
 pub(super) const VARIANT_FUNCTIONS: [&str; 3] = [
@@ -63,8 +67,9 @@ pub(super) struct Scanned<'tcx> {
     /// written by `{:p}`: code that may read the address of such a value.
     pub addressed: Vec<DefId>,
     /// Whether the body may read the address of what it is lent where the program has it, text or
-    /// a run or an element of one: it makes a raw pointer of one, writes one with `{:p}`, or
-    /// calls a function that may show such an address (`may_read_address`).
+    /// a run or an element of one: it makes a raw pointer of one whose address it observes
+    /// (`Unobserved`), writes one with `{:p}`, or calls a function that may show such an address
+    /// (`may_read_address`).
     pub reads_address: bool,
     /// Whether the body makes a raw pointer of anything, or writes a reference with `{:p}`.
     pub makes_pointer: bool,
@@ -91,6 +96,8 @@ struct BodyScan<'scan, 'tcx> {
     called: FxHashSet<Span>,
     /// The types of what the body is lent in runs, and of all they hold.
     lent_in_runs: FxHashSet<Ty<'tcx>>,
+    /// The pointers whose address the body does not observe.
+    unobserved: Unobserved,
 }
 
 impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
@@ -206,10 +213,12 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                 if let (TyKind::Ref(_, pointee, _), TyKind::RawPtr(..)) =
                     (source.kind(), expr.ty.kind())
                 {
-                    self.address(*pointee);
+                    self.address(*pointee, self.unobserved.observes(expr));
                 }
             }
-            ExprKind::RawBorrow { arg, .. } => self.address(self.thir[*arg].ty),
+            ExprKind::RawBorrow { arg, .. } => {
+                self.address(self.thir[*arg].ty, self.unobserved.observes(expr));
+            }
             ExprKind::PointerCoercion {
                 cast: PointerCoercion::ReifyFnPointer(_) | PointerCoercion::ClosureFnPointer(_),
                 ..
@@ -231,9 +240,12 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                 }
                 if let Some(pointee) = self.shown_pointee(callee_ty) {
                     self.scanned.makes_pointer = true;
-                    self.address(pointee);
+                    self.address(pointee, true);
                 }
-                if self.need_island_details && self.may_read_address(callee_ty) {
+                if self.need_island_details
+                    && self.unobserved.observes(expr)
+                    && self.may_read_address(callee_ty)
+                {
                     self.scanned.reads_address = true;
                 }
             }
@@ -287,6 +299,11 @@ pub(super) fn scan_body<'tcx>(
         seen_mentioned: FxHashSet::default(),
         called: FxHashSet::default(),
         lent_in_runs: types_lent_in_runs(tcx, &thir),
+        unobserved: if need_island_details {
+            Unobserved::of(tcx, &thir)
+        } else {
+            Unobserved::default()
+        },
     };
     for param in &thir.params {
         match &param.pat {
@@ -338,4 +355,30 @@ fn types_lent_in_runs<'tcx>(tcx: TyCtxt<'tcx>, thir: &Thir<'tcx>) -> FxHashSet<T
         .filter_map(|part| part.as_type())
         .map(|part| tcx.erase_and_anonymize_regions(part))
         .collect()
+}
+
+/// Whether what the function `def` gives may borrow text or a run it is lent: a reference to one,
+/// or a type that names a lifetime.
+pub(super) fn gives_lent_run(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
+    if !matches!(tcx.def_kind(def), DefKind::Fn | DefKind::AssocFn) {
+        return false;
+    }
+    let signature = tcx
+        .fn_sig(def)
+        .instantiate_identity()
+        .skip_normalization()
+        .skip_binder();
+    signature
+        .inputs()
+        .iter()
+        .any(|input| holds_run(tcx, *input))
+        && signature
+            .output()
+            .walk()
+            .filter_map(|part| part.as_type())
+            .any(|part| match part.kind() {
+                TyKind::Ref(region, pointee, _) => !region.is_static() && holds_run(tcx, *pointee),
+                TyKind::Adt(_, arguments) => arguments.regions().any(|region| !region.is_static()),
+                _ => false,
+            })
 }

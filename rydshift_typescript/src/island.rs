@@ -250,10 +250,16 @@ impl<'a> TsCodegen<'_, 'a> {
             for (ty, _) in &arguments {
                 ty.lent_slices(&mut slices);
             }
-            slices.iter().for_each(|slice| self.address_read(slice));
+            for slice in &slices {
+                self.address_read(slice);
+                // The crate is generated again with each part of such a slice a view of it.
+                if !self.addressed.own().holds(slice) {
+                    self.unplaced(slice, span);
+                }
+            }
         }
         let begun = match export.lent_text {
-            LentText::Placed => self
+            LentText::GivenBack | LentText::Placed => self
                 .js
                 .call(member(IslandMember::BeginPlacing), [self.island_instance()]),
             LentText::Copied => self.js.call(member(IslandMember::Begin), []),

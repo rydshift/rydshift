@@ -215,6 +215,10 @@ pub struct IslandExport {
 pub enum LentText {
     #[default]
     Copied,
+    /// As `Placed`, where the function reads no address but may give back some of what it is lent,
+    /// which the program finds in its own allocation. It is lent what the program has the place of
+    /// already: nothing is held otherwise for it.
+    GivenBack,
     Placed,
 }
 

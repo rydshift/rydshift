@@ -36,6 +36,7 @@ pub(super) struct FoundData<'tcx> {
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
     pub(super) addressed: BTreeSet<SymbolId>,
     pub(super) reads_addresses: BTreeSet<Owner>,
+    pub(super) gives_lent: BTreeSet<SymbolId>,
     pub(super) required: Required<'tcx>,
     pub(super) built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
 }
@@ -154,6 +155,7 @@ impl<'tcx> ScannedCrate<'tcx> {
                 island_callers: self.island_callers.clone(),
                 linked_threads: self.linked_threads,
                 reads_addresses: BTreeSet::new(),
+                gives_lent: BTreeSet::new(),
                 constructors: BTreeMap::new(),
                 foreign: Vec::new(),
                 platform: BTreeMap::new(),
@@ -174,6 +176,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             mentioned: self.found.mentioned.clone(),
             addressed: self.found.addressed.clone(),
             reads_addresses: self.found.reads_addresses.clone(),
+            gives_lent: self.found.gives_lent.clone(),
             required: self.found.required.clone(),
             built: self.found.built.clone(),
         };
@@ -355,6 +358,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             island_callers: self.island_callers.clone(),
             linked_threads: self.linked_threads,
             reads_addresses,
+            gives_lent: found.gives_lent,
             constructors,
             foreign: island.foreign.clone(),
             platform: island.platform.clone(),

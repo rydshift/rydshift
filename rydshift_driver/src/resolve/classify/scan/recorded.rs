@@ -34,16 +34,18 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// Notes that the address of a value of `pointee` may be read.
-    pub(super) fn address(&mut self, pointee: Ty<'tcx>) {
+    /// Notes that a pointer to a value of `pointee` is made, whose address may be read where the
+    /// body `observes` it.
+    pub(super) fn address(&mut self, pointee: Ty<'tcx>, observes: bool) {
         if !self.need_island_details {
             return;
         }
         // What is lent in no run is a copy whose address the body can compare with nothing.
-        if holds_run(self.tcx, pointee)
-            || self
-                .lent_in_runs
-                .contains(&self.tcx.erase_and_anonymize_regions(pointee))
+        if observes
+            && (holds_run(self.tcx, pointee)
+                || self
+                    .lent_in_runs
+                    .contains(&self.tcx.erase_and_anonymize_regions(pointee)))
         {
             self.scanned.reads_address = true;
         }

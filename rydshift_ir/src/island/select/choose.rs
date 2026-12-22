@@ -325,10 +325,12 @@ fn forwarded(candidate: &Candidate) -> Vec<u32> {
 }
 
 /// How the export of `root` is lent text: with where it lies in the program, where its code reads
-/// an address.
+/// an address or its answer may borrow what it is lent.
 fn lent_text(classification: &Classification, root: SymbolId) -> LentText {
     if classification.reads_addresses.contains(&root) {
         LentText::Placed
+    } else if classification.gives_lent.contains(&root) {
+        LentText::GivenBack
     } else {
         LentText::Copied
     }

@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::island::IslandMember;
 use super::super::runtime::island_codecs::CodecMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::library::library_member;
@@ -35,10 +36,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let (namespace, copy) = library_member(LibraryFunction::SliceCopyFromSlice);
             return Lent {
                 codec: codec(),
-                value: self.js.call(
-                    self.runtime_member(RuntimeValue::Vec, VecMethod::ToVec.as_str()),
-                    [self.js.ident(name)],
-                ),
+                value: self.js.ident(name),
                 back: Some(self.js.expr_stmt(self.js.call(
                     self.runtime_member(namespace, copy),
                     [self.js.ident(name), back],
@@ -47,9 +45,18 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if self.reference_is_boxed(pointee) {
             let held = ReferenceField::Value.as_str();
+            // Text crosses with where its reference says it lies.
+            let (codec, value) = if *pointee == Type::Str && self.places_pieces() {
+                (
+                    self.runtime_member(RuntimeValue::Island, IslandMember::PlacedText.as_str()),
+                    self.js.ident(name),
+                )
+            } else {
+                (codec(), self.js.member(self.js.ident(name), held))
+            };
             return Lent {
-                codec: codec(),
-                value: self.js.member(self.js.ident(name), held),
+                codec,
+                value,
                 back: Some(
                     self.js.expr_stmt(
                         self.js
