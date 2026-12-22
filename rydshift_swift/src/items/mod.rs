@@ -297,7 +297,17 @@ impl<'ir> SwiftCodegen<'ir> {
             // holds it as one calls the function.
             let slot = Slot::Parameter(position);
             let generic_slice = self.takes_generic_slice(function, slot, &param.ty);
+            let fed_values = match member {
+                Member::TraitImpl { trait_id, .. } => self.called_with_values(trait_id, &param.ty),
+                Member::Module
+                | Member::Inherent(_)
+                | Member::Platform(_)
+                | Member::TraitDefault(_) => None,
+            };
             let ty = match &param.ty {
+                _ if let Some([_, declared]) = &fed_values => {
+                    self.erased_type(declared, Some(param.span))?
+                }
                 Type::Reference { pointee, .. } if generic_slice => {
                     lowering.hold_addressed(param.local);
                     Runtime::MutRef.ty(vec![self.swift_type(pointee, Some(param.span))?])
@@ -322,6 +332,10 @@ impl<'ir> SwiftCodegen<'ir> {
             let bound = lowering.bound_param(param)?;
             if generic_slice {
                 statements.push(lowering.viewed_param(param.local, &bound.name)?);
+            }
+            if let Some(callables) = &fed_values {
+                let named = (param.local, bound.name.as_str());
+                statements.push(lowering.called_as_own(named, callables, param.span)?);
             }
             // A `&mut` the call only passes is the caller's place, `inout`: the body reaches a
             // copy of it through a reference, and the copy goes back to the place as it ends.

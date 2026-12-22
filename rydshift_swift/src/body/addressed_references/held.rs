@@ -34,11 +34,17 @@ impl<'ir> Lowering<'ir, '_> {
         self.valued.insert(local);
     }
 
+    /// The name of the constant the body reads the parameter `local`, taken as `name`, as from here.
+    pub(crate) fn read_as(&mut self, local: LocalId, name: &str) -> String {
+        let read = self.fresh(name);
+        self.locals.insert(local, read.clone());
+        read
+    }
+
     /// The view of the slice whose place `name`, the parameter `local` is, holds, which the body
     /// reads the parameter as.
     pub(crate) fn viewed_param(&mut self, local: LocalId, name: &str) -> Option<Statement> {
-        let view = self.fresh(name);
-        self.locals.insert(local, view.clone());
+        let view = self.read_as(local, name);
         Some(Statement::Let {
             name: view,
             ty: None,

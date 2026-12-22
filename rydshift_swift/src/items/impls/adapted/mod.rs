@@ -355,7 +355,10 @@ impl<'ir> SwiftCodegen<'ir> {
         // Each bound the trait declares is of its `Self` or of the method's parameters, which
         // generic code hands a witness of, though the impl's types may name no parameter.
         let outer = self.witnessing_declared.replace(true);
+        // The standard library calls the callables it hands the method with values.
+        let outer = self.library_called.replace(true);
         let requirement = self.requirement(&method, &standard);
+        self.library_called.set(outer);
         self.witnessing_declared.set(outer);
         // Its own generics are named apart from the impl's witness's, which they would shadow: the
         // impl's type parameters, their glue and the witness of each of its bounds.

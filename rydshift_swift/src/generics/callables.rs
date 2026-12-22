@@ -293,6 +293,12 @@ impl SwiftCodegen<'_> {
 
     /// The Swift type of a value of the type parameter `erased`.
     pub(crate) fn erased_type(&self, erased: &Erased, span: Option<SpanId>) -> Option<SwiftType> {
+        let values = self
+            .library_called
+            .get()
+            .then(|| self.called_with_values_of(erased))
+            .flatten();
+        let erased = values.as_ref().unwrap_or(erased);
         self.called_by_program(|| match erased.held {
             ErasedAs::Function => {
                 let mut function = self.function_type(&erased.params, &erased.output, span)?;

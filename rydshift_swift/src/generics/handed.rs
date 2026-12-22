@@ -23,6 +23,7 @@ mod owning;
 mod positions;
 mod selves;
 mod signatures;
+mod valued;
 
 use super::callables::{ErasedAs, ErasedOf, erased};
 use super::crossed::adapters::stepped_range;

@@ -138,6 +138,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// Whether an island function's binding is written, whose slice of values the island keeps
     /// is where they are rather than a slice of handles.
     pub(crate) island_signature: Cell<bool>,
+    /// Whether the callables whose types are being written are the standard library's, which calls
+    /// them with values where the program's take references that keep where they lie.
+    pub(crate) library_called: Cell<bool>,
     /// The proofs of the bounds of associated types generic over parameters of their own whose
     /// associated types the values of the bodies generated are of, each with where its body is:
     /// the witness a projection of one is the associated type of (`Body::erased`).
@@ -288,6 +291,7 @@ impl<'ir> SwiftCodegen<'ir> {
             held_projections: RefCell::new(Vec::new()),
             pinned: RefCell::new(Vec::new()),
             island_signature: Cell::new(false),
+            library_called: Cell::new(false),
             erased_proofs: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             writing_records: RefCell::new(Vec::new()),
