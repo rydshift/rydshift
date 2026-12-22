@@ -233,7 +233,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|(argument, _)| *argument)
                 .collect::<Vec<_>>(),
         );
-        let mut values = self.handed_values(compiled, &handed, span);
+        // A worker's messages are the program's own values, which its wire writes.
+        let messages = matches!(
+            call.operation,
+            WebOperation::Runtime(RuntimeOperation::PostMessage | RuntimeOperation::ReceiveMessage)
+        );
+        let mut values = if messages {
+            compiled
+        } else {
+            self.handed_values(compiled, &handed, span)
+        };
         let spread = if call.variadic { values.pop() } else { None };
         let operand_types: Vec<&Type> = handed.iter().map(|(argument, _)| &argument.ty).collect();
         let Some(operation) =
@@ -241,6 +250,9 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return self.js.undefined();
         };
+        if messages {
+            return operation;
+        }
         self.received_output(operation, &call.output, &call.operation, output, span)
     }
 

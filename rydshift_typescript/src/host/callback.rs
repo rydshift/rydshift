@@ -129,6 +129,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let ty = ty.peel_references();
         match conversion {
+            // A string the program holds as an object is the platform's text.
+            Conversion::Same if self.is_string_object(ty) => js.ty_string(),
             Conversion::Same => self.compile_type(ty),
             Conversion::Char => js.ty_string(),
             Conversion::Unit => js.ty_undefined(),
@@ -183,7 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             Conversion::Detected { adt, value, .. } => {
-                self.handed_type(value, &self.field_type(*adt, 1), span)
+                self.handed_type(value, &self.detected_type(*adt, ty), span)
             }
             Conversion::Token(_) => js.ty_unknown(),
             Conversion::Dictionary { adt, members } => {

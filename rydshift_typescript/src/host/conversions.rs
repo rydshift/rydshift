@@ -12,6 +12,7 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::BrowserFunction;
 use crate::decisions::IntegerHolding;
+use crate::runtime::RuntimeValue;
 use crate::runtime::javascript::AdtField;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -24,8 +25,14 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        let held = ty;
         let ty = ty.peel_references();
         match conversion {
+            Conversion::Same if self.is_string_object(ty) => js.member(value, "text"),
+            // Text a value holds is where it lies, in a crate that reads that.
+            Conversion::Same if *ty == Type::Str && self.addressed_reference(held) => {
+                js.call(self.runtime(RuntimeValue::Deref), [value])
+            }
             // A worker's function is named by the module written for it, not handed over.
             Conversion::Same
             | Conversion::Char
@@ -42,7 +49,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Conversion::Bigint { .. } => value,
             Conversion::Tuple(parts)
-                if parts.iter().all(|part| matches!(part, Conversion::Same)) =>
+                if parts
+                    .iter()
+                    .zip(tuple_parts(ty))
+                    .all(|(part, held)| self.crosses_same(part, &held)) =>
             {
                 value
             }
@@ -51,14 +61,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.tuple_parts(tuple, parts, ty, span, Self::to_platform)
                 })
             }
-            Conversion::Optional(inner) if matches!(**inner, Conversion::Same) => value,
+            Conversion::Optional(inner) if self.crosses_same(inner, &type_argument(ty)) => value,
             Conversion::Optional(inner) => {
                 let held = type_argument(ty);
                 self.applied(BrowserFunction::Optional, value, "held", |part| {
                     self.to_platform(js.ident(part), inner, &held, span)
                 })
             }
-            Conversion::Sequence(inner) if matches!(**inner, Conversion::Same) => value,
+            Conversion::Sequence(inner) if self.crosses_same(inner, &element_type(ty)) => value,
             Conversion::Sequence(inner) => {
                 let element = element_type(ty);
                 self.applied(BrowserFunction::ToSequence, value, "element", |part| {
@@ -66,7 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
             }
             Conversion::Bytes => js.call(self.browser(BrowserFunction::ToBytes), [value]),
-            Conversion::Record(inner) if matches!(**inner, Conversion::Same) => {
+            Conversion::Record(inner) if self.crosses_same(inner, &record_value_type(ty)) => {
                 js.call(self.browser(BrowserFunction::ToRecord), [value])
             }
             Conversion::Record(inner) => {
@@ -90,7 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Conversion::Detected {
                 adt, value: inner, ..
             } => {
-                let held = self.field_type(*adt, 1);
+                let held = self.detected_type(*adt, ty);
                 let field = js.member(value, &self.field_key(*adt, 0, 1, span));
                 self.to_platform(field, inner, &held, span)
             }
@@ -145,6 +155,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let ty = ty.peel_references();
         match conversion {
+            Conversion::Same if self.is_string_object(ty) => js.call(
+                self.runtime_member(RuntimeValue::RustString, "from"),
+                [value],
+            ),
             Conversion::Same | Conversion::Future => value,
             Conversion::Char => js.call(self.browser(BrowserFunction::FromChar), [value]),
             // A name has nothing to evaluate; anything else is evaluated for what it does.
@@ -171,7 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // What the platform gives for nothing is `null`, or `undefined` where it is a
             // JavaScript `Map`'s or a global's.
-            Conversion::Optional(inner) if matches!(**inner, Conversion::Same) => {
+            Conversion::Optional(inner) if self.crosses_same(inner, &type_argument(ty)) => {
                 js.logical(value, LogicalOperator::Coalesce, js.null())
             }
             Conversion::Optional(inner) => {
@@ -182,7 +196,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Conversion::Sequence(inner) => {
                 let element = element_type(ty);
-                if matches!(**inner, Conversion::Same) {
+                if self.crosses_same(inner, &element) {
                     js.call(self.browser(BrowserFunction::FromSequence), [value])
                 } else {
                     self.applied(BrowserFunction::FromSequence, value, "element", |part| {
@@ -191,7 +205,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             Conversion::Bytes => js.call(self.browser(BrowserFunction::FromBytes), [value]),
-            Conversion::Record(inner) if matches!(**inner, Conversion::Same) => {
+            Conversion::Record(inner) if self.crosses_same(inner, &record_value_type(ty)) => {
                 js.call(self.browser(BrowserFunction::FromRecord), [value])
             }
             Conversion::Record(inner) => {
@@ -214,7 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 token,
                 value: inner,
             } => {
-                let held = self.field_type(*adt, 1);
+                let held = self.detected_type(*adt, ty);
                 js.object([
                     (
                         self.field_key(*adt, 0, 0, span),
@@ -261,6 +275,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: a value the platform gives that has no conversion here",
             ),
         }
+    }
+
+    /// Whether a value of `ty` is the same on both sides: `conversion` changes nothing, and it is
+    /// no string the program holds as an object, or text it holds where it lies.
+    fn crosses_same(&self, conversion: &Conversion, ty: &Type) -> bool {
+        matches!(conversion, Conversion::Same)
+            && !self.is_string_object(ty.peel_references())
+            && !(*ty.peel_references() == Type::Str && self.addressed_reference(ty))
+    }
+
+    /// Whether `ty` is a string the program holds as an object.
+    pub(super) fn is_string_object(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Std(StdType::String, _)) && self.holds_string_objects()
     }
 
     /// `[convert(tuple[0]), convert(tuple[1]), ...]`: each part of the tuple named `tuple`.
@@ -385,6 +412,19 @@ impl<'a> TsCodegen<'_, 'a> {
             .and_then(|variants| variants.first())
             .and_then(|variant| variant.fields.get(field))
             .map_or(Type::Unit, |field| field.ty.clone())
+    }
+
+    /// The type of the value `ty`, a detected value of the struct `adt`, holds, at `ty`'s arguments.
+    pub(super) fn detected_type(&self, adt: SymbolId, ty: &Type) -> Type {
+        let declared = self.field_type(adt, 1);
+        let Type::Adt(_, arguments, _) = ty else {
+            return declared;
+        };
+        declared.with_parameters(&|parameter| {
+            arguments
+                .get(usize::try_from(parameter.index).ok()?)
+                .cloned()
+        })
     }
 
     pub(super) fn variants(&self, adt: SymbolId) -> Option<&[rydshift_ir::adt::Variant]> {
