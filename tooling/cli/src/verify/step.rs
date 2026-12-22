@@ -31,6 +31,7 @@ pub(crate) enum Attempt {
 #[serde(rename_all = "kebab-case")]
 pub(crate) enum Step {
     Fmt,
+    Advisories,
     Build,
     Mirror,
     MirrorSwift,
@@ -44,8 +45,9 @@ pub(crate) enum Step {
 impl Step {
     /// Every step, in the order a full run takes them: what builds before what uses it, and
     /// the snapshots after the suites, which keep the code they compare.
-    pub(crate) const ALL: [Step; 9] = [
+    pub(crate) const ALL: [Step; 10] = [
         Step::Fmt,
+        Step::Advisories,
         Step::Build,
         Step::Mirror,
         Step::MirrorSwift,
@@ -60,6 +62,7 @@ impl Step {
     pub(crate) const fn name(self) -> &'static str {
         match self {
             Step::Fmt => "fmt",
+            Step::Advisories => "advisories",
             Step::Build => "build",
             Step::Mirror => "mirror",
             Step::MirrorSwift => "mirror-swift",
@@ -76,7 +79,8 @@ impl Step {
     pub(crate) const fn readies(self) -> bool {
         match self {
             Step::Fmt | Step::Build => true,
-            Step::Mirror
+            Step::Advisories
+            | Step::Mirror
             | Step::MirrorSwift
             | Step::MirrorSwiftAborting
             | Step::Parity
@@ -92,6 +96,7 @@ impl Step {
         match self {
             Step::Snapshots => &[Step::Parity],
             Step::Fmt
+            | Step::Advisories
             | Step::Build
             | Step::Mirror
             | Step::MirrorSwift
@@ -109,6 +114,7 @@ impl Step {
     pub(crate) const fn label(self) -> &'static str {
         match self {
             Step::Fmt => "rustfmt",
+            Step::Advisories => "the dependencies' advisories and yanked releases",
             Step::Build => {
                 "the workspace, the TypeScript runtime, the island probe and the aborting runtime"
             }
@@ -137,6 +143,7 @@ impl Step {
                 Fixes::Apply => passes(command("cargo", &["fmt", "--all"])),
                 Fixes::Check => passes(command("cargo", &["fmt", "--all", "--", "--check"])),
             },
+            Step::Advisories => passes(pixi("check:advisories")),
             // The aborting runtime is written from the runtime, as the formatted code from
             // the code: a run that may change the tree writes what of it is stale, and the unit
             // step checks it.

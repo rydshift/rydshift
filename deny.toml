@@ -1,0 +1,10 @@
+# cargo-deny, run by `pixi run check:advisories` and by verify's `advisories` step over the
+# workspace's Cargo.lock. An unmaintained crate the workspace itself depends on is dropped; an
+# advisory that stays is ignored here by its id, with the reason it stays. The check refuses
+# warnings, so an ignore that no longer matches anything fails it too.
+
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"

@@ -28,12 +28,14 @@ replay = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-drive
 bump = "cargo run --quiet -p cli --bin bump -- $PIXI_PROJECT_ROOT"
 "release:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT"
 # Everything published, the crates last: their registry limits how many new ones a time takes.
-publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publish:crates"] }
+publish = { depends-on = ["check:advisories", "publish:jsr", "publish:npm", "publish:swift", "publish:crates"] }
 "publish:jsr" = { cmd = "deno publish", cwd = "mirror/typescript", depends-on = ["build:kernels"] }
 "publish:npm" = "npm publish ./mirror/typescript --access public"
 "publish:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT --push"
 "publish:crates" = "cargo publish"
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
+# The dependencies in Cargo.lock against the RustSec database, and for yanked releases.
+"check:advisories" = "cargo deny check --deny warnings advisories"
 "lint:ts" = "biome lint"
 "lint:swift" = "swiftlint lint"
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
@@ -138,6 +140,8 @@ nodejs = ">=24"
 deno = { version = "*", channel = "https://prefix.dev/github-releases" }
 # SwiftLint 0.65.1, the release `.swiftlint.yml` was written for.
 swiftlint = { version = "==0.65.1", channel = "https://prefix.dev/rymskip/theedstow" }
+# Checks the dependencies against the RustSec database (`deny.toml`).
+cargo-deny = ">=0.22.3"
 # The linker driver (`cc`) rustc invokes to link binaries.
 c-compiler = "*"
 # Configures the wasi-libc a 64-bit island's standard library is built on.

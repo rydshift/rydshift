@@ -4,23 +4,26 @@ The conformance runner, the fixtures, the oracles that hold the runtimes to Rust
 
 ## Verify
 
-`pixi run verify` runs every check the repository holds itself to as named steps, in order:
-`fmt`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `parity`, `snapshots`, `clippy`
-and `unit` (`tooling/cli/src/verify/`). It formats the code, writes what is stale of the aborting
-runtime and accepts the generated code's snapshots; `--check` changes nothing and only reports.
-Each pass happens once: `build` builds the workspace, the TypeScript runtime, the island probe and
-the aborting runtime, and every later step runs its task with `--skip-deps`; the runtime is built
-with `tsc -b`, so a later build of it is only the check that it is up to date, and its tests are
-checked against what that build declares; `parity` runs every back end in one run of the runner,
-which runs each native entry and binary once for all of them; and the unit tests leave out the
-snapshots (`test = false`), which `snapshots` takes alone, after the suite. Each run keeps its
-progress in `.verify/<id>.json`, saved as each step starts and ends, so a run stopped partway, by
-a failure or by its process ending, resumes with `--resume [id]` (the latest by default): every
-step it did not pass runs again, a parity suite that was stopped going on where it stopped
-(`test-runner --resume`) and one that failed running what failed (`test-runner --failed`). `fmt`
-and `build` run again too wherever a check is left, so what was fixed since is built before it is
-checked, and `snapshots` runs again after `parity` does, as it compares the code the suite keeps.
-`--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
+`pixi run verify` runs every check the repository holds itself to as named steps, in order: `fmt`,
+`advisories`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `parity`, `snapshots`,
+`clippy` and `unit` (`tooling/cli/src/verify/`). It formats the code, writes what is stale of the
+aborting runtime and accepts the generated code's snapshots; `--check` changes nothing and only
+reports. `advisories` is `pixi run check:advisories`, cargo-deny over `Cargo.lock` against the
+RustSec database, which refuses a yanked release and any warning; what it lets stay is in
+`deny.toml`, each with its reason. Each pass happens once: `build` builds the workspace, the
+TypeScript runtime, the island probe and the aborting runtime, and every later step runs its task
+with `--skip-deps`; the runtime is built with `tsc -b`, so a later build of it is only the check
+that it is up to date, and its tests are checked against what that build declares; `parity` runs
+every back end in one run of the runner, which runs each native entry and binary once for all of
+them; and the unit tests leave out the snapshots (`test = false`), which `snapshots` takes alone,
+after the suite. Each run keeps its progress in `.verify/<id>.json`, saved as each step starts and
+ends, so a run stopped partway, by a failure or by its process ending, resumes with `--resume [id]`
+(the latest by default): every step it did not pass runs again, a parity suite that was stopped
+going on where it stopped (`test-runner --resume`) and one that failed running what failed
+(`test-runner --failed`). `fmt` and `build` run again too wherever a check is left, so what was
+fixed since is built before it is checked, and `snapshots` runs again after `parity` does, as it
+compares the code the suite keeps. `--pipeline a,b` runs the steps named, and `--fail-fast` stops at
+the first that fails.
 
 `pixi run check:publish` packs every crate that is published, which `verify` has built, lists what
 the runtime's npm package holds and checks its JSR package; it takes a clean tree. `pixi run bump
