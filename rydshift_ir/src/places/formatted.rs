@@ -123,8 +123,10 @@ fn only_places(place: &Expression) -> bool {
         ExpressionKind::Field { base, .. } | ExpressionKind::TupleField { base, .. } => {
             only_places(base)
         }
+        // The borrow `format_args!` holds keeps a slice's length as it is, so its element at
+        // the same index is the one the first read found in bounds.
         ExpressionKind::Index { base, index, .. } => {
-            matches!(base.ty, Type::Array { .. })
+            matches!(base.ty, Type::Array { .. } | Type::Slice(_))
                 && only_places(base)
                 && matches!(
                     uncopied(index).kind,
