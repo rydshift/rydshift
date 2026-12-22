@@ -83,13 +83,10 @@ extension RawPointers {
 
     /// `fmt::Pointer` of a reference to text: where its first byte lies in the storage of the
     /// bytes it is a view of, or, where it has none, at the alignment of a byte, as Rust's empty
-    /// string's does.
+    /// string's does, beside its length in bytes.
     public enum TextReferenced: PointerWitness {
         public static func fmt(_ value: Str, _ formatter: Formatter) throws(Panic) -> FmtResult {
-            let start = value.bytes.withUnsafeBufferPointer { (buffer) -> Swift.UInt? in
-                buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
-            }
-            return try formatter.pointer(start ?? 1)
+            try formatter.lengthPointer(value.lying ?? 1, value.len)
         }
     }
 

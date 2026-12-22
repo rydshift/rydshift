@@ -39,19 +39,16 @@ private let placed: UInt8 = 1
 extension IslandWriter {
     /// Writes `value` with the array storage it is in, which the call notes it lent.
     mutating func lentText(_ value: Str) throws(Panic) {
-        let start: Swift.UInt = value.bytes.withUnsafeBufferPointer { (buffer) -> Swift.UInt in
-            buffer.baseAddress.map { Swift.UInt(bitPattern: $0) } ?? 0
-        }
         let offset = Swift.UInt(bitPattern: value.bytes.startIndex)
         // An empty slice may have no storage, which is no allocation.
-        if start == 0 || !placesText {
-            number(unplaced)
-        } else {
+        if let start = value.lying, placesText {
             let allocation = UInt64(start &- offset)
             number(placed)
             number(allocation)
             number(UInt64(offset))
             lentTexts.lent(allocation, value)
+        } else {
+            number(unplaced)
         }
         try length(value.bytes.count)
         raw(value.bytes)
