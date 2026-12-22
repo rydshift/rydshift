@@ -9,6 +9,7 @@ use rydshift_ir::backend::LayoutHanding;
 use rydshift_ir::layout::{ArgumentLayout, ComposedLayout};
 use rydshift_ir::link::NeedKind;
 
+use super::associated::{keyed_parameters, projects_projection};
 use super::identities::composed_whole;
 use super::{Demand, DemandKind, LayoutNeed, Needs};
 use crate::resolve::Resolver;
@@ -18,20 +19,40 @@ impl<'tcx> Resolver<'tcx> {
     /// the atoms it is built of, each needed as `need` is. What only a hash map's growth reads is
     /// composed of atoms that may be missing, and is missing where one is.
     pub(super) fn needed(&self, owner: DefId, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
-        if composed_whole(need) {
+        let parts = if composed_whole(need) {
+            vec![need]
+        } else {
+            match self.reach.layouts {
+                LayoutHanding::Composed => self
+                    .atoms(owner, need.ty)
+                    .into_iter()
+                    .map(|ty| LayoutNeed {
+                        ty,
+                        kind: need.kind,
+                    })
+                    .collect(),
+                LayoutHanding::Whole => vec![need],
+            }
+        };
+        parts
+            .into_iter()
+            .flat_map(|part| self.keyed_needs(part))
+            .collect()
+    }
+
+    /// `need`, or, where the program's table holds it, the identities of the parameters that
+    /// key it there (`projects_projection`).
+    fn keyed_needs(&self, need: LayoutNeed<'tcx>) -> Vec<LayoutNeed<'tcx>> {
+        if !projects_projection(need.ty) {
             return vec![need];
         }
-        match self.reach.layouts {
-            LayoutHanding::Composed => self
-                .atoms(owner, need.ty)
-                .into_iter()
-                .map(|ty| LayoutNeed {
-                    ty,
-                    kind: need.kind,
-                })
-                .collect(),
-            LayoutHanding::Whole => vec![need],
-        }
+        keyed_parameters(self.tcx, need.ty)
+            .into_iter()
+            .map(|ty| LayoutNeed {
+                ty,
+                kind: NeedKind::Whole,
+            })
+            .collect()
     }
 
     /// The types a demand reads the layouts of, in the generics of its owner. Fails with a type

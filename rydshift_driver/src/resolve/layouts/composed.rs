@@ -17,6 +17,7 @@ use rydshift_ir::layout::recipe::{
 };
 use rydshift_ir::link::NeedKind;
 
+use super::associated::{keyed_parameters, projects_projection};
 use super::{LayoutNeed, Needs};
 use crate::resolve::Resolver;
 use crate::resolve::types::closure::upvars;
@@ -277,6 +278,22 @@ impl<'tcx> Resolver<'tcx> {
     ) -> Option<ArgumentLayout> {
         if let Some(held) = self.scoped_atom(owner, atom, needs, span) {
             return held;
+        }
+        if projects_projection(atom) {
+            let parameters = keyed_parameters(self.tcx, atom);
+            let layouts = parameters
+                .iter()
+                .map(|parameter| {
+                    let need = LayoutNeed {
+                        ty: *parameter,
+                        kind: NeedKind::Whole,
+                    };
+                    self.handed(owner, need, needs, span)
+                })
+                .collect::<Option<Vec<_>>>()?;
+            return Some(ArgumentLayout::Tabled(Box::new(
+                self.tabled_layout(owner, atom, parameters, layouts),
+            )));
         }
         let held = needs
             .get(&owner)

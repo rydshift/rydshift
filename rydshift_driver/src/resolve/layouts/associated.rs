@@ -7,7 +7,9 @@
 //! member of the bound is handed by the use and hands the site.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, Const, GenericArgKind, GenericArgs, Ty, TyCtxt, TypeFoldable};
+use rustc_middle::ty::{
+    self, Const, GenericArg, GenericArgKind, GenericArgs, Ty, TyCtxt, TypeFoldable,
+};
 use rustc_span::Span;
 use rydshift_ir::layout::{ArgumentLayout, ComposedIdentity, Layouts};
 use rydshift_ir::link::NeedKind;
@@ -69,6 +71,25 @@ pub(super) fn keyed_parameters<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> Vec<Ty<
         }
     }
     parameters
+}
+
+/// Whether `ty` holds a projection of a type that holds a projection, as
+/// `<<T as Trait>::Next as Trait>::Next`. An impl whose bound's proof builds its own record at a
+/// projection of its parameter needs one deeper each time, so the program's table holds these.
+pub(super) fn projects_projection(ty: Ty<'_>) -> bool {
+    let projection = |part: Ty<'_>| matches!(part.kind(), ty::TyKind::Alias(_, alias) if matches!(alias.kind, ty::AliasTyKind::Projection { .. }));
+    ty.walk().filter_map(GenericArg::as_type).any(|part| {
+        let ty::TyKind::Alias(_, alias) = part.kind() else {
+            return false;
+        };
+        projection(part)
+            && alias
+                .args
+                .iter()
+                .flat_map(GenericArg::walk)
+                .filter_map(GenericArg::as_type)
+                .any(projection)
+    })
 }
 
 impl<'tcx> Resolver<'tcx> {
