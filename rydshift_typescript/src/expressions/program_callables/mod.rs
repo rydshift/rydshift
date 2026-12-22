@@ -171,15 +171,25 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.ident(&held_value)
         };
         // A generic impl's method is handed the record of each of its bounds, which the proof
-        // that selected it proves.
+        // that selected it proves, and the layouts its impl's record hands it.
+        let record_layouts = self.bind_layouts(implementation);
         let mut values = vec![receiver, handed];
-        values.extend(
-            proof
-                .nested
-                .iter()
-                .filter(|nested| runtime_dictionary(nested.trait_ref.trait_id))
-                .filter_map(|nested| self.trait_record(nested, span)),
-        );
+        for record in proof
+            .nested
+            .iter()
+            .filter(|nested| runtime_dictionary(nested.trait_ref.trait_id))
+            .filter_map(|nested| self.trait_record(nested, span))
+        {
+            // Read here, outside the function that binds the impl's layouts.
+            values.push(if record_layouts.is_empty() {
+                record
+            } else {
+                let name = self.temp("record");
+                self.push(self.js.let_decl(&name, None, Some(record), true));
+                self.js.ident(&name)
+            });
+        }
+        values.extend(self.member_layouts(implementation, function.symbol, span));
         let called = self.js.call(self.symbol(function.symbol, span), values);
         // What generic code gives back of it is the value again, and what it drops of it the
         // value, by the value's own glue.
@@ -191,10 +201,20 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js
                 .arrow_expr(Vec::new(), self.js.call(glue, [self.js.ident(&held_value)]))
         }));
-        let callable = self.js.call(
+        let mut callable = self.js.call(
             self.runtime_member(RuntimeValue::Closure, ClosureMethod::Callable.as_str()),
             made_of,
         );
+        // Bound by the names its member site reads, as the impl's record binds them.
+        if !record_layouts.is_empty() {
+            let handed = self.site_layouts(proof.layouts, span);
+            if handed.len() != record_layouts.len() {
+                self.error(span, "rydshift: a function trait's proof hands no layouts");
+            }
+            callable = self
+                .js
+                .call(self.js.arrow_expr(record_layouts, callable), handed);
+        }
         self.push(self.js.let_decl(&made, None, Some(callable), true));
         self.js.ident(&made)
     }
