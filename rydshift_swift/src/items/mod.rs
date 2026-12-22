@@ -37,6 +37,7 @@ use crate::body::owned::Layer;
 use crate::body::references::mut_ref;
 use crate::body::scope::MachineScope;
 use crate::generics::callables::{ErasedOf, erased};
+use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
@@ -295,7 +296,12 @@ impl<'ir> SwiftCodegen<'ir> {
             // An addressed reference is taken as its `MutRef`, or as the value where code that
             // holds it as one calls the function.
             let slot = Slot::Parameter(position);
+            let generic_slice = self.takes_generic_slice(function, slot, &param.ty);
             let ty = match &param.ty {
+                Type::Reference { pointee, .. } if generic_slice => {
+                    lowering.hold_addressed(param.local);
+                    Runtime::MutRef.ty(vec![self.swift_type(pointee, Some(param.span))?])
+                }
                 ty if self.held_reference(ty) => {
                     if self.signature_ref(function, slot, ty) {
                         lowering.hold_addressed(param.local);
@@ -314,6 +320,9 @@ impl<'ir> SwiftCodegen<'ir> {
             };
             // A parameter is a constant in Swift: one Rust changes is copied into a variable.
             let bound = lowering.bound_param(param)?;
+            if generic_slice {
+                statements.push(lowering.viewed_param(param.local, &bound.name)?);
+            }
             // A `&mut` the call only passes is the caller's place, `inout`: the body reaches a
             // copy of it through a reference, and the copy goes back to the place as it ends.
             let passed = match member {

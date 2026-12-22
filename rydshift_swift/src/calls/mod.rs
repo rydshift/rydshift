@@ -426,7 +426,7 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 /// The closure `argument` is, through the scopes and borrows around it.
-fn handed_closure(argument: &Expression) -> Option<&Expression> {
+pub(crate) fn handed_closure(argument: &Expression) -> Option<&Expression> {
     match &argument.kind {
         ExpressionKind::Closure { .. } => Some(argument),
         ExpressionKind::Scope { value, .. }

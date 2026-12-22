@@ -5,6 +5,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -34,16 +35,29 @@ impl Lowering<'_, '_> {
         };
         let adapted = self.fresh("adapted");
         let mut taken = Vec::new();
+        let mut values = Vec::new();
         for param in &params {
-            taken.push((self.fresh("argument"), self.ty(param, span)?));
+            let name = self.fresh("argument");
+            // One of no place was refused where the callable was handed on.
+            let (ty, value) = match param {
+                Type::Reference { pointee, .. }
+                    if self.called_with_values && self.module.held_reference(param) =>
+                {
+                    let value = SwiftExpression::Name(name.clone());
+                    let kept = if matches!(**pointee, Type::Slice(_)) {
+                        unplaced_slice(value)
+                    } else {
+                        fixed(value)
+                    };
+                    (self.ty(pointee, span)?, kept)
+                }
+                _ => (self.ty(param, span)?, SwiftExpression::Name(name.clone())),
+            };
+            taken.push((name, ty));
+            values.push(value);
         }
         taken.push((self.fresh("caller"), Runtime::Location.ty(Vec::new())));
         taken.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
-        let arguments = taken
-            .iter()
-            .take(params.len())
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
-            .collect();
         let given = self.ty(&output, span)?;
         let signature = SwiftType::Function {
             params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
@@ -57,7 +71,7 @@ impl Lowering<'_, '_> {
             body: vec![Statement::Return(Some(
                 SwiftExpression::name(&adapted)
                     .member("call")
-                    .call(arguments)
+                    .call(values)
                     .tried(),
             ))],
         };

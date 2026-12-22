@@ -187,6 +187,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     pub(crate) handed_to: Option<rydshift_ir::places::Parameter>,
     /// The parameters of the function being lowered.
     pub(crate) entered: &'ir [rydshift_ir::item::Param],
+    /// Whether the callables being handed on are called with values where they take `MutRef`s, as a
+    /// method of one of the standard library's traits calls them.
+    pub(crate) called_with_values: bool,
     /// Whether what is being lowered is what an island calls of the program's.
     pub(crate) forwarding: bool,
     /// The locals of addressed references that hold the value they refer to
@@ -258,6 +261,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             operand_parameters: Vec::new(),
             handed_to: None,
             entered: &[],
+            called_with_values: false,
             forwarding: false,
             valued: BTreeSet::new(),
             standing: Vec::new(),

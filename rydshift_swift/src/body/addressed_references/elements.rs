@@ -175,7 +175,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `operand`, a shared borrow of an array, as the `MutSlice` of all of it where it lies.
-    fn addressed_array(
+    pub(super) fn addressed_array(
         &mut self,
         operand: &'ir Expression,
         pointee: &Type,

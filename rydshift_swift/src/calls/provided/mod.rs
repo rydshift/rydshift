@@ -213,7 +213,13 @@ impl<'ir> Lowering<'ir, '_> {
             called_on: handed.type_arguments.first(),
             receiver: None,
         };
-        self.witness_method_call(&call, site.arguments, output, site.span, out)
+        for argument in site.arguments {
+            self.called_by(None, argument, site.span);
+        }
+        let outer = std::mem::replace(&mut self.called_with_values, true);
+        let made = self.witness_method_call(&call, site.arguments, output, site.span, out);
+        self.called_with_values = outer;
+        made
     }
 
     /// The glue type of the receiver's items.

@@ -9,6 +9,7 @@ use rydshift_ir::symbol::LocalId;
 
 use super::super::Lowering;
 use super::super::references::without_copy;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -31,6 +32,22 @@ impl<'ir> Lowering<'ir, '_> {
     /// hands the value.
     pub(crate) fn value_local(&mut self, local: LocalId) {
         self.valued.insert(local);
+    }
+
+    /// The view of the slice whose place `name`, the parameter `local` is, holds, which the body
+    /// reads the parameter as.
+    pub(crate) fn viewed_param(&mut self, local: LocalId, name: &str) -> Option<Statement> {
+        let view = self.fresh(name);
+        self.locals.insert(local, view.clone());
+        Some(Statement::Let {
+            name: view,
+            ty: None,
+            value: Some(
+                Runtime::MutSlice
+                    .value()
+                    .call_labelled("slice", SwiftExpression::name(name)),
+            ),
+        })
     }
 
     /// `local`, a parameter of a closure lowered again, is handed as its `MutRef` this time.

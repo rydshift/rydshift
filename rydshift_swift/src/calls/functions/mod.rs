@@ -7,6 +7,7 @@
 //! the witness its proof selects is `trait_methods.rs`.
 
 mod boxed_selves;
+mod given_objects;
 mod glues;
 pub(super) mod trait_methods;
 
@@ -271,12 +272,17 @@ impl<'ir> Lowering<'ir, '_> {
         });
         let mut passed_arguments = passed_arguments?;
         let values = &mut passed_arguments.values;
-        for ((value, argument), ty) in values
+        for (position, ((value, argument), ty)) in values
             .iter_mut()
             .zip(arguments)
             .zip(function.parameter_types())
+            .enumerate()
         {
-            if self.module.keeps_generic_slice(function, &ty, &argument.ty) {
+            if self.module.keeps_generic_slice(function, &ty, &argument.ty)
+                || self
+                    .module
+                    .takes_generic_slice(function, Slot::Parameter(position), &ty)
+            {
                 *value = value.clone().member("lent");
             }
         }
@@ -427,6 +433,7 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             called
         };
+        let called = self.objects_given(called, &function.output, output, span)?;
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }
 

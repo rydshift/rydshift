@@ -180,6 +180,19 @@ impl<'ir> SwiftCodegen<'ir> {
             )
     }
 
+    /// Whether `function`, a method of an impl, takes at `slot` a shared slice that its trait's method
+    /// declares as a reference to a type parameter whose place it keeps: the `MutRef` of the
+    /// window, which every impl takes of its own type.
+    pub(crate) fn takes_generic_slice(&self, function: &Function, slot: Slot, ty: &Type) -> bool {
+        matches!(
+            ty,
+            Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Slice(_))
+        ) && self
+            .trait_requirement_of(function.symbol)
+            .and_then(|method| declared_at(method, slot))
+            .is_some_and(|declared| self.kept_requirement(declared))
+    }
+
     /// Whether `method` takes its receiver `&Self` as the `MutRef` of the place it was made of:
     /// where the crate reads the address of a pointer to `Self`, every impl of it does.
     pub(crate) fn kept_receiver(&self, method: &TraitMethod) -> bool {

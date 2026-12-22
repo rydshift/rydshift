@@ -12,7 +12,10 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
+use crate::body::addressed_references::given::fed_item;
+use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::body::locations::std_location;
+use crate::calls::handed_closure;
 use crate::drops::drop_each;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
@@ -39,6 +42,14 @@ pub(crate) enum Called {
     /// By value, once at most: what its body leaves of what it owns is dropped as that call ends,
     /// and the whole of it as the method returns where it is never called.
     ByValue,
+}
+
+/// What the library calls a callable with.
+struct Feeds {
+    /// What the receiver of the call it is handed to yields or holds.
+    item: Option<Type>,
+    /// Whether it is a closure written where it is handed, which takes what it is fed.
+    written: bool,
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -101,7 +112,14 @@ impl<'ir> Lowering<'ir, '_> {
             let owning = self.module.is_owning(&argument.ty);
             // A shared borrow of an `Owning` is the `Owning`, which stays its owner's.
             let lent = self.lends_owning(&argument.ty);
-            if !owning && !lent && !self.module.takes_locations(&argument.ty) {
+            let feeds = Feeds {
+                item: arguments
+                    .first()
+                    .and_then(|receiver| fed_item(&receiver.ty)),
+                written: handed_closure(argument).is_some(),
+            };
+            let turned = !feeds.written && self.feeds_values(&feeds, &argument.ty);
+            if !owning && !lent && !turned && !self.module.takes_locations(&argument.ty) {
                 continue;
             }
             let Some((earlier, rest)) = values.split_at_mut_checked(position) else {
@@ -124,12 +142,19 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             }
             if !owning {
-                *value =
-                    self.library_called(value.clone(), &argument.ty, sited, called, span, out)?;
+                *value = self.library_called(
+                    value.clone(),
+                    &argument.ty,
+                    sited,
+                    (called, &feeds),
+                    span,
+                    out,
+                )?;
                 continue;
             }
             let owning = self.spill(value.clone(), out);
-            *value = self.owning_called(owning.clone(), &argument.ty, sited, called, span)?;
+            *value =
+                self.owning_called(owning.clone(), &argument.ty, sited, (called, &feeds), span)?;
             // One that owns nothing with glue, made again by its clone, has nothing to drop.
             if self.module.has_glue(&argument.ty, span)? {
                 held.push(owning);
@@ -145,7 +170,7 @@ impl<'ir> Lowering<'ir, '_> {
         owning: SwiftExpression,
         ty: &Type,
         sited: Sited,
-        called: Called,
+        (called, feeds): (Called, &Feeds),
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let function = match ty {
@@ -179,14 +204,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let mut taken = Vec::new();
-        for param in &params {
-            taken.push((self.fresh("argument"), self.ty(param, span)?));
-        }
-        let mut handed: Vec<_> = taken
-            .iter()
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
-            .collect();
+        let (mut taken, mut handed) = self.taken_from_library(&params, feeds, span)?;
         if function.is_some_and(|function| self.module.takes_locations(function)) {
             handed.extend(self.library_locations(sited, called, &mut taken, span)?);
         }
@@ -204,6 +222,50 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
+    /// Whether the library calls a callable of `ty` with values where it takes `MutRef`s.
+    fn feeds_values(&self, feeds: &Feeds, ty: &Type) -> bool {
+        self.module.called_signature(ty).is_some_and(|(params, _)| {
+            params.iter().any(|param| {
+                self.module.held_reference(param) && feeds.item.as_ref() != Some(param)
+            })
+        })
+    }
+
+    /// What a closure the library calls takes, for a callable of `params`, and what it hands the
+    /// callable: a value the library feeds where that takes a `MutRef` is one of no place, but for a
+    /// closure written where it is handed, which takes the value.
+    fn taken_from_library(
+        &mut self,
+        params: &[Type],
+        feeds: &Feeds,
+        span: SpanId,
+    ) -> Option<(Vec<(String, SwiftType)>, Vec<SwiftExpression>)> {
+        let mut taken = Vec::new();
+        let mut handed = Vec::new();
+        for param in params {
+            let name = self.fresh("argument");
+            let value = SwiftExpression::Name(name.clone());
+            let (ty, value) = match param {
+                Type::Reference { pointee, .. }
+                    if self.module.held_reference(param) && feeds.item.as_ref() != Some(param) =>
+                {
+                    let turned = if feeds.written {
+                        value
+                    } else if matches!(**pointee, Type::Slice(_)) {
+                        unplaced_slice(value)
+                    } else {
+                        fixed(value)
+                    };
+                    (self.ty(pointee, span)?, turned)
+                }
+                _ => (self.ty(param, span)?, value),
+            };
+            taken.push((name, ty));
+            handed.push(value);
+        }
+        Some((taken, handed))
+    }
+
     /// Whether `ty` is a shared borrow of a callable held as the runtime's `Owning`.
     fn lends_owning(&self, ty: &Type) -> bool {
         matches!(ty, Type::Reference { mutable: false, pointee }
@@ -218,7 +280,7 @@ impl<'ir> Lowering<'ir, '_> {
         value: SwiftExpression,
         ty: &Type,
         sited: Sited,
-        called: Called,
+        (called, feeds): (Called, &Feeds),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -234,14 +296,7 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.spill(value, out)
         };
-        let mut taken = Vec::new();
-        for param in &params {
-            taken.push((self.fresh("argument"), self.ty(param, span)?));
-        }
-        let mut handed: Vec<_> = taken
-            .iter()
-            .map(|(name, _)| SwiftExpression::Name(name.clone()))
-            .collect();
+        let (mut taken, mut handed) = self.taken_from_library(&params, feeds, span)?;
         if self.module.takes_locations(ty) {
             handed.extend(self.library_locations(sited, called, &mut taken, span)?);
         }

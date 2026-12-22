@@ -80,7 +80,7 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         let outer = std::mem::replace(&mut lowering.forwarding, true);
-        let closure = lowering.value(&method.call, body);
+        let closure = self.called_by_program(|| lowering.value(&method.call, body));
         lowering.forwarding = outer;
         let closure = closure?;
         body.push(Statement::Let {

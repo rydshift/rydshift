@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 
 use super::{AtImpl, param_ids};
 use crate::SwiftCodegen;
+use crate::body::addressed_references::signatures::Slot;
 use crate::generics::crossed::Instantiation;
 use crate::generics::crossed::instantiation::projections;
 use crate::items::inout::requirement_place;
@@ -86,6 +87,15 @@ impl SwiftCodegen<'_> {
         instantiation.normalized = normalized;
         let mut params = Vec::new();
         for (position, declared) in method.params.iter().enumerate() {
+            // A shared slice it declares as a reference to a type parameter whose place it keeps
+            // is the `MutRef` of the window, as the requirement takes it.
+            if let Some(param) = taken.get(position)
+                && let Type::Reference { pointee, .. } = &param.ty
+                && self.takes_generic_slice(function, Slot::Parameter(position), &param.ty)
+            {
+                params.push(Runtime::MutRef.ty(vec![self.swift_type(pointee, Some(span))?]));
+                continue;
+            }
             params.push(match requirement_place(method, position) {
                 Some(Type::Slice(element)) => {
                     Runtime::MutSlice.ty(vec![self.callee_type(element, &instantiation, span)?])
