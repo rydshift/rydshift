@@ -22,6 +22,7 @@ use crate::runtime::RuntimeValue;
 use crate::runtime::island::IslandMember;
 use crate::runtime::records::{HasherForwarding, RecordParameter};
 use crate::runtime::types::RuntimeType;
+use crate::types::calls::CalledWith;
 
 use super::member_bounds::std_member_contract;
 use crate::items::substitutions::{
@@ -156,7 +157,12 @@ impl<'a> TsCodegen<'_, 'a> {
             let hashes = trait_ref.trait_id == TraitId::Std(StdTrait::Hash);
             // The standard library calls what it hands the method with values.
             let standard = matches!(trait_ref.trait_id, TraitId::Std(_));
-            let outer = self.valued_callables.replace(standard);
+            let called = if standard {
+                CalledWith::Value
+            } else {
+                CalledWith::Reference
+            };
+            let outer = self.valued_callables.replace(called);
             let mut own = self
                 .member_generics(
                     member_generics,
@@ -435,12 +441,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.compile_type(&function.output)
             });
             // A parameter that stands for a callable is one of its signature, as the function's.
+            let outer = self.valued_callables.replace(called);
             let type_params = self.callable_type_params(
                 &own_type_params,
                 Some(&implementation.generics),
                 &function.generics,
                 Clone::clone,
             );
+            self.valued_callables.set(outer);
             properties.push((
                 value_case(&symbol.name),
                 self.js

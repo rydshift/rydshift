@@ -14,6 +14,7 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::access::without_copy;
+use crate::types::calls::CalledWith;
 
 /// How an argument of a call is handed on, where the call says more than that it is.
 #[derive(Clone, Copy, Debug)]
@@ -79,12 +80,21 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.calling_with(handed, compile)
     }
 
+    /// The types of what `callable` is called with, where it is a callable. What is generated for an
+    /// island is in no function's body, and names each by its type.
+    fn called_params(&self, callable: &Type) -> Option<Vec<Type>> {
+        if let Some(enclosing) = self.enclosing.borrow().as_ref() {
+            return enclosing.callable_params(callable);
+        }
+        match callable.peel_references() {
+            Type::Function { params, .. } => Some(params.to_vec()),
+            _ => None,
+        }
+    }
+
     /// Whether `argument` is a callable.
     fn callable(&self, argument: &Expression) -> bool {
-        self.enclosing
-            .borrow()
-            .as_ref()
-            .is_some_and(|enclosing| enclosing.callable_params(&argument.ty).is_some())
+        self.called_params(&argument.ty).is_some()
             || matches!(
                 argument.kind,
                 ExpressionKind::Closure { .. } | ExpressionKind::Function(_)
@@ -124,12 +134,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let Some(fed) = self.fed_at(expression.span) else {
             return Vec::new();
         };
-        let params = self
-            .enclosing
-            .borrow()
-            .as_ref()
-            .and_then(|enclosing| enclosing.callable_params(&expression.ty));
-        params
+        self.called_params(&expression.ty)
             .into_iter()
             .flatten()
             .enumerate()
@@ -145,10 +150,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         expression: &Expression,
         write: impl FnOnce() -> Made,
     ) -> Made {
-        let fed = !self.fed_other(expression).is_empty();
-        let outer = self
-            .valued_callables
-            .replace(fed || self.valued_callables.get());
+        let called = if self.fed_other(expression).is_empty() {
+            self.valued_callables.get()
+        } else {
+            CalledWith::Either
+        };
+        let outer = self.valued_callables.replace(called);
         let made = write();
         self.valued_callables.set(outer);
         made

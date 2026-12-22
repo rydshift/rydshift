@@ -1,7 +1,7 @@
 //! IR types as TypeScript types.
 
 pub mod boxed;
-mod calls;
+pub(crate) mod calls;
 pub mod dynamic;
 mod fixed;
 mod iterated;

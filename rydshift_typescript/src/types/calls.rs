@@ -10,17 +10,31 @@ use super::super::runtime::javascript::CallableMember;
 use super::super::runtime::types::RuntimeType;
 use crate::locations::caller_parameter;
 
+/// What a callable that takes an addressed reference is called with.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum CalledWith {
+    /// Its `Ref`, as the program calls it.
+    Reference,
+    /// The value, as the standard library calls one of its own.
+    Value,
+    /// Either, as one of the program's the standard library calls takes them.
+    Either,
+}
+
 impl<'a> TsCodegen<'_, 'a> {
-    /// The type of what a callable that takes a `param` is called with: the value, for an addressed
-    /// reference, where the standard library calls it.
+    /// The type of what a callable that takes a `param` is called with, as `valued_callables` says.
     pub(super) fn called_with_type(&self, param: &Type) -> TSType<'a> {
-        match param {
-            Type::Reference { pointee, .. }
-                if self.valued_callables.get() && self.addressed_reference(param) =>
-            {
-                self.compile_type(pointee)
+        let Type::Reference { pointee, .. } = param else {
+            return self.taken_type(param);
+        };
+        match self.valued_callables.get() {
+            CalledWith::Value if self.addressed_reference(param) => self.compile_type(pointee),
+            CalledWith::Either if self.addressed_reference(param) => self
+                .js
+                .ty_union(vec![self.compile_type(pointee), self.compile_type(param)]),
+            CalledWith::Reference | CalledWith::Value | CalledWith::Either => {
+                self.taken_type(param)
             }
-            _ => self.taken_type(param),
         }
     }
 

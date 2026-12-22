@@ -138,7 +138,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     if matches!(earlier.kind, ExpressionKind::IntegerCrossing { .. }) {
                         self.spill_inferred("s", taken)
                     } else {
-                        self.spill("s", taken, &earlier.ty)
+                        self.typed_as_fed(earlier, || self.spill("s", taken, &earlier.ty))
                     }
                 }));
             }
@@ -170,7 +170,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 continue;
             }
             let slot = self.temp("s");
-            let ty = self.as_value(expression, || self.compile_type(&expression.ty));
+            let ty = self.as_value(expression, || {
+                self.typed_as_fed(expression, || self.compile_type(&expression.ty))
+            });
             self.push(js.let_decl(&slot, Some(ty), None, false));
             body.push(js.expr_stmt(js.assign(js.target_ident(&slot), value)));
             results.push(js.ident(&slot));

@@ -10,7 +10,8 @@ use crate::TsCodegen;
 impl<'a> TsCodegen<'_, 'a> {
     /// The positions a callable of type `ty`, a parameter of the method `function` of
     /// `implementation`, is called at with the `Ref`s of what the standard library's reads as
-    /// values, and the callable's type. `None` where it takes none.
+    /// values, and the type it is of as both the member and
+    /// the method write it. `None` where it takes none.
     pub(super) fn read_through(
         &self,
         ty: &Type,
@@ -32,6 +33,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .filter(|(_, param)| self.addressed_reference(param))
             .map(|(position, _)| position)
             .collect();
-        (!valued.is_empty()).then(|| (valued, self.compile_type(&callable)))
+        // It is the callable the method takes and the member's own, whose drop the member hands on.
+        (!valued.is_empty()).then(|| {
+            let written = self
+                .js
+                .ty_intersection(vec![self.compile_type(ty), self.compile_type(&callable)]);
+            (valued, written)
+        })
     }
 }
