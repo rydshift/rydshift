@@ -334,9 +334,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             self.expression_into(expression, &Dest::Addressed(name.clone(), keeping));
             return self.js.ident(&name);
         }
-        // A literal lies in storage of its own, reserved once wherever it is written.
+        // A literal lies in storage of its own, reserved once wherever it is written, and the
+        // text of a constant that is one where that literal does, whichever use reads it.
         if let ExpressionKind::Literal(Literal::Str(text)) = &inner.kind {
             return self.literal_text(text, inner.span);
+        }
+        if let ExpressionKind::Constant { symbol, .. } = &inner.kind
+            && let Some(Item::Constant(constant)) = self.index.item_of(*symbol)
+            && let ExpressionKind::Literal(Literal::Str(text)) = &constant.body.value.kind
+        {
+            return self.literal_text(text, constant.body.value.span);
         }
         let value = self.compile_expr(expression);
         let fixed = self

@@ -5,11 +5,12 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
-use rydshift_ir::call::{Call, CallItem, TraitMethodId};
+use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::calls::string::placed_text::holds_text_pieces;
@@ -68,8 +69,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     .get()
                     .is_some_and(|body| body.generic_operand(span, position));
             }
-            // A search of text gives each piece where it lies in the text it searches.
-            if *pointee == Type::Str && self.places_pieces() && holds_text_pieces(&argument.ty) {
+            // A search of text gives each piece where it lies in the text it searches, and any
+            // other iterator of text what it holds, which is placed in a crate that places text.
+            if *pointee == Type::Str
+                && self.places_pieces()
+                && (holds_text_pieces(&argument.ty)
+                    || self
+                        .yielded_item(&argument.ty)
+                        .is_some_and(|item| is_text(&item)))
+            {
                 return true;
             }
             let mut held = Vec::new();
@@ -168,11 +176,36 @@ impl<'a> TsCodegen<'_, 'a> {
                 other => other.shared_pointees(&mut nested),
             }
             for pointee in nested {
+                // Text is the `Ref` of where it lies in whatever holds it, in a crate that places
+                // it, and generic code is handed that.
+                if pointee == Type::Str && self.places_pieces() {
+                    continue;
+                }
                 if self.addressed_pointee(&pointee) {
                     self.unplaced(&pointee, span);
                 }
             }
         }
+    }
+
+    /// What a value of type `receiver` yields or holds, as `fed_item` says, or, of a type parameter,
+    /// the item the scope's bounds fix its `Iterator` at.
+    pub(crate) fn yielded_item(&self, receiver: &Type) -> Option<Type> {
+        if let Some(item) = fed_item(receiver) {
+            return Some(item);
+        }
+        let iterator = receiver.peel_references();
+        if !matches!(iterator, Type::Parameter(_) | Type::Projection { .. }) {
+            return None;
+        }
+        self.fixed_projection(&Type::Projection {
+            trait_ref: Box::new(TraitRef {
+                trait_id: TraitId::Std(StdTrait::Iterator),
+                self_ty: iterator.clone(),
+                arguments: Vec::new(),
+            }),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+        })
     }
 
     /// `iterator`, the runtime's iterator of items of type `item`, as one of the values they refer
@@ -257,7 +290,7 @@ impl<'a> TsCodegen<'_, 'a> {
 }
 
 /// What a value of type `receiver`, an iterator, an `Option` or a `Result`, yields or holds.
-pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
+fn fed_item(receiver: &Type) -> Option<Type> {
     if let Some(item) = receiver.iterator_item() {
         return Some(item.clone());
     }
@@ -266,4 +299,9 @@ pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
     } else {
         None
     }
+}
+
+/// Whether `ty` is a shared reference to text.
+fn is_text(ty: &Type) -> bool {
+    matches!(ty, Type::Reference { mutable: false, pointee } if **pointee == Type::Str)
 }

@@ -52,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let fed = match &call.item {
             CallItem::Std(_) => arguments
                 .first()
-                .and_then(|receiver| super::addressed::given::fed_item(&receiver.ty)),
+                .and_then(|receiver| self.yielded_item(&receiver.ty)),
             CallItem::Function(_) | CallItem::TraitMethod { .. } | CallItem::Host(_) => None,
         };
         let outer_fed = self.fed_items.replace(fed);

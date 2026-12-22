@@ -7,8 +7,8 @@ use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::char::CharFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
@@ -52,28 +52,94 @@ impl PlacedSearch {
 
 /// The library's functions of text that give what they cut out of it, and how each is placed.
 const PLACED_LIBRARY: &[(LibraryFunction, Placing)] = &[
-    (LibraryFunction::StrRsplit, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrRmatches, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrSplitn, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrRsplitn, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrSplitInclusive, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrSplitAsciiWhitespace, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrSplitTerminator, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrRsplitTerminator, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrMatches, Placing::Search(PlacedSearch::Pieces)),
-    (LibraryFunction::StrMatchIndices, Placing::Search(PlacedSearch::Indices)),
-    (LibraryFunction::StrRmatchIndices, Placing::Search(PlacedSearch::Indices)),
-    (LibraryFunction::StrTrimLeft, Placing::Placed("placedTrimStart")),
-    (LibraryFunction::StrTrimRight, Placing::Placed("placedTrimEnd")),
-    (LibraryFunction::StrTrimAscii, Placing::Placed("placedTrimAscii")),
-    (LibraryFunction::StrTrimAsciiStart, Placing::Placed("placedTrimAsciiStart")),
-    (LibraryFunction::StrTrimAsciiEnd, Placing::Placed("placedTrimAsciiEnd")),
-    (LibraryFunction::StrStripCircumfix, Placing::Placed("placedStripCircumfix")),
-    (LibraryFunction::StrTrimPrefix, Placing::Placed("placedTrimPrefix")),
-    (LibraryFunction::StrTrimSuffix, Placing::Placed("placedTrimSuffix")),
-    (LibraryFunction::StrRsplitOnce, Placing::Placed("placedRsplitOnce")),
-    (LibraryFunction::StrSplitAt, Placing::Placed("placedSplitAt")),
-    (LibraryFunction::StrSplitAtChecked, Placing::Placed("placedSplitAtChecked")),
+    (
+        LibraryFunction::StrRsplit,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrRmatches,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrSplitn,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrRsplitn,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrSplitInclusive,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrSplitAsciiWhitespace,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrSplitTerminator,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrRsplitTerminator,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrMatches,
+        Placing::Search(PlacedSearch::Pieces),
+    ),
+    (
+        LibraryFunction::StrMatchIndices,
+        Placing::Search(PlacedSearch::Indices),
+    ),
+    (
+        LibraryFunction::StrRmatchIndices,
+        Placing::Search(PlacedSearch::Indices),
+    ),
+    (
+        LibraryFunction::StrTrimLeft,
+        Placing::Placed("placedTrimStart"),
+    ),
+    (
+        LibraryFunction::StrTrimRight,
+        Placing::Placed("placedTrimEnd"),
+    ),
+    (
+        LibraryFunction::StrTrimAscii,
+        Placing::Placed("placedTrimAscii"),
+    ),
+    (
+        LibraryFunction::StrTrimAsciiStart,
+        Placing::Placed("placedTrimAsciiStart"),
+    ),
+    (
+        LibraryFunction::StrTrimAsciiEnd,
+        Placing::Placed("placedTrimAsciiEnd"),
+    ),
+    (
+        LibraryFunction::StrStripCircumfix,
+        Placing::Placed("placedStripCircumfix"),
+    ),
+    (
+        LibraryFunction::StrTrimPrefix,
+        Placing::Placed("placedTrimPrefix"),
+    ),
+    (
+        LibraryFunction::StrTrimSuffix,
+        Placing::Placed("placedTrimSuffix"),
+    ),
+    (
+        LibraryFunction::StrRsplitOnce,
+        Placing::Placed("placedRsplitOnce"),
+    ),
+    (
+        LibraryFunction::StrSplitAt,
+        Placing::Placed("placedSplitAt"),
+    ),
+    (
+        LibraryFunction::StrSplitAtChecked,
+        Placing::Placed("placedSplitAtChecked"),
+    ),
 ];
 
 /// How the library's `function` is placed, where it cuts text out of text.
@@ -152,9 +218,9 @@ fn gives_text(output: &Type) -> bool {
     let text = |ty: &Type| matches!(ty, Type::Reference { mutable: false, pointee } if **pointee == Type::Str);
     let halves = |ty: &Type| matches!(ty, Type::Tuple(halves) if halves.len() == 2 && halves.iter().all(text));
     match output {
-        Type::Std(StdType::Option, held) => held
-            .first()
-            .is_some_and(|held| halves(held) || text(held)),
+        Type::Std(StdType::Option, held) => {
+            held.first().is_some_and(|held| halves(held) || text(held))
+        }
         output => halves(output) || text(output),
     }
 }
@@ -177,7 +243,13 @@ fn gives_pieces(output: &Type) -> bool {
 /// a crate that reads the addresses of text holds placing each piece where it lies.
 pub(crate) fn holds_text_pieces(ty: &Type) -> bool {
     match ty {
-        Type::Std(StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines, _) => true,
+        Type::Std(
+            StdType::StrSplit
+            | StdType::SplitWhitespace
+            | StdType::Lines
+            | StdType::Iterated(StdIterator::StrPieces),
+            _,
+        ) => true,
         Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
             holds_text_pieces(pointee)
         }
