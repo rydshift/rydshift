@@ -8,14 +8,17 @@
 //! for as long as it lives. Text that is not UTF-8 crosses as its
 //! bytes, and a reference to an error the island keeps stays there, formatted and asked for its
 //! source. An error of the crate's that holds an `io::Error` is given back as itself and crosses
-//! as the payload of one too.
+//! as the payload of one too. One a cell holds, lent while the program borrows it and kept by the
+//! island as the borrow ends, the program's, a generic one and the island's, drops once.
 
+use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::error::Error;
 use std::fmt;
 use std::io::{self, ErrorKind, Write};
 use std::mem::{align_of_val, size_of_val};
 use std::ptr::NonNull;
+use std::rc::Rc;
 use std::string::FromUtf8Error;
 
 use crate::aside::set_aside;
@@ -63,6 +66,47 @@ impl Drop for Loud {
     fn drop(&mut self) {
         println!("dropping {}", self.name);
     }
+}
+
+/// A payload of a generic type, which the island holds by the program's handle, as it does no
+/// value of a generic type.
+#[derive(Debug)]
+struct Marked<T>(T);
+
+impl<T: fmt::Debug> fmt::Display for Marked<T> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "marked {:?}", self.0)
+    }
+}
+
+impl<T: fmt::Debug> Error for Marked<T> {}
+
+impl<T> Drop for Marked<T> {
+    fn drop(&mut self) {
+        println!("dropping marked");
+    }
+}
+
+/// Keeps the cell an error is in for as long as the program holds what it gives back.
+pub fn kept_failure(failure: &Rc<RefCell<io::Error>>) -> Rc<RefCell<io::Error>> {
+    set_aside!();
+    println!("keeping {}", failure.borrow());
+    Rc::clone(failure)
+}
+
+/// Lends the island a cell of `error` while the program borrows it, and ends the borrow while the
+/// island still holds the cell, which keeps the error: its payload drops once, as the last
+/// holder of the cell lets go of it.
+fn celled(error: io::Error) {
+    let failure = Rc::new(RefCell::new(error));
+    let reading = failure.borrow();
+    let kept = kept_failure(&failure);
+    drop(reading);
+    println!("{} {}", kept.borrow(), Rc::strong_count(&failure));
+    drop(kept);
+    println!("the island's let go");
+    drop(failure);
+    println!("the program's let go");
 }
 
 static CAUSE: Cause = Cause;
@@ -294,7 +338,11 @@ pub fn main() {
     shown(&back);
     drop(back);
     println!("after the round trip");
-    let lent = [io::Error::other("lent here"), loud_error("lent"), os_error(2)];
+    let lent = [
+        io::Error::other("lent here"),
+        loud_error("lent"),
+        os_error(2),
+    ];
     let first = first_of(&lent);
     let again = first_of(lent.get(1..).unwrap_or_default());
     println!(
@@ -364,4 +412,7 @@ pub fn main() {
     }
     drop(journal);
     println!("after the journal");
+    celled(io::Error::new(ErrorKind::Other, Loud::new("celled")));
+    celled(io::Error::new(ErrorKind::Other, Marked(7_u8)));
+    celled(loud_error("celled island"));
 }
