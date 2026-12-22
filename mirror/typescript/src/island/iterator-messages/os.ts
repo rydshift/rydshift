@@ -9,7 +9,8 @@ import type { OsBytes } from "../../path/os-str.ts";
 import { panic } from "../../lang/panic.ts";
 import { u8 } from "../codec.ts";
 import { osBytes } from "../paths.ts";
-import { option, readU32, readU8, vec, type Reader, type Wire, type Writer, writeLength, writeU8 } from "../wire.ts";
+import { option, readU32, readU8, type Reader, type Wire, type Writer, writeLength, writeU8 } from "../wire.ts";
+import { vec } from "../runs.ts";
 import type { Adapted } from "./items.ts";
 import { readCount, writeCount } from "./items.ts";
 

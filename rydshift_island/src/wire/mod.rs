@@ -387,16 +387,30 @@ fn owned_string(text: &str, capacity: usize) -> Result<String, Malformed> {
     Ok(owned)
 }
 
+/// A slice says where in the program's allocation it is, where it is of what the program lent, so
+/// the program finds its own there.
 impl<Element: Encode> Encode for [Element] {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_length(self.len(), output)?;
+        match allocations::lent_run(self) {
+            Some((allocation, first)) => {
+                let length = u32::try_from(self.len())
+                    .ok()
+                    .filter(|length| length & input::PLACED_RUN == 0)
+                    .ok_or(TooLong(self.len()))?;
+                (length | input::PLACED_RUN).encode(output)?;
+                allocations::write_placed(allocation, first, output)?;
+            }
+            None => encode_length(self.len(), output)?,
+        }
         self.iter().try_for_each(|element| element.encode(output))
     }
 }
 
 impl<Element: Encode> Encode for Vec<Element> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        self.as_slice().encode(output)?;
+        // A vector is a value of its own, wherever its elements are.
+        encode_length(self.len(), output)?;
+        self.iter().try_for_each(|element| element.encode(output))?;
         encode_vector_layout::<Element>(self.capacity(), output)
     }
 }

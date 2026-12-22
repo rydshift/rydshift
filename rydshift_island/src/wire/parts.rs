@@ -49,10 +49,10 @@ pub fn take_control_flow<Broken, Continued>(
 
 /// `length` elements. The length is what the bytes say, and is not trusted with an allocation: no
 /// more is set aside ahead than the bytes left could hold if an element were one byte.
-pub fn take_elements<Element>(
-    input: &mut Input<'_>,
+pub fn take_elements<'bytes, Element>(
+    input: &mut Input<'bytes>,
     length: usize,
-    mut element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
+    mut element: impl FnMut(&mut Input<'bytes>) -> Result<Element, Malformed>,
 ) -> Result<Vec<Element>, Malformed> {
     let mut elements = Vec::with_capacity(length.min(input.bytes.len()));
     for _ in 0..length {

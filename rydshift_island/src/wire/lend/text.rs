@@ -2,15 +2,13 @@
 //! program's allocation of it is.
 
 use crate::__rydshift_extern_core::{slice, str};
-use crate::__rydshift_extern_std::mem::ManuallyDrop;
 use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
 
 use super::super::allocations::{self, Lasting};
 use super::super::cells::{self, Walker};
 use super::super::forget::Forget;
 use super::super::{
-    Decode, Encode, Give, Input, Malformed, TooLong, encode_length, owned_string,
-    read_string,
+    Decode, Encode, Give, Input, Malformed, TooLong, encode_length, owned_string, read_string,
 };
 use super::runs::{Lodged, lasting};
 use super::{Held, Lent};
@@ -71,13 +69,7 @@ impl<'held> Lent<'held> for &'held mut str {
             return Ok(held.hold_changed(text).into_mut().0.as_mut_str());
         };
         let length = text.0.len();
-        let at = allocations::placed(
-            allocation,
-            offset,
-            text.0.as_bytes(),
-            length,
-            Lasting::Call,
-        )?;
+        let at = allocations::placed(allocation, offset, text.0.as_bytes(), length, Lasting::Call)?;
         held.hold_changed(ChangingText { at, length });
         // SAFETY: the bytes at `at` are the text's, which is UTF-8; the program lends nothing else
         // of text it lends to change, and the holder reads it again only once the call is over.
@@ -134,10 +126,11 @@ impl<'held> Lent<'held> for String {
         let bytes = text.as_bytes();
         let at = allocations::placed(allocation, offset, bytes, capacity, lasting(held))?;
         // SAFETY: the copy has room for `capacity` bytes from `at`, the first of which are the
-        // text's; only a shared reference to the string is lent, so it never grows, nor is it
+        // text's. That the string's own allocation holds them is asked for by what frees or grows
+        // it, and nothing does: a shared reference to it is all that is lent, and it is never
         // dropped.
         let lodged = unsafe { String::from_raw_parts(at, text.len(), capacity) };
-        Ok(&held.hold(Lodged(ManuallyDrop::new(lodged))).0)
+        Ok(&held.hold(Lodged::of(lodged)).0)
     }
 }
 
@@ -154,11 +147,13 @@ impl<'held> Lent<'held> for Box<str> {
         };
         let length = text.len();
         let at = allocations::placed(allocation, offset, text.as_bytes(), length, lasting(held))?;
-        // SAFETY: the copy holds the text's bytes at `at`; only a shared reference to the box is
-        // lent, which is never dropped.
+        // SAFETY: the copy holds the text's bytes at `at`, and as for a string, the box is lent
+        // shared and never dropped.
         let boxed = unsafe {
-            Box::from_raw(str::from_utf8_unchecked_mut(slice::from_raw_parts_mut(at, length)))
+            Box::from_raw(str::from_utf8_unchecked_mut(slice::from_raw_parts_mut(
+                at, length,
+            )))
         };
-        Ok(&held.hold(Lodged(ManuallyDrop::new(boxed))).0)
+        Ok(&held.hold(Lodged::of(boxed)).0)
     }
 }

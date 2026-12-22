@@ -25,7 +25,8 @@ import { formatted, formatter } from "./format.ts";
 import { held, lend, takeBack } from "./host-errors.ts";
 import { begin, call, collected, entryName, type Island, send } from "./island.ts";
 import { errorCopy, payloadCopy } from "./registered.ts";
-import { finish, ownedVec, type Reader, readI32, readU64, readU8, type Wire, type Writer, writeBytes, writeI32, writeLength, writeU64, writeU8, within, written } from "./wire.ts";
+import { finish, type Reader, readI32, readU64, readU8, type Wire, type Writer, writeBytes, writeI32, writeLength, writeU64, writeU8, within, written } from "./wire.ts";
+import { ownedVec } from "./runs.ts";
 import { text } from "./text-wire.ts";
 
 /** A payload, or the source of one, that an island keeps and the program holds by its address. */

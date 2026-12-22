@@ -46,22 +46,21 @@ import { Instant, SystemTime, SystemTimeError } from "../time/points.ts";
 import { u128, u16, u32, u8 } from "./codec.ts";
 import { duration } from "./messages.ts";
 import {
-  names,
-  option,
-  ownedVec,
-  type Reader,
-  readU32,
-  readU64,
-  readU8,
-  readVariant,
-  vec,
-  type Wire,
-  type Writer,
-  writeU32,
-  writeU64,
-  writeU8,
-  writeVariant,
+	names,
+	option,
+	type Reader,
+	readU32,
+	readU64,
+	readU8,
+	readVariant,
+	type Wire,
+	type Writer,
+	writeU32,
+	writeU64,
+	writeU8,
+	writeVariant,
 } from "./wire.ts";
+import { ownedVec, vec } from "./runs.ts";
 import { text } from "./text-wire.ts";
 
 /** A signed integer of any width, as its sign and the bytes of its magnitude. */

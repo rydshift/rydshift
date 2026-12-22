@@ -4,7 +4,8 @@
 import { FromBytesUntilNulError, type FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError } from "../ffi/errors.ts";
 import { u8 } from "./codec.ts";
 import { utf8Error } from "./values.ts";
-import { ownedVec, type Reader, readU64, readVariant, unit, vec, type Wire, type Writer, writeU64, writeVariant } from "./wire.ts";
+import { type Reader, readU64, readVariant, unit, type Wire, type Writer, writeU64, writeVariant } from "./wire.ts";
+import { ownedVec, vec } from "./runs.ts";
 
 /** A `CStr`, a `CString` or what writes one: its bytes, the nul last. */
 export const cBytes: Wire<number[]> = vec(u8);

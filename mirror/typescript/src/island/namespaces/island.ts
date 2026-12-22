@@ -125,19 +125,18 @@ export {
 } from "../codec.ts";
 export { addressed } from "../held-wires.ts";
 export {
-  array,
-  finish,
-  names,
-  of,
-  option,
-  ownedVec,
-  readVariant,
-  result,
-  unit,
-  variant,
-  vec,
-  writeVariant,
+	array,
+	finish,
+	names,
+	of,
+	option,
+	readVariant,
+	result,
+	unit,
+	variant,
+	writeVariant,
 } from "../wire.ts";
+export { ownedVec, vec } from "../runs.ts";
 export { placedText, rustString, string, text } from "../text-wire.ts";
 export { lentPlace, lentPlaces, placed } from "../placed.ts";
 export { fieldPart, variantPart } from "../parts.ts";

@@ -1,7 +1,7 @@
 //! Runs of plain values lent to an island function: a slice, a vector or a boxed slice of numbers,
 //! `bool`s or `char`s, which a function that reads addresses reads where the program's allocation
-//! of it is (`allocations.rs`). Elements that own memory or borrow are a copy of the call's own
-//! wherever the run is, as two runs lent at once would each own what they share.
+//! of it is (`allocations.rs`), in the copy its text is in too. Elements that own memory or borrow
+//! have a row of their own (`rows.rs`).
 
 use crate::__rydshift_extern_core::num::NonZero;
 use crate::__rydshift_extern_core::{ptr, slice};
@@ -23,6 +23,12 @@ trait Plain: Copy + Decode + Encode + Give + Forget + 'static {}
 /// Text or a run in the island's copy of the program's allocation, which a value of its owner's
 /// type refers to and never frees or grows.
 pub(super) struct Lodged<Owner>(pub(super) ManuallyDrop<Owner>);
+
+impl<Owner> Lodged<Owner> {
+    pub(super) fn of(owner: Owner) -> Self {
+        Lodged(ManuallyDrop::new(owner))
+    }
+}
 
 impl<Owner> Forget for Lodged<Owner> {
     fn forget(self) {}
@@ -84,9 +90,8 @@ fn placed<Element: Plain>(
             .ok_or(Malformed::Truncated)
     };
     // SAFETY: a plain value's bytes are all initialized, and are read while `elements` is lent.
-    let lent = unsafe {
-        slice::from_raw_parts(elements.as_ptr().cast::<u8>(), size_of_val(elements))
-    };
+    let lent =
+        unsafe { slice::from_raw_parts(elements.as_ptr().cast::<u8>(), size_of_val(elements)) };
     // The copy is aligned as any plain value is, whose size is a multiple of its alignment.
     allocations::placed(allocation, bytes(first)?, lent, bytes(room)?, lasting)
         .map(<*mut u8>::cast::<Element>)
@@ -146,9 +151,11 @@ fn lend_vec<'held, Element: Plain>(
     };
     let at = placed(placement, &elements, capacity, lasting(held))?;
     // SAFETY: the copy has room for `capacity` elements from `at`, the first `length` of which are
-    // the vector's; only a shared reference to it is lent, so it never grows, nor is it dropped.
+    // the vector's. That the vector's own allocation holds them is asked for by what frees or
+    // grows it, and nothing does: a shared reference to it is all that is lent, and it is never
+    // dropped.
     let vector = unsafe { Vec::from_raw_parts(at, length, capacity) };
-    Ok(&held.hold(Lodged(ManuallyDrop::new(vector))).0)
+    Ok(&held.hold(Lodged::of(vector)).0)
 }
 
 fn lend_box<'held, Element: Plain>(
@@ -161,10 +168,10 @@ fn lend_box<'held, Element: Plain>(
     };
     let length = elements.len();
     let at = placed(placement, &elements, length, lasting(held))?;
-    // SAFETY: the copy holds the run at `at`; only a shared reference to the box is lent, which is
+    // SAFETY: the copy holds the run at `at`, and as for `lend_vec`, the box is lent shared and
     // never dropped.
     let boxed = unsafe { Box::from_raw(ptr::slice_from_raw_parts_mut(at, length)) };
-    Ok(&held.hold(Lodged(ManuallyDrop::new(boxed))).0)
+    Ok(&held.hold(Lodged::of(boxed)).0)
 }
 
 macro_rules! plain {

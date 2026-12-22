@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bool, char, f32, f64, i128, i16, i32, i64, i8, u128, u16, u32, u64, u8 } from "../src/island/codec.ts";
-import { array, finish, names, of, option, ownedVec, readVariant, Reader, result, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
+import { array, finish, names, of, option, readVariant, Reader, result, unit, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
+import { ownedVec, vec } from "../src/island/runs.ts";
 import { rustString, string as ownedString, text } from "../src/island/text-wire.ts";
 import type { OptionType } from "../src/option/index.ts";
 import { Some, some } from "../src/option/option.ts";

@@ -2,6 +2,7 @@
 //! reference refers to is read into a place the export holds for the call, and what holds the
 //! references is made around them.
 
+use crate::__rydshift_extern_core::ptr;
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::marker::PhantomData;
 use crate::__rydshift_extern_std::{boxed::Box, slice, vec::Vec};
@@ -9,17 +10,20 @@ use crate::__rydshift_extern_std::{boxed::Box, slice, vec::Vec};
 use super::cells::{self, Reading, Walker};
 use super::forget::Forget;
 use super::located::Target;
-use super::input::RunLength;
-use super::parts::take_elements;
+use super::parts::{exact_vec, take_vector_layout};
 use super::{Decode, Give, Input, Malformed, TooLong};
 
 mod homes;
+mod rows;
 mod runs;
 mod slices;
 mod text;
 
 pub use self::homes::Homes;
-use self::slices::LentVec;
+use self::rows::Parting;
+pub(super) use self::rows::{found as found_in_row, release as release_row};
+use self::runs::Lodged;
+use self::slices::{LentVec, Run};
 
 /// What an export holds of what one parameter borrows. Each value it holds is a copy of the
 /// program's, let go of without the program's destructors once the call is over.
@@ -84,10 +88,10 @@ impl Held {
     }
 
     /// What `read` reads of a value the host goes on holding, which this holder then holds.
-    fn lending<Value>(
+    fn lending<'bytes, Value>(
         &self,
-        input: &mut Input<'_>,
-        read: impl FnOnce(&mut Input<'_>) -> Result<Value, Malformed>,
+        input: &mut Input<'bytes>,
+        read: impl FnOnce(&mut Input<'bytes>) -> Result<Value, Malformed>,
     ) -> Result<Value, Malformed> {
         if self.is_answered {
             input.answering(read)
@@ -133,29 +137,6 @@ impl Held {
             cells::place(value, numbers);
         }
         Ok(value)
-    }
-
-    /// Holds elements as `hold_shared` holds a value, the first `plain` of which hold no cell.
-    fn hold_elements<'held, Element: Forget + 'held>(
-        &'held self,
-        elements: Vec<Element>,
-        reading: Reading,
-        plain: usize,
-    ) -> Result<&'held [Element], Malformed> {
-        let (numbers, lent) = reading.found::<Element>()?;
-        if let Some(lent) = lent {
-            let length = elements.len();
-            cells::discard(elements);
-            // SAFETY: the elements are of a slice lent already, where the first with a cell in it
-            // is the one found, and the loan of its cells holds them all.
-            return Ok(unsafe { slice::from_raw_parts(lent.sub(plain), length) });
-        }
-        let elements = self.hold(LentVec(elements)).0.as_slice();
-        if !numbers.is_empty() {
-            self.cells.borrow_mut().extend_from_slice(&numbers);
-            cells::place_elements(elements, numbers);
-        }
-        Ok(elements)
     }
 
     /// Holds `value` for the function to change, and for what it leaves to be given back.
@@ -256,17 +237,20 @@ pub trait Lent<'held>: Sized {
         let reading = Reading::begin();
         // How many elements come before the first that has a cell in it.
         let mut plain = 0_usize;
-        let elements = held.lending(input, |input| {
-            let RunLength { length, .. } = input.run_length()?;
-            take_elements(input, length, |input| {
-                let element = Self::lend(input, held)?;
+        let before = held.kept();
+        let Run {
+            elements,
+            placement,
+            crossed,
+        } = held.lending(input, |input| {
+            Run::read(input, held, || {
                 if !reading.any() {
                     plain = plain.saturating_add(1);
                 }
-                Ok(element)
             })
         })?;
-        held.hold_elements(elements, reading, plain)
+        let placement = placement.map(|at| (at, held.lends(before, crossed)));
+        held.hold_elements(elements, reading, plain, placement)
     }
 
     /// The elements of a slice behind a mutable reference, as `lend_changed` lends one value.
@@ -277,8 +261,38 @@ pub trait Lent<'held>: Sized {
     where
         Self: Give + Forget + 'held,
     {
-        let elements = input.giving_up(|input| LentVec::read(input, held))?;
-        Ok(held.hold_changed(elements).into_mut().0.as_mut_slice())
+        let before = held.kept();
+        let Run {
+            elements,
+            placement,
+            crossed,
+        } = input.giving_up(|input| Run::read(input, held, || {}))?;
+        let length = elements.len();
+        let filled = match placement {
+            // Nothing else is lent of what is lent to change, so no slot of it is another's.
+            Some(at) => rows::fill(
+                at,
+                elements,
+                length,
+                &held.lends(before, crossed),
+                Parting::EACH,
+            )?,
+            None => Err(elements),
+        };
+        match filled {
+            Ok(run) => {
+                let at = run.at;
+                held.hold_changed(run);
+                // SAFETY: each slot of the run holds an element until the holder gives it back,
+                // which it does once the call is over, and nothing else is lent of it.
+                Ok(unsafe { slice::from_raw_parts_mut(at, length) })
+            }
+            Err(elements) => Ok(held
+                .hold_changed(LentVec(elements))
+                .into_mut()
+                .0
+                .as_mut_slice()),
+        }
     }
 
     /// A vector of these behind a shared reference, as `lend_shared` lends one value.
@@ -287,8 +301,45 @@ pub trait Lent<'held>: Sized {
         Vec<Self>: Forget + 'held,
     {
         let reading = Reading::begin();
-        let elements = held.lending(input, |input| Vec::<Self>::lend(input, held))?;
-        held.hold_shared(elements, reading)
+        let before = held.kept();
+        let (run, capacity) = held.lending(input, |input| {
+            let run = Run::read(input, held, || {})?;
+            let capacity = take_vector_layout::<Self>(input, run.elements.len())?;
+            Ok((run, capacity))
+        })?;
+        let Run {
+            elements,
+            placement,
+            crossed,
+        } = run;
+        // A vector with a cell in it is the one value its cells are found in.
+        let Some(at) = placement.filter(|_| !reading.any()) else {
+            return held.hold_shared(exact_vec(elements, capacity)?, reading);
+        };
+        // No cell is in it, which is what its elements are visited for.
+        let parting = Parting {
+            forget: Forget::forget,
+            walk: |_, _| {},
+        };
+        let length = elements.len();
+        match rows::fill(
+            at,
+            elements,
+            capacity,
+            &held.lends(before, crossed),
+            parting,
+        )? {
+            Ok(run) => {
+                let at = held.hold(run).at;
+                // SAFETY: the row has room for `capacity` elements from `at`, whose first `length`
+                // the holder borrows. That the vector's own allocation holds them is asked for by
+                // what frees or grows it, and nothing does: a shared reference to it is all that
+                // is lent, and it is never dropped.
+                let vector = unsafe { Vec::from_raw_parts(at, length, capacity) };
+                Ok(&held.hold(Lodged::of(vector)).0)
+            }
+            Err(elements) => held.hold_shared(exact_vec(elements, capacity)?, reading),
+        }
     }
 
     /// A boxed slice of these behind a shared reference, as `lend_shared` lends one value.
@@ -297,8 +348,29 @@ pub trait Lent<'held>: Sized {
         Box<[Self]>: Forget + 'held,
     {
         let reading = Reading::begin();
-        let elements = held.lending(input, |input| Box::<[Self]>::lend(input, held))?;
-        held.hold_shared(elements, reading)
+        let before = held.kept();
+        let Run {
+            elements,
+            placement,
+            crossed,
+        } = held.lending(input, |input| Run::read(input, held, || {}))?;
+        let Some(at) = placement.filter(|_| !reading.any()) else {
+            return held.hold_shared(elements.into_boxed_slice(), reading);
+        };
+        let parting = Parting {
+            forget: |elements| elements.into_boxed_slice().forget(),
+            walk: |_, _| {},
+        };
+        let length = elements.len();
+        match rows::fill(at, elements, length, &held.lends(before, crossed), parting)? {
+            Ok(run) => {
+                let elements = ptr::slice_from_raw_parts_mut(held.hold(run).at, length);
+                // SAFETY: as for `lend_vec`: the box is lent shared, and never dropped.
+                let boxed = unsafe { Box::from_raw(elements) };
+                Ok(&held.hold(Lodged::of(boxed)).0)
+            }
+            Err(elements) => held.hold_shared(elements.into_boxed_slice(), reading),
+        }
     }
 }
 

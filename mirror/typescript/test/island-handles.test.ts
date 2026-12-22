@@ -12,7 +12,8 @@ import {
 	wideHandle,
 } from "../src/island/handle.ts";
 import { begin, send } from "../src/island/island.ts";
-import { finish, of, ownedVec, type Wire } from "../src/island/wire.ts";
+import { finish, of, type Wire } from "../src/island/wire.ts";
+import { ownedVec } from "../src/island/runs.ts";
 import { string } from "../src/island/text-wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { probe, thrown, written } from "./island-probe.ts";

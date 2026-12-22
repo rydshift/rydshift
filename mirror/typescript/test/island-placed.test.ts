@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { u32 } from "../src/island/codec.ts";
 import { lentPlace, lentPlaces, placed } from "../src/island/placed.ts";
 import { rustString } from "../src/island/text-wire.ts";
-import { option, Reader, vec, Writer } from "../src/island/wire.ts";
+import { option, Reader, Writer } from "../src/island/wire.ts";
+import { vec } from "../src/island/runs.ts";
 import { isRef, ref } from "../src/lang/ref.ts";
 import { some } from "../src/option/option.ts";
 

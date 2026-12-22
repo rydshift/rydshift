@@ -83,6 +83,7 @@ pub(super) fn read_placement(input: &mut Input<'_>) -> Result<Option<(u64, usize
 /// Lets go of the copies of `allocation`, which nothing of the program refers to: all but one
 /// something borrows past the call that lent it.
 fn release(allocation: u64) {
+    super::lend::release_row(allocation);
     let mut copies = COPIES.lock().unwrap_or_else(PoisonError::into_inner);
     let current = copies.current.remove(&allocation);
     let outgrown = copies.outgrown.remove(&allocation).unwrap_or_default();
@@ -118,26 +119,57 @@ pub(super) fn write_unplaced(output: &mut Vec<u8>) -> Result<(), TooLong> {
 
 /// Writes whether `text` is in a copy, and which allocation's and where, before it.
 pub(super) fn write_placement(text: &str, output: &mut Vec<u8>) -> Result<(), TooLong> {
-    match ANY.load(Ordering::Acquire).then(|| found(text)).flatten() {
-        Some((allocation, offset)) => {
-            PLACED.encode(output)?;
-            allocation.encode(output)?;
-            u64::try_from(offset)
-                .map_err(|_| TooLong(offset))?
-                .encode(output)
-        }
+    let at = text.as_ptr().addr();
+    match ANY
+        .load(Ordering::Acquire)
+        .then(|| found(at, text.len()))
+        .flatten()
+    {
+        Some((allocation, offset)) => write_placed(allocation, offset, output),
         None => write_unplaced(output),
     }
 }
 
-/// The allocation whose copy `text` is in, and where in it, if any.
-fn found(text: &str) -> Option<(u64, usize)> {
-    let at = text.as_ptr().addr();
+/// Writes that what follows is at `offset` in `allocation`.
+pub(super) fn write_placed(
+    allocation: u64,
+    offset: usize,
+    output: &mut Vec<u8>,
+) -> Result<(), TooLong> {
+    PLACED.encode(output)?;
+    allocation.encode(output)?;
+    u64::try_from(offset)
+        .map_err(|_| TooLong(offset))?
+        .encode(output)
+}
+
+/// The program's allocation `run` is lent from, and which of its elements the first is, where it
+/// is of one: in the copy its plain values are in, or in the slots of a row.
+pub(super) fn lent_run<Element>(run: &[Element]) -> Option<(u64, usize)> {
+    let size = size_of::<Element>();
+    if size == 0 || run.is_empty() {
+        return None;
+    }
+    let (at, bytes) = (run.as_ptr().addr(), size_of_val(run));
+    let (allocation, offset) = ANY
+        .load(Ordering::Acquire)
+        .then(|| found(at, bytes))
+        .flatten()
+        .or_else(|| super::lend::found_in_row(at, bytes))?;
+    offset
+        .is_multiple_of(size)
+        .then(|| offset.checked_div(size))
+        .flatten()
+        .map(|first| (allocation, first))
+}
+
+/// The allocation whose copy holds the `length` bytes at `at`, and where in it, if any.
+fn found(at: usize, length: usize) -> Option<(u64, usize)> {
     // A map changed only by whole insertions is whole even where a holder panicked.
     let copies = COPIES.lock().unwrap_or_else(PoisonError::into_inner);
-    let (start, (allocation, length)) = copies.every.range(..=at).next_back()?;
+    let (start, (allocation, held)) = copies.every.range(..=at).next_back()?;
     let offset = at.checked_sub(*start)?;
-    (offset.checked_add(text.len())? <= *length).then_some((*allocation, offset))
+    (offset.checked_add(length)? <= *held).then_some((*allocation, offset))
 }
 
 /// `text`, at `offset` in the island's copy of `allocation`, which this writes it into.
@@ -232,8 +264,7 @@ impl Copies {
 
     /// A copy of `allocation` of `length` bytes, which starts with what `known` holds.
     fn make(&mut self, allocation: u64, length: usize, known: Option<Copied>) -> Copied {
-        let grown: &'static mut [u128] =
-            Box::leak(vec![0_u128; words(length)].into_boxed_slice());
+        let grown: &'static mut [u128] = Box::leak(vec![0_u128; words(length)].into_boxed_slice());
         let at = grown.as_mut_ptr().expose_provenance();
         // SAFETY: the words hold `length` bytes, which nothing else refers to yet.
         let grown = unsafe {

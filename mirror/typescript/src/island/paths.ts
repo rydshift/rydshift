@@ -6,7 +6,8 @@ import { PrefixComponent } from "../path/components.ts";
 import type { OsBytes } from "../path/os-str.ts";
 import { NormalizeError, StripPrefixError } from "../path/path.ts";
 import { u8 } from "./codec.ts";
-import { ownedVec, readVariant, unit, vec, type Wire, writeVariant } from "./wire.ts";
+import { readVariant, unit, type Wire, writeVariant } from "./wire.ts";
+import { ownedVec, vec } from "./runs.ts";
 
 /** An `OsStr`, a `Path`, or what writes one: its bytes. */
 export const osBytes: Wire<OsBytes> = vec(u8);

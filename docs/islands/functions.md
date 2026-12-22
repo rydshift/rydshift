@@ -230,28 +230,29 @@ may borrow it (`HeldFor`). What borrows for `'static` has a holder that is never
 the run once for each text it holds, and every later read of the same text borrows the one kept, as is
 a `&'static [&'static str]` once for each list of texts (`wire/interned.rs`). Text crosses after a
 byte that says whether it is in an allocation the island keeps a copy of, and which and where
-(`wire/allocations.rs`), and a slice, a vector or a boxed slice of numbers, `bool`s or `char`s says
-the same after a bit of its length (`wire/lend/runs.rs`). Both are placed so only for a function
-whose code, or the crate's code it calls, reads the address of text: makes a raw pointer of it or of
-its bytes, writes one with `{:p}`, or calls a function that gives a raw pointer of text it is lent
-(`IslandExport::lent_text`); another crate's code is not read, as text libraries make raw pointers
-of the text they search. The Swift runtime lends each with the array storage it is in, and the
-island keeps one copy of each allocation, written again where its bytes changed: what is lent again,
-or lent to change, is where it was, a `&str`, a `&'static str` and the borrowed half of a `Cow`
-alike, so addresses the island reads of the program's text compare and subtract as Rust's do. A run
-whose elements own memory or borrow is a copy of the call's own, since two lent at once would each
-own what they share. Bytes something borrows past the call that lent them, as a `&'static str`,
-never change: where the program's differ there, its allocation is gone and another took its place,
-which gets a copy of its own. Text the island gives back from a copy is the program's own, a slice
-of what the call or a call it is inside lent (`IslandLentText.swift`). A TypeScript array is an
+(`wire/allocations.rs`), and a slice, a vector or a boxed slice says the same after a bit of its
+length (`wire/lend/runs.rs`, `wire/lend/rows.rs`). Both are placed so only for a function
+whose code, or the crate's code it calls, reads the address of text, of a run or of an element of
+one: makes a raw pointer of it, writes one with `{:p}`, or calls a function that gives a raw pointer
+of text it is lent (`IslandExport::lent_text`); another crate's code is not read, as text libraries
+make raw pointers of the text they search. The Swift runtime lends each with the array storage it is
+in, and the island keeps one copy of each allocation, written again where its bytes changed: what is
+lent again, or lent to change, is where it was, a `&str`, a `&'static str` and the borrowed half of a
+`Cow` alike, so addresses the island reads of what the program lends compare and subtract as Rust's
+do. The elements of a run that own memory or borrow are in slots, one to each the allocation has: a
+lend that overlaps another borrows the element that is there, and the last to end takes it out. One
+that borrows what its own holder keeps is shared within a thread's calls alone, and a run that may
+not share one is a copy of the call's own. Bytes something borrows past the call that lent them, as a
+`&'static str`, never change: where the program's differ there, its allocation is gone and another
+took its place, which gets a copy of its own. Text or a slice the island gives back from a copy says
+where it is, and is the program's own there: in Swift the part of what the call or a call it is
+inside lent (`IslandLentText.swift`), in TypeScript a `Ref` into the lent text (`text-wire.ts`) or an
+array laid where the lent one's elements lie (`runs.ts`, `layGivenBack`). A TypeScript array is an
 allocation, which a mutable view of it is in too; the runtime names each one that is collected
 before the next placement it writes, and the island lets go of its copy (`releases.ts`). TypeScript
 text has an allocation only in a crate that reads the addresses of text, which holds strings as
-objects; a placed `Ref` of one crosses with its allocation and offset, and the piece of a lent text
-an answer is gives back a `Ref` into it (`text-wire.ts`). Elsewhere the island copies TypeScript
-text for the call: a crate's own code that lends text to one that reads its address does not make
-the crate text-addressed, which TypeScript cannot yet be where the standard library gives text it
-does not place. A
+objects, and a crate that lends text to a function that reads addresses is one
+(`Island::places_lent_text`, `capacity.rs`): a placed `Ref` crosses with its allocation and offset. A
 struct or an enum of a crate borrows only where a
 field does: one that names a lifetime only in a `PhantomData`, as an island value of a family
 generic over a lifetime does, holds nothing borrowed and crosses as bytes, as the marker crosses

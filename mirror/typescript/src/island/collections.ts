@@ -20,18 +20,18 @@ import type { BuildHasher } from "../hash/build.ts";
 import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
 import {
-  ownedVec,
-  present,
-  type Reader,
-  readU32,
-  readU64,
-  readU8,
-  type Wire,
-  type Writer,
-  writeLength,
-  writeU64,
-  writeU8,
+	present,
+	type Reader,
+	readU32,
+	readU64,
+	readU8,
+	type Wire,
+	type Writer,
+	writeLength,
+	writeU64,
+	writeU8,
 } from "./wire.ts";
+import { ownedVec } from "./runs.ts";
 
 /**
  * What a collection whose keys have no impl of a trait is handed for it: it was never given a

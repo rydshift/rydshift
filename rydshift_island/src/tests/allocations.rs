@@ -173,10 +173,7 @@ fn runs_of_one_allocation_are_as_far_apart_as_in_the_program() -> Result<(), Mal
     assert_eq!((whole, piece), (&[1, 2, 3][..], &[2, 3][..]));
     assert_eq!(whole.as_ptr().wrapping_add(1), piece.as_ptr());
     let bytes = [&vector_layout(8)[..]].concat();
-    let vector: &Vec<u32> = lent(
-        &[placed_run(0x5801, 0, &[1, 2, 3]), bytes].concat(),
-        &held,
-    )?;
+    let vector: &Vec<u32> = lent(&[placed_run(0x5801, 0, &[1, 2, 3]), bytes].concat(), &held)?;
     assert_eq!((vector.as_slice(), vector.capacity()), (&[1, 2, 3][..], 8));
     Ok(())
 }
@@ -219,6 +216,79 @@ fn a_string_behind_a_reference_is_where_its_text_is() -> Result<(), Malformed> {
     let piece: &str = lent(&placed_text(0x5B01, 2, "ned"), &held)?;
     assert_eq!((string.as_str(), string.capacity()), ("owned", 9));
     assert_eq!(string.as_ptr().wrapping_add(2), piece.as_ptr());
+    Ok(())
+}
+
+#[test]
+fn a_run_given_back_says_where_it_is() -> Result<(), Malformed> {
+    let held = Held::new();
+    let whole: &[u32] = lent(&placed_run(0x6001, 2, &[7, 8, 9]), &held)?;
+    let piece = whole.get(1..).unwrap_or_default();
+    assert_eq!(encoded(piece), Ok(placed_run(0x6001, 3, &[8, 9])));
+    let names: &[String] = lent(&placed_strings(0x6002, 4, &["a", "b"]), &held)?;
+    let last = names.get(1..).unwrap_or_default();
+    assert_eq!(encoded(last), Ok(placed_strings(0x6002, 5, &["b"])));
+    Ok(())
+}
+
+/// `texts` as the program lends a run of strings, from the element `first` of `allocation`.
+fn placed_strings(allocation: u64, first: u64, texts: &[&str]) -> Vec<u8> {
+    let length = u32::try_from(texts.len()).unwrap_or(u32::MAX) | (1 << 31);
+    let mut written = [
+        &length.to_le_bytes()[..],
+        &[1],
+        &allocation.to_le_bytes(),
+        &first.to_le_bytes(),
+    ]
+    .concat();
+    for text in texts {
+        written.extend(unplaced_text(text));
+        written.extend(u64::try_from(text.len()).unwrap_or(u64::MAX).to_le_bytes());
+    }
+    written
+}
+
+#[test]
+fn runs_that_own_what_they_hold_overlap_as_in_the_program() -> Result<(), Malformed> {
+    let (first, second) = (Held::new(), Held::new());
+    let whole: &[String] = lent(&placed_strings(0x5D01, 0, &["a", "b", "c"]), &first)?;
+    let piece: &[String] = lent(&placed_strings(0x5D01, 1, &["b", "c"]), &second)?;
+    assert_eq!(whole.as_ptr().wrapping_add(1), piece.as_ptr());
+    drop(first);
+    assert_eq!(piece, ["b", "c"]);
+    drop(second);
+    let after = Held::new();
+    let again: &[String] = lent(&placed_strings(0x5D01, 0, &["x", "y"]), &after)?;
+    assert_eq!(again, ["x", "y"]);
+    Ok(())
+}
+
+#[test]
+fn an_element_a_longer_borrow_still_holds_is_not_read_where_the_program_changed_it()
+-> Result<(), Malformed> {
+    let (longer, call) = (Held::answered(), Held::new());
+    let before: &[String] = lent(&placed_strings(0x5E01, 0, &["old"]), &longer)?;
+    let same: &[String] = lent(&placed_strings(0x5E01, 0, &["old"]), &call)?;
+    assert_eq!(before.as_ptr(), same.as_ptr());
+    drop(call);
+    let later = Held::new();
+    let changed: &[String] = lent(&placed_strings(0x5E01, 0, &["new"]), &later)?;
+    assert_eq!(
+        (before, changed),
+        (&["old".into()][..], &["new".into()][..])
+    );
+    Ok(())
+}
+
+#[test]
+fn a_run_that_owns_what_it_holds_goes_back_as_the_function_left_it() -> Result<(), Malformed> {
+    let held = Held::new();
+    let changed: &mut [String] = lent(&placed_strings(0x5F01, 0, &["a", "b"]), &held)?;
+    changed.swap(0, 1);
+    let mut output = Vec::new();
+    assert_eq!(held.give_back(&mut output), Ok(()));
+    let left: Vec<String> = Vec::from(["b".into(), "a".into()]);
+    assert_eq!(encoded(left.as_slice()), Ok(output));
     Ok(())
 }
 

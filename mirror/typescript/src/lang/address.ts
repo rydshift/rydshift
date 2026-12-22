@@ -167,18 +167,36 @@ export function rowPlace(array: readonly unknown[], size: bigint, align: bigint,
 	return BigInt(heldElements(array)) * size === 0n ? new FixedPlace(align + offset) : new ElementPlace(array, size, offset);
 }
 
+/** Where a run of an array's elements is in the allocation they are in. */
+export interface RunPlace {
+	/** Where the array's first element lies, and which element of the allocation it is. */
+	readonly base: PlaceAddress;
+	readonly start: bigint;
+	readonly allocation: bigint;
+	/** Which element of the allocation the run starts at. */
+	readonly first: bigint;
+	readonly size: bigint;
+	readonly align: bigint;
+}
+
+/** Lays `elements`, given back from `lent`'s allocation from its element `first` on, where they lie there. */
+export function layGivenBack(elements: readonly unknown[], lent: RunPlace, first: bigint): void {
+	layElements(elements, lent.size, lent.align, lent.base.at((first - lent.start) * lent.size));
+}
+
 /**
  * The allocation the elements of `array`, of `size` bytes each where nothing laid them out, are
  * in, and which of its elements the one at `start` is, so what is lent of them again is found
  * there. None of elements of no size or of an array that holds none, which are in none.
  */
-export function runPlace(array: readonly unknown[], start: number, size: bigint): { readonly storage: object; readonly allocation: bigint; readonly first: bigint } | undefined {
+export function runPlace(array: readonly unknown[], start: number, size: bigint): RunPlace | undefined {
 	const layout = layouts.get(array);
 	const stride = layout?.size ?? size;
 	const place = rowPlace(array, stride, layout?.align ?? size, BigInt(start) * stride);
 	const allocation = placedAllocation(place);
 	if (allocation === undefined || stride === 0n) return undefined;
-	return { storage: place.storage, allocation, first: place.offset / stride };
+	const base = rowPlace(array, stride, layout?.align ?? size, 0n);
+	return { base, allocation, first: place.offset / stride, start: base.offset / stride, size: stride, align: layout?.align ?? size };
 }
 
 /** A place at `at`, an address no storage of the runtime's stands for, as a dangling pointer's. */

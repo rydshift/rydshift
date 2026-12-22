@@ -1,21 +1,105 @@
 //! Slices lent to an island function, whose elements are each lent as their type is.
 
+use crate::__rydshift_extern_core::slice;
 use crate::__rydshift_extern_std::vec::Vec;
 
-use super::super::cells::{self, Walker};
+use super::super::cells::{self, Reading, Walker};
 use super::super::forget::Forget;
 use super::super::input::RunLength;
 use super::super::parts::take_elements;
 use super::super::{Give, Input, Malformed, TooLong, encode_length};
+use super::rows::{self, Lending, Parting, Sharing};
 use super::{Held, Lent};
 
 /// Elements as a borrow of a slice crosses: no room beyond them, and no layout.
 pub(super) struct LentVec<Element>(pub(super) Vec<Element>);
 
-impl<'held, Element: Lent<'held>> LentVec<Element> {
-    pub(super) fn read(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        let RunLength { length, .. } = input.run_length()?;
-        take_elements(input, length, |input| Element::lend(input, held)).map(LentVec)
+impl Held {
+    /// Holds elements as `hold_shared` holds a value, the first `plain` of which hold no cell.
+    pub(super) fn hold_elements<'held, Element: Forget + 'held>(
+        &'held self,
+        elements: Vec<Element>,
+        reading: Reading,
+        plain: usize,
+        placement: Option<((u64, usize), Lending<'_>)>,
+    ) -> Result<&'held [Element], Malformed> {
+        let (numbers, lent) = reading.found::<Element>()?;
+        if let Some(lent) = lent {
+            let length = elements.len();
+            cells::discard(elements);
+            // SAFETY: the elements are of a slice lent already, where the first with a cell in it
+            // is the one found, and the loan of its cells holds them all.
+            return Ok(unsafe { slice::from_raw_parts(lent.sub(plain), length) });
+        }
+        let length = elements.len();
+        let filled = match placement {
+            Some((at, lending)) => rows::fill(at, elements, length, &lending, Parting::EACH)?,
+            None => Err(elements),
+        };
+        let elements = match filled {
+            // SAFETY: each slot of the run holds an element for as long as the holder holds it.
+            Ok(run) => unsafe { slice::from_raw_parts(self.hold(run).at.cast_const(), length) },
+            Err(elements) => self.hold(LentVec(elements)).0.as_slice(),
+        };
+        if !numbers.is_empty() {
+            self.cells.borrow_mut().extend_from_slice(&numbers);
+            cells::place_elements(elements, numbers);
+        }
+        Ok(elements)
+    }
+
+    /// How many values the holder keeps, by which what it read since borrows one of them.
+    pub(super) fn kept(&self) -> usize {
+        self.places.borrow().len()
+    }
+
+    /// How the holder lends elements it read since it kept `before` values, each of which crossed
+    /// as `crossed` says.
+    pub(super) fn lends<'bytes>(
+        &self,
+        before: usize,
+        crossed: Vec<&'bytes [u8]>,
+    ) -> Lending<'bytes> {
+        Lending {
+            sharing: Sharing::of(self.kept() != before, self.is_answered),
+            answered: self.is_answered,
+            crossed,
+        }
+    }
+}
+
+/// A run of elements as it was read, where in the program's allocation it is, and there how each
+/// element crossed.
+pub(super) struct Run<'bytes, Element> {
+    pub(super) elements: Vec<Element>,
+    pub(super) placement: Option<(u64, usize)>,
+    pub(super) crossed: Vec<&'bytes [u8]>,
+}
+
+impl<'held, 'bytes, Element: Lent<'held>> Run<'bytes, Element> {
+    /// Reads a run, telling `each` as it has read an element.
+    pub(super) fn read(
+        input: &mut Input<'bytes>,
+        held: &'held Held,
+        mut each: impl FnMut(),
+    ) -> Result<Self, Malformed> {
+        let RunLength { length, placement } = input.run_length()?;
+        let mut crossed = Vec::new();
+        let elements = take_elements(input, length, |input| {
+            let before = input.rest();
+            let element = Element::lend(input, held)?;
+            if placement.is_some() {
+                let taken = before.len().saturating_sub(input.rest().len());
+                crossed.push(before.get(..taken).unwrap_or_default());
+            }
+            each();
+            Ok(element)
+        })?;
+        Ok(Run {
+            elements,
+            placement,
+            crossed,
+        })
     }
 }
 
@@ -26,6 +110,14 @@ impl<Element: Give> Give for LentVec<Element> {
         self.0
             .into_iter()
             .try_for_each(|element| element.give(output))
+    }
+}
+
+/// What the function left of a run lent to change where the program has it, moved out as each of
+/// a slice's elements is.
+impl<Element: Give> Give for rows::Run<Element> {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        LentVec(self.vacate()).give(output)
     }
 }
 
@@ -50,7 +142,8 @@ impl<'held, Element: Lent<'held> + Give + Forget> Lent<'held> for &'held mut [El
         if cells::referred::in_cell() {
             let (number, waits) = cells::referred::numbered(input)?;
             if waits {
-                let elements = held.hold_home(number, LentVec::read(input, held)?);
+                let run = Run::read(input, held, || {})?;
+                let elements = held.hold_home(number, LentVec(run.elements));
                 return Ok(elements.0.as_mut_slice());
             }
             return cells::referred::read_slice_numbered(

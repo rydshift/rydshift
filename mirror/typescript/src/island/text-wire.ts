@@ -10,7 +10,8 @@ import { stringText } from "../str/placed.ts";
 import { textLength } from "../str/utf8.ts";
 import { RustString } from "../string/rust-string.ts";
 import { textParts } from "./parts.ts";
-import { PLACED, readU32, readU64, readU8, take, type Reader, UNPLACED, type Wire, writeBytes, writeLength, writePlaced, writeU64, writeU8, type Writer } from "./wire.ts";
+import { readU32, readU64, take, type Reader, type Wire, writeBytes, writeLength, writeU64, writeU8, type Writer } from "./wire.ts";
+import { readPlacement, UNPLACED, writePlaced } from "./runs.ts";
 
 const encoder = new TextEncoder();
 
@@ -45,16 +46,6 @@ function writeTextBytes(writer: Writer, value: string): number {
 function decodeText(reader: Reader): string {
   readPlacement(reader);
   return readTextBytes(reader);
-}
-
-/** The allocation the text that follows lies in, and where in it, where it says. */
-function readPlacement(reader: Reader): [bigint, bigint] | undefined {
-  const placement = readU8(reader);
-  if (placement === PLACED) return [readU64(reader), readU64(reader)];
-  if (placement !== UNPLACED) {
-    throw new Error(`the island's answer says ${placement} of where text is`);
-  }
-  return undefined;
 }
 
 function readTextBytes(reader: Reader): string {

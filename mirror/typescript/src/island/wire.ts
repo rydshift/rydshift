@@ -6,11 +6,8 @@ import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
-import type { RustLayout } from "../slice/sort/rust-layout.ts";
-import { bufferOf, made } from "../vec/capacity.ts";
-import { runPlace } from "../lang/address.ts";
+import type { RunPlace } from "../lang/address.ts";
 import type { Slice } from "../vec/indexing.ts";
-import { SliceMut } from "../vec/slice-mut.ts";
 import type { Releases } from "./releases.ts";
 
 /**
@@ -32,10 +29,7 @@ export interface Wire<T, Input = T> extends Encoder<Input>, Parted {
    * makes a weak reference to it of once it is dropped.
    */
   extent?(value: T): bigint;
-  /**
-   * The bytes of a value of the machine, whose bytes are all it is: a run of them is lent where
-   * the program's allocation of it is.
-   */
+  /** The bytes of a value of the machine, which a run of them is laid out by where nothing else says. */
   readonly plain?: bigint | undefined;
 }
 
@@ -81,8 +75,12 @@ export class Writer {
   placesText = false;
   /** What tells the island which allocations it was lent something of are gone, of a call that places what it lends. */
   releases: Releases | undefined;
+  /** Whether what is written is an element of a run, whose bytes say nothing of what else is gone: the island reads them to know the element again. */
+  running = false;
   /** The text the call lends, by the allocation each lies in. */
   lentTexts = new Map<bigint, Ref<string>[]>();
+  /** Where the runs the call lends lie, by the allocation each is in. */
+  lentRuns = new Map<bigint, RunPlace>();
   /** The program's errors the call lends, by their handles, which an answer may refer to. */
   lentErrors = new Map<bigint, Dyn<ErrorVtable>>();
 }
@@ -126,7 +124,9 @@ export function within(writer: Writer): Writer {
   part.inside = writer.inside;
   part.placesText = writer.placesText;
   part.releases = writer.releases;
+  part.running = writer.running;
   part.lentTexts = writer.lentTexts;
+  part.lentRuns = writer.lentRuns;
   part.lentErrors = writer.lentErrors;
   return part;
 }
@@ -148,6 +148,8 @@ export class Reader {
   cell: Island | undefined = undefined;
   /** The text the call this answers lent, by the allocation each lies in. */
   lentTexts: ReadonlyMap<bigint, readonly Ref<string>[]> = new Map();
+  /** Where the runs the call this answers lent lie, by the allocation each is in. */
+  lentRuns: ReadonlyMap<bigint, RunPlace> = new Map();
   /**
    * The program's errors the call this answers lent, by their handles: one the island let go of
    * as the call ended is still the program's, which a reference it gives back is to.
@@ -291,48 +293,13 @@ export function writeLength(writer: Writer, length: number): undefined {
 }
 
 /** The bit of a run's length that says where the run is follows it. */
-const PLACED_RUN = 0x8000_0000;
+export const PLACED_RUN = 0x8000_0000;
 
-function checkedLength(length: number): number {
+export function checkedLength(length: number): number {
   if (length >= PLACED_RUN) {
     throw new Error(`a length of ${length} is too long to cross to an island`);
   }
   return length;
-}
-
-/** The byte before what is in no allocation the island keeps a copy of. */
-export const UNPLACED = 0;
-/** The byte before what is in one, which the allocation and where in it follow. */
-export const PLACED = 1;
-/** The byte before an allocation the program let go of, which another placement follows. */
-const RELEASED = 2;
-
-/** Writes that what follows is at `offset` in `allocation`, which `storage` is, after what of the others is gone. */
-export function writePlaced(writer: Writer, storage: object, allocation: bigint, offset: bigint): undefined {
-  for (const gone of writer.releases?.collected() ?? []) {
-    writeU8(writer, RELEASED);
-    writeU64(writer, gone);
-  }
-  writer.releases?.note(storage, allocation);
-  writeU8(writer, PLACED);
-  writeU64(writer, allocation);
-  writeU64(writer, offset);
-}
-
-/**
- * How many elements `run` has, with where they are where the call places what it lends and they
- * are plain values, which hold nothing of their own.
- */
-function writeRunLength(writer: Writer, run: Slice<unknown>, plain: bigint | undefined): undefined {
-  const place = writer.placesText && plain !== undefined && run.length > 0
-    ? run instanceof SliceMut ? runPlace(run.array, run.start, plain) : runPlace(run, 0, plain)
-    : undefined;
-  if (place === undefined) {
-    writeLength(writer, run.length);
-    return;
-  }
-  writeU32(writer, checkedLength(run.length) + PLACED_RUN);
-  writePlaced(writer, place.storage, place.allocation, place.first);
 }
 
 /** A value of no bytes. */
@@ -346,65 +313,6 @@ export const present: Wire<true> = {
   encode() { return; },
   decode: () => true,
 };
-
-/** A slice. */
-export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Input>> {
-  return {
-    ...elementParts(element),
-    encode(writer, value) {
-      writeRunLength(writer, value, element.plain);
-      for (const item of value) element.encode(writer, item);
-    },
-    decode(reader) {
-      const length = readU32(reader);
-      const value: T[] = [];
-      for (let index = 0; index < length; index += 1) {
-        value.push(element.decode(reader));
-      }
-      return value;
-    },
-  };
-}
-
-const U64_MAX = (1n << 64n) - 1n;
-
-/**
- * An owned `Vec<T>`: its elements, then its capacity and the layout of its elements, which its
- * growth reads. A vector made where nothing handed its layout keeps no cap, and crosses as one
- * of no more room than it holds and no layout, an alignment of 0, which no type has.
- */
-export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
-  return {
-    ...elementParts(element),
-    encode(writer, value) {
-      writeRunLength(writer, value, element.plain);
-      for (const item of value) element.encode(writer, item);
-      const buffer = bufferOf(value);
-      if (buffer === undefined) {
-        writeU64(writer, BigInt(value.length));
-        writeU64(writer, 0n);
-        writeU64(writer, 0n);
-        return;
-      }
-      writeU64(writer, buffer.layout.size === 0 ? U64_MAX : BigInt(buffer.cap));
-      writeU64(writer, BigInt(buffer.layout.size));
-      writeU64(writer, BigInt(buffer.layout.align));
-    },
-    decode(reader) {
-      const length = readU32(reader);
-      const value: T[] = [];
-      for (let index = 0; index < length; index += 1) {
-        value.push(element.decode(reader));
-      }
-      const cap = readU64(reader);
-      const layout: RustLayout = {
-        size: Number(readU64(reader)),
-        align: Number(readU64(reader)),
-      };
-      return layout.align === 0 ? value : made(value, layout, cap);
-    },
-  };
-}
 
 /** An array of `length` elements, which is no part of its bytes. */
 export function array<T, Input = T>(element: Wire<T, Input>, length: number): Wire<T[], Slice<Input>> {

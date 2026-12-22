@@ -54,6 +54,19 @@ pub fn raised_at(changed: &mut str) -> usize {
     changed.as_ptr() as usize
 }
 
+/// The elements after the first, which lie where they do in what was lent.
+pub fn rest(whole: &[u32]) -> &[u32] {
+    set_aside!();
+    whole.get(1..).unwrap_or_default()
+}
+
+/// How far into `whole` `piece` starts, of elements that own memory.
+pub fn names_in(whole: &[String], piece: &[String]) -> usize {
+    set_aside!();
+    let bytes = (piece.as_ptr() as usize).wrapping_sub(whole.as_ptr() as usize);
+    bytes / size_of::<String>()
+}
+
 pub fn main() {
     let placed = String::from("placed text");
     println!("{}", offset_in(&placed, &placed[7..]));
@@ -77,4 +90,13 @@ pub fn main() {
     let mut raised = String::from("raised");
     let first = raised_at(&mut raised);
     println!("{} {raised}", first == raised_at(&mut raised));
+    let after = rest(&numbers);
+    println!("{} {after:?}", elements_in(&numbers, after));
+    println!("{}", elements_in(&numbers, &numbers[2..]));
+    let names = vec![
+        String::from("one"),
+        String::from("two"),
+        String::from("three"),
+    ];
+    println!("{}", names_in(&names, &names[1..]));
 }

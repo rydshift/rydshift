@@ -89,8 +89,15 @@ extension IslandCodecs {
                 try IslandCodecs.run(value, element, &writer)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> ArraySlice<Element> in
-                let length = try reader.length()
-                return ArraySlice(try IslandCodecs.repeated(element, length, &reader))
+                let (length, placement) = try reader.runLength()
+                let elements = try IslandCodecs.repeated(element, length, &reader)
+                // What it is of what the call lent is the program's own.
+                if let (allocation, first) = placement, let first = Swift.Int(exactly: first),
+                    let found: ArraySlice<Element> = reader.lentTexts.found(allocation, run: first, length)
+                {
+                    return found
+                }
+                return ArraySlice(elements)
             },
             // A slice lent to change is where its elements are.
             parts: IslandParts.elements(element, MutSlice<Element>.self) { $0 })
