@@ -16,6 +16,10 @@ pub enum CloneFunction {
     StrMatchIndices,
     StrMatchIndicesWide,
     CrossedMatchIndices,
+    PlacedPieces,
+    PlacedIndices,
+    PlacedIndicesWide,
+    CrossedPlacedIndices,
     CrossedText,
     CrossedEnumerate,
     Record,
@@ -92,7 +96,11 @@ impl CloneFunction {
             | Self::StrPieces
             | Self::StrMatchIndices
             | Self::StrMatchIndicesWide
-            | Self::CrossedMatchIndices => RuntimeValue::Str,
+            | Self::CrossedMatchIndices
+            | Self::PlacedPieces
+            | Self::PlacedIndices
+            | Self::PlacedIndicesWide
+            | Self::CrossedPlacedIndices => RuntimeValue::Str,
             Self::SlicePieces | Self::ChunkBy | Self::EscapeAscii | Self::Utf8Chunks => {
                 RuntimeValue::Vec
             }
@@ -169,6 +177,10 @@ impl CloneFunction {
             Self::StrMatchIndices => "cloneStrMatchIndices",
             Self::StrMatchIndicesWide => "cloneStrMatchIndicesWide",
             Self::CrossedMatchIndices => "cloneCrossedMatchIndices",
+            Self::PlacedPieces => "clonePlacedPieces",
+            Self::PlacedIndices => "clonePlacedIndices",
+            Self::PlacedIndicesWide => "clonePlacedIndicesWide",
+            Self::CrossedPlacedIndices => "cloneCrossedPlacedIndices",
             Self::CrossedText => "cloneCrossedText",
             Self::CrossedEnumerate => "cloneCrossedEnumerate",
             Self::Record => "cloneRecord",

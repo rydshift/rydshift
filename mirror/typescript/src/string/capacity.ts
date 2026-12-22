@@ -47,6 +47,6 @@ function triedString(place: Ref<RustString>, additional: Count, exactly: boolean
 	const value = place.v;
 	const buffer = { layout: { size: 1, align: 1 }, cap: value.cap };
 	const fits = triedBuffer(buffer, value.len, additional, exactly);
-	if (fits) place.v = new RustString(value.text, value.len, buffer.cap);
+	if (fits) place.v = new RustString(value.text, value.len, buffer.cap, value.buffer);
 	return reservation(fits);
 }

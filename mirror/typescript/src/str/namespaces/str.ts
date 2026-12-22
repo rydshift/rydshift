@@ -131,6 +131,24 @@ export {
 	placedSplitOnce,
 	placedRsplitOnce,
 } from "../placed.ts";
+export {
+	cloneCrossedPlacedIndices,
+	clonePlacedIndices,
+	clonePlacedIndicesWide,
+	clonePlacedPieces,
+	debugPlacedPieces,
+	placedEncodeUtf8,
+	placedIndices,
+	placedPieces,
+	placedSplitAt,
+	placedSplitAtChecked,
+	placedStripCircumfix,
+	placedTrimAscii,
+	placedTrimAsciiEnd,
+	placedTrimAsciiStart,
+	placedTrimPrefix,
+	placedTrimSuffix,
+} from "../placed-pieces.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
 export { chars, charsAsStr, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } from "../iterators.ts";
 export { DisplayTextEscape, escapeDefaultText as escapeDefault, escapeUnicodeText as escapeUnicode } from "../../char/escapes.ts";

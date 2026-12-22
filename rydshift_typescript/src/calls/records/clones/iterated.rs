@@ -73,15 +73,30 @@ impl<'a> TsCodegen<'_, 'a> {
                     .and_then(|item| self.crossed_item_types(item))
                     .is_some() =>
             {
-                (CloneFunction::CrossedMatchIndices, vec![item()])
+                if self.places_pieces() {
+                    (CloneFunction::CrossedPlacedIndices, vec![item()])
+                } else {
+                    (CloneFunction::CrossedMatchIndices, vec![item()])
+                }
             }
             StdIterator::StrPieces if matches!(arguments.first(), Some(Type::Tuple(_))) => {
-                match self.program.integers {
-                    IntegerHolding::Bigint => (CloneFunction::StrMatchIndicesWide, Vec::new()),
-                    IntegerHolding::Exact | IntegerHolding::Number => {
+                match (self.program.integers, self.places_pieces()) {
+                    (IntegerHolding::Bigint, false) => {
+                        (CloneFunction::StrMatchIndicesWide, Vec::new())
+                    }
+                    (IntegerHolding::Bigint, true) => {
+                        (CloneFunction::PlacedIndicesWide, Vec::new())
+                    }
+                    (IntegerHolding::Exact | IntegerHolding::Number, false) => {
                         (CloneFunction::StrMatchIndices, Vec::new())
                     }
+                    (IntegerHolding::Exact | IntegerHolding::Number, true) => {
+                        (CloneFunction::PlacedIndices, Vec::new())
+                    }
                 }
+            }
+            StdIterator::StrPieces if self.places_pieces() => {
+                (CloneFunction::PlacedPieces, Vec::new())
             }
             StdIterator::StrPieces => (CloneFunction::StrPieces, Vec::new()),
             StdIterator::BTreeSetRange => (CloneFunction::Uncounted, vec![item()]),

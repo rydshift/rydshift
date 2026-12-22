@@ -12,7 +12,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{Type, Tys};
 
 mod compound_assign;
-mod placed_text;
+pub(crate) mod placed_text;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -328,10 +328,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     pointee,
                 },
                 Type::Reference { mutable: true, .. },
-            ) if matches!(**pointee, Type::Std(StdType::String, _)) => self.js.call(
-                self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
-                [value],
-            ),
+            ) if matches!(**pointee, Type::Std(StdType::String, _)) => self.lent_str(value),
             (receiver, _) => self.text_of(value, receiver),
         }
     }

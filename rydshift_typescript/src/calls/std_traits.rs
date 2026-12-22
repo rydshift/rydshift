@@ -18,10 +18,8 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::format::StdCall;
-use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::AnyMember;
 use super::super::runtime::fmt::FmtMethod;
-use super::super::runtime::methods::StrMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::accumulation::records::gathering_type;
 use super::bound_members::bound_member;
@@ -364,10 +362,7 @@ impl<'a> TsCodegen<'_, 'a> {
             )
         {
             return match self.operands(arguments).into_iter().next() {
-                Some(string) => self.js.call(
-                    self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
-                    [string],
-                ),
+                Some(string) => self.lent_str(string),
                 None => self.rejected(span, "rydshift: `deref_mut` without its `String`"),
             };
         }

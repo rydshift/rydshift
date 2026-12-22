@@ -19,17 +19,18 @@ use super::super::runtime::library::library_member_held;
 use super::super::runtime::trait_records::TraitMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// `function`, the library's `item`, of `values`, through the record of each of `impls`.
+    /// The library's `function`, of `values`, through the record of each of `impls`.
     pub(super) fn library_call(
         &self,
-        item: StdItem,
         function: LibraryFunction,
         impls: &[Proof],
         arguments: &[&Expression],
+        output: &Type,
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        let item = StdItem::Library(function);
         let (namespace, member) = match self.cow_member(function, arguments) {
             Some(member) => (RuntimeValue::Cow, member),
             None => library_member_held(function, self.program.integers),
@@ -41,9 +42,12 @@ impl<'a> TsCodegen<'_, 'a> {
         // A function of text reads a string held as an object as its text; what makes one, or
         // holds what it is handed, as `Arc::new` and `Mutex::new` do, takes it whole.
         let reads_text = !made && namespace == RuntimeValue::Str;
+        // What gives the text it cuts where it lies is handed the `Ref` of the text it cuts.
+        let placed = self.hands_placed_text(item, arguments, output);
         let mut operands: Vec<_> = values
             .enumerate()
             .map(|(index, value)| match (reads_text, arguments.get(index)) {
+                (true, Some(_)) if placed && index == 0 => value,
                 (true, Some(argument)) => self.text_of(value, &argument.ty),
                 (true, None) | (false, _) => value,
             })
@@ -133,6 +137,13 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 operands.extend(value_glue);
             }
+        }
+        if placed {
+            return self
+                .placed_library_call(function, arguments, output, operands)
+                .unwrap_or_else(|| {
+                    self.rejected(span, "rydshift: a placed cut of text without its text")
+                });
         }
         js.call(self.runtime_member(namespace, member), operands)
     }

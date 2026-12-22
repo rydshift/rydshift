@@ -42,6 +42,8 @@ pub(super) enum IterDebugRecord {
     SliceWindows,
     MutWindows,
     StrPieces,
+    /// A search of text whose pieces it gives where they lie.
+    PlacedPieces,
     StrEscapeDebug,
     DequeIter,
     ListIter,
@@ -150,6 +152,7 @@ impl IterDebugRecord {
             | Self::SliceWindows
             | Self::MutWindows
             | Self::StrPieces
+            | Self::PlacedPieces
             | Self::StrEscapeDebug
             | Self::DequeIter
             | Self::ListIter
@@ -245,6 +248,7 @@ impl IterDebugRecord {
             Self::SliceWindows => "sliceWindows",
             Self::MutWindows => "mutWindows",
             Self::StrPieces => "strPieces",
+            Self::PlacedPieces => "placedPieces",
             Self::StrEscapeDebug => "strEscapeDebug",
             Self::DequeIter => "dequeIter",
             Self::ListIter => "listIter",

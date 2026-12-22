@@ -228,10 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         if self.holds_string_objects() && matches!(container, Type::Std(StdType::String, _)) {
             if mutable {
-                self.js.call(
-                    self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
-                    [value],
-                )
+                self.lent_str(value)
             } else {
                 self.text_of(value, container)
             }

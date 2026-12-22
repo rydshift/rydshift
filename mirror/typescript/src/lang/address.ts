@@ -160,6 +160,13 @@ export function rowAddress(array: readonly unknown[], size: bigint, align: bigin
 	return held === 0n ? align : elementsAddress(array, held);
 }
 
+/** Where the part `offset` bytes into the elements of `array`, of `size` bytes each, lies, as `rowAddress` places them. */
+export function rowPlace(array: readonly unknown[], size: bigint, align: bigint, offset: bigint): PlaceAddress {
+	const lying = layouts.get(array)?.lying;
+	if (lying !== undefined) return lying.at(offset);
+	return BigInt(heldElements(array)) * size === 0n ? new FixedPlace(align + offset) : new ElementPlace(array, size, offset);
+}
+
 /** A place at `at`, an address no storage of the runtime's stands for, as a dangling pointer's. */
 class FixedPlace extends PlaceAddress {
 	constructor(private readonly fixed: bigint) {

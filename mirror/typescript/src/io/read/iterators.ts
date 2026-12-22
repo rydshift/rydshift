@@ -98,7 +98,7 @@ export class Lines<H, B, T extends string | RustString> extends Iter<Result<T, I
 		}
 		if (!(line instanceof RustString)) return some(ok(this.text.held(kept)));
 		const cut = line.len - (text.length - kept.length);
-		return some(ok(this.text.held(new RustString(kept, cut, line.cap))));
+		return some(ok(this.text.held(new RustString(kept, cut, line.cap, line.buffer))));
 	}
 }
 

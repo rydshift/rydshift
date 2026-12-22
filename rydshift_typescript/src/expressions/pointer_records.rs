@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::pointers::{Addressed, VALUE_ADDRESS};
+use super::pointers::Addressed;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of `member` for `pointer`, one `pointed_at` gives, typed as it, with the layout
@@ -66,32 +66,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 pointee.as_ref()
             }
-            // A mutable reference to a value held by value is a `Ref` made for the borrow, placed
-            // where the crate reads such addresses (`addressed.rs`); one that is not is made so
-            // by generating the crate again.
+            // A mutable reference to a value held by value is a `Ref` made for the borrow, and text
+            // lent to change one of where it lies in its string, placed where the crate reads such
+            // addresses (`addressed.rs`); one that is not is made so by generating the crate again.
+            // A slice lies where its elements do.
             Type::Reference {
                 mutable: true,
                 pointee,
             } if self.held_by_value(pointee)
-                && !matches!(
-                    pointee.as_ref(),
-                    Type::TraitObject(_) | Type::Str | Type::Slice(_)
-                ) =>
+                && !matches!(pointee.as_ref(), Type::TraitObject(_) | Type::Slice(_)) =>
             {
                 self.address_read(pointee);
                 if !self.addressed_mutable_pointee(pointee) {
                     self.unplaced(pointee, span);
                 }
                 pointee.as_ref()
-            }
-            // Text lent to change is a string, which has no address. A slice lies where its
-            // elements do.
-            Type::Reference { pointee, .. }
-                if self.held_by_value(pointee)
-                    && !matches!(pointee.as_ref(), Type::TraitObject(_) | Type::Slice(_)) =>
-            {
-                self.error(span, VALUE_ADDRESS);
-                return None;
             }
             Type::RawPointer { pointee, .. } | Type::Reference { pointee, .. } => pointee.as_ref(),
             // A function is an object of its own, whose address `fn_addr_eq` compares.

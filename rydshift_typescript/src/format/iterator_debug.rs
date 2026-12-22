@@ -44,7 +44,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 (IterDebugRecord::AdaptiveZip, ZIP_PARTS)
             }
             TrustedCapability::No | TrustedCapability::Yes | TrustedCapability::Handed => {
-                record_of(&bound.trait_ref.self_ty)?
+                match record_of(&bound.trait_ref.self_ty)? {
+                    (IterDebugRecord::StrPieces, parts) if self.places_pieces() => {
+                        (IterDebugRecord::PlacedPieces, parts)
+                    }
+                    found => found,
+                }
             }
         };
         let parts: Vec<&Proof> = match nested {

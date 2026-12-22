@@ -161,6 +161,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 ),
                 StdType::Chars | StdType::CharIndices => plain(CloneFunction::Text, vec![item()]),
                 // A search of text clones its searcher, by the runtime's class it is.
+                StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines
+                    if self.places_pieces() =>
+                {
+                    plain(CloneFunction::PlacedPieces, Vec::new())
+                }
                 StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => {
                     plain(CloneFunction::StrPieces, Vec::new())
                 }

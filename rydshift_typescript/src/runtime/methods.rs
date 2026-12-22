@@ -146,6 +146,7 @@ impl StrMethod {
             Self::Capacity => "capacity",
             Self::New => "new",
             Self::LentStr => "lentStr",
+            Self::PlacedLentStr => "placedLentStr",
             Self::From => "from",
             Self::FromChar => "fromChar",
             Self::IntoBytes => "intoBytes",
@@ -188,6 +189,7 @@ impl StrMethod {
             Self::EqIgnoreAsciiCase => "eqIgnoreAsciiCase",
             Self::SliceRange => "sliceRange",
             Self::SliceRangeMut => "sliceRangeMut",
+            Self::PlacedSliceRangeMut => "placedSliceRangeMut",
             Self::Truncate => "truncate",
             Self::Clear => "clear",
             Self::InsertStr => "insertStr",
@@ -329,6 +331,8 @@ pub enum StrMethod {
     New,
     /// A `&mut str` of a `String` held as an object: its writes are the string's.
     LentStr,
+    /// `LentStr` where the crate reads the address of text: where the string's buffer lies.
+    PlacedLentStr,
     /// A `String` made from text, with room for exactly it.
     From,
     /// A `String` made from a `char`.
@@ -379,6 +383,8 @@ pub enum StrMethod {
     EqIgnoreAsciiCase,
     SliceRange,
     SliceRangeMut,
+    /// `SliceRangeMut` of a `String` held as an object, where the crate reads the address of text.
+    PlacedSliceRangeMut,
     Truncate,
     Clear,
     InsertStr,

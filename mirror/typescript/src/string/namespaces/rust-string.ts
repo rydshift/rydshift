@@ -30,7 +30,9 @@ export {
 	drainIterRange,
 	replaceRange,
 	lentStr,
+	placedLentStr,
 	sliceRangeMut,
+	placedSliceRangeMut,
 } from "../basics.ts";
 export {
 	replace,

@@ -76,6 +76,7 @@ export { debugDequeIter as dequeIter, debugDequeIterMut as dequeIterMut } from "
 export { debugListIter as listIter, debugListIterMut as listIterMut } from "../../collections/linked-list/records.ts";
 export { DebugEscapeDebug as charEscapeDebug } from "../../char/char.ts";
 export { debugStrPieces as strPieces } from "../../str/pieces.ts";
+export { debugPlacedPieces as placedPieces } from "../../str/placed-pieces.ts";
 export {
 	DebugCharEscapeDefault as charEscapeDefault,
 	DebugCharEscapeUnicode as charEscapeUnicode,

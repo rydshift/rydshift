@@ -128,6 +128,15 @@ impl<'a> TsCodegen<'_, 'a> {
             StdType::Bytes => js.ty_number(),
             // The trees of a stream, of which there are none.
             StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => js.ty_never(),
+            // A search of text the crate reads the addresses of gives each piece where it lies.
+            StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines
+                if self.places_pieces() =>
+            {
+                self.compile_type(&Type::Reference {
+                    mutable: false,
+                    pointee: Ty::new(Type::Str),
+                })
+            }
             StdType::Chars | StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => {
                 js.ty_string()
             }

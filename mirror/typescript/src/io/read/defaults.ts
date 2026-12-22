@@ -148,10 +148,10 @@ export function appendToString<Count>(buf: TextBuffer, fill: (bytes: number[]) =
 	const text = utf8(bytes.slice(start));
 	if (text === undefined) {
 		bytes.length = start;
-		if (held instanceof RustString) buf.v = new RustString(old.text, old.len, capacity(bytes));
+		if (held instanceof RustString) buf.v = new RustString(old.text, old.len, capacity(bytes), old.buffer);
 		return filled.ok ? err(invalidUtf8()) : filled;
 	}
-	buf.v = held instanceof RustString ? new RustString(old.text + text, bytes.length, capacity(bytes)) : held + text;
+	buf.v = held instanceof RustString ? new RustString(old.text + text, bytes.length, capacity(bytes), old.buffer) : held + text;
 	return filled;
 }
 

@@ -16,6 +16,7 @@ import { some } from "../option/option.ts";
 import { debugSlicePieces, Pieces, split as splitSlice } from "../vec/pieces.ts";
 import { cloneShared } from "../lang/closure.ts";
 import { arrayOf, length, type Slice } from "../vec/indexing.ts";
+import { SliceMut } from "../vec/slice-mut.ts";
 import { between, CharSearcher, MultiCharEqSearcher, type Searcher, utf8 } from "./searchers.ts";
 import { StrSearcher } from "./str-searcher.ts";
 import type { StrPattern } from "./str.ts";
@@ -41,6 +42,8 @@ export class SplitPieces {
   end: number;
   allowTrailingEmpty: boolean;
   finished = false;
+  /** The byte the piece last given starts at. */
+  started = 0;
 
   /** `trailing` is whether the split was made to give a last empty piece, which names its type. */
   constructor(readonly matcher: Searcher, readonly trailing: boolean) {
@@ -58,6 +61,7 @@ export class SplitPieces {
   }
 
   private piece(start: number, end: number): string {
+    this.started = start;
     return between(this.matcher.bytes, start, end);
   }
 
@@ -206,12 +210,15 @@ export class SplitWhitespace extends Iter<string> {
 
 /** `Matches` and `RMatches`: the text of each match, from the end the method names. */
 export class StrMatches extends Iter<string> {
+  /** The byte the match last given starts at. */
+  started = 0;
   constructor(readonly matcher: Searcher, readonly backward: boolean) {
     super();
   }
 
   private step(back: boolean): Option<string> {
     const found = back ? this.matcher.nextMatchBack() : this.matcher.nextMatch();
+    if (found !== null) this.started = found[0];
     return found === null ? null : some(between(this.matcher.bytes, found[0], found[1]));
   }
 
@@ -334,24 +341,27 @@ export class StrLines extends Iter<string> {
 /** `SplitAsciiWhitespace`: the bytes split at each one that is ASCII whitespace, the empty runs
  * passed over, each run its text. */
 export class SplitAsciiWhitespace extends Iter<string> {
+  /** The byte the run last given starts at. */
+  started = 0;
   constructor(readonly runs: Iter<Slice<number>>) {
     super();
   }
 
-  private static text(run: Slice<number>): string {
-    return new TextDecoder("utf-8", { ignoreBOM: true }).decode(Uint8Array.from(arrayOf(run)));
+  private given(run: Slice<number>): Option<string> {
+    this.started = run instanceof SliceMut ? run.start : 0;
+    return some(new TextDecoder("utf-8", { ignoreBOM: true }).decode(Uint8Array.from(arrayOf(run))));
   }
 
   next(): Option<string> {
     for (let run = this.runs.next(); run !== null; run = this.runs.next()) {
-      if (length(run) !== 0) return some(SplitAsciiWhitespace.text(run));
+      if (length(run) !== 0) return this.given(run);
     }
     return null;
   }
 
   override nextBack(): Option<string> {
     for (let run = this.runs.nextBack(); run !== null; run = this.runs.nextBack()) {
-      if (length(run) !== 0) return some(SplitAsciiWhitespace.text(run));
+      if (length(run) !== 0) return this.given(run);
     }
     return null;
   }

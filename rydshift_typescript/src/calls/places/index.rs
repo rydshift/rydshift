@@ -294,7 +294,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(
                     self.runtime_member(
                         RuntimeValue::RustString,
-                        StrMethod::SliceRangeMut.as_str(),
+                        if self.places_pieces() {
+                            StrMethod::PlacedSliceRangeMut
+                        } else {
+                            StrMethod::SliceRangeMut
+                        }
+                        .as_str(),
                     ),
                 )
             }

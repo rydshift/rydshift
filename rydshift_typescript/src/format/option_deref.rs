@@ -140,9 +140,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     )]),
                 )
             }
-            // A `String` held as an object dereferences to its text.
+            // A `String` held as an object dereferences to its text, where the crate reads the
+            // address of text where its buffer lies.
             None if held.first().is_some_and(|part| self.string_object(part)) => {
                 let string = self.temp("held");
+                let text = if self.places_pieces() {
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Str, "placedText"),
+                        [self.js.ident(&string)],
+                    )
+                } else {
+                    self.js.member(self.js.ident(&string), STRING_TEXT)
+                };
                 self.js.call(
                     self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
                     values.chain([self.js.arrow_expr(
@@ -151,7 +160,7 @@ impl<'a> TsCodegen<'_, 'a> {
                             ty: Some(self.runtime_type(RuntimeType::RustString)),
                             optional: false,
                         }],
-                        self.js.member(self.js.ident(&string), STRING_TEXT),
+                        text,
                     )]),
                 )
             }

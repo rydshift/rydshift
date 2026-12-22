@@ -240,10 +240,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // writes through the string.
             (Type::Std(StdType::String, _), Type::Str) if self.holds_string_objects() => {
                 return Some(if mutable {
-                    self.js.call(
-                        self.runtime_member(RuntimeValue::RustString, StrMethod::LentStr.as_str()),
-                        [value],
-                    )
+                    self.lent_str(value)
                 } else {
                     self.js.member(value, STRING_TEXT)
                 });

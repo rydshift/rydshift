@@ -32,6 +32,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::located::{Reached, reached};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::char::CharFunction;
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::std_item::hint::HintFunction;
@@ -241,7 +242,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.slice_runs(function, arguments, values.collect(), output, span)
             }
             StdItem::Library(function) => {
-                self.library_call(item, function, impls, arguments, values, span)
+                self.library_call(function, impls, arguments, output, values, span)
             }
             StdItem::Collection(function) => {
                 let call = StdCall {
@@ -287,6 +288,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             StdItem::Future(function) => self.future_call(function, call, arguments, values, span),
+            // The text `encode_utf8` writes lies where its bytes do, where the crate reads the
+            // address of text.
+            StdItem::Char(CharFunction::EncodeUtf8) if self.places_pieces() => js.call(
+                self.runtime_member(RuntimeValue::Str, "placedEncodeUtf8"),
+                values,
+            ),
             StdItem::Char(function) => {
                 let method = CharMethod::of(function);
                 js.call(

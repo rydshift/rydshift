@@ -12,6 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::calls::string::placed_text::holds_text_pieces;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::iterator::IterMethod;
 use super::super::access::without_copy;
@@ -66,6 +67,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     .body
                     .get()
                     .is_some_and(|body| body.generic_operand(span, position));
+            }
+            // A search of text gives each piece where it lies in the text it searches.
+            if *pointee == Type::Str && self.places_pieces() && holds_text_pieces(&argument.ty) {
+                return true;
             }
             let mut held = Vec::new();
             argument.ty.shared_pointees(&mut held);
