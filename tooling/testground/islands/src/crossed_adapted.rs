@@ -5,7 +5,8 @@
 //! its own module; and ones that take a function pointer, more of one signature than 256, a future
 //! answering a trait object, a trait object by reference or lent mutably, and a cell, or give back
 //! a boxed trait object, one whose bound names the function's own type parameter, or a struct or an
-//! enum holding one; one that tracks its caller; `const fn`s and functions a macro writes, an
+//! enum holding one, a generic struct whose fields are private to its module among them; one that
+//! tracks its caller; `const fn`s and functions a macro writes, an
 //! `async` one among them; and
 //! statics and constants whose initializers read through raw pointers.
 
@@ -162,6 +163,43 @@ fn made_scaling(count: u32) -> Scaling {
         label: Box::new("made"),
         count,
     }
+}
+
+/// A record whose fields are private to its module, generic over what it scales.
+mod sealing {
+    use std::fmt::Debug;
+
+    pub struct Sealed<T>
+    where
+        T: Copy,
+    {
+        scale: fn(T) -> T,
+        label: Box<dyn Debug>,
+        pub count: T,
+    }
+
+    impl<T: Copy> Sealed<T> {
+        pub fn new(scale: fn(T) -> T, label: Box<dyn Debug>, count: T) -> Self {
+            Self { scale, label, count }
+        }
+
+        pub fn shown(&self, value: T) -> String
+        where
+            T: Debug,
+        {
+            format!("{:?} {:?}", self.label, (self.scale)(value))
+        }
+    }
+}
+
+fn sealed_scaled(sealed: sealing::Sealed<u32>, value: u32) -> String {
+    set_aside!();
+    format!("{} {}", sealed.shown(value), sealed.count)
+}
+
+fn made_sealed(count: u32) -> sealing::Sealed<u32> {
+    set_aside!();
+    sealing::Sealed::new(doubled, Box::new("sealed"), count)
 }
 
 const PICKED: fn(u32) -> u32 = picked(doubled, offset::<3>, true);
@@ -399,6 +437,10 @@ pub fn main() {
     println!("{}", changed(changes, 3));
     let made = made_scaling(2);
     println!("{:?} {}", made.label, (made.scale)(10) + made.count);
+    let sealed = sealing::Sealed::new(offset::<3>, Box::new(9_u8), 4);
+    println!("{}", sealed_scaled(sealed, 5));
+    let made = made_sealed(6);
+    println!("{} {}", made.shown(7), made.count);
     println!(
         "{} {}",
         takes_a_trait_object(&"text"),
