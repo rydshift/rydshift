@@ -97,7 +97,9 @@ pub(super) fn find_island_run<'tcx>(
             continue;
         }
         let exported = match (known.candidates.get(&symbol), known.generic.get(&symbol)) {
-            (Some(Err(CannotCross::Generic)), Some(def)) => generics.find(resolver, crosser, symbol, *def),
+            (Some(Err(CannotCross::Generic)), Some(def)) => {
+                generics.find(resolver, crosser, symbol, *def)
+            }
             (Some(candidate), _) => candidate.is_ok(),
             (None, _) => continue,
         };

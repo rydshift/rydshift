@@ -66,6 +66,8 @@ pub struct ScannedCrate<'tcx> {
     pub(super) forced: BTreeSet<SymbolId>,
     pub(super) island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
     pub(super) linked_threads: bool,
+    /// Whether code of the crate makes a raw pointer or writes one with `{:p}`.
+    pub(super) makes_pointers: bool,
     pub(super) session: Session,
     /// The needs the back end's language expresses itself.
     pub(super) expresses: BTreeSet<Need>,
@@ -99,6 +101,11 @@ fn collect_needs(
 }
 
 impl<'tcx> ScannedCrate<'tcx> {
+    /// Whether code of the crate makes a raw pointer or writes one with `{:p}`.
+    pub fn makes_pointers(&self) -> bool {
+        self.makes_pointers
+    }
+
     /// Writes an adapter of each function among `adapts` that the crate is analysed without one
     /// of, and has none of those whose island function is among `unadapted`. Whether the crate has
     /// to be analysed again for them.

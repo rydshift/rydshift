@@ -35,9 +35,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> ExpressionKind {
         let tcx = self.resolver.tcx;
         let span = site.span;
-        let (Some(target_ty), Some(source_ty)) =
-            (site.operands.first().copied(), site.operands.get(1).copied())
-        else {
+        let (Some(target_ty), Some(source_ty)) = (
+            site.operands.first().copied(),
+            site.operands.get(1).copied(),
+        ) else {
             return self
                 .unsupported_call(site, "`Clone::clone_from` of a vector without its operands")
                 .kind;

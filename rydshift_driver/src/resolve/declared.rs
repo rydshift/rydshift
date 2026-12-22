@@ -89,6 +89,7 @@ pub fn declare_crate(
     let mut linked_island_only = BTreeSet::new();
     let mut linked_instances: BTreeMap<SymbolId, BTreeSet<TypeIdentity>> = BTreeMap::new();
     let mut linked_threads = BTreeSet::new();
+    let mut linked_addresses = false;
     let mut linked_links = BTreeMap::new();
     let mut linked_templates = Vec::new();
     let mut linked_identities = Vec::new();
@@ -101,6 +102,7 @@ pub fn declare_crate(
         if parts.island_threads {
             linked_threads.insert(parts.linked.key);
         }
+        linked_addresses = linked_addresses || parts.makes_addresses;
         linked_links.insert(parts.linked.key, parts.links.into_iter().collect());
         linked_crates.push(parts.linked);
         linked_island_only.extend(parts.island_only);
@@ -155,6 +157,7 @@ pub fn declare_crate(
         linked_instances,
         island_run: RefCell::default(),
         linked_threads,
+        makes_addresses: Cell::new(linked_addresses),
         linked_links,
         absent,
         layout_demands: RefCell::default(),

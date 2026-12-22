@@ -9,8 +9,8 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
 use rustc_middle::ty::{
     self, AssocItem, AssocKind, AssocTypeData, EarlyBinder, GenericArgsRef, GenericParamDefKind,
-    ImplTraitInTraitData,
-    PolyTraitRef, Region, Ty, TyCtxt, TypeFoldable, TypeSuperVisitable, TypeVisitable, TypeVisitor,
+    ImplTraitInTraitData, PolyTraitRef, Region, Ty, TyCtxt, TypeFoldable, TypeSuperVisitable,
+    TypeVisitable, TypeVisitor,
 };
 use rustc_span::Symbol;
 use rustc_type_ir::elaborate::supertraits;

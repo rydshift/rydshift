@@ -120,7 +120,10 @@ fn trampoline_totals(manifests: &Path) -> Result<BTreeMap<String, u64>, String> 
         }
     }
     let manifest_file = |path: &&PathBuf| {
-        path.is_file() && path.extension().is_some_and(|extension| extension == "json")
+        path.is_file()
+            && path
+                .extension()
+                .is_some_and(|extension| extension == "json")
     };
     let mut totals: BTreeMap<String, u64> = BTreeMap::new();
     for path in paths.iter().filter(manifest_file) {
@@ -262,7 +265,10 @@ pub(super) fn reached(args: &[String], injections: &[Injection]) -> Result<Vec<S
     for krate in named.difference(&given) {
         match reached_library(args, krate)? {
             Some(library) => {
-                reached.extend(["--extern".to_owned(), format!("{krate}={}", library.display())]);
+                reached.extend([
+                    "--extern".to_owned(),
+                    format!("{krate}={}", library.display()),
+                ]);
             }
             None if !searched => {
                 searched = true;
@@ -410,7 +416,10 @@ mod tests {
             position: Position::End,
             source: format!("impl crate::__rydshift_extern_{krate}::Codec for u8 {{}}"),
         };
-        assert_eq!(reached(&args, &[naming("facade"), naming("core")]), Ok(Vec::new()));
+        assert_eq!(
+            reached(&args, &[naming("facade"), naming("core")]),
+            Ok(Vec::new())
+        );
         assert_eq!(
             reached(&args, &[naming("base")]),
             Ok(["-L", "crate=deps"].map(str::to_owned).to_vec())

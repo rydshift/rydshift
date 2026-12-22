@@ -236,7 +236,10 @@ pub(in super::super) fn written_visibility<'tcx>(
 
 /// The visibility the proxies of `slots` are written at: that of the least visible type or trait
 /// of the crate's their bounds name, as an impl for a proxy may name the object of its trait.
-pub(in super::super) fn proxies_visibility<'tcx>(tcx: TyCtxt<'tcx>, slots: &[Slot<'tcx>]) -> String {
+pub(in super::super) fn proxies_visibility<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    slots: &[Slot<'tcx>],
+) -> String {
     let bounds = || {
         slots.iter().flat_map(|slot| {
             slot.traits

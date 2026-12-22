@@ -22,8 +22,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let tcx = self.resolver.tcx;
         let span = tcx.def_span(def_id);
         let identity = GenericArgs::identity_for_item(tcx, def_id);
-        let mut types = identity.iter().filter(|argument| argument.as_type().is_some());
-        let mut constants = identity.iter().filter(|argument| argument.as_const().is_some());
+        let mut types = identity
+            .iter()
+            .filter(|argument| argument.as_type().is_some());
+        let mut constants = identity
+            .iter()
+            .filter(|argument| argument.as_const().is_some());
         let arguments: Vec<GenericArg<'tcx>> = tcx
             .generics_of(runtime)
             .own_params

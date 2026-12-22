@@ -13,12 +13,12 @@ use rydshift_ir::island::manifest::{Injection, Position};
 use rydshift_ir::island::shim::values::{ORIGINAL, ORIGINAL_ASYNC};
 use rydshift_ir::symbol::SymbolId;
 
+use super::super::printed;
 use super::super::values::Family;
 use super::super::values::named::{narrowest_module, visibility_within};
 use super::super::values::visible::Visible;
-use super::super::printed;
-use super::convert::{CORE, Converting, Crossed, Unwritten};
 use super::constant::selecting;
+use super::convert::{CORE, Converting, Crossed, Unwritten};
 use super::edits::{Parameter, body_edits, parameters, written_body};
 use super::runtime::{runtime_function, runtime_parameter};
 use super::signature::Declared;
@@ -315,8 +315,12 @@ impl<'tcx> Halves<'tcx> {
             },
             removed: 0,
             // A line before the last of a file stays the one it is on disk.
-            text: format!("{}{}", self.program, self.runtime.as_deref().unwrap_or_default())
-                .replace('\n', " "),
+            text: format!(
+                "{}{}",
+                self.program,
+                self.runtime.as_deref().unwrap_or_default()
+            )
+            .replace('\n', " "),
         });
         Ok(edits)
     }

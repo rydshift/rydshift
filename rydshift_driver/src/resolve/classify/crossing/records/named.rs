@@ -197,7 +197,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 Err(other) => return Err(unplaced(other)),
             }
         } else if in_body(tcx, module) {
-            (block_place(tcx, local).map_err(unplaced)?, Relay::default(), String::new())
+            (
+                block_place(tcx, local).map_err(unplaced)?,
+                Relay::default(),
+                String::new(),
+            )
         } else {
             return Err(refused(Why::Local));
         };

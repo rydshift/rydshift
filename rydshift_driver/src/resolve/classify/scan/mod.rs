@@ -15,8 +15,8 @@ pub(super) use super::type_needs::type_needs;
 pub(in crate::resolve) use super::type_needs::{has_needs, static_mut_place};
 use super::type_needs::{pointer_cast_need, pointer_function_need};
 use crate::resolve::Resolver;
-use crate::resolve::classify::crossing::proxies::adapters::is_const_eval_select;
 use crate::resolve::caches::cached_std_function_need;
+use crate::resolve::classify::crossing::proxies::adapters::is_const_eval_select;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
 use crate::resolve::selection::revealed;
@@ -67,6 +67,8 @@ pub(super) struct Scanned<'tcx> {
     /// Whether the body may read the address of text: it makes a raw pointer of one, writes one
     /// with `{:p}`, or calls a function that may show the address of text (`may_read_address`).
     pub reads_address: bool,
+    /// Whether the body makes a raw pointer of anything, or writes a reference with `{:p}`.
+    pub makes_pointer: bool,
     /// The host bindings, of any crate, that the body calls or names, each with where it first
     /// does: operations on a platform an island does not have.
     pub platform: Vec<(DefId, Span)>,
@@ -151,7 +153,10 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                 _ => return false,
             },
             _ => {
-                let signature = tcx.fn_sig(function).instantiate(tcx, arguments).skip_binder();
+                let signature = tcx
+                    .fn_sig(function)
+                    .instantiate(tcx, arguments)
+                    .skip_binder();
                 (signature.inputs().to_vec(), Some(signature.output()))
             }
         };
@@ -290,6 +295,9 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             }
             return;
         }
+        if expr.ty.is_raw_ptr() {
+            self.scanned.makes_pointer = true;
+        }
         // What const code runs of a `const_eval_select` is nothing the program does.
         if let ExprKind::Call { fun, args, .. } = &expr.kind
             && let TyKind::FnDef(selecting, _) = self.thir[*fun].ty.kind()
@@ -408,6 +416,7 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                     self.called.insert(callee_span);
                 }
                 if let Some(pointee) = self.shown_pointee(callee_ty) {
+                    self.scanned.makes_pointer = true;
                     self.address(pointee);
                 }
                 if self.need_island_details && self.may_read_address(callee_ty) {
@@ -491,9 +500,13 @@ pub(super) fn scan_body<'tcx>(
 
 /// Whether `ty` holds text, or the bytes of text.
 fn holds_text(ty: Ty<'_>) -> bool {
-    ty.walk().filter_map(|part| part.as_type()).any(|part| match part.kind() {
-        TyKind::Str => true,
-        TyKind::Slice(element) => matches!(element.kind(), TyKind::Uint(rustc_middle::ty::UintTy::U8)),
-        _ => false,
-    })
+    ty.walk()
+        .filter_map(|part| part.as_type())
+        .any(|part| match part.kind() {
+            TyKind::Str => true,
+            TyKind::Slice(element) => {
+                matches!(element.kind(), TyKind::Uint(rustc_middle::ty::UintTy::U8))
+            }
+            _ => false,
+        })
 }

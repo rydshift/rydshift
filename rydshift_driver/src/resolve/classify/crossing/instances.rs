@@ -68,12 +68,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
         match named {
             Err(CannotCross::Unnamed { .. }) if arguments.types().next().is_some() => {
                 let identity = GenericArgs::identity_for_item(self.tcx(), def);
-                let at = self.tcx().mk_args_from_iter(identity.iter().zip(arguments.iter()).map(
-                    |(own, made)| match own.as_const() {
-                        Some(_) => made,
-                        None => own,
-                    },
-                ));
+                let at = self
+                    .tcx()
+                    .mk_args_from_iter(identity.iter().zip(arguments.iter()).map(|(own, made)| {
+                        match own.as_const() {
+                            Some(_) => made,
+                            None => own,
+                        }
+                    }));
                 self.proxied_as_found(def, Some(at))
             }
             named => named,

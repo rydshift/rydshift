@@ -20,7 +20,10 @@ fn put_in_place(partial: &Path, whole: &Path) -> Result<(), String> {
 
 /// `make`, run in a directory of its own beside `whole` and put in place there, unless `whole`
 /// is already there. Where it fails, what it made is removed.
-pub(super) fn made_whole(whole: &Path, make: impl FnOnce(&Path) -> Result<(), String>) -> Result<(), String> {
+pub(super) fn made_whole(
+    whole: &Path,
+    make: impl FnOnce(&Path) -> Result<(), String>,
+) -> Result<(), String> {
     if whole.is_dir() {
         return Ok(());
     }

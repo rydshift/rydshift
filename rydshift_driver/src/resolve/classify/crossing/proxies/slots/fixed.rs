@@ -5,8 +5,8 @@
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{
-    self, Clause, ClauseKind, GenericArgsRef, IsRigid, ParamEnv, Ty, TyCtxt, TypingEnv,
-    TypingMode, Unnormalized,
+    self, Clause, ClauseKind, GenericArgsRef, IsRigid, ParamEnv, Ty, TyCtxt, TypingEnv, TypingMode,
+    Unnormalized,
 };
 
 use super::super::{clauses_at, names};

@@ -11,9 +11,9 @@ mod closures;
 pub mod constructors;
 mod crossing;
 mod crossing_closures;
-mod evaluated;
 pub mod declared;
 pub mod deferred;
+mod evaluated;
 mod expr;
 mod for_loops;
 pub mod format;
@@ -119,6 +119,9 @@ pub struct Resolver<'tcx> {
     island_run: RefCell<BTreeSet<SymbolId>>,
     /// The linked crates whose island code runs threads.
     linked_threads: BTreeSet<CrateKey>,
+    /// Whether the crate's code, or a linked crate's, makes a raw pointer or writes one with
+    /// `{:p}`: where a borrow of a part of a generic place records where it lies.
+    makes_addresses: Cell<bool>,
     /// The crates each linked crate links.
     linked_links: BTreeMap<CrateKey, BTreeSet<CrateKey>>,
     /// The items the published translation of the crate does not have.
@@ -278,6 +281,17 @@ impl<'tcx> Resolver<'tcx> {
     /// Whether `symbol` is a linked crate's function that only an island runs.
     pub fn is_linked_island_only(&self, symbol: SymbolId) -> bool {
         self.linked_island_only.contains(&symbol)
+    }
+
+    /// Whether the crate's code, or a linked crate's, makes a raw pointer or writes one with
+    /// `{:p}`.
+    pub fn makes_addresses(&self) -> bool {
+        self.makes_addresses.get()
+    }
+
+    /// Notes that the crate's own code makes a raw pointer or writes one with `{:p}`.
+    pub fn note_pointers(&self, made: bool) {
+        self.makes_addresses.set(self.makes_addresses.get() || made);
     }
 
     /// Whether the island code of the linked crate `krate` runs threads.

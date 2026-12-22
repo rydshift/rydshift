@@ -150,7 +150,9 @@ mod tests {
     #[test]
     fn an_atomic_is_written_by_its_stable_name() {
         assert_eq!(
-            aliased_atomics("&'b std::sync::atomic::Atomic<usize>, core::sync::atomic::Atomic<bool>"),
+            aliased_atomics(
+                "&'b std::sync::atomic::Atomic<usize>, core::sync::atomic::Atomic<bool>"
+            ),
             "&'b std::sync::atomic::AtomicUsize, core::sync::atomic::AtomicBool"
         );
         assert_eq!(

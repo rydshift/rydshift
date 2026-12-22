@@ -57,13 +57,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .growth_layouts_site(self.owner, span, elements),
             );
         }
-        // A box of a zero-sized value lies at its alignment, as do the elements of a vector that
-        // allocated none. Generic code is handed no layout, and a back end refuses its boxes
-        // where the crate reads their addresses.
-        if matches!(
-            item,
-            StdItem::Vec(VecFunction::BoxNew) | StdItem::Mem(MemFunction::ElementsPointer)
-        ) {
+        // The elements of a slice lie in a row of their size, and those of a vector that
+        // allocated none at their alignment: generic code is handed its element's layout.
+        if matches!(item, StdItem::Mem(MemFunction::ElementsPointer)) {
+            return generic_args.types().next().map(|ty| {
+                self.resolver
+                    .layout_site(self.owner, span, DemandKind::Standard(vec![ty]))
+            });
+        }
+        // A box of a zero-sized value lies at its alignment. Generic code is handed no layout,
+        // and a back end refuses its boxes where the crate reads their addresses.
+        if matches!(item, StdItem::Vec(VecFunction::BoxNew)) {
             return generic_args
                 .types()
                 .next()
@@ -90,14 +94,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     _ => None,
                 })
                 .collect();
-            return (!elements.is_empty() && !elements.iter().any(|element| element.has_param()))
-                .then(|| {
-                    self.resolver.layout_site(
-                        self.owner,
-                        span,
-                        DemandKind::Standard(elements),
-                    )
-                });
+            return (!elements.is_empty()).then(|| {
+                self.resolver
+                    .layout_site(self.owner, span, DemandKind::Standard(elements))
+            });
         }
         if item == StdItem::Mem(MemFunction::Discriminant) {
             return generic_args

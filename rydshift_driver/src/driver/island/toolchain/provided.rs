@@ -14,9 +14,9 @@ use serde::Serialize;
 use super::super::super::back_end::{Plugin, named_capabilities};
 use super::super::super::toolchain::Toolchain;
 use super::host_numbering::host_numbering;
-use super::{island_toolchain, kept};
 use super::spec::known;
 use super::tables;
+use super::{island_toolchain, kept};
 
 /// What an island of one target is compiled with, by path.
 #[derive(Serialize)]
@@ -50,8 +50,7 @@ pub(in crate::driver) fn provide(name: &str, out: &Path) -> Result<ExitCode, Str
     let numbering = host_numbering(&toolchain, &kept(&toolchain)?)?;
     let mut provided = Vec::new();
     for target in [&host.target, &host.threaded] {
-        let island =
-            island_toolchain(&toolchain, target, (atomic_width, table_group, &numbering))?;
+        let island = island_toolchain(&toolchain, target, (atomic_width, table_group, &numbering))?;
         provided.push(Provided {
             triple: island.name().to_owned(),
             specification: island.specification(),

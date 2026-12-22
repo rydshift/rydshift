@@ -120,7 +120,11 @@ fn line_end_inside(
         .map(|span| span.hi())
         .chain(std::iter::once(opened))
         .filter(|end| *end < brace)
-        .filter(|end| relative(*end).and_then(|at| text.get(at..)).is_some_and(ends_its_line))
+        .filter(|end| {
+            relative(*end)
+                .and_then(|at| text.get(at..))
+                .is_some_and(ends_its_line)
+        })
         .max()
 }
 
@@ -131,7 +135,10 @@ pub(in super::super) fn root_file(tcx: TyCtxt<'_>) -> Option<PathBuf> {
 
 /// The files that are the source of more than one module. What is written at the end of
 /// such a file is written into each of those modules.
-pub(in crate::resolve) fn shared_files(tcx: TyCtxt<'_>, modules: &[LocalDefId]) -> BTreeSet<PathBuf> {
+pub(in crate::resolve) fn shared_files(
+    tcx: TyCtxt<'_>,
+    modules: &[LocalDefId],
+) -> BTreeSet<PathBuf> {
     let mut seen = BTreeSet::new();
     let mut shared = BTreeSet::new();
     for module in modules {
@@ -214,4 +221,3 @@ pub(super) fn written_around(
         }
     }
 }
-

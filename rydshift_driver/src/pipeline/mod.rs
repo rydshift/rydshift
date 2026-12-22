@@ -240,6 +240,7 @@ impl<'tcx> Classified<'tcx> {
         for rejection in &selection.rejections {
             self.resolver.reject(rejection);
         }
+        self.resolver.note_pointers(self.scanned.makes_pointers());
         // Nothing a selection hands on names a span, and generated keys are `SpanId`s: those only
         // classification made are discarded, so what is translated reads the same with islands.
         self.resolver.truncate_spans(self.spans_after_declare);
@@ -282,6 +283,7 @@ impl<'tcx> Selected<'tcx> {
     /// Builds the IR of what is translated. What has no IR form is reported at its span.
     pub fn resolve(self) -> Resolved<'tcx> {
         let tcx = self.resolver.tcx;
+        let makes_addresses = self.resolver.makes_addresses();
         let payloads = self
             .island
             .as_ref()
@@ -315,6 +317,7 @@ impl<'tcx> Selected<'tcx> {
             island,
             island_only: self.instantiated,
             island_threads: self.island_threads,
+            makes_addresses,
             failure: resolution.failure,
             keys: resolution.keys,
             failures: resolution.failures,

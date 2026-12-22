@@ -13,15 +13,15 @@ use rydshift_ir::island::shim::values::{
     IslandModule, MODULE, RELEASE, RENEW, homed_module, support_path, table, wire_path,
 };
 
+use super::super::adapters::objects::held_impl;
+use super::super::slots::lifetime_name;
 use super::super::{path_named, printed};
 use super::homes::values_of;
 use super::visible::Visible;
-use crate::resolve::classify::home::place::module_end;
-use super::super::slots::lifetime_name;
 use super::written::ValueReceiver;
 use super::{Associated, Family, mention_name};
-use super::super::adapters::objects::held_impl;
 use crate::resolve::Resolver;
+use crate::resolve::classify::home::place::module_end;
 use crossing::mention_of;
 use functions::{Named, function_items};
 use gathered::{functions, written_in};
@@ -252,7 +252,8 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
         text.push('\n');
     }
     for (key, shared) in &values.adapting.objects {
-        written_in(tcx, &mut root, &mut homed, shared.home).extend(held_impl(resolver, key, shared));
+        written_in(tcx, &mut root, &mut homed, shared.home)
+            .extend(held_impl(resolver, key, shared));
     }
     for (name, family) in values.injected_families() {
         let text = written_in(tcx, &mut root, &mut homed, family.home);
@@ -441,7 +442,9 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
             .chain(
                 homes
                     .iter()
-                    .filter(|other| **other != home && tcx.is_descendant_of(home.to_def_id(), other.to_def_id()))
+                    .filter(|other| {
+                        **other != home && tcx.is_descendant_of(home.to_def_id(), other.to_def_id())
+                    })
                     .map(|other| Some(*other)),
             )
             .map(|other| format!("use {}::*; ", values_of(tcx, other)))

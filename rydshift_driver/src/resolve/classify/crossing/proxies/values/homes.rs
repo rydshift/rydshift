@@ -159,7 +159,11 @@ impl<'tcx> Family<'tcx> {
                     .associated_items(trait_def)
                     .in_definition_order()
                     .filter(|item| matches!(item.kind, ty::AssocKind::Fn { .. }))
-                    .map(|item| tcx.fn_sig(item.def_id).instantiate_identity().skip_normalization())
+                    .map(|item| {
+                        tcx.fn_sig(item.def_id)
+                            .instantiate_identity()
+                            .skip_normalization()
+                    })
                     .collect();
                 let fixed: Vec<Ty<'tcx>> = node.fixed.values().copied().collect();
                 let named = home_of(
@@ -177,7 +181,10 @@ impl<'tcx> Family<'tcx> {
 
 impl<'tcx> Resolver<'tcx> {
     /// Gives `family` its home.
-    pub(in crate::resolve) fn home(&self, family: &mut Family<'tcx>) -> Result<(), UnproxiedMethod> {
+    pub(in crate::resolve) fn home(
+        &self,
+        family: &mut Family<'tcx>,
+    ) -> Result<(), UnproxiedMethod> {
         let mut values = self.island_values.borrow_mut();
         let root = values.visible.get_or_insert_with(|| Visible::of(self.tcx));
         family.homed(self.tcx, root);

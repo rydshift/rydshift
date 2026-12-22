@@ -26,10 +26,10 @@ use super::dep_info::forget_served;
 use super::exports::{provide, read_held};
 use super::externs;
 use super::patched::{self, Numbered, Patched};
-use super::toolchain::libc_constants;
 use super::random;
 use super::system::AnalysedSystem;
 use super::toolchain::TABLES;
+use super::toolchain::libc_constants;
 use super::units::record;
 use super::written::{
     Role, Written, find_written, given_root, reached, sessions, source_files, written_hash,

@@ -11,7 +11,7 @@ use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{
     ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, ComputedLength, FloatType,
-    IntType, StdAssociatedType, ObjectBinding, TraitObject, Type, Tys,
+    IntType, ObjectBinding, StdAssociatedType, TraitObject, Type, Tys,
 };
 
 use super::Resolver;

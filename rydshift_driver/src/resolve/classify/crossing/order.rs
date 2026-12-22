@@ -6,8 +6,8 @@
 use rustc_middle::ty::{Ty, TyCtxt, TyKind, TypingEnv};
 use rydshift_ir::island::home::ReadOrder;
 
-use super::normalized::field_type;
 use super::normalized;
+use super::normalized::field_type;
 
 /// How deep the types inside a type are looked through, which ends a type that holds itself.
 const DEPTH: usize = 64;

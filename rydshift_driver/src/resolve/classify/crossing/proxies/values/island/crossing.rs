@@ -51,8 +51,11 @@ impl<'tcx> Writer<'_, 'tcx> {
         match ty.kind() {
             // A box of what holds island values is a box of the island's values.
             ty::Adt(adt, arguments) if adt.is_box() => {
-                let boxed = self.taken(place, arguments.type_at(0), &format!("(*{value})"), false)?;
-                Some(format!("crate::__rydshift_extern_std::boxed::Box::new({boxed})"))
+                let boxed =
+                    self.taken(place, arguments.type_at(0), &format!("(*{value})"), false)?;
+                Some(format!(
+                    "crate::__rydshift_extern_std::boxed::Box::new({boxed})"
+                ))
             }
             // A slice of island values is lent as the values side by side (`Gathered`).
             ty::Ref(_, held, mutability)
@@ -120,7 +123,11 @@ impl<'tcx> Writer<'_, 'tcx> {
     /// `Rc` or an `Arc` of an island value is one of `dyn Valued`.
     pub(super) fn housed_type(&self, place: usize, ty: Ty<'tcx>) -> Option<String> {
         let (_, function) = self.housed(place, ty)?;
-        let pointer = if function == "housed_rc" { "rc::Rc" } else { "sync::Arc" };
+        let pointer = if function == "housed_rc" {
+            "rc::Rc"
+        } else {
+            "sync::Arc"
+        };
         Some(format!(
             "crate::__rydshift_extern_std::{pointer}<dyn {}::island_values::Valued>",
             wire_path()

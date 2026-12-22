@@ -5,6 +5,7 @@ use rustc_middle::ty::{Clause, GenericArg, Region, Ty};
 use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::shim::values::{AWAITED, MAPPED, MODULE, POLLED, table_path};
 
+use super::super::super::printed;
 use super::super::super::values::homes::values_of;
 use super::super::super::values::{Family, family, is_values_module};
 use super::super::Helper;
@@ -12,7 +13,6 @@ use super::super::delegating::{Held, delegating};
 use super::super::functions::{Pointers, pointers};
 use super::super::shapes::{Container, Form, FutureHolder, Holder, Way, form};
 use super::bounds::{captured, future_output, object_clauses, opaque_clauses, regions, sized};
-use super::super::super::printed;
 use super::{CORE, Converting, Crossed, STD, Side, Unwritten};
 
 impl<'tcx> Converting<'_, 'tcx> {

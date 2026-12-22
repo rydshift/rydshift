@@ -27,9 +27,14 @@ pub(super) fn header() -> String {
         "// WASI's values of the names an island numbers as its program's target does, and what\n// translates between the two.\n\n#ifndef __rydshift_numbering_h\n#define __rydshift_numbering_h\n\n",
     );
     for name in LibcName::ALL {
-        line(&mut text, &format!("#define __RYDSHIFT_WASI_{} {}",
-            name.name(),
-            c_literal(name.family(), name.wasi())));
+        line(
+            &mut text,
+            &format!(
+                "#define __RYDSHIFT_WASI_{} {}",
+                name.name(),
+                c_literal(name.family(), name.wasi())
+            ),
+        );
     }
     text.push('\n');
     for declaration in [
@@ -73,9 +78,14 @@ fn cases(text: &mut String, family: Family, pairs: &[(i64, i64)]) {
             continue;
         }
         seen.push(*from);
-        line(text, &format!("  case {}: return {};",
-            c_literal(family, *from),
-            c_literal(family, *to)));
+        line(
+            text,
+            &format!(
+                "  case {}: return {};",
+                c_literal(family, *from),
+                c_literal(family, *to)
+            ),
+        );
     }
 }
 
@@ -86,7 +96,10 @@ fn switched(
     family: Family,
     (pairs, otherwise, zero): (&[(i64, i64)], &str, bool),
 ) {
-    line(text, &format!("int {function}(int value) {{\n  switch (value) {{"));
+    line(
+        text,
+        &format!("int {function}(int value) {{\n  switch (value) {{"),
+    );
     if zero {
         text.push_str("  case 0: return 0;\n");
     }
@@ -97,11 +110,23 @@ fn switched(
 /// A function of flags of `pairs`, each taken where all its bits are set, the widest first; bits
 /// of no flag are kept where `kept` says.
 fn flags(text: &mut String, function: &str, pairs: &[(i64, i64)], kept: bool) {
-    let mut pairs: Vec<(i64, i64)> = pairs.iter().copied().filter(|(from, _)| *from != 0).collect();
+    let mut pairs: Vec<(i64, i64)> = pairs
+        .iter()
+        .copied()
+        .filter(|(from, _)| *from != 0)
+        .collect();
     pairs.sort_by_key(|(from, _)| std::cmp::Reverse(from.count_ones()));
-    line(text, &format!("int {function}(int value) {{\n  int translated = 0;\n  int rest = value;"));
+    line(
+        text,
+        &format!("int {function}(int value) {{\n  int translated = 0;\n  int rest = value;"),
+    );
     for (from, to) in pairs {
-        line(text, &format!("  if ((rest & {from:#x}) == {from:#x}) {{\n    translated |= {to:#x};\n    rest &= ~{from:#x};\n  }}"));
+        line(
+            text,
+            &format!(
+                "  if ((rest & {from:#x}) == {from:#x}) {{\n    translated |= {to:#x};\n    rest &= ~{from:#x};\n  }}"
+            ),
+        );
     }
     if kept {
         text.push_str("  translated |= rest;\n");
@@ -129,17 +154,31 @@ pub(super) fn source(island: &IslandValues) -> String {
     );
     open_flags(&mut text, island);
     for (function, family, otherwise) in [
-        ("__rydshift_family_to_wasi", Family::AddressFamily, "INT_MIN"),
+        (
+            "__rydshift_family_to_wasi",
+            Family::AddressFamily,
+            "INT_MIN",
+        ),
         ("__rydshift_level_to_wasi", Family::Level, "INT_MIN"),
         ("__rydshift_shutdown_to_wasi", Family::Shutdown, "INT_MIN"),
     ] {
-        switched(&mut text, function, family, (&to_wasi(family), otherwise, false));
+        switched(
+            &mut text,
+            function,
+            family,
+            (&to_wasi(family), otherwise, false),
+        );
     }
     for (function, family) in [
         ("__rydshift_family_from_wasi", Family::AddressFamily),
         ("__rydshift_level_from_wasi", Family::Level),
     ] {
-        switched(&mut text, function, family, (&from_wasi(family), "value", false));
+        switched(
+            &mut text,
+            function,
+            family,
+            (&from_wasi(family), "value", false),
+        );
     }
     switched(
         &mut text,
@@ -173,14 +212,47 @@ fn socket_types(text: &mut String, island: &IslandValues) {
     let kinds = of_family(island, Family::SocketType);
     let socket_flags = of_family(island, Family::SocketFlag);
     let back = |pairs: &[(i64, i64)]| -> Vec<(i64, i64)> {
-        pairs.iter().map(|(island, wasi)| (*wasi, *island)).collect()
+        pairs
+            .iter()
+            .map(|(island, wasi)| (*wasi, *island))
+            .collect()
     };
-    switched(text, "__rydshift_socket_kind_to_wasi", Family::SocketType, (&kinds, "INT_MIN", true));
-    switched(text, "__rydshift_socket_kind_from_wasi", Family::SocketType, (&back(&kinds), "value", true));
-    flags(text, "__rydshift_socket_flags_to_wasi", &socket_flags, false);
-    flags(text, "__rydshift_socket_flags_from_wasi", &back(&socket_flags), false);
-    line(text, &format!("int __rydshift_socket_type_to_wasi(int value) {{\n  return __rydshift_socket_kind_to_wasi(value & ~{mask:#x}) | __rydshift_socket_flags_to_wasi(value & {mask:#x});\n}}\n"));
-    line(text, &format!("int __rydshift_socket_type_from_wasi(int value) {{\n  return __rydshift_socket_kind_from_wasi(value & ~{wasi_mask:#x}) | __rydshift_socket_flags_from_wasi(value & {wasi_mask:#x});\n}}\n"));
+    switched(
+        text,
+        "__rydshift_socket_kind_to_wasi",
+        Family::SocketType,
+        (&kinds, "INT_MIN", true),
+    );
+    switched(
+        text,
+        "__rydshift_socket_kind_from_wasi",
+        Family::SocketType,
+        (&back(&kinds), "value", true),
+    );
+    flags(
+        text,
+        "__rydshift_socket_flags_to_wasi",
+        &socket_flags,
+        false,
+    );
+    flags(
+        text,
+        "__rydshift_socket_flags_from_wasi",
+        &back(&socket_flags),
+        false,
+    );
+    line(
+        text,
+        &format!(
+            "int __rydshift_socket_type_to_wasi(int value) {{\n  return __rydshift_socket_kind_to_wasi(value & ~{mask:#x}) | __rydshift_socket_flags_to_wasi(value & {mask:#x});\n}}\n"
+        ),
+    );
+    line(
+        text,
+        &format!(
+            "int __rydshift_socket_type_from_wasi(int value) {{\n  return __rydshift_socket_kind_from_wasi(value & ~{wasi_mask:#x}) | __rydshift_socket_flags_from_wasi(value & {wasi_mask:#x});\n}}\n"
+        ),
+    );
 }
 
 /// The name of an option, which is told by its level's family.
@@ -198,8 +270,13 @@ fn options(text: &mut String, island: &IslandValues) {
             continue;
         }
         seen.push(value);
-        line(text, &format!("  case {}:\n    switch (name) {{",
-            c_literal(Family::Level, value)));
+        line(
+            text,
+            &format!(
+                "  case {}:\n    switch (name) {{",
+                c_literal(Family::Level, value)
+            ),
+        );
         cases(text, family, &of_family(island, family));
         text.push_str("    default: return INT_MIN;\n    }\n");
     }
@@ -215,8 +292,7 @@ fn open_flags(text: &mut String, island: &IslandValues) {
     // and flags of the status otherwise.
     let is_mode = |name: LibcName| {
         let value = island_value(island, name);
-        ACCESS.contains(&name)
-            || (exclusive.contains(&name) && value != 0 && value & !accmode == 0)
+        ACCESS.contains(&name) || (exclusive.contains(&name) && value != 0 && value & !accmode == 0)
     };
     let status: Vec<(i64, i64)> = LibcName::ALL
         .iter()
@@ -231,11 +307,19 @@ fn open_flags(text: &mut String, island: &IslandValues) {
         .map(|name| (island_value(island, *name), name.wasi()))
         .collect();
     flags(text, "__rydshift_status_flags_to_wasi", &status, false);
-    let back: Vec<(i64, i64)> = status.iter().map(|(island, wasi)| (*wasi, *island)).collect();
+    let back: Vec<(i64, i64)> = status
+        .iter()
+        .map(|(island, wasi)| (*wasi, *island))
+        .collect();
     flags(text, "__rydshift_status_flags_from_wasi", &back, false);
     let wasi_exclusive = LibcName::OExec.wasi() | LibcName::OSearch.wasi();
     let rdonly = LibcName::ORdonly.wasi();
-    line(text, &format!("int __rydshift_open_flags_to_wasi(int value) {{\n  int translated = __rydshift_status_flags_to_wasi(value & ~{accmode:#x});\n  // A mode that excludes reading and writing is the mode, read-only as it is numbered.\n  int exclusive = translated & {wasi_exclusive:#x};\n  switch (value & {accmode:#x}) {{"));
+    line(
+        text,
+        &format!(
+            "int __rydshift_open_flags_to_wasi(int value) {{\n  int translated = __rydshift_status_flags_to_wasi(value & ~{accmode:#x});\n  // A mode that excludes reading and writing is the mode, read-only as it is numbered.\n  int exclusive = translated & {wasi_exclusive:#x};\n  switch (value & {accmode:#x}) {{"
+        ),
+    );
     let mut seen = Vec::new();
     for (island_mode, wasi_mode) in &modes {
         if seen.contains(island_mode) {
@@ -243,13 +327,29 @@ fn open_flags(text: &mut String, island: &IslandValues) {
         }
         seen.push(*island_mode);
         if *wasi_mode == rdonly {
-            line(text, &format!("  case {island_mode:#x}: return translated | (exclusive ? 0 : {wasi_mode:#x});"));
+            line(
+                text,
+                &format!(
+                    "  case {island_mode:#x}: return translated | (exclusive ? 0 : {wasi_mode:#x});"
+                ),
+            );
         } else {
-            line(text, &format!("  case {island_mode:#x}: return translated | {wasi_mode:#x};"));
+            line(
+                text,
+                &format!("  case {island_mode:#x}: return translated | {wasi_mode:#x};"),
+            );
         }
     }
-    line(text, &format!("  default: return translated | {wasi_accmode:#x};\n  }}\n}}\n"));
-    line(text, &format!("int __rydshift_open_flags_from_wasi(int value) {{\n  int translated = __rydshift_status_flags_from_wasi(value & ~{wasi_accmode:#x});\n  switch (value & {wasi_accmode:#x}) {{"));
+    line(
+        text,
+        &format!("  default: return translated | {wasi_accmode:#x};\n  }}\n}}\n"),
+    );
+    line(
+        text,
+        &format!(
+            "int __rydshift_open_flags_from_wasi(int value) {{\n  int translated = __rydshift_status_flags_from_wasi(value & ~{wasi_accmode:#x});\n  switch (value & {wasi_accmode:#x}) {{"
+        ),
+    );
     let mut seen = Vec::new();
     for name in ACCESS.iter().chain(&exclusive) {
         let wasi = name.wasi();
@@ -257,8 +357,13 @@ fn open_flags(text: &mut String, island: &IslandValues) {
             continue;
         }
         seen.push(wasi);
-        line(text, &format!("  case {wasi:#x}: return translated | {:#x};",
-            island_value(island, *name)));
+        line(
+            text,
+            &format!(
+                "  case {wasi:#x}: return translated | {:#x};",
+                island_value(island, *name)
+            ),
+        );
     }
     text.push_str("  default: return translated;\n  }\n}\n\n");
 }

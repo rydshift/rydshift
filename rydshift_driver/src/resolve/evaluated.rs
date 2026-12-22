@@ -110,11 +110,7 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// `evaluated` as the expression that makes it, written at `span`.
-    fn evaluated_expression(
-        &self,
-        evaluated: &Evaluated<'tcx>,
-        span: Span,
-    ) -> Option<Expression> {
+    fn evaluated_expression(&self, evaluated: &Evaluated<'tcx>, span: Span) -> Option<Expression> {
         let parts = |parts: &[Evaluated<'tcx>]| {
             parts
                 .iter()
@@ -149,11 +145,7 @@ impl<'tcx> Resolver<'tcx> {
                 let item = Expression {
                     kind: ExpressionKind::Item(self.symbol_of(*def)?),
                     ty: self.resolve_type(
-                        Ty::new_fn_def(
-                            self.tcx,
-                            *def,
-                            ty::Binder::dummy(ty::GenericArgs::empty()),
-                        ),
+                        Ty::new_fn_def(self.tcx, *def, ty::Binder::dummy(ty::GenericArgs::empty())),
                         span,
                     ),
                     span: self.span(span),
@@ -228,8 +220,10 @@ impl<'tcx> Reader<'_, 'tcx> {
                 EvaluatedKind::Array(
                     (0..length)
                         .map(|index| {
-                            let element =
-                                self.interpreter.project_index(operand, index).discard_err()?;
+                            let element = self
+                                .interpreter
+                                .project_index(operand, index)
+                                .discard_err()?;
                             self.read(&element)
                         })
                         .collect::<Option<_>>()?,
@@ -319,7 +313,10 @@ impl<'tcx> Reader<'_, 'tcx> {
                 let length = place.len(self.interpreter).discard_err()?;
                 let elements = (0..length)
                     .map(|index| {
-                        let element = self.interpreter.project_index(&place, index).discard_err()?;
+                        let element = self
+                            .interpreter
+                            .project_index(&place, index)
+                            .discard_err()?;
                         self.read(&element.into())
                     })
                     .collect::<Option<_>>()?;
@@ -358,20 +355,14 @@ impl<'tcx> Reader<'_, 'tcx> {
 
 /// Whether `def`, a body's owner, is a constant or a static, or a constant inside one's
 /// initializer, which rustc evaluates as the crate is compiled.
-fn evaluated_owner(
-    tcx: ty::TyCtxt<'_>,
-    def: LocalDefId,
-) -> Option<LocalDefId> {
+fn evaluated_owner(tcx: ty::TyCtxt<'_>, def: LocalDefId) -> Option<LocalDefId> {
     let root = tcx.typeck_root_def_id(def.to_def_id()).as_local()?;
     let evaluated = matches!(
         tcx.def_kind(root),
         DefKind::Const | DefKind::AssocConst | DefKind::Static { .. }
     ) && matches!(
         tcx.def_kind(def),
-        DefKind::Const
-            | DefKind::AssocConst
-            | DefKind::Static { .. }
-            | DefKind::AnonConst
+        DefKind::Const | DefKind::AssocConst | DefKind::Static { .. } | DefKind::AnonConst
     );
     evaluated.then_some(root)
 }

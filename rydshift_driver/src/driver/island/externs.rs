@@ -25,13 +25,21 @@ pub(super) fn record(rustc_args: &[String]) -> Result<(), String> {
     let partial = record.with_extension(format!("{RECORD}.partial"));
     std::fs::write(&partial, text)
         .and_then(|()| std::fs::rename(&partial, &record))
-        .map_err(|error| format!("cannot record the crates of `{crate_name}` at {}: {error}", record.display()))
+        .map_err(|error| {
+            format!(
+                "cannot record the crates of `{crate_name}` at {}: {error}",
+                record.display()
+            )
+        })
 }
 
 /// The library of the crate named `krate` that the dependencies `rustc_args` hands its unit were
 /// compiled against, followed through their records: none where no record names it, and an
 /// error where they name two.
-pub(super) fn reached_library(rustc_args: &[String], krate: &str) -> Result<Option<PathBuf>, String> {
+pub(super) fn reached_library(
+    rustc_args: &[String],
+    krate: &str,
+) -> Result<Option<PathBuf>, String> {
     let prefix = format!("lib{krate}-");
     let is_of_krate = |stem: &Path| {
         stem.file_name()
@@ -41,7 +49,10 @@ pub(super) fn reached_library(rustc_args: &[String], krate: &str) -> Result<Opti
     let mut queue: VecDeque<PathBuf> = values(rustc_args, "--extern")
         .filter_map(library_of)
         .collect();
-    let mut seen: BTreeSet<PathBuf> = queue.iter().map(|library| library.with_extension("")).collect();
+    let mut seen: BTreeSet<PathBuf> = queue
+        .iter()
+        .map(|library| library.with_extension(""))
+        .collect();
     // Each library of the crate found, by its file without its extension: an rlib and its
     // metadata are one library. One the unit is handed under another name is among them.
     let mut found: BTreeMap<PathBuf, PathBuf> = queue
@@ -56,13 +67,18 @@ pub(super) fn reached_library(rustc_args: &[String], krate: &str) -> Result<Opti
             // A dependency compiled before records were kept has none, and is not followed.
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
             Err(error) => {
-                return Err(format!("cannot read the record {}: {error}", record.display()));
+                return Err(format!(
+                    "cannot read the record {}: {error}",
+                    record.display()
+                ));
             }
         };
         for dependency in text.lines().filter_map(library_of) {
             let stem = dependency.with_extension("");
             if is_of_krate(&stem) {
-                found.entry(stem.clone()).or_insert_with(|| dependency.clone());
+                found
+                    .entry(stem.clone())
+                    .or_insert_with(|| dependency.clone());
             }
             if seen.insert(stem) {
                 queue.push_back(dependency);
@@ -142,7 +158,11 @@ mod tests {
         // Two versions of `base`, one under a facade, the other a direct dependency.
         compile("base", "-one", &[]);
         compile("base", "-two", &[]);
-        compile("facade", "-f", &[format!("base={}", path("libbase-two.rmeta"))]);
+        compile(
+            "facade",
+            "-f",
+            &[format!("base={}", path("libbase-two.rmeta"))],
+        );
         let consumer = [
             "--extern".to_owned(),
             format!("facade={}", path("libfacade-f.rmeta")),
@@ -160,7 +180,10 @@ mod tests {
             reached_library(&through_facade, "base").ok().flatten(),
             Some(deps.join("libbase-two.rmeta"))
         );
-        assert_eq!(reached_library(&through_facade, "absent").ok().flatten(), None);
+        assert_eq!(
+            reached_library(&through_facade, "absent").ok().flatten(),
+            None
+        );
         std::fs::remove_dir_all(&deps).expect("the scratch directory is removed");
     }
 }

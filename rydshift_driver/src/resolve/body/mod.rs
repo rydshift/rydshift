@@ -66,6 +66,8 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) given: Option<rustc_middle::ty::GenericArgsRef<'tcx>>,
     /// Where the place of each borrow of a part lies in it (`Body::placed_borrows`).
     pub(in crate::resolve) placed_borrows: Vec<rydshift_ir::body::PlacedBorrow>,
+    /// The same of each borrow of a part of a generic place (`Body::handed_borrows`).
+    pub(in crate::resolve) handed_borrows: Vec<rydshift_ir::body::HandedBorrow>,
     /// What each call hands the program's members the code it calls reaches (`Body::framings`).
     pub(in crate::resolve) framings: Vec<rydshift_ir::body::Framing>,
     /// The spans of the borrows rustc promotes to a constant of their own, once a borrow of a
@@ -75,7 +77,10 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) promoted_borrows: Vec<rydshift_ir::body::PromotedBorrow>,
     /// How the elements lie that each standard getter call gives references to
     /// (`Body::element_layouts`).
-    pub(in crate::resolve) element_layouts: Vec<(rydshift_ir::symbol::SpanId, rydshift_ir::body::ElementLayout)>,
+    pub(in crate::resolve) element_layouts: Vec<(
+        rydshift_ir::symbol::SpanId,
+        rydshift_ir::body::ElementLayout,
+    )>,
     /// The operands of standard calls that hand a shared reference as a type parameter's value
     /// (`Body::generic_operands`).
     pub(in crate::resolve) generic_operands: Vec<(rydshift_ir::symbol::SpanId, Vec<usize>)>,
@@ -136,6 +141,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             erased: Vec::new(),
             given: None,
             placed_borrows: Vec::new(),
+            handed_borrows: Vec::new(),
             framings: Vec::new(),
             promoted_spans: std::cell::OnceCell::new(),
             promoted_borrows: Vec::new(),
@@ -209,6 +215,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             objects,
             erased,
             placed_borrows: self.placed_borrows,
+            handed_borrows: self.handed_borrows,
             framings: self.framings,
             promoted_borrows: self.promoted_borrows,
             element_layouts: self.element_layouts,

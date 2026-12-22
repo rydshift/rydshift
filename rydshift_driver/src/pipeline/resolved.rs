@@ -34,6 +34,8 @@ pub struct Resolved<'tcx> {
     pub(super) island_only: Vec<SymbolId>,
     /// Whether what it sets aside runs threads, its own or a linked crate's island code.
     pub(super) island_threads: bool,
+    /// Whether its code, or a linked crate's, makes a raw pointer or writes one with `{:p}`.
+    pub(super) makes_addresses: bool,
     pub(super) failure: Option<ErrorGuaranteed>,
     pub(super) keys: Vec<(ItemKey, SymbolId)>,
     pub(super) failures: Vec<Failure>,
@@ -79,6 +81,7 @@ impl Resolved<'_> {
             island_only: &self.island_only,
             island_instances: self.krate.island_instances(),
             island_threads: self.island_threads,
+            makes_addresses: self.makes_addresses,
             island: self.island.as_ref(),
             layouts: &self.krate.layouts,
             needs: &self.needs,

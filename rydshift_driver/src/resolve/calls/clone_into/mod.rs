@@ -49,13 +49,18 @@ struct Bound<'tcx> {
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// What `clone_into` at `generic_args` is called on, where it is one whose impl the call is
     /// written as.
-    pub(super) fn cloned_into(&self, generic_args: GenericArgsRef<'tcx>) -> Option<ClonedInto<'tcx>> {
+    pub(super) fn cloned_into(
+        &self,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<ClonedInto<'tcx>> {
         let tcx = self.resolver.tcx;
         let borrowed = generic_args.types().next()?;
         let named = |name: &str| tcx.get_diagnostic_item(Symbol::intern(name));
         Some(match borrowed.kind() {
             TyKind::Str => ClonedInto::Text,
-            TyKind::Slice(element) if tcx.type_is_copy_modulo_regions(self.typing_env, *element) => {
+            TyKind::Slice(element)
+                if tcx.type_is_copy_modulo_regions(self.typing_env, *element) =>
+            {
                 ClonedInto::CopiedSlice
             }
             TyKind::Slice(element) => ClonedInto::ClonedSlice(*element),
@@ -81,10 +86,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'_>,
     ) -> ExpressionKind {
         let span = site.span;
-        let (Some(source_ty), Some(target_ty)) =
-            (site.operands.first().copied(), site.operands.get(1).copied())
-        else {
-            return self.unsupported_call(site, "`ToOwned::clone_into` without its operands").kind;
+        let (Some(source_ty), Some(target_ty)) = (
+            site.operands.first().copied(),
+            site.operands.get(1).copied(),
+        ) else {
+            return self
+                .unsupported_call(site, "`ToOwned::clone_into` without its operands")
+                .kind;
         };
         let TyKind::Ref(_, owned, _) = target_ty.kind() else {
             return self
@@ -94,7 +102,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let owned = *owned;
         let mut resolved = self.resolved_operands(operands).into_iter();
         let (Some(source), Some(target)) = (resolved.next(), resolved.next()) else {
-            return self.unsupported_call(site, "`ToOwned::clone_into` without its operands").kind;
+            return self
+                .unsupported_call(site, "`ToOwned::clone_into` without its operands")
+                .kind;
         };
         let mut statements = Vec::new();
         let source = self.let_bound(&mut statements, "source", source, span);
@@ -103,8 +113,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             cloned,
             site,
             statements,
-            Bound { local: source, ty: source_ty },
-            (Bound { local: target, ty: target_ty }, owned),
+            Bound {
+                local: source,
+                ty: source_ty,
+            },
+            (
+                Bound {
+                    local: target,
+                    ty: target_ty,
+                },
+                owned,
+            ),
         )
     }
 
@@ -115,8 +134,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         cloned: ClonedInto<'tcx>,
         site: &CallSite<'tcx>,
         mut statements: Vec<Statement>,
-        Bound { local: source, ty: source_ty }: Bound<'tcx>,
-        (Bound { local: target, ty: target_ty }, owned): (Bound<'tcx>, Ty<'tcx>),
+        Bound {
+            local: source,
+            ty: source_ty,
+        }: Bound<'tcx>,
+        (
+            Bound {
+                local: target,
+                ty: target_ty,
+            },
+            owned,
+        ): (Bound<'tcx>, Ty<'tcx>),
     ) -> ExpressionKind {
         let tcx = self.resolver.tcx;
         let span = site.span;
@@ -165,8 +193,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 );
                 // The library calls `clone_from`, which reports its line where it tracks.
                 if let ExpressionKind::Call { call, .. } = &mut cloned_from.kind {
-                    let line =
-                        CallerLocation::Std(StdPanicSite::Library(LibrarySite::ToOwnedCloneIntoValue));
+                    let line = CallerLocation::Std(StdPanicSite::Library(
+                        LibrarySite::ToOwnedCloneIntoValue,
+                    ));
                     call.caller = call.caller.map(|_| line);
                     call.site = Some(line);
                 }
@@ -196,10 +225,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             ClonedInto::CopiedSlice | ClonedInto::ClonedSlice(_) => {
                 let TyKind::Adt(_, vec_args) = owned.kind() else {
-                    return self.unsupported_call(site, "`ToOwned::clone_into` of a slice into no vector").kind;
+                    return self
+                        .unsupported_call(site, "`ToOwned::clone_into` of a slice into no vector")
+                        .kind;
                 };
                 let vec = tcx.get_diagnostic_item(Symbol::intern("Vec"));
-                let vec_method = |resolver: &Self, name: &str| vec.and_then(|vec| resolver.inherent_method(vec, name));
+                let vec_method = |resolver: &Self, name: &str| {
+                    vec.and_then(|vec| resolver.inherent_method(vec, name))
+                };
                 let extend = vec_method(self, "extend_from_slice");
                 if let ClonedInto::ClonedSlice(element) = cloned {
                     let slice_args = tcx.mk_args(&[element.into()]);
@@ -215,7 +248,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     calls.push(self.library_part(
                         vec_method(self, "truncate"),
                         vec_args,
-                        vec![(self.mut_reborrow(target, target_ty, span), target_ty), (length, usize_ty)],
+                        vec![
+                            (self.mut_reborrow(target, target_ty, span), target_ty),
+                            (length, usize_ty),
+                        ],
                         unit,
                         site,
                     ));
@@ -224,7 +260,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     let target_length = self.library_part(
                         vec_method(self, "len"),
                         vec_args,
-                        vec![(self.shared_reborrow(target, target_ty, read_vec, span), read_vec)],
+                        vec![(
+                            self.shared_reborrow(target, target_ty, read_vec, span),
+                            read_vec,
+                        )],
                         usize_ty,
                         site,
                     );
@@ -232,7 +271,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     let split = self.library_part(
                         self.slice_method("split_at"),
                         slice_args,
-                        vec![(self.local_read(source, source_ty, span), source_ty), (target_length, usize_ty)],
+                        vec![
+                            (self.local_read(source, source_ty, span), source_ty),
+                            (target_length, usize_ty),
+                        ],
                         parts_ty,
                         site,
                     );
@@ -247,7 +289,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         },
                     };
                     // `target.clone_from_slice(init)`
-                    let slice_mut = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, Ty::new_slice(tcx, element));
+                    let slice_mut =
+                        Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, Ty::new_slice(tcx, element));
                     let as_mut_slice = self.library_part(
                         vec_method(self, "as_mut_slice"),
                         vec_args,
@@ -278,7 +321,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     calls.push(self.library_part(
                         extend,
                         vec_args,
-                        vec![(self.mut_reborrow(target, target_ty, span), target_ty), (tail, source_ty)],
+                        vec![
+                            (self.mut_reborrow(target, target_ty, span), target_ty),
+                            (tail, source_ty),
+                        ],
                         unit,
                         site,
                     ));
@@ -304,19 +350,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             ClonedInto::OsText | ClonedInto::Path => {
                 let os_string = tcx.get_diagnostic_item(Symbol::intern("OsString"));
-                let os_string_ty = os_string.map(|os_string| tcx.type_of(os_string).instantiate_identity().skip_normalization());
+                let os_string_ty = os_string.map(|os_string| {
+                    tcx.type_of(os_string)
+                        .instantiate_identity()
+                        .skip_normalization()
+                });
                 let os_str = tcx.get_diagnostic_item(Symbol::intern("OsStr"));
-                let (Some(os_string), Some(os_string_ty), Some(os_str)) = (os_string, os_string_ty, os_str) else {
-                    return self.unsupported_call(site, "`ToOwned::clone_into` of operating-system text").kind;
+                let (Some(os_string), Some(os_string_ty), Some(os_str)) =
+                    (os_string, os_string_ty, os_str)
+                else {
+                    return self
+                        .unsupported_call(site, "`ToOwned::clone_into` of operating-system text")
+                        .kind;
                 };
-                let os_str_ty = tcx.type_of(os_str).instantiate_identity().skip_normalization();
+                let os_str_ty = tcx
+                    .type_of(os_str)
+                    .instantiate_identity()
+                    .skip_normalization();
                 let text_mut = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, os_string_ty);
                 let text_ref = shared(os_str_ty);
                 // The text a path holds is changed where the path is, and what the path refers to read as text.
                 let (cleared, text_source) = if matches!(cloned, ClonedInto::Path) {
                     let path_buf = tcx.get_diagnostic_item(Symbol::intern("PathBuf"));
                     let path = tcx.get_diagnostic_item(Symbol::intern("Path"));
-                    let as_mut_os_string = path_buf.and_then(|path_buf| self.inherent_method(path_buf, "as_mut_os_string"));
+                    let as_mut_os_string = path_buf
+                        .and_then(|path_buf| self.inherent_method(path_buf, "as_mut_os_string"));
                     let as_os_str = path.and_then(|path| self.inherent_method(path, "as_os_str"));
                     let cleared = self.library_part(
                         as_mut_os_string,
@@ -347,7 +405,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 calls.push(self.library_part(
                     self.inherent_method(os_string, "push"),
                     tcx.mk_args(&[text_ref.into()]),
-                    vec![(self.mut_reborrow(cleared, text_mut, span), text_mut), (text_source, text_ref)],
+                    vec![
+                        (self.mut_reborrow(cleared, text_mut, span), text_mut),
+                        (text_source, text_ref),
+                    ],
                     unit,
                     site,
                 ));

@@ -9,10 +9,10 @@ use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{GenericArgs, GenericParamDefKind, TyCtxt, TyKind, TypingEnv};
 use rydshift_ir::adt::{Pointer, Representation};
 use rydshift_ir::island::classification::Owner;
-use rydshift_ir::island::classification::homes::Relay;
 use rydshift_ir::island::classification::handles::{
     HandleHosting, HandleType, InstanceRecord, Instances,
 };
+use rydshift_ir::island::classification::homes::Relay;
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;

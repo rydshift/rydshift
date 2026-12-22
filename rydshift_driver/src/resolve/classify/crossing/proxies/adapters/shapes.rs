@@ -295,10 +295,8 @@ fn form_within<'tcx>(
                     future: first,
                 });
             }
-            if matches!(
-                std_type_of(tcx, ty),
-                Some(StdType::Rc | StdType::Weak)
-            ) && is_object(tcx, first)
+            if matches!(std_type_of(tcx, ty), Some(StdType::Rc | StdType::Weak))
+                && is_object(tcx, first)
                 && !is_error(tcx, first)
                 && !is_future_object(tcx, first)
             {

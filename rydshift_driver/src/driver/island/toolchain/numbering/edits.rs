@@ -26,7 +26,14 @@ const IOCTL: [&str; 7] = [
     "ioctl",
     "ioctl.c",
 ];
-const POLL: [&str; 6] = ["libc-bottom-half", "cloudlibc", "src", "libc", "poll", "poll.c"];
+const POLL: [&str; 6] = [
+    "libc-bottom-half",
+    "cloudlibc",
+    "src",
+    "libc",
+    "poll",
+    "poll.c",
+];
 pub(super) const FCNTL: [&str; 6] = [
     "libc-bottom-half",
     "cloudlibc",
@@ -43,7 +50,14 @@ pub(super) const OPENAT: [&str; 6] = [
     "fcntl",
     "openat.c",
 ];
-const ERRNO: [&str; 6] = ["libc-bottom-half", "cloudlibc", "src", "libc", "errno", "errno.c"];
+const ERRNO: [&str; 6] = [
+    "libc-bottom-half",
+    "cloudlibc",
+    "src",
+    "libc",
+    "errno",
+    "errno.c",
+];
 
 const ERRNO_HEADER: &str = "#include <errno.h>\n";
 const NUMBERED_ERRNO_HEADER: &str = "#include <errno.h>\n#include <wasi/rydshift_numbering.h>\n";

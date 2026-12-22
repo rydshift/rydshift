@@ -81,11 +81,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
             let root = family.root().to_owned();
             let mentioned = family.mentioned.clone();
             let siblings = family.siblings.iter().map(|sibling| sibling.ty).collect();
-            let values = self
-                .resolver
-                .island_values
-                .borrow_mut()
-                .found(self.resolver, family, self.finding)?;
+            let values = self.resolver.island_values.borrow_mut().found(
+                self.resolver,
+                family,
+                self.finding,
+            )?;
             found.push(OwnParameter {
                 ty: object.object,
                 parameter: written(object.lasting(tcx)),

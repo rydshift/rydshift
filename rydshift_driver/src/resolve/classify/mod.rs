@@ -87,6 +87,7 @@ pub fn scan_crate<'tcx>(
     let mut platform = BTreeMap::new();
     let mut island_callers = BTreeMap::new();
     let mut linked_threads = false;
+    let mut makes_pointers = false;
     let mut through = Through::new(resolver);
     let mut reified = Vec::new();
     for def in tcx.hir_body_owners() {
@@ -111,6 +112,7 @@ pub fn scan_crate<'tcx>(
         let need_island_details = crossing.is_some();
         let need_bounds = need_island_details || resolver.links_island_only();
         let mut scanned = scan_body(resolver, def, need_bounds, need_island_details);
+        makes_pointers = makes_pointers || scanned.makes_pointer;
         reified.extend(scanned.reified.drain(..).map(|ty| (def, ty)));
         // What a linked crate could not translate runs in the island, which compiles that crate
         // as it is, where the build has one: what calls it is set aside with it, and runs the
@@ -316,6 +318,7 @@ pub fn scan_crate<'tcx>(
         forced: forced.symbols,
         island_callers,
         linked_threads,
+        makes_pointers,
         session,
         expresses: capabilities.expresses.clone(),
         island,

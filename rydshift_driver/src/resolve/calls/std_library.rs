@@ -46,7 +46,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
             match template {
                 Some(kind) => kind,
-                None => return Err(Box::new(self.unsupported_call(site, "this format template"))),
+                None => {
+                    return Err(Box::new(
+                        self.unsupported_call(site, "this format template"),
+                    ));
+                }
             }
         } else if SpecialCall::parse(&path) == Some(SpecialCall::CloneInto)
             && let Some(cloned) = self.cloned_into(generic_args)
@@ -70,9 +74,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             {
                 // An operator the standard library implements for a `NonZero` is its
                 // integer's, applied to what each `NonZero` holds.
-                Some(item)
-                    if let Some(operation) = self.non_zero_operation(item, generic_args) =>
-                {
+                Some(item) if let Some(operation) = self.non_zero_operation(item, generic_args) => {
                     return Err(Box::new(self.non_zero_operated(
                         operation,
                         def_id,
@@ -82,8 +84,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     )));
                 }
                 Some(item)
-                    if let Some(call) =
-                        self.recorded_accumulation(item, generic_args, site) =>
+                    if let Some(call) = self.recorded_accumulation(item, generic_args, site) =>
                 {
                     // The impl is handed what it takes as it is, and makes it an iterator
                     // itself, if ever.
@@ -163,9 +164,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 // A fuse keeps a fused iterator once it ends, and drops any other: `fuse`'s,
                 // and the one `flatten` and `flat_map` hold what they flatten through.
                 Some(StdItem::Iter(
-                    function @ (IterFunction::Fuse
-                    | IterFunction::Flatten
-                    | IterFunction::FlatMap),
+                    function @ (IterFunction::Fuse | IterFunction::Flatten | IterFunction::FlatMap),
                 )) => {
                     let item = StdItem::Iter(
                         if generic_args

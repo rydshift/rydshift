@@ -406,7 +406,10 @@ pub(super) fn home(
             ),
             // One that names what its body alone declares is named there as it is written.
             Err(_) if in_body(tcx, tcx.local_parent(parent)) => {
-                return in_block(parent, format!("{}::{name}", implementor_in_place(tcx, parent)?));
+                return in_block(
+                    parent,
+                    format!("{}::{name}", implementor_in_place(tcx, parent)?),
+                );
             }
             Err(refused) => return Err(refused),
         },
@@ -423,11 +426,14 @@ pub(super) fn home(
                 return Err(CannotCross::ModuleFromMacro);
             }
             let function = match tcx.def_kind(parent) {
-                DefKind::Impl { .. } => format!(
-                    "{}::{name}",
-                    typed_implementor_from(tcx, parent, around)?
+                DefKind::Impl { .. } => {
+                    format!("{}::{name}", typed_implementor_from(tcx, parent, around)?)
+                }
+                _ => format!(
+                    "super::{}::{}",
+                    path.join("::"),
+                    function.trim_start_matches("super::")
                 ),
-                _ => format!("super::{}::{}", path.join("::"), function.trim_start_matches("super::")),
             };
             (place, relay, function)
         }
@@ -443,7 +449,10 @@ pub(super) fn home(
 }
 
 /// The type and the trait of an impl a block declares, as its header writes them there.
-fn implementor_in_place(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
+fn implementor_in_place(
+    tcx: TyCtxt<'_>,
+    implementation: LocalDefId,
+) -> Result<String, CannotCross> {
     let ItemKind::Impl(header) = &tcx.hir_expect_item(implementation).kind else {
         return Err(CannotCross::OutsideModule);
     };

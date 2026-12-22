@@ -97,11 +97,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 
     /// Records how the elements of a vector or a slice lie that `lhs[index]` reads one
     /// of by its position, which a borrow of it is placed by.
-    pub(in crate::resolve) fn record_indexed_layout(
-        &mut self,
-        lhs: ExprId,
-        index: ExprId,
-    ) {
+    pub(in crate::resolve) fn record_indexed_layout(&mut self, lhs: ExprId, index: ExprId) {
         let tcx = self.resolver.tcx;
         let indexed = self.thir[lhs].ty.peel_refs();
         let row = match indexed.kind() {

@@ -100,7 +100,10 @@ impl<'tcx> Writer<'_, 'tcx> {
                     .map(|mention| format!("{mention}: {wire}::proxy::Proxy")),
             )
             .collect();
-        let made_at: String = mentioned.iter().map(|mention| format!(", {mention}")).collect();
+        let made_at: String = mentioned
+            .iter()
+            .map(|mention| format!(", {mention}"))
+            .collect();
         format!(
             "pub fn given<{VALUE}{made_at}>(value: {VALUE}) -> {name}{generics} where {bounds} {{ {name}({wire}::island_values::give(value, Self::of::<{VALUE}{made_at}>({types})){phantom}) }} ",
             bounds = bounds.join(", "),

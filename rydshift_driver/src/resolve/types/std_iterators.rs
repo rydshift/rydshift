@@ -15,7 +15,12 @@ use super::super::selection::{reveal_opaque, std_trait_def};
 impl<'tcx> Resolver<'tcx> {
     /// The type of a standard iterator: what it yields, then what it owns. `None` when `ty`
     /// is not an iterator.
-    pub(super) fn std_iterator_type(&self, kind: StdType, ty: Ty<'tcx>, span: Span) -> Option<Type> {
+    pub(super) fn std_iterator_type(
+        &self,
+        kind: StdType,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Type> {
         let tcx = self.tcx;
         let ty = reveal_opaque(tcx, ty);
         let typing_env = self.typing_env();

@@ -83,20 +83,22 @@ impl<'tcx> Resolver<'tcx> {
                 .skip_normalization()
                 .skip_binder();
             for ty in signature.inputs_and_output {
-                ty.walk().filter_map(|part| part.as_type()).for_each(|part| {
-                    if let ty::Alias(_, alias) = part.kind()
-                        && matches!(alias.kind, ty::AliasTyKind::Projection { .. })
-                        && let ty::Param(parameter) = alias.self_ty().kind()
-                        && parameter.index != 0
-                    {
-                        let fixed = EarlyBinder::bind(tcx, part)
-                            .instantiate(tcx, arguments)
-                            .skip_normalization();
-                        if fixed.has_param() {
-                            self.record_projection(tcx.erase_and_anonymize_regions(fixed));
+                ty.walk()
+                    .filter_map(|part| part.as_type())
+                    .for_each(|part| {
+                        if let ty::Alias(_, alias) = part.kind()
+                            && matches!(alias.kind, ty::AliasTyKind::Projection { .. })
+                            && let ty::Param(parameter) = alias.self_ty().kind()
+                            && parameter.index != 0
+                        {
+                            let fixed = EarlyBinder::bind(tcx, part)
+                                .instantiate(tcx, arguments)
+                                .skip_normalization();
+                            if fixed.has_param() {
+                                self.record_projection(tcx.erase_and_anonymize_regions(fixed));
+                            }
                         }
-                    }
-                });
+                    });
             }
         }
     }

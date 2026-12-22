@@ -8,10 +8,10 @@ use rustc_middle::ty::{GenericArgsRef, Ty, TyCtxt, TyKind, TypingEnv, Unnormaliz
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, StdField};
 use rydshift_ir::layout::measure::{TailPrefix, TailStep, UnsizedMeasure, UnsizedTail};
-use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::layout::LayoutFunction;
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{IntType, Type, Tys};
 
 use super::super::body::BodyResolver;
@@ -156,9 +156,9 @@ pub(in crate::resolve) fn enclosed_in<'tcx>(
                     }),
                 }
             };
-            let Ok(layout) = tcx.layout_of(
-                typing_env.as_query_input(tcx.erase_and_anonymize_regions(current)),
-            ) else {
+            let Ok(layout) =
+                tcx.layout_of(typing_env.as_query_input(tcx.erase_and_anonymize_regions(current)))
+            else {
                 return Ok(None);
             };
             let packed = match current.kind() {

@@ -124,6 +124,10 @@ pub struct Body {
     /// value gives the reference's address by.
     #[serde(default)]
     pub placed_borrows: Vec<PlacedBorrow>,
+    /// The same of each borrow of a part of a place whose type is generic, by the layouts its
+    /// item is handed.
+    #[serde(default)]
+    pub handed_borrows: Vec<HandedBorrow>,
     /// What each call hands the program's members the code it calls reaches (`Framing`).
     #[serde(default)]
     pub framings: Vec<Framing>,
@@ -195,6 +199,14 @@ pub struct PlacedBorrow {
     pub within: crate::coercion::PlaceWithin,
 }
 
+/// A borrow at `span` of a part of a place whose type is generic, which lies `within` it as the
+/// layouts its item is handed say.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct HandedBorrow {
+    pub span: SpanId,
+    pub within: crate::coercion::HandedWithin,
+}
+
 impl Body {
     /// The size of what the borrow at `span` borrows, where rustc promotes it to a constant of
     /// its own.
@@ -238,6 +250,18 @@ impl Body {
         let first = found.next()?;
         found.all(|other| other == first).then_some(first)
     }
+
+    /// Where the place the borrow at `span` borrows lies within what it is a part of, where their
+    /// types are generic.
+    pub fn handed_within(&self, span: SpanId) -> Option<&crate::coercion::HandedWithin> {
+        let mut found = self
+            .handed_borrows
+            .iter()
+            .filter(|handed| handed.span == span)
+            .map(|handed| &handed.within);
+        let first = found.next()?;
+        found.all(|other| other == first).then_some(first)
+    }
 }
 
 /// A trait object of a trait of the crate's that a value of a body holds, or that a part of one
@@ -271,6 +295,7 @@ impl Body {
             objects: Vec::new(),
             erased: Vec::new(),
             placed_borrows: Vec::new(),
+            handed_borrows: Vec::new(),
             framings: Vec::new(),
             promoted_borrows: Vec::new(),
             element_layouts: Vec::new(),

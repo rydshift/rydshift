@@ -399,9 +399,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             // One that is told where each call is, or what trait it is called through, takes the
             // locations itself.
             caller: match called_at {
-                Some(
-                    CalledAt::EachCall | CalledAt::Place(CallerLocation::Forwarded { .. }),
-                ) => CallerTracking::Tracked,
+                Some(CalledAt::EachCall | CalledAt::Place(CallerLocation::Forwarded { .. })) => {
+                    CallerTracking::Tracked
+                }
                 Some(CalledAt::Place(
                     CallerLocation::At(_)
                     | CallerLocation::Inherited

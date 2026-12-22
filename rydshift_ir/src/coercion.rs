@@ -23,6 +23,31 @@ pub struct PlaceWithin {
     pub size: u64,
 }
 
+/// Where a place lies within what it is a part of where their types are generic, which only the
+/// layouts `site` hands say: the first is that of what the place is a part of, whose size it is,
+/// and the offsets of `parts` add up to the place's.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct HandedWithin {
+    pub site: LayoutSite,
+    pub parts: Vec<HandedPart>,
+}
+
+/// A step from what a place is a part of toward the place.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HandedPart {
+    /// A step whose types are known, `offset` bytes in.
+    Laid(u64),
+    /// The field `field` of the variant `variant` of the type whose layout the site hands at
+    /// `layout`.
+    Field {
+        layout: usize,
+        variant: usize,
+        field: usize,
+    },
+    /// The element `index` of an array whose element's layout the site hands at `layout`.
+    Element { layout: usize, index: u64 },
+}
+
 /// What a null pointer is refused as.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum NullMade {

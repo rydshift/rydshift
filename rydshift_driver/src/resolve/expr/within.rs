@@ -5,10 +5,13 @@ use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_ast::LitKind;
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::layout::LayoutCx;
-use rustc_middle::ty::{Ty, TyKind};
-use rydshift_ir::coercion::PlaceWithin;
+use rustc_middle::ty::{Ty, TyKind, TypeVisitableExt};
+use rustc_span::Span;
+use rydshift_ir::coercion::{HandedPart, HandedWithin, PlaceWithin};
+use rydshift_ir::symbol::SpanId;
 
 use super::super::body::BodyResolver;
+use crate::resolve::layouts::DemandKind;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The size of a value of `ty`, as rustc lays it out: `None` where it is generic.
@@ -29,6 +32,65 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// a variable, or what a reference or pointer points at. `None` where a step indexes by what
     /// only running computes, or a type is generic.
     pub(in crate::resolve) fn within(&self, place: ExprId) -> Option<PlaceWithin> {
+        let (root, steps) = self.steps(place)?;
+        let cx = LayoutCx::new(self.resolver.tcx, self.typing_env);
+        let size = self.size_of(root)?;
+        let mut offset = 0u64;
+        for step in &steps {
+            offset = offset.checked_add(self.laid_step(&cx, step)?)?;
+        }
+        Some(PlaceWithin { offset, size })
+    }
+
+    /// Where `place` lies in what it is a part of where that is of a generic type: by the
+    /// layouts a site of the item hands, that of what it is a part of first, then that of each
+    /// step whose type is generic. A step whose type is known is laid out here.
+    pub(in crate::resolve) fn handed_within(
+        &self,
+        place: ExprId,
+        span: Span,
+    ) -> Option<HandedWithin> {
+        if !self.resolver.makes_addresses() {
+            return None;
+        }
+        let (root, steps) = self.steps(place)?;
+        if !root.has_param() {
+            return None;
+        }
+        let cx = LayoutCx::new(self.resolver.tcx, self.typing_env);
+        let mut handed = vec![root];
+        let mut parts = Vec::new();
+        for step in &steps {
+            let generic = match step {
+                Step::Field(parent, ..) => *parent,
+                Step::Element(element, _) => *element,
+            };
+            if !generic.has_param() {
+                parts.push(HandedPart::Laid(self.laid_step(&cx, step)?));
+                continue;
+            }
+            let layout = handed.len();
+            handed.push(generic);
+            parts.push(match step {
+                Step::Field(_, variant, field) => HandedPart::Field {
+                    layout,
+                    variant: variant.index(),
+                    field: field.index(),
+                },
+                Step::Element(_, index) => HandedPart::Element {
+                    layout,
+                    index: *index,
+                },
+            });
+        }
+        let site = self
+            .resolver
+            .layout_site(self.owner, span, DemandKind::Standard(handed));
+        Some(HandedWithin { site, parts })
+    }
+
+    /// What `place` is a part of, with the steps from it to `place`, the first from it.
+    fn steps(&self, place: ExprId) -> Option<(Ty<'tcx>, Vec<Step<'tcx>>)> {
         let thir = self.thir;
         let mut steps: Vec<Step<'tcx>> = Vec::new();
         let mut current = place;
@@ -58,9 +120,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 _ => break current,
             }
         };
+        steps.reverse();
+        Some((thir[root].ty, steps))
+    }
+
+    /// The bytes `step` is into what it steps into, where its types are known.
+    fn laid_step(&self, cx: &LayoutCx<'tcx>, step: &Step<'tcx>) -> Option<u64> {
         let tcx = self.resolver.tcx;
-        let cx = LayoutCx::new(tcx, self.typing_env);
-        let size = self.size_of(thir[root].ty)?;
         let layout_of = |ty: Ty<'tcx>| {
             tcx.layout_of(
                 self.typing_env
@@ -68,22 +134,37 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             )
             .ok()
         };
-        let mut offset = 0u64;
-        for step in steps.iter().rev() {
-            let within = match step {
-                Step::Field(parent, variant, field) => layout_of(*parent)?
-                    .for_variant(&cx, *variant)
+        match step {
+            Step::Field(parent, variant, field) => Some(
+                layout_of(*parent)?
+                    .for_variant(cx, *variant)
                     .fields
                     .offset(field.index())
                     .bytes(),
-                // An array's elements lie one after another, each its size apart.
-                Step::Element(element, index) => {
-                    layout_of(*element)?.size.bytes().checked_mul(*index)?
-                }
-            };
-            offset = offset.checked_add(within)?;
+            ),
+            // An array's elements lie one after another, each its size apart.
+            Step::Element(element, index) => layout_of(*element)?.size.bytes().checked_mul(*index),
         }
-        Some(PlaceWithin { offset, size })
+    }
+
+    /// Records where `place`, a part of something a borrow at `at` borrows, lies in it: as rustc
+    /// lays it out, or by the layouts the item is handed where its type is generic.
+    pub(in crate::resolve) fn record_borrowed_part(
+        &mut self,
+        place: ExprId,
+        at: SpanId,
+        span: Span,
+    ) {
+        if !self.is_part(place) {
+            return;
+        }
+        if let Some(within) = self.within(place) {
+            self.placed_borrows
+                .push(rydshift_ir::body::PlacedBorrow { span: at, within });
+        } else if let Some(within) = self.handed_within(place, span) {
+            self.handed_borrows
+                .push(rydshift_ir::body::HandedBorrow { span: at, within });
+        }
     }
 
     /// Whether `place` is a field of something, or an element of an array.
@@ -94,7 +175,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | ExprKind::PlaceUnwrapUnsafeBinder { source } => self.is_part(*source),
             ExprKind::Field { .. } => true,
             ExprKind::Index { lhs, .. } => matches!(self.thir[*lhs].ty.kind(), TyKind::Array(..)),
-            ExprKind::Deref { arg } => self.reborrowed(*arg).is_some_and(|place| self.is_part(place)),
+            ExprKind::Deref { arg } => self
+                .reborrowed(*arg)
+                .is_some_and(|place| self.is_part(place)),
             _ => false,
         }
     }

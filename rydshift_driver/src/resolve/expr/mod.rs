@@ -360,15 +360,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     ty: self.ty(expr.ty, span),
                     span: self.resolver.span(span),
                 };
-                if self.is_part(*arg)
-                    && let Some(within) = self.within(*arg)
-                {
-                    self.placed_borrows
-                        .push(rydshift_ir::body::PlacedBorrow {
-                            span: borrowed.span,
-                            within,
-                        });
-                }
+                self.record_borrowed_part(*arg, borrowed.span, span);
                 if let ExpressionKind::Borrow { place, .. } = &borrowed.kind
                     && rydshift_ir::places::temporary(place)
                     && self.promoted(span)

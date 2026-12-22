@@ -37,7 +37,12 @@ impl<'tcx> Converting<'_, 'tcx> {
 
     /// The type a value of `record`, `ty`, crosses as, of `parts`, what each of its fields crosses
     /// as, in order.
-    pub(super) fn record_holding(&self, ty: Ty<'tcx>, record: DefId, parts: &[Ty<'tcx>]) -> Ty<'tcx> {
+    pub(super) fn record_holding(
+        &self,
+        ty: Ty<'tcx>,
+        record: DefId,
+        parts: &[Ty<'tcx>],
+    ) -> Ty<'tcx> {
         let tcx = self.tcx();
         let mut parts = parts.iter().copied();
         let variants: Vec<Ty<'tcx>> = tcx
@@ -83,7 +88,13 @@ impl<'tcx> Converting<'_, 'tcx> {
                     format!("{{ let value = {name}; {made} }}")
                 })
                 .collect();
-            format!("({})", parts.iter().map(|part| format!("{part},")).collect::<String>())
+            format!(
+                "({})",
+                parts
+                    .iter()
+                    .map(|part| format!("{part},"))
+                    .collect::<String>()
+            )
         };
         // The value is read field by field and never dropped: its fields are the other side's.
         let held = format!("{CORE}::mem::ManuallyDrop::new({value})");
@@ -133,7 +144,10 @@ impl<'tcx> Converting<'_, 'tcx> {
                 )
             })
             .collect();
-        format!("{{ let held = {held}; match &*held {{ {} }} }}", arms.join(" "))
+        format!(
+            "{{ let held = {held}; match &*held {{ {} }} }}",
+            arms.join(" ")
+        )
     }
 
     /// A value of `record` made of `value`, what its fields cross as, each made by `convert` of
@@ -159,7 +173,10 @@ impl<'tcx> Converting<'_, 'tcx> {
             let Some(variant) = adt.variants().iter().next() else {
                 return value.to_owned();
             };
-            return format!("{{ let parts = {value}; {path} {} }}", made(variant, "parts"));
+            return format!(
+                "{{ let parts = {value}; {path} {} }}",
+                made(variant, "parts")
+            );
         }
         let count = adt.variants().len();
         let arms: Vec<String> = adt

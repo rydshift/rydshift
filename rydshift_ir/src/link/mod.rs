@@ -9,11 +9,11 @@ mod store;
 
 use serde::{Deserialize, Serialize};
 
+pub use addressed::{read_addressed, write_addressed};
 pub use held::{
     BodyWriter, bodies_file_name, read_crate, read_crate_declarations, read_library,
     restore_bodies, restore_bodies_for, write_library,
 };
-pub use addressed::{read_addressed, write_addressed};
 pub use store::{Extras, ItemEntry, LinkedItems, ModuleEntry};
 
 use crate::Program;
@@ -301,6 +301,9 @@ pub struct Library {
     /// Whether what its island runs, or the island of a crate that calls what only an island
     /// runs of it, runs threads: its own code set aside, or a linked crate's it calls there.
     pub island_threads: bool,
+    /// Whether its code, or that of a crate it links, makes a raw pointer or writes one with
+    /// `{:p}`: where generic code may make a pointer of a place whose address is read.
+    pub makes_addresses: bool,
     /// Where how its island is built is, when it has island functions or hosts its
     /// dependencies': read only by its own generation (`island_build`), as a crate that links it
     /// has no use for it.
@@ -388,6 +391,7 @@ impl Library {
             island_only: self.island_only,
             island_instances: self.island_instances,
             island_threads: self.island_threads,
+            makes_addresses: self.makes_addresses,
             links: self.links,
             identity_templates: self.identity_templates,
             composed_identities: self.composed_identities,
@@ -404,6 +408,7 @@ pub struct LinkedParts {
     pub island_only: Vec<SymbolId>,
     pub island_instances: Vec<(SymbolId, Vec<TypeIdentity>)>,
     pub island_threads: bool,
+    pub makes_addresses: bool,
     pub links: Vec<CrateKey>,
     pub identity_templates: Vec<PortableTemplate>,
     pub composed_identities: Vec<IdentityEntry>,
@@ -432,6 +437,7 @@ pub struct LibraryRef<'ir> {
     pub island_only: &'ir [SymbolId],
     pub island_instances: Vec<(SymbolId, Vec<TypeIdentity>)>,
     pub island_threads: bool,
+    pub makes_addresses: bool,
     /// Written as a record of its own, beside the header (`Header::island`).
     #[serde(skip)]
     pub island: Option<&'ir IslandBuild>,

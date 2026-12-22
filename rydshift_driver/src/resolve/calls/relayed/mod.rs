@@ -231,8 +231,10 @@ impl<'tcx> Resolver<'tcx> {
         // borrow reports the line of its own impl of that trait.
         if elsewhere {
             for position in &lent {
-                if let Some(TyKind::Ref(_, _, mutability)) =
-                    reached.operands.get(*position).map(|operand| operand.kind())
+                if let Some(TyKind::Ref(_, _, mutability)) = reached
+                    .operands
+                    .get(*position)
+                    .map(|operand| operand.kind())
                 {
                     let shared = !mutability.is_mut();
                     relayed.places.insert(

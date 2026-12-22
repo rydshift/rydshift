@@ -12,7 +12,13 @@ use rydshift_ir::island::numbering::{LibcName, Numbering};
 /// The numbering of the target `tcx` compiles for. A target that is not unix's has none, and its
 /// island keeps WASI's.
 pub(crate) fn numbering(tcx: TyCtxt<'_>) -> Result<Numbering, String> {
-    if !tcx.sess.target.families.iter().any(|family| family == "unix") {
+    if !tcx
+        .sess
+        .target
+        .families
+        .iter()
+        .any(|family| family == "unix")
+    {
         return Ok(Numbering::default());
     }
     // A session that loads no `libc`, with no crate of it linking std, has nothing that reads a
@@ -58,7 +64,10 @@ fn value_of(tcx: TyCtxt<'_>, constant: DefId, name: LibcName) -> Result<i64, Str
     };
     let bits = int.to_bits_unchecked();
     let size = int.size().bits();
-    let ty = tcx.type_of(constant).instantiate_identity().skip_normalization();
+    let ty = tcx
+        .type_of(constant)
+        .instantiate_identity()
+        .skip_normalization();
     let value = match ty.kind() {
         TyKind::Int(_) => {
             let shift = 128_u64.saturating_sub(size);

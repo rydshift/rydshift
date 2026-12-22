@@ -5,9 +5,7 @@
 
 use rustc_middle::ty::{Ty, TyCtxt, TyKind, TypeVisitableExt};
 use rydshift_ir::island::classification::crossing::Borrowed;
-use rydshift_ir::island::classification::proxies::{
-    Answered, Kept, Lasting, Place, ReferenceIn,
-};
+use rydshift_ir::island::classification::proxies::{Answered, Kept, Lasting, Place, ReferenceIn};
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 use rydshift_ir::island::shim::values::table_path;

@@ -144,7 +144,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         })?;
                     names.push(format!("{{ {} }}", printed(value)));
                 }
-                ty::GenericParamDefKind::Type { synthetic: true, .. }
+                ty::GenericParamDefKind::Type {
+                    synthetic: true, ..
+                }
                 | ty::GenericParamDefKind::Lifetime => {}
             }
         }
@@ -330,11 +332,9 @@ fn proxied_lend<'tcx>(tcx: ty::TyCtxt<'tcx>, input: Ty<'tcx>, slots: &Slots<'tcx
         ty::Ref(_, held, _) => (*held, Access::Shared),
         _ => (input, Access::Moved),
     };
-    slots
-        .place(tcx, held)
-        .map(|slot| Lend::Proxy {
-            slot,
-            access,
-            held: HeldFor::Call,
-        })
+    slots.place(tcx, held).map(|slot| Lend::Proxy {
+        slot,
+        access,
+        held: HeldFor::Call,
+    })
 }

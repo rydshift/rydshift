@@ -42,11 +42,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         inner.locals.clone_from(&self.locals);
         inner.temporary_scopes.clone_from(&self.temporary_scopes);
         let value = inner.expr(root);
+        self.absorb(inner);
+        value
+    }
+
+    /// Takes what the resolver of a body written in this one, a closure's or an inline
+    /// constant's, recorded: the locals it declared, and what the back ends find by span in the
+    /// body they generate both as one.
+    fn absorb(&mut self, mut inner: BodyResolver<'_, 'tcx>) {
         self.objects = inner.object_proofs();
         self.erased = inner.erased_proofs();
         self.locals = inner.locals;
         self.temporary_scopes = inner.temporary_scopes;
-        value
+        self.placed_borrows.append(&mut inner.placed_borrows);
+        self.handed_borrows.append(&mut inner.handed_borrows);
+        self.framings.append(&mut inner.framings);
+        self.promoted_borrows.append(&mut inner.promoted_borrows);
+        self.element_layouts.append(&mut inner.element_layouts);
+        self.generic_operands.append(&mut inner.generic_operands);
     }
 
     pub fn closure(&mut self, id: ExprId, closure: &ClosureExpr<'tcx>) -> Expression {
@@ -163,10 +176,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let clone = self.closure_clone(&ty, &taken_types, span);
         let params = inner.params(true);
         let body = inner.expr(root);
-        self.objects = inner.object_proofs();
-        self.erased = inner.erased_proofs();
-        self.locals = inner.locals;
-        self.temporary_scopes = inner.temporary_scopes;
+        self.absorb(inner);
         Expression {
             kind: ExpressionKind::Closure {
                 kind: match closure.args {

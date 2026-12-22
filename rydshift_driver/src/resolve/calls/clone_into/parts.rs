@@ -49,7 +49,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// `&*local`, of type `shared`, where `local` is a mutable reference of type `ty`.
-    pub(super) fn shared_reborrow(&self, local: LocalId, ty: Ty<'tcx>, shared: Ty<'tcx>, span: Span) -> Expression {
+    pub(super) fn shared_reborrow(
+        &self,
+        local: LocalId,
+        ty: Ty<'tcx>,
+        shared: Ty<'tcx>,
+        span: Span,
+    ) -> Expression {
         self.borrow_through(local, ty, shared, false, span)
     }
 
@@ -102,7 +108,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             thir: None,
         };
         let Some(function) = function else {
-            return self.unsupported_call(&part, "`ToOwned::clone_into`'s impl, which calls what is not in the standard library");
+            return self.unsupported_call(
+                &part,
+                "`ToOwned::clone_into`'s impl, which calls what is not in the standard library",
+            );
         };
         let caller = match self.resolved_trait_method(function, generic_args) {
             Some((_, target, selected)) => self.call_caller(target, selected, site.fn_span),
