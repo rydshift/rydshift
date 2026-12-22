@@ -115,7 +115,8 @@ export function PartialOrd<T>(element: PartialOrd<T>): PartialOrd<Slice<T>> {
   };
 }
 
-export function Ord<T>(element: Ord<T>): Ord<Slice<T>> {
+/** A record of what compares by its elements, which says nothing of which of two it gives back. */
+export function Ord<T>(element: Ord<T>): Pick<Ord<Slice<T>>, "cmp"> {
   return { cmp: (left, right) => lexCmp(left, right, element.cmp) };
 }
 

@@ -41,13 +41,14 @@ export interface MessageCodec<T> {
   readonly build: BuildHasher<T> | undefined;
 }
 
+/** The codec of what `wire` decodes, whose records may be of a type it is one of. */
 export function codecOf<T>(
   wire: Wire<T>,
-  hash: Hash<T> | undefined,
-  eq: PartialEq<T> | undefined,
-  ord: Ord<T> | undefined,
-  partialOrd: PartialOrd<T> | undefined,
-  build: BuildHasher<T> | undefined,
+  hash: Hash<NoInfer<T>> | undefined,
+  eq: PartialEq<NoInfer<T>> | undefined,
+  ord: Ord<NoInfer<T>> | undefined,
+  partialOrd: PartialOrd<NoInfer<T>> | undefined,
+  build: BuildHasher<NoInfer<T>> | undefined,
 ): MessageCodec<T> {
   return { wire, hash, eq, ord, partialOrd, build };
 }
