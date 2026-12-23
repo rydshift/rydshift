@@ -424,19 +424,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let called = self.given_apart(called, function, output, span, out)?;
         let called = self.given_back(called, given, span, out)?;
-        let called = if self
-            .module
-            .keeps_generic_slice(function, &function.output, output)
-        {
-            let kept = Runtime::MutSlice.value().call_labelled("slice", called);
-            if self.module.addressed_reference(output) {
-                kept
-            } else {
-                kept.member("shared")
-            }
-        } else {
-            called
-        };
+        let called = self.given_generic(called, function, output);
         let called = self.objects_given(called, &function.output, output, span)?;
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }

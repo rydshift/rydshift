@@ -7,12 +7,39 @@ fn shown(text: &str) -> String {
     format!("{text:p}")
 }
 
+/// Where a value of any type lies, as generic code reads it.
+fn address<T: ?Sized>(place: &T) -> usize {
+    std::ptr::from_ref(place).addr()
+}
+
+/// The one of two references that lies first.
+fn first<'text, T: ?Sized>(left: &'text T, right: &'text T) -> &'text T {
+    if address(right) < address(left) {
+        right
+    } else {
+        left
+    }
+}
+
+/// Text handed to generic code lies where its first byte does.
+fn generic() {
+    let owned = String::from("one two three");
+    let text = owned.as_str();
+    println!(
+        "generic {} {} {:?}",
+        address(&text[4..]) - address(text),
+        address(text) == text.as_ptr().addr(),
+        first(&text[8..], &text[4..7])
+    );
+}
+
 /// How far into `whole` `piece` starts, by their addresses.
 fn offset(whole: &str, piece: &str) -> usize {
     piece.as_ptr().addr().wrapping_sub(whole.as_ptr().addr())
 }
 
 pub fn main() {
+    generic();
     let owned = String::from("  naïve text");
     let text: &str = &owned;
     let tail = &text[1..];

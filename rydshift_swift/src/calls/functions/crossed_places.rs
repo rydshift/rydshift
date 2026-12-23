@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::body::addressed_references::given::gives_buffer;
 use crate::items::recast::recast;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::passed::WrittenFor;
 
@@ -78,6 +79,29 @@ impl Lowering<'_, '_> {
         }
         let whose = self.module.writer_of(function);
         self.apart(given, output, (whose, Toward::Caller), span, out)
+    }
+
+    /// `called`, what a call of `function` gives as `output`: a slice or text generic code gives as
+    /// the `MutRef` of a value of its type parameter, as the crate holds it.
+    pub(super) fn given_generic(
+        &self,
+        called: SwiftExpression,
+        function: &Function,
+        output: &Type,
+    ) -> SwiftExpression {
+        let declared = &function.output;
+        if self.module.keeps_generic_slice(function, declared, output) {
+            let kept = Runtime::MutSlice.value().call_labelled("slice", called);
+            if self.module.addressed_reference(output) {
+                kept
+            } else {
+                kept.member("shared")
+            }
+        } else if self.module.gives_generic_text(function, declared, output) {
+            called.member("value")
+        } else {
+            called
+        }
     }
 
     /// `made`, what a call of the standard library's at `span` gives as `output`, as the crate holds

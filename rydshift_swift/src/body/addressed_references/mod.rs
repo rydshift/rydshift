@@ -20,6 +20,7 @@ pub(crate) mod placed;
 pub(crate) mod signatures;
 mod split;
 pub(crate) mod standing;
+mod uses;
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -156,6 +157,16 @@ impl<'ir> Lowering<'ir, '_> {
         let Type::Reference { pointee, .. } = &expression.ty else {
             return self.value(expression, out);
         };
+        // Text says where it lies itself, which generic code reads as any reference's place.
+        if matches!(**pointee, Type::Str) {
+            let text = self.value(expression, out)?;
+            return Some(
+                Runtime::RawPointers
+                    .value()
+                    .member("placedText")
+                    .call(vec![text]),
+            );
+        }
         let span = expression.span;
         let inner = without_copy(without_copy(expression).unscoped());
         if let Some(standing) = self
@@ -382,64 +393,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
         self.unplaced(pointee, span);
         None
-    }
-
-    /// `made`, a `MutRef` of no address, kept where `keeping` says.
-    fn unplaced_addressed(
-        &self,
-        made: SwiftExpression,
-        pointee: &Type,
-        keeping: Keeping,
-        span: SpanId,
-    ) -> SwiftExpression {
-        match keeping {
-            Keeping::Local(local) => self.taint_addressed(local),
-            Keeping::Elsewhere if self.unread.contains(&span) => {}
-            Keeping::Elsewhere => self.refuse(Use {
-                pointee: pointee.clone(),
-                span,
-                to: self.handed_to,
-            }),
-        }
-        made
-    }
-
-    /// `local` may hold a reference of no place, which each use of its place then refuses.
-    pub(crate) fn taint_addressed(&self, local: LocalId) {
-        let refused = self.kept_references.borrow_mut().unplaced_in(local);
-        for used in refused {
-            self.module.context.addresses.borrow_mut().refuse(used);
-        }
-    }
-
-    /// `to` is given the reference `from` holds.
-    fn copy_addressed(&self, from: LocalId, to: LocalId) {
-        let refused = self.kept_references.borrow_mut().copied(from, to);
-        for used in refused {
-            self.refuse(used);
-        }
-    }
-
-    /// The place `local` refers to is read, or `local` is handed on, at `span`: to the parameter
-    /// the reference being lowered is handed to, where it is one of the crate's.
-    pub(crate) fn use_addressed(&self, local: LocalId, pointee: &Type, span: SpanId) {
-        let used = Use {
-            pointee: pointee.clone(),
-            span,
-            to: self.handed_to,
-        };
-        if self.kept_references.borrow_mut().used(local, used.clone()) {
-            self.refuse(used);
-        }
-    }
-
-    /// A use of a reference of no place, refused where its place may be read.
-    fn refuse(&self, used: Use) {
-        if let Some(item) = self.yielding {
-            self.taint_addressed(item);
-            return;
-        }
-        self.module.context.addresses.borrow_mut().refuse(used);
     }
 
     /// What the function being lowered does with the place each of `params` it holds as an

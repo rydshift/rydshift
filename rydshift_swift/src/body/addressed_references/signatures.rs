@@ -242,6 +242,21 @@ impl<'ir> SwiftCodegen<'ir> {
             )
     }
 
+    /// Whether `function` gives as `declared`, an addressed reference to one of its type parameters,
+    /// what is text at the call, `given`: the `MutRef` of the text.
+    pub(crate) fn gives_generic_text(
+        &self,
+        function: &Function,
+        declared: &Type,
+        given: &Type,
+    ) -> bool {
+        matches!(declared, Type::Reference { .. })
+            && names_parameter(declared)
+            && self.addressed_parameter(function, declared)
+            && matches!(given, Type::Reference { mutable: false, pointee }
+                if matches!(**pointee, Type::Str))
+    }
+
     /// Whether `function`, a method of an impl, takes at `slot` a shared slice that its trait's method
     /// declares as a reference to a type parameter whose place it keeps: the `MutRef` of the
     /// window, which every impl takes of its own type.
