@@ -13,6 +13,7 @@ use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::passed::WrittenFor;
 
 impl Lowering<'_, '_> {
     /// `value`, a function value of `declared`, or a box of one, as one of the side `toward`: a
@@ -79,15 +80,30 @@ impl Lowering<'_, '_> {
             );
         }
         // A fold's folder is called with no locations, as the runtime calls it.
-        let located = instantiation
+        let erased = instantiation
             .erased
             .iter()
-            .find(|erased| erased.param == *param)
-            .is_none_or(|erased| erased.located);
+            .find(|erased| erased.param == *param);
+        let located = erased.is_none_or(|erased| erased.located);
+        // Generic code is given a reference to a type parameter whose place it does not keep as
+        // the value.
+        let valued = erased.is_some_and(|erased| {
+            let mut given = Vec::new();
+            erased.output.shared_pointees(&mut given);
+            given.iter().any(|pointee| {
+                matches!(pointee, Type::Parameter(_) | Type::Projection { .. })
+                    && !self.module.addressed_pointee(pointee)
+            })
+        });
+        let gives = if valued {
+            WrittenFor::Values
+        } else {
+            WrittenFor::Own
+        };
         if !located || self.module.takes_locations(instantiated) {
             Some(owned)
         } else {
-            self.located_callable(owned, instantiated, span, out)
+            self.located_callable_giving(owned, (instantiated, gives), span, out)
         }
     }
 

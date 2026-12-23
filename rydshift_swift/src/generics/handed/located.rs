@@ -6,9 +6,11 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::body::addressed_references::{fixed, unplaced_slice};
+use crate::items::recast::recast;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::types::passed::WrittenFor;
 
 impl Lowering<'_, '_> {
     /// `value`, the `Owning` of a function value of `ty` that tracks nothing, as the one generic
@@ -18,6 +20,17 @@ impl Lowering<'_, '_> {
         &mut self,
         value: SwiftExpression,
         ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.located_callable_giving(value, (ty, WrittenFor::Own), span, out)
+    }
+
+    /// The same, which gives what a function value of `ty` does as `gives` code holds it.
+    pub(in crate::generics) fn located_callable_giving(
+        &mut self,
+        value: SwiftExpression,
+        (ty, gives): (&Type, WrittenFor),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -58,22 +71,38 @@ impl Lowering<'_, '_> {
         }
         taken.push((self.fresh("caller"), Runtime::Location.ty(Vec::new())));
         taken.push((self.fresh("trait_caller"), Runtime::Location.ty(Vec::new())));
-        let given = self.ty(&output, span)?;
+        let own = self.ty(&output, span)?;
+        let given = self
+            .module
+            .written_for(gives, || self.module.swift_type(&output, Some(span)))?;
         let signature = SwiftType::Function {
             params: taken.iter().map(|(_, ty)| ty.clone()).collect(),
             throws: Some(Box::new(crate::runtime::thrown::panic_type())),
             output: Box::new(given.clone()),
         };
+        let called = SwiftExpression::name(&adapted)
+            .member("call")
+            .call(values)
+            .tried();
+        let body = if own == given {
+            vec![Statement::Return(Some(called))]
+        } else {
+            let made = self.fresh("given");
+            let crossed = recast(SwiftExpression::name(&made), &own, &given, &|_, _| false);
+            vec![
+                Statement::Let {
+                    name: made.clone(),
+                    ty: None,
+                    value: Some(called),
+                },
+                Statement::Return(Some(crossed.unwrap_or(SwiftExpression::Name(made)))),
+            ]
+        };
         let function = SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
             output: given,
-            body: vec![Statement::Return(Some(
-                SwiftExpression::name(&adapted)
-                    .member("call")
-                    .call(values)
-                    .tried(),
-            ))],
+            body,
         };
         let owning = self.module.owning_type(&params, &output, span)?;
         Some(

@@ -232,6 +232,12 @@ impl<'ir> Lowering<'ir, '_> {
                 method: TraitMethodId::User(method),
                 ..
             } => {
+                if let Some((trait_item, declared)) =
+                    self.module.context.index.declared_method(*method)
+                {
+                    self.module
+                        .refuse_apart(trait_item, &declared.output, &expression.ty, span);
+                }
                 let made =
                     self.trait_method_call(*method, call, arguments, &expression.ty, span, out)?;
                 self.given_by_bound(made, call, &expression.ty, span)

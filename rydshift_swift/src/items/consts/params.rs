@@ -142,7 +142,9 @@ impl<'ir> Lowering<'ir, '_> {
             requirements.push(Requirement {
                 left: kind.clone().member("Value", Vec::new()),
                 relation: Relation::Same,
-                right: self.ty(ty, span)?,
+                right: self.module.written_for(WrittenFor::Values, || {
+                    self.module.swift_type(ty, Some(span))
+                })?,
             });
             declared.push(Param {
                 escaping: true,

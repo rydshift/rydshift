@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
+use rydshift_ir::places::Keeping;
 
 use super::super::Lowering;
 use super::super::adts::VariantOf;
@@ -118,7 +119,14 @@ impl<'ir> Lowering<'ir, '_> {
             // A value borrowed where it is made, as `&mut Some(..)` is, lives in a variable of its
             // own until the statement ends, which only one without glue can do unseen.
             None if !self.module.has_glue(&expression.ty, span)? => {
-                let held = self.value(expression, out)?;
+                // A slice that keeps its place is held as its view, which one made here has none in.
+                let held = if self.module.held_reference(&expression.ty) {
+                    self.unread_in(std::slice::from_ref(expression), |lowering| {
+                        lowering.addressed(expression, Keeping::Elsewhere, out)
+                    })?
+                } else {
+                    self.value(expression, out)?
+                };
                 let name = self.fresh("borrowed");
                 out.push(Statement::Var {
                     name: name.clone(),

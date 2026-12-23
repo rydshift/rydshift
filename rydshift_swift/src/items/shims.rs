@@ -7,6 +7,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{CallerKind, Function, RequirementCaller};
 
 use super::names::{lent_name, method_name, placed_name, shim_name};
+use super::recast::recast;
 use crate::SwiftCodegen;
 use crate::body::addressed_references::fixed;
 use crate::body::locations::{CALLER, location_literal};
@@ -100,12 +101,46 @@ impl SwiftCodegen<'_> {
         trait_id: TraitId,
     ) -> String {
         let member = method_name(name, trait_id);
-        if self.lends_standard_part(function) {
+        if self.lends_standard_part(function) || self.gives_placed_inside(function) {
             placed_name(&member)
         } else {
             member
         }
     }
+}
+
+/// `declared`, an impl's method that gives `own`, under a name of its own, and the member that meets
+/// the runtime's requirement, which gives the same as `plain`.
+pub(super) fn valued_inside(
+    declared: &Declaration,
+    (own, plain): (&Type, Type),
+) -> Option<[Declaration; 2]> {
+    let (function, wrapped) = declared_function(declared)?;
+    let placed = SwiftFunction {
+        name: placed_name(&function.name),
+        ..function.clone()
+    };
+    let call = Expression::TypeName(Type::Conforming)
+        .member(&placed.name)
+        .call_with(forwarded(&function.params))
+        .tried();
+    let crossed = recast(Expression::name("given"), own, &plain, &|_, _| false)?;
+    let valued = SwiftFunction {
+        output: plain,
+        body: Some(vec![
+            Statement::Let {
+                name: "given".to_owned(),
+                ty: None,
+                value: Some(call),
+            },
+            Statement::Return(Some(crossed)),
+        ]),
+        ..function.clone()
+    };
+    Some([
+        wrapped(Declaration::Function(placed)),
+        wrapped(Declaration::Function(valued)),
+    ])
 }
 
 /// How the member of an impl that keeps places gives the part it lends.

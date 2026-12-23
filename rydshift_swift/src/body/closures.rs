@@ -12,6 +12,7 @@ mod remade;
 
 use rydshift_ir::expression::{Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
+use rydshift_ir::places::Keeping;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{Captures, Cloning, Type};
 
@@ -212,7 +213,11 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Taken<'ir>> {
         let mut taken = Taken::default();
         for capture in captures {
-            let value = self.value(&capture.value, out)?;
+            let value = if self.module.held_reference(&capture.value.ty) {
+                self.addressed(&capture.value, Keeping::Local(capture.local), out)?
+            } else {
+                self.value(&capture.value, out)?
+            };
             self.hold(capture, value, holder, span, out, &mut taken)?;
         }
         Some(taken)

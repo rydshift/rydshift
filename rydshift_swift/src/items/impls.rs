@@ -14,7 +14,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::names::tracked_requirement;
-use super::shims::{PartLent, dropping_overload, located_overload, placed_members};
+use super::shims::{PartLent, dropping_overload, located_overload, placed_members, valued_inside};
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::body::addressed_references::signatures::Slot;
@@ -23,6 +23,7 @@ use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::provided::CARRIED;
 use crate::runtime::Runtime;
 use crate::swift::{Declaration, Generic, Relation, Requirement, Type as SwiftType};
+use crate::types::passed::WrittenFor;
 
 mod adapted;
 mod associated;
@@ -218,6 +219,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 })?;
                 let [placed, valued, lent] = placed_members(&declared, part, types)?;
                 members.extend([placed, lent]);
+                valued
+            } else if self.gives_placed_inside(function) {
+                let (own, plain) = self.impl_scoped(implementation, || {
+                    let write = || self.swift_type(&function.output, Some(place));
+                    Some((write()?, self.written_for(WrittenFor::Values, write)?))
+                })?;
+                let [placed, valued] = valued_inside(&declared, (&own, plain))?;
+                members.push(placed);
                 valued
             } else {
                 declared

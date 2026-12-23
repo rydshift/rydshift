@@ -62,6 +62,23 @@ impl<'ir> SwiftCodegen<'ir> {
                 .is_some_and(|receiver| self.standard_part(function, receiver))
     }
 
+    /// Whether `function`, the method of an impl of a trait of the standard library's, gives slices
+    /// that keep their places inside what it gives, which the runtime's requirement gives as the
+    /// slices.
+    pub(crate) fn gives_placed_inside(&self, function: &Function) -> bool {
+        let standard = matches!(
+            self.context.index.function(function.symbol),
+            Some((Owner::TraitImpl(implementation), _))
+                if implementation
+                    .trait_ref
+                    .as_ref()
+                    .is_some_and(|trait_ref| trait_ref.trait_id == TraitId::Std(StdTrait::BufRead))
+        );
+        let mut inside = Vec::new();
+        function.output.shared_pointees(&mut inside);
+        standard && inside.iter().any(|pointee| self.addressed_slice(pointee))
+    }
+
     /// Whether `ty`, the receiver of such a method or what it gives, is held as its `MutRef`.
     fn standard_part(&self, function: &Function, ty: &Type) -> bool {
         let standard = matches!(

@@ -3,6 +3,7 @@
 use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -102,7 +103,16 @@ impl<'ir> Lowering<'ir, '_> {
                     call.type_arguments.get(1)
                 };
                 let (source, target) = self.conversion(target, arguments, span)?;
-                let value = self.one(arguments, span, out)?;
+                // A slice that keeps its place is read as its view (`witnesses/conversions/`).
+                let value = if let [argument] = arguments
+                    && self.module.held_reference(&argument.ty)
+                {
+                    self.unread_in(arguments, |lowering| {
+                        lowering.addressed(argument, Keeping::Elsewhere, out)
+                    })?
+                } else {
+                    self.one(arguments, span, out)?
+                };
                 // The impl of every type by its `Into`, which never fails, is its witness's,
                 // where no conversion of numbers makes it.
                 if let Some(proof) = call.proofs.first()
