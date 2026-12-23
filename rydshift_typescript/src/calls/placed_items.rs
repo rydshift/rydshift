@@ -3,7 +3,8 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, Proof, TraitId};
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::places::{PlaceRoot, place_root, reborrowed, temporary};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -69,6 +70,32 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// `value`, the reference `reference` to an array, made a slice whose elements start where the
+    /// array does: in what it is a part of, where it is one, once the array's own type is addressed.
+    pub(crate) fn array_made_slice(
+        &self,
+        value: JsExpression<'a>,
+        reference: &Expression,
+    ) -> JsExpression<'a> {
+        let whole = match &reborrowed(reference).kind {
+            ExpressionKind::Borrow { place, .. } => {
+                temporary(place)
+                    || matches!(place_root(place), Some((PlaceRoot::Variable(_), false)))
+            }
+            _ => false,
+        };
+        if !whole
+            && let Type::Reference { pointee: array, .. } = &reference.ty
+            && !self.addressed.own().holds(array)
+        {
+            self.unplaced(array, reference.span);
+        }
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
+            [value],
+        )
+    }
+
     /// The first of `operands`, of `arguments` to an index that gives `output`, a range of an array
     /// whose address the crate reads: the array made a slice, whose elements start where it does.
     pub(crate) fn array_ranged(
@@ -85,10 +112,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && self.addressed.own().holds(range)
         {
             let whole = std::mem::replace(array, self.js.null());
-            *array = self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
-                [whole],
-            );
+            *array = self.array_made_slice(whole, base);
         }
     }
 

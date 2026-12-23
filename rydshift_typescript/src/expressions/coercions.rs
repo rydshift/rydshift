@@ -106,10 +106,14 @@ impl<'a> TsCodegen<'_, 'a> {
             && let (Type::Array { element, .. }, Type::Slice(_)) = (array.as_ref(), slice.as_ref())
             && self.places_item(element)
         {
-            return self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
-                [value],
-            );
+            return if self.addressed.own().holds(slice) {
+                self.array_made_slice(value, operand)
+            } else {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
+                    [value],
+                )
+            };
         }
         if let CoercionKind::FunctionTraitObject { trait_id, vtable } = kind {
             return self.callable_with_vtable(

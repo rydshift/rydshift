@@ -10,6 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
+use super::addressed::generic_pointee;
 
 /// Where a place lies in what it is a part of.
 #[derive(Clone, Copy, Debug)]
@@ -168,7 +169,10 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return value;
         };
-        if !matches!(**pointee, Type::Slice(_)) || !self.addressed.own().holds(parameter) {
+        if !matches!(**pointee, Type::Slice(_))
+            || !generic_pointee(parameter)
+            || !self.addressed.own().holds(parameter)
+        {
             return value;
         }
         let laid = self
@@ -185,6 +189,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(ElementLayout::Row { size, align }) = layout else {
             return value;
         };
+        // A range of a slice is a view of where it lies once its addresses are read.
+        if !self.addressed.own().holds(pointee) {
+            self.unplaced(pointee, span);
+        }
         self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "placedSlice"),
             [value, size, align],

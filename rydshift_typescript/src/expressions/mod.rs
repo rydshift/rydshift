@@ -392,7 +392,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 place,
             } if matches!(
                 place.ty.peel_references(),
-                Type::Adt(..) | Type::Std(StdType::Vec, _) | Type::Slice(_)
+                Type::Adt(..)
+                    | Type::Std(StdType::Vec, _)
+                    | Type::Slice(_)
+                    | Type::Array { .. }
+                    | Type::Tuple(_)
             ) && !self.reference_is_boxed(&place.ty) =>
             {
                 self.placed_part(expression, place, |place| self.compile_expr(place))

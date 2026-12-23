@@ -55,7 +55,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// Whether `pointee` is an object that lies, as a part of another, where the part does, as the
     /// crate reads the addresses of references to its type.
     fn placed_object_part(&self, pointee: &Type) -> bool {
-        matches!(pointee, Type::Adt(..))
+        matches!(pointee, Type::Adt(..) | Type::Array { .. } | Type::Tuple(_))
             && !self.held_by_value(pointee)
             && self.addressed.own().holds(pointee)
     }

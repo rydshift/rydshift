@@ -81,6 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some((_, declared)) = self.declared_method(method) else {
             return values;
         };
+        let method_generics = &declared.generics;
         values
             .into_iter()
             .zip(arguments)
@@ -88,8 +89,19 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(
                 |(index, (value, argument))| match declared.params.get(index) {
                     Some(declared) => {
-                        let value =
-                            self.laid_operand(value, (declared, &argument.ty), (span, index));
+                        // An impl may name the type a parameter of its trait stands for, and
+                        // takes one of the method's own as the method declares it.
+                        let own = matches!(declared, Type::Reference { pointee, .. }
+                            if matches!(&**pointee, Type::Parameter(parameter)
+                                if method_generics
+                                    .params
+                                    .iter()
+                                    .any(|param| param.id == *parameter)));
+                        let value = if own {
+                            self.laid_operand(value, (declared, &argument.ty), (span, index))
+                        } else {
+                            value
+                        };
                         self.lent_references(value, Some(declared), &argument.ty, span)
                     }
                     None => value,

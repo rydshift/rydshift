@@ -164,8 +164,16 @@ fn ranges() {
         let row = &mut grid[index][..];
         println!("row {}", address(row) - grid_at);
         grid[index][1 - index] *= 2;
+        println!("changed row {}", changed_at(&mut grid[index]) - grid_at);
     }
-    println!("{grid:?}");
+    let second: &[u32] = &grid[1];
+    println!("{grid:?} {}", address(second) - grid_at);
+    let pairs = [(1u32, 2u32), (3, 4)];
+    println!(
+        "rows {} {}",
+        address(&grid[1]) - grid_at,
+        address(&pairs[1]) - address(&pairs)
+    );
     let mut held = [1u32, 2, 3];
     let held_at = address(&held);
     println!("changed {}", changed_at(&mut held[1..]) - held_at);
