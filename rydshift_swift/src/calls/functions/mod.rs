@@ -28,7 +28,6 @@ use crate::generics::own_bound;
 use crate::index::Owner;
 use crate::items::folds;
 use crate::items::inout::member_place;
-use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::substituted::substituted;
 use crate::witnesses::Instantiated;
@@ -280,6 +279,14 @@ impl<'ir> Lowering<'ir, '_> {
             .zip(function.parameter_types())
             .enumerate()
         {
+            self.module.keeps_changed(
+                |parameter| {
+                    let addressed = &self.module.context.addressed;
+                    addressed.signature_holds(function, parameter)
+                },
+                &ty,
+                &argument.ty,
+            );
             if self.module.keeps_generic_slice(function, &ty, &argument.ty)
                 || self
                     .module

@@ -104,9 +104,9 @@ extension Rc {
 extension Cow {
     /// `FromIterator<T>` of `Cow<[T]>`: the vector gathered from the items, held owned.
     public enum FromIterator<Element, Items: TableItemsKind>: FromIteratorWitness
-        where Borrow == ArraySlice<Element>, Owner == Vec<Element>
+        where Borrow: RowBorrow, Borrow.Element == Element, Owner == Vec<Element>
     {
-        public typealias Value = Cow<ArraySlice<Element>, Vec<Element>>
+        public typealias Value = Cow<Borrow, Vec<Element>>
         public typealias Item = Element
 
         public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(

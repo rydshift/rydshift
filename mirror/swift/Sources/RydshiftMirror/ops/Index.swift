@@ -14,7 +14,7 @@ extension IndexWitness {
     public static func indexLent(_ value: MutRef<Value>, _ index: Idx, at location: Location) throws(Panic)
         -> MutRef<Output>
     {
-        RawPointers.fixed(try self.index(value.value, index, at: location))
+        RawPointers.lent(try self.index(value.value, index, at: location))
     }
 }
 

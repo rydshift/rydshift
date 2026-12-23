@@ -7,7 +7,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, StdAssociatedType, Ty, Type};
+use rydshift_ir::types::{IntType, StdAssociatedType, Ty, Type, Tys};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
@@ -190,9 +190,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 method,
                 TraitMethod::SliceIndexGetMut | TraitMethod::IndexMut
             );
+            // A run of a slice is written as the slice it is, which the runtime gives as its window.
+            let gives = (!position && matches!(container, Type::Slice(_))).then(|| {
+                let run = Type::Reference {
+                    mutable: false,
+                    pointee: Ty::new(container.clone()),
+                };
+                self.compile_type(&match method {
+                    TraitMethod::SliceIndexGet | TraitMethod::SliceIndexGetMut => {
+                        Type::Std(StdType::Option, Tys::new(vec![run]))
+                    }
+                    _ => run,
+                })
+            });
             (
                 method.as_str().to_string(),
-                self.js.arrow_expr(params(mutable), body),
+                self.js
+                    .constrained_arrow_expr(Vec::new(), params(mutable), gives, body),
             )
         }));
         // What a position reaches is an element, whose glue the record carries.

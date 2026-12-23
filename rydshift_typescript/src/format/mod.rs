@@ -165,6 +165,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         .body
                         .get()
                         .is_some_and(|body| body.generic_operand(span, position))
+                        // A pattern text is searched for is read, wherever it lies.
+                        && !(position > 0 && matches!(item, StdItem::String(_)))
                         || is_field(position)
                         || position == 0 && self.hands_placed_text(item, arguments, output))
             })

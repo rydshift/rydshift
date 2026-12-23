@@ -202,6 +202,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The layouts the module hands on whole and composes, each a type of its own
     /// (`layouts/kinds.rs`).
     pub(crate) known_layouts: RefCell<Vec<rydshift_ir::layout::TypeLayout>>,
+    /// How what a collection holds lies, for each kind whose impl the module hands on, each a type
+    /// of its own (`layouts/rows.rs`).
+    pub(crate) known_rows: RefCell<Vec<rydshift_ir::body::ElementLayout>>,
     pub(crate) composed_layouts: RefCell<Vec<layouts::ComposedKind>>,
     /// The template and the number of atoms of each layout the module looks up in the program's
     /// table (`ArgumentLayout::Tabled`), whose enum it declares once.
@@ -305,6 +308,7 @@ impl<'ir> SwiftCodegen<'ir> {
             unplaced: RefCell::new(Vec::new()),
             type_identities: RefCell::new(Vec::new()),
             known_layouts: RefCell::new(Vec::new()),
+            known_rows: RefCell::new(Vec::new()),
             composed_layouts: RefCell::new(Vec::new()),
             tabled_layouts: RefCell::new(Vec::new()),
             framed_layouts: RefCell::new(Vec::new()),

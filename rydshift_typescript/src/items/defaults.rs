@@ -23,7 +23,13 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         if let Some(value) = self.written_default(ty) {
-            return value;
+            // The library's own empty text lies at no place the program made.
+            return if self.addressed_reference(ty) {
+                self.js
+                    .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value])
+            } else {
+                value
+            };
         }
         let Some(record) = proof.and_then(|proof| self.trait_record(proof, span)) else {
             return self.rejected(span, "rydshift: `Default` for this type has no proof");

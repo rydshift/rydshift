@@ -48,7 +48,11 @@ impl<'a> TsCodegen<'_, 'a> {
             && reference.ty == *formatted
         {
             if read_again(reference) {
-                return self.compile_addressed(reference, Keeping::Elsewhere);
+                // The tuple's other readers read its value alone; this one reads its place.
+                let unread = self.unread.take();
+                let made = self.compile_addressed(reference, Keeping::Elsewhere);
+                self.unread.replace(unread);
+                return made;
             }
             if formatted_guard(reference) {
                 return value;

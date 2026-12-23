@@ -2,6 +2,7 @@
 
 mod futures;
 mod iterables;
+mod lent;
 mod parts;
 mod slice_index;
 mod tries;
@@ -22,7 +23,16 @@ use crate::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use crate::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The record type of `bound`, with where what it lends lies where the crate reads that.
     pub(super) fn std_record_type(&self, bound: &TraitRef) -> TSType<'a> {
+        let record = self.plain_record_type(bound);
+        match self.lent_record_type(bound) {
+            Some(lent) => self.js.ty_intersection(vec![record, lent]),
+            None => record,
+        }
+    }
+
+    fn plain_record_type(&self, bound: &TraitRef) -> TSType<'a> {
         let self_ty = &bound.self_ty;
         // A method an impl may track its caller by takes where it is called last.
         let binary = |method: TraitMethod, output: Type, located: bool| {

@@ -262,6 +262,7 @@ impl Runtime {
             Runtime::Descriptors(descriptors) => descriptors.as_str(),
             Runtime::CommandIterator(iterator) => iterator.as_str(),
             Runtime::Viewed(viewed) => viewed.as_str(),
+            Runtime::Placed(placed) => placed.as_str(),
             Runtime::Layout(layout) => layout.as_str(),
             Runtime::Program(name) => name.as_str(),
             Runtime::Tries(tries) => tries.as_str(),

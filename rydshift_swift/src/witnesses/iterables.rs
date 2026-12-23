@@ -297,6 +297,7 @@ impl SwiftCodegen<'_> {
             objects: Vec::new(),
             overflow: proof.overflow,
             layouts: proof.layouts,
+            elements: None,
             eq: proof.eq,
             trusted: proof.trusted,
             asserted: None,

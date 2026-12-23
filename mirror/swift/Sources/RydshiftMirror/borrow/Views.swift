@@ -14,7 +14,7 @@ public protocol AsRefWitness {
 
 extension AsRefWitness {
     public static func asRefLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Target> {
-        RawPointers.fixed(try asRef(value.value))
+        RawPointers.lent(try asRef(value.value))
     }
 }
 
@@ -29,7 +29,7 @@ public protocol BorrowWitness {
 
 extension BorrowWitness {
     public static func borrowLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Borrowed> {
-        RawPointers.fixed(try borrow(value.value))
+        RawPointers.lent(try borrow(value.value))
     }
 }
 
@@ -44,7 +44,7 @@ public protocol DerefWitness {
 
 extension DerefWitness {
     public static func derefLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Target> {
-        RawPointers.fixed(try deref(value.value))
+        RawPointers.lent(try deref(value.value))
     }
 }
 
@@ -282,23 +282,19 @@ extension Box {
         public static func deref(_ value: Box<Subject>) throws(Panic) -> Subject { value.value }
 
         public static func asMut(_ value: Box<Subject>) throws(Panic) -> MutRef<Subject> {
-            contents(value)
+            value.lentPlace
         }
 
         public static func asMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
-            contents(value.value)
+            value.value.lentPlace
         }
 
         public static func borrowMut(_ value: Box<Subject>) throws(Panic) -> MutRef<Subject> {
-            contents(value)
+            value.lentPlace
         }
 
         public static func borrowMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
-            contents(value.value)
-        }
-
-        private static func contents(_ boxed: Box<Subject>) -> MutRef<Subject> {
-            return MutRef(get: { boxed.value }, set: { element in boxed.value = element })
+            value.value.lentPlace
         }
     }
 }

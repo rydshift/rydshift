@@ -39,7 +39,9 @@ impl SwiftCodegen<'_> {
                     .member("Shared", Vec::new()),
                 );
             }
-            let runtime = if *mutable && !mutable_reference_is_object(pointee) {
+            // A shared reference that keeps its place is the `MutRef` of it, as a `&mut` is.
+            let placed = self.addressed_reference(held);
+            let runtime = if placed || *mutable && !mutable_reference_is_object(pointee) {
                 Runtime::BorrowedThrough
             } else {
                 Runtime::Itself

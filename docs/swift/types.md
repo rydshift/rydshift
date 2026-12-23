@@ -92,6 +92,15 @@ driver gives at the call (`rydshift_ir::body::ElementLayout`, `body/addressed_re
 offset in what is matched, or at its index in the slice (`rydshift_ir::body::BoundPart`,
 `body/addressed_references/bound.rs`). A reference only a call gives, and a guard no local
 holds, is evaluated once, for its value and for where that lies (`body/addressed_references/standing.rs`).
+What a bound by `Index`, `Deref`, `AsRef` or `Borrow` lends generic code lies where the impl's
+witness says: `indexLent`, `derefLent`, `asRefLent` and `borrowLent`, which a program's impl gives
+the place of and each of the standard library's overrides (`borrow/PlacedViews.swift`,
+`ops/PlacedIndex.swift`, `cell/PlacedLazy.swift`, `borrow/PlacedCow.swift`). The driver puts how a
+collection's elements lie on the impl's proof (`ProofNode::elements`), which the back end hands the
+witness as a type (`layouts/rows.rs`, `witnesses/placed.rs`), and a call by a bound that reads an
+address calls that member (`body/addressed_references/bounded.rs`). A `Cow` whose borrow keeps its
+place holds the `MutRef` or the `MutSlice` of it, and takes the impls of what it borrows by that
+(`witnesses/cows.rs`). A witness that has no place to give traps where the address is read.
 A part a pattern binds behind a reference that is itself a part of what is matched lies in what that
 reference refers to. A pointer made of a place Swift cannot name, as the item a copying iterator lends
 its adapters, is refused where it is made when the crate reads the address of a pointer to what it

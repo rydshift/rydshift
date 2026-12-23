@@ -259,7 +259,18 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::SocketAddrV4, _) => Some(codecs(Codec::SocketAddrV4)),
             Type::Std(StdType::SocketAddrV6, _) => Some(codecs(Codec::SocketAddrV6)),
             Type::Std(StdType::Cow, arguments) => match arguments.as_slice() {
-                [_, _] => applied(Codec::Cow, arguments),
+                // A borrow that keeps its place crosses as the reference it is.
+                [borrowed, owned] => {
+                    let reference = Type::Reference {
+                        mutable: false,
+                        pointee: Ty::new(borrowed.clone()),
+                    };
+                    if self.held_reference(&reference) {
+                        applied(Codec::Cow, &[reference, owned.clone()])
+                    } else {
+                        applied(Codec::Cow, arguments)
+                    }
+                }
                 _ => self.uncrossed(span, "a `Cow` without what it borrows and owns"),
             },
             // The IR holds a `ControlFlow` as a result, what continues first.

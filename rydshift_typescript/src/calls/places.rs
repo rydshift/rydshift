@@ -1,7 +1,7 @@
 //! The records of standard impls whose methods give a borrow of a place: `Deref`, `DerefMut`,
 //! `Index` and `IndexMut`, and the runtime function a standard `index` or `index_mut` calls.
 
-mod index;
+pub(super) mod index;
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Proof;
@@ -15,6 +15,7 @@ use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;
+use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::TraitMethod;
 use super::once::once_namespace;
@@ -130,15 +131,24 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 self.js.ident(parameter)
             };
+            // One that keeps its place is the `Ref` of the value it refers to.
+            let read = if self.addressed_reference(self_ty) {
+                self.js.member(
+                    self.js.call(
+                        self.runtime_member(RuntimeValue::Ptr, "referredLent"),
+                        [self.js.ident(parameter)],
+                    ),
+                    ReferenceField::Value.as_str(),
+                )
+            } else {
+                read
+            };
             let record = self.js.object([(
                 TraitMethod::Deref.as_str().to_string(),
                 self.js.arrow_expr(
                     vec![JsParam {
                         name: parameter.to_string(),
-                        ty: Some(self.compile_type(&Type::Reference {
-                            mutable: false,
-                            pointee: Ty::new(self_ty.clone()),
-                        })),
+                        ty: Some(self.lent_holder(self_ty)),
                         optional: false,
                     }],
                     read,
@@ -157,10 +167,29 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             return None;
         };
+        // A `Cow` gives what it borrows, or the borrow of what it owns.
+        if !mutable && matches!(self_ty, Type::Std(StdType::Cow, _)) {
+            let record = self.js.object([(
+                TraitMethod::Deref.as_str().to_string(),
+                self.js.arrow_expr(
+                    vec![JsParam {
+                        name: parameter.to_string(),
+                        ty: Some(self.compile_type(self_ty)),
+                        optional: false,
+                    }],
+                    self.cow_deref(bound, value, span),
+                ),
+            )]);
+            return Some(self.with_associated_glue(record, StdAssociatedType::Target, &target));
+        }
         // A guard holds its value in a field, which a mutable borrow of a value-like type reads
         // through the guard's own reference object.
         let through_reference = mutable && self.reference_is_boxed(&target);
         let dereferenced = match held {
+            // A box that is a cell holds its value.
+            Held::Shared if !mutable && self.celled_box_type(self_ty) => {
+                self.js.call(self.runtime(RuntimeValue::Deref), [value])
+            }
             Held::Shared => value,
             Held::Field(_) if through_reference => value,
             Held::Field(member) => self.js.member(value, member),
@@ -193,10 +222,15 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             TraitMethod::Deref
         };
-        let borrowed = self.compile_type(&Type::Reference {
-            mutable,
-            pointee: Ty::new(self_ty.clone()),
-        });
+        // Generic code hands the value it borrows, even where references to it keep their places.
+        let borrowed = if mutable {
+            self.compile_type(&Type::Reference {
+                mutable,
+                pointee: Ty::new(self_ty.clone()),
+            })
+        } else {
+            self.compile_type(self_ty)
+        };
         let parameter_type = if either {
             self.js.ty_union(vec![
                 borrowed,

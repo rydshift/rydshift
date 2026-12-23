@@ -73,7 +73,7 @@ extension Box {
         public static func borrowMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> { place(value.value) }
 
         static func place(_ boxed: Box<Subject>) -> MutRef<Subject> {
-            MutRef(get: { boxed.value }, set: { (written: Subject) in boxed.value = written })
+            boxed.lentPlace
         }
     }
 

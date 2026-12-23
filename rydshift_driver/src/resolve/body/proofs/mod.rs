@@ -36,6 +36,7 @@ use super::super::Resolver;
 use super::super::paths::std_path;
 use super::super::selection::{SelectedImpl, obligation_arguments, revealed_obligation};
 use crate::resolve::calls::called_kind;
+use crate::resolve::calls::element_layouts::measures::Measures;
 use crate::resolve::layouts::DemandKind;
 
 struct ProofCx<'r, 'tcx> {
@@ -331,6 +332,14 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         } else {
             Vec::new()
         };
+        let elements =
+            if let (ProofSource::Standard, TraitId::Std(lending)) = (&source, trait_ref.trait_id) {
+                self.measures()
+                    .lent_elements(lending, selected.self_ty(), span)
+                    .map(Box::new)
+            } else {
+                None
+            };
         Proof::new(ProofNode {
             trait_ref,
             declared_trait_ref: None,
@@ -343,12 +352,22 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             objects,
             overflow,
             layouts,
+            elements,
             eq,
             asserted,
             trusted,
             object_copy,
             recurrence,
         })
+    }
+
+    /// What measures the types a proof names.
+    fn measures(&self) -> Measures<'_, 'tcx> {
+        Measures {
+            resolver: self.resolver,
+            typing_env: self.typing_env,
+            owner: self.owner,
+        }
     }
 
     fn builtin_product(&self, selected: RustTraitRef<'tcx>) -> bool {

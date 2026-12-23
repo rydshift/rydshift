@@ -23,6 +23,7 @@ mod kinds;
 mod known;
 mod measure;
 mod required;
+mod rows;
 mod tabled;
 
 /// What a layout that may be missing is read as where one must be: the driver hands none there.

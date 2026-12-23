@@ -163,6 +163,10 @@ pub struct ProofNode {
     pub overflow: Option<super::operator::Overflow>,
     /// What the record of a local impl is handed for the layouts its methods need.
     pub layouts: Option<LayoutSite>,
+    /// Of the standard library's impl of `Index`, `Deref`, `AsRef`, `Borrow` or a mutable one of
+    /// them for a collection, how the elements lie that it lends: what the impl's record places
+    /// them by, where the crate makes addresses.
+    pub elements: Option<Box<super::body::LaidElements>>,
     /// Whether this `PartialEq` implementation also satisfies `Eq`. Generic evidence carries the
     /// decision from its caller because standard implementations can specialize on it.
     pub eq: EqCapability,

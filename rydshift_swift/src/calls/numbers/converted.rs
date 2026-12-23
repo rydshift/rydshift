@@ -2,7 +2,9 @@
 //! a value, primitives, and the clones a borrow is converted to.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::c_str::holds_c_text;
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
 use rydshift_ir::std_item::process::ProcessType;
@@ -11,8 +13,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
+use crate::body::addressed_references::unplaced_slice;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression};
+use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::integer;
 
 impl Lowering<'_, '_> {
@@ -225,6 +228,14 @@ impl Lowering<'_, '_> {
             && let Some((case, held)) = cow_of(source, value.clone())
         {
             let ty = self.module.swift_type(target, Some(span))?;
+            // A borrow that keeps its place is made of a slice of none here (`cow_of_place`).
+            let kept = matches!(target, Type::Std(_, parts)
+                if parts.first().is_some_and(|borrowed| self.module.addressed_slice(borrowed)));
+            let held = if kept && case == "Borrowed" {
+                unplaced_slice(held)
+            } else {
+                held
+            };
             return Some(SwiftExpression::TypeName(ty).member(case).call(vec![held]));
         }
         // What has no conversion of its own here is made by the witness of the impl, as generic
@@ -243,6 +254,50 @@ impl Lowering<'_, '_> {
             "rydshift: a selected standard `From` impl reached no conversion lowering",
         );
         None
+    }
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    /// `From` of `argument`, a slice or a vector borrowed, for `target`, a `Cow` whose borrow keeps
+    /// where the elements lie. `None` for any other conversion.
+    pub(in crate::calls) fn cow_of_place(
+        &mut self,
+        argument: &'ir Expression,
+        target: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let Type::Std(StdType::Cow, parts) = target else {
+            return None;
+        };
+        let borrowed = parts.first()?;
+        let Type::Reference {
+            mutable: false,
+            pointee: source,
+        } = &argument.ty
+        else {
+            return None;
+        };
+        if !self.module.addressed_slice(borrowed) {
+            return None;
+        }
+        let held = if **source == *borrowed {
+            self.addressed(argument, Keeping::Elsewhere, out)
+        } else if matches!(**source, Type::Std(StdType::Vec, _)) {
+            self.value(argument, out)
+                .map(|vector| Runtime::MutSlice.value().call_labelled("vector", vector))
+        } else {
+            return None;
+        };
+        let made = || {
+            let ty = self.module.swift_type(target, Some(span))?;
+            Some(
+                SwiftExpression::TypeName(ty)
+                    .member("Borrowed")
+                    .call(vec![held?]),
+            )
+        };
+        Some(made())
     }
 }
 

@@ -60,7 +60,7 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 self.collect(|| value = Some(compiled()))
             };
-            self.emit_between(expressions, &mut values, statements);
+            self.emit_between((expressions, kept), &mut values, statements);
             let value = match value {
                 Some(value) => value,
                 None => self.rejected(expression.span, "rydshift: operand value is missing"),
@@ -91,16 +91,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 && later_values.iter().all(is_total);
             if complete {
                 values.push(value);
-                self.emit_between(expressions, &mut values, later_statements);
+                self.emit_between((expressions, kept), &mut values, later_statements);
                 values.append(&mut later_values);
             } else {
-                self.hold(expressions, &mut values);
+                self.hold((expressions, kept), &mut values);
                 let held = self.as_value(expression, || self.spill("held", value, &expression.ty));
                 values.push(self.js.ident(&held));
                 values.extend(self.guarded(
                     expression,
                     &held,
-                    later,
+                    (later, later_kept),
                     later_values,
                     later_statements,
                 ));
@@ -113,21 +113,25 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Emits the statements of an operand, after holding the earlier values they could change.
     fn emit_between(
         &self,
-        expressions: &[&Expression],
+        (expressions, kept): (&[&Expression], &[bool]),
         values: &mut [JsExpression<'a>],
         statements: Vec<Statement<'a>>,
     ) {
         if statements.is_empty() {
             return;
         }
-        self.hold(expressions, values);
+        self.hold((expressions, kept), values);
         for statement in statements {
             self.push(statement);
         }
     }
 
-    fn hold(&self, expressions: &[&Expression], values: &mut [JsExpression<'a>]) {
-        for (earlier, held) in expressions.iter().zip(values.iter_mut()) {
+    fn hold(
+        &self,
+        (expressions, kept): (&[&Expression], &[bool]),
+        values: &mut [JsExpression<'a>],
+    ) {
+        for (position, (earlier, held)) in expressions.iter().zip(values.iter_mut()).enumerate() {
             if !is_constant(held) {
                 let taken = std::mem::replace(held, self.js.null());
                 // A value crossing into the runtime is held as the runtime holds it.
@@ -138,10 +142,23 @@ impl<'a> TsCodegen<'_, 'a> {
                     if matches!(earlier.kind, ExpressionKind::IntegerCrossing { .. }) {
                         self.spill_inferred("s", taken)
                     } else {
-                        self.typed_as_fed(earlier, || self.spill("s", taken, &earlier.ty))
+                        let kept = kept.get(position).copied().unwrap_or(false);
+                        let ty = self.operand_type(earlier, kept);
+                        self.typed_as_fed(earlier, || self.spill("s", taken, ty))
                     }
                 }));
             }
+        }
+    }
+
+    /// The type of what `operand` is held as: an addressed reference no `kept` marks is the value it
+    /// refers to.
+    fn operand_type<'operand>(&self, operand: &'operand Expression, kept: bool) -> &'operand Type {
+        match &operand.ty {
+            Type::Reference { pointee, .. } if !kept && self.addressed_reference(&operand.ty) => {
+                pointee
+            }
+            ty => ty,
         }
     }
 
@@ -151,7 +168,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         owner: &Expression,
         held: &str,
-        later: &[&Expression],
+        (later, kept): (&[&Expression], &[bool]),
         values: Vec<JsExpression<'a>>,
         statements: Vec<Statement<'a>>,
     ) -> Vec<JsExpression<'a>> {
@@ -164,14 +181,16 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let mut body = statements;
         let mut results = Vec::with_capacity(values.len());
-        for (expression, value) in later.iter().zip(values) {
+        for (position, (expression, value)) in later.iter().zip(values).enumerate() {
             if is_constant(&value) {
                 results.push(value);
                 continue;
             }
             let slot = self.temp("s");
             let ty = self.as_value(expression, || {
-                self.typed_as_fed(expression, || self.compile_type(&expression.ty))
+                let kept = kept.get(position).copied().unwrap_or(false);
+                let ty = self.operand_type(expression, kept);
+                self.typed_as_fed(expression, || self.compile_type(ty))
             });
             self.push(js.let_decl(&slot, Some(ty), None, false));
             body.push(js.expr_stmt(js.assign(js.target_ident(&slot), value)));

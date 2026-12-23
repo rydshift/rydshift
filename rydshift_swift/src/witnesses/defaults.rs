@@ -302,7 +302,7 @@ impl SwiftCodegen<'_> {
                     return None;
                 };
                 let witnesses = vec![
-                    self.owned_witness(owning, span)?,
+                    self.cow_owning(&owning.trait_ref.self_ty, owning, span)?,
                     self.witness_type(made, span)?,
                 ];
                 self.swift_type(ty, Some(span))?

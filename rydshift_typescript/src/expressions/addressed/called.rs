@@ -231,6 +231,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .iter()
             .rev()
             .find_map(|(at, handed)| (*at == span).then_some(*handed))
+            .or_else(|| {
+                self.unread
+                    .borrow()
+                    .contains(&span)
+                    .then_some(Handed::Unread)
+            })
     }
 
     /// Starts `function`, of `body`, which takes `params`.

@@ -9,7 +9,7 @@ use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -61,9 +61,16 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned))
             .and_then(|owning| self.trait_record(owning, span));
+        let held = match proof.trait_ref.self_ty.peel_references() {
+            Type::Std(StdType::Cow, parts) => parts
+                .first()
+                .is_some_and(|borrowed| self.addressed_pointee(borrowed)),
+            _ => false,
+        };
+        let member = if held { "derefHeld" } else { "deref" };
         match owning {
             Some(owning) => self.js.call(
-                self.runtime_member(RuntimeValue::Cow, "deref"),
+                self.runtime_member(RuntimeValue::Cow, member),
                 [cow, owning],
             ),
             None => self.rejected(
@@ -71,6 +78,39 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by",
             ),
         }
+    }
+
+    /// The record of `proof`, an impl a `Cow` is bound by, as the `Cow` takes it: where its borrow keeps
+    /// the place of what it borrows, the first, of what it borrows, is a reference's to that, and its
+    /// `ToOwned` is by that reference.
+    pub(crate) fn cow_part_record(
+        &self,
+        proof: &Proof,
+        first: bool,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let borrowed = &proof.trait_ref.self_ty;
+        let owning = proof.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned);
+        if !self.addressed_pointee(borrowed) || !(first || owning) {
+            return self.trait_record(proof, span);
+        }
+        if owning {
+            let record = self.trait_record(proof, span)?;
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Cow, "HeldOwned"),
+                [record],
+            ));
+        }
+        let reference = |ty: &Type| Type::Reference {
+            mutable: false,
+            pointee: Ty::new(ty.clone()),
+        };
+        let of_borrow = TraitRef::of_types(
+            proof.trait_ref.trait_id,
+            reference(borrowed),
+            proof.trait_ref.types().map(reference).collect(),
+        );
+        self.trait_record(&Proof::standard(of_borrow, vec![proof.clone()]), span)
     }
 
     /// `Cow::from` of `source`: a vector or a `String` is owned, and a borrow of a slice, an

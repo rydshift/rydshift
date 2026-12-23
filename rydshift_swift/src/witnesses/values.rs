@@ -14,6 +14,7 @@ use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 
 /// A small value type of the standard library's whose impls the runtime has.
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Valued {
     Reverse,
     AssertUnwindSafe,
@@ -53,9 +54,16 @@ impl SwiftCodegen<'_> {
                     witnessed != Witnessed::Copy
                         || nested.trait_ref.trait_id == TraitId::Std(StdTrait::Copy)
                 })
-                .map(|nested| {
-                    if nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned) {
-                        self.owned_witness(nested, span)
+                .enumerate()
+                .map(|(position, nested)| {
+                    // The first is of what a `Cow` borrows, as its borrow holds it.
+                    if valued == Valued::Cow
+                        && position == 0
+                        && nested.trait_ref.trait_id != TraitId::Std(StdTrait::ToOwned)
+                    {
+                        self.cow_borrow_witness(nested, span)
+                    } else if nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned) {
+                        self.cow_owning(&nested.trait_ref.self_ty, nested, span)
                     } else {
                         self.witness_type(nested, span)
                     }

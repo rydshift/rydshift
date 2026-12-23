@@ -197,7 +197,12 @@ by the layout of the elements the driver gives at the call (`rydshift_ir::body::
 guard of a `RefCell`, a `Mutex` or an `RwLock` or a map's entry lends lies in what holds it, at the
 offset the driver gives at the call the same way (`calls/placed_lends.rs`): a borrow lays out its
 cell, whose guards and their maps say where they lend from (`cell/cell-places.ts`), and an entry's
-method its entry. What a pattern binds by reference lies at its offset in what is matched, or at its
+method its entry. What a bound by `Index`, `Deref`, `AsRef` or `Borrow` lends generic
+code lies where the impl's record says, by a member beside the one that gives the value (`indexLent`,
+`derefLent`, `asRefLent`, `borrowLent`; `calls/records/lent.rs`, `ptr/lent.ts`): a program's impl
+gives what its method does, and the standard library's by how the collection's elements lie, which
+the driver puts on the impl's proof (`ProofNode::elements`). A record without one throws where the
+address is read. What a pattern binds by reference lies at its offset in what is matched, or at its
 index in the slice (`rydshift_ir::body::BoundPart`, `patterns/bound.rs`), and behind a reference that
 is itself a part of what is matched, in what that reference refers to. A reference that keeps no
 place, as the item a copying iterator lends its adapters, is followed through the locals it reaches

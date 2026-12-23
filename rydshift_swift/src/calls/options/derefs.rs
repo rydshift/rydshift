@@ -127,13 +127,9 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let witness = self.module.owned_witness(owning, span)?;
                 (
                     self.named_ty(borrowed, span)?,
-                    bound
-                        .member("deref")
-                        .call(vec![Expression::Metatype(witness)])
-                        .tried(),
+                    self.module.cow_value(bound, owning, span)?,
                     Panics::May,
                 )
             }

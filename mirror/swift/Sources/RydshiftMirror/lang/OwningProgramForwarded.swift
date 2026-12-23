@@ -154,6 +154,10 @@ public struct ProgramAsRef<Own: AsRefWitness, Held: ProgramHolder>: AsRefWitness
     public static func asRef(_ value: Held) throws(Panic) -> Target {
         try Own.asRef(value.programValue(Own.Value.self))
     }
+
+    public static func asRefLent(_ value: MutRef<Held>) throws(Panic) -> MutRef<Target> {
+        try Own.asRefLent(programHeld(value))
+    }
 }
 
 /// The `AsMut` of the program's value a function generic code holds was made of.
@@ -173,6 +177,10 @@ public struct ProgramBorrow<Own: BorrowWitness, Held: ProgramHolder>: BorrowWitn
 
     public static func borrow(_ value: Held) throws(Panic) -> Borrowed {
         try Own.borrow(value.programValue(Own.Value.self))
+    }
+
+    public static func borrowLent(_ value: MutRef<Held>) throws(Panic) -> MutRef<Borrowed> {
+        try Own.borrowLent(programHeld(value))
     }
 }
 
@@ -194,6 +202,10 @@ public struct ProgramDeref<Own: DerefWitness, Held: ProgramHolder>: DerefWitness
 
     public static func deref(_ value: Held) throws(Panic) -> Target {
         try Own.deref(value.programValue(Own.Value.self))
+    }
+
+    public static func derefLent(_ value: MutRef<Held>) throws(Panic) -> MutRef<Target> {
+        try Own.derefLent(programHeld(value))
     }
 }
 
@@ -291,6 +303,12 @@ public struct ProgramIndex<Own: IndexWitness, Held: ProgramHolder>: IndexWitness
     public static func index(_ value: Held, _ index: Idx, at location: Location) throws(Panic) -> Output {
         try Own.index(value.programValue(Own.Value.self), index, at: location)
     }
+
+    public static func indexLent(_ value: MutRef<Held>, _ index: Idx, at location: Location) throws(Panic)
+        -> MutRef<Output>
+    {
+        try Own.indexLent(programHeld(value), index, at: location)
+    }
 }
 
 /// The `IndexMut` of the program's value a function generic code holds was made of.
@@ -353,6 +371,8 @@ public enum ProgramBorrowSelf<Held: ProgramHolder>: BorrowWitness {
     public typealias Borrowed = Held
 
     public static func borrow(_ value: Held) throws(Panic) -> Held { value }
+
+    public static func borrowLent(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> { value }
 }
 
 /// `BorrowMut<Self>` of the program's value a function generic code holds was made of: the place
@@ -398,6 +418,11 @@ public enum ProgramAsRefSelf<Own: AsRefWitness, Held: ProgramHolder>: AsRefWitne
     public static func asRef(_ value: Held) throws(Panic) -> Held {
         value.remade(try Own.asRef(value.programValue(Own.Value.self)))
     }
+
+    public static func asRefLent(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> {
+        let lent = try Own.asRefLent(programHeld(value))
+        return programHeldPlace(value.value, lent).placed(at: lent.placeAddress)
+    }
 }
 
 /// `AsMut<Self>` of an impl of the program's value a function generic code holds was made of: the
@@ -412,6 +437,12 @@ public enum ProgramAsMutSelf<Own: AsMutWitness, Held: ProgramHolder>: AsMutWitne
     public static func asMut(_ value: MutRef<Held>) throws(Panic) -> MutRef<Held> {
         programHeldPlace(value.value, try Own.asMut(value.value.programPlace(Own.Value.self)))
     }
+}
+
+/// The place of the program's value that what `place` holds was made of, which lies where `place`
+/// does.
+func programHeld<Held: ProgramHolder, Program>(_ place: MutRef<Held>) -> MutRef<Program> {
+    place.value.programPlace(Program.self).placed(at: place.placeAddress)
 }
 
 /// `place`, a place of a value of the type `holder` was made of, as the place of the function made
@@ -433,6 +464,13 @@ public enum ProgramIndexOfSelf<Own: IndexWitness, Held: ProgramHolder>: IndexWit
 
     public static func index(_ value: Held, _ index: Own.Idx, at location: Location) throws(Panic) -> Held {
         value.remade(try Own.index(value.programValue(Own.Value.self), index, at: location))
+    }
+
+    public static func indexLent(_ value: MutRef<Held>, _ index: Own.Idx, at location: Location) throws(Panic)
+        -> MutRef<Held>
+    {
+        let lent = try Own.indexLent(programHeld(value), index, at: location)
+        return programHeldPlace(value.value, lent).placed(at: lent.placeAddress)
     }
 }
 

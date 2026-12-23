@@ -5,9 +5,9 @@
 use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
-use rydshift_ir::places::{Keeping, indexes};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::places::{Keeping, indexes, lends_to_change_by_bound};
 use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -26,6 +26,11 @@ pub(super) fn bounded(ty: &Type) -> bool {
         ty.peel_references(),
         Type::Parameter(_) | Type::Projection { .. }
     )
+}
+
+/// Whether `ty`, behind any reference, is a `Cow`, which lends what it borrows where that lies.
+fn lends_borrow(ty: &Type) -> bool {
+    matches!(ty.peel_references(), Type::Std(StdType::Cow, _))
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -65,9 +70,13 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 self.bounded_index(call, [base, index], expression.span, out)
             }
-            [receiver, rest @ ..] if bounded(&receiver.ty) => {
-                self.bounded_lending(call, lending, (receiver, rest), expression.span, out)
-            }
+            [receiver, rest @ ..] if bounded(&receiver.ty) || lends_borrow(&receiver.ty) => self
+                .bounded_lending(
+                    (call, lending),
+                    (receiver, rest),
+                    (pointee, expression.span),
+                    out,
+                ),
             _ => return None,
         };
         Some(made.map(|made| {
@@ -77,6 +86,29 @@ impl<'ir> Lowering<'ir, '_> {
                 made
             }
         }))
+    }
+
+    /// Whether `call` lends `given`, a part of what only a bound says the impls of, to change: the
+    /// impl's witness places it where the reference to its holder keeps where that lies.
+    pub(crate) fn lent_to_change_by_bound(
+        &self,
+        call: &Call,
+        arguments: &[Expression],
+        given: &Type,
+    ) -> bool {
+        let Some(holder) = lends_to_change_by_bound(call, arguments) else {
+            return false;
+        };
+        if let Type::Reference { pointee, .. } = given
+            && !self.module.addressed_pointee(holder)
+        {
+            self.module
+                .context
+                .addresses
+                .borrow_mut()
+                .through(holder.clone(), pointee.as_ref().clone());
+        }
+        true
     }
 
     /// The element or the range of the row `base` that `index`, of a type parameter, reaches.
@@ -119,13 +151,13 @@ impl<'ir> Lowering<'ir, '_> {
         )
     }
 
-    /// The part `receiver`, a reference to a type parameter's value, lends by its impl's `method`.
+    /// The part `receiver`, a reference to a type parameter's value, lends by its impl's `method`: a
+    /// `pointee`, which lies where the receiver does once its reference keeps that.
     fn bounded_lending(
         &mut self,
-        call: &'ir Call,
-        method: &str,
+        (call, method): (&'ir Call, &str),
         (receiver, rest): (&'ir Expression, &'ir [Expression]),
-        span: SpanId,
+        (pointee, span): (&Type, SpanId),
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let Some(proof) = call.proofs.first() else {
@@ -138,6 +170,16 @@ impl<'ir> Lowering<'ir, '_> {
         let place = if self.module.held_reference(&receiver.ty) {
             self.addressed(without_copy(receiver), Keeping::Elsewhere, out)?
         } else {
+            if let Type::Reference {
+                pointee: holder, ..
+            } = &receiver.ty
+            {
+                self.module
+                    .context
+                    .addresses
+                    .borrow_mut()
+                    .through(holder.as_ref().clone(), pointee.clone());
+            }
             fixed(self.value(receiver, out)?)
         };
         let mut handed = vec![Argument::unlabelled(place)];

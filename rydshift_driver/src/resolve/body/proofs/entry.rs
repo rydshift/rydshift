@@ -198,6 +198,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 objects: Vec::new(),
                 overflow: self.overflow(),
                 layouts: None,
+                elements: None,
                 eq: EqCapability::No,
                 asserted: None,
                 trusted: TrustedCapability::No,

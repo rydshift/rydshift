@@ -164,7 +164,8 @@ impl SwiftCodegen<'_> {
                     | Type::Host(_) => None,
                 })
                 .unwrap_or(pointee);
-            let as_value = !*mutable || mutable_reference_is_object(represented_pointee);
+            let as_value = !self.addressed_reference(held)
+                && (!*mutable || mutable_reference_is_object(represented_pointee));
             // What forwards to the impl of what the reference refers to.
             let forwarded = || -> Option<SwiftType> {
                 let Some(inner) = proof.nested.first() else {
@@ -180,9 +181,7 @@ impl SwiftCodegen<'_> {
             };
             return match view {
                 ViewTrait::AsRef if as_value => forwarded(),
-                ViewTrait::AsRef if *mutable => {
-                    Some(runtime_type(Runtime::AsRefThrough, vec![forwarded()?]))
-                }
+                ViewTrait::AsRef => Some(runtime_type(Runtime::AsRefThrough, vec![forwarded()?])),
                 ViewTrait::Borrow if as_value && **pointee == *target => {
                     Some(runtime_type(Runtime::Itself, vec![swift(target)?]))
                 }
@@ -200,9 +199,7 @@ impl SwiftCodegen<'_> {
                 ViewTrait::AsMut if *mutable => {
                     Some(runtime_type(Runtime::AsMutThrough, vec![forwarded()?]))
                 }
-                ViewTrait::AsRef | ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut => {
-                    unsupported()
-                }
+                ViewTrait::Borrow | ViewTrait::AsMut | ViewTrait::BorrowMut => unsupported(),
             };
         }
         // A `Cow` views what it dereferences to, by the `ToOwned` of what it borrows.

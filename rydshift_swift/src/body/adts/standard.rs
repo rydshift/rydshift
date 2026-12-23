@@ -108,26 +108,13 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::Tagged(TaggedVariant::IpV6 | TaggedVariant::SocketV6) => {
                 case("v6", values, self)
             }
-            StdConstructor::Tagged(variant @ TaggedVariant::CowBorrowed) => {
-                let values = if let Type::Std(StdType::Cow, parts) = ty
-                    && let Some(borrowed @ Type::Slice(_)) = parts.first()
-                    && self.module.addressed_slice(borrowed)
-                {
-                    values
-                        .into_iter()
-                        .map(|value| value.member("shared"))
-                        .collect()
-                } else {
-                    values
-                };
-                case(variant.tag(), values, self)
-            }
             // A bound, a `Cow`, a `SeekFrom`, a path's component and its prefix are the runtime's
             // enums, whose cases are Rust's variants.
             StdConstructor::Tagged(
                 variant @ (TaggedVariant::BoundIncluded
                 | TaggedVariant::BoundExcluded
                 | TaggedVariant::BoundUnbounded
+                | TaggedVariant::CowBorrowed
                 | TaggedVariant::CowOwned
                 | TaggedVariant::SeekStart
                 | TaggedVariant::SeekEnd

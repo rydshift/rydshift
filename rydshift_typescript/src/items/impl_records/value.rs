@@ -14,7 +14,6 @@ use rydshift_ir::types::Type;
 use rydshift_ir::types::tried::standard_projections;
 
 use crate::TsCodegen;
-use crate::calls::records::held::Counting;
 use crate::index_number;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
@@ -36,6 +35,7 @@ mod either;
 mod extras;
 pub(super) mod lent;
 mod named;
+mod provided;
 mod read_through;
 mod result;
 mod type_arguments;
@@ -418,6 +418,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|(_, name)| self.js.ident(name))
                 },
             ));
+            properties.extend(self.placing_member(
+                (implementation, function),
+                own_parameters,
+                &params,
+                &arguments,
+                span,
+            ));
             let type_arguments =
                 self.member_type_arguments(implementation, function, own_parameters);
             let call = self.js.call_typed(
@@ -467,25 +474,12 @@ impl<'a> TsCodegen<'_, 'a> {
             &mut properties,
         )?;
 
-        if let TraitId::Std(trait_id @ (StdTrait::FmtWrite | StdTrait::IoWrite)) =
-            trait_ref.trait_id
-        {
-            self.write_defaults(
-                trait_id,
-                &implementation.self_ty,
-                record_name,
-                &mut properties,
-            );
-        }
-
-        if let Some(counting) = Counting::of(trait_ref.trait_id) {
-            self.read_defaults(
-                counting,
-                &implementation.self_ty,
-                record_name,
-                &mut properties,
-            );
-        }
+        self.provided_members(
+            trait_ref,
+            &implementation.self_ty,
+            record_name,
+            &mut properties,
+        );
 
         let mut getters = Vec::new();
         self.record_extras(

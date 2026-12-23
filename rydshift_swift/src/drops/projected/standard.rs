@@ -2,6 +2,7 @@
 //! give. The witness selection supports the same shapes.
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::tried::standard_projection;
@@ -177,6 +178,24 @@ fn owned_type(proof: &Proof) -> Option<Type> {
 /// a range, and the value of a key.
 pub(super) fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
     let ranged = index.is_some_and(range_index);
+    // What an index generic code is handed reaches is what its `SliceIndex` says.
+    if let Some(index @ (Type::Parameter(_) | Type::Projection { .. })) = index {
+        let row = match ty {
+            Type::Std(StdType::Vec, arguments) => Type::Slice(Ty::new(arguments.first()?.clone())),
+            Type::Array { element, .. } => Type::Slice(element.clone()),
+            Type::Slice(_) => ty.clone(),
+            Type::Str | Type::Std(StdType::String, _) => Type::Str,
+            _ => return None,
+        };
+        return Some(Type::Projection {
+            trait_ref: Box::new(TraitRef::of_types(
+                TraitId::Std(StdTrait::SliceIndex),
+                index.clone(),
+                vec![row],
+            )),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Output),
+        });
+    }
     match ty {
         Type::Std(StdType::Vec, arguments) => {
             let element = arguments.first()?;

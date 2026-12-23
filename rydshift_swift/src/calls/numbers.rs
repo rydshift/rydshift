@@ -67,6 +67,11 @@ impl<'ir> Lowering<'ir, '_> {
             }
             NumFunction::From => {
                 let source = arguments.first().map(|argument| &argument.ty)?;
+                if let [argument] = arguments
+                    && let Some(made) = self.cow_of_place(argument, output, span, out)
+                {
+                    return made;
+                }
                 let value = self.one(arguments, span, out)?;
                 self.converted(value, source, output, &call.proofs, call.layouts, span)
             }

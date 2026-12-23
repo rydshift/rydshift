@@ -77,6 +77,7 @@ impl Proof {
             objects: self.objects.clone(),
             overflow: self.overflow,
             layouts: self.layouts,
+            elements: self.elements.clone(),
             eq: self.eq,
             trusted: self.trusted,
             object_copy: self.object_copy.clone(),

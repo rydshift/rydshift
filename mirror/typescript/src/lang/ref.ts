@@ -63,6 +63,12 @@ export class PlacedRef<T> extends RuntimeRef<T> {
 	override get place(): PlaceAddress { return this.lying; }
 }
 
+/**
+ * The reference to a slice, which lies where its first element does and not where the array that
+ * keeps its elements does, so generic code keeps the reference and not the slice.
+ */
+export class SliceRef<T> extends PlacedRef<T> {}
+
 /** Where the place `reference` is of lies, where the runtime knows it. */
 export function placeOfRef<T>(reference: T | Ref<T>): PlaceAddress | undefined {
 	return reference instanceof RuntimeRef ? reference.place : undefined;

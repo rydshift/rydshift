@@ -6,7 +6,7 @@ use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    Keeping, PlaceRoot, dereferenced_guard, entered_map, guard_local, place_root,
+    Keeping, PlaceRoot, dereferenced_guard, entered_map, forced_lazy, guard_local, place_root,
 };
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
@@ -200,6 +200,12 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 guard.member("placed")
             }));
+        }
+        if let Some(lazy) = forced_lazy(call, arguments)
+            && let Some(ElementLayout::Payloads { first, .. }) = self.layout_at(expression.span)
+        {
+            let lazy = self.value(lazy, out)?;
+            return Some(Some(lazy.member("forcePlaced").call(vec![first]).tried()));
         }
         let CallItem::Std(StdItem::Collection(CollectionFunction::OccupiedGet(_))) = call.item
         else {

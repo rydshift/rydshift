@@ -10,9 +10,10 @@ use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::{LibraryFunction, locks};
+use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 
-use super::measures::{Measured, struct_field};
+use super::measures::{Measured, Measures, struct_field};
 use crate::resolve::body::BodyResolver;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -40,12 +41,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     LibraryFunction::RefCellTryBorrow | LibraryFunction::RefCellTryBorrowMut,
                 )
         ) {
-            return self.cell_layout(receiver, "value");
+            return self.measures().cell_layout(receiver, "value");
         }
         if let StdItem::Library(function) = item
             && locks(function)
         {
-            return self.cell_layout(receiver, "data");
+            return self.measures().cell_layout(receiver, "data");
+        }
+        if matches!(
+            item,
+            StdItem::Once(OnceFunction::LazyForce | OnceFunction::LazyForceMut)
+        ) {
+            return self.measures().lazy_layout(receiver);
         }
         let StdItem::Collection(
             CollectionFunction::OrInsert(kind)
@@ -60,8 +67,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return None;
         };
         match kind {
-            CollectionKind::HashMap => self.entry_layout(receiver, kind),
-            CollectionKind::BTreeMap => self.node_layout(self.entered_tree(receiver)?),
+            CollectionKind::HashMap => self.measures().entry_layout(receiver, kind),
+            CollectionKind::BTreeMap => self.measures().node_layout(self.entered_tree(receiver)?),
             CollectionKind::HashSet
             | CollectionKind::BTreeSet
             | CollectionKind::VecDeque
@@ -104,9 +111,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         })
     }
 
+    /// The `BTreeMap` that `entry` is an entry of: its keys, its values and its allocator.
+    fn entered_tree(&self, entry: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let tcx = self.resolver.tcx;
+        let TyKind::Adt(_, arguments) = entry.kind() else {
+            return None;
+        };
+        let tree = tcx.adt_def(tcx.get_diagnostic_item(sym::BTreeMap)?);
+        let parts: GenericArgsRef<'tcx> =
+            tcx.mk_args_from_iter(arguments.types().map(GenericArg::from));
+        (tcx.generics_of(tree.did()).own_params.len() == parts.len())
+            .then(|| Ty::new_adt(tcx, tree, parts))
+    }
+}
+
+impl<'tcx> Measures<'_, 'tcx> {
     /// Where the value of `cell`, a `RefCell` or a lock whose field `held` it is, lies in it. One of
     /// a value whose size only its pointer knows has no one place for it.
-    pub(super) fn cell_layout(&self, cell: Ty<'tcx>, held: &str) -> Option<Measured<'tcx>> {
+    pub(super) fn cell_layout(self, cell: Ty<'tcx>, held: &str) -> Option<Measured<'tcx>> {
         let tcx = self.resolver.tcx;
         let TyKind::Adt(adt, _) = cell.kind() else {
             return None;
@@ -123,18 +145,5 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 second: value,
             },
         })
-    }
-
-    /// The `BTreeMap` that `entry` is an entry of: its keys, its values and its allocator.
-    fn entered_tree(&self, entry: Ty<'tcx>) -> Option<Ty<'tcx>> {
-        let tcx = self.resolver.tcx;
-        let TyKind::Adt(_, arguments) = entry.kind() else {
-            return None;
-        };
-        let tree = tcx.adt_def(tcx.get_diagnostic_item(sym::BTreeMap)?);
-        let parts: GenericArgsRef<'tcx> =
-            tcx.mk_args_from_iter(arguments.types().map(GenericArg::from));
-        (tcx.generics_of(tree.did()).own_params.len() == parts.len())
-            .then(|| Ty::new_adt(tcx, tree, parts))
     }
 }

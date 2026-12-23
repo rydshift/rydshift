@@ -137,7 +137,9 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let span = expression.span;
         // A cell's guard gives the place it was borrowed at (`RefCell.borrowMutPlaced`).
-        if dereferenced_guard(call, arguments).is_none() {
+        if dereferenced_guard(call, arguments).is_none()
+            && !self.lent_to_change_by_bound(call, arguments, &expression.ty)
+        {
             self.unplaced_given(&call.item, &expression.ty, arguments, span);
         }
         match &call.item {

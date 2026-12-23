@@ -60,31 +60,10 @@ impl SwiftCodegen<'_> {
     pub(super) fn slice_index_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         let index = &proof.trait_ref.self_ty;
         let container = self.library_argument(proof, span)?;
-        let unsupported = || {
-            self.error(
-                span,
-                "rydshift: a `SliceIndex` of what is no slice or text, or by no index of one",
-            );
-            None
-        };
+        let unsupported = || self.unsupported_slice_index(span);
         match container {
             Type::Slice(element) => {
-                let slices =
-                    runtime_type(Runtime::Slices, vec![self.swift_type(element, Some(span))?]);
-                if *index == Type::Int(IntType::Usize) {
-                    let name = if mutable_reference_is_object(element) {
-                        "ByPositionObject"
-                    } else {
-                        "ByPosition"
-                    };
-                    Some(slices.member(name, Vec::new()))
-                } else if position_range(index) {
-                    Some(slices.member("ByRange", vec![self.swift_type(index, Some(span))?]))
-                } else if bound_pair(index) {
-                    Some(slices.member("ByBounds", Vec::new()))
-                } else {
-                    unsupported()
-                }
+                self.slice_index_by(element, index, mutable_reference_is_object(element), span)
             }
             Type::Str if position_range(index) => Some(
                 runtime_type(Runtime::Str, Vec::new())
@@ -111,6 +90,40 @@ impl SwiftCodegen<'_> {
             | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Host(_) => unsupported(),
+        }
+    }
+
+    fn unsupported_slice_index(&self, span: SpanId) -> Option<SwiftType> {
+        self.error(
+            span,
+            "rydshift: a `SliceIndex` of what is no slice or text, or by no index of one",
+        );
+        None
+    }
+
+    /// The witness of the standard library's `SliceIndex` of `index` for a slice of `element`s, each
+    /// lent to change as the object it is where it is one.
+    pub(super) fn slice_index_by(
+        &self,
+        element: &Type,
+        index: &Type,
+        lends_object: bool,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let slices = runtime_type(Runtime::Slices, vec![self.swift_type(element, Some(span))?]);
+        if *index == Type::Int(IntType::Usize) {
+            let name = if lends_object {
+                "ByPositionObject"
+            } else {
+                "ByPosition"
+            };
+            Some(slices.member(name, Vec::new()))
+        } else if position_range(index) {
+            Some(slices.member("ByRange", vec![self.swift_type(index, Some(span))?]))
+        } else if bound_pair(index) {
+            Some(slices.member("ByBounds", Vec::new()))
+        } else {
+            self.unsupported_slice_index(span)
         }
     }
 

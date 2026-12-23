@@ -131,6 +131,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(value) = values.next() else {
                     return self.rejected(span, "rydshift: dereference without a value");
                 };
+                // An object lies where the counted pointer's allocation holds it.
+                let value = match arguments.first() {
+                    Some(counted) if held.is_some_and(|held| !self.held_by_value(held)) => {
+                        match self.guarded_place(value, counted) {
+                            Ok(object) => return object,
+                            Err(value) => value,
+                        }
+                    }
+                    Some(_) | None => value,
+                };
                 return js.member(value, RcField::Value.as_str());
             }
             CellFunction::RefDeref | CellFunction::RefMutDeref => {

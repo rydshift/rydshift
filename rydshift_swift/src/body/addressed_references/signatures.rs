@@ -13,6 +13,7 @@ use rydshift_ir::types::Type;
 use crate::SwiftCodegen;
 use crate::index::Owner;
 use crate::swift::Type as SwiftType;
+use crate::types::mutable_reference_is_object;
 
 /// A parameter of a function, by position, or its result.
 #[derive(Clone, Copy, Debug)]
@@ -300,6 +301,38 @@ impl<'ir> SwiftCodegen<'ir> {
         self.refuse_apart(trait_item, &method.output, &function.output, span);
     }
 
+    /// `given`, handed to change as `declared`, a mutable reference to a type parameter whose place its
+    /// taker `keeps`: a place of a value Swift holds by value, which a reference to it says where it lies once it is
+    /// addressed.
+    pub(crate) fn keeps_changed(
+        &self,
+        keeps: impl Fn(&Type) -> bool,
+        declared: &Type,
+        given: &Type,
+    ) {
+        if let (
+            Type::Reference {
+                mutable: true,
+                pointee: parameter,
+            },
+            Type::Reference {
+                mutable: true,
+                pointee: changed,
+            },
+        ) = (declared, given)
+            && matches!(**parameter, Type::Parameter(_) | Type::Projection { .. })
+            && !matches!(**changed, Type::Parameter(_) | Type::Projection { .. })
+            && !mutable_reference_is_object(changed)
+            && !self.addressed_pointee(changed)
+            && keeps(parameter)
+        {
+            self.context
+                .addresses
+                .borrow_mut()
+                .through(changed.as_ref().clone(), parameter.as_ref().clone());
+        }
+    }
+
     /// Refuses a shared reference to a type that names type parameters, `[T]` of `&[T]`, that a
     /// requirement of `trait_item` declares, where `own`, what an impl or a call has there, keeps
     /// its place and the requirement does not, or the other way around: addressing the one that
@@ -311,6 +344,11 @@ impl<'ir> SwiftCodegen<'ir> {
         own: &Type,
         span: SpanId,
     ) {
+        self.keeps_changed(
+            |parameter| self.context.addressed.trait_holds(trait_item, parameter),
+            declared,
+            own,
+        );
         let (
             Type::Reference {
                 mutable: false,

@@ -147,10 +147,27 @@ impl<'a> TsCodegen<'_, 'a> {
         if !matches!(kind, CollectionKind::VecDeque | CollectionKind::LinkedList) {
             values.extend(self.replaced_glue(kind, output));
         }
-        self.js.call(
-            self.runtime_member(collection_namespace(kind), CollectionMethod::From.as_str()),
-            values,
-        )
+        let made = self.runtime_member(collection_namespace(kind), CollectionMethod::From.as_str());
+        // The records of a reference that keeps its place take the value too, so what the
+        // collection holds is written.
+        let (held, count): (&[Type], usize) = match (output, kind) {
+            (Type::Std(_, parts), CollectionKind::HashMap | CollectionKind::BTreeMap) => {
+                (parts.as_slice(), 2)
+            }
+            (Type::Std(_, parts), CollectionKind::HashSet | CollectionKind::BTreeSet) => {
+                (parts.as_slice(), 1)
+            }
+            _ => (&[], 0),
+        };
+        let types = if held.iter().any(|part| self.addressed_reference(part)) {
+            held.iter()
+                .take(count)
+                .map(|part| self.compile_type(part))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        self.js.call_typed(made, types, values)
     }
 
     pub(crate) fn collection_call(

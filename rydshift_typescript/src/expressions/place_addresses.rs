@@ -399,7 +399,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     && self.addressed.own().holds(pointee) =>
                 {
                     Some(self.js.call(
-                        self.runtime_member(RuntimeValue::Ptr, "guardPlace"),
+                        self.lender_place(inner),
                         [self.js.ident(&self.local_name(local)?)],
                     ))
                 }

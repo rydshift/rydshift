@@ -5,6 +5,7 @@
 pub mod addresses_mutable;
 pub mod addresses_of_owners;
 pub mod addresses_shared;
+pub mod bound_addresses;
 pub mod called_addresses;
 pub mod element_addresses;
 pub mod generic_pointers;

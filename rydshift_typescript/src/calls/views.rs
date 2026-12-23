@@ -227,7 +227,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 let boxed = if mutable {
                     self.reference_is_boxed(from)
                 } else {
-                    *borrowed_mutably && self.reference_is_boxed(pointee)
+                    (*borrowed_mutably || self.addressed_reference(from))
+                        && self.reference_is_boxed(pointee)
                 };
                 if boxed {
                     return Some(self.js.member(value, ReferenceField::Value.as_str()));
@@ -250,6 +251,12 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Std(StdType::Waker, _), Type::Std(StdType::LocalWaker, _)) => !mutable,
             (Type::Std(StdType::Vec, held), Type::Slice(element)) => {
                 held.first() == Some(element.as_ref())
+            }
+            // A box that is a cell holds its value.
+            (Type::Std(StdType::Box, held), _)
+                if !mutable && self.celled_box_type(from) && held.first() == Some(to) =>
+            {
+                return Some(self.js.member(value, ReferenceField::Value.as_str()));
             }
             (Type::Std(StdType::Box, held), _) => held.first() == Some(to),
             (Type::Array { element: held, .. }, Type::Slice(element)) => held == element,

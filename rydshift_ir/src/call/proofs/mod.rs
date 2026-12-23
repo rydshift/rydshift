@@ -83,6 +83,7 @@ impl Proof {
             objects: Vec::new(),
             overflow: None,
             layouts: None,
+            elements: None,
             eq: EqCapability::No,
             asserted: None,
             trusted: TrustedCapability::No,

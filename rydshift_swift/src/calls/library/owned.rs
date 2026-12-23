@@ -6,7 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::proved;
 use crate::SwiftCodegen;
@@ -56,9 +56,11 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let mut handed = vec![SwiftExpression::Metatype(
-            self.module.owned_witness(proof, span)?,
-        )];
+        let mut handed = vec![SwiftExpression::Metatype(self.module.cow_owning(
+            &proof.trait_ref.self_ty,
+            proof,
+            span,
+        )?)];
         handed.extend(self.glue_drop(owned, span)?);
         Some(handed)
     }
@@ -90,17 +92,37 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let witness = self.module.owned_witness(owning, span)?;
         let cow = self.one(arguments, span, out)?;
-        Some(
-            cow.member("deref")
-                .call(vec![SwiftExpression::Metatype(witness)])
-                .tried(),
-        )
+        self.module.cow_value(cow, owning, span)
     }
 }
 
 impl SwiftCodegen<'_> {
+    /// What `cow` borrows, or the borrow of what it owns, by `owning`, the proof of the `ToOwned` of
+    /// what it borrows: the value, where its borrow keeps the place of one.
+    pub(crate) fn cow_value(
+        &self,
+        cow: SwiftExpression,
+        owning: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let borrowed = &owning.trait_ref.self_ty;
+        let witness = self.cow_owning(borrowed, owning, span)?;
+        let lent = cow
+            .member("deref")
+            .call(vec![SwiftExpression::Metatype(witness)])
+            .tried();
+        let held = self.held_reference(&Type::Reference {
+            mutable: false,
+            pointee: Ty::new(borrowed.clone()),
+        });
+        Some(match borrowed {
+            Type::Slice(_) if held => lent.member("shared"),
+            _ if held => lent.member("value"),
+            _ => lent,
+        })
+    }
+
     /// The runtime's witness of `proof`, an impl of `ToOwned`: a crate impl's own witness, a `str`'s,
     /// which makes a `String`, or a standard one's by the `Clone` it is bound by, with a slice making
     /// a vector of its elements' clones and any other's a clone.

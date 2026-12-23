@@ -95,10 +95,10 @@ extension Cow {
     /// The vector a `Cow` of a slice converts to: the one it owns, or `to_vec` of what it borrows.
     public func intoVec<Element, Cloned: CloneWitness>(
         _ witness: Cloned.Type, _ growth: VecGrowth, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where Borrow == ArraySlice<Element>, Owner == Vec<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Borrow: RowBorrow, Borrow.Element == Element, Owner == Vec<Element>, Cloned.Value == Element {
         switch self {
         case .Owned(let owned): return owned
-        case .Borrowed(let borrowed): return try Vec.cloned(borrowed, witness, growth, dropping)
+        case .Borrowed(let borrowed): return try Vec.cloned(borrowed.borrowedRow, witness, growth, dropping)
         }
     }
 
@@ -106,11 +106,11 @@ extension Cow {
     /// it owns, or a clone of each it borrows, called `at` the standard library's call of it.
     public func intoElements<Element, Cloned: CloneWitness>(
         _ witness: Cloned.Type, at location: Location, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> ArraySlice<Element> where Borrow == ArraySlice<Element>, Owner == Vec<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> ArraySlice<Element> where Borrow: RowBorrow, Borrow.Element == Element, Owner == Vec<Element>, Cloned.Value == Element {
         switch self {
         case .Owned(let owned): return owned.elements[...]
         case .Borrowed(let borrowed):
-            return try Vec<Element>.clonedElements(borrowed, witness, at: location, dropping)[...]
+            return try Vec<Element>.clonedElements(borrowed.borrowedRow, witness, at: location, dropping)[...]
         }
     }
 }

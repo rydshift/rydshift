@@ -4,12 +4,24 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{PlaceRoot, dereferenced_guard, guard_local, place_root};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::expressions::access::without_copy;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::cells::GuardMember;
+use super::super::runtime::javascript::RcField;
 use super::super::runtime::option_result::OptionResultMethod;
+
+/// Whether `inner` derefs a counted pointer.
+fn counted_lender(inner: &Expression) -> bool {
+    let ExpressionKind::Call { call, arguments } = &without_copy(inner).kind else {
+        return false;
+    };
+    dereferenced_guard(call, arguments)
+        .is_some_and(|lender| matches!(lender.ty.peel_references(), Type::Std(StdType::Rc, _)))
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The borrow `borrow` of `place`, held by value, as the `Ref` of where it lies: a part of what
@@ -69,7 +81,6 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         }
         let offset = self.within_offset(self.place_within(borrow.span)?)?;
-        let member = |name: &str| self.runtime_member(RuntimeValue::Ptr, name);
         let guard = self.temp("guard");
         self.push(
             self.js
@@ -80,12 +91,29 @@ impl<'a> TsCodegen<'_, 'a> {
             guard.clone()
         } else {
             let lent = self.temp("lent");
-            let read = self.js.member(self.js.ident(&guard), "v");
+            let field = if counted_lender(inner) {
+                RcField::Value.as_str()
+            } else {
+                GuardMember::Value.as_str()
+            };
+            let read = self.js.member(self.js.ident(&guard), field);
             self.push(self.js.let_decl(&lent, None, Some(read), true));
             lent
         };
-        let lying = self.js.call(member("guardPlace"), [self.js.ident(&guard)]);
+        let lying = self
+            .js
+            .call(self.lender_place(inner), [self.js.ident(&guard)]);
         Some(self.part_lying(borrow, place, (inner, lent), (lying, offset)))
+    }
+
+    /// What says where the guard or the counted pointer `inner` derefs lends its value.
+    pub(crate) fn lender_place(&self, inner: &Expression) -> JsExpression<'a> {
+        let member = if counted_lender(inner) {
+            "counted"
+        } else {
+            "guardPlace"
+        };
+        self.runtime_member(RuntimeValue::Ptr, member)
     }
 
     /// The borrow `borrow` of `place`, a part of what `inner`, an index of a collection that gives

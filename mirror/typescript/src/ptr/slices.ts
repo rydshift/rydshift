@@ -4,7 +4,7 @@ import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL } from "../cmp/ordering.ts";
 import { lengthPointer } from "../fmt/pointer.ts";
 import { danglingAt, fixedPlace, layElements, type PlaceAddress, placeElements, rowAddress, rowPlace } from "../lang/address.ts";
-import { indexRefUnchecked, laidOutElement, PlacedRef, type Ref } from "../lang/ref.ts";
+import { indexRefUnchecked, laidOutElement, PlacedRef, type Ref, SliceRef } from "../lang/ref.ts";
 import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { exactSize, type RustLayout } from "../slice/sort/rust-layout.ts";
@@ -31,7 +31,7 @@ export function sliceAddress(slice: Slice<unknown> | null, layout: RustLayout): 
  */
 export function placedSlice<S extends Slice<unknown>>(slice: S, size: bigint, align: bigint): Ref<S> {
 	const [array, start] = bounds(slice);
-	return new PlacedRef(fixed(slice), rowPlace(array, size, align, BigInt(start) * size));
+	return new SliceRef(fixed(slice), rowPlace(array, size, align, BigInt(start) * size));
 }
 
 /** `<*const [T]>::addr`: where the first element of the slice lies, its elements laid out as `layout`. */

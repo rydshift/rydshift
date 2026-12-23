@@ -179,13 +179,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .body
             .get()
             .and_then(|body| body.operand_row(span, position));
-        let layout = match laid {
-            Some(LaidElements::Known(layout)) => {
-                layout.measured(|bytes| Some(self.js.bigint(&bytes.to_string())))
-            }
-            Some(LaidElements::Handed(handed)) => self.handed_elements(handed, span),
-            None => None,
-        };
+        let layout = laid.and_then(|laid| self.laid_elements(laid, span));
         let Some(ElementLayout::Row { size, align }) = layout else {
             return value;
         };
@@ -197,6 +191,20 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "placedSlice"),
             [value, size, align],
         )
+    }
+
+    /// How `elements` lie, measured by rustc or by what the item is handed.
+    pub(crate) fn laid_elements(
+        &self,
+        elements: &LaidElements,
+        span: SpanId,
+    ) -> Option<ElementLayout<JsExpression<'a>>> {
+        match elements {
+            LaidElements::Known(layout) => {
+                layout.measured(|bytes| Some(self.js.bigint(&bytes.to_string())))
+            }
+            LaidElements::Handed(handed) => self.handed_elements(handed, span),
+        }
     }
 
     /// How elements lie by what the item is handed.

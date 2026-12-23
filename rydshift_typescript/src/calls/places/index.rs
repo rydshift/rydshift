@@ -233,7 +233,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let target = RecordParameter::Left.as_str();
         let position = RecordParameter::Right.as_str();
         let location = self.location_param();
-        let mut arguments = vec![self.js.ident(target), self.js.ident(position)];
+        let mut arguments = vec![
+            self.js.ident(target),
+            self.looked_up(self.js.ident(position), index),
+        ];
         arguments.extend(records);
         arguments.push(self.js.ident(&location.name));
         let record = self.js.object([(
@@ -366,7 +369,11 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-fn nested_standard<'a>(proof: &'a Proof, wanted: StdTrait, self_ty: &Type) -> Option<&'a Proof> {
+pub(crate) fn nested_standard<'a>(
+    proof: &'a Proof,
+    wanted: StdTrait,
+    self_ty: &Type,
+) -> Option<&'a Proof> {
     proof.nested.iter().find_map(|nested| {
         if nested.trait_ref.trait_id == TraitId::Std(wanted) && nested.trait_ref.self_ty == *self_ty
         {

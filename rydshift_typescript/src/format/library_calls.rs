@@ -75,8 +75,17 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             return js.call(self.runtime_member(namespace, member), [iterator]);
         }
+        let of_cow = matches!(
+            function,
+            LibraryFunction::CowIntoOwned | LibraryFunction::CowToMut
+        );
         for proof in impls {
-            let Some(record) = self.trait_record(proof, span) else {
+            let record = if of_cow {
+                self.cow_part_record(proof, false, span)
+            } else {
+                self.trait_record(proof, span)
+            };
+            let Some(record) = record else {
                 return js.undefined();
             };
             operands.push(record);

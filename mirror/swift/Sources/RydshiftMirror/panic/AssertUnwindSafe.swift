@@ -78,7 +78,7 @@ extension AssertUnwindSafe {
         public static func derefMut(
             _ value: MutRef<AssertUnwindSafe<HeldValue>>
         ) throws(Panic) -> MutRef<HeldValue> {
-            AssertUnwindSafe.lent(value)
+            AssertUnwindSafe.lent(value).placed(at: value.placeAddress)
         }
     }
 

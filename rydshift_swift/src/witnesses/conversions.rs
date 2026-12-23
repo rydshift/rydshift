@@ -12,7 +12,7 @@ use rydshift_ir::types::{IntType, Ty, Type};
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::calls::net::net_runtime_of;
-use crate::runtime::Runtime;
+use crate::runtime::{PlacedName, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types::{float, integer};
 
@@ -164,27 +164,52 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftType> {
         let held = &proof.trait_ref.self_ty;
         match library {
-            Library::From => self.witness_from(proof, span),
+            Library::From => {
+                let own = self.witness_from(proof, span)?;
+                let own = match proof.trait_ref.types().next() {
+                    Some(source) => {
+                        self.cow_conversion(own, source, PlacedName::FromHeldCow, span)?
+                    }
+                    None => own,
+                };
+                self.cow_conversion(own, held, PlacedName::IntoHeldCow, span)
+            }
             Library::Into => self.witness_into(proof, span),
             Library::TryFrom => self.witness_try_from(proof, span),
             Library::TryInto => self.witness_try_into(proof, span),
             Library::FromStr => self.witness_from_str(held, span),
             Library::ToString => self.witness_to_string(proof, span),
             Library::ToOwned => self.owned_witness(proof, span),
-            Library::View(view) => self.view_witness(view, proof, span),
+            Library::View(ViewTrait::AsRef | ViewTrait::Borrow) | Library::Deref
+                if let Some(witness) = self.placed_cow_witness(proof, span) =>
+            {
+                witness
+            }
+            Library::View(view) => {
+                let own = self.view_witness(view, proof, span)?;
+                self.placed_witness(library, proof, own, span)
+            }
             Library::Deref if let Some(pointer) = proof.pinned_pointer(StdTrait::Deref) => {
                 self.witness_type(pointer, span)
             }
             Library::DerefMut if let Some(pointer) = proof.pinned_pointer(StdTrait::DerefMut) => {
                 self.witness_type(pointer, span)
             }
-            Library::Deref => self.deref_witness(held, &proof.nested, span),
-            Library::DerefMut => self.deref_mut_witness(held, span),
+            Library::Deref => {
+                let own = self.deref_witness(held, &proof.nested, span)?;
+                self.placed_witness(library, proof, own, span)
+            }
+            Library::DerefMut => {
+                let own = self.deref_mut_witness(held, span)?;
+                self.placed_witness(library, proof, own, span)
+            }
             Library::Index | Library::IndexMut => {
-                match self.generic_index_witness(proof, library == Library::IndexMut, span) {
-                    Some(witness) => witness,
-                    None => self.witness_index(library, proof, span),
-                }
+                let own =
+                    match self.generic_index_witness(proof, library == Library::IndexMut, span) {
+                        Some(witness) => witness,
+                        None => self.witness_index(library, proof, span),
+                    }?;
+                self.placed_witness(library, proof, own, span)
             }
             Library::SliceIndex => self.slice_index_witness(proof, span),
             Library::IntoIterator => self.witness_into_iterator(proof, span),

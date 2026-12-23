@@ -3,7 +3,7 @@
 import type { ArrayIter } from "../iter/iter.ts";
 import { of } from "../iter/sources.ts";
 import { placePart } from "../lang/address.ts";
-import { placeOfRef, type Ref } from "../lang/ref.ts";
+import { placeOfRef, type Ref, SliceRef } from "../lang/ref.ts";
 
 /** A part a placed getter gives as the reference to its place, where the program keeps that. */
 export function keptPart<T>(reference: Ref<T>): Ref<T> {
@@ -31,6 +31,7 @@ export function objectParts<T>(places: ArrayIter<Ref<T>>): ArrayIter<T> {
 
 /** A part a placed getter gives generic code: an object as itself, where it lies, and a value as its place. */
 export function genericPart<T>(reference: Ref<T>): T | Ref<T> {
+	if (reference instanceof SliceRef) return reference;
 	return typeof reference.v === "object" && reference.v !== null ? objectPart(reference) : reference;
 }
 

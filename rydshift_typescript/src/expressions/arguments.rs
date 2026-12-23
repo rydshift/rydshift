@@ -45,7 +45,14 @@ impl<'a> TsCodegen<'_, 'a> {
         });
         // The function's own type says what it takes: an impl's names the slice its trait does not.
         let value = match callee.function.parameter_types().get(index) {
-            Some(own) => self.laid_operand(value, (own, &argument.ty), (span, index)),
+            Some(own) => {
+                self.keeps_changed(
+                    |parameter| self.addressed.signature_holds(callee.function, parameter),
+                    own,
+                    &argument.ty,
+                );
+                self.laid_operand(value, (own, &argument.ty), (span, index))
+            }
             None => value,
         };
         let value = match &argument.ty {

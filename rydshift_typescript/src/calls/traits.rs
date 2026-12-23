@@ -120,6 +120,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 usize::MAX
             })
             .map(|proof| match proof.trait_ref.trait_id {
+                _ if matches!(ty.peel_references(), Type::Std(StdType::Cow, _)) => {
+                    let first = nested
+                        .first()
+                        .is_some_and(|first| std::ptr::eq(first, proof));
+                    self.cow_part_record(proof, first, span)
+                }
                 TraitId::Std(StdTrait::Fmt(_)) => self.fmt_record_for_bound(proof, span),
                 TraitId::Std(
                     StdTrait::Clone

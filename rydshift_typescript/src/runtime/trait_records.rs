@@ -1,7 +1,10 @@
 //! The members of a trait record: the record of each trait a record holds of another, and the
 //! methods a record has.
 
+mod lent;
 mod methods;
+
+pub use lent::LentMember;
 
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::std_item::descriptors::DescriptorTrait;

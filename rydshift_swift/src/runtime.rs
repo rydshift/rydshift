@@ -11,6 +11,7 @@ mod layouts;
 mod lending;
 mod names;
 pub(crate) mod owning;
+mod placed;
 mod process;
 mod programs;
 mod reading;
@@ -30,6 +31,7 @@ pub(crate) use fs::FsName;
 pub(crate) use island::IslandType;
 pub(crate) use layouts::LayoutName;
 pub(crate) use lending::LendingName;
+pub(crate) use placed::PlacedName;
 pub(crate) use process::{CommandIterator, Descriptors, LentDescriptor};
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
@@ -375,6 +377,7 @@ pub(crate) enum Runtime {
     Conversion(Conversion),
     Reading(Reading),
     Viewed(Viewed),
+    Placed(PlacedName),
     Layout(LayoutName),
     Program(ProgramName),
     Tries(Tries),

@@ -54,7 +54,7 @@ export function placedPartialOrd<T>(inner: PartialOrd<T>): PartialOrd<T | Ref<T>
   return forwardPartialOrd(inner, (left, right, compare) => compare(deref(left), deref(right)), "ref");
 }
 
-export function ord<T>(inner: Ord<T>): Ord<T | Ref<T>> {
+export function ord<T>(inner: Ord<T>): Pick<Ord<T | Ref<T>>, "cmp"> {
   return { cmp: (left, right) => inner.cmp(deref(left), deref(right)) };
 }
 

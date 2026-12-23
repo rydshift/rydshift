@@ -272,6 +272,7 @@ impl SwiftCodegen<'_> {
             .chain(composed)
             .chain(self.tabled_declarations())
             .chain(self.framed_declarations())
+            .chain(self.row_declarations())
             .collect()
     }
 }

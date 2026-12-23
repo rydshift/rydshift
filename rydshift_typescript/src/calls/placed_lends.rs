@@ -6,7 +6,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{dereferenced_guard, entered_map, part_holder};
+use rydshift_ir::places::{dereferenced_guard, entered_map, forced_lazy, part_holder};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::CollectionFunction;
@@ -308,16 +308,20 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::MutexGuard
             | StdType::RwLockReadGuard
             | StdType::RwLockWriteGuard
-            | StdType::PeekMut,
+            | StdType::PeekMut
+            | StdType::Rc,
             held,
         ) = reference.ty.peel_references()
         else {
             return Err(guard);
         };
+        let counted = matches!(reference.ty.peel_references(), Type::Std(StdType::Rc, _));
         let member = match held
             .first()
             .and_then(|held| self.lent_part(held, reference.span))
         {
+            Some(Held::Value) if counted => "countedLent",
+            Some(Held::Object) if counted => "countedObject",
             Some(Held::Value) => "guarded",
             Some(Held::Object) => "guardedObject",
             None => return Err(guard),
@@ -337,6 +341,19 @@ impl<'a> TsCodegen<'_, 'a> {
             return self
                 .guarded_place(self.compile_expr(reference), reference)
                 .ok();
+        }
+        if let Some(lazy) = forced_lazy(call, arguments)
+            && let Some(ElementLayout::Payloads { first, .. }) = self.layout_at(expression.span)
+            && let Type::Reference { pointee, .. } = &expression.ty
+        {
+            let member = match self.lent_part(pointee, expression.span)? {
+                Held::Value => "lazyLent",
+                Held::Object => "lazyObject",
+            };
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, member),
+                [self.compile_expr(lazy), first],
+            ));
         }
         let CallItem::Std(StdItem::Collection(CollectionFunction::OccupiedGet(kind))) = call.item
         else {

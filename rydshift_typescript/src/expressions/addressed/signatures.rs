@@ -211,6 +211,37 @@ impl<'ir> TsCodegen<'ir, '_> {
         }
     }
 
+    /// `given`, handed to change as `declared`, a mutable reference to a type parameter whose place its
+    /// taker `keeps`: a place of a value held by value, which a reference to it says where it lies once it is
+    /// addressed.
+    pub(crate) fn keeps_changed(
+        &self,
+        keeps: impl Fn(&Type) -> bool,
+        declared: &Type,
+        given: &Type,
+    ) {
+        if let (
+            Type::Reference {
+                mutable: true,
+                pointee: parameter,
+            },
+            Type::Reference {
+                mutable: true,
+                pointee: changed,
+            },
+        ) = (declared, given)
+            && matches!(**parameter, Type::Parameter(_) | Type::Projection { .. })
+            && !matches!(**changed, Type::Parameter(_) | Type::Projection { .. })
+            && self.reference_is_boxed(changed)
+            && !self.addressed_pointee(changed)
+            && keeps(parameter)
+        {
+            self.addresses
+                .borrow_mut()
+                .through(changed.as_ref().clone(), parameter.as_ref().clone());
+        }
+    }
+
     /// Refuses a shared reference to a type that names type parameters, `Option<T>` of
     /// `&Option<T>`, that a method of `trait_item` declares, where `own`, what an impl or a call has
     /// there, keeps its place and the trait does not, or the other way around: addressing the one
@@ -222,6 +253,11 @@ impl<'ir> TsCodegen<'ir, '_> {
         own: &Type,
         span: rydshift_ir::symbol::SpanId,
     ) {
+        self.keeps_changed(
+            |parameter| self.addressed.trait_holds(trait_item, parameter),
+            declared,
+            own,
+        );
         let (
             Type::Reference {
                 mutable: false,

@@ -14,6 +14,7 @@ mod io_reads;
 mod io_writes;
 mod iterator_defaults;
 pub(crate) mod knots;
+mod lent;
 pub(crate) mod members;
 mod net;
 pub(crate) mod operators;
@@ -361,13 +362,31 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Try | StdTrait::FromResidual | StdTrait::Residual) => {
                 return self.try_record(bound, span);
             }
-            TraitId::Std(StdTrait::View(view)) => return self.view_record(bound, view, span),
+            TraitId::Std(StdTrait::View(view)) => {
+                let record = self.view_record(bound, view, span)?;
+                return Some(if view.mutable() {
+                    self.with_placed_change(record, bound, StdTrait::View(view), span)
+                } else {
+                    self.with_lent(record, bound, StdTrait::View(view), span)
+                });
+            }
             TraitId::Std(trait_id @ (StdTrait::Deref | StdTrait::DerefMut)) => {
-                return self.deref_record(bound, trait_id, span);
+                let record = self.deref_record(bound, trait_id, span)?;
+                return Some(if trait_id == StdTrait::DerefMut {
+                    self.with_placed_change(record, bound, trait_id, span)
+                } else {
+                    self.with_lent(record, bound, trait_id, span)
+                });
             }
             TraitId::Std(StdTrait::SliceIndex) => return self.slice_index_record(bound, span),
-            TraitId::Std(StdTrait::IndexMut) => return self.index_record(bound, true, span),
-            TraitId::Std(StdTrait::Index) => return self.index_record(bound, false, span),
+            TraitId::Std(StdTrait::IndexMut) => {
+                let record = self.index_record(bound, true, span)?;
+                return Some(self.with_placed_change(record, bound, StdTrait::IndexMut, span));
+            }
+            TraitId::Std(StdTrait::Index) => {
+                let record = self.index_record(bound, false, span)?;
+                return Some(self.with_lent(record, bound, StdTrait::Index, span));
+            }
             TraitId::Std(StdTrait::ToString) => return self.text_record(bound, span),
             TraitId::Std(StdTrait::Descriptor(descriptor)) => {
                 return self.descriptor_record(bound, descriptor, span);

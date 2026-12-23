@@ -56,8 +56,7 @@ extension Box {
         public typealias Bound0 = Contents
 
         public static func derefMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
-            let box = value.value
-            return MutRef(get: { box.value }, set: { (written: Subject) in box.value = written })
+            value.value.lentPlace
         }
     }
 

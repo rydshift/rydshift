@@ -25,9 +25,7 @@ mod uses;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::{Code, Function, Param};
-use rydshift_ir::places::{
-    Keeping, Parameter, Use, formatted_guard, formatted_reference, read_again,
-};
+use rydshift_ir::places::{Keeping, Parameter, formatted_guard, formatted_reference, read_again};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
@@ -253,7 +251,12 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 return self.value(referent, out);
             }
-            let value = self.value(place, out)?;
+            // A reference to a reference that keeps its place refers to that one's `MutRef`.
+            let value = if self.module.addressed_reference(&place.ty) {
+                self.addressed(place, Keeping::Elsewhere, out)?
+            } else {
+                self.value(place, out)?
+            };
             let lying = lying.or_else(|| self.object_address(&value, pointee));
             return Some(match lying {
                 Some(lying) => Runtime::RawPointers.value().member("fixed").call_with(vec![

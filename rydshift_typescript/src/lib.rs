@@ -188,6 +188,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// The arguments of the call of a callable being generated, by where each is
     /// (`expressions/addressed/called.rs`).
     called: RefCell<Vec<(SpanId, expressions::addressed::called::Handed)>>,
+    /// The references of the body being generated whose places nothing reads: what `format_args!`
+    /// borrows (`places::formatted_elements`).
+    unread: RefCell<Vec<SpanId>>,
     /// The function being generated, whose body calls callables and hands them on.
     enclosing: RefCell<Option<rydshift_ir::places::Enclosing<'ir>>>,
     /// The callables the standard calls being generated call, with what each feeds them.
@@ -398,6 +401,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             returns_addressed: Cell::new(false),
             valued_locals: RefCell::new(Vec::new()),
             called: RefCell::new(Vec::new()),
+            unread: RefCell::new(Vec::new()),
             enclosing: RefCell::new(None),
             fed_callables: RefCell::new(Vec::new()),
             valued_callables: Cell::new(types::calls::CalledWith::Reference),

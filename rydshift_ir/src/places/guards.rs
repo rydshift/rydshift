@@ -1,17 +1,22 @@
 //! What lends a value of the standard library's that holds it: the guards of a `RefCell`, a lock
-//! or a heap, whose deref lends the value in what the guard borrows, and the entries of a map.
+//! or a heap, whose deref lends the value in what the guard borrows, a counted pointer, whose deref
+//! lends it in the allocation its clones share, and the entries of a map; and what only a bound says
+//! lends a part of itself to change.
 
 use super::roots::uncopied;
-use crate::call::{Call, CallItem, TraitId};
+use crate::call::{Call, CallItem, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
 use crate::std_item::cell::CellFunction;
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::item::StdItem;
+use crate::std_item::once::OnceFunction;
+use crate::std_item::traits::ViewTrait;
 use crate::std_item::{StdTrait, StdType};
 use crate::symbol::LocalId;
 use crate::types::Type;
 
-/// The reference to a guard of a `RefCell`, a lock or a heap that `call` derefs, where it does.
+/// The reference to a guard of a `RefCell`, a lock or a heap, or to a counted pointer, that `call`
+/// derefs, where it does.
 pub fn dereferenced_guard<'ir>(
     call: &Call,
     arguments: &'ir [Expression],
@@ -19,7 +24,7 @@ pub fn dereferenced_guard<'ir>(
     let derefs = matches!(
         call.item,
         CallItem::Std(StdItem::Cell(
-            CellFunction::RefDeref | CellFunction::RefMutDeref
+            CellFunction::RefDeref | CellFunction::RefMutDeref | CellFunction::RcDeref
         )) | CallItem::TraitMethod {
             trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut),
             ..
@@ -37,11 +42,58 @@ pub fn dereferenced_guard<'ir>(
                     | StdType::MutexGuard
                     | StdType::RwLockReadGuard
                     | StdType::RwLockWriteGuard
-                    | StdType::PeekMut,
+                    | StdType::PeekMut
+                    | StdType::Rc,
                 _
             )
         ))
     .then_some(guard)
+}
+
+/// The reference to a lazy cell or lock whose value `call` gives, making it where it was not.
+pub fn forced_lazy<'ir>(call: &Call, arguments: &'ir [Expression]) -> Option<&'ir Expression> {
+    let forces = matches!(
+        call.item,
+        CallItem::Std(StdItem::Once(
+            OnceFunction::LazyForce | OnceFunction::LazyForceMut
+        )) | CallItem::TraitMethod {
+            trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut),
+            ..
+        }
+    );
+    let [lazy] = arguments else {
+        return None;
+    };
+    (forces
+        && matches!(
+            lazy.ty.peel_references(),
+            Type::Std(StdType::LazyCell | StdType::LazyLock, _)
+        ))
+    .then_some(lazy)
+}
+
+/// The type parameter or the projection a part of which `call`, of `arguments`, lends to change, by
+/// the impl of `IndexMut`, `DerefMut`, `AsMut` or `BorrowMut` a bound proves: the impl gives the part
+/// where it lies in what generic code hands it.
+pub fn lends_to_change_by_bound<'ir>(
+    call: &Call,
+    arguments: &'ir [Expression],
+) -> Option<&'ir Type> {
+    let CallItem::TraitMethod {
+        method: TraitMethodId::Std(method),
+        ..
+    } = &call.item
+    else {
+        return None;
+    };
+    let lends = matches!(
+        method.trait_id,
+        StdTrait::IndexMut
+            | StdTrait::DerefMut
+            | StdTrait::View(ViewTrait::AsMut | ViewTrait::BorrowMut)
+    );
+    let holder = arguments.first()?.ty.peel_references();
+    (lends && matches!(holder, Type::Parameter(_) | Type::Projection { .. })).then_some(holder)
 }
 
 /// The local that holds the guard a place is reached through where `inner` is its deref.

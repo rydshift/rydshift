@@ -64,6 +64,11 @@ impl<'ir> Lowering<'ir, '_> {
                         span,
                     );
                 }
+                if let ([argument], Some(target)) = (arguments, target)
+                    && let Some(made) = self.cow_of_place(argument, target, span, out)
+                {
+                    return made;
+                }
                 // A `Box<dyn Error>` is made of text or of an error, which it then owns.
                 if target.is_some_and(boxes_error)
                     && let Some(source) = arguments.first()

@@ -49,6 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if !self.places_its_borrows(&call.item)
             && !self.places_text(&call.item, arguments, output)
             && dereferenced_guard(call, arguments).is_none()
+            && !self.lent_to_change_by_bound(call, arguments, output)
         {
             self.unplaced_given(call, output, arguments, span);
         }

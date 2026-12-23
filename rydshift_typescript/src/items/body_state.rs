@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use rydshift_ir::body::Body;
+use rydshift_ir::places::formatted_elements;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::translation::Bounds;
 
@@ -19,6 +20,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.matched_alternatives.borrow_mut().clear();
         self.proof_dictionaries.borrow_mut().clear();
         self.body.set(Some(body));
+        self.unread.replace(formatted_elements(body));
         self.start_addressed_locals();
         self.start_place_addresses(body);
     }

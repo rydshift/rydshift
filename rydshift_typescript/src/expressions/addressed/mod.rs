@@ -19,6 +19,7 @@ use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+mod bounded;
 mod boxes;
 pub(crate) mod called;
 mod followed;
@@ -246,10 +247,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         } = &inner.kind
         {
             // `&*r` of a reference `r` that keeps its place is `r`.
-            if let ExpressionKind::Deref(referent) = &without_copy(place).kind
-                && self.addressed_reference(&referent.ty)
-            {
-                return self.compile_addressed(referent, keeping);
+            if let ExpressionKind::Deref(referent) = &without_copy(place).kind {
+                if self.addressed_reference(&referent.ty) {
+                    return self.compile_addressed(referent, keeping);
+                }
+                // So is one of a `&mut` of a type parameter, which is an object or its place's `Ref`.
+                if generic_pointee(&pointee)
+                    && matches!(referent.ty, Type::Reference { mutable: true, .. })
+                    && matches!(without_copy(referent).kind, ExpressionKind::Local(_))
+                {
+                    return self.compile_expr(referent);
+                }
             }
             let lying = self.borrowed_address(inner, place, self.place_within(inner.span));
             if lying.is_none()
@@ -270,7 +278,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }
                 self.reached_through(place, &pointee);
             }
-            let value = self.compile_expr(place);
+            // A reference to a reference that keeps its place refers to that one's `Ref`.
+            let value = self.compile_held(place);
             let fixed = self
                 .js
                 .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value]);
@@ -311,7 +320,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return self.literal_text(text, constant.body.value.span);
         }
-        if let Some(placed) = self.placed_lent(inner).or_else(|| self.placed_index(inner)) {
+        if let Some(placed) = self
+            .placed_lent(inner)
+            .or_else(|| self.placed_by_bound(inner, &pointee))
+            .or_else(|| self.placed_index(inner))
+        {
             return self.generic_part(placed, &pointee);
         }
         self.given_through(inner, &pointee);

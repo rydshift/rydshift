@@ -13,6 +13,7 @@ import { toVec } from "../vec/basics.ts";
 import { RustString } from "../string/rust-string.ts";
 import { from as fromRustString } from "../string/basics.ts";
 import { heldPlace, placed, replacedByClone } from "../mem/clone-from.ts";
+import { fixed } from "../ptr/ptr.ts";
 import { cloneInto } from "./clone-into.ts";
 
 /**
@@ -36,6 +37,21 @@ export interface ToOwned<B, O> {
 /** `Deref`: what the `Cow` borrows, or the borrow of what it owns. */
 export function deref<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): B {
 	return borrowed(self, owned);
+}
+
+/** `Deref` of a `Cow` whose borrow is the `Ref` of where what it borrows lies: the value of that. */
+export function derefHeld<B, O>(self: Cow<Ref<B>, NoInfer<O>>, owned: ToOwned<B, O>): B {
+	return self.tag === "Borrowed" ? self[0].v : owned.owned_0.borrow(self[0]);
+}
+
+/** `owned`, the `ToOwned` of a value, as that of a `Cow` whose borrow is the `Ref` of where one lies. */
+export function HeldOwned<B, O>(owned: ToOwned<B, O>): ToOwned<Ref<B>, O> {
+	return {
+		toOwned: (borrow) => owned.toOwned(borrow.v),
+		cloneInto: (borrow, target) => cloneInto(owned, borrow.v, target),
+		owned_0: { borrow: (value) => fixed(owned.owned_0.borrow(value)) },
+		Owned_drop: owned.Owned_drop,
+	};
 }
 
 /** `to_mut`: what the `Cow` owns, made by `to_owned` of what it borrows first where it borrows. */
@@ -162,16 +178,16 @@ export function Default<B, O>(_owned: ToOwned<B, O>, ownedDefault: Default<O>): 
 }
 
 /** Text a `Cow` of `str` is compared with: a `str`, a `String` as text or as an object, or a `Cow`. */
-type Text = string | RustString | Cow<string, string | RustString>;
+type Text = string | RustString | Ref<string> | Cow<string | Ref<string>, string | RustString>;
 
 function textOf(value: Text): string {
 	if (typeof value === "string") return value;
 	if (value instanceof RustString) return value.text;
-	return textOf(value[0]);
+	return "tag" in value ? textOf(value[0]) : value.v;
 }
 
 /** The text a `Cow<str>` owns or borrows, moved into an owning text representation. */
-export function intoText(value: Cow<string, string | RustString>): string {
+export function intoText(value: Cow<string | Ref<string>, string | RustString>): string {
 	return textOf(value);
 }
 
@@ -179,11 +195,9 @@ export function intoText(value: Cow<string, string | RustString>): string {
  * `Display` of a `Cow` of `str`, whose `to_string` the standard library specializes to a copy of
  * its text.
  */
-export function DisplayText(
-	borrowedDisplay: Display<string>,
-	owned: ToOwned<string, string | RustString>,
-	ownedDisplay: Display<string | RustString>,
-): Display<Cow<string, string | RustString>> {
+export function DisplayText<B extends string | Ref<string>, O extends string | RustString>(
+	borrowedDisplay: Display<B>, owned: ToOwned<B, O>, ownedDisplay: Display<O>,
+): Display<Cow<B, O>> {
 	return {
 		...Display(borrowedDisplay, owned, ownedDisplay),
 		specToString: (value) => fromRustString(textOf(value)),
