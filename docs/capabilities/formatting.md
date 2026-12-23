@@ -17,7 +17,7 @@
 | `fixtures::issue_formatting` | held | held | not held | not held |
 | `fixtures::mutable_runs_debug` | held | held | not held | not held |
 | `fixtures::owned_dyn_debug` | held | held | not held | not held |
-| `fixtures::owner_addresses` | held | held | not held | not held |
+| `fixtures_addresses::owner_addresses` | held | held | not held | not held |
 | `fixtures::radix_formatting` | held | held | not held | not held |
 | `fixtures::slice_writer` | held | held | not held | not held |
 | `fixtures::std_format_objects` | held | held | not held | not held |

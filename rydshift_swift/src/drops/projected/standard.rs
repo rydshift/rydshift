@@ -4,6 +4,7 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::c_str::CStrType;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type, Tys};
@@ -141,11 +142,19 @@ pub(super) fn deref_target(ty: &Type) -> Option<Type> {
 
 /// What a standard `ToOwned` impl owns: text and slices have their collection types, while the
 /// blanket impl owns another value of its cloned self type.
+/// The path type `kind`, which takes no type arguments.
+fn path(kind: PathType) -> Type {
+    Type::Std(StdType::Path(kind), Tys::new(Vec::new()))
+}
+
 fn owned_type(proof: &Proof) -> Option<Type> {
     match &proof.trait_ref.self_ty {
         Type::Str => Some(Type::Std(StdType::String, Tys::new(Vec::new()))),
         Type::Slice(element) => Some(Type::Std(StdType::Vec, Tys::new(vec![(**element).clone()]))),
         Type::Std(StdType::CStr(CStrType::CStr), _) => Some(c_str(CStrType::CString)),
+        // Operating-system text and a path own their bytes in the buffer of the same kind.
+        Type::Std(StdType::Path(PathType::OsStr), _) => Some(path(PathType::OsString)),
+        Type::Std(StdType::Path(PathType::Path), _) => Some(path(PathType::PathBuf)),
         self_ty
             if proof.nested.iter().any(|nested| {
                 nested.trait_ref.trait_id == TraitId::Std(StdTrait::Clone)

@@ -1,4 +1,4 @@
-//! Covers: fixtures::given_addresses.
+//! Covers: fixtures_addresses::given_addresses.
 //! The addresses of references the standard library gives to values held by value: of the
 //! elements of a vector, a slice and an array, the values of hash and tree maps, the elements of
 //! sets and of a deque that wraps around its buffer, each where the element lies, also of a slice

@@ -44,6 +44,18 @@ impl SwiftCodegen<'_> {
                 vec![swift(source)?],
             )));
         }
+        // A box gives up what it holds to the `Rc` or `Arc` made of it. A boxed function is the
+        // runtime's object of it, which no `Rc` of one holds.
+        if *std_type == StdType::Rc
+            && let Type::Std(StdType::Box, boxed) = source
+            && boxed.first() == Some(held)
+            && !matches!(held, Type::Function { .. })
+        {
+            return Some(Some(runtime_type(
+                Runtime::Conversion(Conversion::RcFromBox),
+                vec![swift(held)?],
+            )));
+        }
         // `From<&Option<T>>` of `Option<&T>` and `From<&mut Option<T>>` of `Option<&mut T>`.
         if *std_type == StdType::Option
             && let Type::Reference { mutable, pointee } = source

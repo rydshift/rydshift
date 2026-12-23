@@ -1,4 +1,4 @@
-//! Covers: fixtures::replaced_places.
+//! Covers: fixtures_addresses::replaced_places.
 //! Raw pointers to places a function gives new values whole while the pointers live: a variable,
 //! a part of one whose holder is assigned, an element, through a closure and in a loop. The
 //! pointer reads what the place holds now, and what moved out of the place stays what it was.

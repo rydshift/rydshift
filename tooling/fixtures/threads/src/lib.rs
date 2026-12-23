@@ -2,7 +2,7 @@
 //! compiled for them, whose threads share its memory, each in a worker of its own. Each
 //! `pub mod` is a fixture module, as in `fixtures`.
 
-#![feature(thread_id_value)]
+#![feature(closure_track_caller, thread_id_value)]
 
 pub mod threads_channels_generic;
 pub mod threads_closure_cleanup;
@@ -16,3 +16,4 @@ pub mod threads_payloads;
 pub mod threads_poisoned_futures;
 pub mod threads_shared;
 pub mod threads_spawned;
+pub mod threads_tracked;

@@ -1,4 +1,4 @@
-//! Covers: fixtures::shared_addresses.
+//! Covers: fixtures_addresses::shared_addresses.
 //! The addresses of shared references to values held by value: a parameter's, compared with the
 //! address of the place it was made of, written by `{:p}` and cast to an integer; one a function
 //! gives back, one a local is given again, one of a field at its offset in the value, two of the

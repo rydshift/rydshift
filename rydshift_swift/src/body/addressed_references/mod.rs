@@ -24,6 +24,7 @@ pub(crate) mod standing;
 mod uses;
 
 use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::{Code, Function, Param};
 use rydshift_ir::places::{Keeping, Parameter, formatted_guard, formatted_reference, read_again};
@@ -272,6 +273,19 @@ impl<'ir> Lowering<'ir, '_> {
                     self.unplaced_addressed(fixed(value), pointee, keeping, span)
                 }
             });
+        }
+        // A reference made of a raw pointer is the `MutRef` the pointer is, which keeps its place.
+        if let ExpressionKind::Coerce {
+            kind: CoercionKind::PointerReference { check },
+            operand,
+        } = &inner.kind
+            && !matches!(pointee.as_ref(), Type::Slice(_))
+        {
+            let lent = Type::Reference {
+                mutable: true,
+                pointee: pointee.clone(),
+            };
+            return self.pointer_reference(operand, check.as_ref(), &lent, span, out);
         }
         if let Some(placed) = self.placed_by_bound(inner, pointee, out) {
             return placed;

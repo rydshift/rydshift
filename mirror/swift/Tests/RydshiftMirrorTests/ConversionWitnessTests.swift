@@ -215,3 +215,8 @@ private enum AbandonedGlue: DropGlue {
     #expect(made.elements == [1, 2])
     #expect(abandonedGatherings == [[1]])
 }
+
+@Test(.stdLocations) func anRcMadeOfABoxSharesWhatTheBoxHeld() throws {
+    let shared = try converted(Box(Int32(9)), RcFromBox<Int32>.self)
+    #expect(shared.value == 9)
+}

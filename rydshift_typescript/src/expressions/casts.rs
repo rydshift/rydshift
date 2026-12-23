@@ -220,6 +220,19 @@ impl<'a> TsCodegen<'_, 'a> {
             if *std_type == StdType::Box && made_from_part {
                 return value;
             }
+            // A box gives up what it holds to the `Rc` or `Arc` made of it, a cell its value.
+            if *std_type == StdType::Rc
+                && let Type::Std(StdType::Box, boxed) = source
+                && let Some(held) = boxed.first()
+                && parts.first() == Some(held)
+            {
+                let value = if self.celled_box_type(source) {
+                    self.js.call(self.runtime(RuntimeValue::Deref), [value])
+                } else {
+                    value
+                };
+                return self.held_made(StdType::Rc, held, value);
+            }
             if *std_type == StdType::Option && made_from_part {
                 return self.js.call(self.runtime(RuntimeValue::Some), [value]);
             }

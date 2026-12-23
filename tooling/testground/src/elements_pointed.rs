@@ -1,4 +1,4 @@
-//! Covers: fixtures::element_pointers.
+//! Covers: fixtures_addresses::element_pointers.
 //! Pointers at the elements of slices, arrays and vectors made by `as_ptr` and `as_mut_ptr`, read
 //! and written through.
 

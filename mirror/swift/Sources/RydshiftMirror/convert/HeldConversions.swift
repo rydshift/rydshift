@@ -36,6 +36,14 @@ public enum RcFromValue<Held>: FromWitness {
     public static func from(_ value: Held) throws(Panic) -> Rc<Held> { Rc(value) }
 }
 
+/// `From<Box<T>>` of `Rc<T>` and `Arc<T>`: what the box held, shared.
+public enum RcFromBox<Held>: FromWitness {
+    public typealias Value = Rc<Held>
+    public typealias Source = Box<Held>
+
+    public static func from(_ value: Box<Held>) throws(Panic) -> Rc<Held> { Rc(value.value) }
+}
+
 /// `From<T>` of `Cell<T>`.
 public enum CellFromValue<Held>: FromWitness {
     public typealias Value = Cell<Held>

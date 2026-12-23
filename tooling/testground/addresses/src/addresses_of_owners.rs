@@ -1,4 +1,4 @@
-//! Covers: fixtures::owner_addresses.
+//! Covers: fixtures_addresses::owner_addresses.
 //! `{:p}` of what owns what it points at: a box writes where its value lies, which a move of the
 //! box leaves as it is, and an `Rc` or an `Arc` where its clones' value does. A pointer to a trait
 //! object, a closure's included, writes its vtable beside that, and one to a slice or text its

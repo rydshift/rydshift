@@ -1,4 +1,4 @@
-//! Covers: fixtures::raw_pointers.
+//! Covers: fixtures_addresses::raw_pointers.
 //! Raw pointers at whole values: made of references and null, compared by address, erased to
 //! `*const ()`, read and written through, written by `{:p}` and `Debug` where null, hashed and
 //! ordered, held by an `AtomicPtr`, given by `Arc::into_raw` and taken back by `from_raw`, made

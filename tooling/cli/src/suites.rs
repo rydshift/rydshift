@@ -280,6 +280,17 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // A program that reads the addresses of pointers to values held by value, which decides how
+    // it holds every reference to them.
+    Suite {
+        package: "fixtures_addresses",
+        directory: "tooling/fixtures/addresses",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // A program whose generic code makes pointers of places and reads their addresses, which
     // reach any place of the crate.
     Suite {

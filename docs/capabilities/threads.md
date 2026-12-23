@@ -23,4 +23,5 @@ Threads, the sync primitives, thread locals and atomics. What each status means 
 | `fixtures_threads::threads_poisoned_futures` | held | held | not held | not held |
 | `fixtures_threads::threads_shared` | held | held | not held | not held |
 | `fixtures_threads::threads_spawned` | held | held | not held | not held |
+| `fixtures_threads::threads_tracked` | held | held | not held | not held |
 | `testground::sync_state` | held | held | not held | not held |

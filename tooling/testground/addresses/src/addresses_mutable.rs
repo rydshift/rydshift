@@ -1,4 +1,4 @@
-//! Covers: fixtures::mutable_addresses.
+//! Covers: fixtures_addresses::mutable_addresses.
 //! The addresses of mutable references to values held by value: a mutable borrow lies where the
 //! place it borrows does, which a shared borrow of the place, a reborrow handed to a function and
 //! a pointer made of it share, a field past its struct's start by its offset and an element of an

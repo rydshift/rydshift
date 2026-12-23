@@ -1,4 +1,4 @@
-//! Covers: fixtures::raw_objects.
+//! Covers: fixtures_addresses::raw_objects.
 //! Raw pointers at objects every back end holds by identity, and at values: compared, hashed,
 //! ordered and written by `{:p}` by the address of a vector, erased to `*const ()`, held by an
 //! `AtomicPtr`, given by `Rc::into_raw`, null, and read and written through where they point at

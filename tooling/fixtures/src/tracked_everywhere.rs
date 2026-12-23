@@ -3,7 +3,7 @@
 //! `skip_while`, `map_while`, `scan`, `flat_map` and `repeat_with`, a slice's `split` and
 //! `chunk_by`, `binary_search_by` and `dedup_by`, a deque's `retain_mut`, a sort's and a
 //! selection's key, which each comparison calls twice, a closure a search of text calls as its
-//! iterator steps, a thread's, and a `fold` over a chain. The same through the program's generic
+//! iterator steps, and a `fold` over a chain. The same through the program's generic
 //! code, by value and by borrow, and from a field.
 
 use std::collections::VecDeque;
@@ -195,25 +195,6 @@ fn sorted(values: [u8; 4]) {
     println!("{sorting:?}");
 }
 
-/// A thread calls its closure once it starts. Where threads are islands this is one.
-fn threaded() {
-    let started = std::thread::spawn(
-        #[track_caller]
-        || {
-            at("started", Location::caller());
-            7_u8
-        },
-    );
-    println!("{:?}", started.join());
-    std::thread::scope(|scope| {
-        let scoped = scope.spawn(
-            #[track_caller]
-            || at("scoped", Location::caller()),
-        );
-        println!("{:?}", scoped.join());
-    });
-}
-
 fn searched(text: &str) {
     let dashed = #[track_caller]
     |character: char| {
@@ -234,7 +215,6 @@ pub fn main() {
     sequences(values);
     sorted(values);
     searched("a-b-c-");
-    threaded();
     let summing = #[track_caller]
     |sum: u32, value: u8| {
         at("summing", Location::caller());

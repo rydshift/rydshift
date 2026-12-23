@@ -1,0 +1,13 @@
+//! Parity fixtures of the addresses of pointers to values held by value. Which types a crate reads
+//! the addresses of decides how it holds every reference to them, so they are a crate of their own,
+//! which leaves `fixtures` holding them as values. Each `pub mod` is a fixture module, as in
+//! `fixtures`.
+
+pub mod element_pointers;
+pub mod given_addresses;
+pub mod mutable_addresses;
+pub mod owner_addresses;
+pub mod raw_objects;
+pub mod raw_pointers;
+pub mod replaced_places;
+pub mod shared_addresses;
