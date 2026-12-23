@@ -154,14 +154,21 @@ impl Lowering<'_, '_> {
         if own == theirs {
             return Some(value);
         }
-        let value = if self.settled(&value) {
-            value
-        } else {
-            self.spill(value, out)
-        };
         let (from, to) = match toward {
             Toward::Callee => (&own, &theirs),
             Toward::Caller => (&theirs, &own),
+        };
+        let value = if self.settled(&value) {
+            value
+        } else {
+            // Its type says what an empty row in it is of.
+            let name = self.fresh("crossed");
+            out.push(Statement::Let {
+                name: name.clone(),
+                ty: Some(from.clone()),
+                value: Some(value),
+            });
+            SwiftExpression::Name(name)
         };
         let crossed = recast(value, from, to, &|_, _| false);
         if crossed.is_none() {

@@ -16,11 +16,13 @@ use super::{CallProxies, SLOT_MOVING, SLOT_READING, inout};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::addressed_references::{fixed, unplaced_slice};
+use crate::items::recast::recast;
 use crate::runtime::island::IslandMember;
 use crate::runtime::thrown::panics;
 use crate::runtime::{IslandType, Runtime};
 use crate::swift::{Expression, Literal, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
+use crate::types::passed::WrittenFor;
 
 impl<'ir> SwiftCodegen<'ir> {
     /// What the island lends to change behind a mutable reference of type `ty`, which it moved to
@@ -222,6 +224,25 @@ impl<'ir> SwiftCodegen<'ir> {
                 .tried(),
         ));
         let given = Expression::Name(calling).call(arguments).tried();
+        // The island is written each slice inside what the method gives as the slice.
+        let own = self.called_by_program(|| self.swift_type(&method.output, Some(place)))?;
+        let plain = self.written_for(WrittenFor::Values, || {
+            self.swift_type(&method.output, Some(place))
+        })?;
+        let inside = !matches!(method.output, Type::Reference { .. });
+        let given = if own != plain
+            && inside
+            && let Some(crossed) = recast(Expression::name("given"), &own, &plain, &|_, _| false)
+        {
+            statements.push(Statement::Let {
+                name: "given".to_owned(),
+                ty: None,
+                value: Some(given),
+            });
+            crossed
+        } else {
+            given
+        };
         let output = inout(Expression::name(&call).member("output"));
         let written = match &method.answered {
             // Each value of a slot the answer holds is kept as a new entry, and each island
