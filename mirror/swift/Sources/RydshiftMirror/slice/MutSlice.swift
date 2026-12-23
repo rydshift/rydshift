@@ -343,6 +343,11 @@ public struct MutSlice<Subject> {
         )
     }
 
+    /// The runs `runs` gives of `shared`, each as the window of these elements it is.
+    public func placing(_ runs: Iter<ArraySlice<Subject>>) -> MapIter<ArraySlice<Subject>, MutSlice<Subject>> {
+        runs.map { (run: ArraySlice<Subject>) throws(Panic) in self.narrowed(to: run) }
+    }
+
     /// The window of these elements `written`, a part of `shared`, holds; elements of no part of
     /// them are a slice of their own.
     func narrowed(to written: ArraySlice<Subject>) -> MutSlice<Subject> {

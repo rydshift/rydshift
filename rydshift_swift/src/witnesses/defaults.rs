@@ -53,9 +53,13 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if let Type::Slice(element) = &**pointee => Runtime::Slices
-                .ty(vec![self.swift_type(element, Some(span))?])
-                .member("Default", Vec::new()),
+            } if let Type::Slice(element) = &**pointee => if self.held_reference(ty) {
+                Runtime::MutSlice
+            } else {
+                Runtime::Slices
+            }
+            .ty(vec![self.swift_type(element, Some(span))?])
+            .member("Default", Vec::new()),
             Type::Reference {
                 mutable: true,
                 pointee,

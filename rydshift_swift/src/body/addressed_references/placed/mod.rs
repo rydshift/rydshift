@@ -5,6 +5,7 @@
 //! getters are in `collections.rs`.
 
 pub(super) mod collections;
+mod runs;
 
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::std_methods::StdTraitMethodName;

@@ -354,7 +354,14 @@ impl<'ir> Lowering<'ir, '_> {
         // writer's priority; any other reader is copied by the writer.
         let copied = match (CopyReader::of(read_type), CopyWriter::of(write_type)) {
             (CopyReader::Slice, _) => reads.member("copySlice").call(vec![
-                place(reader, reader_operand),
+                if self.module.held_reference(read_type) {
+                    Runtime::MutSlice
+                        .value()
+                        .member("reslicing")
+                        .call(vec![place(reader, reader_operand)])
+                } else {
+                    place(reader, reader_operand)
+                },
                 place(writer, writer_operand),
                 write_witness(self)?,
             ]),

@@ -70,7 +70,15 @@ impl<'ir> Lowering<'ir, '_> {
         derefed.push(if inner.reads() {
             Statement::Let {
                 name,
-                ty: Some(self.ty(&deref.call.ty, span)?),
+                // The pattern reads the value of what it is lent.
+                ty: Some(match &deref.call.ty {
+                    Type::Reference { pointee, .. }
+                        if self.module.held_reference(&deref.call.ty) =>
+                    {
+                        self.ty(pointee, span)?
+                    }
+                    ty => self.ty(ty, span)?,
+                }),
                 value: Some(given),
             }
         } else {

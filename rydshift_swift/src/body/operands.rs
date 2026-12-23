@@ -104,12 +104,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Type::Reference {
                     mutable: false,
                     pointee,
-                } if !kept
-                    && self.module.held_reference(&operand.ty)
-                    && self.holds_addressed(operand) =>
-                {
-                    pointee
-                }
+                } if !kept && self.module.held_reference(&operand.ty) => pointee,
                 _ => &operand.ty,
             };
             // A kept reference is handed as the `MutRef`, or the `MutSlice`, of its place.

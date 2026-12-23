@@ -12,6 +12,7 @@ use crate::swift::{
     Expression as SwiftExpression, Generic, Param, Relation, Requirement, Type as SwiftType,
 };
 use crate::types::parameter;
+use crate::types::passed::WrittenFor;
 
 impl SwiftCodegen<'_> {
     /// The value of the const parameter `id` where the code being generated is handed it.
@@ -76,7 +77,8 @@ impl SwiftCodegen<'_> {
             requirements.push(Requirement {
                 left: const_kind(&param.id).member("Value", Vec::new()),
                 relation: Relation::Same,
-                right: self.swift_type(ty, Some(place))?,
+                // A const argument is a value of the program's text, whose place nothing reads.
+                right: self.written_for(WrittenFor::Values, || self.swift_type(ty, Some(place)))?,
             });
             generics.push(Generic {
                 name: const_kind_name(&param.id),

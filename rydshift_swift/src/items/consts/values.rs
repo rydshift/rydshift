@@ -15,6 +15,7 @@ use crate::swift::{
     Declaration, Expression as SwiftExpression, Function as SwiftFunction, Statement,
     Type as SwiftType,
 };
+use crate::types::passed::WrittenFor;
 
 /// The enum of a module that gives the `index`th constant the module hands a witness.
 fn const_value_enum(index: usize) -> String {
@@ -72,7 +73,8 @@ impl SwiftCodegen<'_> {
             Some(index) => index,
             None => {
                 let index = self.const_values.borrow().len();
-                let given = self.swift_type(ty, Some(span))?;
+                let given =
+                    self.written_for(WrittenFor::Values, || self.swift_type(ty, Some(span)))?;
                 let declaration = Declaration::Witness {
                     name: const_value_enum(index),
                     generics,

@@ -2,12 +2,14 @@
 //! island's or another crate's, which holds a shared reference inside a value as the value where
 //! the crate keeps the place it was made of, or the other way around.
 
+use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
+use crate::body::addressed_references::given::gives_buffer;
 use crate::items::recast::recast;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::passed::WrittenFor;
@@ -60,7 +62,19 @@ impl Lowering<'_, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         if function.output.mentions_parameters() {
-            return Some(given);
+            // Generic code gives a reference to a type parameter whose place it does not keep as
+            // the value, which a slice is where the caller keeps its place.
+            let mut declared = Vec::new();
+            function.output.shared_pointees(&mut declared);
+            let valued = declared.iter().any(|pointee| {
+                matches!(pointee, Type::Parameter(_) | Type::Projection { .. })
+                    && !self.module.addressed_pointee(pointee)
+            });
+            return if valued && !matches!(output, Type::Reference { .. }) {
+                self.made_of_values(given, output, span, out)
+            } else {
+                Some(given)
+            };
         }
         let whose = self.module.writer_of(function);
         self.apart(given, output, (whose, Toward::Caller), span, out)
@@ -73,7 +87,7 @@ impl Lowering<'_, '_> {
         &mut self,
         made: SwiftExpression,
         output: &Type,
-        arguments: &[Expression],
+        (item, arguments): (&CallItem, &[Expression]),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -84,16 +98,31 @@ impl Lowering<'_, '_> {
         output.shared_pointees(&mut held);
         held.retain(|pointee| self.module.addressed_slice(pointee));
         if held.is_empty()
-            || held
-                .iter()
-                .any(|pointee| self.handed_reference(pointee, arguments, span))
+            || !gives_buffer(item)
+                && held
+                    .iter()
+                    .any(|pointee| self.handed_reference(pointee, arguments, span))
         {
             return Some(made);
         }
+        self.made_of_values(made, output, span, out)
+    }
+
+    /// `made`, of `output` with each reference inside it as the value, as the crate holds it.
+    fn made_of_values(
+        &mut self,
+        made: SwiftExpression,
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         let own = self.ty(output, span)?;
         let plain = self.module.written_for(WrittenFor::Values, || {
             self.module.swift_type(output, Some(span))
         })?;
+        if own == plain {
+            return Some(made);
+        }
         let made = if self.settled(&made) {
             made
         } else {

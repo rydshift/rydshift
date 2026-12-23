@@ -8,6 +8,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::item::Code;
 use rydshift_ir::places::{Enclosing, Parameter, Receiving, bound_params, carried_back};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
@@ -49,7 +50,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CallItem::TraitMethod {
                 method: TraitMethodId::Std(_),
                 ..
-            } => self.handed_reference(pointee, arguments, span),
+            } => !gives_buffer(&call.item) && self.handed_reference(pointee, arguments, span),
         }
     }
 
@@ -345,4 +346,20 @@ pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
         });
     }
     None
+}
+
+/// Whether `item` gives a part of what a reader or a writer of the standard library's buffers, which
+/// is its own whatever it reads.
+pub(crate) fn gives_buffer(item: &CallItem) -> bool {
+    match item {
+        CallItem::Std(StdItem::Io(_)) => true,
+        CallItem::TraitMethod {
+            method: TraitMethodId::Std(method),
+            ..
+        } => method.trait_id == StdTrait::BufRead,
+        CallItem::Std(_)
+        | CallItem::Host(_)
+        | CallItem::Function(_)
+        | CallItem::TraitMethod { .. } => false,
+    }
 }

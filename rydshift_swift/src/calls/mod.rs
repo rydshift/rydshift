@@ -61,12 +61,14 @@ mod vecs;
 mod views;
 mod waker_fn;
 
+use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::HostCall;
 use rydshift_ir::places::dereferenced_guard;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hint::HintFunction;
+use rydshift_ir::std_item::io::IoReadMethod;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::SpanId;
@@ -172,6 +174,10 @@ impl<'ir> Lowering<'ir, '_> {
                     let made = self.caller_handed(made, call, span)?;
                     return self.given_by_bound(made, call, &expression.ty, span);
                 }
+                if let Some(runs) = self.placed_runs(*item, call, arguments, expression, out) {
+                    let made = runs?;
+                    return self.given_by_bound(made, call, &expression.ty, span);
+                }
                 let kept = self.generic_operands(arguments, span);
                 let fed = self.fed_closures(arguments);
                 let made = self.keeping(kept, |lowering| {
@@ -180,14 +186,32 @@ impl<'ir> Lowering<'ir, '_> {
                 self.std_closures.truncate(fed);
                 let made = made?;
                 let made = self.caller_handed(made, call, span)?;
-                let made = self.given_by_library(made, &expression.ty, arguments, span, out)?;
+                let made = self.given_by_library(
+                    made,
+                    &expression.ty,
+                    (&call.item, arguments),
+                    span,
+                    out,
+                )?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::TraitMethod {
                 method: TraitMethodId::Std(method),
                 ..
             } => {
-                let kept = self.generic_operands(arguments, span);
+                let mut kept = self.generic_operands(arguments, span);
+                // An adapter of the library's holds the readers it is made of.
+                if matches!(
+                    method.method,
+                    StdTraitMethodName::IoRead(
+                        IoReadMethod::Bytes | IoReadMethod::Chain | IoReadMethod::Take
+                    )
+                ) {
+                    kept = arguments
+                        .iter()
+                        .filter(|argument| self.module.held_reference(&argument.ty))
+                        .collect();
+                }
                 let fed = self.fed_closures(arguments);
                 let made = self.keeping(kept, |lowering| {
                     lowering.std_trait_method(*method, call, arguments, span, out)
@@ -195,7 +219,13 @@ impl<'ir> Lowering<'ir, '_> {
                 self.std_closures.truncate(fed);
                 let made = made?;
                 let made = self.caller_handed(made, call, span)?;
-                let made = self.given_by_library(made, &expression.ty, arguments, span, out)?;
+                let made = self.given_by_library(
+                    made,
+                    &expression.ty,
+                    (&call.item, arguments),
+                    span,
+                    out,
+                )?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::TraitMethod {
@@ -225,7 +255,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// Records each closure among `arguments` of a standard call with what the call feeds it:
     /// what its receiver yields or holds. Gives how many were recorded before.
-    fn fed_closures(&mut self, arguments: &'ir [Expression]) -> usize {
+    pub(crate) fn fed_closures(&mut self, arguments: &'ir [Expression]) -> usize {
         let before = self.std_closures.len();
         let fed = arguments
             .first()
@@ -255,7 +285,7 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// `made`, the runtime call a standard function's family made, handed `call`'s location where
     /// Rust tracks its caller and the family did not hand it.
-    fn caller_handed(
+    pub(crate) fn caller_handed(
         &mut self,
         made: SwiftExpression,
         call: &Call,
@@ -267,7 +297,7 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    fn std_call(
+    pub(crate) fn std_call(
         &mut self,
         item: StdItem,
         call: &'ir Call,
