@@ -2,7 +2,7 @@
 //! that move.
 
 use std::cell::OnceCell;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock, RwLock};
 use std::{string::String, thread, vec::Vec};
 
@@ -206,5 +206,48 @@ fn a_loan_that_ends_before_the_first_call_leaves_the_cell_to_it() -> Result<(), 
     assert_eq!(act(161, UNLOAN, &[])?, [1, 0]);
     drop(held);
     assert_eq!(news()?, bytes(&[&161_u64.to_le_bytes(), &of(&8_u32)]));
+    Ok(())
+}
+
+#[test]
+fn a_call_is_granted_a_cell_only_where_it_then_reaches_it() -> Result<(), Fault> {
+    const FIRST: u64 = 1_000_000;
+    const LAST: u64 = 1_020_000;
+    // The cell the first call lends, and the last one the other thread asked for.
+    let (lent, asked) = (AtomicU64::new(0), AtomicU64::new(0));
+    // Another thread's calls ask for the cell without pause, so that some ask as it leaves.
+    let asking = || -> Result<Option<u64>, Fault> {
+        loop {
+            let number = lent.load(Ordering::SeqCst);
+            if number == LAST {
+                return Ok(None);
+            }
+            let granted = number != 0 && act(number, LOAN, &[])? == [1];
+            asked.store(number, Ordering::SeqCst);
+            if granted {
+                if act(number, GET, &[])?.first() != Some(&1) {
+                    return Ok(Some(number));
+                }
+                act(number, UNLOAN, &[])?;
+            }
+        }
+    };
+    let unreached = thread::scope(|scope| -> Result<Option<u64>, Fault> {
+        let other = scope.spawn(asking);
+        for number in FIRST..LAST {
+            let held = Held::new();
+            let input = lent_cell(number, &of(&7_u32));
+            let _atomic: &AtomicU32 = Lent::lend(&mut Input::new(&input), &held)?;
+            lent.store(number, Ordering::SeqCst);
+            while asked.load(Ordering::SeqCst) != number && !other.is_finished() {
+                std::hint::spin_loop();
+            }
+            drop(held);
+            news()?;
+        }
+        lent.store(LAST, Ordering::SeqCst);
+        Ok(other.join().ok().transpose()?.flatten())
+    })?;
+    assert_eq!(unreached, None);
     Ok(())
 }

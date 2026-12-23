@@ -241,7 +241,7 @@ macro_rules! weak {
             impl<Value: ?Sized + Held + 'static> Forget for Weak<Value> {
                 fn forget(self) {
                     let at = address(self.as_ptr());
-                    if forgotten(at) {
+                    if forgotten(at, super::foreign::Counted::Weak) {
                         // Counted by the reference the other island holds for the program.
                         return crate::__rydshift_extern_core::mem::forget(self);
                     }

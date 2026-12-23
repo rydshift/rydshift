@@ -23,6 +23,13 @@ pub(super) const FOREIGN_WEAK: u8 = 3;
 /// The most words a pointer is, with its metadata.
 const WORDS: usize = 2;
 
+/// Which of an allocation's counts a reference is counted by.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Counted {
+    Strong,
+    Weak,
+}
+
 /// What the program asks of a link about an allocation it lends another crate's island.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Act {
@@ -110,23 +117,22 @@ pub(super) fn read_pointer<Value: ?Sized>(
 impl Links {
     /// Notes a reference to the allocation at `at` lent uncounted, which another crate's island
     /// shares with the program.
-    fn lent_foreign(&mut self, at: usize) {
-        let lent = self.foreign.entry(at).or_default();
+    fn lent_foreign(&mut self, at: usize, counted: Counted) {
+        let lent = self.foreign.entry((at, counted)).or_default();
         *lent = lent.saturating_add(1);
     }
 
-    /// Whether a reference lent at `at` is one `lent_foreign` noted, which this island holds no
-    /// link of: the loan of one is over.
-    fn foreign_over(&mut self, at: usize) -> bool {
-        if self.addresses.contains_key(&at) {
-            return false;
-        }
-        let Some(lent) = self.foreign.get_mut(&at) else {
+    /// Whether a reference lent at `at` is one `lent_foreign` noted: the loan of one is over. A
+    /// link of this island's may be of the same allocation, or of one freed where it is, so it
+    /// says nothing of the reference; as references of one allocation are alike, as many are
+    /// uncounted as were noted, whichever they are.
+    fn foreign_over(&mut self, at: usize, counted: Counted) -> bool {
+        let Some(lent) = self.foreign.get_mut(&(at, counted)) else {
             return false;
         };
         *lent = lent.saturating_sub(1);
         if *lent == 0 {
-            self.foreign.remove(&at);
+            self.foreign.remove(&(at, counted));
         }
         true
     }
@@ -142,7 +148,7 @@ macro_rules! foreign {
             use super::super::link::$module::Link;
             use super::super::pointers::$module::address;
             use super::super::with_links;
-            use super::{Act, Input, Malformed, read_pointer, write_pointer};
+            use super::{Act, Counted, Input, Malformed, read_pointer, write_pointer};
 
             /// A strong reference to the allocation another crate's island holds, as the
             /// program writes it, uncounted: one `lent` is counted by the reference that island
@@ -154,7 +160,7 @@ macro_rules! foreign {
             ) -> Result<Pointer<Value>, Malformed> {
                 let at = read_pointer::<Value>(input)?;
                 if lent {
-                    with_links(|links| links.lent_foreign(address(at)));
+                    with_links(|links| links.lent_foreign(address(at), Counted::Strong));
                 }
                 // SAFETY: `at` is the allocation of a strong reference the program holds through
                 // the other island, whose count is this one's, as said above.
@@ -168,7 +174,7 @@ macro_rules! foreign {
             ) -> Result<Weak<Value>, Malformed> {
                 let at = read_pointer::<Value>(input)?;
                 if lent {
-                    with_links(|links| links.lent_foreign(address(at)));
+                    with_links(|links| links.lent_foreign(address(at), Counted::Weak));
                 }
                 // SAFETY: as in `read_strong`, of a weak reference.
                 Ok(unsafe { Weak::from_raw(at) })
@@ -176,8 +182,8 @@ macro_rules! foreign {
 
             /// Whether a reference lent that is at `at` is one `read_strong` or `read_weak` read
             /// lent: it is forgotten uncounted as its loan ends.
-            pub(in super::super) fn forgotten(at: usize) -> bool {
-                with_links(|links| links.foreign_over(at))
+            pub(in super::super) fn forgotten(at: usize, counted: Counted) -> bool {
+                with_links(|links| links.foreign_over(at, counted))
             }
 
             impl<Value: ?Sized + Held + 'static> Link<Value> {

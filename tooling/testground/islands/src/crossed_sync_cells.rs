@@ -74,6 +74,14 @@ pub fn once_moved(name: OnceCell<String>) -> OnceCell<String> {
     name
 }
 
+pub fn appended(log: &Mutex<Vec<String>>, line: &str) {
+    set_aside!();
+    // Waits for a thread that holds it, so what two threads append is all there.
+    if let Ok(mut held) = log.lock() {
+        held.push(line.to_owned());
+    }
+}
+
 pub fn logged(log: &Mutex<Vec<String>>, line: &str) -> usize {
     set_aside!();
     match log.try_lock() {
@@ -250,7 +258,7 @@ fn threads() {
             scope.spawn(|| {
                 for _ in 0..50 {
                     added(&count);
-                    logged(&log, "line");
+                    appended(&log, "line");
                 }
             });
         }

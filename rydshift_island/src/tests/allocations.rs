@@ -112,10 +112,10 @@ fn text_given_back_from_a_copy_says_where_it_is() -> Result<(), Malformed> {
 }
 
 #[test]
-fn a_byte_before_text_that_is_neither_is_refused() {
-    let text = [&[2][..], &plain("a")].concat();
+fn a_byte_before_text_that_says_nothing_of_its_place_is_refused() {
+    let text = [&[3][..], &plain("a")].concat();
     let held = Held::new();
-    assert_eq!(lent::<&str>(&text, &held), Err(Malformed::Variant(2)));
+    assert_eq!(lent::<&str>(&text, &held), Err(Malformed::Variant(3)));
 }
 
 #[test]
@@ -168,12 +168,12 @@ fn vector_layout(capacity: u64) -> Vec<u8> {
 #[test]
 fn runs_of_one_allocation_are_as_far_apart_as_in_the_program() -> Result<(), Malformed> {
     let held = Held::new();
-    let whole: &[u32] = lent(&placed_run(0x5801, 0, &[1, 2, 3]), &held)?;
-    let piece: &[u32] = lent(&placed_run(0x5801, 1, &[2, 3]), &held)?;
+    let whole: &[u32] = lent(&placed_run(0x6101, 0, &[1, 2, 3]), &held)?;
+    let piece: &[u32] = lent(&placed_run(0x6101, 1, &[2, 3]), &held)?;
     assert_eq!((whole, piece), (&[1, 2, 3][..], &[2, 3][..]));
     assert_eq!(whole.as_ptr().wrapping_add(1), piece.as_ptr());
     let bytes = [&vector_layout(8)[..]].concat();
-    let vector: &Vec<u32> = lent(&[placed_run(0x5801, 0, &[1, 2, 3]), bytes].concat(), &held)?;
+    let vector: &Vec<u32> = lent(&[placed_run(0x6101, 0, &[1, 2, 3]), bytes].concat(), &held)?;
     assert_eq!((vector.as_slice(), vector.capacity()), (&[1, 2, 3][..], 8));
     Ok(())
 }
@@ -181,10 +181,10 @@ fn runs_of_one_allocation_are_as_far_apart_as_in_the_program() -> Result<(), Mal
 #[test]
 fn a_run_lent_to_change_is_changed_where_it_is_and_given_back() -> Result<(), Malformed> {
     let (before, during) = (Held::new(), Held::new());
-    let shared: &[u32] = lent(&placed_run(0x5901, 0, &[1, 2]), &before)?;
+    let shared: &[u32] = lent(&placed_run(0x6102, 0, &[1, 2]), &before)?;
     let at = shared.as_ptr();
     drop(before);
-    let changed: &mut [u32] = lent(&placed_run(0x5901, 0, &[1, 2]), &during)?;
+    let changed: &mut [u32] = lent(&placed_run(0x6102, 0, &[1, 2]), &during)?;
     assert_eq!(changed.as_ptr(), at);
     changed.reverse();
     let mut output = Vec::new();

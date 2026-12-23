@@ -151,7 +151,7 @@ struct Links {
     next: u64,
     /// How many references are lent uncounted to each allocation another crate's island shares
     /// with the program, by where its value is (`foreign.rs`).
-    foreign: BTreeMap<usize, usize>,
+    foreign: BTreeMap<(usize, foreign::Counted), usize>,
 }
 
 // A link stays once it holds nothing for the program, as the island may still hold the

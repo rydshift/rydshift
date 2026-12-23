@@ -87,7 +87,7 @@ fn the_codec_chains_no_lets_an_edition_2021_crate_refuses() {
                     .iter()
                     .any(|start| line.starts_with(start) && line.contains(" && "));
             assert!(!chained, "{path}: {line}");
-            condition = ["if ", "while ", "} else if "]
+            condition = ["if let ", "while let ", "} else if let "]
                 .iter()
                 .any(|start| line.starts_with(start))
                 && !line.ends_with('{');

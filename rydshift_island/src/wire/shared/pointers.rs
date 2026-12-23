@@ -262,7 +262,7 @@ macro_rules! shared {
             impl<Value: ?Sized + Held + 'static> Forget for Pointer<Value> {
                 fn forget(self) {
                     let at = address(Pointer::as_ptr(&self));
-                    if forgotten(at) {
+                    if forgotten(at, super::foreign::Counted::Strong) {
                         // Counted by the reference the other island holds for the program.
                         return crate::__rydshift_extern_core::mem::forget(self);
                     }

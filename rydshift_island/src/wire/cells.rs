@@ -125,6 +125,8 @@ struct Entry {
     /// left to let go of once they are over (`loans.rs`).
     loans: u32,
     orphan: Option<Orphan>,
+    /// Whether the last call that reaches it is sending it home, so no other is granted it.
+    leaving: bool,
     /// Where the cell is another crate's island's, the values it is the first cell of there, by
     /// the bits of their types' identities (`foreign.rs`).
     foreign: Option<Vec<(u128, usize)>>,
@@ -157,6 +159,7 @@ impl Entry {
             shared: false,
             holders: Vec::new(),
             loans: 0,
+            leaving: false,
             orphan: None,
             foreign: None,
         }

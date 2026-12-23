@@ -76,13 +76,15 @@ impl Orphan {
         body(&mut self.0.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
-    /// Whether another call still reaches cell `number`, which stays here until that is over.
+    /// Whether another call still reaches cell `number`, which stays here until that is over. One
+    /// that none does is leaving from then on, as one step, and no call is granted it anymore.
     pub(super) fn waits_for(&self, number: u64) -> bool {
         with_cells(|cells| {
             let Some(entry) = cells.entries.get_mut(&number) else {
                 return false;
             };
             if entry.loans == 0 {
+                entry.leaving = true;
                 return false;
             }
             self.left(|left| left.waiting = left.waiting.saturating_add(1));
@@ -129,6 +131,9 @@ pub(super) fn answered(number: u64, act: Act, output: &mut Vec<u8>) -> Result<bo
         Act::Loan => {
             let lent = with_cells(|cells| {
                 let entry = cells.entries.get_mut(&number)?;
+                if entry.leaving {
+                    return None;
+                }
                 entry.loans = entry.loans.saturating_add(1);
                 Some(())
             });
@@ -138,7 +143,9 @@ pub(super) fn answered(number: u64, act: Act, output: &mut Vec<u8>) -> Result<bo
             let ended = with_cells(|cells| {
                 let entry = cells.entries.get_mut(&number)?;
                 entry.loans = entry.loans.saturating_sub(1);
-                Some((entry.loans == 0).then(|| entry.orphan.take()).flatten())
+                let ended = (entry.loans == 0).then(|| entry.orphan.take()).flatten();
+                entry.leaving |= ended.is_some();
+                Some(ended)
             });
             ended.is_some().encode(output)?;
             let Some(ended) = ended else {

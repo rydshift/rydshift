@@ -71,6 +71,25 @@ fn a_reference_lent_from_another_island_is_where_it_is_and_counts_nothing_more()
 }
 
 #[test]
+fn a_reference_lent_from_another_island_is_none_of_a_link_where_it_is() {
+    // A link of this island's is where the other's allocation is, as one freed there leaves it.
+    let link = 1_102;
+    let held: Arc<String> = decoded(&handed(link, "there")).unwrap_or_default();
+    let at = Arc::as_ptr(&held).addr();
+    let lent: Arc<String> = decoded(&strong(at, true)).unwrap_or_default();
+    lent.forget();
+    assert_eq!(Arc::strong_count(&held), 2);
+    let lent: Weak<String> = decoded(&weak(at, true)).unwrap_or_default();
+    lent.forget();
+    assert_eq!(Arc::weak_count(&held), 0);
+    // The link holds the one reference it was handed, and no weak one.
+    assert_eq!(acted(link, 8, &[]), Err(()));
+    assert_eq!(acted(link, 7, &[]), Ok(pointer(at)));
+    assert_eq!(acted(link, 7, &[]), Err(()));
+    assert_eq!(acted(link, 9, &pointer(at)), Ok(Vec::new()));
+}
+
+#[test]
 fn a_reference_moved_from_another_island_brings_its_count() {
     let shared = Arc::new(3_u32);
     let moved = Arc::into_raw(Arc::clone(&shared)).addr();

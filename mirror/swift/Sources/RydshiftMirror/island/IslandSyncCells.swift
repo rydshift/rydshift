@@ -164,10 +164,11 @@ final class LinkedLock<Lock: IslandLockable>: LinkedSubject<Lock.Subject>, Numbe
         let poisoned = try reader.tag(of: "whether a lock is poisoned")
         let held = try reader.tag(of: "whether a lock holds its value") ? try value.decode(&reader) : nil
         if let lock {
-            lock.linking.set(nil)
             lock.holdAsLeft(state, poisoned: poisoned)
             // A lock the program holds still has its value already.
             if let held { lock.value = held }
+            // A thread that finds it linked to none lends the value it has, so it has it first.
+            lock.linking.set(nil)
         }
         homed()
     }

@@ -53,8 +53,8 @@ final class LinkedAtomic<Subject: RustAtomicValue>: LinkedSubject<Subject>, Numb
     func home(_ reader: inout IslandReader) throws(Panic) {
         let held = try value.decode(&reader)
         if let atomic {
-            atomic.linking.set(nil)
             Subject.atomicStore(atomic, held, .SeqCst)
+            atomic.linking.set(nil)
         }
         homed()
     }
@@ -106,8 +106,8 @@ final class LinkedOnce<Subject>: LinkedSubject<Subject>, NumberedCell {
         let slot = try reader.tag(of: "whether a once cell holds a value") ? try value.decode(&reader) : nil
         homing.locked { held = nil }
         if let cell {
-            cell.linking.set(nil)
             cell.slot = slot
+            cell.linking.set(nil)
         }
         homed()
     }

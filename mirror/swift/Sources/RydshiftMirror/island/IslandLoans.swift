@@ -66,22 +66,23 @@ extension LinkedSubject {
     func unloaned(_ numbered: any NumberedCell) {
         let entries = cells.entries
         let number = self.number
-        let wentHome = cells.answered { () throws(Panic) -> Swift.Bool in
+        let cells = self.cells
+        cells.answered { () throws(Panic) in
             var writer = Island.begin()
             writer.number(number)
             writer.number(IslandCellAct.unloan.rawValue)
             var reader = try Island.asked(entries, writer) { entries.cellAct() }
             guard try reader.tag(of: "whether a cell is lent"),
                 try reader.tag(of: "whether a cell went home")
-            else { return false }
+            else { return }
             guard try reader.number(UInt64.self) == number else {
                 fatalError("rydshift: an island sent home another cell than the one whose loan ended")
             }
+            // A thread that waits for it lends it again under the same number once it is home.
+            cells.unlend(number)
             try numbered.home(&reader)
             try reader.finish()
-            return true
         }
-        if wentHome { cells.unlend(number) }
     }
 }
 
