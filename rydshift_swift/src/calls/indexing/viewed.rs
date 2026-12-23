@@ -24,6 +24,28 @@ impl<'ir> Lowering<'ir, '_> {
             Some(caller) => Some(self.caller_location(caller, span)?),
             None => None,
         };
+        self.viewed([base, index], (Lent::Viewed, location), span, out)
+    }
+
+    /// `get` of a slice the crate reads the address of by a range: the `MutSlice` of where that
+    /// lies, or none where indexing by it panics.
+    pub(crate) fn viewed_got(
+        &mut self,
+        base: &'ir Expression,
+        index: &'ir Expression,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        self.viewed([base, index], (Lent::GotViewed, None), span, out)
+    }
+
+    fn viewed(
+        &mut self,
+        [base, index]: [&'ir Expression; 2],
+        (lent, location): (Lent, Option<SwiftExpression>),
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         // A range of an array is a window of all of it, where it lies.
         if let Type::Reference {
             mutable: false,
@@ -35,12 +57,12 @@ impl<'ir> Lowering<'ir, '_> {
             let whole = self.spill(whole, out);
             let before = self.standing.len();
             self.stand(base, whole.clone(), whole);
-            let viewed = self.sliced(base, index, Lent::Viewed, location, span, out);
+            let viewed = self.sliced(base, index, lent, location, span, out);
             self.standing.truncate(before);
             return viewed;
         }
         self.kept_operands.push(base);
-        let viewed = self.sliced(base, index, Lent::Viewed, location, span, out);
+        let viewed = self.sliced(base, index, lent, location, span, out);
         self.kept_operands.retain(|kept| !std::ptr::eq(*kept, base));
         viewed
     }

@@ -66,6 +66,42 @@ impl Lowering<'_, '_> {
         self.apart(given, output, (whose, Toward::Caller), span, out)
     }
 
+    /// `made`, what a call of the standard library's at `span` gives as `output`, as the crate holds
+    /// the slices inside it: the runtime gives each it makes itself as the slice, and one it was
+    /// handed as it was handed.
+    pub(crate) fn given_by_library(
+        &mut self,
+        made: SwiftExpression,
+        output: &Type,
+        arguments: &[Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if matches!(output, Type::Reference { .. }) || self.placed_getter(span) {
+            return Some(made);
+        }
+        let mut held = Vec::new();
+        output.shared_pointees(&mut held);
+        held.retain(|pointee| self.module.addressed_slice(pointee));
+        if held.is_empty()
+            || held
+                .iter()
+                .any(|pointee| self.handed_reference(pointee, arguments, span))
+        {
+            return Some(made);
+        }
+        let own = self.ty(output, span)?;
+        let plain = self.module.written_for(WrittenFor::Values, || {
+            self.module.swift_type(output, Some(span))
+        })?;
+        let made = if self.settled(&made) {
+            made
+        } else {
+            self.spill(made, out)
+        };
+        Some(recast(made.clone(), &plain, &own, &|_, _| false).unwrap_or(made))
+    }
+
     fn apart(
         &mut self,
         value: SwiftExpression,

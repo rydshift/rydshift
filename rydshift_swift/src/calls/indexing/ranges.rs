@@ -30,6 +30,7 @@ pub(super) enum Lent {
     Viewed,
     Got,
     GotMutable,
+    GotViewed,
 }
 
 /// An end of a pair of `Bound`s written in place.
@@ -370,7 +371,7 @@ impl<'ir> Lowering<'ir, '_> {
             let held = self.whole(base, &range, span, out)?;
             let slice = self.lent_slice(held, indexed, &base.ty, lent, span)?;
             return Some(match lent {
-                Lent::Got | Lent::GotMutable => {
+                Lent::Got | Lent::GotMutable | Lent::GotViewed => {
                     SwiftExpression::Implicit("some".to_owned()).call(vec![slice])
                 }
                 Lent::Shared | Lent::Mutable | Lent::Viewed => slice,
@@ -422,7 +423,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .member(&super::got(member))
                     .call(std::iter::once(slice).chain(arguments).collect())
             }
-            Lent::GotMutable => slice.member(&super::got(member)).call(arguments),
+            Lent::GotMutable | Lent::GotViewed => slice.member(&super::got(member)).call(arguments),
         })
     }
 
@@ -471,7 +472,7 @@ impl<'ir> Lowering<'ir, '_> {
             Lent::Shared | Lent::Got => Some(indexed.slice(held)),
             // A vector's range is a window of every element it holds, and an array is held as the
             // window of all of it (`viewed_range`).
-            Lent::Viewed => Some(match indexed {
+            Lent::Viewed | Lent::GotViewed => Some(match indexed {
                 Indexed::Slice | Indexed::Array => held,
                 Indexed::Vector => Runtime::MutSlice.value().call_labelled("vector", held),
             }),

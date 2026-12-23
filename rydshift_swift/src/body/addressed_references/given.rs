@@ -56,7 +56,12 @@ impl<'ir> Lowering<'ir, '_> {
     /// Whether a call at `span` is handed a shared reference to `pointee` it may give back: one
     /// nested in an argument, or one an argument is that the callee takes as a value of a type
     /// parameter of its own.
-    fn handed_reference(&self, pointee: &Type, arguments: &[Expression], span: SpanId) -> bool {
+    pub(crate) fn handed_reference(
+        &self,
+        pointee: &Type,
+        arguments: &[Expression],
+        span: SpanId,
+    ) -> bool {
         arguments.iter().enumerate().any(|(position, argument)| {
             if let Type::Reference {
                 mutable: false,

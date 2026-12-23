@@ -24,6 +24,7 @@ use rydshift_ir::types::{Ty, Type};
 
 use super::super::Lowering;
 use super::super::references::without_copy;
+use super::bounded::bounded;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
@@ -133,11 +134,21 @@ impl<'ir> Lowering<'ir, '_> {
         }
         // `get` at a range gives a slice.
         if getter.positioned
-            && !arguments
-                .get(1)
-                .is_some_and(|position| matches!(position.ty.peel_references(), Type::Int(_)))
+            && let Some(index) = arguments.get(1)
+            && !matches!(index.ty.peel_references(), Type::Int(_))
         {
-            return None;
+            let slice = Type::Slice(Ty::new(row_element(receiver.ty.peel_references())?.clone()));
+            let viewed = item == StdItem::Slice(SliceFunction::Get)
+                && !bounded(&index.ty)
+                && matches!(receiver.ty, Type::Reference { mutable: false, .. })
+                && self.module.addressed_slice(&slice);
+            // What it gives is inside an option, whose slice says where it lies if its row does: one
+            // of a row handed as its value has no place, which reading its address reports.
+            return viewed.then(|| {
+                self.unread_in(std::slice::from_ref(receiver), |lowering| {
+                    lowering.viewed_got(receiver, index, span, out)
+                })
+            });
         }
         let element = row_element(receiver.ty.peel_references())?.clone();
         if !self.held_part(&element) {

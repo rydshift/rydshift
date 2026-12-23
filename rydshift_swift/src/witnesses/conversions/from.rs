@@ -387,6 +387,17 @@ impl SwiftCodegen<'_> {
             ));
         }
         let (read, elements) = elements_read(source, element)?;
+        // A shared reference that keeps its place is read as a mutable one is.
+        let read = match read {
+            Conversion::ReadSlice if self.held_reference(source) => Conversion::ReadMutSlice,
+            Conversion::ReadArray
+                if matches!(source, Type::Reference { mutable: false, .. })
+                    && self.held_reference(source) =>
+            {
+                Conversion::ReadMutArray
+            }
+            read => read,
+        };
         let reader = Conversion::read(read, vec![swift(element)?]);
         let witness = match (made, elements) {
             (Made::Vec, Elements::Owned) => conversion(

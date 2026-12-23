@@ -180,6 +180,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.std_closures.truncate(fed);
                 let made = made?;
                 let made = self.caller_handed(made, call, span)?;
+                let made = self.given_by_library(made, &expression.ty, arguments, span, out)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::TraitMethod {
@@ -194,6 +195,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.std_closures.truncate(fed);
                 let made = made?;
                 let made = self.caller_handed(made, call, span)?;
+                let made = self.given_by_library(made, &expression.ty, arguments, span, out)?;
                 self.given_by_bound(made, call, &expression.ty, span)
             }
             CallItem::TraitMethod {

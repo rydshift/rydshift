@@ -272,6 +272,11 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::PhantomData, _) => Runtime::PhantomData.ty(Vec::new()),
             // A `Cow` borrows what its first argument is, and owns what its second is.
             Type::Std(StdType::Cow, arguments) => match arguments.as_slice() {
+                // What a `Cow` borrows of a slice is read by its `ToOwned`, as the slice.
+                [Type::Slice(element), owned] => Runtime::Cow.ty(vec![
+                    self.slice_type(element, span)?,
+                    self.swift_type(owned, span)?,
+                ]),
                 [borrowed, owned] => Runtime::Cow.ty(vec![
                     self.swift_type(
                         &Type::Reference {

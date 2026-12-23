@@ -53,7 +53,7 @@ impl SwiftCodegen<'_> {
         };
         let vector_of = |element: &Type| matches!(source, Type::Std(StdType::Vec, held) if held.first() == Some(element));
         let reader = |mutable: bool, element: &Type| {
-            let read = if mutable {
+            let read = if mutable || self.held_reference(source) {
                 Conversion::ReadMutSlice
             } else {
                 Conversion::ReadSlice
@@ -88,7 +88,7 @@ impl SwiftCodegen<'_> {
             && let Type::Array { element, length } = pointee.as_ref()
             && lent_slice(element) == Some(*mutable)
         {
-            if *mutable {
+            if *mutable || self.held_reference(target) && self.held_reference(source) {
                 return witness(
                     Conversion::ArrayLentOfSlice,
                     vec![swift(element), self.length_kind(length, span)],

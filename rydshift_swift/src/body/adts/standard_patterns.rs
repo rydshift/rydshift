@@ -13,6 +13,7 @@ use super::standard_names::{
     ordering_case, tagged_members, variant_name,
 };
 use crate::body::Lowering;
+use crate::body::addressed_references::unplaced_slice;
 use crate::body::patterns::Matched;
 use crate::calls::fmt::alignment_case;
 use crate::runtime::{Concurrency, Runtime};
@@ -125,9 +126,18 @@ impl<'ir> Lowering<'ir, '_> {
                     | TaggedVariant::FromBytesInteriorNul
                     | TaggedVariant::FromBytesNotNulTerminated => None,
                 };
+                let lent = held_type.as_ref().is_some_and(|held| {
+                    *variant == TaggedVariant::CowBorrowed && self.module.held_reference(held)
+                });
+                let payload = held.map(|member| place.clone().member(member));
                 (
-                    Some(place.clone().member(case)),
-                    held.map(|member| place.member(member)),
+                    Some(place.member(case)),
+                    // A `Cow` holds a borrowed slice as the slice, which has no place there.
+                    if lent && matches!(arguments.first(), Some(Type::Slice(_))) {
+                        payload.map(unplaced_slice)
+                    } else {
+                        payload
+                    },
                     held_type,
                 )
             }
