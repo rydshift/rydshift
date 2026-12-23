@@ -6,12 +6,17 @@ use std::borrow::{Borrow, Cow};
 use std::cell::{LazyCell, RefCell};
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::ops::{Deref, DerefMut, Index, IndexMut, Range};
+use std::pin::Pin;
 use std::rc::Rc;
 use std::slice::SliceIndex;
 use std::sync::{Arc, LazyLock, Mutex, RwLock};
 
 fn address<T: ?Sized>(place: &T) -> usize {
     std::ptr::from_ref(place).addr()
+}
+
+fn mutable_address(place: &mut u32) -> usize {
+    std::ptr::from_mut(place).addr()
 }
 
 /// How far the elements at 0 and 2 of anything indexed by position lie apart.
@@ -177,8 +182,57 @@ fn dereferenced() {
     println!("vector {}", target(&vector) == address(&vector[0]));
     let text = String::from("text");
     println!("text {}", target(&text) == address(text.as_str()));
+    let pinned = Box::pin(9u32);
+    println!(
+        "pinned {} {}",
+        target(&pinned) == address(&*pinned),
+        *pinned
+    );
+    println!(
+        "pinned as {}",
+        address(pinned.as_ref().get_ref()) == address(&*pinned)
+    );
+    let mut held = 10u32;
+    let at = address(&held);
+    let mut lent = Pin::new(&mut held);
+    println!("pinned lent {}", address(lent.as_ref().get_ref()) == at);
+    lent.set(11);
+    println!("pinned into {}", address(lent.into_ref().get_ref()) == at);
+    let shared = Pin::new(&held);
+    println!("pinned shared {} {held}", address(shared.get_ref()) == at);
+    println!("pinned bound {}", target(&shared) == at);
+    let plain = Box::new(13u32);
+    println!(
+        "called {} {}",
+        address(plain.deref()) == address(&*plain),
+        plain.deref()
+    );
+    let counted = Rc::pin(12u32);
+    println!(
+        "pinned counted {}",
+        address(counted.as_ref().get_ref()) == address(&*counted)
+    );
+    println!(
+        "pinned called {}",
+        address(Pin::as_ref(&counted).get_ref()) == address(&*counted)
+    );
     let mut changing = Box::new(8u32);
     println!("changed {}", changed_target(&mut changing));
+    let at = address(&*changing);
+    *changing.deref_mut() += 1;
+    println!(
+        "changed called {} {changing}",
+        mutable_address(changing.deref_mut()) == at
+    );
+    let mut pinned = Box::pin(14u32);
+    let at = address(&*pinned);
+    *pinned.deref_mut() += 1;
+    *pinned.as_mut().get_mut() += 1;
+    println!(
+        "changed pinned {} {} {pinned}",
+        mutable_address(pinned.deref_mut()) == at,
+        mutable_address(pinned.as_mut().get_mut()) == at
+    );
 }
 
 fn lent() {

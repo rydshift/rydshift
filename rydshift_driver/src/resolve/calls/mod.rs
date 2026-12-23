@@ -29,6 +29,7 @@ mod pointers;
 mod proofs;
 mod provided;
 pub(in crate::resolve) mod proxied;
+mod reference_derefs;
 pub(in crate::resolve) mod reference_pointers;
 pub(in crate::resolve) mod relayed;
 mod resolved;
@@ -192,7 +193,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             return made;
         }
-        let operands = match self.pinned_pointer_call(site, def_id, generic_args, operands) {
+        let operands = match self
+            .pinned_pointer_call(site, def_id, generic_args, operands)
+            .or_else(|operands| self.reference_deref(site, def_id, generic_args, operands))
+        {
             Ok(made) => return made,
             Err(operands) => operands,
         };

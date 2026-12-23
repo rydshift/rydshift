@@ -115,7 +115,8 @@ cannot hold it, the count taken as the program holds a `usize`. A vector made wh
 its layout keeps no cap, and reading it is an error.
 
 A `String` is a JS string, as a `&str` is, except in a program that reads a string's capacity
-(`String::capacity`, or a vector's capacity where a string hands a vector its buffer): the build
+(`String::capacity`, or a vector's capacity where a string hands a vector its buffer) or the address
+of text, itself or through generic code that is handed `str`: the build
 decides that once for every crate of the program (`rydshift_ir::capacity`,
 `Program::string_capacity`), and such a program holds each `String` as the runtime's `RustString`
 (`string/`), its text, its length and its cap, which every operation grows, keeps or makes as Rust's

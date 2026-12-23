@@ -48,7 +48,9 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::addresses_shared` | held | held | not held | not held |
 | `testground::borrows_disjoint` | held | held | not held | not held |
 | `testground::deep_bits` | held | held | not held | not held |
+| `testground::derefs_called` | held | held | not held | not held |
 | `testground::elements_pointed` | held | held | not held | not held |
+| `testground_addresses::async_addresses` | held | held | not held | not held |
 | `testground_addresses::bound_addresses` | held | held | not held | not held |
 | `testground_addresses::called_addresses` | held | held | not held | not held |
 | `testground_addresses::element_addresses` | held | held | not held | not held |

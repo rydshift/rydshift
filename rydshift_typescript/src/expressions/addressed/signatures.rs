@@ -238,7 +238,7 @@ impl<'ir> TsCodegen<'ir, '_> {
         {
             self.addresses
                 .borrow_mut()
-                .through(changed.as_ref().clone(), parameter.as_ref().clone());
+                .changed(changed.as_ref().clone(), parameter.as_ref().clone());
         }
     }
 

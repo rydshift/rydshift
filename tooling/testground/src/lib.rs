@@ -119,6 +119,7 @@ pub mod deep_bits;
 pub mod default_consumers;
 pub mod defaulted_iterators;
 pub mod deprecated_methods;
+pub mod derefs_called;
 pub mod discards;
 pub mod drop_bounds;
 pub mod drop_glue;

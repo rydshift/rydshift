@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::expressions::addressed::boxes::PinnedPlace;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::AdtField;
@@ -143,6 +144,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self
                         .rejected(span, "rydshift: transparent pin operation without a value");
                 };
+                match arguments.first().and_then(|pin| self.placed_pin(pin)) {
+                    Some(PinnedPlace::Kept) => return value,
+                    Some(PinnedPlace::Celled) => {
+                        return js.call(self.runtime_member(RuntimeValue::Ptr, "boxLent"), [value]);
+                    }
+                    Some(PinnedPlace::Unread) => {
+                        return js
+                            .call(self.runtime_member(RuntimeValue::Ptr, "valuePart"), [value]);
+                    }
+                    None => {}
+                }
                 let through_mutable = arguments.first().is_some_and(|pin| {
                     matches!(
                         pin.ty.peel_references(),
@@ -157,6 +169,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
             FutureFunction::PinAsMut => {
+                // A box that is a cell is the place of what it holds.
+                if let Some(pin) = arguments.first()
+                    && self.celled_box_type(pin.ty.peel_references())
+                {
+                    return match values.next_back() {
+                        Some(boxed) => self.box_lent(boxed, pin.ty.peel_references()),
+                        None => self
+                            .rejected(span, "rydshift: transparent pin operation without a value"),
+                    };
+                }
                 if let Some(receiver) = arguments.first()
                     && matches!(
                         receiver.ty.peel_references(),

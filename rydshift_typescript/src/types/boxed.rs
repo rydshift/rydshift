@@ -49,6 +49,12 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
     {
         return boxed_mutable_reference(held, index);
     }
+    // The pin of a box is that box.
+    if let Type::Std(StdType::Pin, pinned) = pointee.peel_references()
+        && let Some(boxed @ Type::Std(StdType::Box, _)) = pinned.first()
+    {
+        return boxed_mutable_reference(boxed, index);
+    }
     // A function is immutable in JavaScript, so replacing one needs a reference object even
     // though calling it needs only the function the reference holds.
     if matches!(pointee.peel_references(), Type::Function { .. }) {

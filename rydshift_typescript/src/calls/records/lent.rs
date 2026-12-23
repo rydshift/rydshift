@@ -23,7 +23,7 @@ use crate::runtime::types::RuntimeType;
 use crate::runtime::vec::VecMethod;
 
 /// The element of a vector, an array or a slice.
-fn row_element(row: &Type) -> Option<&Type> {
+pub(super) fn row_element(row: &Type) -> Option<&Type> {
     match row {
         Type::Std(StdType::Vec, parts) => parts.first(),
         Type::Array { element, .. } | Type::Slice(element) => Some(element),
@@ -32,6 +32,12 @@ fn row_element(row: &Type) -> Option<&Type> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// Whether the record of `bound`, an impl of `lending`, says where what it lends lies.
+    pub(crate) fn places_lends(&self, bound: &Proof, lending: StdTrait) -> bool {
+        matches!(bound.source, ProofSource::Standard | ProofSource::Builtin)
+            && (self.reads_generic_lends() || self.reads_lent(bound, lending))
+    }
+
     /// `record`, of the standard library's impl of `lending` that `bound` selects, with where what
     /// the impl lends lies, where the crate reads the address of what a bound lends generic code.
     pub(super) fn with_lent(
@@ -44,8 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(member) = LentMember::of(lending) else {
             return record;
         };
-        let standard = matches!(bound.source, ProofSource::Standard | ProofSource::Builtin);
-        if !standard || !(self.reads_generic_lends() || self.reads_lent(bound, lending)) {
+        if !self.places_lends(bound, lending) {
             return record;
         }
         let holder = self.js.ident(RecordParameter::Value.as_str());
@@ -79,75 +84,8 @@ impl<'a> TsCodegen<'_, 'a> {
         self.lending(record, member.as_str(), self.js.arrow_expr(params, lent))
     }
 
-    /// `record`, of the standard library's impl of `lending`, one that lends to change, that `bound`
-    /// selects: its method gives what it lends where that lies, where the crate reads that.
-    pub(super) fn with_placed_change(
-        &self,
-        record: JsExpression<'a>,
-        bound: &Proof,
-        lending: StdTrait,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let held = &bound.trait_ref.self_ty;
-        let standard = matches!(bound.source, ProofSource::Standard | ProofSource::Builtin);
-        if !standard || !self.reads_generic_lends() {
-            return record;
-        }
-        let (method, parameter) = match lending {
-            StdTrait::IndexMut => (TraitMethod::IndexMut, RecordParameter::Left),
-            StdTrait::DerefMut => (TraitMethod::DerefMut, RecordParameter::Value),
-            StdTrait::View(view) if view.mutable() => {
-                (TraitMethod::of_view(view), RecordParameter::Value)
-            }
-            _ => return record,
-        };
-        let holder = self.js.ident(parameter.as_str());
-        let mut params = vec![JsParam {
-            name: parameter.as_str().to_owned(),
-            ty: Some(self.lent_holder(held)),
-            optional: false,
-        }];
-        let lent = if lending == StdTrait::IndexMut {
-            let by_position = bound.trait_ref.types().next() == Some(&Type::Int(IntType::Usize));
-            let element = match held {
-                Type::Std(StdType::VecDeque, parts) => parts.first(),
-                _ => row_element(held),
-            };
-            if !by_position || !element.is_some_and(|element| self.reference_is_boxed(element)) {
-                return record;
-            }
-            params.push(JsParam {
-                name: RecordParameter::Right.as_str().to_owned(),
-                ty: Some(self.compile_type(&Type::Int(IntType::Usize))),
-                optional: false,
-            });
-            params.push(self.location_param());
-            self.lent_index(bound, holder, span)
-        } else {
-            match held {
-                Type::Std(StdType::Box, _) if self.celled_box_type(held) => {
-                    Some(self.placing_call("boxLent", [holder]))
-                }
-                Type::Std(
-                    StdType::RefMut | StdType::MutexGuard | StdType::RwLockWriteGuard,
-                    parts,
-                ) if parts
-                    .first()
-                    .is_some_and(|part| self.reference_is_boxed(part)) =>
-                {
-                    Some(self.placing_call("guarded", [self.read_guard(holder)]))
-                }
-                _ => None,
-            }
-        };
-        match lent {
-            Some(lent) => self.lending(record, method.as_str(), self.js.arrow_expr(params, lent)),
-            None => record,
-        }
-    }
-
     /// Whether the crate reads the address of a value of a type parameter or a projection.
-    fn reads_generic_lends(&self) -> bool {
+    pub(super) fn reads_generic_lends(&self) -> bool {
         self.addressed
             .own()
             .types()
@@ -156,7 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `record` with `lends` as its `member`, which a use that asks for no such member takes too.
-    fn lending(
+    pub(super) fn lending(
         &self,
         record: JsExpression<'a>,
         member: &str,
@@ -207,17 +145,17 @@ impl<'a> TsCodegen<'_, 'a> {
         self.laid_elements(bound.elements.as_deref()?, span)
     }
 
-    fn read_holder(&self, holder: JsExpression<'a>) -> JsExpression<'a> {
+    pub(super) fn read_holder(&self, holder: JsExpression<'a>) -> JsExpression<'a> {
         self.js.call(self.runtime(RuntimeValue::Deref), [holder])
     }
 
     /// The guard `holder` is or refers to: a guard is a `Ref` of its own, of what it lends.
-    fn read_guard(&self, holder: JsExpression<'a>) -> JsExpression<'a> {
+    pub(super) fn read_guard(&self, holder: JsExpression<'a>) -> JsExpression<'a> {
         self.js
             .call(self.runtime(RuntimeValue::DerefPlace), [holder])
     }
 
-    fn placing_call(
+    pub(super) fn placing_call(
         &self,
         member: &str,
         operands: impl IntoIterator<Item = JsExpression<'a>>,
@@ -227,7 +165,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The `Ref` of what `holder` lends at the index the record is handed.
-    fn lent_index(
+    pub(super) fn lent_index(
         &self,
         bound: &Proof,
         holder: JsExpression<'a>,
@@ -299,8 +237,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.placing_call("laidOutElement", [element(values), size, align])
             });
         }
+        // A range that is placed is a view of its row: a copy lies elsewhere.
         let sliced = Type::Reference {
-            mutable: false,
+            mutable: true,
             pointee: Ty::new(Type::Slice(Ty::new(row_element(held)?.clone()))),
         };
         let sliced = self.js.call(
@@ -403,7 +342,11 @@ impl<'a> TsCodegen<'_, 'a> {
         holder: JsExpression<'a>,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let held = &bound.trait_ref.self_ty;
+        // A pin is the pointer it pins, which lends what that does.
+        let held = match &bound.trait_ref.self_ty {
+            Type::Std(StdType::Pin, pinned) => pinned.first()?,
+            held => held,
+        };
         let viewed = bound
             .trait_ref
             .types()

@@ -24,8 +24,9 @@ pub use guards::{
     dereferenced_guard, entered_map, forced_lazy, guard_local, lends_to_change_by_bound,
 };
 pub use roots::{
-    AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, part_holder, place_root,
-    pointer_local, reborrowed, referring_local, scoped_value, temporary,
+    AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, boxed_pointer,
+    changed_box, dereferenced_holder, part_holder, place_root, pointer_local, reborrowed,
+    referring_local, scoped_value, temporary,
 };
 
 pub use addressed::{Addressed, CrateAddresses};
@@ -54,6 +55,9 @@ pub struct Addresses {
     /// What a reference reaches a part of where a pointer to the part is made of no place the
     /// back end can name, with the part.
     through: Vec<(Type, Type)>,
+    /// What is handed to change to code that keeps where a value of a type parameter lies, with
+    /// that parameter.
+    changed: Vec<(Type, Type)>,
     /// References of no place handed to parameters of the crate's functions, with what they
     /// point at and where.
     handed: Vec<(Parameter, Type, SpanId)>,
@@ -144,6 +148,22 @@ impl Addresses {
     /// reference to `holder`, which keeps where `holder` lies once it is addressed.
     pub fn through(&mut self, holder: Type, part: Type) {
         self.through.push((holder, part));
+    }
+
+    /// A place of `changed` is handed to change as `parameter`, a type parameter whose place its
+    /// taker keeps.
+    pub fn changed(&mut self, changed: Type, parameter: Type) {
+        self.changed.push((changed, parameter));
+    }
+
+    /// The types handed to change to code that keeps where they lie, of which the crate may read
+    /// the address: a generic read that no instance settles meets any type.
+    pub fn kept(&self) -> Vec<Type> {
+        self.changed
+            .iter()
+            .filter(|(changed, parameter)| self.may_be_read(parameter) && self.may_be_read(changed))
+            .map(|(changed, _)| changed.clone())
+            .collect()
     }
 
     /// The types of the pointers made of places the back end cannot name whose addresses the crate
@@ -303,13 +323,41 @@ mod tests {
         assert_eq!(addresses.refused(), vec![Type::Char, Type::Bool]);
     }
     #[test]
+    fn what_is_handed_to_change_where_its_address_may_be_read_is_kept() {
+        let span = SpanId {
+            krate: CrateKey(0),
+            index: 0,
+        };
+        let mut addresses = Addresses::default();
+        addresses.read(&parameter());
+        addresses.changed(Type::Bool, parameter());
+        assert_eq!(addresses.kept(), vec![Type::Bool]);
+        let addressed = Addressed::default()
+            .grown(addresses.refused(), addresses.kept())
+            .unwrap_or_default();
+        assert!(addressed.holds(&Type::Bool));
+        // A pointer to one made of no place is not refused, as nothing reads its address.
+        let mut next = Addresses::of(&addressed, vec![Type::Char]);
+        next.unplaced(Type::Bool, span);
+        assert!(next.refused().is_empty());
+    }
+
+    #[test]
+    fn what_is_handed_to_change_where_no_read_can_reach_it_is_not_kept() {
+        let mut addresses = Addresses::default();
+        addresses.read(&Type::Char);
+        addresses.changed(Type::Bool, parameter());
+        assert!(addresses.kept().is_empty());
+    }
+
+    #[test]
     fn a_generic_type_kept_already_is_a_read_of_nothing_else() {
         let span = SpanId {
             krate: CrateKey(0),
             index: 0,
         };
         let addressed = Addressed::default()
-            .grown(vec![parameter()])
+            .grown(vec![parameter()], Vec::new())
             .unwrap_or_default();
         let mut addresses = Addresses::of(&addressed, vec![Type::Char]);
         addresses.unplaced(Type::Bool, span);

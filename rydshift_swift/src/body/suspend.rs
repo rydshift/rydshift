@@ -95,9 +95,11 @@ impl<'ir> Lowering<'ir, '_> {
         let outer = located
             .clone()
             .map(|name| std::mem::replace(&mut self.caller, name));
+        self.enter_machine(taken.lent.iter().map(|(local, ..)| *local).collect());
         let started = self.inside(&taken, true, |lowering| {
             lowering.async_body(context, body, &machine)
         });
+        let places = self.leave_machine();
         if let Some(outer) = outer {
             self.caller = outer;
         }
@@ -138,6 +140,13 @@ impl<'ir> Lowering<'ir, '_> {
                     inout: false,
                 }),
         );
+        inputs.extend(places.into_iter().map(|(name, ty)| Param {
+            escaping: true,
+            label: None,
+            name,
+            ty,
+            inout: false,
+        }));
         let named = self.module.machines_named.get();
         self.module.machines_named.set(named.saturating_add(1));
         let machine_name = self.fresh(&format!("Future_{named}"));
@@ -383,6 +392,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Statement::Let { name, ty, value }
             });
         }
+        statements.extend(self.machine_storage());
         statements.extend(lowered);
         self.resumable_body(statements, machine)
     }

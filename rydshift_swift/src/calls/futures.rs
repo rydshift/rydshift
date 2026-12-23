@@ -10,6 +10,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use crate::body::Lowering;
+use crate::body::addressed_references::pins::PinnedPlace;
 use crate::runtime::{Runtime, Wakers};
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::{mutable_reference_is_object, runtime_future_output};
@@ -232,12 +233,12 @@ impl<'ir> Lowering<'ir, '_> {
                     && let Some(Type::Std(StdType::Box, boxed)) = pinned.first()
                     && let Some(held) = boxed.first()
                 {
-                    let target = operand()?.member("value");
+                    let boxed = operand()?;
                     // A `&mut` of an object is the object; of anything else, its place.
                     if mutable_reference_is_object(held) {
-                        target
+                        boxed.member("value")
                     } else {
-                        self.place_reference(target, held, span)?
+                        self.changed_in_box(boxed, held, span, out)?
                     }
                 } else {
                     let reborrowed = matches!(
@@ -262,7 +263,26 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a shared pin made of what is no pin");
                     return None;
                 };
-                if pinned.first().is_some_and(pointer_holds) {
+                if let Some(place) = arguments.first().and_then(|pin| self.placed_pin(pin)) {
+                    let pinned = operand()?;
+                    match place {
+                        PinnedPlace::Kept => pinned,
+                        PinnedPlace::Boxed => {
+                            let boxed = self.spill(pinned, out);
+                            let pointers = || Runtime::RawPointers.value();
+                            let lying = pointers()
+                                .member("placeAddress")
+                                .call_labelled("ofBox", boxed.clone());
+                            pointers().member("fixed").call_with(vec![
+                                Argument::unlabelled(boxed.member("value")),
+                                Argument {
+                                    label: Some("at".to_owned()),
+                                    value: lying,
+                                },
+                            ])
+                        }
+                    }
+                } else if pinned.first().is_some_and(pointer_holds) {
                     operand()?.member("value")
                 } else {
                     operand()?

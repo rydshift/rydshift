@@ -345,11 +345,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if pinned.is_none() {
             return made;
         }
+        // The pin is the reference it is made of, which keeps the place that one does. The call it
+        // is made of is at the span of the whole.
+        let span = self.resolver.span(site.fn_span);
+        self.generic_operands.push((span, vec![0]));
         pin_call(
             FutureFunction::PinNewUnchecked,
             made,
             self.ty(site.output, site.span),
-            self.resolver.span(site.span),
+            span,
         )
     }
 }

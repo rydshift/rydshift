@@ -32,7 +32,15 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let parameter = RecordParameter::Value.as_str();
-        let self_ty = &bound.trait_ref.self_ty;
+        // A pin of a reference is the reference.
+        let self_ty = match &bound.trait_ref.self_ty {
+            Type::Std(StdType::Pin, pinned)
+                if let Some(reference @ Type::Reference { .. }) = pinned.first() =>
+            {
+                reference
+            }
+            self_ty => self_ty,
+        };
         let mutable = trait_id == StdTrait::DerefMut;
         if let Some(pointer) = bound.pinned_pointer(trait_id) {
             return self.trait_record(pointer, span);
@@ -294,6 +302,9 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<JsExpression<'a>> {
         let (held, target) = standard_target(ty, self.holds_string_objects())?;
         Some(match held {
+            Held::Shared if self.celled_box_type(ty) => {
+                self.js.call(self.runtime(RuntimeValue::Deref), [value])
+            }
             Held::Shared => value,
             Held::Field(member) => self.js.member(value, member),
             Held::Position(position) => {

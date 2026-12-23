@@ -4,6 +4,8 @@
 //! place out at, in the storage a pointer it is read through keeps, or in that of the place a
 //! reference local of the body was made of (`rydshift_ir::places`).
 
+mod machine;
+
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use rydshift_ir::body::Body;
@@ -18,11 +20,12 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::Lowering;
+use super::addressed_references::bound::optional_place;
 use super::names::Names;
 use super::references::without_copy;
 use super::within::Within;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Literal, Statement};
 use crate::types::Addressing;
 
 pub(crate) const UNPLACED: &str = "rydshift: a raw pointer, or a trait object, made of a place Swift holds by value and cannot name, in a crate that reads the address of a pointer to what it points at";
@@ -48,6 +51,8 @@ pub(crate) struct PlaceAddresses {
     declared: bool,
     /// The calls whose reference is only read or written through where it is given.
     dereferenced: HashSet<SpanId>,
+    /// The async body being lowered, whose steps reach none of the function's storage.
+    machine: Option<Box<machine::MachinePlaces>>,
 }
 
 impl PlaceAddresses {
@@ -89,6 +94,7 @@ impl PlaceAddresses {
             known: BTreeMap::new(),
             declared: false,
             dereferenced: dereferenced_calls(body),
+            machine: None,
         }
     }
 }
@@ -173,23 +179,24 @@ impl<'ir> Lowering<'ir, '_> {
     /// shared, through, lies: where that part does, or storage of its own where Swift cannot name
     /// that.
     pub(crate) fn place_lent(
-        &self,
+        &mut self,
         local: LocalId,
         lent: &'ir Expression,
         out: &mut Vec<Statement>,
     ) {
-        if !self.place_addresses.declared || self.suspending {
+        if !self.place_addresses.declared && self.place_addresses.machine.is_none() {
             return;
         }
-        let Some((name, size)) = self.place_addresses.storage.get(&local) else {
+        let Some((name, size)) = self.place_addresses.storage.get(&local).cloned() else {
             return;
         };
         let lying = self
             .place_address(lent, None)
-            .unwrap_or_else(|| raw("storage").call(vec![unsigned(*size)]));
+            .unwrap_or_else(|| raw("storage").call(vec![unsigned(size)]));
+        self.state_storage(&name);
         out.push(Statement::Let {
-            name: name.clone(),
-            ty: None,
+            name,
+            ty: Some(optional_place()),
             value: Some(lying),
         });
     }
@@ -224,15 +231,14 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(size) = self.body.promoted(borrow.span) {
             return Some(self.module.promoted_place(borrow.span, size));
         }
-        if self.place_addresses.declared
-            && !self.suspending
-            && let Some((_, (name, _))) = self
-                .place_addresses
-                .temporaries
-                .iter()
-                .find(|(site, _)| *site == BorrowSite::of(borrow))
+        if let Some((_, (name, size))) = self
+            .place_addresses
+            .temporaries
+            .iter()
+            .find(|(site, _)| *site == BorrowSite::of(borrow))
+            && let Some(reached) = self.reached_storage(None, name, *size)
         {
-            return Some(SwiftExpression::name(name));
+            return Some(reached);
         }
         let size = match within {
             Some(within) => self.within_size(within)?,
@@ -257,23 +263,24 @@ impl<'ir> Lowering<'ir, '_> {
         self.place_addresses.known.insert(local, name);
     }
 
-    /// Where what `local` refers to lies, where a statement declared that.
-    pub(crate) fn known_place(&self, local: LocalId) -> Option<SwiftExpression> {
-        self.place_addresses
-            .known
-            .get(&local)
-            .map(|name| SwiftExpression::name(name))
-    }
-
     pub(crate) fn root_address(&self, root: &PlaceRoot<'ir>) -> Option<SwiftExpression> {
-        // An async body's machine is declared apart from the function that begins with storage.
-        if !self.place_addresses.declared || self.suspending {
+        if !self.place_addresses.declared && self.place_addresses.machine.is_none() {
             return None;
         }
+        // An async body holds a variable it borrows as the `MutRef` of it.
+        let held = |local: LocalId| {
+            let name = self.locals.get(&local)?;
+            let held = SwiftExpression::name(name);
+            Some(if self.lent_locals.contains(name) {
+                held.member("value")
+            } else {
+                held
+            })
+        };
         match root {
             PlaceRoot::Variable(local) => {
-                let (name, _) = self.place_addresses.storage.get(local)?;
-                Some(SwiftExpression::name(name))
+                let (name, size) = self.place_addresses.storage.get(local)?;
+                self.reached_storage(Some(*local), name, *size)
             }
             // An element of a slice is placed as its index is.
             PlaceRoot::Element(_) => None,
@@ -286,8 +293,7 @@ impl<'ir> Lowering<'ir, '_> {
                     return self.addressed_place(local, pointee, inner.span);
                 }
                 if let Some(local) = pointer_local(inner) {
-                    let name = self.locals.get(&local)?;
-                    return Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]));
+                    return Some(raw("placeAddress").call(vec![held(local)?]));
                 }
                 // A `MutRef` of a place the crate reads the addresses of keeps where it lies.
                 if let Some(local) = referring_local(inner)
@@ -298,28 +304,20 @@ impl<'ir> Lowering<'ir, '_> {
                     && self.module.addressed_pointee(pointee)
                     && !self.inout_place(local)
                 {
-                    let name = self.locals.get(&local)?;
-                    return Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]));
+                    return Some(raw("placeAddress").call(vec![held(local)?]));
                 }
                 // What a box holds lies where the box keeps it, which its `{:p}` writes.
                 if let Some(local) = box_local(inner) {
-                    let name = self.locals.get(&local)?;
-                    return Some(
-                        raw("placeAddress").call_labelled("ofBox", SwiftExpression::name(name)),
-                    );
+                    return Some(raw("placeAddress").call_labelled("ofBox", held(local)?));
                 }
                 // One of a value not addressed yet was borrowed with no place.
                 if let Some(local) = guard_local(inner)
                     && let Type::Reference { pointee, .. } = &inner.ty
                     && self.module.addressed_pointee(pointee)
                 {
-                    let name = self.locals.get(&local)?;
-                    return Some(
-                        raw("placeAddress").call_labelled("ofGuard", SwiftExpression::name(name)),
-                    );
+                    return Some(raw("placeAddress").call_labelled("ofGuard", held(local)?));
                 }
-                let name = self.place_addresses.known.get(&referring_local(inner)?)?;
-                Some(SwiftExpression::name(name))
+                self.known_place(referring_local(inner)?)
             }
         }
     }
@@ -345,10 +343,7 @@ impl<'ir> Lowering<'ir, '_> {
         let name = self.fresh(&format!("{wanted}Referent"));
         out.push(Statement::Let {
             name: name.clone(),
-            ty: Some(SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![Runtime::PlaceAddress.ty(Vec::new())],
-            }),
+            ty: Some(optional_place()),
             value: Some(lying),
         });
         self.place_addresses.known.insert(local, name);

@@ -65,8 +65,9 @@ use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::HostCall;
-use rydshift_ir::places::dereferenced_guard;
+use rydshift_ir::places::{changed_box, dereferenced_guard};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::hint::HintFunction;
 use rydshift_ir::std_item::io::IoReadMethod;
 use rydshift_ir::std_item::item::StdItem;
@@ -138,6 +139,7 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         // A cell's guard gives the place it was borrowed at (`RefCell.borrowMutPlaced`).
         if dereferenced_guard(call, arguments).is_none()
+            && changed_box(call, arguments).is_none()
             && !self.lent_to_change_by_bound(call, arguments, &expression.ty)
         {
             self.unplaced_given(&call.item, &expression.ty, arguments, span);
@@ -145,6 +147,10 @@ impl<'ir> Lowering<'ir, '_> {
         match &call.item {
             // A raw pointer's `as_ref` gives the `MutRef` the pointer is, placed where it was made.
             CallItem::Std(StdItem::Mem(MemFunction::PointerAsRef)) => {}
+            CallItem::Std(StdItem::Future(FutureFunction::PinAsRef))
+                if arguments
+                    .first()
+                    .is_some_and(|pin| self.placed_pin(pin).is_some()) => {}
             CallItem::Std(_)
             | CallItem::Host(_)
             | CallItem::TraitMethod {

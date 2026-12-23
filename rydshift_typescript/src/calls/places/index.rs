@@ -64,10 +64,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let (Some(index), Some(function)) = (
             index,
             output.as_ref().and_then(|output| {
+                // A range is a view where the record says where it lies, as what it places is.
+                let viewed =
+                    matches!(output, Type::Slice(_)) && self.places_lends(bound, StdTrait::Index);
                 self.index_function(
                     self_ty,
                     &Type::Reference {
-                        mutable,
+                        mutable: mutable || viewed,
                         pointee: Ty::new(output.clone()),
                     },
                 )

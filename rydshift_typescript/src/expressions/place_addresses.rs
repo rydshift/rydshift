@@ -8,13 +8,12 @@ use std::collections::{BTreeMap, HashSet};
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::Body;
-use rydshift_ir::call::{CallItem, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, guard_local, place_root,
-    pointer_local, referring_local, scoped_value, temporary,
+    AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, dereferenced_holder, guard_local,
+    place_root, pointer_local, referring_local, scoped_value, temporary,
 };
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -290,19 +289,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             return None;
         };
         // A box's or a pin's `deref` is the value it holds, which lies where the box does.
-        if let ExpressionKind::Call { call, arguments } = &without_copy(inner).kind
-            && matches!(
-                call.item,
-                CallItem::TraitMethod {
-                    trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut),
-                    ..
-                }
-            )
-            && let [argument] = arguments.as_slice()
-            && let ExpressionKind::Borrow { place, .. } = &without_copy(argument).kind
-            && matches!(place.ty, Type::Std(StdType::Box | StdType::Pin, _))
-        {
-            return self.object_referent(&PlaceRoot::Referred(place), within);
+        if let Some(holder) = dereferenced_holder(inner) {
+            return self.object_referent(&PlaceRoot::Referred(holder), within);
         }
         // A pin is the pointer it holds.
         let pointer = match &inner.ty {

@@ -20,7 +20,7 @@ use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 mod bounded;
-mod boxes;
+pub(crate) mod boxes;
 pub(crate) mod called;
 mod followed;
 pub(crate) mod given;

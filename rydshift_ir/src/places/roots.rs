@@ -5,10 +5,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use super::bound::{BoundRoot, bound_parts, bound_root, matches_of};
 use super::ranged::sliced_array;
 use crate::body::{Block, Body, Statement};
+use crate::call::{Call, CallItem, TraitId};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind};
 use crate::pattern::Pattern;
-use crate::std_item::StdType;
+use crate::std_item::future::FutureFunction;
+use crate::std_item::item::StdItem;
+use crate::std_item::{StdTrait, StdType};
 use crate::symbol::LocalId;
 use crate::types::Type;
 use crate::walk_ref::visit_expression;
@@ -189,12 +192,68 @@ pub fn referring_local(inner: &Expression) -> Option<LocalId> {
     }
 }
 
-/// The box local a place is reached through where `inner` is it.
-pub fn box_local(inner: &Expression) -> Option<LocalId> {
-    match &uncopied(inner).kind {
-        ExpressionKind::Local(local) if matches!(inner.ty, Type::Std(StdType::Box, _)) => {
-            Some(*local)
+/// What holds the box or the pin that `inner`, a call that gives a reference to what it holds,
+/// was called on: its `deref`, or what a pin lends of what it pins.
+pub fn dereferenced_holder(inner: &Expression) -> Option<&Expression> {
+    let ExpressionKind::Call { call, arguments } = &uncopied(inner).kind else {
+        return None;
+    };
+    let lends = matches!(
+        call.item,
+        CallItem::TraitMethod {
+            trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut),
+            ..
+        } | CallItem::Std(StdItem::Future(
+            FutureFunction::PinAsRef | FutureFunction::PinAsMut
+        ))
+    );
+    let [argument] = arguments.as_slice() else {
+        return None;
+    };
+    if !lends {
+        return None;
+    }
+    let argument = uncopied(argument);
+    match &argument.kind {
+        ExpressionKind::Borrow { place, .. }
+            if matches!(place.ty, Type::Std(StdType::Box | StdType::Pin, _)) =>
+        {
+            Some(place)
         }
+        // `get_ref` of the pin `as_ref` makes of another.
+        ExpressionKind::Call { .. } => dereferenced_holder(argument),
+        _ => None,
+    }
+}
+
+/// The box what `call`, of `arguments`, lends to change is held in, where it is the `deref_mut` of
+/// one or of a pin of one, or the pin's `as_mut`.
+pub fn changed_box<'ir>(call: &Call, arguments: &'ir [Expression]) -> Option<&'ir Type> {
+    let changes = matches!(
+        call.item,
+        CallItem::TraitMethod {
+            trait_id: TraitId::Std(StdTrait::DerefMut),
+            ..
+        } | CallItem::Std(StdItem::Future(FutureFunction::PinAsMut))
+    );
+    boxed_pointer(arguments.first().filter(|_| changes)?.ty.peel_references())
+}
+
+/// The box a value of `ty` is, itself or as the pin of one.
+pub fn boxed_pointer(ty: &Type) -> Option<&Type> {
+    let pointer = match ty {
+        Type::Std(StdType::Pin, pinned) => pinned.first()?,
+        pointer => pointer,
+    };
+    matches!(pointer, Type::Std(StdType::Box, _)).then_some(pointer)
+}
+
+/// The local that holds the box, or the pin of one, a place is reached through where `inner` is it
+/// or what it is dereferenced as.
+pub fn box_local(inner: &Expression) -> Option<LocalId> {
+    let holder = dereferenced_holder(inner).unwrap_or(inner);
+    match &uncopied(holder).kind {
+        ExpressionKind::Local(local) if boxed_pointer(&holder.ty).is_some() => Some(*local),
         _ => None,
     }
 }
@@ -320,12 +379,20 @@ impl AddressedPlaces {
                 ExpressionKind::Closure { lent: parts, .. } => {
                     lent.extend(parts.iter().map(|part| part.local));
                 }
+                // A borrow of a pin may be one of the pointer it is, which lies where it does.
                 ExpressionKind::Borrow { mutable, place }
-                    if if *mutable {
-                        addressed_mutably(&place.ty)
-                    } else {
-                        addressed(&place.ty)
-                    } =>
+                    if std::iter::once(&place.ty)
+                        .chain(match &expression.ty {
+                            Type::Reference { pointee, .. } => Some(pointee.as_ref()),
+                            _ => None,
+                        })
+                        .any(|ty| {
+                            if *mutable {
+                                addressed_mutably(ty)
+                            } else {
+                                addressed(ty)
+                            }
+                        }) =>
                 {
                     let size = body
                         .borrow_within(expression.span)

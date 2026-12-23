@@ -13,33 +13,44 @@ use crate::{Crate, Origin};
 /// crate reads through a pointer made of such a reference. A crate is generated again with the
 /// types a generation refused added, until none is.
 #[derive(serde::Serialize, serde::Deserialize, Default, Clone, PartialEq, Eq, Debug)]
-pub struct Addressed(Vec<Type>);
+pub struct Addressed {
+    read: Vec<Type>,
+    /// Those the crate reads no address of, but hands to code that may: a pointer to one is made of
+    /// its place where that has a name, and is none a generation refuses.
+    kept: Vec<Type>,
+}
 
 impl Addressed {
     /// Whether a shared reference to `pointee` is addressed.
     pub fn holds(&self, pointee: &Type) -> bool {
-        self.0.contains(pointee)
+        self.read.contains(pointee) || self.kept.contains(pointee)
     }
 
     /// This set with every type of `other`.
     pub fn joined(&self, other: &Addressed) -> Addressed {
-        self.grown(other.0.clone()).unwrap_or_else(|| self.clone())
+        self.grown(other.read.clone(), other.kept.clone())
+            .unwrap_or_else(|| self.clone())
     }
 
-    /// Each type of the set.
+    /// Each type of the set the crate reads the address of a pointer to.
     pub fn types(&self) -> &[Type] {
-        &self.0
+        &self.read
     }
 
-    /// This set with the types of `refused`, where it adds any.
-    pub fn grown(&self, refused: Vec<Type>) -> Option<Addressed> {
+    /// This set with the types of `refused` and of `kept`, where they add any.
+    pub fn grown(&self, refused: Vec<Type>, kept: Vec<Type>) -> Option<Addressed> {
         let mut grown = self.clone();
         for ty in refused {
-            if !grown.0.contains(&ty) {
-                grown.0.push(ty);
+            if !grown.read.contains(&ty) {
+                grown.read.push(ty);
             }
         }
-        (grown.0.len() > self.0.len()).then_some(grown)
+        for ty in kept {
+            if !grown.holds(&ty) {
+                grown.kept.push(ty);
+            }
+        }
+        (grown.read.len() > self.read.len() || grown.kept.len() > self.kept.len()).then_some(grown)
     }
 }
 
@@ -85,9 +96,9 @@ impl CrateAddresses {
         &self.own
     }
 
-    /// These with the crate's own grown by `refused`, where that adds any.
-    pub fn grown(&self, refused: Vec<Type>) -> Option<CrateAddresses> {
-        let own = self.own.grown(refused)?;
+    /// These with the crate's own grown by `refused` and `kept`, where they add any.
+    pub fn grown(&self, refused: Vec<Type>, kept: Vec<Type>) -> Option<CrateAddresses> {
+        let own = self.own.grown(refused, kept)?;
         Some(CrateAddresses {
             own,
             ..self.clone()

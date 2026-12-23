@@ -322,36 +322,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: IntoIterator call without a value"),
             };
         }
-        // A `Cow` is made from what it borrows or owns, and dereferences to it.
+        // A `Cow` is made from what it borrows or owns.
         if let Type::Std(StdType::Cow, _) = proof.trait_ref.self_ty.peel_references() {
-            if method == StdTraitMethodName::Deref {
-                return match self.operands(arguments).into_iter().next() {
-                    Some(cow) => self.cow_deref(proof, cow, span),
-                    None => self.rejected(span, "rydshift: `deref` without its `Cow`"),
-                };
-            }
             if method == StdTraitMethodName::From
                 && let Some(source) = proof.trait_ref.types().next()
             {
                 return self.cow_from(source, arguments, span);
             }
         }
-        // An `AssertUnwindSafe` holds its value at `0`.
-        if let Type::Std(StdType::AssertUnwindSafe, _) = proof.trait_ref.self_ty.peel_references() {
-            if method == StdTraitMethodName::Deref {
-                return match self.operands(arguments).into_iter().next() {
-                    Some(wrapper) => self.js.member(wrapper, "0"),
-                    None => self.rejected(span, "rydshift: `deref` without its `AssertUnwindSafe`"),
-                };
-            }
-            if method == StdTraitMethodName::DerefMut {
-                return match self.operands(arguments).into_iter().next() {
-                    Some(wrapper) => self.deref_mut(arguments.first().copied(), wrapper, output),
-                    None => {
-                        self.rejected(span, "rydshift: `deref_mut` without its `AssertUnwindSafe`")
-                    }
-                };
-            }
+        if let Some(dereferenced) = self.wrapper_deref((method, proof), arguments, output, span) {
+            return dereferenced;
         }
         // A `&mut str` a `String` held as an object lends writes the string's text.
         if method == StdTraitMethodName::DerefMut

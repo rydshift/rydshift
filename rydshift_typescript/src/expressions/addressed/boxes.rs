@@ -2,7 +2,9 @@
 //! with an address of its own, and a box of a zero-sized value lies at its alignment.
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::places::boxed_pointer;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -13,6 +15,17 @@ use super::super::super::runtime::RuntimeValue;
 /// A box of `held`.
 fn boxed(held: &Type) -> Type {
     Type::Std(StdType::Box, vec![held.clone()].into())
+}
+
+/// How a shared pin made of another pin refers to what that one pins.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum PinnedPlace {
+    /// As the `Ref` a pinned `&mut` is, which keeps where it lies.
+    Kept,
+    /// As the `Ref` of the cell a pinned box is.
+    Celled,
+    /// As the value in the cell a pinned box is, the address of which nothing reads.
+    Unread,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -32,9 +45,67 @@ impl<'a> TsCodegen<'_, 'a> {
             && self.addressed.own().holds(&boxed(held))
     }
 
-    /// Whether `ty` is a box that is a cell.
+    /// Whether `ty` is a box that is a cell, or the pin of one, which is that box.
     pub(crate) fn celled_box_type(&self, ty: &Type) -> bool {
-        matches!(ty, Type::Std(StdType::Box, held) if held.first().is_some_and(|held| self.celled_box(held)))
+        matches!(
+            boxed_pointer(ty),
+            Some(Type::Std(_, held)) if held.first().is_some_and(|held| self.celled_box(held))
+        )
+    }
+
+    /// The `Ref` of what `boxed`, a box of the type `ty` that is a cell, or the place of one, holds.
+    pub(crate) fn box_lent(&self, boxed: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        let held = match boxed_pointer(ty) {
+            Some(Type::Std(_, held)) => held.first(),
+            _ => None,
+        };
+        self.js.call_typed(
+            self.runtime_member(RuntimeValue::Ptr, "boxLent"),
+            held.map(|held| self.compile_type(held))
+                .into_iter()
+                .collect(),
+            vec![boxed],
+        )
+    }
+
+    /// Whether what a call lends to change of the box `boxed` lies in the cell the box is.
+    pub(crate) fn changed_in_cell(&self, boxed: &Type) -> bool {
+        if self.celled_box_type(boxed) {
+            return true;
+        }
+        if let Type::Std(_, held) = boxed
+            && let Some(held) = held.first()
+            && self.addressed_pointee(held)
+        {
+            self.reached_box(boxed, held);
+        }
+        false
+    }
+
+    /// How the shared reference the `as_ref` or `into_ref` of `pin` gives keeps where what it refers to
+    /// lies, where the crate reads the addresses of references to it. `None` for any other pin.
+    pub(crate) fn placed_pin(&self, pin: &Expression) -> Option<PinnedPlace> {
+        let Type::Std(StdType::Pin, pinned) = pin.ty.peel_references() else {
+            return None;
+        };
+        match pinned.first()? {
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if self.addressed_pointee(pointee) => Some(PinnedPlace::Kept),
+            boxed @ Type::Std(StdType::Box, held) => {
+                let held = held.first()?;
+                if !self.addressed_pointee(held) {
+                    return self.celled_box(held).then_some(PinnedPlace::Unread);
+                }
+                if self.celled_box(held) {
+                    return Some(PinnedPlace::Celled);
+                }
+                self.reached_box(boxed, held);
+                None
+            }
+            _ => None,
+        }
     }
 
     /// Whether the crate reads the address of any box, which its boxes are made to have.

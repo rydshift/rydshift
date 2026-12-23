@@ -6,7 +6,10 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{dereferenced_guard, entered_map, forced_lazy, part_holder};
+use rydshift_ir::places::{
+    PlaceRoot, boxed_pointer, dereferenced_guard, dereferenced_holder, entered_map, forced_lazy,
+    part_holder,
+};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
 use rydshift_ir::std_item::collection::CollectionFunction;
@@ -19,6 +22,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection::CollectionMethod;
+use crate::expressions::access::without_copy;
 
 /// How a lent part the crate reads the addresses of references to is held.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -27,6 +31,20 @@ pub(crate) enum Held {
     Value,
     /// As an object, which lies where the part does.
     Object,
+}
+
+/// The box a call that gives a reference to what one holds, `reference`, reaches it through.
+fn dereferenced_box(reference: &Expression) -> Option<&Type> {
+    boxed_pointer(&dereferenced_holder(reference)?.ty)
+}
+
+/// The box `place` is what one holds of, or a pin of one does, dereferenced by the language or by its
+/// `Deref`.
+fn unboxed(place: &Expression) -> Option<&Type> {
+    let ExpressionKind::Deref(pointer) = &without_copy(place).kind else {
+        return None;
+    };
+    boxed_pointer(&dereferenced_holder(pointer).unwrap_or(pointer).ty)
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -342,6 +360,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 .guarded_place(self.compile_expr(reference), reference)
                 .ok();
         }
+        if let Some(boxed) = dereferenced_box(expression)
+            && let Type::Reference { pointee, .. } = &expression.ty
+        {
+            let Some(lying) = self.named_root(&PlaceRoot::Referred(expression), None) else {
+                self.reached_box(boxed, pointee);
+                return None;
+            };
+            let value = self.compile_expr(expression);
+            let fixed = self
+                .js
+                .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value]);
+            return Some(self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "placed"),
+                [fixed, lying],
+            ));
+        }
         if let Some(lazy) = forced_lazy(call, arguments)
             && let Some(ElementLayout::Payloads { first, .. }) = self.layout_at(expression.span)
             && let Type::Reference { pointee, .. } = &expression.ty
@@ -383,12 +417,29 @@ impl<'a> TsCodegen<'_, 'a> {
     /// A borrow of `place`, a part of what a reference refers to that cannot be named where
     /// it lies, is made: the part lies where the referent does once its reference keeps it.
     pub(crate) fn reached_through(&self, place: &Expression, part: &Type) {
+        if let Some(boxed) = unboxed(place) {
+            self.reached_box(boxed, part);
+        }
         if let Some(holder) = part_holder(place)
             && !self.addressed.own().holds(holder)
         {
             self.addresses
                 .borrow_mut()
                 .through(holder.clone(), part.clone());
+        }
+    }
+
+    /// `part`, which `boxed` holds, is borrowed: it lies in the box, once that is a cell.
+    pub(crate) fn reached_box(&self, boxed: &Type, part: &Type) {
+        let Type::Std(_, held) = boxed else {
+            return;
+        };
+        if held.first().is_some_and(|held| self.held_by_value(held))
+            && !self.addressed.own().holds(boxed)
+        {
+            self.addresses
+                .borrow_mut()
+                .through(boxed.clone(), part.clone());
         }
     }
 

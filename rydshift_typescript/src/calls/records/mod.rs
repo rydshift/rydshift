@@ -15,6 +15,7 @@ mod io_writes;
 mod iterator_defaults;
 pub(crate) mod knots;
 mod lent;
+mod lent_changes;
 pub(crate) mod members;
 mod net;
 pub(crate) mod operators;

@@ -4,3 +4,4 @@
 //! `fixtures`.
 
 pub mod generic_places;
+pub mod generic_ranges;

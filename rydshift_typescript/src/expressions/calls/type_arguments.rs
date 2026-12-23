@@ -6,6 +6,7 @@ use std::collections::HashMap;
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
+use rydshift_ir::places::boxed_pointer;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -104,6 +105,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .get(&key)
                     .cloned()
                     .or_else(|| self.proved_argument(&key, &call.proofs))
+                    .or_else(|| self.held_target(&key))
                     .map(|value| self.generic_argument_type(&value))
             })
             .collect();
@@ -181,6 +183,35 @@ impl<'a> TsCodegen<'_, 'a> {
                 .contains_key(&self.projection_key(projection))
         });
         left.is_empty().then_some(proved)
+    }
+
+    /// What `key` is where it is the `Deref::Target` of a pointer held as a `Ref`, from which
+    /// inference would take what the pointer refers to for the pointer.
+    fn held_target(&self, key: &Type) -> Option<Type> {
+        let Type::Projection {
+            trait_ref,
+            associated: AssociatedTypeId::Std(StdAssociatedType::Target),
+        } = key
+        else {
+            return None;
+        };
+        let pointer = &trait_ref.self_ty;
+        if self.celled_box_type(pointer) {
+            return match boxed_pointer(pointer)? {
+                Type::Std(_, held) => held.first().cloned(),
+                _ => None,
+            };
+        }
+        let Type::Std(StdType::Pin, pinned) = pointer else {
+            return None;
+        };
+        let reference = pinned.first()?;
+        match reference {
+            Type::Reference { pointee, .. } if self.addressed_reference(reference) => {
+                Some(pointee.as_ref().clone())
+            }
+            _ => None,
+        }
     }
 
     /// `ty` with each projection whose bound one of `proofs` proves by an impl of the crate's

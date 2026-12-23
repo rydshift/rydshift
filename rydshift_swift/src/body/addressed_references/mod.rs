@@ -16,6 +16,7 @@ pub(crate) mod given;
 mod held;
 mod lent;
 mod literals;
+pub(crate) mod pins;
 pub(crate) mod placed;
 pub(crate) mod signatures;
 mod split;

@@ -6,7 +6,8 @@ use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
-    Keeping, PlaceRoot, dereferenced_guard, entered_map, forced_lazy, guard_local, place_root,
+    Keeping, PlaceRoot, box_local, dereferenced_guard, dereferenced_holder, entered_map,
+    forced_lazy, guard_local, place_root,
 };
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::cell::CellFunction;
@@ -199,6 +200,21 @@ impl<'ir> Lowering<'ir, '_> {
                     guard
                 };
                 guard.member("placed")
+            }));
+        }
+        // What a box or a pin of one gives lies where the box keeps it.
+        if dereferenced_holder(expression).is_some()
+            && box_local(expression).is_some()
+            && let Some(lying) = self.root_address(&PlaceRoot::Referred(expression))
+        {
+            return Some(self.value(expression, out).map(|value| {
+                Runtime::RawPointers.value().member("fixed").call_with(vec![
+                    Argument::unlabelled(value),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: lying,
+                    },
+                ])
             }));
         }
         if let Some(lazy) = forced_lazy(call, arguments)

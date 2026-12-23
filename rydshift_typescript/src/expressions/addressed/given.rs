@@ -8,7 +8,9 @@ use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::places::carried_back;
+use rydshift_ir::places::{carried_back, changed_box};
+use rydshift_ir::std_item::future::FutureFunction;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
@@ -109,6 +111,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut given = Vec::new();
         output.mutable_pointees(&mut given);
         given.retain(|pointee| self.addressed_mutable_pointee(pointee));
+        if changed_box(call, arguments).is_some_and(|boxed| self.changed_in_cell(boxed)) {
+            given.clear();
+        }
         let mut handed = Vec::new();
         for argument in arguments {
             argument.ty.mutable_pointees(&mut handed);
@@ -159,6 +164,15 @@ impl<'a> TsCodegen<'_, 'a> {
             | Type::Host(_) => output.shared_pointees(&mut shared),
         }
         shared.retain(|pointee| self.addressed_pointee(pointee));
+        if matches!(
+            call.item,
+            CallItem::Std(StdItem::Future(FutureFunction::PinAsRef))
+        ) && arguments
+            .first()
+            .is_some_and(|pin| self.placed_pin(pin).is_some())
+        {
+            return;
+        }
         for pointee in &shared {
             if !self.handed_reference(pointee, arguments, span)
                 && !self.placed_getter(span)

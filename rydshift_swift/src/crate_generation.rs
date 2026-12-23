@@ -56,7 +56,8 @@ pub(crate) fn generated(
         let files = generated_modules(&context, krate, items);
         context.addresses.borrow_mut().instance(&instances);
         let refused = context.addresses.borrow().refused();
-        if let Some(grown) = addressed.grown(refused) {
+        let changed = context.addresses.borrow().kept();
+        if let Some(grown) = addressed.grown(refused, changed) {
             // What this one read is read still, though the reading is placed in the next.
             read = context.addresses.borrow().reads().to_vec();
             drop(context);

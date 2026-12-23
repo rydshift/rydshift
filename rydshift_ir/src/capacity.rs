@@ -57,6 +57,10 @@ pub struct CapacityReads {
     /// The address of text: `{:p}` of a `&str`, or a raw pointer to one, or the text an island
     /// function that reads addresses is lent, which crosses with where it lies.
     text_addresses: bool,
+    /// A raw pointer to, or `{:p}` of, a value of a generic type, which may be text.
+    generic_addresses: bool,
+    /// Text handed to generic code: `str` as a type argument, or what an impl of a bound lends.
+    generic_text: bool,
 }
 
 impl CapacityReads {
@@ -65,6 +69,7 @@ impl CapacityReads {
         let mut reads = Self::default();
         for module in modules {
             reads.text_addresses |= module.items.iter().any(places_lent_text);
+            reads.generic_text |= module.items.iter().any(gives_text);
             module_expressions(module, &mut |expression| reads.note(expression));
         }
         reads
@@ -74,6 +79,7 @@ impl CapacityReads {
     pub fn of_item(item: &mut Item) -> Self {
         let mut reads = Self {
             text_addresses: places_lent_text(item),
+            generic_text: gives_text(item),
             ..Self::default()
         };
         item_expressions(item, &mut |expression| reads.note(expression));
@@ -87,6 +93,8 @@ impl CapacityReads {
             string_buffer: self.string_buffer || other.string_buffer,
             buffers: self.buffers || other.buffers,
             text_addresses: self.text_addresses || other.text_addresses,
+            generic_addresses: self.generic_addresses || other.generic_addresses,
+            generic_text: self.generic_text || other.generic_text,
         }
     }
 
@@ -94,29 +102,45 @@ impl CapacityReads {
     /// string hands a vector its buffer. Text lies in the buffer of the string it is of, which is
     /// moved where the string grows past its capacity.
     pub const fn string_capacity(self) -> StringCapacity {
-        if self.string || (self.string_buffer && self.buffers) || self.text_addresses {
+        if self.string
+            || (self.string_buffer && self.buffers)
+            || self.text_addresses
+            || (self.generic_addresses && self.generic_text)
+        {
             StringCapacity::Observed
         } else {
             StringCapacity::Unobserved
         }
     }
 
+    /// The address of a value of `ty` is read.
+    fn addressed(&mut self, ty: &Type) {
+        match ty {
+            Type::Str => self.text_addresses = true,
+            Type::Parameter(_) | Type::Projection { .. } => self.generic_addresses = true,
+            _ => {}
+        }
+    }
+
     fn note(&mut self, expression: &Expression) {
-        if matches!(&expression.ty, Type::RawPointer { pointee, .. } if **pointee == Type::Str) {
-            self.text_addresses = true;
+        if let Type::RawPointer { pointee, .. } = &expression.ty {
+            self.addressed(pointee);
         }
         let ExpressionKind::Call { call, arguments } = &expression.kind else {
             return;
         };
-        if call.proofs.iter().any(points_at_text)
-            || matches!(
-                call.item,
-                CallItem::Std(StdItem::Fmt(FmtFunction::ArgumentNew(FmtTrait::Pointer)))
-            ) && arguments
-                .first()
-                .is_some_and(|argument| *argument.ty.peel_references() == Type::Str)
-        {
+        if call.proofs.iter().any(points_at_text) {
             self.text_addresses = true;
+        }
+        if matches!(
+            call.item,
+            CallItem::Std(StdItem::Fmt(FmtFunction::ArgumentNew(FmtTrait::Pointer)))
+        ) && let Some(argument) = arguments.first()
+        {
+            self.addressed(argument.ty.peel_references());
+        }
+        if call.type_arguments.contains(&Type::Str) || call.proofs.iter().any(lends_text) {
+            self.generic_text = true;
         }
         // A conversion of a string into a vector handed to generic code converts as a call does.
         if call.proofs.iter().any(hands_string_buffer) {
@@ -178,6 +202,37 @@ fn places_lent_text(item: &Item) -> bool {
     }
 }
 
+/// Whether `item` is an impl that fixes an associated type at text, which generic code reaches
+/// through its bound.
+fn gives_text(item: &Item) -> bool {
+    matches!(item, Item::Impl(implementation)
+        if implementation.associated_types.iter().any(|given| given.ty == Type::Str))
+}
+
+/// Whether `proof`, or a proof it holds, is of a trait whose impl lends generic code text.
+fn lends_text(proof: &Proof) -> bool {
+    any_proof(proof, &mut HashSet::new(), &|proof| {
+        let trait_ref = &proof.trait_ref;
+        let holds_text = match trait_ref.self_ty.peel_references() {
+            Type::Str | Type::Std(StdType::String, _) => true,
+            Type::Std(_, parts) => parts
+                .iter()
+                .any(|part| *part.peel_references() == Type::Str),
+            _ => false,
+        };
+        matches!(
+            trait_ref.trait_id,
+            TraitId::Std(
+                StdTrait::Deref
+                    | StdTrait::DerefMut
+                    | StdTrait::Index
+                    | StdTrait::IndexMut
+                    | StdTrait::View(_)
+            )
+        ) && (holds_text || trait_ref.types().any(|argument| *argument == Type::Str))
+    })
+}
+
 /// Whether `ty`, a vector, a deque or a heap however borrowed, may hold a string's buffer: its
 /// elements are bytes, or a type it is generic over.
 fn of_bytes(ty: &Type) -> bool {
@@ -210,26 +265,97 @@ fn points_at_text(proof: &Proof) -> bool {
 /// Whether `proof`, or a proof it holds, converts a `String` into a vector, an `OsString` or a
 /// `PathBuf`, which keeps its buffer.
 fn hands_string_buffer(proof: &Proof) -> bool {
-    hands_buffer(proof, &mut HashSet::new())
+    any_proof(proof, &mut HashSet::new(), &|proof| {
+        let trait_ref = &proof.trait_ref;
+        (trait_ref.trait_id == TraitId::Std(StdTrait::From)
+            && takes_buffer(&trait_ref.self_ty)
+            && trait_ref.types().next().is_some_and(owned_string))
+            || (trait_ref.trait_id == TraitId::Std(StdTrait::Into)
+                && owned_string(&trait_ref.self_ty)
+                && trait_ref.types().next().is_some_and(takes_buffer))
+    })
 }
 
-/// `hands_string_buffer` past the proofs `met` holds the places of: a proof met again inside the
-/// proofs of other bounds is the same proof, asked once.
-fn hands_buffer(proof: &Proof, met: &mut HashSet<usize>) -> bool {
-    if !met.insert(proof.place()) {
-        return false;
+/// Whether `asked` holds of `proof` or of a proof it holds, past the proofs `met` holds the places
+/// of: a proof met again inside the proofs of other bounds is the same proof, asked once.
+fn any_proof(proof: &Proof, met: &mut HashSet<usize>, asked: &dyn Fn(&Proof) -> bool) -> bool {
+    met.insert(proof.place())
+        && (asked(proof)
+            || proof
+                .nested
+                .iter()
+                .chain(&proof.supertraits)
+                .any(|held| any_proof(held, met, asked)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{CapacityReads, StringCapacity};
+    use crate::call::Call;
+    use crate::expression::{Expression, ExpressionKind};
+    use crate::generics::{GenericParamId, ParamOwner};
+    use crate::std_item::item::StdItem;
+    use crate::std_item::mem::MemFunction;
+    use crate::symbol::{CrateKey, SpanId, SymbolId};
+    use crate::types::{Ty, Type};
+
+    fn parameter() -> Type {
+        Type::Parameter(GenericParamId {
+            index: 0,
+            name: "Held".to_owned(),
+            is_self: false,
+            owner: ParamOwner::Item(SymbolId {
+                krate: CrateKey(0),
+                index: 0,
+            }),
+        })
     }
-    let trait_ref = &proof.trait_ref;
-    let converts = (trait_ref.trait_id == TraitId::Std(StdTrait::From)
-        && takes_buffer(&trait_ref.self_ty)
-        && trait_ref.types().next().is_some_and(owned_string))
-        || (trait_ref.trait_id == TraitId::Std(StdTrait::Into)
-            && owned_string(&trait_ref.self_ty)
-            && trait_ref.types().next().is_some_and(takes_buffer));
-    converts
-        || proof
-            .nested
-            .iter()
-            .chain(&proof.supertraits)
-            .any(|held| hands_buffer(held, met))
+
+    /// A call at `type_arguments` that gives a raw pointer to `pointee`.
+    fn pointer_call(pointee: Type, type_arguments: Vec<Type>) -> Expression {
+        Expression {
+            kind: ExpressionKind::Call {
+                call: Call {
+                    type_arguments,
+                    ..Call::std(StdItem::Mem(MemFunction::PointerAddress))
+                },
+                arguments: Vec::new(),
+            },
+            ty: Type::RawPointer {
+                mutable: false,
+                pointee: Ty::new(pointee),
+            },
+            span: SpanId {
+                krate: CrateKey(0),
+                index: 0,
+            },
+        }
+    }
+
+    fn observed(expressions: &[Expression]) -> StringCapacity {
+        let mut reads = CapacityReads::default();
+        for expression in expressions {
+            reads.note(expression);
+        }
+        reads.string_capacity()
+    }
+
+    #[test]
+    fn a_generic_pointer_reads_text_where_generic_code_is_handed_it() {
+        let made = pointer_call(parameter(), Vec::new());
+        let handed = pointer_call(Type::Bool, vec![Type::Str]);
+        assert_eq!(observed(&[made, handed]), StringCapacity::Observed);
+    }
+
+    #[test]
+    fn a_generic_pointer_alone_reads_no_text() {
+        let made = pointer_call(parameter(), vec![Type::Bool]);
+        assert_eq!(observed(&[made]), StringCapacity::Unobserved);
+    }
+
+    #[test]
+    fn text_handed_to_generic_code_that_makes_no_pointer_is_not_placed() {
+        let handed = pointer_call(Type::Bool, vec![Type::Str]);
+        assert_eq!(observed(&[handed]), StringCapacity::Unobserved);
+    }
 }

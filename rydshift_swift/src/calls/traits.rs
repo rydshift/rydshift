@@ -22,6 +22,7 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, mutable_reference_is_object};
 use rydshift_ir::located::handed_location;
+use rydshift_ir::places::boxed_pointer;
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn std_trait_method(
@@ -101,28 +102,27 @@ impl<'ir> Lowering<'ir, '_> {
             {
                 Some(self.one(arguments, span, out)?.member("value"))
             }
-            // A pin of a shared reference is the reference, and a pinned box the box, whose value
-            // is what it pins.
+            // A pin of a shared reference is the reference.
             StdTraitMethodName::Deref
                 if let Some(Type::Std(StdType::Pin, pinned)) = self_type
                     && let Some(Type::Reference { mutable: false, .. }) = pinned.first() =>
             {
                 self.one(arguments, span, out)
             }
-            // A box of a function is the function's `Owning`, which holds no `value`.
+            // A pinned box is the box, whose value is what it holds. A box of a function is the
+            // function's `Owning`, which holds no `value`.
             StdTraitMethodName::Deref
-                if let Some(Type::Std(StdType::Pin, pinned)) = self_type
-                    && let Some(Type::Std(StdType::Box, boxed)) = pinned.first() =>
+                if let Some(Type::Std(_, held)) = self_type.and_then(boxed_pointer) =>
             {
-                let pin = self.one(arguments, span, out)?;
+                let boxed = self.one(arguments, span, out)?;
                 Some(
-                    if boxed
+                    if held
                         .first()
                         .is_some_and(|held| self.module.callable_signature(held).is_some())
                     {
-                        pin
+                        boxed
                     } else {
-                        pin.member("value")
+                        boxed.member("value")
                     },
                 )
             }
@@ -172,15 +172,14 @@ impl<'ir> Lowering<'ir, '_> {
             // A box is an object whose `value` is the place it owns. A mutable borrow of an
             // object held there is the object; one of a value is a `MutRef` to the field.
             StdTraitMethodName::DerefMut
-                if let Some(Type::Std(StdType::Box, held)) = self_type
+                if let Some(Type::Std(_, held)) = self_type.and_then(boxed_pointer)
                     && let Some(held) = held.first() =>
             {
                 let boxed = self.one(arguments, span, out)?;
-                let place = boxed.member("value");
                 if mutable_reference_is_object(held) {
-                    Some(place)
+                    Some(boxed.member("value"))
                 } else {
-                    self.place_reference(place, held, span)
+                    self.changed_in_box(boxed, held, span, out)
                 }
             }
             StdTraitMethodName::Deref

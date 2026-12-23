@@ -329,7 +329,7 @@ impl<'ir> SwiftCodegen<'ir> {
             self.context
                 .addresses
                 .borrow_mut()
-                .through(changed.as_ref().clone(), parameter.as_ref().clone());
+                .changed(changed.as_ref().clone(), parameter.as_ref().clone());
         }
     }
 

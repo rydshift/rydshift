@@ -43,6 +43,7 @@ pub(crate) mod records;
 pub(crate) mod shunted;
 mod slice_runs;
 mod slices;
+mod std_derefs;
 mod std_trait_items;
 pub(crate) mod std_traits;
 pub(crate) mod string;
