@@ -61,6 +61,7 @@ use crate::SwiftCodegen;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
+use crate::types::passed::WrittenFor;
 
 /// A trait of the standard library that has a witness in the runtime.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -146,7 +147,14 @@ impl SwiftCodegen<'_> {
                 TraitId::Std(StdTrait::Fmt(FmtTrait::Debug) | StdTrait::Clone | StdTrait::Copy)
             )
         {
-            return self.witness_type(&views::viewed_bytes(proof.trait_ref.trait_id), span);
+            let viewed = views::viewed_bytes(proof.trait_ref.trait_id);
+            // A shared one is the slice, which keeps no place (`types/written.rs`).
+            let whose = if matches!(proof.trait_ref.self_ty, Type::Std(StdType::IoSlice, _)) {
+                WrittenFor::Values
+            } else {
+                WrittenFor::Own
+            };
+            return self.written_for(whose, || self.witness_type(&viewed, span));
         }
         // Text, paths and C strings are the runtime's vector of their bytes, whose witnesses are
         // its own, as the environment's errors' and the file system's types' are.

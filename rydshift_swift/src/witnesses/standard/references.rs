@@ -21,7 +21,7 @@ impl SwiftCodegen<'_> {
                 mutable: true,
                 pointee,
             } => !types::mutable_reference_is_object(pointee),
-            _ => self.held_reference(ty),
+            _ => self.written_as_place(ty),
         }
     }
 
@@ -91,7 +91,7 @@ impl SwiftCodegen<'_> {
                 // its own, which hands what it refers to the line that calls it; a `&mut`
                 // of a value that is not changed in place, and a shared reference that keeps
                 // where its place lies, is a `MutRef` of it.
-                let held = !*mutable && self.held_reference(ty);
+                let held = !*mutable && self.written_as_place(ty);
                 if matches!(
                     witnessed,
                     Witnessed::PartialEq | Witnessed::PartialOrd | Witnessed::Ord
