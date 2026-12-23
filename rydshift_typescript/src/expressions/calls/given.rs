@@ -5,12 +5,14 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::{Item, Trait, TraitMethod};
+use rydshift_ir::places::{cow_borrowed, generic_cow};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use super::super::addressed::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -166,5 +168,75 @@ fn reaches_program(proof: &Proof) -> bool {
         | ProofSource::HandedTypeIdentity(_)
         | ProofSource::Platform
         | ProofSource::OpaqueZip => proof.nested.iter().any(reaches_program),
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// Each of `values`, of `arguments` to `method`, handed as `Self` to the impl `proof` selects
+    /// where that impl is generic over what a `Cow` borrows: a `Cow` whose borrow keeps where what it
+    /// borrows lies as the `Cow` of the value. One handed as its `Ref` keeps its place.
+    pub(in crate::expressions) fn plain_selves(
+        &self,
+        values: &mut [JsExpression<'a>],
+        (proof, method): (&Proof, SymbolId),
+        arguments: &[&Expression],
+    ) {
+        let ProofSource::Local(symbol) = proof.source else {
+            return;
+        };
+        let (Some(implementation), Some((_, declared))) = (
+            self.index.implementation_of(symbol),
+            self.declared_method(method),
+        ) else {
+            return;
+        };
+        let own = &implementation.self_ty;
+        for (position, ((value, argument), declared)) in values
+            .iter_mut()
+            .zip(arguments)
+            .zip(&declared.params)
+            .enumerate()
+        {
+            let declared = declared.replaced(&|part| {
+                matches!(part, Type::Parameter(parameter) if parameter.is_self).then(|| own.clone())
+            });
+            let kept = self.requirement_ref(method, Slot::Parameter(position), &argument.ty);
+            let handed = std::mem::replace(value, self.js.undefined());
+            *value = self.plain_cow(handed, &declared, &argument.ty, kept);
+        }
+    }
+
+    /// `value`, of `handed`, as code that declares it `declared` takes it: a `Cow` whose borrow keeps
+    /// where what it borrows lies as the `Cow` of the value, where that code is generic over what a
+    /// `Cow` borrows. One handed as its `Ref`, as `kept` says, keeps its place.
+    pub(crate) fn plain_cow(
+        &self,
+        value: JsExpression<'a>,
+        declared: &Type,
+        handed: &Type,
+        kept: bool,
+    ) -> JsExpression<'a> {
+        let held = cow_borrowed(handed).is_some_and(|borrowed| {
+            self.addressed_reference(&Type::Reference {
+                mutable: false,
+                pointee: Ty::new(borrowed.clone()),
+            })
+        });
+        let owned = match handed.peel_shared_references() {
+            Type::Std(_, parts) => parts.get(1),
+            _ => None,
+        };
+        let (Some(borrowed), Some(owned)) = (cow_borrowed(handed), owned) else {
+            return value;
+        };
+        if kept || !held || !generic_cow(declared) {
+            return value;
+        }
+        // Inference would take the type of the borrow for what the `Cow` owns.
+        self.js.call_typed(
+            self.runtime_member(RuntimeValue::Cow, "plain"),
+            vec![self.compile_type(borrowed), self.compile_type(owned)],
+            vec![value],
+        )
     }
 }

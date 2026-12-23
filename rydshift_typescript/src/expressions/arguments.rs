@@ -11,6 +11,7 @@ use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::vec::VecMethod;
+use super::addressed::signatures::Slot;
 use super::construction::mutable_slice_source;
 use super::program_callables::borrows::Keeping;
 use super::program_callables::{Called, Turning};
@@ -51,7 +52,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     own,
                     &argument.ty,
                 );
-                self.laid_operand(value, (own, &argument.ty), (span, index))
+                let value = self.laid_operand(value, (own, &argument.ty), (span, index));
+                let kept = self.signature_ref(callee.function, Slot::Parameter(index), own);
+                self.plain_cow(value, own, &argument.ty, kept)
             }
             None => value,
         };

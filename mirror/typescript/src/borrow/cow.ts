@@ -44,6 +44,11 @@ export function derefHeld<B, O>(self: Cow<Ref<B>, NoInfer<O>>, owned: ToOwned<B,
 	return self.tag === "Borrowed" ? self[0].v : owned.owned_0.borrow(self[0]);
 }
 
+/** The `Cow` `self` of the value its borrow keeps the place of, as generic code over what a `Cow` borrows holds one. */
+export function plain<B, O>(self: Cow<Ref<B>, O>): Cow<B, O> {
+	return self.tag === "Borrowed" ? { tag: "Borrowed", 0: self[0].v } : self;
+}
+
 /** `owned`, the `ToOwned` of a value, as that of a `Cow` whose borrow is the `Ref` of where one lies. */
 export function HeldOwned<B, O>(owned: ToOwned<B, O>): ToOwned<Ref<B>, O> {
 	return {

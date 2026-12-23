@@ -5,6 +5,8 @@ import { of } from "../src/iter/sources.ts";
 import { LESS } from "../src/cmp/ordering.ts";
 import { address, placed, storage } from "../src/ptr/ptr.ts";
 import { objectParts } from "../src/ptr/parts.ts";
+import { placedRange, placedSlice } from "../src/ptr/slices.ts";
+import { sliceMut } from "../src/vec/indexing.ts";
 import { StrHash, StrOrd, StrPointer, textEq } from "../src/ptr/text.ts";
 import { DefaultHasher } from "../src/hash/sip.ts";
 import { finish } from "../src/hash/hash.ts";
@@ -66,5 +68,22 @@ describe("a placed getter's iterator of objects", () => {
 		expect(unwrapSome(objects.next())).toBe(first);
 		expect(address(second)).toBe(lying.address + 8n);
 		expect(unwrapSome(objects.nextBack())).toBe(second);
+	});
+});
+
+describe("a range lent by a shared index", () => {
+	it("lies where it starts in its row, and holds a copy of what it views", () => {
+		const row = [1, 2, 3, 4];
+		const range = placedRange(sliceMut(row, 1, 3), 4n, 4n);
+		const whole = placedSlice(row, 4n, 4n);
+		expect(address(range) - address(whole)).toBe(4n);
+		expect(range.v).toEqual([2, 3]);
+		row[1] = 9;
+		expect(range.v).toEqual([2, 3]);
+	});
+
+	it("of a whole row lies where the row does", () => {
+		const row = [5, 6];
+		expect(address(placedRange(row, 8n, 8n))).toBe(address(placedSlice(row, 8n, 8n)));
 	});
 });

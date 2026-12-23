@@ -34,6 +34,15 @@ export function placedSlice<S extends Slice<unknown>>(slice: S, size: bigint, al
 	return new SliceRef(fixed(slice), rowPlace(array, size, align, BigInt(start) * size));
 }
 
+/**
+ * The range `view` of a row, of elements of `size` bytes each at `align`, as a copy of what it
+ * holds that lies where the range does: what a shared index by a range lends generic code.
+ */
+export function placedRange<T>(view: Slice<T>, size: bigint, align: bigint): Ref<T[]> {
+	const [array, start, end] = bounds(view);
+	return new SliceRef(fixed(array.slice(start, end)), rowPlace(array, size, align, BigInt(start) * size));
+}
+
 /** `<*const [T]>::addr`: where the first element of the slice lies, its elements laid out as `layout`. */
 export function sliceLayoutAddress(slice: Slice<unknown> | null, layout: SortLayout): bigint {
 	return sliceAddress(slice, layout);

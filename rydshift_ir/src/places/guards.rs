@@ -123,3 +123,27 @@ pub fn entered_map(entry: &Type) -> Option<(CollectionKind, &[Type])> {
         None
     }
 }
+
+/// What the `Cow` a value of `ty` is, or a shared reference to one refers to, borrows.
+pub fn cow_borrowed(ty: &Type) -> Option<&Type> {
+    let cow = match ty {
+        Type::Reference {
+            mutable: false,
+            pointee,
+        } => pointee.as_ref(),
+        ty => ty,
+    };
+    match cow {
+        Type::Std(StdType::Cow, parts) => parts.first(),
+        _ => None,
+    }
+}
+
+/// Whether `ty` is a `Cow` of what one of the code's type parameters is, or a shared reference to
+/// one: generic code holds it of the value it borrows.
+pub fn generic_cow(ty: &Type) -> bool {
+    matches!(
+        cow_borrowed(ty),
+        Some(Type::Parameter(_) | Type::Projection { .. })
+    )
+}

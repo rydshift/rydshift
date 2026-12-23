@@ -3,6 +3,7 @@ export {
 	deref,
 	derefHeld,
 	HeldOwned,
+	plain,
 	toMut,
 	toMutRef,
 	intoOwned,

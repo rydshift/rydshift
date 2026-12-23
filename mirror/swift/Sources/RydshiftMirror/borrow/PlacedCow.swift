@@ -33,8 +33,8 @@ extension MutSlice: RowBorrow {
 }
 
 extension Cow where Borrow: HeldBorrow {
-    /// The same `Cow` of the value it borrows.
-    var plain: Cow<Borrow.Plain, Owner> {
+    /// The same `Cow` of the value it borrows, as generic code over what a `Cow` borrows holds it.
+    public var plain: Cow<Borrow.Plain, Owner> {
         switch self {
         case .Borrowed(let borrowed): .Borrowed(borrowed.lentPlain.value)
         case .Owned(let owned): .Owned(owned)

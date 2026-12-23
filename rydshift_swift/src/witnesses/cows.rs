@@ -2,6 +2,7 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::places::{cow_borrowed, generic_cow};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
@@ -12,6 +13,19 @@ use crate::runtime::{PlacedName, Runtime};
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
+    /// Whether a `Cow` handed by value as `handed` to what is declared `declared` is handed as the
+    /// `Cow` of the value it borrows: generic code holds a `Cow` of one of its type parameters so,
+    /// and the handed one's borrow keeps where what it borrows lies.
+    pub(crate) fn plain_cow(&self, declared: &Type, handed: &Type) -> bool {
+        generic_cow(declared)
+            && cow_borrowed(handed).is_some_and(|borrowed| {
+                self.held_reference(&Type::Reference {
+                    mutable: false,
+                    pointee: Ty::new(borrowed.clone()),
+                })
+            })
+    }
+
     /// The type of a borrow of `borrowed` that keeps where it lies, where the crate holds it so.
     fn held_borrow(&self, borrowed: &Type, span: SpanId) -> Option<Option<SwiftType>> {
         let reference = Type::Reference {

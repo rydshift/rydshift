@@ -220,6 +220,10 @@ impl<'ir> Lowering<'ir, '_> {
                 kept && self.module.held_reference(&argument.ty)
             })
             .map(|(argument, _)| argument)
+            .collect::<Vec<&Expression>>();
+        let kept_at: Vec<bool> = arguments
+            .iter()
+            .map(|argument| kept.iter().any(|kept| std::ptr::eq(*kept, argument)))
             .collect();
         let mut passed_arguments = self.keeping(kept, |lowering| {
             lowering.passed_arguments(&passed, arguments, span, out)
@@ -230,6 +234,12 @@ impl<'ir> Lowering<'ir, '_> {
             span,
             out,
         )?;
+        self.plain_selves(
+            &mut passed_arguments.values,
+            (site.receiver, site.params),
+            arguments,
+            &kept_at,
+        );
         let values = &mut passed_arguments.values;
         // A box of `Self` the protocol takes is its `Box`, of the callable the body holds as one.
         if let Some(self_ty) = site.self_ty {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Clone as CloneCow, type Cow, deref, intoOwned, PartialEq as PartialEqCow, toMut, type ToOwned } from "../src/borrow/cow.ts";
+import { Clone as CloneCow, type Cow, deref, intoOwned, PartialEq as PartialEqCow, plain, toMut, type ToOwned } from "../src/borrow/cow.ts";
+import { cell } from "../src/lang/ref.ts";
 import type { RustString } from "../src/string/rust-string.ts";
 import { ToOwnedStr } from "../src/string/records.ts";
 import type { PartialEq } from "../src/lang/traits.ts";
@@ -62,5 +63,14 @@ describe("Cow", () => {
 		expect(deref<string, RustString>({ tag: "Borrowed", 0: "lent" }, ToOwnedStr)).toBe("lent");
 		const textEq: PartialEq<string> = { eq: (left, right) => left === right };
 		expect(PartialEqCow<string, RustString, string, RustString>(textEq, ToOwnedStr, ToOwnedStr).eq(owned, { tag: "Borrowed", 0: "text" })).toBe(true);
+	});
+});
+
+describe("a Cow whose borrow keeps where it lies", () => {
+	it("is the Cow of the value it borrows to generic code, and of what it owns as it is", () => {
+		const borrowed: Cow<ReturnType<typeof cell<number>>, number> = { tag: "Borrowed", 0: cell(4) };
+		expect(plain(borrowed)).toEqual({ tag: "Borrowed", 0: 4 });
+		const owned: Cow<ReturnType<typeof cell<number>>, number> = { tag: "Owned", 0: 5 };
+		expect(plain(owned)).toBe(owned);
 	});
 });

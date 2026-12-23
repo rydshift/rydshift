@@ -234,6 +234,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: trait method without its name");
                 };
                 let mut values = self.method_arguments(*method, &arguments, span);
+                self.plain_selves(&mut values, (proof, *method), &arguments);
                 values.extend(self.method_generic_arguments(
                     *trait_id,
                     *method,

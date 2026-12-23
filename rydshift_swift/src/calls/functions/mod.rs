@@ -10,6 +10,7 @@ mod boxed_selves;
 mod crossed_places;
 mod given_objects;
 mod glues;
+pub(super) mod handed_values;
 pub(super) mod trait_methods;
 
 use crate::body::addressed_references::signatures::{Slot, calls_through};
@@ -279,21 +280,7 @@ impl<'ir> Lowering<'ir, '_> {
             .zip(function.parameter_types())
             .enumerate()
         {
-            self.module.keeps_changed(
-                |parameter| {
-                    let addressed = &self.module.context.addressed;
-                    addressed.signature_holds(function, parameter)
-                },
-                &ty,
-                &argument.ty,
-            );
-            if self.module.keeps_generic_slice(function, &ty, &argument.ty)
-                || self
-                    .module
-                    .takes_generic_slice(function, Slot::Parameter(position), &ty)
-            {
-                *value = self.lent_operand(value.clone(), span, position);
-            }
+            *value = self.handed_value(value.clone(), function, (position, &ty), argument, span);
         }
         self.handed_apart(values, arguments, function, span, out)?;
         self.lent_objects(values, arguments, function, span, out)?;

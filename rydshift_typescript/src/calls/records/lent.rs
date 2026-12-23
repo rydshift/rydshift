@@ -237,7 +237,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.placing_call("laidOutElement", [element(values), size, align])
             });
         }
-        // A range that is placed is a view of its row: a copy lies elsewhere.
+        // A range lies where it starts in its row, which a view of the row says.
         let sliced = Type::Reference {
             mutable: true,
             pointee: Ty::new(Type::Slice(Ty::new(row_element(held)?.clone()))),
@@ -246,7 +246,15 @@ impl<'a> TsCodegen<'_, 'a> {
             self.index_function(held, &sliced)?,
             [values, self.runtime_index(position, index), location],
         );
-        Some(self.placing_call("placedSlice", [sliced, size, align]))
+        // A shared index of a range of a slice the crate reads the address of is a view already;
+        // any other copies the range.
+        let element = Type::Slice(Ty::new(row_element(held)?.clone()));
+        let member = if self.addressed.own().holds(&element) {
+            "placedSlice"
+        } else {
+            "placedRange"
+        };
+        Some(self.placing_call(member, [sliced, size, align]))
     }
 
     /// `key`, of type `index`, as a map is looked up by it: the value of a reference that keeps its

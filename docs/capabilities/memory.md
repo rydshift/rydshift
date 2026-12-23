@@ -54,6 +54,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::bound_addresses` | held | held | not held | not held |
 | `testground_addresses::called_addresses` | held | held | not held | not held |
 | `testground_addresses::element_addresses` | held | held | not held | not held |
+| `testground_addresses::generic_cows` | held | held | not held | not held |
 | `testground_addresses::generic_pointers` | held | held | not held | not held |
 | `testground_addresses::lent_addresses` | held | held | not held | not held |
 | `testground::layout_generics` | held | held | not held | not held |

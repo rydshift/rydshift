@@ -21,7 +21,8 @@ mod storage;
 pub use bound::{bound_parts, names_reference, parts_behind};
 pub use callables::{Enclosing, Receiving, bound_params, carried_back};
 pub use guards::{
-    dereferenced_guard, entered_map, forced_lazy, guard_local, lends_to_change_by_bound,
+    cow_borrowed, dereferenced_guard, entered_map, forced_lazy, generic_cow, guard_local,
+    lends_to_change_by_bound,
 };
 pub use roots::{
     AddressedPlaces, BorrowSite, PlaceRoot, borrowed_temporary, box_local, boxed_pointer,
