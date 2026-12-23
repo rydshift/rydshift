@@ -413,6 +413,7 @@ pub(crate) enum IslandType {
     ProxySlot,
     /// Buffers of vectored io the island lends the program to read into.
     LentIoSlices,
+    LentWhere,
 }
 
 impl IslandType {
@@ -440,6 +441,7 @@ impl IslandType {
             IslandType::ProxyMethod => "ProxyMethod",
             IslandType::ProxySlot => "ProxySlot",
             IslandType::LentIoSlices => "LentIoSlices",
+            IslandType::LentWhere => "IslandLentWhere",
         }
     }
 }

@@ -75,10 +75,16 @@ impl<'ir> SwiftCodegen<'ir> {
         body: &mut Vec<Statement>,
     ) -> Option<Expression> {
         let calling = lowering.fresh("forwarded");
-        // What the island lends has no place of the program's.
+        // What the island lends has no place of the program's but where it says it lies.
         if let ExpressionKind::Closure { params, .. } = &method.call.kind {
-            for param in params {
-                lowering.taint_addressed(param.local);
+            for (position, param) in params.iter().enumerate() {
+                let placed = method
+                    .inputs
+                    .get(position)
+                    .is_some_and(|(_, handed)| *handed == Handed::Placed);
+                if !placed {
+                    lowering.taint_addressed(param.local);
+                }
             }
         }
         let outer = std::mem::replace(&mut lowering.forwarding, true);
@@ -137,6 +143,20 @@ impl<'ir> SwiftCodegen<'ir> {
                 left.push(Statement::Expression(write));
                 continue;
             }
+            let lent_where = (*handed == Handed::Placed).then(|| {
+                let name = lowering.fresh("lentWhere");
+                statements.push(Statement::Let {
+                    name: name.clone(),
+                    ty: None,
+                    value: Some(
+                        Runtime::Island(IslandType::LentWhere)
+                            .value()
+                            .call_labelled("reading", inout(input()))
+                            .tried(),
+                    ),
+                });
+                Expression::Name(name)
+            });
             let value = match handed {
                 Handed::Formatter => island_member(IslandMember::LentFormatter)
                     .member(IslandMember::Decode.as_str())
@@ -167,6 +187,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 // An island value is a record of the program's that holds its entry, and a value
                 // the island keeps is read as its handle.
                 Handed::Encoded { .. }
+                | Handed::Placed
                 | Handed::SharedObject
                 | Handed::IslandValue { .. }
                 | Handed::Kept { .. }
@@ -189,18 +210,17 @@ impl<'ir> SwiftCodegen<'ir> {
                         .tried()
                 }
             };
-            // What the island lends has no place of the program's.
+            // What the island lends lies where it says, or at no place of the program's.
             let value = match ty {
                 Type::Reference {
                     mutable: false,
                     pointee,
-                } if self.held_reference(ty) => {
-                    if matches!(**pointee, Type::Slice(_)) {
-                        unplaced_slice(value)
-                    } else {
-                        fixed(value)
-                    }
-                }
+                } if self.held_reference(ty) => match (lent_where, &**pointee) {
+                    (Some(place), Type::Slice(_)) => place.member("slice").call(vec![value]),
+                    (Some(place), _) => place.member("value").call(vec![value]),
+                    (None, Type::Slice(_)) => unplaced_slice(value),
+                    (None, _) => fixed(value),
+                },
                 _ => value,
             };
             let name = lowering.fresh(&format!("argument{index}"));

@@ -70,8 +70,8 @@ impl<'ir> Enclosing<'ir> {
     }
 
     /// `callable`, which takes `params`, is handed on at `span` as `receiving` says: what it is
-    /// called with there goes where its own parameters say. An island calls it with values of no
-    /// place, and so does code that holds what it calls it with as a value of a type parameter,
+    /// called with there goes where its own parameters say. An island calls one it is not handed as a
+    /// value of a type parameter with values of no place, and so does code that holds what it calls it with as a value of a type parameter,
     /// until that keeps its place. `addressed` says which types' references keep theirs.
     pub fn hand(
         &self,
@@ -108,7 +108,11 @@ impl<'ir> Enclosing<'ir> {
             if let Some(holder) = valued {
                 addresses.through(holder.as_ref().clone(), pointee.as_ref().clone());
             }
-            if receiving.copies || valued.is_some() || receiving.parameter.is_none() {
+            // An island says where what it lends such a callable lies (`Handed::Placed`).
+            let lies = matches!(declared, Some(Type::Reference { mutable: false, pointee })
+                if !pointee.mentions_parameters() && !matches!(**pointee, Type::TraitObject(_)));
+            let copied = receiving.copies && !lies;
+            if copied || valued.is_some() || receiving.parameter.is_none() {
                 addresses.refuse(used.clone());
             }
             if let Some(parameter) = receiving.parameter {
@@ -160,7 +164,7 @@ pub struct Receiving {
     pub parameter: Option<Parameter>,
     /// What it declares the callable is called with, where that is a type parameter's.
     pub declared: Option<Vec<Type>>,
-    /// Whether it calls the callable with copies, as an island does.
+    /// Whether it is an island's, which calls the callable with copies of what it lends.
     pub copies: bool,
 }
 

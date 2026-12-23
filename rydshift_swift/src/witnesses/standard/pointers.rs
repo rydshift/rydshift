@@ -91,6 +91,7 @@ impl SwiftCodegen<'_> {
                 if witnessed == Witnessed::Format(FmtTrait::Pointer)
                     && matches!(pointee.as_ref(), Type::Str) =>
             {
+                self.context.addresses.borrow_mut().read(&Type::Str);
                 Some(Some(
                     Runtime::RawPointers
                         .ty(Vec::new())

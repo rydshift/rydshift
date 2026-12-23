@@ -172,6 +172,12 @@ pub(super) fn proxy_method(
                 ));
                 continue;
             }
+            Handed::Placed => {
+                written.push_str(&format!(
+                    "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::lent_where::lent_where({name}, &mut input).and_then(|()| {wire}::Encode::encode(&{name}, &mut input)) {{ {broke} }} "
+                ));
+                continue;
+            }
             Handed::Encoded { .. } | Handed::Lent => {
                 written.push_str(&format!(
                     "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::Encode::encode(&{name}, &mut input) {{ {broke} }} "

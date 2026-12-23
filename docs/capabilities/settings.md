@@ -45,6 +45,7 @@ Suites built with a setting of `rydshift.toml`, or with a decision only some bac
 | `testground_numbers::held_checked` | held | n/a | n/a | n/a |
 | `testground_numbers::held_numbers` | held | n/a | n/a | n/a |
 | `testground_text_addresses::bytes_called` | held | held | not held | not held |
+| `testground_text_addresses::lent_to_closures` | held | held | not held | not held |
 | `testground_text_addresses::text_lent_placed` | held | held | not held | not held |
 | `testground_text_addresses::text_pieces_placed` | held | held | not held | not held |
 | `testground_text_addresses::text_placed` | held | held | not held | not held |

@@ -252,6 +252,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             ty::Slice(_) => Place::Elements,
                             _ => Place::Whole,
                         }),
+                        (None, false, Access::Shared)
+                            if resolver.lends_place(held, body.typing_env) =>
+                        {
+                            Handed::Placed
+                        }
                         (None, false, _) => Handed::Encoded { access },
                         (None, true, Access::Moved | Access::Copied) => Handed::Given,
                         (None, true, Access::Shared) => Handed::Lent,

@@ -89,6 +89,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     // for the program to read for the call.
                     self.encoded(entries, forwarding.walked).map_err(refused)?;
                     match (slots.holds(tcx, *ty), access) {
+                        (false, Access::Shared)
+                            if self.resolver.lends_place(held, slots.typing_env(tcx)) =>
+                        {
+                            Handed::Placed
+                        }
                         (false, _) => Handed::Encoded { access },
                         (true, Access::Moved | Access::Copied) => Handed::Given,
                         (true, Access::Shared | Access::Mutable) => Handed::Lent,

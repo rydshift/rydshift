@@ -26,6 +26,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_dropped_uncopied` | held | held | not held | not held |
 | `fail::island_helpers` | held | held | not held | not held |
 | `fail::island_host_import` | held | n/a | n/a | n/a |
+| `fail::island_lent_text` | n/a | held | n/a | n/a |
 | `fail::island_native_asm` | held | n/a | n/a | n/a |
 | `fail::island_native_simd` | held | n/a | n/a | n/a |
 | `fail::island_platform_apple` | n/a | held | n/a | n/a |

@@ -34,6 +34,7 @@ export {
 } from "../registered.ts";
 export { fmtError, formatted, formatter, lentFormatter } from "../format.ts";
 export { lentIoSlices } from "../io-slices.ts";
+export { lentRowWhere, lentWhere } from "../lent-where.ts";
 export { tracked } from "../tracked.ts";
 export { changed, changes, changing, changingKept, changingObject, changingSlice, changingVec } from "../changing.ts";
 export { cell as linkedCell, refCell as linkedRefCell } from "../cells.ts";

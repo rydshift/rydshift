@@ -84,10 +84,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> JsExpression<'a> {
         let calling = self.names.borrow_mut().fresh("forwarded");
         body.extend(self.collect(|| {
-            // What the island lends has no place of the program's.
+            // What the island lends has no place of the program's but where it says it lies.
             if let ExpressionKind::Closure { params, .. } = &method.call.kind {
-                for param in params {
-                    self.taint_addressed(param.local);
+                for (position, param) in params.iter().enumerate() {
+                    let placed = method
+                        .inputs
+                        .get(position)
+                        .is_some_and(|(_, handed)| *handed == Handed::Placed);
+                    if !placed {
+                        self.taint_addressed(param.local);
+                    }
                 }
             }
             let outer = self.forwarding.replace(true);
@@ -163,6 +169,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     };
                     self.js
                         .call(self.island_member(read), [self.js.ident(holder), at])
+                }
+                Handed::Placed => {
+                    let row = matches!(ty, Type::Reference { pointee, .. }
+                        if matches!(**pointee, Type::Slice(_)));
+                    let member = if row {
+                        IslandMember::LentRowWhere
+                    } else {
+                        IslandMember::LentWhere
+                    };
+                    self.js.call(
+                        self.island_member(member),
+                        [self.js.ident(&input), self.wire(ty, span)],
+                    )
                 }
                 // An island value is a record of the program's that holds its entry, and a value
                 // the island keeps is read as its handle.

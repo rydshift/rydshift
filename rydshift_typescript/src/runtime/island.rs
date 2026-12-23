@@ -114,6 +114,8 @@ pub enum IslandMember {
     LentFormatter,
     /// Buffers of vectored io the island lends the program to read into.
     LentIoSlices,
+    LentWhere,
+    LentRowWhere,
     /// The call of an island function that tracks its caller, at the program's call.
     Tracked,
     /// What the island wrote to a formatter it was lent, written where that formatter writes.

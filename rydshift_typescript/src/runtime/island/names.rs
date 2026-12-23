@@ -67,6 +67,8 @@ impl IslandMember {
             Self::Formatter => "formatter",
             Self::LentFormatter => "lentFormatter",
             Self::LentIoSlices => "lentIoSlices",
+            Self::LentWhere => "lentWhere",
+            Self::LentRowWhere => "lentRowWhere",
             Self::Tracked => "tracked",
             Self::Formatted => "formatted",
             Self::FmtError => "fmtError",

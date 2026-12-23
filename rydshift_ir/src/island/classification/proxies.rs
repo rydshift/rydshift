@@ -160,6 +160,9 @@ pub enum Handed {
     /// Bytes the island writes through the value's codec, which the program reads: one moved is
     /// given up, so what it shares is counted once.
     Encoded { access: Access },
+    /// A shared reference to what crosses as bytes, in a program that reads addresses: the island
+    /// writes where it lies, and then as any other.
+    Placed,
     /// A value that holds values of slots, moved: the island gives it, each slot's value given
     /// up to the program, which reads it with each of those moved into its code.
     Given,
@@ -196,6 +199,7 @@ impl Handed {
             Handed::Formatter
             | Handed::Proxy { .. }
             | Handed::Encoded { .. }
+            | Handed::Placed
             | Handed::SharedObject
             | Handed::Given
             | Handed::Lent => false,

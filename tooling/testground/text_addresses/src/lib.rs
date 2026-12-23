@@ -3,6 +3,7 @@
 //! Its `rydshift.toml` opts in to islands, whose functions are lent text where it lies.
 
 pub mod bytes_called;
+pub mod lent_to_closures;
 pub mod text_lent_placed;
 pub mod text_pieces_placed;
 pub mod text_placed;

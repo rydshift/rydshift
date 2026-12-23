@@ -167,6 +167,8 @@ impl<'tcx> Analyzed<'tcx> {
         }
         let spans_after_declare = resolver.span_count();
         let scanned = scan_crate(&resolver, &modules, forced, capabilities, &self.origin);
+        // What an island writes of what it lends the program follows from it.
+        resolver.note_pointers(scanned.makes_pointers());
         let classification = scanned.finalize(&resolver, &BTreeSet::new());
         Classified {
             resolver,
@@ -240,7 +242,6 @@ impl<'tcx> Classified<'tcx> {
         for rejection in &selection.rejections {
             self.resolver.reject(rejection);
         }
-        self.resolver.note_pointers(self.scanned.makes_pointers());
         // Nothing a selection hands on names a span, and generated keys are `SpanId`s: those only
         // classification made are discarded, so what is translated reads the same with islands.
         self.resolver.truncate_spans(self.spans_after_declare);

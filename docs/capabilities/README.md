@@ -54,11 +54,11 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 19 of 19 | 39 of 39 | n/a | n/a |
-| [Rejections](rejections.md) | 45 of 45 | 37 of 37 | 0 of 21 | 0 of 21 |
+| [Rejections](rejections.md) | 45 of 45 | 38 of 38 | 0 of 21 | 0 of 21 |
 | [Text](text.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
-| [Translation settings and decisions](settings.md) | 46 of 46 | 32 of 32 | 0 of 30 | 0 of 30 |
+| [Translation settings and decisions](settings.md) | 47 of 47 | 33 of 33 | 0 of 31 | 0 of 31 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1159 of 1159 | 1157 of 1157 | 0 of 1100 | 0 of 1100 |
+| Total | 1160 of 1160 | 1159 of 1159 | 0 of 1101 | 0 of 1101 |
 <!-- capabilities: end -->

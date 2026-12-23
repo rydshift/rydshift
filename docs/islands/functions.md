@@ -446,6 +446,13 @@ raised in the program at its own call of the function (`Located::Caller`). What 
 a codec's fields are whatever the function and the type declare, so a private type in a
 private module crosses like any other.
 
+In a program that reads addresses, the island writes where each shared reference it lends a closure or
+a method of the program's lies before the value (`Handed::Placed`, `wire/lent_where.rs`), and the
+program holds the reference at that address (`IslandLentWhere.swift`, `island/lent-where.ts`): of a
+value, of a part of one and of a slice's elements. Swift's text lies where its own bytes do, so a
+callable an island lends text is refused there in a crate that reads the address of any
+(`fail/island_lent_text`), as is a function pointer, which an island calls with copies.
+
 A function pointer crosses as a value of a function trait, by the number the program knows it by
 and the address the island does (`proxies/adapters/functions.rs`). The island calls each of the
 program's functions through a trampoline of its own, a function of the pointer's signature that

@@ -51,7 +51,7 @@ use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed, Template};
 use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
-use rustc_middle::ty::{Ty, TyCtxt};
+use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Opaque;
 use rydshift_ir::call::TypeIdentity;
@@ -287,6 +287,13 @@ impl<'tcx> Resolver<'tcx> {
     /// `{:p}`.
     pub fn makes_addresses(&self) -> bool {
         self.makes_addresses.get()
+    }
+
+    /// Whether an island that lends the program a shared reference to `held`, which crosses as bytes,
+    /// says where it lies: what `makes_addresses` may read, of a value, a slice or text.
+    pub fn lends_place(&self, held: Ty<'tcx>, typing_env: TypingEnv<'tcx>) -> bool {
+        self.makes_addresses()
+            && (held.is_slice() || held.is_str() || held.is_sized(self.tcx, typing_env))
     }
 
     /// Notes that the crate's own code makes a raw pointer or writes one with `{:p}`.
