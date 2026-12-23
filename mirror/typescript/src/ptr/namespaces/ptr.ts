@@ -60,6 +60,7 @@ export { genericPlace, handedAlign, handedElement, handedField, handedSize } fro
 export {
 	elementsObject,
 	elementsPointer,
+	placedSlice,
 	SliceHash,
 	sliceEq,
 	sliceLayoutAddress,

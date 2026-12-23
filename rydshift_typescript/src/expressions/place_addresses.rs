@@ -21,6 +21,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::access::without_copy;
+use super::addressed::generic_pointee;
 use super::within::Within;
 use crate::names::value_case;
 
@@ -365,8 +366,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             } = &inner.ty
             && self.addressed_mutable_pointee(pointee)
         {
+            // What generic code is handed may be the object itself, which lies in itself.
+            let place = if generic_pointee(pointee) {
+                "genericPlace"
+            } else {
+                "placeOf"
+            };
             return Some(self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "placeOf"),
+                self.runtime_member(RuntimeValue::Ptr, place),
                 [self.js.ident(&self.local_name(local)?)],
             ));
         }

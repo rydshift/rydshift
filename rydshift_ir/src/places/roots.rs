@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::bound::{BoundRoot, bound_parts, bound_root, matches_of};
+use super::ranged::sliced_array;
 use crate::body::{Block, Body, Statement};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind};
@@ -292,6 +293,29 @@ impl AddressedPlaces {
                     }
                 }
             }
+            // What `reference` refers to lies in storage of `size` bytes at least.
+            let mut lie = |reference: &Expression, size: u64| {
+                let reference = reborrowed(reference);
+                if let Some(borrow) = borrowed_temporary(reference) {
+                    hold_temporary(&mut temporaries, BorrowSite::of(borrow), size);
+                } else if let Some(local) = borrowed_variable(reference) {
+                    let held = storage.entry(local).or_insert(0);
+                    *held = (*held).max(size);
+                } else if let Some(local) = borrowed_through(reference) {
+                    referring.insert(local);
+                }
+            };
+            // A borrow of an array as a slice whose address the crate reads, whole or a range of
+            // it, lies where the array does.
+            if let Some(array) = sliced_array(expression, addressed) {
+                let borrow = reborrowed(array).span;
+                let size = body
+                    .borrowed_array(borrow)
+                    .or_else(|| body.borrow_within(borrow).map(|within| within.size))
+                    .unwrap_or(0);
+                lie(array, size);
+                return;
+            }
             match &expression.kind {
                 ExpressionKind::Closure { lent: parts, .. } => {
                     lent.extend(parts.iter().map(|part| part.local));
@@ -305,15 +329,10 @@ impl AddressedPlaces {
                 {
                     let size = body
                         .borrow_within(expression.span)
-                        .map_or(0, |within| within.size);
-                    if temporary(place) {
-                        hold_temporary(&mut temporaries, BorrowSite::of(expression), size);
-                    } else if let Some(local) = borrowed_variable(expression) {
-                        let held = storage.entry(local).or_insert(0);
-                        *held = (*held).max(size);
-                    } else if let Some(local) = borrowed_through(expression) {
-                        referring.insert(local);
-                    }
+                        .map(|within| within.size)
+                        .or_else(|| body.borrowed_array(expression.span))
+                        .unwrap_or(0);
+                    lie(expression, size);
                 }
                 ExpressionKind::Coerce { kind, operand } => {
                     let size = match kind {
@@ -321,26 +340,9 @@ impl AddressedPlaces {
                             within.map_or(0, |within| within.size)
                         }
                         CoercionKind::TraitObject { .. } => 0,
-                        // A borrow of an array as a slice whose address the crate reads, as the
-                        // `Debug` of its mutable runs does, lies where the array does.
-                        CoercionKind::Unsize
-                            if let Type::Reference { pointee, .. } = &operand.ty
-                                && let Type::Array { element, .. } = &**pointee
-                                && addressed(&Type::Slice(element.clone())) =>
-                        {
-                            0
-                        }
                         _ => return,
                     };
-                    let operand = reborrowed(operand);
-                    if let Some(borrow) = borrowed_temporary(operand) {
-                        hold_temporary(&mut temporaries, BorrowSite::of(borrow), size);
-                    } else if let Some(local) = borrowed_variable(operand) {
-                        let held = storage.entry(local).or_insert(0);
-                        *held = (*held).max(size);
-                    } else if let Some(local) = borrowed_through(operand) {
-                        referring.insert(local);
-                    }
+                    lie(operand, size);
                 }
                 ExpressionKind::Block(block) => {
                     for statement in &block.statements {

@@ -374,7 +374,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 // protocol and its conformers write it.
                 let written = self.object_member_type(
                     shape,
-                    passed.unwrap_or(ty),
+                    (method.method.symbol, passed.unwrap_or(ty)),
                     &conformed.object,
                     passed.is_some(),
                     span,
@@ -400,7 +400,7 @@ impl<'ir> SwiftCodegen<'ir> {
             // the object's form is wherever generic code holds it by the owner's trait.
             let output = self.object_member_type(
                 shape,
-                &method.method.output,
+                (method.method.symbol, &method.method.output),
                 &conformed.object,
                 false,
                 span,

@@ -151,6 +151,17 @@ export function layElements(array: readonly unknown[], size: bigint, align: bigi
 }
 
 /**
+ * Where what holds `array`, of elements of `size` bytes each, lies: the variable they were laid out
+ * in, or the array itself where it was made a slice. None where its elements are an allocation's.
+ */
+function heldAt(array: readonly unknown[], size: bigint): PlaceAddress | undefined {
+	const lying = layouts.get(array)?.lying;
+	if (lying !== undefined || !sliced.has(array)) return lying;
+	reserved(array, size * BigInt(array.length));
+	return new PlaceAddress(array, 0n);
+}
+
+/**
  * Where element `index` of `array` lies, if its elements were laid out: elements of no size held
  * by no variable lie at their alignment, as those of Rust's dangling buffer do.
  */
@@ -168,7 +179,7 @@ export function elementPlace(array: readonly unknown[], index: number): PlaceAdd
  * vector that allocated none do.
  */
 export function rowAddress(array: readonly unknown[], size: bigint, align: bigint): bigint {
-	const lying = layouts.get(array)?.lying;
+	const lying = heldAt(array, size);
 	if (lying !== undefined) return lying.address;
 	const held = BigInt(heldElements(array)) * size;
 	return held === 0n ? align : elementsAddress(array, held);
@@ -176,7 +187,7 @@ export function rowAddress(array: readonly unknown[], size: bigint, align: bigin
 
 /** Where the part `offset` bytes into the elements of `array`, of `size` bytes each, lies, as `rowAddress` places them. */
 export function rowPlace(array: readonly unknown[], size: bigint, align: bigint, offset: bigint): PlaceAddress {
-	const lying = layouts.get(array)?.lying;
+	const lying = heldAt(array, size);
 	if (lying !== undefined) return lying.at(offset);
 	return BigInt(heldElements(array)) * size === 0n ? new FixedPlace(align + offset) : new ElementPlace(array, size, offset);
 }

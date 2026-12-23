@@ -102,6 +102,9 @@ impl<'a> TsCodegen<'_, 'a> {
             self.of_either(|| self.mutable_target(bound.as_ref().unwrap_or(borrowed)))
         } else if matches!(borrowed, Type::Slice(_)) {
             self.mutable_target(borrowed)
+        } else if self.addressed_pointee(bound.as_ref().unwrap_or(borrowed)) {
+            // The record gives the value of the part an impl lends (`member_result`).
+            self.compile_type(bound.as_ref().unwrap_or(borrowed))
         } else {
             self.compile_type(&Type::Reference {
                 mutable,

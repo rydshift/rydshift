@@ -3,6 +3,7 @@
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
+use rydshift_ir::types::Type;
 
 use super::ranges::Lent;
 use crate::body::Lowering;
@@ -23,6 +24,21 @@ impl<'ir> Lowering<'ir, '_> {
             Some(caller) => Some(self.caller_location(caller, span)?),
             None => None,
         };
+        // A range of an array is a window of all of it, where it lies.
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = &base.ty
+            && let Type::Array { element, .. } = &**pointee
+        {
+            let whole = self.addressed_array(base, &Type::Slice(element.clone()), span, out)?;
+            let whole = self.spill(whole, out);
+            let before = self.standing.len();
+            self.stand(base, whole.clone(), whole);
+            let viewed = self.sliced(base, index, Lent::Viewed, location, span, out);
+            self.standing.truncate(before);
+            return viewed;
+        }
         self.kept_operands.push(base);
         let viewed = self.sliced(base, index, Lent::Viewed, location, span, out);
         self.kept_operands.retain(|kept| !std::ptr::eq(*kept, base));

@@ -27,6 +27,11 @@ pub(crate) fn method_name(name: &str, trait_id: TraitId) -> String {
     }
 }
 
+/// The member of an impl's witness that gives the place of the part the method `member` lends.
+pub(super) fn placed_name(member: &str) -> String {
+    format!("{member}Placed")
+}
+
 fn camel_case(name: &str) -> String {
     let mut parts = name.split('_');
     let mut camel = parts.next().unwrap_or_default().to_owned();

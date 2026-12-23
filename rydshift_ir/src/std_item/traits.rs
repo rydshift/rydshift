@@ -9,6 +9,15 @@ use crate::operator::{BinaryOp, UnaryOp};
 use crate::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 impl StdTrait {
+    /// Whether its method lends a part of its receiver as a shared reference: `Index`, `Deref`,
+    /// `AsRef` and `Borrow`, whose callers in the standard library read what it lends.
+    pub fn lends_part(self) -> bool {
+        matches!(
+            self,
+            Self::Index | Self::Deref | Self::View(ViewTrait::AsRef | ViewTrait::Borrow)
+        )
+    }
+
     /// A trait whose object no call reaches into, which only holds and drops what it was made
     /// of: a marker, or an operator, `Termination`, `IntoIterator` or `SliceIndex`, whose methods
     /// take their receiver by value, which an unsized value cannot be. So is `IntoRawFd`.

@@ -11,11 +11,13 @@ use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cmp::EqMethod;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::names::tracked_requirement;
-use super::shims::{dropping_overload, located_overload};
+use super::shims::{dropping_overload, located_overload, placed_members};
 use super::{Member, Placed};
 use crate::SwiftCodegen;
+use crate::body::addressed_references::signatures::Slot;
 use crate::generics::{Protocol, type_params};
 use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::provided::CARRIED;
@@ -188,6 +190,28 @@ impl<'ir> SwiftCodegen<'ir> {
             // it runs.
             let declared = if direct.is_some() {
                 self.isolated(function.symbol, declared)
+            } else {
+                declared
+            };
+            // A part the standard library reads is lent as its value, and as its place to the
+            // program.
+            let declared = if self.lends_standard_part(function)
+                && let Type::Reference { pointee, .. } = &function.output
+            {
+                let types = self.impl_scoped(implementation, || {
+                    let receiver = match function.parameter_types().first().map(AsRef::as_ref) {
+                        Some(receiver @ Type::Reference { pointee, .. })
+                            if self.signature_ref(function, Slot::Parameter(0), receiver) =>
+                        {
+                            Some(self.swift_type(pointee, Some(place))?)
+                        }
+                        Some(_) | None => None,
+                    };
+                    Some((receiver, self.swift_type(pointee, Some(place))?))
+                })?;
+                let [placed, valued] = placed_members(&declared, &function.output, types)?;
+                members.push(placed);
+                valued
             } else {
                 declared
             };

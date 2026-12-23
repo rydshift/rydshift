@@ -183,6 +183,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: Span,
     ) {
         if !self.is_part(place) {
+            if self.thir[place].ty.is_array()
+                && let Some(size) = self.size_of(self.thir[place].ty)
+            {
+                self.borrowed_arrays
+                    .push(rydshift_ir::body::BorrowedArray { span: at, size });
+            }
             return;
         }
         if let Some(within) = self.within(place) {

@@ -6,7 +6,7 @@ use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_middle::ty::layout::LayoutCx;
 use rustc_middle::ty::{Ty, TyKind, TypeVisitableExt};
 use rustc_span::Span;
-use rydshift_ir::body::{ElementLayout, HandedBytes, HandedLayout};
+use rydshift_ir::body::{ElementLayout, HandedBytes, HandedLayout, LaidElements};
 
 use crate::resolve::body::BodyResolver;
 use crate::resolve::layouts::DemandKind;
@@ -20,15 +20,28 @@ pub(super) struct Measured<'tcx> {
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Records `measured` for the expression at `span` being resolved.
     pub(super) fn record_measured(&mut self, measured: Measured<'tcx>, span: Span) {
+        match self.laid_elements(measured, span) {
+            Some(LaidElements::Known(layout)) => self.pending.layouts.push(layout),
+            Some(LaidElements::Handed(layout)) => self.pending.handed.push(layout),
+            None => {}
+        }
+    }
+
+    /// `measured` at `span`, laid out by rustc or by what the item is handed, which it is only
+    /// where the crate makes addresses.
+    pub(super) fn laid_elements(
+        &self,
+        measured: Measured<'tcx>,
+        span: Span,
+    ) -> Option<LaidElements> {
         let Measured { layouts, elements } = measured;
         if layouts.iter().any(|layout| layout.has_param()) {
-            if self.resolver.makes_addresses() {
+            return self.resolver.makes_addresses().then(|| {
                 let site =
                     self.resolver
                         .layout_site(self.owner, span, DemandKind::Standard(layouts));
-                self.pending.handed.push(HandedLayout { site, elements });
-            }
-            return;
+                LaidElements::Handed(HandedLayout { site, elements })
+            });
         }
         let cx = LayoutCx::new(self.resolver.tcx, self.typing_env);
         let known = elements.measured(|bytes| match bytes {
@@ -50,9 +63,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .bytes(),
             ),
         });
-        if let Some(layout) = known {
-            self.pending.layouts.push(layout);
-        }
+        known.map(LaidElements::Known)
     }
 }
 

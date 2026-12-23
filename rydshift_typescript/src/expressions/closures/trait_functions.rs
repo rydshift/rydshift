@@ -81,7 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let value = self.js.call(self.js.member(record, &member), arguments);
         let declared = self
             .declared_method(method)
-            .map(|declared| &declared.output);
+            .map(|(_, declared)| &declared.output);
         let value = self.given_as_declared(value, declared, output);
         self.js.arrow(
             parameters,

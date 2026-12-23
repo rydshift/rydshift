@@ -92,9 +92,10 @@ driver gives at the call (`rydshift_ir::body::ElementLayout`, `body/addressed_re
 offset in what is matched, or at its index in the slice (`rydshift_ir::body::BoundPart`,
 `body/addressed_references/bound.rs`). A reference only a call gives, and a guard no local
 holds, is evaluated once, for its value and for where that lies (`body/addressed_references/standing.rs`).
-A pointer made of a place Swift cannot name, as one a pattern binds behind a reference that is a part
-of what is matched, is refused where it is made when the crate reads the address of
-a pointer to what it points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its
+A part a pattern binds behind a reference that is itself a part of what is matched lies in what that
+reference refers to. A pointer made of a place Swift cannot name, as the item a copying iterator lends
+its adapters, is refused where it is made when the crate reads the address of a pointer to what it
+points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its
 pointers have addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const
 ()`, and `Unaddressed` of a slice or a string), and one with an address is compared, ordered,
 hashed, written by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an
@@ -108,8 +109,10 @@ value everywhere else and handed on as itself, which `{:p}` writes through `Valu
 (`body/addressed_references.rs`). A function of a module or of a type's own impl takes and gives
 them so, as the crate that generated it keeps them, and one of a published translation that another
 crate reaches takes and gives values; as a value, the function is wrapped to take and give values.
-One that keeps no place, as one the standard library gives or a closure is handed, is refused where
-the address of its place is read. A pointer to a value an island keeps or to one Swift holds by
+A callable of the program's takes the `MutRef`, which the program and an island hand it; what the
+standard library calls with a value takes one of no place (`calls/iterators/owning.rs`,
+`generics/handed/valued.rs`). A reference that keeps no place is refused where the address of its
+place is read. A pointer to a value an island keeps or to one Swift holds by
 value erased to `*const ()` is a `RawPointers.Placement`, the pointer beside its address. An
 `AtomicPtr` is the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries
 the driver's null check: `RawPointers.referenced` and `dereferenced` report the panic and abort as

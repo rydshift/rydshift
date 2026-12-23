@@ -12,6 +12,7 @@ use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
+use rydshift_ir::places::indexes;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::item::StdItem;
@@ -35,7 +36,7 @@ struct RowGetter {
 }
 
 /// The runtime's `ElementRow` of `layout`, where it is a row.
-pub(super) fn element_row(layout: ElementLayout<SwiftExpression>) -> Option<SwiftExpression> {
+pub(crate) fn element_row(layout: ElementLayout<SwiftExpression>) -> Option<SwiftExpression> {
     match layout {
         ElementLayout::Row { size, align } => {
             Some(Runtime::ElementRow.value().call(vec![size, align]))
@@ -43,21 +44,6 @@ pub(super) fn element_row(layout: ElementLayout<SwiftExpression>) -> Option<Swif
         ElementLayout::Entries { .. }
         | ElementLayout::Nodes { .. }
         | ElementLayout::Payloads { .. } => None,
-    }
-}
-
-/// Whether `call` is a shared index, of the standard library's `Index`.
-pub(crate) fn indexes(call: &Call) -> bool {
-    match &call.item {
-        CallItem::Std(StdItem::Ops(OpsFunction::Index)) => true,
-        CallItem::TraitMethod {
-            method: TraitMethodId::Std(method),
-            ..
-        } => method.method == StdTraitMethodName::Index,
-        CallItem::Std(_)
-        | CallItem::Host(_)
-        | CallItem::Function(_)
-        | CallItem::TraitMethod { .. } => false,
     }
 }
 

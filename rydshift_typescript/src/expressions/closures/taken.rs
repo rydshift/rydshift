@@ -74,7 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ty,
             output: self
                 .declared_method(function.method)
-                .map(|declared| &declared.output),
+                .map(|(_, declared)| &declared.output),
             caller: function.caller,
             span,
         };

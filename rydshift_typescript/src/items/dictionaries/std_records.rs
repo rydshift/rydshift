@@ -411,6 +411,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 // Only what a mutable view gives may be a place generic code made.
                 let given = if view.mutable() {
                     self.of_either(|| borrow(viewed))
+                } else if self.addressed_pointee(viewed) {
+                    // The record gives the value of the part an impl lends (`member_result`).
+                    self.compile_type(viewed)
                 } else {
                     borrow(viewed)
                 };

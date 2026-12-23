@@ -198,9 +198,10 @@ guard of a `RefCell`, a `Mutex` or an `RwLock` or a map's entry lends lies in wh
 offset the driver gives at the call the same way (`calls/placed_lends.rs`): a borrow lays out its
 cell, whose guards and their maps say where they lend from (`cell/cell-places.ts`), and an entry's
 method its entry. What a pattern binds by reference lies at its offset in what is matched, or at its
-index in the slice (`rydshift_ir::body::BoundPart`, `patterns/bound.rs`). A reference that keeps no
-place, as one a pattern binds behind a reference that is a part of what is matched, is followed through the locals it reaches and refused where the
-address of its place is read (`rydshift_ir::places::KeptReferences`); one that cannot be followed,
+index in the slice (`rydshift_ir::body::BoundPart`, `patterns/bound.rs`), and behind a reference that
+is itself a part of what is matched, in what that reference refers to. A reference that keeps no
+place, as the item a copying iterator lends its adapters, is followed through the locals it reaches
+and refused where the address of its place is read (`rydshift_ir::places::KeptReferences`); one that cannot be followed,
 as what generic code gives nested in what it gives, is refused where it is made.
 A slice and a box of one keep their elements in one array, whose first lies at the array's
 `elementsAddress`, a part of one cut out as an array laid where its elements lie in the whole

@@ -4,13 +4,14 @@
 //! call of its witness, handed what a call through a bound hands (`calls/functions`).
 
 use rydshift_ir::generics::GenericParamId;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{TraitObject, Type};
 
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::own_bound;
 use crate::items::objects::shape::{ObjectShape, fixing};
+use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -34,7 +35,7 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn object_member_type(
         &self,
         shape: &ObjectShape<'_>,
-        ty: &Type,
+        (method, ty): (SymbolId, &Type),
         object: &TraitObject,
         inout: bool,
         span: Option<SpanId>,
@@ -44,8 +45,49 @@ impl<'ir> SwiftCodegen<'ir> {
             if inout {
                 self.swift_inout_type(&fixed, span)
             } else {
-                self.swift_type(&fixed, span)
+                self.object_slot_type(method, ty, &fixed, span)
             }
+        })
+    }
+
+    /// The Swift type of what the trait's method `method` declares as `declared`, `fixed` at an
+    /// object of it: a shared reference is its `MutRef` or `MutSlice` where the method's
+    /// requirement keeps it, whatever the object fixes, and the value otherwise.
+    fn object_slot_type(
+        &self,
+        method: SymbolId,
+        declared: &Type,
+        fixed: &Type,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        let (
+            Type::Reference { mutable: false, .. },
+            Type::Reference {
+                mutable: false,
+                pointee,
+            },
+        ) = (declared, fixed)
+        else {
+            return self.swift_type(fixed, span);
+        };
+        let kept = self
+            .context
+            .index
+            .declared_method(method)
+            .is_some_and(|(trait_item, _)| self.kept_requirement(trait_item, declared));
+        if !kept {
+            return self.swift_type(
+                if self.held_reference(fixed) {
+                    pointee
+                } else {
+                    fixed
+                },
+                span,
+            );
+        }
+        Some(match &**pointee {
+            Type::Slice(element) => Runtime::MutSlice.ty(vec![self.swift_type(element, span)?]),
+            _ => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
         })
     }
 

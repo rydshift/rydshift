@@ -59,9 +59,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.bound_parts.append(&mut inner.bound_parts);
         self.framings.append(&mut inner.framings);
         self.promoted_borrows.append(&mut inner.promoted_borrows);
+        self.borrowed_arrays.append(&mut inner.borrowed_arrays);
         self.element_layouts.append(&mut inner.element_layouts);
         self.handed_layouts.append(&mut inner.handed_layouts);
         self.generic_operands.append(&mut inner.generic_operands);
+        self.operand_rows.append(&mut inner.operand_rows);
     }
 
     pub fn closure(&mut self, id: ExprId, closure: &ClosureExpr<'tcx>) -> Expression {

@@ -1,11 +1,11 @@
 //! Which slots of a function's signature take or give an addressed reference as its `MutRef`:
 //! those of a function that keeps them (`addressed_parameter`), and those a trait declares of a
 //! type parameter or a projection, or a shared reference to one, which generic code holds as what
-//! it is instantiated at. Any other slot takes and gives the value, as a trait's requirement
-//! declares it.
+//! it is instantiated at, or of a type the crate that declares the trait keeps. Any other slot takes
+//! and gives the value, as a trait's requirement declares it.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::item::{Function, TraitMethod};
+use rydshift_ir::item::{Function, Trait, TraitMethod};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -40,34 +40,63 @@ impl<'ir> SwiftCodegen<'ir> {
         if !self.held_reference(ty) {
             return false;
         }
-        if self.addressed_parameter(function, ty) {
+        if self.addressed_parameter(function, ty)
+            || matches!(slot, Slot::Output | Slot::Parameter(0))
+                && self.lends_standard_part(function)
+        {
             return true;
         }
         self.trait_requirement_of(function.symbol)
-            .and_then(|method| declared_at(method, slot))
-            .is_some_and(|declared| self.kept_requirement(declared))
+            .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
+            .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
     }
 
-    /// Whether a trait's requirement takes or gives what it declares, `declared`, as a `MutRef`:
-    /// a shared reference to a type parameter or a projection the crate reads the address of.
-    fn kept_requirement(&self, declared: &Type) -> bool {
-        names_parameter(declared) && self.held_reference(declared)
+    /// Whether `function`, the method of an impl of a trait of the standard library's that lends a
+    /// part of its receiver, takes the receiver and gives that as their `MutRef`s, in a
+    /// member of its own beside the one that meets the runtime's requirement with the values
+    /// (`items/shims.rs`).
+    pub(crate) fn lends_standard_part(&self, function: &Function) -> bool {
+        let standard = matches!(
+            self.context.index.function(function.symbol),
+            Some((Owner::TraitImpl(implementation), _))
+                if implementation.trait_ref.as_ref().is_some_and(|trait_ref| matches!(
+                    trait_ref.trait_id,
+                    TraitId::Std(std_trait) if std_trait.lends_part()
+                ))
+        );
+        standard
+            && self.held_reference(&function.output)
+            && matches!(&function.output, Type::Reference { pointee, .. }
+                if self.context.addressed.signature_holds(function, pointee))
+    }
+
+    /// Whether a requirement of `trait_item` takes or gives what it declares, `declared`, as a
+    /// `MutRef`: a shared reference to a type parameter or a projection the crate reads the
+    /// address of, or to another type the crate that declares the trait does.
+    pub(crate) fn kept_requirement(&self, trait_item: &Trait, declared: &Type) -> bool {
+        self.held_reference(declared)
+            && (names_parameter(declared)
+                || matches!(declared, Type::Reference { pointee, .. }
+                    if self.context.addressed.trait_holds(trait_item, pointee)))
     }
 
     /// Whether a call of the trait's method `method` hands or takes the addressed reference `ty`
-    /// at `slot` as its `MutRef`: where the trait declares it of a type parameter or a projection.
+    /// at `slot` as its `MutRef`, as its requirement does (`kept_requirement`).
     pub(crate) fn requirement_ref(&self, method: SymbolId, slot: Slot, ty: &Type) -> bool {
         self.held_reference(ty)
             && self
                 .context
                 .index
-                .trait_method(method)
-                .and_then(|declared| declared_at(declared, slot))
-                .is_some_and(|declared| self.kept_requirement(declared))
+                .declared_method(method)
+                .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
+                .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
     }
 
-    /// The method of a trait that `function` is an impl's of, or the default of.
-    pub(crate) fn trait_requirement_of(&self, function: SymbolId) -> Option<&'ir TraitMethod> {
+    /// The method of a trait that `function` is an impl's of, or the default of, with the trait.
+    pub(crate) fn trait_requirement_of(
+        &self,
+        function: SymbolId,
+    ) -> Option<(&'ir Trait, &'ir TraitMethod)> {
         let index = &self.context.index;
         match index.function(function)?.0 {
             Owner::TraitImpl(implementation) => {
@@ -82,13 +111,18 @@ impl<'ir> SwiftCodegen<'ir> {
                     .methods
                     .iter()
                     .find(|method| symbols.get(method.symbol).map(|symbol| &symbol.name) == name)
+                    .map(|method| (trait_item, method))
             }
-            Owner::Trait(trait_item) => trait_item.methods.iter().find(|method| {
-                method
-                    .default
-                    .as_ref()
-                    .is_some_and(|default| default.symbol == function)
-            }),
+            Owner::Trait(trait_item) => trait_item
+                .methods
+                .iter()
+                .find(|method| {
+                    method
+                        .default
+                        .as_ref()
+                        .is_some_and(|default| default.symbol == function)
+                })
+                .map(|method| (trait_item, method)),
             Owner::Module | Owner::Inherent(_) => None,
         }
     }
@@ -112,16 +146,19 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
-    /// The Swift type of what a trait's requirement declares at a slot, `ty`: an addressed
-    /// reference of a concrete type is the value, which every impl takes and gives, and one of a
-    /// type parameter its `MutRef`, which every impl takes and gives of its own type.
+    /// The Swift type of what a requirement of `trait_item` declares at a slot, `ty`: an addressed
+    /// reference is its `MutRef` where the requirement keeps it (`kept_requirement`), and the value
+    /// otherwise, as every impl takes and gives it.
     pub(crate) fn requirement_slot_type(
         &self,
+        trait_item: &Trait,
         ty: &Type,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
         match ty {
-            Type::Reference { pointee, .. } if self.held_reference(ty) && !names_parameter(ty) => {
+            Type::Reference { pointee, .. }
+                if self.held_reference(ty) && !self.kept_requirement(trait_item, ty) =>
+            {
                 self.swift_type(pointee, span)
             }
             _ => self.swift_type(ty, span),
@@ -189,8 +226,8 @@ impl<'ir> SwiftCodegen<'ir> {
             Type::Reference { mutable: false, pointee } if matches!(**pointee, Type::Slice(_))
         ) && self
             .trait_requirement_of(function.symbol)
-            .and_then(|method| declared_at(method, slot))
-            .is_some_and(|declared| self.kept_requirement(declared))
+            .and_then(|(_, method)| declared_at(method, slot))
+            .is_some_and(|declared| names_parameter(declared) && self.held_reference(declared))
     }
 
     /// Whether `method` takes its receiver `&Self` as the `MutRef` of the place it was made of:
@@ -204,22 +241,63 @@ impl<'ir> SwiftCodegen<'ir> {
         )
     }
 
-    /// Refuses the parameters of `function`, an impl's method, that its trait's method declares
-    /// as shared references to a type parameter whose address the crate reads, where their types
-    /// are held by value but not addressed.
+    /// Refuses the parameters and the result of `function`, an impl's method, whose places one of
+    /// it and its trait's method keeps and the other does not.
     pub(crate) fn refuse_unkept_parameters(
         &self,
         function: &Function,
         params: &[Type],
         span: SpanId,
     ) {
-        let Some(method) = self.trait_requirement_of(function.symbol) else {
+        let Some((trait_item, method)) = self.trait_requirement_of(function.symbol) else {
             return;
         };
         for (declared, param) in method.params.iter().zip(params) {
             self.refuse_unkept(declared, param, span);
             self.refuse_unkept_requirement(declared, param, span);
+            self.refuse_apart(trait_item, declared, param, span);
         }
+        self.refuse_apart(trait_item, &method.output, &function.output, span);
+    }
+
+    /// Refuses a shared reference to a type that names type parameters, `[T]` of `&[T]`, that a
+    /// requirement of `trait_item` declares, where `own`, what an impl or a call has there, keeps
+    /// its place and the requirement does not, or the other way around: addressing the one that
+    /// does not makes the two alike.
+    pub(crate) fn refuse_apart(
+        &self,
+        trait_item: &Trait,
+        declared: &Type,
+        own: &Type,
+        span: SpanId,
+    ) {
+        let (
+            Type::Reference {
+                mutable: false,
+                pointee: required,
+            },
+            Type::Reference {
+                mutable: false,
+                pointee: given,
+            },
+        ) = (declared, own)
+        else {
+            return;
+        };
+        if names_parameter(declared) || !required.mentions_parameters() {
+            return;
+        }
+        let (unkept, kept) = match (
+            self.kept_requirement(trait_item, declared),
+            self.held_reference(own),
+        ) {
+            (true, false) => (given, required),
+            (false, true) if self.context.addressed.trait_grows(trait_item) => (required, given),
+            (true, true) | (false, false | true) => return,
+        };
+        let mut addresses = self.context.addresses.borrow_mut();
+        addresses.unplaced(unkept.as_ref().clone(), span);
+        addresses.through(unkept.as_ref().clone(), kept.as_ref().clone());
     }
 
     /// Refuses what a trait's requirement declares, `declared`, a shared reference to a type

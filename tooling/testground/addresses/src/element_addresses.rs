@@ -24,8 +24,17 @@ fn line() -> Line {
     }
 }
 
-fn address<T>(place: &T) -> usize {
+fn address<T: ?Sized>(place: &T) -> usize {
     std::ptr::from_ref(place).addr()
+}
+
+fn changed_at<T: ?Sized>(place: &mut T) -> usize {
+    std::ptr::from_mut(place).addr()
+}
+
+/// What generic code makes of `value`, whose address nothing reads.
+fn made<T, U: From<T>>(value: T) -> U {
+    U::from(value)
 }
 
 /// The next of `positions`, which says that it was asked.
@@ -132,8 +141,39 @@ fn raw() {
     }
 }
 
+/// A range of an array is a window of where the array lies, one made where it is indexed too, and
+/// one only formatted or handed on by its value has no address anything reads.
+fn ranges() {
+    let ends = [1u32, 2, 3];
+    println!(
+        "ranges {} {} {}",
+        address(&ends[1..]) - address(&ends),
+        address(&ends[..]) - address(&ends),
+        address(&ends[1..][1..]) - address(&ends),
+    );
+    let texts: Vec<String> = made(&[String::from("made")][..]);
+    let bytes: Vec<u8> = made(&b"bytes"[..]);
+    println!(
+        "{texts:?} {bytes:?} {:?} {:?}",
+        &b"abc"[1..],
+        &[4u32, 5][..]
+    );
+    let mut grid = [[1u32, 2], [3, 4]];
+    let grid_at = address(&grid);
+    for index in 0..2 {
+        let row = &mut grid[index][..];
+        println!("row {}", address(row) - grid_at);
+        grid[index][1 - index] *= 2;
+    }
+    println!("{grid:?}");
+    let mut held = [1u32, 2, 3];
+    let held_at = address(&held);
+    println!("changed {}", changed_at(&mut held[1..]) - held_at);
+}
+
 pub fn main() {
     arrays();
+    ranges();
     parts();
     nested();
     changed();

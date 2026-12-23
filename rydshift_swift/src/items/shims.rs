@@ -3,10 +3,12 @@
 //! definition. Each witness meets both: the requirement that takes the location, and
 //! `_shim_<method>` that takes none, which a trait object's entry calls.
 
-use rydshift_ir::item::{CallerKind, RequirementCaller};
+use rydshift_ir::call::TraitId;
+use rydshift_ir::item::{CallerKind, Function, RequirementCaller};
 
-use super::names::shim_name;
+use super::names::{method_name, placed_name, shim_name};
 use crate::SwiftCodegen;
+use crate::body::addressed_references::fixed;
 use crate::body::locations::{CALLER, location_literal};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panic_type;
@@ -86,6 +88,64 @@ fn declared_function(
             member
         }
     }))
+}
+
+impl SwiftCodegen<'_> {
+    /// The member a call of `function`, an impl's method of `trait_id` named `name`, calls: the one
+    /// that keeps the place of the part it lends, where it has one.
+    pub(crate) fn called_member(
+        &self,
+        function: &Function,
+        name: &str,
+        trait_id: TraitId,
+    ) -> String {
+        let member = method_name(name, trait_id);
+        if self.lends_standard_part(function) {
+            placed_name(&member)
+        } else {
+            member
+        }
+    }
+}
+
+/// `declared`, an impl's method that gives a part of its receiver as `output`, under a name of its
+/// own, and the member that meets the runtime's requirement, which reads the value of that part.
+pub(super) fn placed_members(
+    declared: &Declaration,
+    output: &rydshift_ir::types::Type,
+    (receiver, value): (Option<Type>, Type),
+) -> Option<[Declaration; 2]> {
+    let (function, wrapped) = declared_function(declared)?;
+    let placed = SwiftFunction {
+        name: placed_name(&function.name),
+        ..function.clone()
+    };
+    let slice = matches!(output.peel_references(), rydshift_ir::types::Type::Slice(_));
+    let mut arguments = forwarded(&function.params);
+    let mut params = function.params.clone();
+    // The library hands the receiver as its value, which lies nowhere the program reads.
+    if let (Some(receiver), Some(param), Some(argument)) =
+        (receiver, params.first_mut(), arguments.first_mut())
+    {
+        param.ty = receiver;
+        argument.value = fixed(argument.value.clone());
+    }
+    let call = Expression::TypeName(Type::Conforming)
+        .member(&placed.name)
+        .call_with(arguments)
+        .member(if slice { "shared" } else { "value" })
+        .tried();
+    let valued = SwiftFunction {
+        params,
+        output: value,
+        body: Some(vec![Statement::Return(Some(call))]),
+        ..function.clone()
+    };
+    let members = [
+        wrapped(Declaration::Function(placed)),
+        wrapped(Declaration::Function(valued)),
+    ];
+    Some(members)
 }
 
 /// The member that meets `ExtendWitness`'s `extendOne`, which is handed what drops the item where

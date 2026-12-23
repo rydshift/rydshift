@@ -4,7 +4,7 @@
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
-use rydshift_ir::places::{Keeping, part_holder};
+use rydshift_ir::places::{Keeping, indexes, part_holder};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -12,7 +12,6 @@ use rydshift_ir::types::Type;
 use super::super::Lowering;
 use super::super::references::without_copy;
 use super::fixed;
-use super::placed::indexes;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
@@ -79,6 +78,7 @@ impl<'ir> Lowering<'ir, '_> {
                         pointee: indexed,
                     } = &base.ty
                     && (matches!(**indexed, Type::Std(StdType::Vec, _))
+                        || !*mutable && matches!(**indexed, Type::Array { .. })
                         || matches!(**indexed, Type::Slice(_))
                             && (*mutable
                                 || self.module.addressed_reference(&base.ty)
@@ -175,7 +175,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// `operand`, a shared borrow of an array, as the `MutSlice` of all of it where it lies.
-    pub(super) fn addressed_array(
+    pub(crate) fn addressed_array(
         &mut self,
         operand: &'ir Expression,
         pointee: &Type,

@@ -3,7 +3,7 @@
 //! at the call that lends it (`rydshift_ir::body::ElementLayout`).
 
 use rydshift_ir::body::ElementLayout;
-use rydshift_ir::call::CallItem;
+use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
     Keeping, PlaceRoot, dereferenced_guard, entered_map, guard_local, place_root,
@@ -373,6 +373,18 @@ impl<'ir> Lowering<'ir, '_> {
     /// `call`, a call of a function of the crate's that gives a reference to one of its type
     /// parameters, gives a reference to `part`: where that lies, once the function keeps it.
     pub(super) fn given_through(&self, call: &Expression, part: &Type) {
+        if let ExpressionKind::Call { call: made, .. } = &call.kind
+            && let CallItem::TraitMethod {
+                method: TraitMethodId::User(method),
+                ..
+            } = &made.item
+        {
+            if let Some((trait_item, method)) = self.module.context.index.declared_method(*method) {
+                self.module
+                    .refuse_apart(trait_item, &method.output, &call.ty, call.span);
+            }
+            return;
+        }
         if let ExpressionKind::Call { call, .. } = &call.kind
             && let CallItem::Function(symbol) = &call.item
             && let Some((_, callee)) = self.module.context.index.function(*symbol)

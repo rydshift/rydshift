@@ -37,6 +37,7 @@ mod extras;
 pub(super) mod lent;
 mod named;
 mod read_through;
+mod result;
 mod type_arguments;
 
 use caller::member_caller;
@@ -435,11 +436,11 @@ impl<'a> TsCodegen<'_, 'a> {
             // Generic code holds what a `BuildHasher` makes as the runtime's hasher.
             let makes_hasher = trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
                 && BuildHasherMethod::parse(&symbol.name) == Some(BuildHasherMethod::BuildHasher);
-            let output = Some(if makes_hasher {
-                self.runtime_type(RuntimeType::Hasher)
+            let (call, output) = if makes_hasher {
+                (call, self.runtime_type(RuntimeType::Hasher))
             } else {
-                self.compile_type(&function.output)
-            });
+                self.member_result(function, call)
+            };
             // A parameter that stands for a callable is one of its signature, as the function's.
             let outer = self.valued_callables.replace(called);
             let type_params = self.callable_type_params(
@@ -452,7 +453,7 @@ impl<'a> TsCodegen<'_, 'a> {
             properties.push((
                 value_case(&symbol.name),
                 self.js
-                    .constrained_arrow_expr(type_params, params, output, call),
+                    .constrained_arrow_expr(type_params, params, Some(output), call),
             ));
             self.restore_projections(before);
         }

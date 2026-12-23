@@ -27,7 +27,6 @@ use crate::generics::own_bound;
 use crate::index::Owner;
 use crate::items::folds;
 use crate::items::inout::member_place;
-use crate::items::names::method_name;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::substituted::substituted;
@@ -166,7 +165,9 @@ impl<'ir> Lowering<'ir, '_> {
                 let witness =
                     self.module
                         .laid_witness(implementation, instantiated, layouts, span)?;
-                let member = method_name(&name, trait_ref.trait_id);
+                let member = self
+                    .module
+                    .called_member(function, &name, trait_ref.trait_id);
                 (
                     SwiftExpression::TypeName(witness).member(&member),
                     self.module.proof_witnesses(
@@ -283,7 +284,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .module
                     .takes_generic_slice(function, Slot::Parameter(position), &ty)
             {
-                *value = value.clone().member("lent");
+                *value = self.lent_operand(value.clone(), span, position);
             }
         }
         self.lent_objects(values, arguments, function, span, out)?;

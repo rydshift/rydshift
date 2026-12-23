@@ -3,9 +3,10 @@
 //! runtime reads the offsets of fields and the sizes of elements out of.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::body::{BoundWithin, ElementLayout, HandedBytes};
+use rydshift_ir::body::{BoundWithin, ElementLayout, HandedBytes, HandedLayout, LaidElements};
 use rydshift_ir::coercion::{HandedPart, PlaceWithin};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -146,7 +147,56 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(layout) = body.element_layout(span) {
             return layout.measured(|bytes| Some(self.js.bigint(&bytes.to_string())));
         }
-        let handed = body.handed_layout(span)?;
+        self.handed_elements(body.handed_layout(span)?, span)
+    }
+
+    /// `value`, the operand of type `actual` the call at `span` hands at `position` as `declared`:
+    /// a slice handed as a reference to a type parameter whose addresses are read, as the `Ref`
+    /// of where its elements start.
+    pub(crate) fn laid_operand(
+        &self,
+        value: JsExpression<'a>,
+        (declared, actual): (&Type, &Type),
+        (span, position): (SpanId, usize),
+    ) -> JsExpression<'a> {
+        let (
+            Type::Reference {
+                pointee: parameter, ..
+            },
+            Type::Reference { pointee, .. },
+        ) = (declared, actual)
+        else {
+            return value;
+        };
+        if !matches!(**pointee, Type::Slice(_)) || !self.addressed.own().holds(parameter) {
+            return value;
+        }
+        let laid = self
+            .body
+            .get()
+            .and_then(|body| body.operand_row(span, position));
+        let layout = match laid {
+            Some(LaidElements::Known(layout)) => {
+                layout.measured(|bytes| Some(self.js.bigint(&bytes.to_string())))
+            }
+            Some(LaidElements::Handed(handed)) => self.handed_elements(handed, span),
+            None => None,
+        };
+        let Some(ElementLayout::Row { size, align }) = layout else {
+            return value;
+        };
+        self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "placedSlice"),
+            [value, size, align],
+        )
+    }
+
+    /// How elements lie by what the item is handed.
+    fn handed_elements(
+        &self,
+        handed: &HandedLayout,
+        span: SpanId,
+    ) -> Option<ElementLayout<JsExpression<'a>>> {
         let pointers = |member: &str| self.runtime_member(RuntimeValue::Ptr, member);
         let layout_of = |layout: usize| {
             self.site_layouts(Some(handed.site), span)

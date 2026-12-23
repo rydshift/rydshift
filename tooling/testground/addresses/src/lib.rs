@@ -11,3 +11,4 @@ pub mod generic_pointers;
 pub mod lent_addresses;
 pub mod raw_addresses;
 pub mod std_addresses;
+pub mod trait_addresses;

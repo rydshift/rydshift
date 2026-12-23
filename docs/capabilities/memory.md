@@ -67,6 +67,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::slots_pinned` | held | held | not held | not held |
 | `testground::slots_uninit` | held | held | not held | not held |
 | `testground_addresses::std_addresses` | held | held | not held | not held |
+| `testground_addresses::trait_addresses` | held | held | not held | not held |
 | `testground::unselected_requirements` | held | held | not held | not held |
 | `testground::wide_sizes` | held | held | not held | not held |
 | `testground::wrapped_reads` | held | held | not held | not held |

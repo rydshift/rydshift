@@ -47,7 +47,7 @@ pub(crate) struct CrateIndex<'ir> {
     impls_by_trait: FxHashMap<TraitId, Vec<&'ir Impl>>,
     implemented_adts: FxHashSet<(SymbolId, TraitId)>,
     /// Each method a trait of the crate declares, by its symbol.
-    trait_methods: FxHashMap<SymbolId, &'ir TraitMethod>,
+    trait_methods: FxHashMap<SymbolId, (&'ir Trait, &'ir TraitMethod)>,
     traits: BTreeMap<SymbolId, &'ir Trait>,
     contents: Contents,
     /// The name of each item of a module whose name an earlier item of the same module already
@@ -219,7 +219,7 @@ impl<'ir> CrateIndex<'ir> {
                         Item::Trait(trait_item) => {
                             traits.insert(trait_item.symbol, trait_item);
                             for method in &trait_item.methods {
-                                trait_methods.insert(method.symbol, method);
+                                trait_methods.insert(method.symbol, (trait_item, method));
                             }
                             for default in trait_item
                                 .methods
@@ -450,6 +450,14 @@ impl<'ir> CrateIndex<'ir> {
 
     /// The method of a trait of the crate's `symbol` names, as the trait declares it.
     pub(crate) fn trait_method(&self, symbol: SymbolId) -> Option<&'ir TraitMethod> {
+        self.declared_method(symbol).map(|(_, method)| method)
+    }
+
+    /// The method of a trait of the crate's `symbol` names, with the trait.
+    pub(crate) fn declared_method(
+        &self,
+        symbol: SymbolId,
+    ) -> Option<(&'ir Trait, &'ir TraitMethod)> {
         self.trait_methods.get(&symbol).copied()
     }
 

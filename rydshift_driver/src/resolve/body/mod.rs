@@ -4,6 +4,7 @@ mod bindings;
 mod bound_parts;
 mod deref_patterns;
 mod erased;
+mod loops;
 mod moves;
 mod patterns;
 pub(in crate::resolve) mod proofs;
@@ -14,24 +15,22 @@ use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def_id::DefId;
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::middle::region;
-use rustc_middle::thir::{BlockId, ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
-use rustc_middle::ty::{Ty, TyKind, TypingEnv, Unnormalized};
-use rustc_span::{DesugaringKind, Span};
+use rustc_middle::thir::{BlockId, ExprId, LocalVarId, Pat, PatKind, StmtKind, Thir};
+use rustc_middle::ty::{Ty, TypingEnv};
+use rustc_span::Span;
 use rydshift_ir::body::{
     Block, Body, Local, LocalInitialization, LocalUsage, ObjectProofs, Statement,
 };
 use rydshift_ir::call::Proof;
-use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::item::Param;
 use rydshift_ir::places::keep_storage;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::CallerLocation;
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
 use rydshift_ir::types::Type;
 
 use super::Resolver;
 use super::expr::pointers::{PointerUse, pointer_uses};
-use super::for_loops::ForIterable;
 
 pub struct BodyResolver<'r, 'tcx> {
     pub resolver: &'r Resolver<'tcx>,
@@ -78,6 +77,8 @@ pub struct BodyResolver<'r, 'tcx> {
     promoted_spans: std::cell::OnceCell<FxHashSet<Span>>,
     /// The borrows of this body that are promoted (`Body::promoted_borrows`).
     pub(in crate::resolve) promoted_borrows: Vec<rydshift_ir::body::PromotedBorrow>,
+    /// The borrows of whole arrays (`Body::borrowed_arrays`).
+    pub(in crate::resolve) borrowed_arrays: Vec<rydshift_ir::body::BorrowedArray>,
     /// The indexes of arrays that are made of their slices (`note_sliced`), each with whether what
     /// borrows the element is a mutable borrow.
     pub(in crate::resolve) sliced_indexes: FxHashMap<ExprId, bool>,
@@ -92,6 +93,8 @@ pub struct BodyResolver<'r, 'tcx> {
     /// The operands of standard calls that hand a shared reference as a type parameter's value
     /// (`Body::generic_operands`).
     pub(in crate::resolve) generic_operands: Vec<(rydshift_ir::symbol::SpanId, Vec<usize>)>,
+    /// The slices calls hand as references to type parameters (`Body::operand_rows`).
+    pub(in crate::resolve) operand_rows: Vec<rydshift_ir::body::OperandRow>,
     /// What a call or an index records of those before the span id of its expression is made,
     /// which `claim_pending` keys by that id.
     pub(in crate::resolve) pending: crate::resolve::calls::element_layouts::Pending,
@@ -154,10 +157,12 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             framings: Vec::new(),
             promoted_spans: std::cell::OnceCell::new(),
             promoted_borrows: Vec::new(),
+            borrowed_arrays: Vec::new(),
             sliced_indexes: FxHashMap::default(),
             element_layouts: Vec::new(),
             handed_layouts: Vec::new(),
             generic_operands: Vec::new(),
+            operand_rows: Vec::new(),
             pending: crate::resolve::calls::element_layouts::Pending::default(),
         }
     }
@@ -230,9 +235,11 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             bound_parts: self.bound_parts,
             framings: self.framings,
             promoted_borrows: self.promoted_borrows,
+            borrowed_arrays: self.borrowed_arrays,
             element_layouts: self.element_layouts,
             handed_layouts: self.handed_layouts,
             generic_operands: self.generic_operands,
+            operand_rows: self.operand_rows,
         }
     }
 
@@ -274,115 +281,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
 
     pub fn local(&self, var: LocalVarId) -> Option<LocalId> {
         self.local_ids.get(&var).copied()
-    }
-
-    pub fn break_target(&self, scope: region::Scope) -> Option<TargetId> {
-        self.targets.get(&scope).copied()
-    }
-
-    fn new_target(&mut self) -> TargetId {
-        let id = TargetId(self.next_target);
-        self.next_target = self.next_target.saturating_add(1);
-        id
-    }
-
-    /// The `loop` `looped`, which a `break` names by `scope` where it has one. One rustc wrote
-    /// for an `.await` says so.
-    pub fn loop_expression(
-        &mut self,
-        scope: Option<region::Scope>,
-        looped: ExprId,
-    ) -> ExpressionKind {
-        let ExprKind::Loop { body } = self.thir[looped].kind else {
-            return self.unresolved(looped, "a loop").kind;
-        };
-        let source = match self.thir[looped].span.desugaring_kind() {
-            Some(DesugaringKind::Await) => LoopSource::Await,
-            _ => LoopSource::Loop,
-        };
-        let id = self.new_target();
-        if let Some(scope) = scope {
-            self.targets.insert(scope, id);
-        }
-        let body = Box::new(self.expr(body));
-        if let Some(scope) = scope {
-            self.targets.remove(&scope);
-        }
-        ExpressionKind::Loop { id, body, source }
-    }
-
-    /// A labelled block: a `break` names it by the block's own scope.
-    pub fn labelled_block(&mut self, block: BlockId, ty: Type, span: SpanId) -> ExpressionKind {
-        let id = self.new_target();
-        let scope = self.thir[block].region_scope;
-        self.targets.insert(scope, id);
-        let kind = ExpressionKind::Block(self.block(block));
-        self.targets.remove(&scope);
-        ExpressionKind::Labelled {
-            id,
-            body: Box::new(Expression { kind, ty, span }),
-        }
-    }
-
-    pub fn for_expression(
-        &mut self,
-        scope: Option<region::Scope>,
-        iterable: ForIterable,
-        pattern: &Pat<'tcx>,
-        body: ExprId,
-    ) -> ExpressionKind {
-        let id = self.new_target();
-        if let Some(scope) = scope {
-            self.targets.insert(scope, id);
-        }
-        // The standard library's collections and iterators are looped over as they are. Any
-        // other iterator, borrowed or boxed, is made by its own `into_iter` and yields through
-        // its own `next`. An opaque type is the iterator it hides.
-        let written = self.thir[iterable.iterator].ty;
-        let iterator_ty = self
-            .resolver
-            .tcx
-            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(written))
-            .unwrap_or(written);
-        let span = self.thir[iterable.iterator].span;
-        let mut stepped = iterator_ty.peel_refs();
-        while let Some(held) = stepped.boxed_ty() {
-            stepped = held.peel_refs();
-        }
-        let own = match stepped.kind() {
-            TyKind::Adt(adt, _) => self.resolver.is_user(adt.did()),
-            TyKind::Param(_) | TyKind::Alias(..) => true,
-            _ => false,
-        };
-        // So is a standard iterator whose impl of `Iterator` a bound of the item proves.
-        let collection = self.thir[iterable.collection].ty;
-        let (iterable, iterator) = if own || self.bound_iterated(iterator_ty, span) {
-            (
-                self.expr(iterable.iterator),
-                Some(self.prove(StdTrait::Iterator, iterator_ty, &[], span)),
-            )
-        } else {
-            (self.expr(iterable.collection), None)
-        };
-        let iterable = Box::new(iterable);
-        let ty = self.ty(pattern.ty, pattern.span);
-        let item = Box::new(self.binder(Some(pattern), ty, pattern.span, "item"));
-        let body = Box::new(self.expr(body));
-        // A loop over a borrowed row of elements lends each where it lies, by the layout found
-        // at the loop.
-        if iterator.is_none() {
-            self.record_looped_layout(collection, span);
-        }
-        if let Some(scope) = scope {
-            self.targets.remove(&scope);
-        }
-        ExpressionKind::For {
-            id,
-            item,
-            iterable,
-            body,
-            iterator: iterator.map(Box::new),
-        }
     }
 
     pub fn params(&mut self, skip_environment: bool) -> Vec<Param> {

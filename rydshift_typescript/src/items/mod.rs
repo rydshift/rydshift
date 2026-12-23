@@ -321,6 +321,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .chain(std::iter::once(&function.output)),
         );
         self.refuse_unkept_receiver(function, parameters.first().map(|param| &param.ty));
+        self.refuse_unkept_signature(function, parameters);
         self.enter_function(function, (parameters, function_body));
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()

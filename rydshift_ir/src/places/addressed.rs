@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use crate::item::Function;
+use crate::item::{Function, Trait};
 use crate::symbol::CrateKey;
 use crate::types::Type;
 use crate::{Crate, Origin};
@@ -97,13 +97,29 @@ impl CrateAddresses {
     /// Whether `function` takes and gives a shared reference to `pointee` as the place it was
     /// made of, as the crate that generated it keeps them.
     pub fn signature_holds(&self, function: &Function, pointee: &Type) -> bool {
-        if function.symbol.krate == self.key {
-            !(self.published && function.reachable) && self.own.holds(pointee)
+        self.kept_of(function.symbol.krate, function.reachable)
+            .is_some_and(|kept| kept.holds(pointee))
+    }
+
+    /// Whether the methods of `trait_item`, which every impl of it meets, take and give a shared
+    /// reference to `pointee` as the place it was made of, as the crate that declares it keeps them.
+    pub fn trait_holds(&self, trait_item: &Trait, pointee: &Type) -> bool {
+        self.kept_of(trait_item.symbol.krate, trait_item.reachable)
+            .is_some_and(|kept| kept.holds(pointee))
+    }
+
+    /// Whether what the methods of `trait_item` keep is this generation's to add to.
+    pub fn trait_grows(&self, trait_item: &Trait) -> bool {
+        trait_item.symbol.krate == self.key && !(self.published && trait_item.reachable)
+    }
+
+    /// What the crate `krate` keeps of what an item of it takes and gives, `reachable` from
+    /// outside it or not. `None` where the item takes and gives values.
+    fn kept_of(&self, krate: CrateKey, reachable: bool) -> Option<&Addressed> {
+        if krate == self.key {
+            (!(self.published && reachable)).then_some(&self.own)
         } else {
-            self.linked
-                .get(&function.symbol.krate)
-                .and_then(Option::as_ref)
-                .is_some_and(|kept| kept.holds(pointee))
+            self.linked.get(&krate).and_then(Option::as_ref)
         }
     }
 }

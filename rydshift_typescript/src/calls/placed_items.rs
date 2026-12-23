@@ -2,7 +2,7 @@
 //! reads the addresses of references to them.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
@@ -69,6 +69,29 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// The first of `operands`, of `arguments` to an index that gives `output`, a range of an array
+    /// whose address the crate reads: the array made a slice, whose elements start where it does.
+    pub(crate) fn array_ranged(
+        &self,
+        operands: &mut [JsExpression<'a>],
+        arguments: &[&Expression],
+        output: &Type,
+    ) {
+        if let (Some(array), Some(base)) = (operands.first_mut(), arguments.first())
+            && let Type::Reference { pointee, .. } = &base.ty
+            && matches!(**pointee, Type::Array { .. })
+            && let Type::Reference { pointee: range, .. } = output
+            && matches!(**range, Type::Slice(_))
+            && self.addressed.own().holds(range)
+        {
+            let whole = std::mem::replace(array, self.js.null());
+            *array = self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
+                [whole],
+            );
+        }
+    }
+
     /// The `Ref` of what `Index` of `indexed`, a deque or a map, gives at `key` in the call `call` at
     /// `span`, where the driver lays that out.
     pub(crate) fn placed_collection_index(
@@ -95,11 +118,20 @@ impl<'a> TsCodegen<'_, 'a> {
             | CollectionKind::BinaryHeap
             | CollectionKind::LinkedList => return None,
         };
+        // A map's own key and what it is looked up by both implement these, and the lookup uses the
+        // latter's.
+        let of_looked_up = |proof: &Proof, wanted: StdTrait| {
+            !matches!(wanted, StdTrait::Hash | StdTrait::PartialEq | StdTrait::Ord)
+                || matches!(&key.ty, Type::Reference { pointee, .. }
+                if proof.trait_ref.self_ty == **pointee)
+        };
         let required = |wanted: StdTrait| {
             call.proofs
                 .iter()
                 .flat_map(|proof| std::iter::once(proof).chain(&proof.nested))
-                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(wanted))
+                .find(|proof| {
+                    proof.trait_ref.trait_id == TraitId::Std(wanted) && of_looked_up(proof, wanted)
+                })
                 .and_then(|proof| self.trait_record(proof, span))
         };
         let records: Vec<JsExpression<'a>> = traits

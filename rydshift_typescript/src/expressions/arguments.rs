@@ -43,6 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
             call,
             generics: (callee.parent_generics, &callee.function.generics),
         });
+        let value = self.laid_operand(value, (&declared, &argument.ty), (span, index));
         let value = match &argument.ty {
             ty if callable
                 && self.callable_borrow(ty)

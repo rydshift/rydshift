@@ -1,5 +1,13 @@
 //! Function bodies: locals, blocks and statements.
 
+mod borrows;
+mod layouts;
+
+pub use borrows::{
+    BorrowedArray, BoundElement, BoundPart, BoundWithin, HandedBorrow, PlacedBorrow, PromotedBorrow,
+};
+pub use layouts::{ElementLayout, HandedBytes, HandedLayout, LaidElements, OperandRow};
+
 use super::call::Proof;
 use super::expression::{Expression, ExpressionKind, Literal, TemporaryScope};
 use super::pattern::{AlternativesId, Pattern};
@@ -138,6 +146,9 @@ pub struct Body {
     /// however often it is made.
     #[serde(default)]
     pub promoted_borrows: Vec<PromotedBorrow>,
+    /// The borrows of whole arrays, whose storage a slice of one lies in.
+    #[serde(default)]
+    pub borrowed_arrays: Vec<BorrowedArray>,
     /// How the elements lie that each call of a standard getter at a span gives references to,
     /// where their types are known: what a back end that holds them by value places them by.
     #[serde(default)]
@@ -149,121 +160,9 @@ pub struct Body {
     /// handed, where a parameter declared a reference is handed what that refers to.
     #[serde(default)]
     pub generic_operands: Vec<(SpanId, Vec<usize>)>,
-}
-
-/// How a collection's elements lie, as rustc lays out what holds them: in `Bytes`, a number where
-/// their types are known.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub enum ElementLayout<Bytes = u64> {
-    /// In a row, `size` bytes each at `align`: a slice's, a vector's or a deque's. Elements of no
-    /// size lie at their alignment.
-    Row { size: Bytes, align: Bytes },
-    /// In a hash table's entries of `size` bytes at `align`, the key `key` bytes into one and the
-    /// value `value`. Entries of no size lie at their alignment, as hashbrown's buckets do.
-    Entries {
-        size: Bytes,
-        align: Bytes,
-        key: Bytes,
-        value: Bytes,
-    },
-    /// In a B-tree's nodes of `node` bytes: keys of `key` bytes in a row from `keys`, and values
-    /// of `value` bytes from `values`.
-    Nodes {
-        node: Bytes,
-        key: Bytes,
-        value: Bytes,
-        keys: Bytes,
-        values: Bytes,
-    },
-    /// In what holds one of them, of `size` bytes: an option's payload `first` bytes in, a
-    /// result's `Ok` payload `first` and its `Err` payload `second`, and a cell's or a lock's value
-    /// `first`, as a linked list's element does in its node.
-    /// Where there is one, `second` is `first`.
-    Payloads {
-        size: Bytes,
-        first: Bytes,
-        second: Bytes,
-    },
-}
-
-impl<Bytes> ElementLayout<Bytes> {
-    /// The layout with each of its measures as `measure` gives it.
-    pub fn measured<Measured>(
-        self,
-        mut measure: impl FnMut(Bytes) -> Option<Measured>,
-    ) -> Option<ElementLayout<Measured>> {
-        Some(match self {
-            Self::Row { size, align } => ElementLayout::Row {
-                size: measure(size)?,
-                align: measure(align)?,
-            },
-            Self::Entries {
-                size,
-                align,
-                key,
-                value,
-            } => ElementLayout::Entries {
-                size: measure(size)?,
-                align: measure(align)?,
-                key: measure(key)?,
-                value: measure(value)?,
-            },
-            Self::Nodes {
-                node,
-                key,
-                value,
-                keys,
-                values,
-            } => ElementLayout::Nodes {
-                node: measure(node)?,
-                key: measure(key)?,
-                value: measure(value)?,
-                keys: measure(keys)?,
-                values: measure(values)?,
-            },
-            Self::Payloads {
-                size,
-                first,
-                second,
-            } => ElementLayout::Payloads {
-                size: measure(size)?,
-                first: measure(first)?,
-                second: measure(second)?,
-            },
-        })
-    }
-}
-
-/// How the elements lie of a collection of a generic type: as the layouts the item is handed at
-/// `site` measure them.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
-pub struct HandedLayout {
-    pub site: crate::layout::LayoutSite,
-    pub elements: ElementLayout<HandedBytes>,
-}
-
-/// A measure of the layout at `layout` among those a site hands.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub enum HandedBytes {
-    Size {
-        layout: usize,
-    },
-    Align {
-        layout: usize,
-    },
-    /// How far into it `field` of `variant` lies.
-    Field {
-        layout: usize,
-        variant: usize,
-        field: usize,
-    },
-}
-
-/// A borrow at `span` rustc promotes to a constant of its own, of `size` bytes.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub struct PromotedBorrow {
-    pub span: SpanId,
-    pub size: u64,
+    /// How the elements lie of each slice a call hands as a reference to a type parameter.
+    #[serde(default)]
+    pub operand_rows: Vec<OperandRow>,
 }
 
 /// What a call at `span` hands, while it runs, a method of the program's impl of another crate's
@@ -280,64 +179,6 @@ pub struct Framing {
     pub absent: Vec<usize>,
 }
 
-/// Where the place a borrow at `span` is of lies, `within` what it is a part of.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub struct PlacedBorrow {
-    pub span: SpanId,
-    pub within: crate::coercion::PlaceWithin,
-}
-
-/// The part of what a pattern matches that it binds to `local` by reference, which lies `within`
-/// what is matched is a part of, or, `referred`, what it refers to: that itself, or the `element`
-/// of the slice it is.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub struct BoundPart {
-    pub local: LocalId,
-    pub referred: bool,
-    /// Whether the reference is one the pattern goes through inside what is matched, or the item
-    /// or parameter the pattern takes apart: the innermost it goes through to the part.
-    pub nested: bool,
-    pub element: Option<BoundElement>,
-    pub within: BoundWithin,
-}
-
-/// How the part a pattern binds lies in what it is measured from.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub enum BoundWithin {
-    Laid(crate::coercion::PlaceWithin),
-    /// By the layouts its item is handed for the binding at this span (`Body::handed_within`),
-    /// where the types are generic.
-    Handed(SpanId),
-}
-
-impl BoundWithin {
-    /// The size of what the part is measured from, where rustc lays that out.
-    pub fn laid_size(self) -> Option<u64> {
-        match self {
-            Self::Laid(within) => Some(within.size),
-            Self::Handed(_) => None,
-        }
-    }
-}
-
-/// An element of a slice a pattern matches, aligned at `align`, where rustc lays it out: the one
-/// at `index`, or `index` past the last back from the end. What the part it holds is measured from
-/// is the element, whose size that says.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
-pub struct BoundElement {
-    pub index: u64,
-    pub from_end: bool,
-    pub align: Option<u64>,
-}
-
-/// A borrow at `span` of a part of a place whose type is generic, which lies `within` it as the
-/// layouts its item is handed say.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
-pub struct HandedBorrow {
-    pub span: SpanId,
-    pub within: crate::coercion::HandedWithin,
-}
-
 impl Body {
     /// The size of what the borrow at `span` borrows, where rustc promotes it to a constant of
     /// its own.
@@ -346,6 +187,14 @@ impl Body {
             .iter()
             .find(|promoted| promoted.span == span)
             .map(|promoted| promoted.size)
+    }
+
+    /// The size of the array the borrow at `span` is of, where it borrows a whole one.
+    pub fn borrowed_array(&self, span: SpanId) -> Option<u64> {
+        self.borrowed_arrays
+            .iter()
+            .find(|borrowed| borrowed.span == span)
+            .map(|borrowed| borrowed.size)
     }
 
     /// Where the part a pattern binds to `local` by reference lies, where every alternative that
@@ -381,6 +230,15 @@ impl Body {
         self.generic_operands
             .iter()
             .any(|(at, positions)| *at == span && positions.contains(&position))
+    }
+
+    /// How the elements lie of the slice the call at `span` hands at `position` as a reference to
+    /// a type parameter.
+    pub fn operand_row(&self, span: SpanId, position: usize) -> Option<&LaidElements> {
+        self.operand_rows
+            .iter()
+            .find(|row| row.span == span && row.position == position)
+            .map(|row| &row.elements)
     }
 
     /// What the call at `span` hands the program's members the code it calls reaches.
@@ -450,9 +308,11 @@ impl Body {
             bound_parts: Vec::new(),
             framings: Vec::new(),
             promoted_borrows: Vec::new(),
+            borrowed_arrays: Vec::new(),
             element_layouts: Vec::new(),
             handed_layouts: Vec::new(),
             generic_operands: Vec::new(),
+            operand_rows: Vec::new(),
             value: Expression {
                 kind: ExpressionKind::Literal(Literal::Unit),
                 ty: Type::Unit,

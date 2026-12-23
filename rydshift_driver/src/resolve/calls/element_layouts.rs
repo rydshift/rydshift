@@ -7,7 +7,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgsRef, Instance, InstanceKind, Ty, TyKind};
 use rustc_span::{Span, sym};
-use rydshift_ir::body::{ElementLayout, HandedBytes, HandedLayout};
+use rydshift_ir::body::{ElementLayout, HandedBytes, HandedLayout, LaidElements, OperandRow};
 use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
@@ -34,6 +34,9 @@ pub(in crate::resolve) struct Pending {
     /// The same of those of a generic type, by the layouts the item is handed.
     handed: Vec<HandedLayout>,
     operands: Vec<Vec<usize>>,
+    /// How the elements lie of each slice handed as a reference to a type parameter, by its
+    /// position.
+    rows: Vec<(usize, LaidElements)>,
 }
 
 /// How much was pending where an expression began, which what it records follows.
@@ -42,6 +45,7 @@ pub(in crate::resolve) struct PendingMark {
     layouts: usize,
     handed: usize,
     operands: usize,
+    rows: usize,
 }
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -51,6 +55,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             layouts: self.pending.layouts.len(),
             handed: self.pending.handed.len(),
             operands: self.pending.operands.len(),
+            rows: self.pending.rows.len(),
         }
     }
 
@@ -73,7 +78,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .operands
             .drain(mark.operands.min(self.pending.operands.len())..)
             .collect();
+        let rows: Vec<(usize, LaidElements)> = self
+            .pending
+            .rows
+            .drain(mark.rows.min(self.pending.rows.len())..)
+            .collect();
         if let Some(at) = at {
+            self.operand_rows
+                .extend(rows.into_iter().map(|(position, elements)| OperandRow {
+                    span: at,
+                    position,
+                    elements,
+                }));
             self.handed_layouts
                 .extend(handed.into_iter().map(|layout| (at, layout)));
             self.element_layouts
@@ -254,6 +270,33 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .collect();
         if !positions.is_empty() {
             self.pending.operands.push(positions);
+        }
+    }
+
+    /// Records how the elements lie of each slice the call of `def_id` at `site` hands as a
+    /// reference to a type parameter.
+    pub(super) fn record_operand_rows(&mut self, def_id: DefId, site: &CallSite<'tcx>) {
+        let tcx = self.resolver.tcx;
+        if !self.resolver.makes_addresses() || !tcx.def_kind(def_id).is_fn_like() {
+            return;
+        }
+        let signature = tcx
+            .fn_sig(def_id)
+            .instantiate_identity()
+            .skip_normalization()
+            .skip_binder();
+        for (position, (declared, handed)) in
+            signature.inputs().iter().zip(&site.operands).enumerate()
+        {
+            if let (TyKind::Ref(_, declared, _), TyKind::Ref(_, row, _)) =
+                (declared.kind(), handed.kind())
+                && matches!(declared.kind(), TyKind::Param(_) | TyKind::Alias(..))
+                && row.is_slice()
+                && let Some(measured) = row_layout(*row)
+                && let Some(elements) = self.laid_elements(measured, site.span)
+            {
+                self.pending.rows.push((position, elements));
+            }
         }
     }
 

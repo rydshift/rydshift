@@ -4,7 +4,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
-use rydshift_ir::call::CallItem;
+use rydshift_ir::call::{CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{dereferenced_guard, entered_map, part_holder};
 use rydshift_ir::std_item::StdType;
@@ -378,6 +378,15 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `call`, a call of a function of the crate's that gives a reference to one of its type
     /// parameters, gives a reference to `part`: where that lies, once the function keeps it.
     pub(crate) fn given_through(&self, call: &Expression, part: &Type) {
+        if let ExpressionKind::Call { call: made, .. } = &call.kind
+            && let CallItem::TraitMethod {
+                method: TraitMethodId::User(method),
+                ..
+            } = &made.item
+        {
+            self.refuse_unkept_output(*method, &call.ty, call.span);
+            return;
+        }
         if let ExpressionKind::Call { call, .. } = &call.kind
             && let CallItem::Function(symbol) = &call.item
             && let Some(callee) = self.index.function(*symbol)

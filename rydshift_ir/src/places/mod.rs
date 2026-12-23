@@ -14,6 +14,7 @@ mod guards;
 mod instances;
 mod kept;
 mod parameters;
+mod ranged;
 mod roots;
 mod storage;
 
@@ -31,6 +32,7 @@ pub use formatted::{formatted_elements, formatted_guard, formatted_reference, re
 pub use instances::ParameterInstances;
 pub use kept::{Keeping, KeptReferences};
 pub use parameters::{Parameter, Use};
+pub use ranged::indexes;
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
 
 use std::collections::BTreeMap;

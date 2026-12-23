@@ -29,10 +29,7 @@ impl Lowering<'_, '_> {
         if let Type::Reference { pointee: array, .. } = &reference.ty
             && matches!(**array, Type::Array { .. })
             && !self.module.addressed_pointee(array)
-            && !matches!(
-                reference.kind,
-                ExpressionKind::Borrow { .. } | ExpressionKind::Literal(_)
-            )
+            && !matches!(reference.kind, ExpressionKind::Literal(_))
         {
             self.module
                 .context

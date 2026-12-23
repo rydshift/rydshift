@@ -2,11 +2,12 @@
 //! generic, by the layouts the item is handed (`rydshift_ir::coercion::HandedWithin`), which the
 //! runtime reads the offsets of fields and the sizes of elements out of.
 
-use rydshift_ir::body::{BoundWithin, ElementLayout, HandedBytes};
+use rydshift_ir::body::{BoundWithin, ElementLayout, HandedBytes, HandedLayout, LaidElements};
 use rydshift_ir::coercion::{HandedPart, PlaceWithin};
 use rydshift_ir::symbol::SpanId;
 
 use super::Lowering;
+use super::addressed_references::placed::element_row;
 use super::operators::infix;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Literal, Type as SwiftType};
@@ -43,7 +44,44 @@ impl Lowering<'_, '_> {
         if let Some(layout) = self.body.element_layout(span) {
             return layout.measured(|bytes| Some(unsigned(bytes)));
         }
-        let handed = self.body.handed_layout(span)?;
+        self.handed_elements(self.body.handed_layout(span)?, span)
+    }
+
+    /// `value`, the slice the call at `span` hands at `position` as a reference to a type
+    /// parameter, laid out as the driver gives, which its address in generic code is read by.
+    pub(crate) fn laid_operand(
+        &self,
+        value: SwiftExpression,
+        span: SpanId,
+        position: usize,
+    ) -> SwiftExpression {
+        let layout = match self.body.operand_row(span, position) {
+            Some(LaidElements::Known(layout)) => layout.measured(|bytes| Some(unsigned(bytes))),
+            Some(LaidElements::Handed(handed)) => self.handed_elements(handed, span),
+            None => None,
+        };
+        match layout.and_then(element_row) {
+            Some(row) => value.member("laidOut").call(vec![row]),
+            None => value,
+        }
+    }
+
+    /// The same, as the `MutRef` generic code takes.
+    pub(crate) fn lent_operand(
+        &self,
+        value: SwiftExpression,
+        span: SpanId,
+        position: usize,
+    ) -> SwiftExpression {
+        self.laid_operand(value, span, position).member("lent")
+    }
+
+    /// How elements lie by what the item is handed.
+    fn handed_elements(
+        &self,
+        handed: &HandedLayout,
+        span: SpanId,
+    ) -> Option<ElementLayout<SwiftExpression>> {
         let kinds = self
             .module
             .site_layouts(handed.site, span)?

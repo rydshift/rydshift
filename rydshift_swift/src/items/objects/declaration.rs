@@ -122,7 +122,7 @@ impl<'ir> SwiftCodegen<'ir> {
             params.push((
                 self.object_member_type(
                     shape,
-                    passed.unwrap_or(ty),
+                    (method.method.symbol, passed.unwrap_or(ty)),
                     fixed,
                     passed.is_some(),
                     span,
@@ -133,7 +133,8 @@ impl<'ir> SwiftCodegen<'ir> {
         if method.method.caller == RequirementCaller::Tracked {
             params.push((Runtime::Location.ty(Vec::new()), false));
         }
-        let output = self.object_member_type(shape, &method.method.output, fixed, false, span)?;
+        let output = (method.method.symbol, &method.method.output);
+        let output = self.object_member_type(shape, output, fixed, false, span)?;
         Some(Signature { params, output })
     }
 

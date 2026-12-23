@@ -179,6 +179,9 @@ impl<'ir> Lowering<'ir, '_> {
             if passed.get(position) == Some(&true) {
                 continue;
             }
+            if matches!(argument.ty.peel_references(), Type::Slice(_)) {
+                *value = self.laid_operand(value.clone(), span, position);
+            }
             self.lend_generic_place(value, (&argument.ty, param), span, out)?;
         }
         Some(())
@@ -206,7 +209,15 @@ impl<'ir> Lowering<'ir, '_> {
             .zip(site.params)
             .filter(|(argument, declared)| {
                 self.module.refuse_unkept(declared, &argument.ty, span);
-                names_parameter(declared) && self.module.held_reference(&argument.ty)
+                if let Some(trait_item) = site.trait_item {
+                    self.module
+                        .refuse_apart(trait_item, declared, &argument.ty, span);
+                }
+                let kept = names_parameter(declared)
+                    || site
+                        .trait_item
+                        .is_some_and(|item| self.module.kept_requirement(item, declared));
+                kept && self.module.held_reference(&argument.ty)
             })
             .map(|(argument, _)| argument)
             .collect();

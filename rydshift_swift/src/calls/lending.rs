@@ -57,6 +57,9 @@ impl<'ir> Lowering<'ir, '_> {
             if matches!(argument.ty, Type::TraitObject(_)) {
                 *value = self.spilled_object_place(value.clone(), pointee, span, out)?;
             } else {
+                if matches!(pointee, Type::Slice(_)) {
+                    *value = self.laid_operand(value.clone(), span, position);
+                }
                 self.lend_generic_place(value, (&argument.ty, param), span, out)?;
             }
         }

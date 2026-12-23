@@ -103,6 +103,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => return self.rejected(span, "rydshift: indexing without an index type"),
                 };
                 let mut operands = self.indexed_operands(values, arguments);
+                self.array_ranged(&mut operands, arguments, output);
                 if method != VecMethod::IndexUnchecked {
                     operands.extend(self.handed_caller(caller.or(site), span));
                 }
@@ -118,6 +119,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     Some(function) => {
                         let mut operands = self.indexed_operands(values, arguments);
+                        self.array_ranged(&mut operands, arguments, output);
                         // An unchecked index panics nowhere, and takes no location.
                         if self.unchecked() {
                             self.caller_consumed.set(true);

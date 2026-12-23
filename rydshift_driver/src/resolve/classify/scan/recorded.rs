@@ -7,7 +7,7 @@ use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::need::Need;
 
-use super::super::type_needs::pointer_function_need;
+use super::super::type_needs::{pointer_cast_need, pointer_function_need};
 use super::{BodyScan, VARIANT_FUNCTIONS, holds_run};
 use crate::resolve::caches::cached_std_function_need;
 use crate::resolve::paths::std_key;
@@ -203,6 +203,17 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                     .is_some_and(|shown| shown.is_ref() || shown.is_raw_ptr())
             {
                 return Some(Need::RawPointer);
+            }
+            // A pointer's `cast` is `as` to a pointer of the type it names.
+            if matches!(
+                path.as_str(),
+                "core::ptr::const_ptr::cast" | "core::ptr::mut_ptr::cast"
+            ) {
+                let signature = ty.fn_sig(self.tcx).skip_binder();
+                return signature
+                    .inputs()
+                    .first()
+                    .and_then(|pointer| pointer_cast_need(self.tcx, *pointer, signature.output()));
             }
             cached_std_function_need(*function, || {
                 Need::of_std_function(&path)

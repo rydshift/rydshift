@@ -3,14 +3,14 @@
 import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL } from "../cmp/ordering.ts";
 import { lengthPointer } from "../fmt/pointer.ts";
-import { danglingAt, fixedPlace, layElements, type PlaceAddress, placeElements, rowAddress } from "../lang/address.ts";
+import { danglingAt, fixedPlace, layElements, type PlaceAddress, placeElements, rowAddress, rowPlace } from "../lang/address.ts";
 import { indexRefUnchecked, laidOutElement, PlacedRef, type Ref } from "../lang/ref.ts";
 import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { exactSize, type RustLayout } from "../slice/sort/rust-layout.ts";
 import type { Slice } from "../vec/indexing.ts";
 import { SliceMut } from "../vec/slice-mut.ts";
-import { ordered } from "./ptr.ts";
+import { fixed, ordered } from "./ptr.ts";
 
 /** The array that keeps a slice's elements, and where in it the slice starts and ends. */
 function bounds<T>(slice: Slice<T>): readonly [T[], number, number] {
@@ -23,6 +23,15 @@ export function sliceAddress(slice: Slice<unknown> | null, layout: RustLayout): 
 	const [array, start] = bounds(slice);
 	const size = exactSize(layout.size);
 	return rowAddress(array, size, BigInt(layout.align)) + BigInt(start) * size;
+}
+
+/**
+ * `slice`, of elements of `size` bytes each at `align`, as the reference to a value of a type
+ * parameter that generic code takes: it lies where its first element does.
+ */
+export function placedSlice<S extends Slice<unknown>>(slice: S, size: bigint, align: bigint): Ref<S> {
+	const [array, start] = bounds(slice);
+	return new PlacedRef(fixed(slice), rowPlace(array, size, align, BigInt(start) * size));
 }
 
 /** `<*const [T]>::addr`: where the first element of the slice lies, its elements laid out as `layout`. */

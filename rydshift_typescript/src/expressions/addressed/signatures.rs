@@ -1,8 +1,10 @@
 //! Which slots of a function's signature take or give an addressed reference as its `Ref`: those
 //! of a function that keeps them (`addressed_parameter`), and those a trait declares of a type
-//! parameter or a projection, which generic code holds as what it is instantiated at.
+//! parameter or a projection, which generic code holds as what it is instantiated at, or of a type
+//! whose addresses the crate that declares the trait reads.
 
-use rydshift_ir::item::{Function, Item, TraitMethod};
+use rydshift_ir::call::TraitId;
+use rydshift_ir::item::{Function, Item, Trait, TraitMethod};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
@@ -21,22 +23,49 @@ impl<'ir> TsCodegen<'ir, '_> {
         if !self.addressed_reference(ty) {
             return false;
         }
-        if self.addressed_parameter(function, ty) {
+        if self.addressed_parameter(function, ty)
+            || matches!(slot, Slot::Output) && self.lends_standard_part(function)
+        {
             return true;
         }
         self.requirement_of(function.symbol)
-            .and_then(|method| declared_at(method, slot))
-            .is_some_and(names_parameter)
+            .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
+            .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
+    }
+
+    /// Whether `function`, the method of an impl of a trait of the standard library's that lends a
+    /// part of its receiver, gives that as its `Ref`, which the impl's record reads.
+    pub(crate) fn lends_standard_part(&self, function: &Function) -> bool {
+        let standard = matches!(
+            self.index.item_of(function.symbol),
+            Some(Item::Impl(implementation))
+                if implementation.trait_ref.as_ref().is_some_and(|trait_ref| matches!(
+                    trait_ref.trait_id,
+                    TraitId::Std(std_trait) if std_trait.lends_part()
+                ))
+        );
+        standard
+            && matches!(&function.output, Type::Reference { mutable: false, pointee }
+                if self.addressed.signature_holds(function, pointee))
+    }
+
+    /// Whether a method of `trait_item` takes or gives an addressed reference it declares as
+    /// `declared` as its `Ref`: one of a type parameter or a projection, or of a type whose
+    /// addresses the crate that declares the trait reads.
+    fn kept_requirement(&self, trait_item: &Trait, declared: &Type) -> bool {
+        names_parameter(declared)
+            || matches!(declared, Type::Reference { mutable: false, pointee }
+                if self.addressed.trait_holds(trait_item, pointee))
     }
 
     /// Whether a call of the trait's method `method` hands or takes the addressed reference `ty`
-    /// at `slot` as its `Ref`: where the trait declares it of a type parameter or a projection.
+    /// at `slot` as its `Ref` (`kept_requirement`).
     pub(crate) fn requirement_ref(&self, method: SymbolId, slot: Slot, ty: &Type) -> bool {
         self.addressed_reference(ty)
             && self
                 .declared_method(method)
-                .and_then(|declared| declared_at(declared, slot))
-                .is_some_and(names_parameter)
+                .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
+                .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
     }
 
     /// Whether `method`, a method of a trait of the crate's, takes its receiver `&Self` as the
@@ -63,11 +92,17 @@ impl<'ir> TsCodegen<'ir, '_> {
     ) {
         let declared = self
             .declared_method(method)
-            .and_then(|declared| declared_at(declared, Slot::Parameter(position)));
-        let Some(Type::Reference {
+            .and_then(|(trait_item, method)| {
+                Some((trait_item, declared_at(method, Slot::Parameter(position))?))
+            });
+        let Some((trait_item, declared)) = declared else {
+            return;
+        };
+        self.refuse_apart(trait_item, declared, &argument.ty, argument.span);
+        let Type::Reference {
             mutable: false,
             pointee: declared,
-        }) = declared
+        } = declared
         else {
             return;
         };
@@ -108,7 +143,7 @@ impl<'ir> TsCodegen<'ir, '_> {
     /// through a trait object hands it the place, which addressing its type takes. Where the impl
     /// keeps it and the trait does not, the trait's `Self` is refused, which addressing keeps.
     pub(crate) fn refuse_unkept_receiver(&self, function: &Function, receiver: Option<&Type>) {
-        let (Some(receiver), Some(method), Some(span)) = (
+        let (Some(receiver), Some((_, method)), Some(span)) = (
             receiver,
             self.requirement_of(function.symbol),
             self.body.get().map(|body| body.value.span),
@@ -144,28 +179,116 @@ impl<'ir> TsCodegen<'ir, '_> {
         }
     }
 
-    /// The method of a trait of the crate's that `function` is an impl's of, or the default of.
-    pub(crate) fn requirement_of(&self, function: SymbolId) -> Option<&'ir TraitMethod> {
+    /// Refuses the parameters `params` and the result of `function`, an impl's method, whose places
+    /// one of it and its trait's method keeps and the other does not.
+    pub(crate) fn refuse_unkept_signature(
+        &self,
+        function: &Function,
+        params: &[rydshift_ir::item::Param],
+    ) {
+        let (Some((trait_item, method)), Some(span)) = (
+            self.requirement_of(function.symbol),
+            self.body.get().map(|body| body.value.span),
+        ) else {
+            return;
+        };
+        for (declared, param) in method.params.iter().zip(params) {
+            self.refuse_apart(trait_item, declared, &param.ty, span);
+        }
+        self.refuse_apart(trait_item, &method.output, &function.output, span);
+    }
+
+    /// Refuses `output`, what a call of the trait's method `method` gives at `span`, where the call
+    /// keeps its place and the trait does not.
+    pub(crate) fn refuse_unkept_output(
+        &self,
+        method: SymbolId,
+        output: &Type,
+        span: rydshift_ir::symbol::SpanId,
+    ) {
+        if let Some((trait_item, method)) = self.declared_method(method) {
+            self.refuse_apart(trait_item, &method.output, output, span);
+        }
+    }
+
+    /// Refuses a shared reference to a type that names type parameters, `Option<T>` of
+    /// `&Option<T>`, that a method of `trait_item` declares, where `own`, what an impl or a call has
+    /// there, keeps its place and the trait does not, or the other way around: addressing the one
+    /// that does not makes the two alike.
+    fn refuse_apart(
+        &self,
+        trait_item: &Trait,
+        declared: &Type,
+        own: &Type,
+        span: rydshift_ir::symbol::SpanId,
+    ) {
+        let (
+            Type::Reference {
+                mutable: false,
+                pointee: required,
+            },
+            Type::Reference {
+                mutable: false,
+                pointee: given,
+            },
+        ) = (declared, own)
+        else {
+            return;
+        };
+        if names_parameter(declared)
+            || !required.mentions_parameters()
+            || !self.held_by_value(given)
+        {
+            return;
+        }
+        let (unkept, kept) = match (
+            self.addressed.trait_holds(trait_item, required),
+            self.addressed_pointee(given),
+        ) {
+            (true, false) => (given, required),
+            (false, true) if self.addressed.trait_grows(trait_item) => (required, given),
+            (true, true) | (false, false | true) => return,
+        };
+        self.unplaced(unkept, span);
+        self.addresses
+            .borrow_mut()
+            .through(unkept.as_ref().clone(), kept.as_ref().clone());
+    }
+
+    /// The method of a trait of the crate's that `function` is an impl's of, or the default of,
+    /// with the trait.
+    pub(crate) fn requirement_of(
+        &self,
+        function: SymbolId,
+    ) -> Option<(&'ir Trait, &'ir TraitMethod)> {
         match self.index.item_of(function)? {
             Item::Impl(implementation) => {
                 let trait_item = self
                     .index
                     .user_trait(implementation.trait_ref.as_ref()?.trait_id)?;
                 let name = self.krate.symbols.get(function).map(|symbol| &symbol.name);
-                trait_item.methods.iter().find(|method| {
-                    self.krate
-                        .symbols
-                        .get(method.symbol)
-                        .map(|symbol| &symbol.name)
-                        == name
-                })
+                trait_item
+                    .methods
+                    .iter()
+                    .find(|method| {
+                        self.krate
+                            .symbols
+                            .get(method.symbol)
+                            .map(|symbol| &symbol.name)
+                            == name
+                    })
+                    .map(|method| (trait_item, method))
             }
-            Item::Trait(trait_item) => trait_item.methods.iter().find(|method| {
-                method
-                    .default
-                    .as_ref()
-                    .is_some_and(|default| default.symbol == function)
-            }),
+            Item::Trait(trait_item) => trait_item
+                .methods
+                .iter()
+                .find(|method| {
+                    method
+                        .default
+                        .as_ref()
+                        .is_some_and(|default| default.symbol == function)
+                })
+                .map(|method| (trait_item, method)),
             Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) | Item::Function(_) => None,
         }
     }

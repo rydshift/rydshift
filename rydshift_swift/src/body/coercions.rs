@@ -200,6 +200,8 @@ impl<'ir> Lowering<'ir, '_> {
                 // The window lies where the array does, where the crate reads where a slice lies.
                 let array = match (self.referent_address(operand), &**pointee) {
                     (Some(lying), _) => array.member("placed").call_labelled("at", lying),
+                    // A reference to an addressed array keeps where that lies.
+                    (None, _) if self.module.addressed_pointee(pointee) => array,
                     (None, Type::Array { element, .. }) => {
                         let slice = Type::Slice(element.clone());
                         self.unplaced(&slice, span);

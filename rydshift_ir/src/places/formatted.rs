@@ -13,6 +13,7 @@ use crate::types::Type;
 use crate::walk_ref::visit_expression;
 
 use super::guards::dereferenced_guard;
+use super::ranged::ranged_row;
 use super::roots::{PlaceRoot, place_root, scoped_value, uncopied};
 
 /// The reference whose referent `argument`, the `&T` a formatting argument is made of, borrows:
@@ -70,12 +71,30 @@ pub fn formatted_elements(body: &Body) -> Vec<SpanId> {
             if let ExpressionKind::Borrow { place, .. } = &uncopied(element).kind
                 && matches!(place.ty, Type::Reference { .. })
             {
-                spans.push(uncopied(place).span);
+                let mut reference = uncopied(place);
+                spans.push(reference.span);
+                // And `&*r` is `r`, and a range of a row is made of the row's reference, whose own
+                // places are no more read.
+                while let Some(made_of) = made_of(reference) {
+                    reference = made_of;
+                    spans.push(reference.span);
+                }
             }
             index = index.saturating_add(1);
         }
     }
     spans
+}
+
+/// The reference `reference` is a reborrow of, or a range of the row of.
+fn made_of(reference: &Expression) -> Option<&Expression> {
+    if let ExpressionKind::Borrow { place, .. } = &reference.kind {
+        return match &uncopied(place).kind {
+            ExpressionKind::Deref(referent) => Some(uncopied(referent)),
+            _ => None,
+        };
+    }
+    ranged_row(reference).map(uncopied)
 }
 
 /// The local tuple and the position `args.N` reads.

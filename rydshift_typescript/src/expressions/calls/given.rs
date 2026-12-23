@@ -4,7 +4,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::item::{Item, TraitMethod};
+use rydshift_ir::item::{Item, Trait, TraitMethod};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -35,7 +35,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 method: TraitMethodId::User(method),
                 ..
             } => match self.declared_method(*method) {
-                Some(declared) => {
+                Some((_, declared)) => {
                     self.given_by_generic(called, Some(&declared.output), output, span)
                 }
                 None => called,
@@ -78,7 +78,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
             .collect();
         let values = self.operands_keeping(arguments, &kept);
-        let Some(declared) = self.declared_method(method) else {
+        let Some((_, declared)) = self.declared_method(method) else {
             return values;
         };
         values
@@ -88,6 +88,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(
                 |(index, (value, argument))| match declared.params.get(index) {
                     Some(declared) => {
+                        let value =
+                            self.laid_operand(value, (declared, &argument.ty), (span, index));
                         self.lent_references(value, Some(declared), &argument.ty, span)
                     }
                     None => value,
@@ -96,12 +98,17 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect()
     }
 
-    pub(in crate::expressions) fn declared_method(&self, method: SymbolId) -> Option<&TraitMethod> {
+    /// The method `method` of a trait of the crate's, with the trait.
+    pub(in crate::expressions) fn declared_method(
+        &self,
+        method: SymbolId,
+    ) -> Option<(&Trait, &TraitMethod)> {
         match self.index.item_of(method)? {
             Item::Trait(declaration) => declaration
                 .methods
                 .iter()
-                .find(|declared| declared.symbol == method),
+                .find(|declared| declared.symbol == method)
+                .map(|declared| (declaration, declared)),
             Item::Adt(_)
             | Item::TypeAlias(_)
             | Item::Constant(_)
