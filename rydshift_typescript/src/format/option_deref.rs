@@ -70,6 +70,31 @@ impl<'a> TsCodegen<'_, 'a> {
         values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        // A box that is a cell holds its value, and lends it where the cell is.
+        let pointer = impls
+            .first()
+            .map(|proof| proof.trait_ref.self_ty.peel_references())
+            .or_else(|| held.first());
+        let boxed = match pointer {
+            Some(Type::Std(StdType::Pin, pinned)) => pinned.first(),
+            pointer => pointer,
+        };
+        if let Some(boxed @ Type::Std(StdType::Box, parts)) = boxed
+            && self.celled_box_type(boxed)
+        {
+            let member = if parts
+                .first()
+                .is_some_and(|held| self.addressed_pointee(held))
+            {
+                "boxLent"
+            } else {
+                "valuePart"
+            };
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
+                values.chain([self.runtime_member(RuntimeValue::Ptr, member)]),
+            );
+        }
         // A type of the crate is dereferenced through its own `Deref`, and a `Cow` through the
         // `ToOwned` of what it borrows; any other is the value it dereferences to.
         match impls.first() {

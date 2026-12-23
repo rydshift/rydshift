@@ -148,7 +148,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.arrow_expr(
                     vec![JsParam {
                         name: parameter.to_string(),
-                        ty: Some(self.lent_holder(self_ty)),
+                        ty: Some(if self.addressed_reference(self_ty) {
+                            self.lent_holder(self_ty)
+                        } else {
+                            self.compile_type(&Type::Reference {
+                                mutable: false,
+                                pointee: Ty::new(self_ty.clone()),
+                            })
+                        }),
                         optional: false,
                     }],
                     read,

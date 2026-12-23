@@ -8,6 +8,7 @@ use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
+use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::layout::LayoutFunction;
@@ -67,7 +68,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
         // A box of a zero-sized value lies at its alignment. Generic code is handed no layout,
         // and a back end refuses its boxes where the crate reads their addresses.
-        if matches!(item, StdItem::Vec(VecFunction::BoxNew)) {
+        if matches!(
+            item,
+            StdItem::Vec(VecFunction::BoxNew) | StdItem::Future(FutureFunction::BoxPin)
+        ) {
             return generic_args
                 .types()
                 .next()

@@ -2,7 +2,7 @@
 //! that reads addresses reads that of what it is lent as the island would.
 
 use crate::__rydshift_extern_core::ptr;
-use crate::__rydshift_extern_std::vec::Vec;
+use crate::__rydshift_extern_std::{convert::TryFrom, vec::Vec};
 
 use super::{Encode, TooLong};
 

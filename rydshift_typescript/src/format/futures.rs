@@ -30,7 +30,12 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let StdCall { impls, caller, .. } = call;
+        let StdCall {
+            impls,
+            caller,
+            layouts,
+            ..
+        } = call;
         match function {
             FutureFunction::IntoFuture => match values.next() {
                 Some(value) => value,
@@ -172,7 +177,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
             }
-            FutureFunction::BoxPin | FutureFunction::PinIntoInner => match values.next_back() {
+            FutureFunction::BoxPin => match (values.next_back(), arguments.first()) {
+                (Some(value), Some(held)) => self.made_box(value, &held.ty, layouts, span),
+                _ => self.rejected(span, "rydshift: transparent pin operation without a value"),
+            },
+            FutureFunction::PinIntoInner => match values.next_back() {
                 Some(value) => value,
                 None => self.rejected(span, "rydshift: transparent pin operation without a value"),
             },
