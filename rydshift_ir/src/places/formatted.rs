@@ -67,6 +67,12 @@ pub fn formatted_elements(body: &Body) -> Vec<SpanId> {
         let mut index = 0;
         while let Some(element) = bound_element(body, tuple, index) {
             spans.push(element.span);
+            // `&*r`, as an index a program's `Index` gives is borrowed, is `r`.
+            let mut element_of = uncopied(element);
+            while let Some(made_of) = made_of(element_of) {
+                element_of = made_of;
+                spans.push(element_of.span);
+            }
             // `&r` of a reference `r` hands the placeholder `r`, which it reads through.
             if let ExpressionKind::Borrow { place, .. } = &uncopied(element).kind
                 && matches!(place.ty, Type::Reference { .. })

@@ -108,11 +108,22 @@ impl SwiftCodegen<'_> {
     }
 }
 
-/// `declared`, an impl's method that gives a part of its receiver as `output`, under a name of its
+/// How the member of an impl that keeps places gives the part it lends.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum PartLent {
+    /// As the `MutSlice` of a slice.
+    Slice,
+    /// As the `MutRef` of its place.
+    Place,
+    /// As its value, whose place nothing reads.
+    Value,
+}
+
+/// `declared`, an impl's method that gives a part of its receiver as `lent` says, under a name of its
 /// own, and the member that meets the runtime's requirement, which reads the value of that part.
 pub(super) fn placed_members(
     declared: &Declaration,
-    output: &rydshift_ir::types::Type,
+    lent: PartLent,
     (receiver, value): (Option<Type>, Type),
 ) -> Option<[Declaration; 3]> {
     let (function, wrapped) = declared_function(declared)?;
@@ -120,8 +131,7 @@ pub(super) fn placed_members(
         name: placed_name(&function.name),
         ..function.clone()
     };
-    let slice = matches!(output.peel_references(), rydshift_ir::types::Type::Slice(_));
-    let lent = lent_member(function, &placed.name, (receiver.is_some(), slice), &value)?;
+    let generic = lent_member(function, &placed.name, (receiver.is_some(), lent), &value)?;
     let mut arguments = forwarded(&function.params);
     let mut params = function.params.clone();
     // The library hands the receiver as its value, which lies nowhere the program reads.
@@ -133,9 +143,13 @@ pub(super) fn placed_members(
     }
     let call = Expression::TypeName(Type::Conforming)
         .member(&placed.name)
-        .call_with(arguments)
-        .member(if slice { "shared" } else { "value" })
-        .tried();
+        .call_with(arguments);
+    let call = match lent {
+        PartLent::Slice => call.member("shared"),
+        PartLent::Place => call.member("value"),
+        PartLent::Value => call,
+    }
+    .tried();
     let valued = SwiftFunction {
         params,
         output: value,
@@ -145,19 +159,19 @@ pub(super) fn placed_members(
     let members = [
         wrapped(Declaration::Function(placed)),
         wrapped(Declaration::Function(valued)),
-        wrapped(Declaration::Function(lent)),
+        wrapped(Declaration::Function(generic)),
     ];
     Some(members)
 }
 
 /// The member generic code calls for the place of what `placed`, the member of `function` that
-/// keeps it, lends of `value`'s type: `held` where that takes the receiver's place, and a `slice`
-/// as the place of its window. An index is handed its caller's location, which one that tracks none
+/// keeps it, lends of `value`'s type as `lent` says: `held` where that takes the receiver's place.
+/// An index is handed its caller's location, which one that tracks none
 /// drops.
 fn lent_member(
     function: &SwiftFunction,
     placed: &str,
-    (held, slice): (bool, bool),
+    (held, lent): (bool, PartLent),
     value: &Type,
 ) -> Option<SwiftFunction> {
     let mut arguments = forwarded(&function.params);
@@ -183,7 +197,11 @@ fn lent_member(
         .member(placed)
         .call_with(arguments)
         .tried();
-    let made = if slice { made.member("lent") } else { made };
+    let made = match lent {
+        PartLent::Slice => made.member("lent"),
+        PartLent::Place => made,
+        PartLent::Value => fixed(made),
+    };
     Some(SwiftFunction {
         name: lent_name(&function.name),
         params,

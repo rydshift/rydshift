@@ -14,7 +14,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::names::tracked_requirement;
-use super::shims::{dropping_overload, located_overload, placed_members};
+use super::shims::{PartLent, dropping_overload, located_overload, placed_members};
 use super::{Member, Placed};
 use crate::SwiftCodegen;
 use crate::body::addressed_references::signatures::Slot;
@@ -198,6 +198,13 @@ impl<'ir> SwiftCodegen<'ir> {
             let declared = if self.lends_standard_part(function)
                 && let Type::Reference { pointee, .. } = &function.output
             {
+                let part = if !self.signature_ref(function, Slot::Output, &function.output) {
+                    PartLent::Value
+                } else if matches!(**pointee, Type::Slice(_)) {
+                    PartLent::Slice
+                } else {
+                    PartLent::Place
+                };
                 let types = self.impl_scoped(implementation, || {
                     let receiver = match function.parameter_types().first().map(AsRef::as_ref) {
                         Some(receiver @ Type::Reference { pointee, .. })
@@ -209,7 +216,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     };
                     Some((receiver, self.swift_type(pointee, Some(place))?))
                 })?;
-                let [placed, valued, lent] = placed_members(&declared, &function.output, types)?;
+                let [placed, valued, lent] = placed_members(&declared, part, types)?;
                 members.extend([placed, lent]);
                 valued
             } else {

@@ -41,8 +41,7 @@ impl<'ir> SwiftCodegen<'ir> {
             return false;
         }
         if self.addressed_parameter(function, ty)
-            || matches!(slot, Slot::Output | Slot::Parameter(0))
-                && self.lends_standard_part(function)
+            || matches!(slot, Slot::Output | Slot::Parameter(0)) && self.standard_part(function, ty)
         {
             return true;
         }
@@ -52,10 +51,19 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// Whether `function`, the method of an impl of a trait of the standard library's that lends a
-    /// part of its receiver, takes the receiver and gives that as their `MutRef`s, in a
-    /// member of its own beside the one that meets the runtime's requirement with the values
+    /// part of its receiver, takes its receiver or gives that part as its `MutRef`, in a member of
+    /// its own beside the one that meets the runtime's requirement with the values
     /// (`items/shims.rs`).
     pub(crate) fn lends_standard_part(&self, function: &Function) -> bool {
+        self.standard_part(function, &function.output)
+            || function
+                .parameter_types()
+                .first()
+                .is_some_and(|receiver| self.standard_part(function, receiver))
+    }
+
+    /// Whether `ty`, the receiver of such a method or what it gives, is held as its `MutRef`.
+    fn standard_part(&self, function: &Function, ty: &Type) -> bool {
         let standard = matches!(
             self.context.index.function(function.symbol),
             Some((Owner::TraitImpl(implementation), _))
@@ -65,8 +73,8 @@ impl<'ir> SwiftCodegen<'ir> {
                 ))
         );
         standard
-            && self.held_reference(&function.output)
-            && matches!(&function.output, Type::Reference { pointee, .. }
+            && self.held_reference(ty)
+            && matches!(ty, Type::Reference { pointee, .. }
                 if self.context.addressed.signature_holds(function, pointee))
     }
 
