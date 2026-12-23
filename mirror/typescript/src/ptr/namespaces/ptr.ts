@@ -52,7 +52,7 @@ export {
 	ThinPartialOrd,
 	ThinPointer,
 } from "../ptr.ts";
-export { elementAddress, guarded, guardPlace, mapGuardFromRef, mapGuardObjectToRef, mapGuardToRef, optionPlaced, placedValue, resultPlaced, unplacedPart } from "../payloads.ts";
+export { elementAddress, guarded, guardLent, guardPlace, mapGuardFromRef, mapGuardObjectToRef, mapGuardToRef, optionPlaced, placedValue, resultPlaced, unplacedPart } from "../payloads.ts";
 export { guardedObject } from "../../cell/borrow-guards.ts";
 export { arrayLent, arrayRow, boxLent, cowLent, cowSlice, cowText, countedLent, countedObject, firstPart, indexedLent, lazyLent, lazyObject, lending, lentBy, referredLent } from "../lent.ts";
 export { genericPart, genericParts, keptPart, objectPart, objectParts, valuePart } from "../parts.ts";

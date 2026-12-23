@@ -50,7 +50,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Islands](islands.md) | 166 of 166 | 166 of 166 | 0 of 166 | 0 of 166 |
 | [Iterators](iterators.md) | 69 of 69 | 69 of 69 | 0 of 69 | 0 of 69 |
-| [Memory, layouts and pointers](memory.md) | 71 of 71 | 71 of 71 | 0 of 71 | 0 of 71 |
+| [Memory, layouts and pointers](memory.md) | 72 of 72 | 72 of 72 | 0 of 72 | 0 of 72 |
 | [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 19 of 19 | 39 of 39 | n/a | n/a |
@@ -58,7 +58,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Text](text.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
-| [Translation settings and decisions](settings.md) | 48 of 48 | 34 of 34 | 0 of 32 | 0 of 32 |
+| [Translation settings and decisions](settings.md) | 49 of 49 | 35 of 35 | 0 of 33 | 0 of 33 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1164 of 1164 | 1163 of 1163 | 0 of 1105 | 0 of 1105 |
+| Total | 1166 of 1166 | 1165 of 1165 | 0 of 1107 | 0 of 1107 |
 <!-- capabilities: end -->

@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Call;
-use rydshift_ir::expression::Expression;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -11,12 +11,65 @@ use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::vec::VecMethod;
+use super::access::without_copy;
 use super::addressed::signatures::Slot;
 use super::construction::mutable_slice_source;
 use super::program_callables::borrows::Keeping;
 use super::program_callables::{Called, Turning};
 
+/// Whether `ty` is a guard of the standard library's, an object that is the reference to what it
+/// lends.
+fn guard(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Std(
+            StdType::Ref
+                | StdType::RefMut
+                | StdType::MutexGuard
+                | StdType::RwLockReadGuard
+                | StdType::RwLockWriteGuard
+                | StdType::PeekMut,
+            _
+        )
+    )
+}
+
 impl<'a> TsCodegen<'_, 'a> {
+    /// `value`, `argument` compiled, handed as `declared`: a `&mut` of a guard handed as one of a
+    /// type parameter is the reference to where the guard lies, which generic code tells apart from
+    /// the guard, itself a reference. A temporary's is a cell of its own, as only the borrow reaches it.
+    fn lent_guard(
+        &self,
+        value: JsExpression<'a>,
+        declared: &Type,
+        argument: &Expression,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let (
+            Type::Reference {
+                mutable: true,
+                pointee: parameter,
+            },
+            Type::Reference {
+                mutable: true,
+                pointee: lent,
+            },
+        ) = (declared, &argument.ty)
+        else {
+            return value;
+        };
+        if !matches!(**parameter, Type::Parameter(_) | Type::Projection { .. }) || !guard(lent) {
+            return value;
+        }
+        match &without_copy(argument).kind {
+            ExpressionKind::Borrow { place, .. }
+                if matches!(without_copy(place).kind, ExpressionKind::Local(_)) =>
+            {
+                self.boxed_mutable_borrow(argument, span)
+            }
+            _ => self.js.call(self.runtime(RuntimeValue::CellRef), [value]),
+        }
+    }
     /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
     /// runtime's, and a vector or an array borrowed mutably as a slice as a view of all of it.
     pub(super) fn function_argument(
@@ -54,7 +107,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 let value = self.laid_operand(value, (own, &argument.ty), (span, index));
                 let kept = self.signature_ref(callee.function, Slot::Parameter(index), own);
-                self.plain_cow(value, own, &argument.ty, kept)
+                let value = self.plain_cow(value, own, &argument.ty, kept);
+                self.lent_guard(value, own, argument, span)
             }
             None => value,
         };

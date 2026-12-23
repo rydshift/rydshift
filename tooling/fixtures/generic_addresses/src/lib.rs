@@ -3,5 +3,6 @@
 //! makes pointers of, and it is a crate of its own. Each `pub mod` is a fixture module, as in
 //! `fixtures`.
 
+pub mod generic_guards;
 pub mod generic_places;
 pub mod generic_ranges;

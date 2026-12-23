@@ -45,8 +45,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(pointer) = bound.pinned_pointer(trait_id) {
             return self.trait_record(pointer, span);
         }
-        if mutable && matches!(self_ty.peel_references(), Type::Std(StdType::RefMut, _)) {
+        if mutable && let Type::Std(StdType::RefMut, guarded) = self_ty.peel_references() {
             let self_type = self.compile_type(self_ty);
+            let guard = self.js.call(
+                self.runtime_member(RuntimeValue::BorrowRefMut, CellMember::DerefMut.as_str()),
+                [self.js.ident(parameter)],
+            );
             let parameter_type = self.js.ty_union(vec![
                 self_type,
                 self.runtime_type_with_arguments(
@@ -54,23 +58,27 @@ impl<'a> TsCodegen<'_, 'a> {
                     vec![self.compile_type(self_ty)],
                 ),
             ]);
-            return Some(self.js.object([(
-                TraitMethod::DerefMut.as_str().to_string(),
-                self.js.arrow_expr(
-                    vec![JsParam {
-                        name: parameter.to_string(),
-                        ty: Some(parameter_type),
-                        optional: false,
-                    }],
-                    self.js.call(
-                        self.runtime_member(
-                            RuntimeValue::BorrowRefMut,
-                            CellMember::DerefMut.as_str(),
-                        ),
-                        [self.js.ident(parameter)],
+            return Some(
+                self.js.object([(
+                    TraitMethod::DerefMut.as_str().to_string(),
+                    self.js.arrow_expr(
+                        vec![JsParam {
+                            name: parameter.to_string(),
+                            ty: Some(parameter_type),
+                            optional: false,
+                        }],
+                        // The guard is the place of a value it lends; an object it lends is itself.
+                        if guarded
+                            .first()
+                            .is_some_and(|target| self.reference_is_boxed(target))
+                        {
+                            guard
+                        } else {
+                            self.js.member(guard, ReferenceField::Value.as_str())
+                        },
                     ),
-                ),
-            )]));
+                )]),
+            );
         }
         // A `&mut` of a callable is handed to generic code as the function it borrows, which its
         // dereference gives: a reference object of it, where one is lent, reads it.
@@ -131,13 +139,23 @@ impl<'a> TsCodegen<'_, 'a> {
         // A reference's `Deref` is what it refers to: what a reference object reads, and a
         // value Rust shares, or an object of the runtime's a `&mut` lends, itself.
         if !mutable && let Type::Reference { .. } = self_ty {
+            // The reference is reached through the `Ref` of where it lies, where a shared reference
+            // to one keeps that.
+            let shared = Type::Reference {
+                mutable: false,
+                pointee: Ty::new(self_ty.clone()),
+            };
+            let reference =
+                if !self.addressed_reference(self_ty) && self.addressed_reference(&shared) {
+                    self.js
+                        .member(self.js.ident(parameter), ReferenceField::Value.as_str())
+                } else {
+                    self.js.ident(parameter)
+                };
             let read = if self.reference_is_boxed(self_ty) {
-                self.js.call(
-                    self.runtime(RuntimeValue::Deref),
-                    [self.js.ident(parameter)],
-                )
+                self.js.call(self.runtime(RuntimeValue::Deref), [reference])
             } else {
-                self.js.ident(parameter)
+                reference
             };
             // One that keeps its place is the `Ref` of the value it refers to.
             let read = if self.addressed_reference(self_ty) {

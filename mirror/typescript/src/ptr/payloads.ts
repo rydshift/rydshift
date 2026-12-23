@@ -2,7 +2,7 @@
 // references to it: each part at the place it lies at in what holds it.
 import { BorrowRef, guardedObject, type Lender, lendsAt, map as mapBorrowRef, transferBorrowRef } from "../cell/borrow-guards.ts";
 import { type PlaceAddress, rowPlace } from "../lang/address.ts";
-import { isRef, placeOfRef, type Ref } from "../lang/ref.ts";
+import { isRef, placeOfRef, type Ref, UnplacedRef } from "../lang/ref.ts";
 import { type Option, some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
 import { SliceMut } from "../vec/slice-mut.ts";
@@ -48,6 +48,16 @@ export function guardPlace<T>(guard: Lender<T>): PlaceAddress {
 /** What `guard` lends, held by value, as the reference to where it lies. */
 export function guarded<T>(guard: Lender<T>): Ref<T> {
 	return placed(isRef(guard) ? guard : fixed(guard.v), guardPlace(guard));
+}
+
+/**
+ * What `guard` lends generic code through a bound, which may change it and read where it lies or
+ * not: the reference to where it lies, and one whose address throws where no borrow placed it.
+ */
+export function guardLent<T>(guard: Lender<T>): Ref<T> {
+	const lent = isRef(guard) ? guard : fixed(guard.v);
+	const lying = lendsAt(guard);
+	return lying === undefined ? new UnplacedRef(lent) : placed(lent, lying);
 }
 
 /**

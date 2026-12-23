@@ -108,12 +108,11 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Whether the crate reads the address of any box, which its boxes are made to have.
-    pub(crate) fn reads_box_addresses(&self) -> bool {
+    /// Whether the crate keeps the place of any box, which its boxes are made to have.
+    pub(crate) fn keeps_box_places(&self) -> bool {
         self.addressed
             .own()
-            .types()
-            .iter()
+            .every()
             .any(|ty| matches!(ty, Type::Std(StdType::Box, _)))
     }
 
@@ -127,7 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
         layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if !self.reads_box_addresses() {
+        if !self.keeps_box_places() {
             return value;
         }
         let celled = self.celled_box(held);

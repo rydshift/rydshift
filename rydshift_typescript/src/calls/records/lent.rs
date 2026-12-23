@@ -420,7 +420,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::RwLockWriteGuard
                 | StdType::PeekMut,
                 _,
-            ) => Some(self.placing_call("guarded", [self.read_guard(holder)])),
+            ) => Some(self.placing_call("guardLent", [self.read_guard(holder)])),
             Type::Std(StdType::ManuallyDrop, _) => Some(self.placing_call("kept", [holder])),
             Type::Std(StdType::Cow, parts)
                 if viewed.is_none_or(|viewed| parts.first() == Some(viewed)) =>

@@ -8,6 +8,7 @@ pub mod addresses_shared;
 pub mod async_addresses;
 pub mod bound_addresses;
 pub mod called_addresses;
+pub mod changed_boxes;
 pub mod element_addresses;
 pub mod generic_cows;
 pub mod generic_pointers;

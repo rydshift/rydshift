@@ -37,6 +37,11 @@ impl Addressed {
         &self.read
     }
 
+    /// Each type of the set: those whose addresses are read, then those only kept.
+    pub fn every(&self) -> impl Iterator<Item = &Type> {
+        self.read.iter().chain(&self.kept)
+    }
+
     /// This set with the types of `refused` and of `kept`, where they add any.
     pub fn grown(&self, refused: Vec<Type>, kept: Vec<Type>) -> Option<Addressed> {
         let mut grown = self.clone();

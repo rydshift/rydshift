@@ -63,6 +63,16 @@ export class PlacedRef<T> extends RuntimeRef<T> {
 	override get place(): PlaceAddress { return this.lying; }
 }
 
+/** The reference to what `inner` refers to, of a place no borrow named: reading where it lies throws. */
+export class UnplacedRef<T> extends RuntimeRef<T> {
+	constructor(private readonly inner: Ref<T>) { super(); }
+	get v(): T { return this.inner.v; }
+	set v(value: T) { this.inner.v = value; }
+	override get place(): PlaceAddress {
+		throw new Error("rydshift: the address of what a guard lends, which no borrow placed");
+	}
+}
+
 /**
  * The reference to a slice, which lies where its first element does and not where the array that
  * keeps its elements does, so generic code keeps the reference and not the slice.

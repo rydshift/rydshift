@@ -69,7 +69,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .first()
                     .is_some_and(|part| self.reference_is_boxed(part)) =>
                 {
-                    Some(self.placing_call("guarded", [self.read_guard(holder)]))
+                    Some(self.placing_call("guardLent", [self.read_guard(holder)]))
                 }
                 _ => None,
             }
