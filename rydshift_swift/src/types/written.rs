@@ -60,7 +60,7 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if !self.island_signature.get() && self.held_reference(ty) => match &**pointee {
+            } if !self.island_signature.get() && self.written_as_place(ty) => match &**pointee {
                 Type::Slice(element) => Runtime::MutSlice.ty(vec![self.swift_type(element, span)?]),
                 _ => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
             },
@@ -145,14 +145,11 @@ impl SwiftCodegen<'_> {
                 Runtime::ProcessHeld(*process).ty(Vec::new())
             }
             Type::Std(StdType::ProcMacro(held), _) => proc_macro_type(*held),
-            // A buffer of vectored io is the slice of bytes it views.
-            Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(
-                &Type::Reference {
-                    mutable: *standard == StdType::IoSliceMut,
-                    pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
-                },
-                span,
-            )?,
+            // A buffer of vectored io is the slice of bytes it views, which it gives no place of.
+            Type::Std(StdType::IoSlice, _) => self.slice_type(&Type::Int(IntType::U8), span)?,
+            Type::Std(StdType::IoSliceMut, _) => {
+                Runtime::MutSlice.ty(vec![self.swift_type(&Type::Int(IntType::U8), span)?])
+            }
             Type::Std(StdType::Vec, arguments) => Runtime::Vec.ty(arguments
                 .iter()
                 .take(1)

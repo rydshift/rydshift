@@ -6,7 +6,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::{CallerKind, Function, RequirementCaller};
 
-use super::names::{method_name, placed_name, shim_name};
+use super::names::{lent_name, method_name, placed_name, shim_name};
 use crate::SwiftCodegen;
 use crate::body::addressed_references::fixed;
 use crate::body::locations::{CALLER, location_literal};
@@ -114,13 +114,14 @@ pub(super) fn placed_members(
     declared: &Declaration,
     output: &rydshift_ir::types::Type,
     (receiver, value): (Option<Type>, Type),
-) -> Option<[Declaration; 2]> {
+) -> Option<[Declaration; 3]> {
     let (function, wrapped) = declared_function(declared)?;
     let placed = SwiftFunction {
         name: placed_name(&function.name),
         ..function.clone()
     };
     let slice = matches!(output.peel_references(), rydshift_ir::types::Type::Slice(_));
+    let lent = lent_member(function, &placed.name, (receiver.is_some(), slice), &value)?;
     let mut arguments = forwarded(&function.params);
     let mut params = function.params.clone();
     // The library hands the receiver as its value, which lies nowhere the program reads.
@@ -144,8 +145,52 @@ pub(super) fn placed_members(
     let members = [
         wrapped(Declaration::Function(placed)),
         wrapped(Declaration::Function(valued)),
+        wrapped(Declaration::Function(lent)),
     ];
     Some(members)
+}
+
+/// The member generic code calls for the place of what `placed`, the member of `function` that
+/// keeps it, lends of `value`'s type: `held` where that takes the receiver's place, and a `slice`
+/// as the place of its window. An index is handed its caller's location, which one that tracks none
+/// drops.
+fn lent_member(
+    function: &SwiftFunction,
+    placed: &str,
+    (held, slice): (bool, bool),
+    value: &Type,
+) -> Option<SwiftFunction> {
+    let mut arguments = forwarded(&function.params);
+    let mut params = function.params.clone();
+    if !held {
+        let (param, argument) = (params.first_mut()?, arguments.first_mut()?);
+        param.ty = Runtime::MutRef.ty(vec![param.ty.clone()]);
+        argument.value = argument.value.clone().member("value");
+    }
+    let tracked = params
+        .iter()
+        .any(|param| param.label.as_deref() == Some("at"));
+    if function.name == "index" && !tracked {
+        params.push(Param {
+            escaping: true,
+            label: Some("at".to_owned()),
+            name: CALLER.to_owned(),
+            ty: Runtime::Location.ty(Vec::new()),
+            inout: false,
+        });
+    }
+    let made = Expression::TypeName(Type::Conforming)
+        .member(placed)
+        .call_with(arguments)
+        .tried();
+    let made = if slice { made.member("lent") } else { made };
+    Some(SwiftFunction {
+        name: lent_name(&function.name),
+        params,
+        output: Runtime::MutRef.ty(vec![value.clone()]),
+        body: Some(vec![Statement::Return(Some(made))]),
+        ..function.clone()
+    })
 }
 
 /// The member that meets `ExtendWitness`'s `extendOne`, which is handed what drops the item where

@@ -11,6 +11,15 @@ public enum Cow<Borrow, Owner> {
 
     public var isOwned: Swift.Bool { !isBorrowed }
 
+    /// What either holds as another type holds it: a crate's that keeps where a borrow lies, or
+    /// one's that keeps the value.
+    public func crossed<Lent, Held>(_ lent: (Borrow) -> Lent, _ held: (Owner) -> Held) -> Cow<Lent, Held> {
+        switch self {
+        case .Borrowed(let value): .Borrowed(lent(value))
+        case .Owned(let value): .Owned(held(value))
+        }
+    }
+
     /// What a `Borrowed` holds, which a pattern reads once it matched one.
     public var borrowedValue: Borrow {
         get {

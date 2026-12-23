@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use super::super::references::without_copy;
+use super::bounded::bounded;
 use super::fixed;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
@@ -72,6 +73,7 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::Call { call, arguments }
                 if indexes(call)
                     && let [base, index] = arguments.as_slice()
+                    && !bounded(&index.ty)
                     && !matches!(index.ty.peel_references(), Type::Int(_))
                     && let Type::Reference {
                         mutable,

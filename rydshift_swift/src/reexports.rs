@@ -10,6 +10,7 @@ use rydshift_ir::reexport::{Reexport, Reexports};
 use rydshift_ir::symbol::{ModuleId, SymbolId};
 
 use crate::SwiftCodegen;
+use crate::body::addressed_references::signatures::Slot;
 use crate::items::Member;
 use crate::items::inout::member_place;
 use crate::items::shims::forwarded;
@@ -223,6 +224,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (mut signature, mut lowering) =
             self.member_signature(function, Member::Module, name, span, &empty)?;
         let mut params = Vec::new();
+        let whose = self.writer_of(function);
         for (position, ty) in function.parameter_types().iter().enumerate() {
             let place = member_place(self.context, function, position);
             params.push(Param {
@@ -231,7 +233,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: lowering.fresh(&format!("value{position}")),
                 ty: match place {
                     Some(pointee) => self.swift_inout_type(pointee, Some(span))?,
-                    None => self.swift_type(ty, Some(span))?,
+                    // It takes and gives what the function it calls does, as that is written.
+                    None => self.written_for(whose, || {
+                        self.slot_type(function, Slot::Parameter(position), ty, span)
+                    })?,
                 },
                 inout: place.is_some(),
             });
@@ -248,7 +253,9 @@ impl<'ir> SwiftCodegen<'ir> {
             generics: witnesses.generics,
             params,
             throws: throws.then(panics),
-            output: self.swift_type(&function.output, Some(span))?,
+            output: self.written_for(whose, || {
+                self.slot_type(function, Slot::Output, &function.output, span)
+            })?,
             requirements: witnesses.requirements,
             body: Some(vec![Statement::Return(Some(if throws {
                 call.tried()

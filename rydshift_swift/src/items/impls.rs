@@ -209,8 +209,8 @@ impl<'ir> SwiftCodegen<'ir> {
                     };
                     Some((receiver, self.swift_type(pointee, Some(place))?))
                 })?;
-                let [placed, valued] = placed_members(&declared, &function.output, types)?;
-                members.push(placed);
+                let [placed, valued, lent] = placed_members(&declared, &function.output, types)?;
+                members.extend([placed, lent]);
                 valued
             } else {
                 declared

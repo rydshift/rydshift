@@ -8,6 +8,14 @@ public protocol AsRefWitness {
     associatedtype Value
     associatedtype Target
     static func asRef(_ value: Value) throws(Panic) -> Target
+    /// The same, as the place of the part it lends where the impl keeps that.
+    static func asRefLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Target>
+}
+
+extension AsRefWitness {
+    public static func asRefLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Target> {
+        RawPointers.fixed(try asRef(value.value))
+    }
 }
 
 /// `Borrow<Borrowed>` of `Value`.
@@ -15,6 +23,14 @@ public protocol BorrowWitness {
     associatedtype Value
     associatedtype Borrowed
     static func borrow(_ value: Value) throws(Panic) -> Borrowed
+    /// The same, as the place of the part it lends where the impl keeps that.
+    static func borrowLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Borrowed>
+}
+
+extension BorrowWitness {
+    public static func borrowLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Borrowed> {
+        RawPointers.fixed(try borrow(value.value))
+    }
 }
 
 /// `Deref` of `Value`.
@@ -22,6 +38,14 @@ public protocol DerefWitness {
     associatedtype Value
     associatedtype Target
     static func deref(_ value: Value) throws(Panic) -> Target
+    /// The same, as the place of the part it lends where the impl keeps that.
+    static func derefLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Target>
+}
+
+extension DerefWitness {
+    public static func derefLent(_ value: MutRef<Value>) throws(Panic) -> MutRef<Target> {
+        RawPointers.fixed(try deref(value.value))
+    }
 }
 
 /// `AsMut<T>` of `Value`, whose `Lent` is `&mut T`.

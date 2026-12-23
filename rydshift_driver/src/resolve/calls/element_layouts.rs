@@ -173,7 +173,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             _ => false,
         };
         let layout = if row {
-            index.is_usize().then(|| row_layout(indexed)).flatten()
+            // An index of a type parameter may be a position.
+            (index.is_usize() || matches!(index.kind(), TyKind::Param(_) | TyKind::Alias(..)))
+                .then(|| row_layout(indexed))
+                .flatten()
         } else {
             self.held_layout(indexed)
         };

@@ -1,0 +1,110 @@
+//! What a call hands and is given where its function was generated apart from the crate's code, an
+//! island's or another crate's, which holds a shared reference inside a value as the value where
+//! the crate keeps the place it was made of, or the other way around.
+
+use rydshift_ir::expression::Expression;
+use rydshift_ir::item::Function;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use crate::body::Lowering;
+use crate::items::recast::recast;
+use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::types::passed::WrittenFor;
+
+/// Which side of a call holds a value as the type it is made of.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Toward {
+    Callee,
+    Caller,
+}
+
+impl Lowering<'_, '_> {
+    /// Each of `values`, of `arguments`, as `function` holds what is inside it.
+    pub(super) fn handed_apart(
+        &mut self,
+        values: &mut [SwiftExpression],
+        arguments: &[Expression],
+        function: &Function,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let whose = self.module.writer_of(function);
+        for ((value, argument), declared) in values
+            .iter_mut()
+            .zip(arguments)
+            .zip(function.parameter_types())
+        {
+            // Generic code holds a value of its own type parameters as its caller does.
+            if declared.mentions_parameters() {
+                continue;
+            }
+            *value = self.apart(
+                value.clone(),
+                &argument.ty,
+                (whose, Toward::Callee),
+                span,
+                out,
+            )?;
+        }
+        Some(())
+    }
+
+    /// `given`, what a call of `function` gives as `output`, as the crate holds what is inside it.
+    pub(super) fn given_apart(
+        &mut self,
+        given: SwiftExpression,
+        function: &Function,
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if function.output.mentions_parameters() {
+            return Some(given);
+        }
+        let whose = self.module.writer_of(function);
+        self.apart(given, output, (whose, Toward::Caller), span, out)
+    }
+
+    fn apart(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        (whose, toward): (WrittenFor, Toward),
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if whose == WrittenFor::Own {
+            return Some(value);
+        }
+        // How the reference itself is held is the signature's (`signature_ref`).
+        let inside = match ty {
+            Type::Reference { pointee, .. } if self.module.held_reference(ty) => pointee.as_ref(),
+            _ => ty,
+        };
+        let own = self.ty(inside, span)?;
+        let theirs = self
+            .module
+            .written_for(whose, || self.module.swift_type(inside, Some(span)))?;
+        if own == theirs {
+            return Some(value);
+        }
+        let value = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let (from, to) = match toward {
+            Toward::Callee => (&own, &theirs),
+            Toward::Caller => (&theirs, &own),
+        };
+        let crossed = recast(value, from, to, &|_, _| false);
+        if crossed.is_none() {
+            self.module.error(
+                span,
+                "rydshift: a value that holds references whose places the crate keeps, handed to code that keeps none in a shape no conversion is written of",
+            );
+        }
+        crossed
+    }
+}

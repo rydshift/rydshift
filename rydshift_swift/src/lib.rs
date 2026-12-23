@@ -138,6 +138,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// Whether an island function's binding is written, whose slice of values the island keeps
     /// is where they are rather than a slice of handles.
     pub(crate) island_signature: Cell<bool>,
+    /// Whose types are being written, which say how a shared reference inside them is held.
+    pub(crate) written_for: Cell<types::passed::WrittenFor>,
     /// Whether the callables whose types are being written are the standard library's, which calls
     /// them with values where the program's take references that keep where they lie.
     pub(crate) library_called: Cell<bool>,
@@ -291,6 +293,7 @@ impl<'ir> SwiftCodegen<'ir> {
             held_projections: RefCell::new(Vec::new()),
             pinned: RefCell::new(Vec::new()),
             island_signature: Cell::new(false),
+            written_for: Cell::new(types::passed::WrittenFor::Own),
             library_called: Cell::new(false),
             erased_proofs: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),

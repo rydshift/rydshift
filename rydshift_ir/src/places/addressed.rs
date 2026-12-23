@@ -108,6 +108,13 @@ impl CrateAddresses {
             .is_some_and(|kept| kept.holds(pointee))
     }
 
+    /// Whether the crate `krate`, one this one links, writes a shared reference to `pointee` as the
+    /// place it was made of inside what its functions take and give.
+    pub fn crate_holds(&self, krate: CrateKey, pointee: &Type) -> bool {
+        self.kept_of(krate, false)
+            .is_some_and(|kept| kept.holds(pointee))
+    }
+
     /// Whether what the methods of `trait_item` keep is this generation's to add to.
     pub fn trait_grows(&self, trait_item: &Trait) -> bool {
         trait_item.symbol.krate == self.key && !(self.published && trait_item.reachable)

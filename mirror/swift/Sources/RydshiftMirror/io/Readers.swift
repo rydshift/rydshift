@@ -87,6 +87,68 @@ public enum SliceRead: IoReadWitness, IoBufReadWitness {
     }
 }
 
+/// The same readers of a slice that keeps where it lies, which what each read leaves does too.
+public enum PlacedSliceRead: IoReadWitness, IoBufReadWitness {
+    public typealias Bound0 = PlacedSliceRead
+    public typealias Value = MutSlice<UInt8>
+
+    /// The elements `reader` has left, where dropping some from the front leaves the rest in place.
+    static func elements(_ reader: MutRef<Value>) -> MutRef<ArraySlice<UInt8>> {
+        MutRef(
+            get: { reader.value.shared },
+            set: { (left: ArraySlice<UInt8>) in
+                let held = reader.value
+                reader.value = held.window((held.count - left.count)..<held.count)
+            })
+    }
+
+    public static func readBuf(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>, _ cursor: ReadCursor) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try SliceRead.readBuf(elements(reader), buf, cursor)
+    }
+
+    public static func read(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try SliceRead.read(elements(reader), buf)
+    }
+
+    public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try SliceRead.readVectored(elements(reader), buffers)
+    }
+
+    public static func isReadVectored(_ reader: Value) -> Swift.Bool { true }
+
+    public static func readExact(_ reader: MutRef<Value>, _ buf: MutSlice<UInt8>) throws(Panic)
+        -> RustResult<(), IoError>
+    {
+        try SliceRead.readExact(elements(reader), buf)
+    }
+
+    public static func readToEnd(_ reader: MutRef<Value>, _ buf: Vec<UInt8>) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try SliceRead.readToEnd(elements(reader), buf)
+    }
+
+    public static func readToString(_ reader: MutRef<Value>, _ buf: RustString) throws(Panic)
+        -> RustResult<Swift.UInt, IoError>
+    {
+        try SliceRead.readToString(elements(reader), buf)
+    }
+
+    public static func fillBuf(_ reader: MutRef<Value>) throws(Panic) -> RustResult<ArraySlice<UInt8>, IoError> {
+        try SliceRead.fillBuf(elements(reader))
+    }
+
+    public static func consume(_ reader: MutRef<Value>, _ amount: Swift.UInt) throws(Panic) {
+        try SliceRead.consume(elements(reader), amount)
+    }
+}
+
 /// `io::Cursor<T>`: what it holds and the place it reads from. An object, so a `&mut` of one is
 /// the cursor itself.
 public final class Cursor<Element> {

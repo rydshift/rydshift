@@ -1,10 +1,53 @@
 //! A `&mut` generic code holds as a `MutRef` made what code that names the type holds it as, an
 //! object of the runtime's or a `MutSlice`, and one of those made a `MutRef`.
 
-use super::{runtime_arguments, swift_slice};
+use super::{runtime_arguments, swift_arguments, swift_slice};
+use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::items::traits::erased_associated::erased_value;
-use crate::runtime::Runtime;
+use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Cast, Expression, Statement, Type as SwiftType};
+
+/// `value`, of `from`, as `to`, where they are slices, one or both a `MutSlice`, whose elements
+/// `each` makes one's of the other's where they differ: none where they are no slices, and the
+/// inner none where no conversion is written of their elements.
+pub(super) fn recast_slice(
+    value: Expression,
+    (from, to): (&SwiftType, &SwiftType),
+    each: &dyn Fn(&SwiftType, &SwiftType) -> Option<Expression>,
+) -> Option<Option<Expression>> {
+    let viewed = |ty: &SwiftType| match runtime_arguments(ty, Runtime::MutSlice) {
+        Some([element]) => Some((element.clone(), true)),
+        _ => match swift_arguments(ty, "ArraySlice") {
+            Some([element]) => Some((element.clone(), false)),
+            _ => None,
+        },
+    };
+    let ((from, from_placed), (to, to_placed)) = (viewed(from)?, viewed(to)?);
+    // Two views of one place differ in their elements alone, which are written through neither.
+    let shared = if from_placed {
+        value.member("shared")
+    } else {
+        value
+    };
+    let elements = if from == to {
+        shared
+    } else {
+        let each = each(&from, &to)?;
+        Expression::Whole(Box::new(shared.member("map").call(vec![each])))
+    };
+    Some(Some(if to_placed {
+        unplaced_slice(elements)
+    } else {
+        elements
+    }))
+}
+
+/// Whether a value of `ty` is an object of the runtime's, which a `MutRef` of it changes in place.
+fn runtime_object(ty: &SwiftType) -> bool {
+    matches!(ty, SwiftType::Named { path, .. }
+        if path.first().is_some_and(|module| module == MODULE)
+            && path.get(1).is_none_or(|name| name != Runtime::Str.as_str()))
+}
 
 /// `value`, of `from`, as `to`, where one of them is a `MutRef` and the other what a `&mut` of the
 /// same type is where its name is known: none where they are not.
@@ -39,6 +82,8 @@ pub(super) fn recast_lent(
             } else {
                 place
             }
+        } else if from == held && !runtime_object(from) {
+            fixed(value)
         } else {
             object_place(value, from, held)
         }),

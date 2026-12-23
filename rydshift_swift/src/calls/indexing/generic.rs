@@ -21,7 +21,7 @@ pub(crate) enum GenericAccess {
 }
 
 /// The proof of `SliceIndex` among `proofs`.
-fn slice_index_of(proofs: &[Proof]) -> Option<&Proof> {
+pub(crate) fn slice_index_of(proofs: &[Proof]) -> Option<&Proof> {
     proofs
         .iter()
         .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::SliceIndex))

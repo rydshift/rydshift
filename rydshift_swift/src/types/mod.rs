@@ -4,7 +4,7 @@ pub(crate) mod asserted;
 mod copied;
 pub(crate) use copied::holds_remade;
 pub(crate) mod iterators;
-mod passed;
+pub(crate) mod passed;
 pub(crate) mod plain;
 pub(crate) mod substituted;
 pub(crate) mod threads;

@@ -18,7 +18,7 @@ use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
 use keyed::recast_keyed;
-use lent::recast_lent;
+use lent::{recast_lent, recast_slice};
 
 /// The runtime's types that hold values of their one argument, each made again of them crossed:
 /// a vector, a deque and a box, by `crossed`, and in a place by `placed`.
@@ -320,6 +320,20 @@ pub(crate) fn recast_crossing(
                 ]),
             });
         }
+    }
+    let element = |from: &SwiftType, to: &SwiftType| each(from, to, leaf, remade, crossing);
+    if let Some(sliced) = recast_slice(value.clone(), (from, to), &element) {
+        return sliced;
+    }
+    // A `Cow` is one of either form of what it holds.
+    if let (Some([from_lent, from_owned]), Some([to_lent, to_owned])) = (
+        runtime_arguments(from, Runtime::Cow),
+        runtime_arguments(to, Runtime::Cow),
+    ) {
+        return Some(value.member("crossed").call(vec![
+            element(from_lent, to_lent)?,
+            element(from_owned, to_owned)?,
+        ]));
     }
     if let Some(keyed) = recast_keyed(value.clone(), (from, to), leaf, remade, crossing) {
         return keyed;

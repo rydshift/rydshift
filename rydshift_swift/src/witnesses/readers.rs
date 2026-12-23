@@ -95,7 +95,12 @@ impl SwiftCodegen<'_> {
                 },
                 ReadTrait::Read | ReadTrait::BufRead,
             ) if matches!(&**pointee, Type::Slice(element) if byte(element)) => {
-                runtime(Reading::SliceRead, Vec::new())
+                let made = if self.held_reference(&proof.trait_ref.self_ty) {
+                    Reading::PlacedSliceRead
+                } else {
+                    Reading::SliceRead
+                };
+                runtime(made, Vec::new())
             }
             // A cursor reads what it holds by its `AsRef<[u8]>`, which its impl is bound by.
             (Type::Std(StdType::Cursor, _), _) => {

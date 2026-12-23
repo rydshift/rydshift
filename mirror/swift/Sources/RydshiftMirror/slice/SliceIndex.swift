@@ -13,6 +13,17 @@ public protocol SliceIndexWitness {
     static func getMut(_ index: Value, _ container: Lending) -> Lent?
     static func index(_ index: Value, _ container: Container, at location: Location) throws(Panic) -> Output
     static func indexMut(_ index: Value, _ container: Lending, at location: Location) throws(Panic) -> Lent
+    /// `index` of `container`, which `lying` is where it lies, as the place of what it reaches.
+    static func indexLent(_ index: Value, _ container: Container, _ lying: Lending, at location: Location) throws(Panic)
+        -> MutRef<Output>
+}
+
+extension SliceIndexWitness {
+    public static func indexLent(_ index: Value, _ container: Container, _ lying: Lending, at location: Location)
+        throws(Panic) -> MutRef<Output>
+    {
+        RawPointers.fixed(try self.index(index, container, at: location))
+    }
 }
 
 /// A range of positions a slice or text is indexed by: the positions it names of what holds
@@ -134,6 +145,12 @@ extension Slices {
             _ = try Slices.element(container.shared, index, at: location)
             return container.place(Swift.Int(index))
         }
+
+        public static func indexLent(
+            _ index: Swift.UInt, _ container: ArraySlice<Held>, _ lying: MutSlice<Held>, at location: Location
+        ) throws(Panic) -> MutRef<Held> {
+            try indexMut(index, lying, at: location)
+        }
     }
 
     /// `SliceIndex<[T]>` of a position, whose element is an object lent as itself.
@@ -172,6 +189,12 @@ extension Slices {
         {
             container.window(try index.indexed(container.count, at: location))
         }
+
+        public static func indexLent(
+            _ index: Range, _ container: ArraySlice<Held>, _ lying: MutSlice<Held>, at location: Location
+        ) throws(Panic) -> MutRef<ArraySlice<Held>> {
+            try indexMut(index, lying, at: location).lent
+        }
     }
 
     /// `SliceIndex<[T]>` of a pair of `Bound`s.
@@ -196,6 +219,12 @@ extension Slices {
             -> MutSlice<Held>
         {
             try container.bounded(index.0, index.1, at: location)
+        }
+
+        public static func indexLent(
+            _ index: Value, _ container: ArraySlice<Held>, _ lying: MutSlice<Held>, at location: Location
+        ) throws(Panic) -> MutRef<ArraySlice<Held>> {
+            try indexMut(index, lying, at: location).lent
         }
     }
 }

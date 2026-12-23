@@ -4,7 +4,7 @@
 //! index by a type generic code is handed (`generic.rs`) or of a trait object (`objects.rs`).
 
 pub(crate) mod collections;
-mod generic;
+pub(crate) mod generic;
 mod objects;
 mod ranges;
 pub(super) mod text;

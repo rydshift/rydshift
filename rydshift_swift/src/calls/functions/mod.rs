@@ -7,6 +7,7 @@
 //! the witness its proof selects is `trait_methods.rs`.
 
 mod boxed_selves;
+mod crossed_places;
 mod given_objects;
 mod glues;
 pub(super) mod trait_methods;
@@ -287,6 +288,7 @@ impl<'ir> Lowering<'ir, '_> {
                 *value = self.lent_operand(value.clone(), span, position);
             }
         }
+        self.handed_apart(values, arguments, function, span, out)?;
         self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
             parent,
@@ -420,6 +422,7 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             called.tried()
         };
+        let called = self.given_apart(called, function, output, span, out)?;
         let called = self.given_back(called, given, span, out)?;
         let called = if self
             .module

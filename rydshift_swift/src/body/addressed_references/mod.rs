@@ -10,6 +10,7 @@
 //! that hold it to where its place is read (`places::KeptReferences`).
 
 pub(crate) mod bound;
+mod bounded;
 mod elements;
 pub(crate) mod given;
 mod held;
@@ -256,6 +257,9 @@ impl<'ir> Lowering<'ir, '_> {
                     self.unplaced_addressed(fixed(value), pointee, keeping, span)
                 }
             });
+        }
+        if let Some(placed) = self.placed_by_bound(inner, pointee, out) {
+            return placed;
         }
         if let Some(viewed) = self.addressed_elements(inner, pointee, out) {
             return viewed;

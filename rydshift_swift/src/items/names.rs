@@ -27,6 +27,12 @@ pub(crate) fn method_name(name: &str, trait_id: TraitId) -> String {
     }
 }
 
+/// The member of the runtime's protocol that gives the place of the part the method `member` lends,
+/// which generic code calls.
+pub(crate) fn lent_name(member: &str) -> String {
+    format!("{member}Lent")
+}
+
 /// The member of an impl's witness that gives the place of the part the method `member` lends.
 pub(super) fn placed_name(member: &str) -> String {
     format!("{member}Placed")
