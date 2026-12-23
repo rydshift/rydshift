@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Formatter, type FormatSpec, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import { ArrayIter } from "../src/iter/iter.ts";
 import { of } from "../src/iter/sources.ts";
+import { LESS } from "../src/cmp/ordering.ts";
 import { address, placed, storage } from "../src/ptr/ptr.ts";
 import { objectParts } from "../src/ptr/parts.ts";
 import { StrHash, StrOrd, StrPointer, textEq } from "../src/ptr/text.ts";
@@ -43,7 +44,7 @@ describe("pointers to text", () => {
 	it("order by length where their addresses are the same, and hash it after the address", () => {
 		const text = placedText(new RustString("abc", 3, 3));
 		const head = placedSliceRange(text, span(0, 1));
-		expect(StrOrd().cmp(head, text)).toBeLessThan(0);
+		expect(StrOrd().cmp(head, text)).toBe(LESS);
 		const hashed = (target: unknown): bigint => {
 			const state = new DefaultHasher();
 			StrHash().hash(target, state);

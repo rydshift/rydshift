@@ -50,6 +50,7 @@ mod spelled;
 use std::cell::Cell;
 use std::hint::black_box;
 use std::io::Write;
+use std::panic::Location;
 
 thread_local! {
     static DROPPED: Cell<u32> = const { Cell::new(0) };
@@ -100,13 +101,7 @@ pub extern "C" fn probe_dropped() -> u32 {
 /// line: the panic it begins there is located where the program called, which the host says.
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_tracked(value: u32) -> u32 {
-    support::guarded(|| {
-        (
-            support::tracked(std::panic::Location::caller()),
-            bounded(value),
-        )
-            .1
-    })
+    support::guarded(|| (support::tracked(Location::caller()), bounded(value)).1)
 }
 
 /// `value`, which panics past nine, located at its caller.

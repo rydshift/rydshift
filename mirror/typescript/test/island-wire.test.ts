@@ -273,7 +273,7 @@ describe("the program's half of the byte codec", () => {
 		expect(encoded(text, "ab")).toBe("00020000006162");
 		expect(decoded(text, "00020000006162")).toBe("ab");
 		expect(decoded(text, `01${"07".repeat(16)}020000006162`)).toBe("ab");
-		expect(() => decoded(text, "02020000006162")).toThrow("the island's answer says 2 of where text is");
+		expect(() => decoded(text, "02020000006162")).toThrow("the island's answer says 2 of where it is");
 	});
 
 	it("does not take a mark at the start of text for anything but text", () => {
