@@ -185,6 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
         for pointee in &shared {
             if !self.handed_reference(pointee, arguments, span)
                 && !self.placed_getter(span)
+                && !self.given_as_values(call, pointee)
                 && !self.given_kept(call, pointee)
             {
                 self.unplaced(pointee, span);

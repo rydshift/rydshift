@@ -5,6 +5,7 @@ export {
 	derefKept,
 	HeldOwned,
 	plain,
+	unplaced,
 	plainGiven,
 	placedRow,
 	toMut,

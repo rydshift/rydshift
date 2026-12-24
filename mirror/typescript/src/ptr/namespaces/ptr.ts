@@ -28,6 +28,7 @@ export {
 	objectPlace,
 	placeAddress,
 	placed,
+	unplaced,
 	placedGeneric,
 	placedGenericPart,
 	takesEither,

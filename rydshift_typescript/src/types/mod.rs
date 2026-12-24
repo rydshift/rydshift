@@ -220,7 +220,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Int(_) | Type::Float(_) => js.ty_number(),
             Type::Parameter(param) if let Some(argument) = self.lambda_argument(param) => argument,
-            Type::Parameter(param) if let Some(cow) = self.kept_stand_in_type(param) => cow,
+            Type::Parameter(param) if let Some(held) = self.stand_in_type(param) => held,
             Type::Parameter(param) => {
                 let try_fold = self.try_fold.borrow().clone();
                 match try_fold {
@@ -364,6 +364,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(span) = self.symbol_span(*symbol) else {
                     return js.ty_never();
                 };
+                self.keeps_generic_fields(*symbol, arguments);
                 // Its type arguments, then the types of the associated types its fields name.
                 js.ty_ref(
                     &self.type_name(*symbol, span),

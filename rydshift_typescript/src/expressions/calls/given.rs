@@ -30,6 +30,9 @@ impl<'a> TsCodegen<'_, 'a> {
         match &call.item {
             CallItem::Function(symbol) => match self.index.function(*symbol) {
                 Some(callee) => {
+                    let declared = &callee.function.output;
+                    let kept = self.signature_ref(callee.function, Slot::Output, declared);
+                    let called = self.given_apart(called, (callee.function, kept), output, span);
                     let called = self.given_kept_cow(called, callee.function, output);
                     let called = self.given_witnessed_cow(
                         called,

@@ -242,6 +242,55 @@ impl<'ir> TsCodegen<'ir, '_> {
         }
     }
 
+    /// Notes each type parameter the struct or enum `symbol`, one of the crate's, holds a shared
+    /// reference to a value of, where at `arguments` that is of a type whose place the crate keeps:
+    /// the field holds the place at every type once the parameter is addressed.
+    pub(crate) fn keeps_generic_fields(&self, symbol: SymbolId, arguments: &[Type]) {
+        if symbol.krate != self.krate.key
+            || !arguments
+                .iter()
+                .any(|argument| self.addressed_pointee(argument))
+        {
+            return;
+        }
+        let Some((adt, fields)) = self
+            .index
+            .adt(symbol)
+            .and_then(|adt| Some((adt, adt.fields()?)))
+        else {
+            return;
+        };
+        let mut referred = Vec::new();
+        for field in fields.variants.iter().flat_map(|variant| &variant.fields) {
+            field.ty.shared_pointees(&mut referred);
+        }
+        for parameter in &referred {
+            if !matches!(parameter, Type::Parameter(_)) || self.addressed_pointee(parameter) {
+                continue;
+            }
+            let held = adt.field_type(parameter, arguments, &[]);
+            if self.addressed_pointee(&held) {
+                self.addresses.borrow_mut().through(parameter.clone(), held);
+            }
+        }
+    }
+
+    /// Whether `declared`, a field of a struct or an enum, refers to a type parameter's value whose
+    /// place the crate keeps in `held`, the field's type at a type of the struct or enum.
+    pub(crate) fn generic_places(&self, declared: &Type, held: &Type) -> bool {
+        let mut referred = Vec::new();
+        declared.shared_pointees(&mut referred);
+        if !referred
+            .iter()
+            .any(|pointee| matches!(pointee, Type::Parameter(_) | Type::Projection { .. }))
+        {
+            return false;
+        }
+        let mut kept = Vec::new();
+        held.shared_pointees(&mut kept);
+        kept.iter().any(|pointee| self.addressed_pointee(pointee))
+    }
+
     /// Refuses a shared reference to a type that names type parameters, `Option<T>` of
     /// `&Option<T>`, that a method of `trait_item` declares, where `own`, what an impl or a call has
     /// there, keeps its place and the trait does not, or the other way around: addressing the one

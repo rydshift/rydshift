@@ -42,7 +42,7 @@ export function resultPlaced<T, E, P, F>(
 export function guardPlace<T>(guard: Lender<T>): PlaceAddress {
 	const lying = lendsAt(guard);
 	if (lying !== undefined) return lying;
-	throw new Error("rydshift: the address of what a guard lends, which no borrow placed");
+	throw new Error("rydshift: the address of a reference no borrow placed");
 }
 
 /** What `guard` lends, held by value, as the reference to where it lies. */

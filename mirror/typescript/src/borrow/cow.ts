@@ -13,7 +13,7 @@ import { toVec } from "../vec/basics.ts";
 import { RustString } from "../string/rust-string.ts";
 import { from as fromRustString } from "../string/basics.ts";
 import { heldPlace, placed, replacedByClone } from "../mem/clone-from.ts";
-import { fixed } from "../ptr/ptr.ts";
+import { fixed, unplaced as unplacedRef } from "../ptr/ptr.ts";
 import { placedSlice } from "../ptr/slices.ts";
 import type { Slice } from "../vec/indexing.ts";
 import { cloneInto } from "./clone-into.ts";
@@ -59,6 +59,14 @@ export function derefKept<B, O>(self: Cow<B | Ref<B>, NoInfer<O>>, owned: ToOwne
 /** The `Cow` `self` of the value its borrow keeps the place of, as generic code over what a `Cow` borrows holds one. */
 export function plain<B, O>(self: Cow<Ref<B>, O>): Cow<B, O> {
 	return self.tag === "Borrowed" ? { tag: "Borrowed", 0: self[0].v } : self;
+}
+
+/**
+ * The `Cow` `self` another crate gives, which holds what it borrows by value, as a crate that keeps
+ * where that lies holds one: the borrow a `Ref` that refuses to say where it lies.
+ */
+export function unplaced<B, O>(self: Cow<B, O>): Cow<Ref<B>, O> {
+	return self.tag === "Borrowed" ? { tag: "Borrowed", 0: unplacedRef(self[0]) } : self;
 }
 
 /**

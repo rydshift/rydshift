@@ -4,12 +4,14 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Call, CallItem, Proof, TraitMethodId};
-use rydshift_ir::generics::{GenericArgument, GenericParamId, ParamOwner, Placeholder};
-use rydshift_ir::types::{ObjectBinding, TraitObject, Ty, Type, Tys};
+use rydshift_ir::generics::GenericArgument;
+use rydshift_ir::types::{ObjectBinding, TraitObject, Ty, Type};
 
+use super::given_apart::{StandIn, Toward};
 use super::given_walk::{Leaf, MadeParam, Reach, Walk};
 use super::handed_reach::reached;
 use crate::TsCodegen;
+use crate::expressions::addressed::signatures::Slot;
 use crate::js::Param as JsParam;
 use crate::runtime::RuntimeValue;
 use crate::runtime::types::RuntimeType;
@@ -45,21 +47,6 @@ impl Leaf {
     pub(super) const fn to(self) -> Side {
         self.from().other()
     }
-}
-
-/// `declared` with its type arguments made by `each` of them and of those `actual` has, where
-/// both have as many.
-fn sided(declared: &Tys, actual: &Tys, each: &dyn Fn(&Type, &Type) -> Type) -> Tys {
-    if declared.len() != actual.len() {
-        return actual.clone();
-    }
-    Tys::new(
-        declared
-            .iter()
-            .zip(actual.iter())
-            .map(|(declared, actual)| each(declared, actual))
-            .collect(),
-    )
 }
 
 /// The arguments of a trait object, as `sided`.
@@ -102,40 +89,8 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// The type `param` stands for, where it stands for a kept `Cow` (`kept_stand_in`).
-    pub(crate) fn kept_stand_in_type(&self, param: &GenericParamId) -> Option<TSType<'a>> {
-        if param.owner != ParamOwner::Placeholder(Placeholder::KeptCow) {
-            return None;
-        }
-        let (borrowed, owned) = self
-            .kept_cows
-            .borrow()
-            .get(usize::try_from(param.index).ok()?)?
-            .clone();
-        Some(self.kept_cow_type(&borrowed, &owned))
-    }
-
-    /// What stands inside a type for the kept `Cow` of `borrowed` that owns `owned`.
-    fn kept_stand_in(&self, borrowed: &Type, owned: &Type) -> Type {
-        let mut known = self.kept_cows.borrow_mut();
-        let cow = (borrowed.clone(), owned.clone());
-        let position = known
-            .iter()
-            .position(|known| *known == cow)
-            .unwrap_or_else(|| {
-                known.push(cow);
-                known.len().saturating_sub(1)
-            });
-        Type::Parameter(GenericParamId {
-            index: u32::try_from(position).unwrap_or(u32::MAX),
-            name: "KeptCow".to_owned(),
-            is_self: false,
-            owner: ParamOwner::Placeholder(Placeholder::KeptCow),
-        })
-    }
-
     /// `declared`, at `actual`, as `side` holds it.
-    fn on_side(
+    pub(super) fn on_side(
         &self,
         (declared, actual): (&Type, &Type),
         proofs: &[Proof],
@@ -144,7 +99,6 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Type {
         let each =
             |declared: &Type, actual: &Type| self.on_side((declared, actual), proofs, params, side);
-        let part = |declared: &Ty, actual: &Ty| Ty::new(each(declared, actual));
         if let Type::Parameter(id) = declared {
             if let Some(param) = params.iter().find(|param| param.id == *id) {
                 return Type::Parameter(match side {
@@ -152,76 +106,22 @@ impl<'a> TsCodegen<'_, 'a> {
                     Side::Plain => param.plain.clone(),
                 });
             }
+            if let Some(apart) = self.apart_on_side((id, actual), proofs, params, side) {
+                return apart;
+            }
             return match (side, self.pinned_within((declared, actual), proofs)) {
-                (Side::Kept, Some((borrowed, owned))) => self.kept_stand_in(borrowed, owned),
+                (Side::Kept, Some((borrowed, owned))) => self.standing_in(StandIn::KeptCow {
+                    borrowed: borrowed.clone(),
+                    owned: owned.clone(),
+                }),
                 (Side::Kept, None) | (Side::Plain, _) => actual.clone(),
             };
         }
-        match (declared, actual) {
-            (
-                Type::Reference {
-                    pointee: declared, ..
-                },
-                Type::Reference { mutable, pointee },
-            ) => Type::Reference {
-                mutable: *mutable,
-                pointee: part(declared, pointee),
-            },
-            (
-                Type::RawPointer {
-                    pointee: declared, ..
-                },
-                Type::RawPointer { mutable, pointee },
-            ) => Type::RawPointer {
-                mutable: *mutable,
-                pointee: part(declared, pointee),
-            },
-            (Type::Slice(declared), Type::Slice(element)) => Type::Slice(part(declared, element)),
-            (
-                Type::Array {
-                    element: declared, ..
-                },
-                Type::Array { element, length },
-            ) => Type::Array {
-                element: part(declared, element),
-                length: length.clone(),
-            },
-            (Type::Tuple(declared), Type::Tuple(parts)) => {
-                Type::Tuple(sided(declared, parts, &each))
-            }
-            (Type::Std(_, declared), Type::Std(standard, parts)) => {
-                Type::Std(*standard, sided(declared, parts, &each))
-            }
-            (Type::Adt(_, declared, _), Type::Adt(symbol, parts, consts)) => {
-                Type::Adt(*symbol, sided(declared, parts, &each), consts.clone())
-            }
-            (
-                Type::Function {
-                    output: declared, ..
-                },
-                Type::Function {
-                    params,
-                    output,
-                    captures,
-                    cloning,
-                    caller,
-                },
-            ) => Type::Function {
-                params: params.clone(),
-                output: part(declared, output),
-                captures: captures.clone(),
-                cloning: *cloning,
-                caller: *caller,
-            },
-            (Type::TraitObject(declared), Type::TraitObject(object)) => {
-                Type::TraitObject(Box::new(self.object_sided(declared, object, &each)))
-            }
-            _ => actual.clone(),
-        }
+        self.paired((declared, actual), &each)
     }
 
     /// The trait object `object` with what it is generic at and what it fixes made by `each`.
-    fn object_sided(
+    pub(super) fn object_sided(
         &self,
         declared: &TraitObject,
         object: &TraitObject,
@@ -268,7 +168,16 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match &call.item {
             CallItem::Function(symbol) if let Some(callee) = self.index.function(*symbol) => {
-                given(&callee.function.output, &call.proofs)
+                let function = callee.function;
+                let kept = self.signature_ref(function, Slot::Output, &function.output);
+                match self.parts_apart(function, (&function.output, output), kept, Toward::Caller) {
+                    // What the function gives is as the other crate holds it.
+                    Some((apart, given)) => {
+                        let walk = Walk::at(Leaf::Handed(Reach::Exclusive));
+                        self.side_type((&apart, &given), &call.proofs, walk, Side::Plain)
+                    }
+                    None => given(&function.output, &call.proofs),
+                }
             }
             CallItem::TraitMethod {
                 method: TraitMethodId::User(method),

@@ -227,10 +227,11 @@ impl<'a> TsCodegen<'_, 'a> {
         walk: Walk<'_>,
     ) -> bool {
         if let Type::Parameter(id) = declared {
-            return walk
-                .params
-                .iter()
-                .any(|own| own.id == *id && own.made.is_some())
+            return self.held_apart(declared)
+                || walk
+                    .params
+                    .iter()
+                    .any(|own| own.id == *id && own.made.is_some())
                 || self.pinned_within((declared, actual), proofs).is_some();
         }
         // A marker holds no value of what it names.
@@ -366,6 +367,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let lending = self.lending_of(walk);
                 return self.js.call(self.js.ident(&made), [value, lending]);
             }
+            let value = match self.apart_leaf(value, (id, actual), (proofs, walk)) {
+                Ok(made) => return made,
+                Err(value) => value,
+            };
             let Some((borrowed, owned)) = self.pinned_within((declared, actual), proofs) else {
                 return value;
             };

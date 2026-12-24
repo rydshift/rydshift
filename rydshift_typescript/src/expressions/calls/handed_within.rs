@@ -26,7 +26,6 @@ impl<'a> TsCodegen<'_, 'a> {
         proofs: &[Proof],
         site: (SpanId, usize),
     ) -> JsExpression<'a> {
-        let (span, _) = site;
         // A value of the parameter itself, or a shared reference to one, is `witnessed_cow`'s.
         let own = match declared {
             Type::Reference {
@@ -38,6 +37,19 @@ impl<'a> TsCodegen<'_, 'a> {
         if matches!(own, Type::Parameter(_)) {
             return value;
         }
+        self.handed_walked(value, (declared, handed), (proofs, UNWRITTEN), site)
+    }
+
+    /// `value`, of `handed`, at the operand `site`, walked as what is handed to what declares it
+    /// `declared`, and refused as `unwritten` says where it holds what no conversion is written of.
+    pub(super) fn handed_walked(
+        &self,
+        value: JsExpression<'a>,
+        (declared, handed): (&Type, &Type),
+        (proofs, unwritten): (&[Proof], &str),
+        site: (SpanId, usize),
+    ) -> JsExpression<'a> {
+        let (span, _) = site;
         // A value of a type that is `Copy` holds only what the caller shares, which it goes on
         // holding as the call runs.
         let reach = if self.is_copy(handed) {
@@ -52,7 +64,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match self.within((declared, handed), proofs, probe) {
             Within::Nothing => value,
             Within::Unwritten => {
-                self.error(span, UNWRITTEN);
+                self.error(span, unwritten);
                 value
             }
             Within::Remade => {

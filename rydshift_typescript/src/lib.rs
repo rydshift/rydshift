@@ -328,8 +328,8 @@ pub struct TsCodegen<'ir, 'a> {
     registered_objects: RefCell<Vec<String>>,
     /// The function pointers and promoted storage the module hoists, by their place's key.
     hoisted_pointers: RefCell<Vec<(String, String)>>,
-    /// Each `Cow` a stand-in stands for as generic code keeps it (`calls/given_sides.rs`).
-    kept_cows: RefCell<Vec<(Type, Type)>>,
+    /// What each stand-in for a value two sides of a call hold otherwise stands for.
+    stand_ins: RefCell<Vec<expressions::calls::given_apart::StandIn>>,
     /// The closure a worker's message may hold being made by its module's function of what it
     /// captured, and what that function hands it (`expressions/closures/crossing.rs`).
     closure_supply: RefCell<Option<expressions::closures::ClosureSupply>>,
@@ -472,7 +472,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             object_registrations: RefCell::default(),
             registered_objects: RefCell::default(),
             hoisted_pointers: RefCell::default(),
-            kept_cows: RefCell::default(),
+            stand_ins: RefCell::default(),
             closure_supply: RefCell::default(),
             lent_restores: RefCell::default(),
             converting_adts: RefCell::default(),

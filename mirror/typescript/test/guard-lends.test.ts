@@ -11,7 +11,7 @@ describe("what a guard lends generic code through a bound", () => {
 		const lent = guardLent(guard);
 		lent.v = 8;
 		expect(lent.v).toBe(8);
-		expect(() => address(lent)).toThrow("the address of what a guard lends, which no borrow placed");
+		expect(() => address(lent)).toThrow("the address of a reference no borrow placed");
 		dropBorrowRefMut(guard);
 		expect(cell.value).toBe(8);
 	});

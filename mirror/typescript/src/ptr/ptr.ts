@@ -5,7 +5,7 @@ import { address as objectAddress, layElements, PlaceAddress, Placed, placeEleme
 import { type Dyn, isDyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
-import { deref, isRef, PlacedRef, placeOfRef, type Ref, ref } from "../lang/ref.ts";
+import { deref, isRef, PlacedRef, placeOfRef, type Ref, ref, UnplacedRef } from "../lang/ref.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { type Allocation, originOf, Rc, unsizedAllocation } from "../rc/rc.ts";
@@ -297,6 +297,14 @@ export function fixed<T>(value: T): Ref<T> {
 			throw new Error("rydshift: a write through a pointer made of a shared reference, or of a place Rust never writes, whose behavior Rust does not define");
 		},
 	);
+}
+
+/**
+ * The reference to `value` inside what another crate gives, which holds it as the value and says
+ * nothing of where it lies: reading that throws.
+ */
+export function unplaced<T>(value: T): Ref<T> {
+	return new UnplacedRef(fixed(value));
 }
 
 /** `<*const T>::as_ref` of a pointer to a value held by value: the value it reads, unless null. */

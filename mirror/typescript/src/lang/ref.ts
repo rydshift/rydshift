@@ -82,7 +82,7 @@ export class UnplacedRef<T> extends RuntimeRef<T> {
 	get v(): T { return this.inner.v; }
 	set v(value: T) { this.inner.v = value; }
 	override get place(): PlaceAddress {
-		throw new Error("rydshift: the address of what a guard lends, which no borrow placed");
+		throw new Error("rydshift: the address of a reference no borrow placed");
 	}
 }
 
