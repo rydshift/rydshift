@@ -56,7 +56,7 @@ private func bytes(_ bytes: [UInt8]) -> Vec<UInt8> {
     let vector = bytes(Array("boxed".utf8))
     let start = elements(vector)
     let text = RustString.placedFromUtf8Unchecked(vector)
-    let boxed = RustString.placedIntoBoxedStr(text)
+    let boxed = text.intoBoxedStr()
     #expect(boxed.value.placedAt == start)
     #expect(RustString.placedIntoString(boxed).str.placedAt == start)
 }

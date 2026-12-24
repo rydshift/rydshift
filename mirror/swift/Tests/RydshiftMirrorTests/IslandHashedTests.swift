@@ -18,8 +18,11 @@ private func length(_ value: UInt32) -> [UInt8] {
     (0..<4).map { (index: Swift.Int) in UInt8(truncatingIfNeeded: value >> (8 * UInt32(index))) }
 }
 
+/// What `codec` writes of `value` in a call to a function that reads no address, which lends its
+/// runs and text as values of their own.
 private func written<Value>(_ codec: IslandCodec<Value>, _ value: Value) throws -> [UInt8] {
     var writer = IslandWriter()
+    writer.placesText = false
     try codec.encode(value, &writer)
     return writer.bytes
 }

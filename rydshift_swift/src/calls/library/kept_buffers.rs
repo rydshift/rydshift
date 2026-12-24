@@ -1,6 +1,7 @@
 //! Owned conversions of text that hand a buffer on, in a crate that reads where text or a byte
-//! lies (`string/KeptBuffers.swift`): a string made of a vector's buffer, a vector of a string's,
-//! and the box a string hands its buffer to, lie where that buffer did, as Rust's reuse it.
+//! lies (`string/KeptBuffers.swift`): a string made of a vector's buffer and a vector of a string's
+//! lie where that buffer did, as Rust's reuse it. The box a string hands its buffer to holds the
+//! string's storage, which lies where it did.
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::library::LibraryFunction;
@@ -22,7 +23,6 @@ const KEPT: &[(LibraryFunction, &str)] = &[
         LibraryFunction::StringFromUtf8Unchecked,
         "placedFromUtf8Unchecked",
     ),
-    (LibraryFunction::StringIntoBoxedStr, "placedIntoBoxedStr"),
     (LibraryFunction::StrIntoString, "placedIntoString"),
 ];
 

@@ -39,12 +39,13 @@ private struct Named {
 }
 
 @Test func aTextPointerWrappedReadsAndWritesTheTextWhereItLies() throws {
-    let text = RawPointers.placedText(Str("name"))
+    let string = RustString(Str("name"))
+    let text = string.lentStr()
     let wrapped = try #require(
         RawPointers.Text.wrapped(text, in: { Named(name: $0) }, field: { $0.name }))
     #expect(wrapped.value.name == Str("name"))
     #expect(wrapped.placeAddress?.address == RawPointers.Text.address(text))
     wrapped.value = Named(name: Str("NAME"))
-    #expect(text.value == Str("NAME"))
+    #expect(string.str == Str("NAME"))
     #expect(RawPointers.Text.wrapped(nil, in: { Named(name: $0) }, field: { $0.name }) == nil)
 }

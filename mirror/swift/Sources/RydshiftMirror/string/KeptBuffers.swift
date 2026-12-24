@@ -1,9 +1,10 @@
 /// Owned conversions that hand a buffer on, for a program that reads where text or bytes lie: what
 /// one makes lies where the buffer it was made of did, as Rust's reuses the allocation. A vector's
 /// elements lie in a place of their own, so one made of a string's buffer is given the place its
-/// text lay at. Text lies where the storage of its bytes does, so the storage of a string made of a
-/// vector's buffer is kept in a table beside the place the vector's elements lay at, for as long as
-/// the string, or the box it hands its buffer to, holds that storage.
+/// text lay at. Text lies where the storage of its bytes does, so a string made of a vector's
+/// buffer holds its bytes in storage of their own, kept in a table beside the place the vector's
+/// elements lay at for as long as anything holds that storage: the string, the box it hands its
+/// buffer to, or text borrowed of either, as Rust's allocation lives until the last of them.
 final class OwnedTextPlaces: @unchecked Sendable {
     // Shared across threads safely: `owned` and `sweepAt` are read and written under `monitor`.
     static let shared = OwnedTextPlaces()
@@ -13,40 +14,37 @@ final class OwnedTextPlaces: @unchecked Sendable {
     private var sweepAt = 64
 
     private struct Owned {
-        weak var owner: AnyObject?
-        /// Where index 0 of the storage the owner holds lies in Swift now.
-        let base: (AnyObject) -> Swift.UInt?
-        /// Where the byte at index 0 lies in the program, which the entry keeps.
+        /// The storage of the bytes, which lies where the entry is kept while anything holds it.
+        weak var storage: AnyObject?
+        /// Where the byte at index 0 lies in the program.
         let place: PlaceAddress
     }
 
-    /// The storage `owner` holds, whose index 0 `base` finds, lies at `place`.
-    func place(_ owner: AnyObject, base: @escaping (AnyObject) -> Swift.UInt?, at place: PlaceAddress) {
-        guard let now = base(owner) else { return }
+    /// `bytes`, in storage of their own whose byte at index 0 lies at `place` for as long as
+    /// anything holds that storage.
+    func placed(_ bytes: [UInt8], at place: PlaceAddress) -> [UInt8] {
+        let storage = ContiguousArray(bytes)
+        // A contiguous array is frozen with its storage object as its one field.
+        let object = Memory.recast(storage, to: AnyObject.self)
+        // An array made of a contiguous one holds the same storage.
+        let made = Array(storage)
+        guard let base = OwnedTextPlaces.base(made), base == OwnedTextPlaces.base(storage) else { return made }
         monitor.locked {
             if owned.count >= sweepAt {
-                owned = owned.filter { (_, entry) in entry.owner != nil }
+                owned = owned.filter { (_, entry) in entry.storage != nil }
                 sweepAt = Swift.max(64, owned.count * 2)
             }
-            owned[now] = Owned(owner: owner, base: base, place: place)
+            owned[base] = Owned(storage: object, place: place)
         }
-    }
-
-    /// `heir`, which holds the storage `owner` held, holds where it lies from now on.
-    func handOn(from owner: AnyObject, to heir: AnyObject, base: @escaping (AnyObject) -> Swift.UInt?) {
-        guard let now = base(heir) else { return }
-        monitor.locked {
-            guard let entry = owned[now], entry.owner === owner else { return }
-            owned[now] = Owned(owner: heir, base: base, place: entry.place)
-        }
+        return made
     }
 
     /// Where the byte at `index` of the storage that lies at `base` in Swift lies in the program,
-    /// while an owner holds that storage.
+    /// while anything holds that storage.
     func lying(_ base: Swift.UInt, _ index: Swift.UInt) -> Swift.UInt? {
         monitor.locked { () -> Swift.UInt? in
             guard let entry = owned[base] else { return nil }
-            guard let owner = entry.owner, entry.base(owner) == base else {
+            guard entry.storage != nil else {
                 owned[base] = nil
                 return nil
             }
@@ -54,28 +52,18 @@ final class OwnedTextPlaces: @unchecked Sendable {
         }
     }
 
-    /// Where index 0 of the storage of a string's bytes lies in Swift.
-    static func stringBase(_ owner: AnyObject) -> Swift.UInt? {
-        guard let string = owner as? RustString else { return nil }
-        return string.str.lying
+    /// Where index 0 of the storage of `bytes` lies in Swift, where they have storage.
+    private static func base<Bytes: Collection<UInt8>>(_ bytes: Bytes) -> Swift.UInt? {
+        bytes.withContiguousStorageIfAvailable { (buffer) -> Swift.UInt? in
+            buffer.baseAddress.map { Swift.UInt(bitPattern: $0) }
+        } ?? nil
     }
 
-    /// Where index 0 of the storage of a vector's bytes lies in Swift.
-    static func vectorBase(_ owner: AnyObject) -> Swift.UInt? {
-        guard let vector = owner as? Vec<UInt8> else { return nil }
-        return Str(bytes: vector.elements[...]).lying
-    }
-
-    /// The text of `vector`'s bytes lies where its elements do, for as long as it holds them.
+    /// The text of `vector`'s bytes lies where its elements do, for as long as their storage lives.
     static func placeText(of vector: Vec<UInt8>) {
-        if vector.elements.isEmpty { return }
-        shared.place(vector, base: vectorBase, at: vector.elementPlace(0, ElementRow(1, 1)))
-    }
-
-    /// Where index 0 of the storage of a boxed text's bytes lies in Swift.
-    static func boxedBase(_ owner: AnyObject) -> Swift.UInt? {
-        guard let boxed = owner as? Box<Str>, let start = boxed.value.lying else { return nil }
-        return start &- Swift.UInt(bitPattern: boxed.value.bytes.startIndex)
+        if vector.storedElements.isEmpty { return }
+        let place = vector.elementPlace(0, ElementRow(1, 1))
+        vector.storedElements = shared.placed(vector.storedElements, at: place)
     }
 }
 
@@ -117,7 +105,7 @@ extension RustString {
     /// `string`, made of a buffer that lies at `place`: its text lies there.
     static func keptString(_ string: RustString, at place: PlaceAddress?) -> RustString {
         guard let place, !string.bytes.isEmpty else { return string }
-        OwnedTextPlaces.shared.place(string, base: OwnedTextPlaces.stringBase, at: place)
+        string.bytes = OwnedTextPlaces.shared.placed(string.bytes, at: place)
         return string
     }
 
@@ -137,13 +125,6 @@ extension RustString {
     /// `String::from_utf8_unchecked`, where the vector's buffer lies.
     public static func placedFromUtf8Unchecked(_ vector: Vec<UInt8>) -> RustString {
         keptString(fromUtf8Unchecked(vector), at: elementsPlace(vector))
-    }
-
-    /// `into_boxed_str`: the box holds the string's buffer, and where it lies, from now on.
-    public static func placedIntoBoxedStr(_ string: RustString) -> Box<Str> {
-        let boxed = string.intoBoxedStr()
-        OwnedTextPlaces.shared.handOn(from: string, to: boxed, base: OwnedTextPlaces.boxedBase)
-        return boxed
     }
 
     /// `<str>::into_string` of a box: the string, where the box's text lay.
