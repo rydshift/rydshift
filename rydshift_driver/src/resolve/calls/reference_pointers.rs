@@ -1,5 +1,6 @@
 //! `ptr::from_ref` and `ptr::from_mut`: the reference as a raw pointer, as `r as *const T` and
-//! `&raw const *r` make one; and `Box::into_raw`, the pointer of what the box held, leaked.
+//! `&raw const *r` make one; `Box::into_raw`, the pointer of what the box held, leaked; and
+//! `as_ptr` and `as_mut_ptr` of text, the pointer to the text at its first byte.
 
 use rustc_middle::mir::BorrowKind;
 use rustc_middle::thir::ExprKind;
@@ -8,6 +9,7 @@ use rydshift_ir::call::Call;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::types::Type;
 
@@ -22,6 +24,9 @@ pub(in crate::resolve) const REFERENCE_POINTERS: [&str; 3] =
 /// `Box::into_raw`, which is `ptr::from_mut(Box::leak(boxed))`: what the box held, where it lies.
 const BOX_INTO_RAW: &str = "alloc::boxed::Box::into_raw";
 
+/// `as_ptr` and `as_mut_ptr` of text, which are `ptr::from_ref(text).cast::<u8>()`.
+const TEXT_POINTERS: [&str; 2] = ["core::str::str::as_ptr", "core::str::str::as_mut_ptr"];
+
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The call at `site` of `ptr::from_ref`, `ptr::from_mut` or `Box::into_raw`.
     pub(super) fn reference_pointer<'operands>(
@@ -31,6 +36,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'operands>,
     ) -> Result<Expression, CallOperands<'operands>> {
         let path = std_key(self.resolver.tcx, callee);
+        if TEXT_POINTERS.contains(&path.as_str()) {
+            return Ok(self.text_pointer(site, operands));
+        }
         if !REFERENCE_POINTERS.contains(&path.as_str()) {
             return Err(operands);
         }
@@ -96,6 +104,43 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 operand: Box::new(leaked),
             },
             ty: pointer,
+            span,
+        }
+    }
+
+    /// `text.as_ptr()` or `text.as_mut_ptr()` at `site`: the pointer to the text, made as
+    /// `ptr::from_ref` makes it, at its first byte.
+    fn text_pointer(&mut self, site: &CallSite<'tcx>, operands: CallOperands<'_>) -> Expression {
+        let Some(text) = self.resolved_operands(operands).into_iter().next() else {
+            self.resolver
+                .error(site.span, "rydshift: a pointer to text made of no text");
+            return self.unsupported_value(site);
+        };
+        let Type::Reference { mutable, pointee } = &text.ty else {
+            self.resolver.error(
+                site.span,
+                "rydshift: a pointer to text made of no reference to it",
+            );
+            return self.unsupported_value(site);
+        };
+        let span = self.resolver.span(site.span);
+        let pointer = Expression {
+            ty: Type::RawPointer {
+                mutable: *mutable,
+                pointee: pointee.clone(),
+            },
+            kind: ExpressionKind::Coerce {
+                kind: CoercionKind::ReferencePointer { within: None },
+                operand: Box::new(text),
+            },
+            span,
+        };
+        Expression {
+            kind: ExpressionKind::Call {
+                call: Call::std(StdItem::Mem(MemFunction::TextPointer)),
+                arguments: vec![pointer],
+            },
+            ty: self.ty(site.output, site.span),
             span,
         }
     }

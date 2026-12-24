@@ -298,6 +298,8 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 Some(raw("elementsPointer").call(vec![slice]))
             }
+            // The place of text's first byte, which lies where the text does.
+            MemFunction::TextPointer => Some(raw("textFirstByte").call(vec![next("`as_ptr`")?])),
             MemFunction::PointerNull => Some(SwiftExpression::Typed {
                 literal: Literal::Nil,
                 ty: self.ty(ty, span)?,

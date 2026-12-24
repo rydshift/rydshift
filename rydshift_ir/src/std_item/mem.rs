@@ -42,6 +42,9 @@ pub enum MemFunction {
     /// `as_ptr` and `as_mut_ptr` of a slice or a vector: a pointer at its first element, or where
     /// it would lie where there is none.
     ElementsPointer,
+    /// `as_ptr` and `as_mut_ptr` of text, handed the pointer to the text: a pointer at its first
+    /// byte, which lies where the text does.
+    TextPointer,
     /// `Arc::into_raw` and `Rc::into_raw`: a pointer at the value, whose count is never
     /// decremented.
     CounterIntoRaw,
@@ -81,6 +84,7 @@ impl MemFunction {
             | "core::slice::slice::as_mut_ptr"
             | "alloc::vec::Vec::as_ptr"
             | "alloc::vec::Vec::as_mut_ptr" => Self::ElementsPointer,
+            "core::str::str::as_ptr" | "core::str::str::as_mut_ptr" => Self::TextPointer,
             "alloc::rcs::arc::Arc::into_raw" | "alloc::rcs::rc::Rc::into_raw" => {
                 Self::CounterIntoRaw
             }
@@ -118,6 +122,10 @@ mod tests {
         assert_eq!(
             MemFunction::parse("alloc::vec::Vec::as_mut_ptr"),
             Some(MemFunction::ElementsPointer)
+        );
+        assert_eq!(
+            MemFunction::parse("core::str::str::as_mut_ptr"),
+            Some(MemFunction::TextPointer)
         );
         assert_eq!(MemFunction::parse("core::mem::unknown"), None);
     }

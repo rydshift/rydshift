@@ -1179,6 +1179,8 @@ internal: rydshift: `ptr::addr_eq` without two pointers
 internal: rydshift: this is not an operation on a raw pointer
 internal: rydshift: the record of a pointer of no pointer type
 internal: rydshift: a raw pointer made of no reference
+internal: rydshift: a pointer to text made of no text
+internal: rydshift: a pointer to text made of no reference to it
 internal: rydshift: a reference made of no raw pointer
 internal: rydshift: {what} without its pointer
 internal: rydshift: rustc type-checked an arithmetic operator on raw pointers
@@ -1450,6 +1452,7 @@ internal: rydshift: the `libc` crate's `{}` is no integer rustc evaluates
 internal: rydshift: the island's {} holds {found} of a text it is numbered at, not {times}: {from}
 internal: rydshift: the island's {} makes {removed} assertions of WASI's errors, not {expected}
 internal: rydshift: `as_ptr` without its slice
+internal: rydshift: `as_ptr` without its text
 internal: rydshift: `ToOwned::clone_into` of no place to clone into
 internal: rydshift: a call of `ToOwned::clone_into` without its impl or its operands
 internal: rydshift: a call of `ToOwned::clone_into` without its operands

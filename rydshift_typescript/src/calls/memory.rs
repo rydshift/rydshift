@@ -113,6 +113,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::PointerCast
             | MemFunction::PointerAddress
             | MemFunction::ElementsPointer
+            | MemFunction::TextPointer
             | MemFunction::CounterIntoRaw
             | MemFunction::CounterFromRaw
             | MemFunction::BoxFromRaw => {}
@@ -166,6 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::PointerCast
             | MemFunction::PointerAddress
             | MemFunction::ElementsPointer
+            | MemFunction::TextPointer
             | MemFunction::CounterIntoRaw
             | MemFunction::CounterFromRaw
             | MemFunction::BoxFromRaw => {

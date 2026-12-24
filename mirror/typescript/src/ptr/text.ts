@@ -5,9 +5,10 @@ import { EQUAL } from "../cmp/ordering.ts";
 import { lengthPointer } from "../fmt/pointer.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import { isRef } from "../lang/ref.ts";
+import { fixedPlace } from "../lang/address.ts";
+import { isRef, LazilyPlacedRef, type Ref, ref } from "../lang/ref.ts";
 import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
-import { utf8Length } from "../str/utf8.ts";
+import { utf8Bytes, utf8Length } from "../str/utf8.ts";
 import { address, extent, ordered, type Thin } from "./ptr.ts";
 
 /** The length of the text `target` points at: a raw pointer's own, or that of the text a `Ref` reads. */
@@ -67,3 +68,39 @@ export function StrPartialOrd<T>(): PartialOrd<T> {
 export function StrHash<T>(): Hash<T> {
 	return TEXT_HASH;
 }
+
+/**
+ * `as_ptr` and `as_mut_ptr` of text, handed the pointer to it: the reference to its first byte,
+ * which lies where the text does. A byte written through it is written to the text, which Rust
+ * keeps valid UTF-8.
+ */
+export function textFirstByte(text: Ref<string> | null): Ref<number> | null {
+	if (text === null) return null;
+	const byte = ref(
+		() => firstByte(text.v),
+		(written: number) => {
+			text.v = withFirstByte(text.v, written);
+		},
+	);
+	return new LazilyPlacedRef(byte, () => fixedPlace(address(text)));
+}
+
+/** The first byte of `value`'s UTF-8, that of its first character's encoding. */
+function firstByte(value: string): number {
+	const point = value.codePointAt(0);
+	if (point === undefined) throw new Error(NO_BYTE);
+	if (point < 0x80) return point;
+	if (point < 0x800) return 0xc0 | (point >> 6);
+	if (point < 0x10000) return 0xe0 | (point >> 12);
+	return 0xf0 | (point >> 18);
+}
+
+/** `value` with the first byte of its UTF-8 made `byte`. */
+function withFirstByte(value: string, byte: number): string {
+	const bytes = utf8Bytes(value);
+	if (bytes.length === 0) throw new Error(NO_BYTE);
+	bytes[0] = byte;
+	return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
+const NO_BYTE = "rydshift: a byte reached through the pointer of empty text, which points at none";

@@ -144,6 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
             | MemFunction::PointerCast
             | MemFunction::PointerAddress
             | MemFunction::ElementsPointer
+            | MemFunction::TextPointer
             | MemFunction::CounterIntoRaw
             | MemFunction::CounterFromRaw
             | MemFunction::BoxFromRaw => {

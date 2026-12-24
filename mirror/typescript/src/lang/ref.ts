@@ -65,6 +65,17 @@ export class PlacedRef<T> extends RuntimeRef<T> {
 	override get place(): PlaceAddress { return this.lying; }
 }
 
+/** The reference `inner`, whose place `lying` says where it lies once that is asked. */
+export class LazilyPlacedRef<T> extends RuntimeRef<T> {
+	constructor(
+		private readonly inner: Ref<T>,
+		private readonly lying: () => PlaceAddress,
+	) { super(); }
+	get v(): T { return this.inner.v; }
+	set v(value: T) { this.inner.v = value; }
+	override get place(): PlaceAddress { return this.lying(); }
+}
+
 /** The reference to what `inner` refers to, of a place no borrow named: reading where it lies throws. */
 export class UnplacedRef<T> extends RuntimeRef<T> {
 	constructor(private readonly inner: Ref<T>) { super(); }

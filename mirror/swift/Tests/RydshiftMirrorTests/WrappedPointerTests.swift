@@ -49,3 +49,16 @@ private struct Named {
     #expect(string.str == Str("NAME"))
     #expect(RawPointers.Text.wrapped(nil, in: { Named(name: $0) }, field: { $0.name }) == nil)
 }
+
+@Test func aTextPointerGivesItsFirstByteWhereTheTextLies() throws {
+    let string = RustString(Str("éa"))
+    let text = string.lentStr()
+    let first = try #require(RawPointers.textFirstByte(text))
+    #expect(first.value == 0xC3)
+    #expect(first.placeAddress?.address == RawPointers.Text.address(text))
+    let ascii = RustString(Str("abc"))
+    let byte = try #require(RawPointers.textFirstByte(ascii.lentStr()))
+    byte.value = 0x41
+    #expect(ascii.str == Str("Abc"))
+    #expect(RawPointers.textFirstByte(nil) == nil)
+}

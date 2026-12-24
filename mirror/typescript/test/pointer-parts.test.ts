@@ -7,7 +7,7 @@ import { address, placed, storage } from "../src/ptr/ptr.ts";
 import { objectParts } from "../src/ptr/parts.ts";
 import { placedRange, placedSlice, sliceErased, sliceLayoutAddress } from "../src/ptr/slices.ts";
 import { sliceMut } from "../src/vec/indexing.ts";
-import { StrHash, StrOrd, StrPointer, textEq } from "../src/ptr/text.ts";
+import { StrHash, StrOrd, StrPointer, textEq, textFirstByte } from "../src/ptr/text.ts";
 import { DefaultHasher } from "../src/hash/sip.ts";
 import { finish } from "../src/hash/hash.ts";
 import { PlaceAddress } from "../src/lang/address.ts";
@@ -54,6 +54,24 @@ describe("pointers to text", () => {
 			return finish(state);
 		};
 		expect(hashed(head)).not.toBe(hashed(text));
+	});
+
+	it("give their first byte where the text lies, and write it to the text", () => {
+		const text = placedText(new RustString("éa", 3, 3));
+		const first = unwrapSome(textFirstByte(text));
+		expect(address(first)).toBe(address(text));
+		expect(first.v).toBe(0xc3);
+		const ascii = placedText(new RustString("abc", 3, 3));
+		const byte = unwrapSome(textFirstByte(ascii));
+		expect(byte.v).toBe(0x61);
+		byte.v = 0x41;
+		expect(ascii.v).toBe("Abc");
+		expect(textFirstByte(null)).toBe(null);
+	});
+
+	it("reach no byte of empty text", () => {
+		const empty = unwrapSome(textFirstByte(placedText(new RustString("", 0, 0))));
+		expect(() => empty.v).toThrow(/empty text/);
 	});
 });
 

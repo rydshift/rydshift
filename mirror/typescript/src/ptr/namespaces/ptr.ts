@@ -60,7 +60,7 @@ export { elementAddress, guarded, guardLent, guardPlace, mapGuardFromRef, mapGua
 export { guardedObject } from "../../cell/borrow-guards.ts";
 export { arrayLent, arrayRow, boxLent, cowLent, cowSlice, cowText, countedLent, countedObject, firstPart, indexedLent, lazyLent, lazyObject, lending, lentBy, referredLent } from "../lent.ts";
 export { genericPart, genericParts, keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
-export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq } from "../text.ts";
+export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq, textFirstByte } from "../text.ts";
 export { genericPlace, handedAlign, handedElement, handedField, handedSize } from "../handed.ts";
 export { lentCopies, lentCopy, lentGenericCopy } from "../copies.ts";
 export {
