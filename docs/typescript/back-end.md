@@ -223,7 +223,11 @@ A slice and a box of one keep their elements in one array, whose first lies at t
 `elementsAddress`, a part of one cut out as an array laid where its elements lie in the whole
 (`lang/address.ts`), so a pointer to one is the address of its first element, by the layout of the elements its proof hands, beside its
 length; the `Debug` of `chunks_mut` and its kin writes it. A box is written by `{:p}` as the object
-it holds, and refused where it holds a value held by value; an `Rc` as where its value lies. A
+it holds; a box of a value held by value whose address the crate reads is a cell (`BoxCell`,
+`Ptr.boxedCell`), which `{:p}` writes the address of, and in a crate that reads where what a box
+generic code holds lies, every box is one, so generic code and the code that names the type hold it
+alike (`Ptr.cellGeneric`, `expressions/addressed/boxes.rs`). An `Rc` is written as where its value
+lies. A
 pointer to a trait object is written with its vtable's address, as Rust's `DynMetadata` is; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
 aside.
 

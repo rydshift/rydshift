@@ -3,7 +3,7 @@
 import type { Cow } from "../borrow/cow.ts";
 import { force, type LazyCell } from "../cell/once.ts";
 import { PlaceAddress } from "../lang/address.ts";
-import { isRef, laidOutElement, type Ref } from "../lang/ref.ts";
+import { BoxCell, isRef, laidOutElement, type Ref } from "../lang/ref.ts";
 import type { Rc } from "../rc/rc.ts";
 import { placedText, type TextSource } from "../str/placed.ts";
 import type { Slice } from "../vec/indexing.ts";
@@ -65,6 +65,7 @@ export function boxLent<T>(boxed: Ref<T> | Ref<Ref<T>>): Ref<T> {
 /** The cell a box is, itself or behind the reference to where the program holds it. */
 function boxCell<T>(boxed: Ref<T> | Ref<Ref<T>>): Ref<T>;
 function boxCell(boxed: Ref<unknown>): Ref<unknown> {
+	if (boxed instanceof BoxCell) return boxed;
 	const held = boxed.v;
 	return isRef(held) ? held : boxed;
 }

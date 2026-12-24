@@ -88,6 +88,16 @@ export {
 	countedCallableObject,
 	CountedCallablePointer,
 } from "../callables.ts";
-export { boxedGeneric, boxFromRaw, boxPlace, CellClone, CellDefault, CellError, danglingCell, danglingObject } from "../boxes.ts";
-export { laidOutElement } from "../../lang/ref.ts";
+export {
+	boxedGeneric,
+	boxFromRaw,
+	boxPlace,
+	CellClone,
+	CellDefault,
+	CellError,
+	cellGeneric,
+	danglingCell,
+	danglingObject,
+} from "../boxes.ts";
+export { boxedCell, laidOutElement } from "../../lang/ref.ts";
 export { slicedArray } from "../../lang/address.ts";

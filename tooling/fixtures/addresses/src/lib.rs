@@ -3,6 +3,7 @@
 //! which leaves `fixtures` holding them as values. Each `pub mod` is a fixture module, as in
 //! `fixtures`.
 
+pub mod boxed_round_trips;
 pub mod dangling_elements;
 pub mod element_pointers;
 pub mod erased_views;

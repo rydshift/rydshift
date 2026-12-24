@@ -101,6 +101,14 @@ class CellRef<T> extends RuntimeRef<T> {
 	set v(value: T) { this.value = value; }
 }
 
+/** The cell a box is where it has an address of its own, told apart from a reference to one. */
+export class BoxCell<T> extends CellRef<T> {}
+
+/** The cell a box of `value` is. */
+export function boxedCell<T>(value: T): Ref<T> {
+	return new BoxCell(value);
+}
+
 export function ref<T>(getValue: () => T, setValue: (value: T) => void): Ref<T> {
 	return new ClosureRef(getValue, setValue);
 }

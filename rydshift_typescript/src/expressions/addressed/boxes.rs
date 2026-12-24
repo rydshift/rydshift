@@ -1,5 +1,6 @@
 //! Boxes whose addresses the crate reads: a box of a value TypeScript holds by value is a cell,
-//! with an address of its own, and a box of a zero-sized value lies at its alignment.
+//! with an address of its own, every box is one where generic code reads where what its box holds
+//! lies, and a box of a zero-sized value lies at its alignment.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::CallItem;
@@ -34,23 +35,35 @@ pub(crate) enum PinnedPlace {
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether a box of `held` is a cell, which has an address of its own: where TypeScript holds
-    /// `held` by value and the crate reads the address of such a box. Generic code holds a box as
-    /// its value, whatever it holds.
+    /// `held` by value and the crate reads the address of such a box. A crate that reads where
+    /// what a box generic code holds lies holds every box as a cell, so that generic code and the
+    /// code that names the type hold one alike; elsewhere generic code holds a box as its value.
     pub(crate) fn celled_box(&self, held: &Type) -> bool {
         // Boxed text lies where its buffer does, as a `&str` of it does in a crate that places
         // text, so the cell is where it lies.
         if *held == Type::Str {
             return self.places_pieces();
         }
-        !matches!(
+        if matches!(
             held,
-            Type::Slice(_)
-                | Type::TraitObject(_)
-                | Type::Function { .. }
-                | Type::Parameter(_)
-                | Type::Projection { .. }
-        ) && self.held_by_value(held)
+            Type::Slice(_) | Type::TraitObject(_) | Type::Function { .. }
+        ) {
+            return false;
+        }
+        if self.cells_every_box() {
+            return true;
+        }
+        !matches!(held, Type::Parameter(_) | Type::Projection { .. })
+            && self.held_by_value(held)
             && self.addressed.own().holds(&boxed(held))
+    }
+
+    /// Whether the crate reads where what a box of a type parameter or a projection holds lies.
+    fn cells_every_box(&self) -> bool {
+        self.addressed.own().every().any(|ty| {
+            matches!(ty, Type::Std(StdType::Box, held)
+                if matches!(held.first(), Some(Type::Parameter(_) | Type::Projection { .. })))
+        })
     }
 
     /// Whether `ty` is a box that is a cell, or the pin of one, which is that box.
@@ -183,7 +196,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // the value is zero-sized.
             return match self.site_layouts(layouts, span).into_iter().next() {
                 Some(handed) => self.js.call(
-                    self.runtime_member(RuntimeValue::Ptr, "boxedGeneric"),
+                    self.runtime_member(
+                        RuntimeValue::Ptr,
+                        if celled { "cellGeneric" } else { "boxedGeneric" },
+                    ),
                     [value, handed],
                 ),
                 None => {
@@ -202,7 +218,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Ptr, "danglingObject"),
                 [value, align],
             ),
-            (false, true, _) => self.js.call(self.runtime(RuntimeValue::CellRef), [value]),
+            (false, true, _) => self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "boxedCell"),
+                [value],
+            ),
             (true | false, false, _) => value,
         }
     }

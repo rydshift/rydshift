@@ -2,7 +2,7 @@
 // an address of its own, and a box of a zero-sized value lies at its alignment, as Rust's does.
 import { danglingAt, PlaceAddress } from "../lang/address.ts";
 import type { ErrorRecord } from "../lang/dyn.ts";
-import { cell, isRef, placeOfRef, type Ref } from "../lang/ref.ts";
+import { boxedCell, isRef, placeOfRef, type Ref } from "../lang/ref.ts";
 import type { Clone, Default } from "../lang/traits.ts";
 import { exactSize, type RustLayout } from "../slice/sort/rust-layout.ts";
 
@@ -23,11 +23,23 @@ export function boxedGeneric<T>(value: T, layout: RustLayout): T {
 	return value;
 }
 
-/** `Box::new(value)` of a zero-sized value held by value: the cell the box is, at `align`. */
+/**
+ * `Box::new(value)` of a zero-sized value: the cell the box is, at `align`, and an object it holds,
+ * which lies in itself, there too.
+ */
 export function danglingCell<T>(value: T, align: bigint): Ref<T> {
-	const made = cell(value);
+	const made = boxedCell(value);
 	danglingAt(made, align);
+	if ((typeof value === "object" && value !== null) || typeof value === "function") danglingAt(value, align);
 	return made;
+}
+
+/**
+ * `Box::new(value)` in generic code of a crate that holds every box as a cell, of the layout
+ * `layout`: the cell, at its alignment where the value is zero-sized.
+ */
+export function cellGeneric<T>(value: T, layout: RustLayout): Ref<T> {
+	return exactSize(layout.size) === 0n ? danglingCell(value, BigInt(layout.align)) : boxedCell(value);
 }
 
 /** Where the value of the box `boxed`, a cell, lies: in the cell. */
@@ -37,12 +49,12 @@ export function boxPlace<T>(boxed: Ref<T>): PlaceAddress {
 
 /** `Clone` of a box that is a cell, by `inner`'s of its value: a box of its own. */
 export function CellClone<T>(inner: Clone<T>): Clone<Ref<T>> {
-	return { clone: (boxed, at) => cell(inner.clone(boxed.v, at)) };
+	return { clone: (boxed, at) => boxedCell(inner.clone(boxed.v, at)) };
 }
 
 /** `Default` of a box that is a cell, by `inner`'s of its value. */
 export function CellDefault<T>(inner: Default<T>): Default<Ref<T>> {
-	return { default: () => cell(inner.default()) };
+	return { default: () => boxedCell(inner.default()) };
 }
 
 /** `Error` of a box that is a cell, by `inner`'s of its value. */
