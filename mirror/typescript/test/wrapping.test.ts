@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { address, storage, wrapping, wrappingText } from "../src/ptr/ptr.ts";
 import { sliceAddress, wrappingSlice } from "../src/ptr/slices.ts";
+import type { SortLayout } from "../src/slice/sort/layout.ts";
 import { literalText } from "../src/str/placed.ts";
 import { SliceMut } from "../src/vec/slice-mut.ts";
 
-const WORD = { size: 4, align: 4 };
+const WORD: SortLayout = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: null };
 
 describe("a pointer made one to a struct that ends in what it points at", () => {
 	it("of a slice, lies where the slice's first element does", () => {

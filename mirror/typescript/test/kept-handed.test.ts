@@ -21,6 +21,8 @@ import type { Slice } from "../src/vec/indexing.ts";
 import { SliceMut } from "../src/vec/slice-mut.ts";
 
 type Row = Cow<Slice<number>, number[]>;
+/** A row as generic code holds it, its borrow placed. */
+type Shell = Cow<Slice<number> | Ref<Slice<number>>, number[]>;
 
 /** Where what a shell borrows lies, which is none where it is owned. */
 const lyingAt = (shell: Cow<unknown, unknown>): bigint | undefined => {
@@ -57,11 +59,11 @@ describe("a Cow the caller hands generic code, as a shell of its own", () => {
 	it("hands a shell in place of a &mut to a Cow, and writes it back through the &mut as the call ends", () => {
 		const place: Row | Ref<Row> = cell<Row>({ tag: "Borrowed", 0: [4, 5] });
 		const lent = lending();
-		const handed = lentMut<Row>(
+		const handed = lentMut<Row, Shell>(
 			lent,
 			place,
 			(value) => handedShell(value, 4n, 4n, true),
-			(value) => plainGivenIn(value),
+			(value) => plainGivenIn<Slice<number>, number[]>(value),
 		);
 		expect(handed).not.toBe(place);
 		expect(isRef(place) && place.v).toEqual({ tag: "Borrowed", 0: [4, 5] });
@@ -76,7 +78,7 @@ describe("a Cow the caller hands generic code, as a shell of its own", () => {
 		const first = cell<Counted>({ count: 1 });
 		const second = cell<Counted>({ count: 2 });
 		const lent = lending();
-		lentMut<Counted>(
+		lentMut<Counted, Counted>(
 			lent,
 			first,
 			(held) => ({ count: held.count * 10 }),
@@ -85,7 +87,7 @@ describe("a Cow the caller hands generic code, as a shell of its own", () => {
 				return { count: held.count + 1 };
 			},
 		);
-		lentMut<Counted>(
+		lentMut<Counted, Counted>(
 			lent,
 			second,
 			(held) => held,
@@ -129,7 +131,7 @@ describe("what generic code is shared, as copies that lie where what they copy d
 			) {}
 		}
 		const pair = new Pair({ tag: "Borrowed", 0: [1] }, 2);
-		const made = handedParts<Pair, Pair>(pair, { left: handedShell(pair.left, 4n, 4n, false) });
+		const made = handedParts<Pair, { readonly left: Shell; readonly right: number }>(pair, { left: handedShell(pair.left, 4n, 4n, false) });
 		expect(made).toBeInstanceOf(Pair);
 		expect(made.right).toBe(2);
 		expect(made.left).not.toBe(pair.left);

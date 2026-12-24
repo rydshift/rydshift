@@ -35,13 +35,13 @@ describe("element places", () => {
 
 	it("gives a shared range as a view of the elements it lends, and none past their end", () => {
 		const values = [1, 2, 3];
-		const found = getRangePlaced(values, RangeFrom.new(1));
+		const found = getRangePlaced(values, RangeFrom.new(1, Number.MAX_SAFE_INTEGER));
 		if (found === null) throw new Error("the range is in the slice");
 		const lent = unwrapSome(found);
 		expect(lent).toBeInstanceOf(SliceMut);
 		values[1] = 20;
 		expect([...lent]).toEqual([20, 3]);
-		expect(getRangePlaced(values, RangeFrom.new(4))).toBeNull();
+		expect(getRangePlaced(values, RangeFrom.new(4, Number.MAX_SAFE_INTEGER))).toBeNull();
 	});
 
 	it("gives the same place through each producer of an element's reference", () => {
