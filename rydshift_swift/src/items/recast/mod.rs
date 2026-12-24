@@ -10,6 +10,7 @@
 mod held;
 mod keyed;
 mod lent;
+mod owning;
 mod streams;
 
 use std::cell::Cell;
@@ -19,9 +20,11 @@ use rydshift_ir::types::Type;
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
+pub(crate) use held::holds_two_way_view;
 use held::recast_held;
 use keyed::recast_keyed;
 use lent::{recast_lent, recast_slice};
+use owning::recast_owning;
 use streams::recast_stream;
 
 /// The runtime's types that hold values of their one argument, each made again of them crossed:
@@ -301,6 +304,9 @@ pub(crate) fn recast_crossing(
             output: to.clone(),
             body: vec![Statement::Return(Some(function))],
         }]));
+    }
+    if let Some(owning) = recast_owning(value.clone(), (from, to), leaf, remade) {
+        return owning;
     }
     // An optional and an array of Swift's map what they hold.
     for name in ["Optional", "Array"] {

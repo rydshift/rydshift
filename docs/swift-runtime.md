@@ -33,8 +33,9 @@ Where the two sides hold a value as types Swift's cast makes no value of one of 
 (`Recasters.swift`), a type whose `made` and `back` make a value of its `Held` one of its
 `Target` and back: `SameRecaster`, `CastRecaster` of two types Swift casts each of the other,
 `InverseRecaster` the other way, `ComposedRecaster` of one after another, and the recaster of an optional, an array, a vector, a deque, a
-box, a result, a `&mut` (through `MutRef.crossed`) and a tuple (a type pack), made around the
-recaster of what each holds. Its `placed` and `placedBack` make a value in a place both sides
+box, a result, a `Cow` (through `Cow.crossed`), a `&mut` (through `MutRef.crossed`) and a tuple
+(a type pack), made around the recaster of what each holds. `LentSliceRecaster` makes the window
+generic code holds as the `MutRef` of its run the `MutSlice` code naming its elements holds. Its `placed` and `placedBack` make a value in a place both sides
 reach, which a `&mut` refers to: each vector, deque or box in it is made a view of the other
 side's (`Vec.placed`, `VecDeque.placed`, `Box.placed`, `Placing.swift`), whose every change is
 made that one's too, in place, however it ends, and which `crossed` and `placed` give back as that

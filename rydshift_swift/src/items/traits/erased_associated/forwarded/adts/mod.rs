@@ -17,8 +17,8 @@ mod written;
 
 use std::cell::RefCell;
 
-use rydshift_ir::adt::{Adt, AdtKind, Fields};
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::adt::{AdtKind, Fields};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
@@ -319,40 +319,6 @@ impl Adts<'_, '_> {
             .borrow_mut()
             .extend(declared.into_iter().map(Declaration::Function));
         Some(function)
-    }
-
-    /// Whether a value of `adt` keeps its destructor, or holds one of a type of the crate's that
-    /// does, which a made value runs over a view that makes what it reads back.
-    fn keeps_within(&self, adt: &Adt, visiting: &mut Vec<SymbolId>) -> bool {
-        if self.codegen.kept_destructor_impl(adt).is_some() {
-            return true;
-        }
-        if visiting.contains(&adt.symbol) {
-            return false;
-        }
-        visiting.push(adt.symbol);
-        let held = RefCell::new(Vec::new());
-        for field in adt
-            .fields()
-            .iter()
-            .flat_map(|shape| &shape.variants)
-            .flat_map(|variant| &variant.fields)
-        {
-            field.ty.replaced(&|part| {
-                if let Type::Adt(symbol, _, _) = part {
-                    held.borrow_mut().push(*symbol);
-                }
-                None
-            });
-        }
-        let index = &self.codegen.context.index;
-        let found = held
-            .take()
-            .into_iter()
-            .filter_map(|symbol| index.adt(symbol))
-            .any(|inner| self.keeps_within(inner, visiting));
-        visiting.pop();
-        found
     }
 
     /// Where `recast`'s function `function` is written: handed `part{n}`, `back{n}` where it

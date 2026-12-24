@@ -22,6 +22,8 @@ pub(crate) enum RuntimeRecaster {
     Box,
     Result,
     MutRef,
+    Cow,
+    LentSlice,
     Tuple,
     Composed,
     /// Glue of a value a recaster makes back one of the glue's.
@@ -42,6 +44,8 @@ impl RuntimeRecaster {
             RuntimeRecaster::Box => "BoxRecaster",
             RuntimeRecaster::Result => "ResultRecaster",
             RuntimeRecaster::MutRef => "MutRefRecaster",
+            RuntimeRecaster::Cow => "CowRecaster",
+            RuntimeRecaster::LentSlice => "LentSliceRecaster",
             RuntimeRecaster::Tuple => "TupleRecaster",
             RuntimeRecaster::Composed => "ComposedRecaster",
             RuntimeRecaster::Glue => "RecastGlueThrough",
@@ -149,12 +153,29 @@ pub(crate) fn recaster(
             return Some(runtime.ty(each(helds, targets)?));
         }
     }
+    // A window generic code holds as the `MutRef` of its run is the `MutSlice` of it.
+    let lent = |held: &SwiftType, target: &SwiftType| match (
+        runtime_arguments(held, Runtime::MutRef),
+        runtime_arguments(target, Runtime::MutSlice),
+    ) {
+        (Some([run]), Some([element])) => swift_arguments(run, "ArraySlice")
+            .is_some_and(|ran| ran == [element.clone()])
+            .then(|| RuntimeRecaster::LentSlice.ty(vec![element.clone()])),
+        _ => None,
+    };
+    if let Some(made) = lent(held, target) {
+        return Some(made);
+    }
+    if let Some(made) = lent(target, held) {
+        return Some(RuntimeRecaster::Inverse.ty(vec![made]));
+    }
     for (holding, runtime) in [
         (Runtime::Vec, RuntimeRecaster::Vec),
         (Runtime::VecDeque, RuntimeRecaster::VecDeque),
         (Runtime::Box, RuntimeRecaster::Box),
         (Runtime::MutRef, RuntimeRecaster::MutRef),
         (Runtime::RustResult, RuntimeRecaster::Result),
+        (Runtime::Cow, RuntimeRecaster::Cow),
     ] {
         if let (Some(helds), Some(targets)) = (
             runtime_arguments(held, holding),

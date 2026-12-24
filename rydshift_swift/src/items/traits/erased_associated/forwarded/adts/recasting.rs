@@ -354,6 +354,67 @@ impl Adts<'_, '_> {
         })
     }
 
+    /// Whether a value of `adt` keeps its destructor, or holds one of a type of the crate's that
+    /// does, which a made value runs over a view that makes what it reads back, or holds a view
+    /// that makes it back itself, or a callable or a trait object generic over its parameters,
+    /// which is handed values of the other side's to make back.
+    pub(super) fn keeps_within(&self, adt: &Adt, visiting: &mut Vec<SymbolId>) -> bool {
+        if self.codegen.kept_destructor_impl(adt).is_some() {
+            return true;
+        }
+        if adt
+            .fields()
+            .iter()
+            .flat_map(|shape| &shape.variants)
+            .flat_map(|variant| &variant.fields)
+            .any(|field| field.ty.mentions_parameters() && handed_values(&field.ty))
+        {
+            return true;
+        }
+        // A cell, a lock or a heap in it is a view made of what makes its value either way.
+        let shape = adt.fields();
+        if shape
+            .iter()
+            .flat_map(|shape| &shape.variants)
+            .flat_map(|variant| &variant.fields)
+            .any(|field| {
+                self.codegen
+                    .holding_projections(&adt.projections, || {
+                        self.codegen.swift_type(&field.ty, None)
+                    })
+                    .is_some_and(|written| crate::items::recast::holds_two_way_view(&written))
+            })
+        {
+            return true;
+        }
+        if visiting.contains(&adt.symbol) {
+            return false;
+        }
+        visiting.push(adt.symbol);
+        let held = RefCell::new(Vec::new());
+        for field in adt
+            .fields()
+            .iter()
+            .flat_map(|shape| &shape.variants)
+            .flat_map(|variant| &variant.fields)
+        {
+            field.ty.replaced(&|part| {
+                if let Type::Adt(symbol, _, _) = part {
+                    held.borrow_mut().push(*symbol);
+                }
+                None
+            });
+        }
+        let index = &self.codegen.context.index;
+        let found = held
+            .take()
+            .into_iter()
+            .filter_map(|symbol| index.adt(symbol))
+            .any(|inner| self.keeps_within(inner, visiting));
+        visiting.pop();
+        found
+    }
+
     /// Whether a value of `adt` holds an object of a trait of the crate's whose methods have
     /// bounds of their own, or holds one of a type of the crate's that does, whose crossed
     /// conformer reads its members through recasters.
@@ -392,4 +453,18 @@ impl Adts<'_, '_> {
         visiting.pop();
         found
     }
+}
+
+/// Whether `ty` holds a callable that takes values or a trait object, which is handed them.
+fn handed_values(ty: &Type) -> bool {
+    let found = std::cell::Cell::new(false);
+    ty.replaced(&|part| {
+        if matches!(part, Type::TraitObject(_))
+            || matches!(part, Type::Function { params, .. } if !params.is_empty())
+        {
+            found.set(true);
+        }
+        None
+    });
+    found.get()
 }

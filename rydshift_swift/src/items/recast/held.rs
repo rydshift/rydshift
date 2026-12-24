@@ -40,6 +40,30 @@ const BOTH_WAYS: [Runtime; 14] = [
     Runtime::Concurrency(Concurrency::Receiver),
 ];
 
+/// Whether `ty` holds a view of `BOTH_WAYS`, which a crossing makes of what makes each value the
+/// other's and what makes it back.
+pub(crate) fn holds_two_way_view(ty: &SwiftType) -> bool {
+    if BOTH_WAYS
+        .iter()
+        .any(|runtime| runtime_arguments(ty, *runtime).is_some())
+    {
+        return true;
+    }
+    match ty {
+        SwiftType::Named { arguments, .. }
+        | SwiftType::Tuple(arguments)
+        | SwiftType::Opaque(arguments) => arguments.iter().any(holds_two_way_view),
+        SwiftType::Member {
+            base, arguments, ..
+        } => holds_two_way_view(base) || arguments.iter().any(holds_two_way_view),
+        SwiftType::Metatype(held) | SwiftType::Existential(held) => holds_two_way_view(held),
+        SwiftType::Function { params, output, .. } => {
+            params.iter().any(holds_two_way_view) || holds_two_way_view(output)
+        }
+        SwiftType::Conforming | SwiftType::Any => false,
+    }
+}
+
 /// Enums made again around what they hold by `placed`, which throws nothing.
 const MAPPED: [Runtime; 2] = [Runtime::Poll, Runtime::Bound];
 
