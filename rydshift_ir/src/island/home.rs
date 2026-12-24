@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 use super::classification::crossing::LentValues;
 use super::classification::proxies::{Answered, Handed, Receiver};
+use crate::adt::Representation;
 use crate::body::Body;
 use crate::call::{CallItem, TypeIdentity};
 use crate::expression::{Expression, ExpressionKind};
@@ -41,11 +42,18 @@ pub fn reaches_island_functions<'item>(
 }
 
 /// The symbols of `items` by which a crate reaches an island function: an inherent impl's island
-/// functions, and every other item that is one or holds one.
+/// functions, a type the island holds whose values generated code lets go of through it, and
+/// every other item that is one or holds one.
 pub fn island_symbols<'item>(items: impl IntoIterator<Item = &'item Item>) -> Vec<SymbolId> {
     let mut symbols = Vec::new();
     for item in items {
         match item {
+            Item::Adt(adt)
+                if matches!(&adt.representation, Representation::Opaque(opaque)
+                    if opaque.drop.is_some()) =>
+            {
+                symbols.push(adt.symbol);
+            }
             Item::Impl(implementation) if implementation.trait_ref.is_none() => {
                 symbols.extend(
                     implementation
