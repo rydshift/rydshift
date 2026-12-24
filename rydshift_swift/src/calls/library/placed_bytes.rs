@@ -1,7 +1,8 @@
 //! Text the standard library makes of bytes, in a crate that reads where text lies: it lies where
 //! they do (`str/PlacedBytesText.swift`), so the bytes are handed as the `MutSlice` that says where
 //! they lie, made so by generating the crate again with slices of bytes addressed. Text owned at
-//! once or only formatted is made as any other call makes it, as nothing reads where it lies.
+//! once or only formatted, and any in a crate that reads where no text lies, is made as any other
+//! call makes it, and nothing reads where the bytes it is made of lie.
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::places::Keeping;
@@ -40,6 +41,16 @@ const MADE_OF_BYTES: &[(LibraryFunction, &str, Panics)] = &[
 ];
 
 impl<'ir> Lowering<'ir, '_> {
+    /// Whether the call of the library's `function` at `span` makes text of bytes where nothing
+    /// reads where the text lies, so that nothing reads where the bytes do.
+    pub(super) fn unplaced_bytes_text(&self, function: LibraryFunction, span: SpanId) -> bool {
+        MADE_OF_BYTES
+            .iter()
+            .any(|(listed, _, _)| *listed == function)
+            && (!self.module.context.addressed.own().holds(&Type::Str)
+                || self.shown.contains(&span))
+    }
+
     /// The call of the library's `function` that makes text of the bytes `arguments` begin with,
     /// where it lies, in a crate that reads where text lies; `None` where it is made as any other
     /// call is, and `Some(None)` once it is refused.

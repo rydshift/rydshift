@@ -44,6 +44,24 @@ impl<'ir> Lowering<'ir, '_> {
         if let Some(placed) = self.placed_bytes_text(function, arguments, span, out) {
             return placed;
         }
+        if self.unplaced_bytes_text(function, span) {
+            return self.unread_in(arguments, |lowering| {
+                lowering.library_function(function, call, arguments, output, span, out)
+            });
+        }
+        self.library_function(function, call, arguments, output, span, out)
+    }
+
+    /// The call of the library's `function`, made as the runtime's member for it makes it.
+    fn library_function(
+        &mut self,
+        function: LibraryFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        output: &'ir Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         if let Some(kept) = self.kept_buffer_call(function, arguments, span, out) {
             return kept;
         }
