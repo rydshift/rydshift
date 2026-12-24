@@ -34,9 +34,9 @@ pub(super) fn header(header: &str, island: &IslandValues) -> String {
     text
 }
 
-/// `line`, where it defines a name, with the island's value.
+/// `line`, where it defines a name, with the island's value: the directive and the name as the
+/// header writes them, the value replaced.
 fn defined(line: &str, island: &IslandValues) -> Option<String> {
-    let indent = line.len().saturating_sub(line.trim_start().len());
     let rest = line.trim_start().strip_prefix('#')?;
     let rest = rest.trim_start().strip_prefix("define")?;
     if !rest.starts_with([' ', '\t']) {
@@ -48,12 +48,10 @@ fn defined(line: &str, island: &IslandValues) -> Option<String> {
         .unwrap_or(rest.len());
     let (word, _) = rest.split_at(end);
     let name = named(word)?;
+    let directive = line.get(..line.len().saturating_sub(rest.len()))?;
     let ending = if line.ends_with('\n') { "\n" } else { "" };
     let value = c_literal(name.family(), island_value(island, name));
-    Some(format!(
-        "{}#define {word} {value}{ending}",
-        line.get(..indent).unwrap_or_default()
-    ))
+    Some(format!("{directive}{word} {value}{ending}"))
 }
 
 /// `source`, a file of the `libc` crate, with each constant of a name given the island's value.

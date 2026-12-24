@@ -207,12 +207,26 @@ mod tests {
 
     #[test]
     fn a_name_the_target_lacks_takes_a_value_no_other_of_its_family_has() {
+        // Linux's open flags, which lack `O_EXEC` and `O_SEARCH`.
         let numbering = Numbering::of([
             (LibcName::Enoent, 2),
             (LibcName::Eagain, 11),
+            (LibcName::ORdonly, 0),
             (LibcName::OWronly, 1),
             (LibcName::ORdwr, 2),
-            (LibcName::OCreat, 0x40),
+            (LibcName::OAccmode, 3),
+            (LibcName::OCreat, 0o100),
+            (LibcName::OExcl, 0o200),
+            (LibcName::ONoctty, 0o400),
+            (LibcName::OTrunc, 0o1000),
+            (LibcName::OAppend, 0o2000),
+            (LibcName::ONonblock, 0o4000),
+            (LibcName::ODsync, 0o10000),
+            (LibcName::ODirectory, 0o200_000),
+            (LibcName::ONofollow, 0o400_000),
+            (LibcName::OCloexec, 0o2_000_000),
+            (LibcName::OSync, 0o4_010_000),
+            (LibcName::ORsync, 0o4_010_000),
             (LibcName::EaiNoname, -2),
             (LibcName::EaiSystem, -11),
         ]);
@@ -224,8 +238,9 @@ mod tests {
         assert_ne!(enotcapable, e2big);
         assert_eq!(island_value(&numbering, LibcName::OExec), Some(4));
         assert_eq!(island_value(&numbering, LibcName::OSearch), Some(8));
-        // WASI's flag of none stays none.
-        assert_eq!(island_value(&numbering, LibcName::OCloexec), Some(0));
+        // WASI's flag of none stays none where the target lacks it.
+        let sparse = Numbering::of([(LibcName::OWronly, 1)]);
+        assert_eq!(island_value(&sparse, LibcName::OCloexec), Some(0));
         assert_eq!(island_value(&numbering, LibcName::EaiBadflags), Some(-12));
         // A family the target has no name of keeps WASI's values.
         assert_eq!(island_value(&numbering, LibcName::AfInet6), Some(2));

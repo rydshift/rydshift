@@ -21,7 +21,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 67);
+    assert_eq!(files.len(), 75);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod cells;"),
@@ -71,7 +71,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("mod.rs", "pub mod boxed;"),
         ("boxed.rs", "impl Decode for Box<str> {"),
         ("io.rs", "impl Decode for io::Error {"),
-        ("error.rs", "pub use self::host::HostError;"),
+        ("error.rs", "pub use self::host::{HostError, adopt};"),
         ("error/host.rs", "pub struct HostError {"),
         ("messages.rs", "pub fn simple_message("),
         ("mod.rs", "pub mod lend;"),
