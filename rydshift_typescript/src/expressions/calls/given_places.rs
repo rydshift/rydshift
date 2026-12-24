@@ -173,14 +173,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let made = self.made_part(Some(part), proofs, walk);
         let mutable = matches!(declared, Type::Reference { mutable: true, .. });
         // Generic code's `&mut` of a type parameter is the `Ref` of its place or the object, which
-        // the runtime tells apart; a shared reference whose place either side keeps is either too.
-        let either = if mutable {
-            self.generic_reference(declared)
-        } else {
-            self.addressed_pointee(&part.0) || self.addressed_pointee(&part.1)
-        };
-        if either {
+        // the runtime tells apart, and its value is made the caller's where it lies. A shared
+        // reference whose place either side keeps is either too, read through a `Ref` of the value
+        // made the caller's at the same place, as Rust writes nothing through it.
+        if mutable && self.generic_reference(declared) {
             return self.given_by("givenMut", vec![value, made]);
+        }
+        if !mutable && (self.addressed_pointee(&part.0) || self.addressed_pointee(&part.1)) {
+            return self.given_by("handedRef", vec![value, made]);
         }
         if mutable && self.reference_is_boxed(&part.0) {
             return self.given_by("givenRef", vec![value, made]);

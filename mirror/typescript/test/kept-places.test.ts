@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Cow } from "../src/borrow/cow.ts";
 import { givenMut, givenPointer, givenSlice, givenUninit, placedRowIn, plainGivenIn } from "../src/borrow/kept-places.ts";
 import { cell, isRef, type Ref } from "../src/lang/ref.ts";
+import type { Slice } from "../src/vec/indexing.ts";
 import { SliceMut } from "../src/vec/slice-mut.ts";
 
 /** A value as generic code holds it, and as the caller does: the caller's is one of its own. */
@@ -39,7 +40,7 @@ describe("a Cow the caller hands inside another value, placed in itself", () => 
 	it("places each Cow a slice of them holds in its slot, which givenSlice gives back after", () => {
 		const first = [5];
 		const second = [6, 7];
-		const slice: Cow<number[], number[]>[] = [
+		const slice: Cow<Slice<number>, number[]>[] = [
 			{ tag: "Borrowed", 0: first },
 			{ tag: "Owned", 0: second },
 		];

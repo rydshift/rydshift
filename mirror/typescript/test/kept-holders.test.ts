@@ -25,7 +25,7 @@ import { borrowMut, newCell, newRefCell } from "../src/cell/cell.ts";
 import { force, fromOnceCell, lazyNew, newOnceCell } from "../src/cell/once.ts";
 import { newReverse } from "../src/cmp/cmp.ts";
 import type { Poll } from "../src/future/future.ts";
-import { fixed } from "../src/ptr/ptr.ts";
+import { cell } from "../src/lang/ref.ts";
 import { newAssertUnwindSafe } from "../src/lang/unwind.ts";
 import type { Bound } from "../src/ops/bound.ts";
 import { clone, downgrade, newRc } from "../src/rc/rc.ts";
@@ -53,7 +53,7 @@ describe("making each value the caller's, and reading back that each was", () =>
 
 describe("what a call gives back inside a pointer, a cell, a lock or a wrapper, made the caller's in place", () => {
 	it("makes the value a place holds, and keeps the place", () => {
-		const place = fixed<Held>({ count: 2 });
+		const place = cell<Held>({ count: 2 });
 		const remade = givenRef(place, given);
 		expect(remade).toBe(place);
 		expect(remade.v).toEqual({ count: 2, given: true });
