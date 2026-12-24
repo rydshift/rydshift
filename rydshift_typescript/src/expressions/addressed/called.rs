@@ -151,13 +151,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         write: impl FnOnce() -> Made,
     ) -> Made {
         let called = if self.fed_other(expression).is_empty() {
-            self.valued_callables.get()
+            self.valued_callables.borrow().clone()
         } else {
             CalledWith::Either
         };
         let outer = self.valued_callables.replace(called);
         let made = write();
-        self.valued_callables.set(outer);
+        self.valued_callables.replace(outer);
         made
     }
 

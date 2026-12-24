@@ -13,8 +13,9 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::capacity::StringCapacity;
 use serde::{Deserialize, Serialize};
+
+use crate::pipeline::settled::Told;
 
 /// What the analysis in a directory was done under.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
@@ -29,8 +30,8 @@ struct Record {
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 struct PackageRecord {
     stamp: String,
-    /// What its crates are told of strings' capacity in the program.
-    string_capacity: StringCapacity,
+    /// What its crates are told the program decides.
+    told: Told,
 }
 
 /// The analysis in a build's directory.
@@ -87,30 +88,29 @@ impl Analysis {
     }
 
     /// Readies the directory for the crates of the package `name` under `stamp`, and gives what
-    /// they are told of strings' capacity: what those already analysed there were, and otherwise
-    /// `string_capacity`. `clean` has cargo forget the package's crates.
+    /// they are told: what those already analysed there were, and otherwise `told`. `clean` has cargo forget the package's crates.
     pub(super) fn ready_package(
         &mut self,
         name: &str,
         stamp: &str,
-        string_capacity: StringCapacity,
+        told: Told,
         clean: &dyn Fn(&str) -> Result<(), String>,
-    ) -> Result<StringCapacity, String> {
+    ) -> Result<Told, String> {
         if let Some(package) = self.record.packages.get(name)
             && package.stamp == stamp
         {
-            return Ok(package.string_capacity);
+            return Ok(package.told.clone());
         }
-        self.restart_package(name, stamp, string_capacity, clean)?;
-        Ok(string_capacity)
+        self.restart_package(name, stamp, &told, clean)?;
+        Ok(told)
     }
 
-    /// Has every crate of the package `name` analysed again, told `string_capacity`.
+    /// Has every crate of the package `name` analysed again, told `told`.
     pub(super) fn restart_package(
         &mut self,
         name: &str,
         stamp: &str,
-        string_capacity: StringCapacity,
+        told: &Told,
         clean: &dyn Fn(&str) -> Result<(), String>,
     ) -> Result<(), String> {
         // A record that outlived part of what it is of would vouch for it.
@@ -122,7 +122,7 @@ impl Analysis {
             name.to_owned(),
             PackageRecord {
                 stamp: stamp.to_owned(),
-                string_capacity,
+                told: told.clone(),
             },
         );
         self.write()
@@ -168,6 +168,11 @@ impl PackageFiles {
         self.directory.join("generated")
     }
 
+    /// Where the build says what its crates' sessions are told.
+    pub(super) fn told(&self) -> PathBuf {
+        self.directory.join("told.json")
+    }
+
     /// Where a library packaged to publish says what the package has.
     pub(super) fn packaged(&self) -> PathBuf {
         self.directory.join("packaged.json")
@@ -191,6 +196,23 @@ fn read(file: &Path) -> Result<Option<Record>, String> {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(error) => Err(format!("cannot read {}: {error}", file.display())),
     }
+}
+
+/// Writes `told`, what the sessions of a package's crates are told, where `file` is.
+pub(super) fn write_told(file: &Path, told: &Told) -> Result<(), String> {
+    let text = serde_json::to_string(told)
+        .map_err(|error| format!("cannot write {}: {error}", file.display()))?;
+    file.parent()
+        .map_or(Ok(()), std::fs::create_dir_all)
+        .and_then(|()| std::fs::write(file, text))
+        .map_err(|error| format!("cannot write {}: {error}", file.display()))
+}
+
+/// What the build wrote at `file` that a crate's session is told.
+pub(super) fn read_told(file: &Path) -> Result<Told, String> {
+    let text = std::fs::read_to_string(file)
+        .map_err(|error| format!("cannot read {}: {error}", file.display()))?;
+    serde_json::from_str(&text).map_err(|error| format!("cannot read {}: {error}", file.display()))
 }
 
 /// Copies every file under `from` to the same place under `to`, where there is a `from`.

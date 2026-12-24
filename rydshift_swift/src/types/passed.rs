@@ -13,11 +13,11 @@ use crate::swift::Type as SwiftType;
 /// give is as that code was generated.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum WrittenFor {
-    /// The crate's own code.
+    /// The crate's own code, or that of a crate generated with it.
     Own,
     /// Code that holds every shared reference as the value: an island's.
     Values,
-    /// A crate this one links.
+    /// A published translation this crate links.
     Linked(CrateKey),
 }
 
@@ -50,7 +50,7 @@ impl SwiftCodegen<'_> {
     pub(crate) fn writer_of(&self, function: &Function) -> WrittenFor {
         if matches!(function.code, Code::Island(_)) {
             WrittenFor::Values
-        } else if function.symbol.krate == self.context.krate.key {
+        } else if self.context.addressed.alike(function.symbol.krate) {
             WrittenFor::Own
         } else {
             WrittenFor::Linked(function.symbol.krate)

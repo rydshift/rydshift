@@ -14,6 +14,8 @@ pub mod private_glue;
 pub mod projected_across;
 pub mod published_forms;
 pub mod reexported_paths;
+pub mod references_across;
+pub mod references_published;
 pub mod relayed_across;
 pub mod sealed_across;
 pub mod sorted_callbacks;

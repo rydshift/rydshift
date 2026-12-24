@@ -8,7 +8,9 @@ use std::path::PathBuf;
 use oxc_allocator::Allocator;
 use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
-use rydshift_ir::places::{Addressed, Addresses, BoxedAlike, CrateAddresses, ParameterInstances};
+use rydshift_ir::places::{
+    Addressed, Addresses, Asked, BoxedAlike, CrateAddresses, ParameterInstances,
+};
 use rydshift_ir::plugin::{Islands, Kept};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
@@ -46,7 +48,7 @@ pub(super) fn generated(
     let instances = ParameterInstances::of(lowered.krate)?;
     let boxes = BoxedAlike::of(lowered.krate)?;
     // A reference to what a linked crate reads the address of may reach that reading.
-    let mut read = addressed.own().types().to_vec();
+    let mut read = addressed.own().set().types().to_vec();
     loop {
         addressed = celled(addressed, &boxes, lowered.index);
         let kept = Kept::default();
@@ -65,7 +67,7 @@ pub(super) fn generated(
             ),
             kernels: KernelUse::new(lowered.islands),
             addresses: RefCell::new(
-                Addresses::of(addressed.own(), std::mem::take(&mut read))
+                Addresses::of(addressed.own().set(), std::mem::take(&mut read))
                     .with_instances(&instances),
             ),
             addressed: &addressed,
@@ -81,11 +83,13 @@ pub(super) fn generated(
             addressed = grown;
             continue;
         }
+        let unnamed = context.addresses.borrow().unnamed();
         let generated = beside(&context, files, lowered.island_file.clone());
         drop(context);
         kept.replay(diagnostics);
         return generated.map(|generated| GeneratedCrate {
-            addressed: addressed.own().clone(),
+            addressed: addressed.own().set().clone(),
+            asked: addressed.own().asked().with_made(unnamed),
             ..generated
         });
     }
@@ -177,5 +181,6 @@ fn beside(
         files,
         island_file,
         addressed: Addressed::default(),
+        asked: Asked::default(),
     })
 }

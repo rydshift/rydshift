@@ -183,11 +183,11 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
                         linked.addressed =
                             crate::link::read_addressed(links, linked.key, &back_end_name)?;
                     }
-                    // A dependency is generated after the crates that link it, which were handed
-                    // its functions as its generation whole kept them.
+                    // A dependency is generated after the crates that link it, which hold what its
+                    // generation whole kept, and with what the program keeps.
                     if matches!(items, Items::Reached(_)) {
-                        krate.addressed =
-                            crate::link::read_addressed(links, krate.key, &back_end_name)?;
+                        let own = crate::link::read_addressed(links, krate.key, &back_end_name)?;
+                        krate.addressed = krate.addressed.joined(&own);
                     }
                     if restore_bodies {
                         crate::link::restore_bodies_for(
@@ -208,8 +208,11 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
             }
             let kept = Kept::default();
             let key = krate.key;
+            let whole = matches!(items, Items::All);
             let mut generated = back_end.transpile_crate(krate, &kept, &items)?;
+            // What a program that reaches part of a dependency keeps is that program's alone.
             if let Some(links) = &links
+                && whole
                 && !kept.has_errors()
             {
                 crate::link::write_addressed(links, key, &back_end_name, &generated.addressed)?;

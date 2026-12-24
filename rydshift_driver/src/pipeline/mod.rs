@@ -38,6 +38,7 @@ use crate::resolve::resolution::resolve_crate;
 mod reach;
 mod reporter;
 mod resolved;
+pub mod settled;
 
 use reach::reaches_dependency_islands;
 pub use resolved::Resolved;

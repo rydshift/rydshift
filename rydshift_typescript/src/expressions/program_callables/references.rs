@@ -18,6 +18,7 @@ use rydshift_ir::types::{ObjectBinding, Ty, Type};
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::ReferenceField;
+use super::super::addressed::generic_pointee;
 use super::super::properties::is_inert;
 use super::fields::Direction;
 use super::{Origin, Turning};
@@ -208,6 +209,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.generic_reference(actual) {
             return value;
         }
+        if self.lends_generic_object(declared, actual) {
+            return self.js.call(self.runtime(RuntimeValue::Deref), [value]);
+        }
+        if points_at_named(declared, actual) {
+            return self.js.as_type(value, self.compile_type(actual));
+        }
         if self.turned_by_value(declared, actual, Origin::Declared) {
             return self.given_by_generic(value, Some(declared), actual, span);
         }
@@ -223,6 +230,14 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn field_is_turned(&self, place: FieldPlace, actual: &Type) -> bool {
         self.declared_field_type(place)
             .is_some_and(|declared| self.gives_made_reference(declared, actual))
+    }
+
+    /// Whether the field `place`, of type `actual` where it is read, is read other than it is held
+    /// though no reference in it is turned.
+    pub(crate) fn field_is_named(&self, place: FieldPlace, actual: &Type) -> bool {
+        self.declared_field_type(place).is_some_and(|declared| {
+            self.lends_generic_object(declared, actual) || points_at_named(declared, actual)
+        })
     }
 
     /// A mutable borrow `borrow` of the field `place`, of type `actual` where it is borrowed.
@@ -334,4 +349,13 @@ fn names_reference(ty: &Type, wanted: &dyn Fn(&Type) -> bool) -> bool {
         | Type::Projection { .. }
         | Type::Host(_) => false,
     }
+}
+
+/// Whether `declared` is a raw pointer to a type parameter's value, one of either form such a value
+/// has, and `actual` one to a type this code names, of the form of that.
+fn points_at_named(declared: &Type, actual: &Type) -> bool {
+    matches!((declared, actual), (
+        Type::RawPointer { pointee: parameter, .. },
+        Type::RawPointer { pointee: named, .. },
+    ) if generic_pointee(parameter) && !generic_pointee(named))
 }

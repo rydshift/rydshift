@@ -24,9 +24,7 @@ use crate::std_item::{StdTrait, StdType};
 use crate::types::{IntType, Type};
 use crate::walk::{item_expressions, module_expressions};
 
-/// What the build sets for the sessions of the package's crates when it analyses them again
-/// because one of them reads a string's capacity that another could not see, and what a test
-/// sets to build a program as one that reads it.
+/// What a test sets to build a program as one that reads a string's capacity.
 pub const STRING_CAPACITY_ENV: &str = "RYDSHIFT_STRING_CAPACITY";
 
 /// Whether a program reads a `String`'s capacity.

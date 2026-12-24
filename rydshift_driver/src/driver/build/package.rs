@@ -12,27 +12,41 @@ use super::settings::Settings;
 use super::{Analysed, Build, Extent, Purpose, check};
 use crate::driver::back_end::{CAPABILITIES_ENV, PLUGIN_ENV, Plugin};
 use crate::driver::dependencies::{self, DependencyIslands};
-use crate::driver::link::{Reach, read_reach};
+use crate::driver::link::read_reach;
 use crate::driver::messages::FORMAT;
 use crate::driver::metadata::Package;
 use crate::driver::registry::{Generator, Registry};
-use crate::driver::resume::{Analysis, PackageFiles, place_generated, remove_directory};
+use crate::driver::resume::{
+    Analysis, PackageFiles, place_generated, remove_directory, write_told,
+};
 use crate::driver::roles::{forget_package, host_arguments, package_arguments};
 use crate::driver::tool::platforms_written;
 use crate::driver::unnamed::{self, NAMESAKES_ENV};
 use crate::driver::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
-    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, TRANSLATION_ENV, freshness, packaging,
+    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, TOLD_ENV, TRANSLATION_ENV, freshness, packaging,
 };
+use crate::pipeline::settled::Told;
 
 /// What the sessions of a package's analysis are told by their environment.
-struct Told<'told> {
+struct Session<'told> {
     settings: &'told Settings,
     plugin: &'told Plugin,
     capabilities: &'told str,
     forced: &'told str,
     translation: &'told str,
     links: &'told Path,
+}
+
+/// What generating a package's crates and dependencies came to.
+enum Settled {
+    /// It failed, which was reported.
+    Failed,
+    /// Every crate decides alike what a program decides whole, and the package's islands hold this
+    /// of the dependencies.
+    Alike(DependencyIslands),
+    /// One of the package's crates was told otherwise than this, which it would come out by.
+    Apart(Told),
 }
 
 impl Build<'_> {
@@ -113,7 +127,7 @@ impl Build<'_> {
         let arguments = self.arguments(package, &directory, &features);
         let target = directory.join(host);
         let clean = |name: &str| forget_package(&target.join("debug"), name);
-        let told = Told {
+        let told = Session {
             settings: &settings,
             plugin: &plugin,
             capabilities: &capabilities,
@@ -121,39 +135,46 @@ impl Build<'_> {
             translation: &translation,
             links: &links,
         };
-        let analyse = |capacity: StringCapacity| {
-            check::analyse(
-                &|| self.check(package, &arguments, &files, &told, capacity),
+        let first = Told::first(decided);
+        let mut program =
+            analysis.ready_package(&package.name, &package_stamp, first.clone(), &clean)?;
+        // What an earlier build told a package whose sources changed since may be of code it no
+        // longer has.
+        let mut from_earlier = !program.addressed.is_empty();
+        let (checked, dependencies) = loop {
+            write_told(&files.told(), &program)?;
+            let checked = check::analyse(
+                &|| self.check(package, &arguments, &files, &told),
                 &package.manifest_path,
                 &files,
                 &target,
-            )
-        };
-        let told_before = analysis.ready_package(&package.name, &package_stamp, decided, &clean)?;
-        let Some(mut checked) = analyse(told_before)? else {
-            return Ok(None);
-        };
-        if unnamed::report(package, files.directory())? {
-            return Ok(None);
-        }
-        // A crate of the package that reads a string's capacity decides it for every crate of the
-        // program; one told otherwise, as one analysed before it, is analysed again knowing it.
-        let reaches = read_reach(&files.reach())?;
-        let program = program_string_capacity(&reaches, decided);
-        if reaches
-            .iter()
-            .any(|crate_reach| crate_reach.string_capacity != program)
-        {
-            analysis.restart_package(&package.name, &package_stamp, program, &clean)?;
-            let Some(again) = analyse(program)? else {
+            )?;
+            let Some(checked) = checked else {
                 return Ok(None);
             };
-            checked = again;
-        }
-        place_generated(&files.generated(), &out)?;
-        let Some(dependencies) = self.finish(package, &settings, &plugin, &links, &files, &out)?
-        else {
-            return Ok(None);
+            if unnamed::report(package, files.directory())? {
+                return Ok(None);
+            }
+            // What one crate of the program decides is decided for every other: one told
+            // otherwise, as one analysed before it, is analysed again knowing it.
+            let next = if from_earlier && checked.renewed {
+                first.clone()
+            } else {
+                match self.generated(package, &settings, &told, &files, &out, &first)? {
+                    Settled::Failed => return Ok(None),
+                    Settled::Alike(dependencies) => break (checked, dependencies),
+                    Settled::Apart(next) if next.adds_to(&program) => next,
+                    Settled::Apart(_) => {
+                        return Err(format!(
+                            "rydshift: the crates of `{}` do not agree on what the program decides, told all of it; this is a bug in rydshift",
+                            package.name
+                        ));
+                    }
+                }
+            };
+            from_earlier = false;
+            analysis.restart_package(&package.name, &package_stamp, &next, &clean)?;
+            program = next;
         };
         Ok(Some(Analysed {
             name: package.name.clone(),
@@ -209,7 +230,7 @@ impl Build<'_> {
         arguments
     }
 
-    /// The cargo run that analyses `package`, told `capacity`. The crates are analysed for the
+    /// The cargo run that analyses `package`. The crates are analysed for the
     /// host, named as a target: a crate built for it is translated, and a build script, a proc
     /// macro and what only they use are not.
     fn check(
@@ -217,8 +238,7 @@ impl Build<'_> {
         package: &Package,
         arguments: &[String],
         files: &PackageFiles,
-        told: &Told<'_>,
-        capacity: StringCapacity,
+        told: &Session<'_>,
     ) -> Process {
         let mut check = self.toolchain.cargo();
         check
@@ -235,6 +255,7 @@ impl Build<'_> {
             .env(MANIFESTS_ENV, files.manifests())
             .env(LINKS_ENV, told.links)
             .env(REACH_ENV, files.reach())
+            .env(TOLD_ENV, files.told())
             .env(NAMESAKES_ENV, self.metadata.namesakes().join(" "))
             .env(ISLANDS_ENV, told.forced)
             .env(TRANSLATION_ENV, told.translation)
@@ -253,30 +274,57 @@ impl Build<'_> {
                 .env(PACKAGED_ENV, files.packaged())
                 .env(PUBLISHED_ENV, specifier.as_ref().unwrap_or(name)),
         };
-        match capacity {
-            StringCapacity::Observed => check.env(STRING_CAPACITY_ENV, "observed"),
-            StringCapacity::Unobserved => check.env_remove(STRING_CAPACITY_ENV),
-        };
         check
     }
 
-    /// Generates what `package` reaches of its dependencies, or describes the package it is made
-    /// into: what its islands hold of the dependencies, or nothing where that failed.
-    fn finish(
+    /// Puts together what `package`'s crates generated, and generates what they reach of its
+    /// dependencies, or describes the package it is made into. What each crate found is decided for
+    /// the program from `first` on: the dependencies are generated until they agree on it.
+    fn generated(
         &self,
         package: &Package,
         settings: &Settings,
-        plugin: &Plugin,
-        links: &Path,
+        told: &Session<'_>,
         files: &PackageFiles,
         out: &Path,
-    ) -> Result<Option<DependencyIslands>, String> {
+        first: &Told,
+    ) -> Result<Settled, String> {
+        let (links, plugin) = (told.links, told.plugin);
+        let reaches = read_reach(&files.reach())?;
+        let mut program = reaches.iter().fold(first.clone(), |program, crate_reach| {
+            program.with(&crate_reach.found)
+        });
+        let apart = |program: &Told| {
+            reaches
+                .iter()
+                .any(|crate_reach| crate_reach.found.differs(program))
+        };
         match self.purpose {
             Purpose::Generate => {
-                let generated = dependencies::generate(links, &files.reach(), out, plugin)?;
-                Ok((!generated.failed).then_some(generated.islands))
+                let islands = loop {
+                    let reach = files.reach();
+                    let generated = dependencies::generate(links, &reach, out, plugin, &program)?;
+                    if generated.failed {
+                        generated.report();
+                        return Ok(Settled::Failed);
+                    }
+                    if generated.addressed == program.addressed {
+                        generated.report();
+                        break generated.islands;
+                    }
+                    program.addressed = generated.addressed;
+                };
+                if apart(&program) {
+                    return Ok(Settled::Apart(program));
+                }
+                place_generated(&files.generated(), out)?;
+                Ok(Settled::Alike(islands))
             }
             Purpose::Package { name, specifier } => {
+                if apart(&program) {
+                    return Ok(Settled::Apart(program));
+                }
+                place_generated(&files.generated(), out)?;
                 let library = package.library().ok_or_else(|| {
                     format!(
                         "rydshift: the package `{}` has no library to package",
@@ -297,16 +345,8 @@ impl Build<'_> {
                     interface: settings.translation.interface(),
                     generator: Generator::of(&settings.capabilities),
                 })?;
-                dependencies::published(links, &files.reach()).map(Some)
+                dependencies::published(links, &files.reach()).map(Settled::Alike)
             }
         }
     }
-}
-
-/// What a program of the package's crates decides of strings' capacity, with what the build
-/// `decided`.
-fn program_string_capacity(reaches: &[Reach], decided: StringCapacity) -> StringCapacity {
-    reaches.iter().fold(decided, |decided, crate_reach| {
-        decided.with(crate_reach.read_capacity)
-    })
 }

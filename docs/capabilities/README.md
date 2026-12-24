@@ -42,7 +42,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
 | [Closures and function values](closures.md) | 40 of 40 | 40 of 40 | 0 of 40 | 0 of 40 |
 | [Collections and slices](collections.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
-| [Crates, dependencies and layouts](crates.md) | 47 of 47 | 47 of 47 | 0 of 47 | 0 of 47 |
+| [Crates, dependencies and layouts](crates.md) | 49 of 49 | 49 of 49 | 0 of 49 | 0 of 49 |
 | [Drops and ownership](drops.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
 | [Expressions, items and values](language.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Files, processes, I/O and the environment](system.md) | 33 of 33 | 33 of 33 | 0 of 33 | 0 of 33 |
@@ -60,5 +60,5 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
 | [Translation settings and decisions](settings.md) | 58 of 58 | 44 of 44 | 0 of 42 | 0 of 42 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1205 of 1205 | 1203 of 1203 | 0 of 1146 | 0 of 1146 |
+| Total | 1207 of 1207 | 1205 of 1205 | 0 of 1148 | 0 of 1148 |
 <!-- capabilities: end -->

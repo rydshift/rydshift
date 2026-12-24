@@ -79,11 +79,12 @@ const TRANSLATION_ENV: &str = "RYDSHIFT_TRANSLATION";
 const LINKS_ENV: &str = "RYDSHIFT_LINKS";
 /// Where each crate of the package says which items of its dependencies it reaches.
 const REACH_ENV: &str = "RYDSHIFT_REACH";
+/// Where the build says what the package's crates are told the program decides.
+const TOLD_ENV: &str = "RYDSHIFT_TOLD";
 /// Where the library a build packages says which of its items the package does not have.
 const PACKAGED_ENV: &str = "RYDSHIFT_PACKAGED";
 /// What that library is published as.
 const PUBLISHED_ENV: &str = "RYDSHIFT_PUBLISHED";
-use rydshift_ir::capacity::STRING_CAPACITY_ENV;
 
 /// What a single file is compiled as.
 #[derive(Clone, Copy)]

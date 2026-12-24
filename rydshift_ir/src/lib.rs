@@ -218,9 +218,8 @@ pub struct Crate {
     /// alone (`unlink`).
     #[serde(skip)]
     pub linked: Vec<Linked>,
-    /// What a generation of the crate whole kept of shared references, which the crates that link
-    /// it were generated against before what they reach of it is: its generation starts from it.
-    #[serde(skip)]
+    /// What the crates of the program generated before this one keep of shared references, which its
+    /// generation starts from.
     pub addressed: places::Addressed,
     /// The items of the crate and of the crates it links.
     pub symbols: SymbolTable,

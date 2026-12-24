@@ -8,7 +8,9 @@ use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::places::{PlaceRoot, boxed_pointer, dereferenced_holder, place_root, reborrowed};
+use rydshift_ir::places::{
+    AddressedKind, PlaceRoot, boxed_pointer, dereferenced_holder, place_root, reborrowed,
+};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::vec::VecFunction;
@@ -272,10 +274,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// Whether the crate keeps the place of any box, which its boxes are made to have.
     pub(crate) fn keeps_box_places(&self) -> bool {
-        self.addressed
-            .own()
-            .every()
-            .any(|ty| matches!(ty, Type::Std(StdType::Box, _)))
+        self.addressed.own().holds_any(AddressedKind::Box)
     }
 
     /// `Box::new(value)`, of a value of `held` and of the layout `layouts` hands: a cell where it is

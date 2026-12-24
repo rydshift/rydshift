@@ -10,7 +10,6 @@ use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_session::config::NextSolverConfig;
-use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::rooted::standard_names;
@@ -29,6 +28,7 @@ use super::link::{Reach, linked_crates, write_reach};
 use super::packaging::Kept;
 use super::published_addresses::published_of;
 use super::unnamed::{self, Unnamed};
+use crate::pipeline::settled::{Found, Told};
 use crate::pipeline::{Analyzed, Resolved};
 use crate::resolve::local_crate_key;
 
@@ -47,9 +47,8 @@ pub(super) enum Role {
         reach: Option<PathBuf>,
         /// What the build is told of the crate when it packages it to publish.
         packaging: Option<Packaging>,
-        /// What the build decided of strings' capacity for the whole program, where it analyses
-        /// the package again because one crate of it reads one that another could not see.
-        string_capacity: Option<StringCapacity>,
+        /// What the crates of the program generated before were found to decide.
+        told: Told,
     },
     /// A crate the package depends on. Its IR is kept for the crates that link it, and what
     /// they reach of it is generated once the build has analysed them, at `origin`.
@@ -285,7 +284,7 @@ impl Callbacks {
                 manifests,
                 reach,
                 packaging,
-                string_capacity,
+                told,
                 ..
             } => {
                 // Bodies written out by `write_library` stay on disk and are restored directly
@@ -317,7 +316,7 @@ impl Callbacks {
                     &self.back_end,
                     out,
                     manifests.as_deref(),
-                    *string_capacity,
+                    told,
                 );
                 self.failed |= generation.failed;
                 if let Some(reach) = reach {
@@ -331,8 +330,7 @@ impl Callbacks {
                         symbols: reached,
                         published_islands,
                         island_file: generation.island_file.clone(),
-                        string_capacity: generation.string_capacity,
-                        read_capacity: generation.read_capacity,
+                        found: generation.found,
                     };
                     write_reach(reach, &crate_reach)
                         .map_err(|message| format!("rydshift: {message}"))?;
@@ -380,8 +378,7 @@ struct Generation {
     files: Vec<PathBuf>,
     island_file: Option<PathBuf>,
     failed: bool,
-    string_capacity: StringCapacity,
-    read_capacity: StringCapacity,
+    found: Found,
 }
 
 /// Generates a crate of the package into `out`, and keeps how its island is built.
@@ -391,19 +388,18 @@ fn generate(
     backend: &Plugin,
     out: &Path,
     manifests: Option<&Path>,
-    program: Option<StringCapacity>,
+    told: &Told,
 ) -> Generation {
-    let generated = resolved.generate(backend, program);
+    let generated = resolved.generate(backend, told);
     let island_file = generated.island_file.clone();
-    let (string_capacity, read_capacity) = (generated.string_capacity, generated.read_capacity);
+    let found = generated.found;
     // A crate that could not be generated is not written: what was would be part of a program.
     if generated.failure.is_some() {
         return Generation {
             files: Vec::new(),
             island_file,
             failed: true,
-            string_capacity,
-            read_capacity,
+            found,
         };
     }
     let mut failed = false;
@@ -416,8 +412,7 @@ fn generate(
             files: Vec::new(),
             island_file,
             failed: true,
-            string_capacity,
-            read_capacity,
+            found,
         };
     }
     let mut files = Vec::with_capacity(generated.files.len());
@@ -443,8 +438,7 @@ fn generate(
         files,
         island_file,
         failed,
-        string_capacity,
-        read_capacity,
+        found,
     }
 }
 

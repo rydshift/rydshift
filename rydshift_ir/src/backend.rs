@@ -271,6 +271,8 @@ pub struct GeneratedCrate {
     /// The types shared references to are addressed in the crate's code
     /// (`places::Addressed`), which code of crates that link it hands its functions so.
     pub addressed: crate::places::Addressed,
+    /// What generating it asked of that set which it does not have.
+    pub asked: crate::places::Asked,
 }
 
 /// An output language: a resolved crate in, source files out. A back end in another process is

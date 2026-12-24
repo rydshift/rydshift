@@ -22,14 +22,15 @@ use super::callbacks::{Callbacks, Packaging, Role, is_binary_crate_args, run_rus
 use super::island::file::FileCrate;
 use super::island::session;
 use super::registry::{Generator, Registry};
-use super::resume::{remove_directory, remove_file};
+use super::resume::{read_told, remove_directory, remove_file};
 use super::roles::{is_package, mark, record_unit};
 use super::toolchain::Toolchain;
 use super::unnamed::{self, Unnamed};
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV,
-    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV,
+    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, TOLD_ENV, TRANSLATION_ENV,
 };
+use crate::pipeline::settled::Told;
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
 pub fn run_as_wrapper(args: &[String]) -> ExitCode {
@@ -87,16 +88,19 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             if let Some(manifests) = std::env::var_os(MANIFESTS_ENV) {
                 remove_file(&Path::new(&manifests).join(format!("{kept_as}.json")))?;
             }
-            Ok((forced, packaging, own_directory(&out, &kept_as)?))
+            let told = std::env::var_os(TOLD_ENV).map_or_else(
+                || Ok(Told::first(StringCapacity::Unobserved)),
+                |file| read_told(Path::new(&file)),
+            )?;
+            Ok((forced, packaging, told, own_directory(&out, &kept_as)?))
         }) {
-            Ok((forced, packaging, out)) => Some(Role::Package {
+            Ok((forced, packaging, told, out)) => Some(Role::Package {
                 out,
                 forced,
                 manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
                 reach: std::env::var_os(REACH_ENV).map(PathBuf::from),
                 packaging,
-                string_capacity: std::env::var_os(STRING_CAPACITY_ENV)
-                    .map(|_| StringCapacity::Observed),
+                told,
             }),
             Err(message) => {
                 eprintln!("error: {message}");
@@ -432,7 +436,7 @@ pub(super) fn compile_file(
             manifests: Some(alone.manifests()),
             reach: None,
             packaging: None,
-            string_capacity: None,
+            told: Told::first(StringCapacity::Unobserved),
         },
         back_end: plugin.clone(),
         translation: Translation::of_back_end(capabilities.decisions),

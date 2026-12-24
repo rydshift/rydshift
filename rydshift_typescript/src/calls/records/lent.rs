@@ -5,6 +5,7 @@
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::places::AddressedKind;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -86,11 +87,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// Whether the crate reads the address of a value of a type parameter or a projection.
     pub(super) fn reads_generic_lends(&self) -> bool {
-        self.addressed
-            .own()
-            .types()
-            .iter()
-            .any(|read| matches!(read, Type::Parameter(_) | Type::Projection { .. }))
+        self.addressed.own().holds_any(AddressedKind::Generic)
     }
 
     /// `record` with `lends` as its `member`, which a use that asks for no such member takes too.

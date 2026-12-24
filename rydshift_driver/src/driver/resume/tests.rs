@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use rydshift_ir::capacity::StringCapacity::{Observed, Unobserved};
 
 use super::{Analysis, place_generated};
+use crate::pipeline::settled::Told;
 
 /// A directory of its own for `test`, empty.
 fn scratch(test: &str) -> Result<PathBuf, String> {
@@ -59,8 +60,8 @@ fn the_package_is_analysed_again_only_under_another_stamp() -> Result<(), String
     };
     let mut analysis = Analysis::open(&directory, "host", "first")?;
     assert_eq!(
-        analysis.ready_package("app", "back end 1", Unobserved, &clean)?,
-        Unobserved
+        analysis.ready_package("app", "back end 1", Told::first(Unobserved), &clean)?,
+        Told::first(Unobserved)
     );
     let generated = analysis.package("app").generated().join("lib-app/index.ts");
     write(&generated, "code")?;
@@ -69,26 +70,27 @@ fn the_package_is_analysed_again_only_under_another_stamp() -> Result<(), String
     // A later build finds it as it was left, and what it was told with it.
     let mut again = Analysis::open(&directory, "host", "first")?;
     cleaned.borrow_mut().clear();
-    again.ready_package("app", "back end 1", Unobserved, &clean)?;
+    again.ready_package("app", "back end 1", Told::first(Unobserved), &clean)?;
     assert!(generated.exists() && cleaned.borrow().is_empty());
-    again.restart_package("app", "back end 1", Observed, &clean)?;
+    let told_after = Told::first(Observed);
+    again.restart_package("app", "back end 1", &told_after, &clean)?;
     assert!(!generated.exists());
     let mut told = Analysis::open(&directory, "host", "first")?;
     assert_eq!(
-        told.ready_package("app", "back end 1", Unobserved, &clean)?,
-        Observed
+        told.ready_package("app", "back end 1", Told::first(Unobserved), &clean)?,
+        told_after
     );
 
     // Another back end generates the package again and leaves the dependencies.
     write(&generated, "code")?;
-    told.ready_package("app", "back end 2", Unobserved, &clean)?;
+    told.ready_package("app", "back end 2", Told::first(Unobserved), &clean)?;
     assert!(!generated.exists() && told.links().join("dep.json").exists());
 
     // Another package analysed here leaves this one's files, which a later build of it finds.
     write(&generated, "code")?;
     cleaned.borrow_mut().clear();
-    told.ready_package("tool", "back end 2", Unobserved, &clean)?;
-    told.ready_package("app", "back end 2", Unobserved, &clean)?;
+    told.ready_package("tool", "back end 2", Told::first(Unobserved), &clean)?;
+    told.ready_package("app", "back end 2", Told::first(Unobserved), &clean)?;
     assert_eq!(*cleaned.borrow(), ["tool"]);
     assert!(generated.exists());
     super::remove_directory(&root)
@@ -99,16 +101,16 @@ fn a_package_whose_cleaning_failed_is_cleaned_by_the_next_build() -> Result<(), 
     let root = scratch("cleaning")?;
     let directory = root.join("cache/one");
     let mut analysis = Analysis::open(&directory, "host", "first")?;
-    analysis.ready_package("app", "1", Unobserved, &|_| Ok(()))?;
+    analysis.ready_package("app", "1", Told::first(Unobserved), &|_| Ok(()))?;
     let failing = |_: &str| Err("stopped".to_owned());
     assert!(
         analysis
-            .ready_package("app", "2", Unobserved, &failing)
+            .ready_package("app", "2", Told::first(Unobserved), &failing)
             .is_err()
     );
     let cleaned = RefCell::new(Vec::new());
     let mut again = Analysis::open(&directory, "host", "first")?;
-    again.ready_package("app", "1", Unobserved, &|name| {
+    again.ready_package("app", "1", Told::first(Unobserved), &|name| {
         cleaned.borrow_mut().push(name.to_owned());
         Ok(())
     })?;

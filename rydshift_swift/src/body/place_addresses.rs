@@ -417,8 +417,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// Refuses, at `span`, each `&mut` to a value the crate reads the addresses of that the call
-    /// of `item` gives without being handed it, as no borrow placed it: a function of the crate's
-    /// own gives what its body placed, where its result is generic over no parameter.
+    /// of `item` gives without being handed it, as no borrow placed it: a function generated
+    /// with the crate's code gives what its body placed, where its result is generic over no parameter.
     pub(crate) fn unplaced_given(
         &self,
         item: &CallItem,
@@ -428,7 +428,7 @@ impl<'ir> Lowering<'ir, '_> {
     ) {
         let context = self.module.context;
         let callee = match item {
-            CallItem::Function(symbol) if symbol.krate == context.krate.key => {
+            CallItem::Function(symbol) if context.addressed.alike(symbol.krate) => {
                 context.index.function(*symbol).map(|(_, callee)| callee)
             }
             _ => None,

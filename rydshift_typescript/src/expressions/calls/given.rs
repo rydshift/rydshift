@@ -278,7 +278,7 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return called;
         };
-        if function.symbol.krate != self.krate.key || !self.addresses_signature(function) {
+        if !self.addressed.alike(function.symbol.krate) || !self.addresses_signature(function) {
             return called;
         }
         if !self.addressed_pointee(param) {

@@ -7,18 +7,20 @@ use std::path::PathBuf;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 use rydshift_ir::backend::{Codegen, Diagnostics, Items, OutputFile};
-use rydshift_ir::capacity::{CapacityReads, StringCapacity};
+use rydshift_ir::capacity::CapacityReads;
 use rydshift_ir::island::manifest::{Built, IslandBuild, Manifest, Unit};
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
     BodyWriter, Failure, ItemKey, ItemPath, LibraryRef, PortableNeed, PortableTemplate,
     PortableType,
 };
+use rydshift_ir::places::{Addressed, Asked};
 use rydshift_ir::symbol::{CrateKey, SpanLocations, SymbolId};
 use rydshift_ir::{Crate, CrateKind};
 
 use super::reach::dependency_roots;
 use super::reporter::Reporter;
+use super::settled::{Found, Told};
 use crate::resolve::spans::SpanTable;
 
 /// A crate in the Rydshift IR: every module in it resolved completely. Only
@@ -141,10 +143,9 @@ impl Resolved<'_> {
             .collect()
     }
 
-    /// Runs a back end over the crate. Strings' capacity is what `program` decided, where the
-    /// build decided it for the whole program, and otherwise what the crate's code and the
-    /// crates it links read.
-    pub fn generate(self, backend: &impl Codegen, program: Option<StringCapacity>) -> Generated {
+    /// Runs a back end over the crate, told what the program's crates were found to decide. Strings'
+    /// capacity is that and what the crate's code and the crates it links read.
+    pub fn generate(self, backend: &impl Codegen, told: &Told) -> Generated {
         let Resolved {
             tcx,
             mut krate,
@@ -165,8 +166,9 @@ impl Resolved<'_> {
                 |reads, linked| reads.with(linked.capacity),
             )
             .string_capacity();
-        let string_capacity = program.map_or(read, |decided| decided.with(read));
+        let string_capacity = told.string_capacity.with(read);
         krate.program.string_capacity = string_capacity;
+        krate.addressed = told.addressed.clone();
         let name = krate.name.clone();
         let identity = krate.origin.identity(&name);
         let linked = krate.take_linked_locations();
@@ -176,13 +178,19 @@ impl Resolved<'_> {
             linked: &linked,
             failure: Cell::new(None),
         };
-        let (files, island_file) = match backend.transpile_crate(krate, &reporter, &Items::All) {
-            Ok(generated) => (generated.files, Some(generated.island_file)),
-            Err(message) => {
-                reporter.error_unplaced(message);
-                (Vec::new(), None)
-            }
-        };
+        let (files, island_file, addressed, asked) =
+            match backend.transpile_crate(krate, &reporter, &Items::All) {
+                Ok(generated) => (
+                    generated.files,
+                    Some(generated.island_file),
+                    generated.addressed,
+                    generated.asked,
+                ),
+                Err(message) => {
+                    reporter.error_unplaced(message);
+                    (Vec::new(), None, Addressed::default(), Asked::default())
+                }
+            };
         let failure = failure.or(reporter.failure.get());
         let output = files.iter().map(|file| file.path.clone()).collect();
         Generated {
@@ -192,8 +200,12 @@ impl Resolved<'_> {
             island_file,
             files,
             failure,
-            string_capacity,
-            read_capacity: read,
+            found: Found {
+                string_capacity,
+                read_capacity: read,
+                addressed,
+                asked,
+            },
         }
     }
 }
@@ -207,8 +219,5 @@ pub struct Generated {
     /// The build of the crate's island, when the crate has one.
     pub island: Option<Manifest>,
     pub failure: Option<ErrorGuaranteed>,
-    /// What the crate was generated deciding of strings' capacity.
-    pub string_capacity: StringCapacity,
-    /// What the crate's code and the crates it links say of it, whatever the build decided.
-    pub read_capacity: StringCapacity,
+    pub found: Found,
 }

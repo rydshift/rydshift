@@ -239,7 +239,7 @@ impl PatternPlace {
         ty: &Type,
         span: SpanId,
     ) -> Self {
-        if !codegen.field_is_turned(place, ty) {
+        if !codegen.field_is_turned(place, ty) && !codegen.field_is_named(place, ty) {
             return self;
         }
         Self::Given(

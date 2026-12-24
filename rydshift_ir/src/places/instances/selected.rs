@@ -16,7 +16,7 @@ use crate::types::Type;
 
 use super::type_parameters;
 
-/// The items of the crates a crate links that declare the type parameters those crates read the
+/// The items of the crates a crate links that declare the type parameters the program reads the
 /// places of, each with its type parameters, by what it is.
 #[derive(Default)]
 pub(super) struct LinkedOwners {
@@ -31,45 +31,49 @@ impl LinkedOwners {
     pub(super) fn of(krate: &Crate) -> Result<Self, String> {
         let mut owners = LinkedOwners::default();
         let mut seen = HashSet::new();
-        for linked in &krate.linked {
-            for ty in linked.addressed.every() {
-                let mut found = Vec::new();
-                ty.collect_parameters(&mut found);
-                for param in found {
-                    let ParamOwner::Item(owner) = param.owner else {
-                        continue;
-                    };
-                    if owner.krate == krate.key || !seen.insert(owner) {
-                        continue;
+        // What the program keeps names those of them whose places another of its crates reads.
+        let kept = krate
+            .linked
+            .iter()
+            .flat_map(|linked| linked.addressed.every())
+            .chain(krate.addressed.every());
+        for ty in kept {
+            let mut found = Vec::new();
+            ty.collect_parameters(&mut found);
+            for param in found {
+                let ParamOwner::Item(owner) = param.owner else {
+                    continue;
+                };
+                if owner.krate == krate.key || !seen.insert(owner) {
+                    continue;
+                }
+                let Some(declaring) = krate
+                    .linked
+                    .iter()
+                    .find(|candidate| candidate.key == owner.krate)
+                else {
+                    continue;
+                };
+                match declaring.items.item(owner)? {
+                    Some(Item::Function(function)) if function.symbol == owner => {
+                        owners
+                            .functions
+                            .insert(owner, type_parameters(&function.generics));
                     }
-                    let Some(declaring) = krate
-                        .linked
-                        .iter()
-                        .find(|candidate| candidate.key == owner.krate)
-                    else {
-                        continue;
-                    };
-                    match declaring.items.item(owner)? {
-                        Some(Item::Function(function)) if function.symbol == owner => {
-                            owners
-                                .functions
-                                .insert(owner, type_parameters(&function.generics));
-                        }
-                        Some(Item::Impl(implementation))
-                            if implementation.symbol == owner
-                                && implementation.trait_ref.is_some() =>
-                        {
-                            owners
-                                .impls
-                                .insert(owner, type_parameters(&implementation.generics));
-                        }
-                        Some(Item::Trait(trait_item)) if trait_item.symbol == owner => {
-                            owners
-                                .traits
-                                .insert(owner, type_parameters(&trait_item.generics));
-                        }
-                        Some(_) | None => {}
+                    Some(Item::Impl(implementation))
+                        if implementation.symbol == owner
+                            && implementation.trait_ref.is_some() =>
+                    {
+                        owners
+                            .impls
+                            .insert(owner, type_parameters(&implementation.generics));
                     }
+                    Some(Item::Trait(trait_item)) if trait_item.symbol == owner => {
+                        owners
+                            .traits
+                            .insert(owner, type_parameters(&trait_item.generics));
+                    }
+                    Some(_) | None => {}
                 }
             }
         }

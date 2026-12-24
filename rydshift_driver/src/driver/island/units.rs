@@ -162,6 +162,7 @@ mod tests {
             root: PathBuf::new(),
             features: features(enabled),
             out_dir: PathBuf::new(),
+            fresh: false,
         }
     }
 

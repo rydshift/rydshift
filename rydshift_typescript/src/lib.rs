@@ -196,7 +196,7 @@ pub struct TsCodegen<'ir, 'a> {
     /// The callables the standard calls being generated call, with what each feeds them.
     fed_callables: RefCell<Vec<(SpanId, Option<rydshift_ir::types::Type>)>>,
     /// How the callables whose types are being written are called at an addressed reference.
-    valued_callables: Cell<types::calls::CalledWith>,
+    valued_callables: RefCell<types::calls::CalledWith>,
     /// Whether what is being generated is what an island calls of the program's.
     forwarding: Cell<bool>,
     /// The tuple the impl of a function trait being generated is called with.
@@ -403,7 +403,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             unread: RefCell::new(Vec::new()),
             enclosing: RefCell::new(None),
             fed_callables: RefCell::new(Vec::new()),
-            valued_callables: Cell::new(types::calls::CalledWith::Reference),
+            valued_callables: RefCell::new(types::calls::CalledWith::Reference),
             forwarding: Cell::new(false),
             called_with: Cell::new(None),
             standing: RefCell::new(Vec::new()),

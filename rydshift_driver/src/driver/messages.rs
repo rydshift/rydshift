@@ -19,6 +19,8 @@ pub(super) struct Artifact {
     pub features: BTreeSet<String>,
     /// Where rustc writes its outputs, which no other unit of cargo's does.
     pub out_dir: PathBuf,
+    /// Whether cargo kept it from an earlier run.
+    pub fresh: bool,
 }
 
 /// A cargo run, and every library and binary it says is done.
@@ -37,6 +39,8 @@ struct Message {
     features: BTreeSet<String>,
     #[serde(default)]
     filenames: Vec<PathBuf>,
+    #[serde(default)]
+    fresh: bool,
 }
 
 #[derive(Deserialize)]
@@ -92,6 +96,7 @@ fn artifact(line: &str) -> Result<Option<Artifact>, String> {
         root: resolved(&target.src_path)?,
         features: message.features,
         out_dir: out_dir.to_path_buf(),
+        fresh: message.fresh,
     }))
 }
 
@@ -137,7 +142,7 @@ mod tests {
         let root = std::fs::canonicalize(root).expect("a path that exists");
         let said = |kind: &str, name: &str, files: &str| {
             artifact(&format!(
-                "{{\"reason\":\"compiler-artifact\",\"manifest_path\":\"/app/Cargo.toml\",\"target\":{{\"kind\":[\"{kind}\"],\"name\":\"{name}\",\"src_path\":\"{}\"}},\"features\":[\"doubled\"],\"filenames\":[{files}]}}",
+                "{{\"reason\":\"compiler-artifact\",\"manifest_path\":\"/app/Cargo.toml\",\"target\":{{\"kind\":[\"{kind}\"],\"name\":\"{name}\",\"src_path\":\"{}\"}},\"features\":[\"doubled\"],\"fresh\":true,\"filenames\":[{files}]}}",
                 root.display()
             ))
             .expect("the source is there")
@@ -147,7 +152,7 @@ mod tests {
         assert_eq!(found.name, "bin-my_tool");
         assert_eq!(found.root, root);
         assert_eq!(found.out_dir, PathBuf::from("/t/build/app/a/out"));
-        assert!(found.features.contains("doubled"));
+        assert!(found.features.contains("doubled") && found.fresh);
         assert_eq!(
             said("lib", "app", within).map(|found| found.name),
             Some("lib-app".to_owned())

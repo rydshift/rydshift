@@ -200,14 +200,14 @@ impl<'a> TsCodegen<'_, 'a> {
     fn given_kept(&self, call: &Call, pointee: &Type) -> bool {
         let (output, own) = match &call.item {
             CallItem::Function(symbol) => match self.index.function(*symbol) {
-                Some(callee) => (&callee.function.output, symbol.krate == self.krate.key),
+                Some(callee) => (&callee.function.output, self.addressed.alike(symbol.krate)),
                 None => return false,
             },
             CallItem::TraitMethod {
                 method: TraitMethodId::User(method),
                 ..
             } => match self.declared_method(*method) {
-                Some((_, declared)) => (&declared.output, method.krate == self.krate.key),
+                Some((_, declared)) => (&declared.output, self.addressed.alike(method.krate)),
                 None => return false,
             },
             CallItem::TraitMethod { .. } | CallItem::Std(_) | CallItem::Host(_) => return false,

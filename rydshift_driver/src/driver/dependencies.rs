@@ -10,26 +10,40 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use rydshift_ir::LinkedLocations;
 use rydshift_ir::backend::{Diagnostics, Items};
-use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::island::manifest::{Built, Manifest, Unit};
 use rydshift_ir::island::reaching::{reaches_island_functions, releases_island_values};
 use rydshift_ir::link::read_library;
+use rydshift_ir::places::Addressed;
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SpanLocations, SymbolId};
 
 use super::back_end::Plugin;
 use super::jobs;
 use super::link::{Reach, read_reach};
+use crate::pipeline::settled::Told;
 use crates::{Crates, assemble_crate, not_kept};
 
 pub(super) mod crates;
 
 /// What generating a build's dependencies did.
 pub(super) struct Generated {
-    /// Whether anything failed, which was reported.
+    /// Whether anything failed, which is reported.
     pub failed: bool,
     /// What the islands of the package's crates hold of the dependencies.
     pub islands: DependencyIslands,
+    /// The types the dependencies keep the places of references to.
+    pub addressed: Addressed,
+    /// What was reported, a line each.
+    reported: Vec<String>,
+}
+
+impl Generated {
+    /// Reports what generating them did.
+    pub(super) fn report(&self) {
+        for line in &self.reported {
+            eprint!("{line}");
+        }
+    }
 }
 
 /// The dependencies whose island functions the package reaches, which are compiled into the
@@ -97,22 +111,19 @@ struct DependencyOutcome {
     failed: bool,
     diagnostics: Vec<String>,
     manifest: Option<Manifest>,
+    addressed: Addressed,
 }
 
 /// Generates into `out` what the package's crates, whose reach is in `reach`, reach of the
-/// crates kept in `links`.
+/// crates kept in `links`, told what the program decides.
 pub(super) fn generate(
     links: &Path,
     reach: &Path,
     out: &Path,
     backend: &Plugin,
+    told: &Told,
 ) -> Result<Generated, String> {
     let reaches = read_reach(reach)?;
-    let string_capacity = reaches
-        .iter()
-        .fold(StringCapacity::Unobserved, |decided, crate_reach| {
-            decided.with(crate_reach.string_capacity)
-        });
     let mut crates = Crates {
         links,
         libraries: BTreeMap::new(),
@@ -135,14 +146,7 @@ pub(super) fn generate(
     }
     let program = program_island(&reaches);
     let tasks: Vec<(CrateKey, BTreeSet<SymbolId>)> = reached.into_iter().collect();
-    let outcomes = generate_all(
-        links,
-        out,
-        backend,
-        string_capacity,
-        program.as_ref(),
-        &tasks,
-    )?;
+    let outcomes = generate_all(links, out, backend, told, program.as_ref(), &tasks)?;
     let mut failed = false;
     let mut islands = DependencyIslands::default();
     let mut with_islands: BTreeMap<CrateKey, String> = BTreeMap::new();
@@ -150,10 +154,11 @@ pub(super) fn generate(
         with_islands.insert(key, manifest.identity.clone());
         islands.manifests.push(manifest);
     }
+    let mut addressed = told.addressed.clone();
+    let mut reported = Vec::new();
     for outcome in outcomes {
-        for line in outcome.diagnostics {
-            eprint!("{line}");
-        }
+        reported.extend(outcome.diagnostics);
+        addressed = addressed.joined(&outcome.addressed);
         if outcome.failed {
             failed = true;
             continue;
@@ -183,7 +188,12 @@ pub(super) fn generate(
         }
         islands.held.insert((*unit, name.clone()), held);
     }
-    Ok(Generated { failed, islands })
+    Ok(Generated {
+        failed,
+        islands,
+        addressed,
+        reported,
+    })
 }
 
 /// Transpiles all reached dependencies using persistent plugin workers (in parallel when more than
@@ -192,7 +202,7 @@ fn generate_all(
     links: &Path,
     out: &Path,
     backend: &Plugin,
-    string_capacity: StringCapacity,
+    told: &Told,
     program: Option<&PathBuf>,
     tasks: &[(CrateKey, BTreeSet<SymbolId>)],
 ) -> Result<Vec<DependencyOutcome>, String> {
@@ -208,7 +218,7 @@ fn generate_all(
                 out,
                 backend,
                 &mut session,
-                string_capacity,
+                told,
                 program,
                 *key,
                 items,
@@ -235,7 +245,7 @@ fn generate_all(
                         out,
                         backend,
                         &mut session,
-                        string_capacity,
+                        told,
                         program,
                         *key,
                         items,
@@ -279,13 +289,14 @@ fn generate_one(
     out: &Path,
     backend: &Plugin,
     session: &mut rydshift_ir::plugin::PluginSession,
-    string_capacity: StringCapacity,
+    told: &Told,
     program: Option<&PathBuf>,
     key: CrateKey,
     items: &BTreeSet<SymbolId>,
 ) -> Result<DependencyOutcome, String> {
     let (mut krate, locations, built) = assemble_crate(links, key)?;
-    krate.program.string_capacity = string_capacity;
+    krate.program.string_capacity = told.string_capacity;
+    krate.addressed = told.addressed.clone();
     let reaches_island =
         reaches_island_functions(krate.modules.iter().flat_map(|module| &module.items), items);
     // A crate that lets go of values the island holds calls into it to drop them, so it loads
@@ -305,17 +316,17 @@ fn generate_one(
         failed: Cell::new(false),
         lines: RefCell::new(Vec::new()),
     };
-    let files = match backend.transpile_crate_in(
+    let (files, addressed) = match backend.transpile_crate_in(
         session,
         krate,
         &reporter,
         &Items::Reached(items.clone()),
         Some(out),
     ) {
-        Ok(generated) => generated.files,
+        Ok(generated) => (generated.files, generated.addressed),
         Err(message) => {
             reporter.error_unplaced(message);
-            Vec::new()
+            (Vec::new(), Addressed::default())
         }
     };
     let failed = reporter.failed.get();
@@ -327,6 +338,7 @@ fn generate_one(
             failed: true,
             diagnostics,
             manifest: None,
+            addressed,
         });
     }
     let output: Vec<PathBuf> = files.into_iter().map(|file| file.path).collect();
@@ -352,6 +364,7 @@ fn generate_one(
         failed: false,
         diagnostics,
         manifest,
+        addressed,
     })
 }
 

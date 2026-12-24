@@ -14,6 +14,7 @@
 pub mod held;
 pub mod placed;
 pub mod raising;
+pub mod references;
 pub mod sealed;
 pub mod shapes;
 pub mod values;

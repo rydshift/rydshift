@@ -35,10 +35,10 @@ pub(crate) fn generated(
     let mut addressed = CrateAddresses::of(krate);
     let instances = ParameterInstances::of(krate)?;
     // A reference to what a linked crate reads the address of may reach that reading.
-    let mut read = addressed.own().types().to_vec();
+    let mut read = addressed.read_elsewhere();
     // The crate is generated again with shared references to what a generation refused
     // pointers to places it cannot name of addressed, until it refuses none.
-    let (mut files, kept) = loop {
+    let (mut files, kept, unnamed) = loop {
         let kept = Kept::default();
         let context = CrateContext {
             program,
@@ -51,7 +51,7 @@ pub(crate) fn generated(
             decisions: decisions.clone(),
             nothrow: nothrow.clone(),
             addresses: RefCell::new(
-                Addresses::of(addressed.own(), std::mem::take(&mut read))
+                Addresses::of(addressed.own().set(), std::mem::take(&mut read))
                     .with_instances(&instances),
             ),
             addressed: &addressed,
@@ -71,7 +71,8 @@ pub(crate) fn generated(
             .addresses
             .borrow()
             .check(&kept, body::place_addresses::UNPLACED);
-        break (files, kept);
+        let unnamed = context.addresses.borrow().unnamed();
+        break (files, kept, unnamed);
     };
     kept.replay(diagnostics);
     files.extend(island::header::header_files(krate)?);
@@ -87,7 +88,8 @@ pub(crate) fn generated(
     Ok(GeneratedCrate {
         files,
         island_file: paths::island_file(krate),
-        addressed: addressed.own().clone(),
+        addressed: addressed.own().set().clone(),
+        asked: addressed.own().asked().with_made(unnamed),
     })
 }
 

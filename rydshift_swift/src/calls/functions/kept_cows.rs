@@ -83,8 +83,8 @@ fn part_closure(from: SwiftType, to: SwiftType, made: SwiftExpression) -> SwiftE
 }
 
 impl Lowering<'_, '_> {
-    /// The type parameter `function` declares a `Cow` of as `declared`, where the function is the
-    /// crate's own and takes and gives the places of what it borrows (`addresses_signature`).
+    /// The type parameter `function` declares a `Cow` of as `declared`, where the function is generated
+    /// with the crate's code and takes and gives the places of what it borrows (`addresses_signature`).
     fn generic_cow_param<'ty>(
         &self,
         function: &Function,
@@ -92,7 +92,7 @@ impl Lowering<'_, '_> {
     ) -> Option<&'ty Type> {
         let (param, _) = cow_parts(declared)?;
         let own = matches!(param, Type::Parameter(_))
-            && function.symbol.krate == self.module.context.krate.key
+            && self.module.context.addressed.alike(function.symbol.krate)
             && self.module.addresses_signature(function);
         own.then_some(param)
     }
@@ -180,7 +180,7 @@ impl Lowering<'_, '_> {
         handed: &Type,
         span: SpanId,
     ) -> SwiftExpression {
-        if function.symbol.krate != self.module.context.krate.key {
+        if !self.module.context.addressed.alike(function.symbol.krate) {
             return value;
         }
         // The method of an impl of a trait is noted as one that must keep the place, as a call

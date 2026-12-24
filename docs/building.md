@@ -77,10 +77,22 @@ table, the driver's in `translation/strategy.rs` and a back end's beside it.
 
 Whether a program reads a `String`'s capacity is no setting: it is what its code does. Each
 crate of the package decides it from its own code and what the crates it links say their code
-reads (`CapacityReads`, in `Resolved::generate`) and says so in its reach; where the package's binary reads it and its
-library, analysed first, could not see that, the build analyses the package's crates again
-with `RYDSHIFT_STRING_CAPACITY` set, and generates the dependencies deciding it alike
-(`driver/build/`, `driver/dependencies.rs`).
+reads (`CapacityReads`, in `Resolved::generate`) and says so in its reach (`Found`,
+`pipeline/settled.rs`); where the package's binary reads it and its library, analysed first, could
+not see that, the build analyses the package's crates again, told what the program decides
+(`Told`), and generates the dependencies told the same (`driver/build/package.rs`,
+`driver/dependencies.rs`). A test builds a program as one that reads it with
+`RYDSHIFT_STRING_CAPACITY` set.
+
+Which shared references keep where they lie is decided for the program the same way. A crate that
+reads the address of a reference to a type holds every such reference as TypeScript's `Ref` or
+Swift's `MutRef`, and every other crate the build generates does too, so a reference inside what a
+call, a field or a trait's method takes and gives is one value on either side and lies where it
+did. A crate is generated taking the crates of the program it links to keep what it keeps, the
+dependencies are generated with what every crate of the package keeps until none adds to it, and a
+crate of the package is analysed again only where its generation asked about a type another added
+(`Asked`, `rydshift_ir/src/places/asked.rs`). A published translation was generated before, and
+keeps its own.
 
 How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
 `isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
@@ -256,7 +268,11 @@ A published package's functions take and give a shared reference to a type whose
 code reads (its `Addressed` set, `rydshift_ir/src/places/addressed.rs`) as the place it was made
 of, as the package's own code does: TypeScript's `Ref` and Swift's `MutRef` of the value, which
 keep where it lies, so `ptr::eq` of two references a caller hands compares their places as Rust
-does. Any other shared reference is the value. The entry carries the set as `addressed`, JSON
+does. Any other shared reference is the value, and TypeScript code that keeps the place converts
+what is inside the values that pass a call to such a package
+(`rydshift_typescript/src/expressions/calls/given_apart.rs`; Swift's is
+`calls/functions/crossed_places.rs`): a reference the package gives back inside another value
+refuses to say where it lies. The entry carries the set as `addressed`, JSON
 of `places::PublishedAddressed`: its types as the publishing build numbered their items, and
 each item by its crate's name and its `ItemPath`, since an item's key changes with the crate's
 identity, which cargo gives anew for each build. A build that imports the package names each

@@ -14,6 +14,8 @@ pub(super) struct Checked {
     pub crates: Vec<Artifact>,
     /// Those it depends on, with the features it has them built with.
     pub linked: Vec<Artifact>,
+    /// Whether any of the package's own was analysed in this run.
+    pub renewed: bool,
 }
 
 /// Runs `check` on the package at `manifest_path`, whose crates keep what they make in `files`,
@@ -31,12 +33,17 @@ pub(super) fn analyse(
         if !ran.succeeded {
             return Ok(None);
         }
-        let (crates, linked) = ran
+        let (crates, linked): (Vec<Artifact>, Vec<Artifact>) = ran
             .artifacts
             .into_iter()
             .filter(|artifact| artifact.out_dir.starts_with(target))
             .partition(|artifact| artifact.manifest_path == manifest_path);
-        Ok(Some(Checked { crates, linked }))
+        let renewed = crates.iter().any(|own| !own.fresh);
+        Ok(Some(Checked {
+            crates,
+            linked,
+            renewed,
+        }))
     };
     let Some(first) = checked()? else {
         return Ok(None);

@@ -2,6 +2,7 @@
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::places::AddressedKind;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -86,12 +87,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
-        let reads = context
-            .addressed
-            .own()
-            .types()
-            .iter()
-            .any(|ty| matches!(ty, Type::Std(StdType::Box, _)));
+        let reads = context.addressed.own().holds_any(AddressedKind::Box);
         let Some(held) = held else {
             return Some(boxed);
         };

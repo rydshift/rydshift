@@ -106,7 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
         kept: bool,
         site: (SpanId, usize),
     ) -> JsExpression<'a> {
-        if function.symbol.krate != self.krate.key {
+        if !self.addressed.alike(function.symbol.krate) {
             return value;
         }
         // The method of an impl of a trait is noted as one that must keep the place, as a call

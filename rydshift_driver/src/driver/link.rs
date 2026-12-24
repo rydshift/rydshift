@@ -6,11 +6,12 @@ use std::io::{BufWriter, ErrorKind};
 use std::path::{Path, PathBuf};
 
 use rustc_middle::ty::TyCtxt;
-use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Unit, unit_name};
 use rydshift_ir::link::{LinkedParts, read_library};
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use serde::{Deserialize, Serialize};
+
+use crate::pipeline::settled::Found;
 
 /// The crates among those this one depends on, directly or not, that were analysed in this
 /// build.
@@ -37,10 +38,8 @@ pub(super) struct Reach {
     /// Where the back end puts the crate's island, which holds its dependencies' island
     /// functions too.
     pub island_file: Option<PathBuf>,
-    /// What the crate decided of strings' capacity, from its code and the crates it links.
-    pub string_capacity: StringCapacity,
-    /// What its code and the crates it links say of it, whatever the build told it.
-    pub read_capacity: StringCapacity,
+    /// What generating the crate found that the program's others are generated deciding alike.
+    pub found: Found,
 }
 
 /// Keeps what a crate of the package reaches of its dependencies in `directory`, for the build that

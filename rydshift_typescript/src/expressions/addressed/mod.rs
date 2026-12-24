@@ -96,12 +96,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     /// Whether what `item` gives is made by borrows of this generation of the crate, which places
-    /// them: a function of the crate's own, with no parameter its result is generic over, and a
+    /// them: a function generated with the crate's code, with no parameter its result is generic over, and a
     /// raw pointer's `as_ref`.
     pub(crate) fn places_its_borrows(&self, item: &CallItem) -> bool {
         match item {
             CallItem::Function(symbol) => {
-                symbol.krate == self.krate.key
+                self.addressed.alike(symbol.krate)
                     && self
                         .index
                         .function(*symbol)

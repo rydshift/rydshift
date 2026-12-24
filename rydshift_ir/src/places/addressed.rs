@@ -1,13 +1,15 @@
 //! The types whose shared references a crate keeps as the places they were made of, and what each
 //! crate whose functions its code calls keeps of those it takes and gives.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-use crate::Crate;
-use crate::generics::{GenericParamId, Generics};
+use crate::generics::{GenericParamId, Generics, ParamOwner};
 use crate::item::{Function, Item, Trait};
 use crate::symbol::{CrateKey, SymbolId};
 use crate::types::{Type, Unmapped};
+use crate::{Crate, Origin};
+
+use super::asked::{AddressedKind, Asked, Asking};
 
 /// The types a crate holds a shared reference to as the place it was made of, with that place's
 /// address, where TypeScript or Swift hold a value of the type by value: those whose addresses the
@@ -29,6 +31,23 @@ impl Addressed {
     /// Whether a shared reference to `pointee` is addressed.
     pub fn holds(&self, pointee: &Type) -> bool {
         self.read.contains(pointee) || self.kept.contains(pointee)
+    }
+
+    /// This set without the types that name a type parameter of a crate `known` does not know: one
+    /// no code of a crate that links none of its declaring crate has a value of.
+    fn known_to(&self, known: &BTreeSet<CrateKey>) -> Addressed {
+        let each = |types: &[Type]| {
+            types
+                .iter()
+                .filter(|ty| names_known(ty, known))
+                .cloned()
+                .collect()
+        };
+        Addressed {
+            read: each(&self.read),
+            kept: each(&self.kept),
+            cells: each(&self.cells),
+        }
     }
 
     /// This set with every type of `other`.
@@ -109,17 +128,86 @@ impl Addressed {
     }
 }
 
+/// Whether every type parameter `ty` names is one an item of the crates `known` declares, or no item
+/// of a crate's.
+pub(super) fn names_known(ty: &Type, known: &BTreeSet<CrateKey>) -> bool {
+    let mut named = Vec::new();
+    ty.collect_parameters(&mut named);
+    named.iter().all(|param| match param.owner {
+        ParamOwner::Item(owner) => known.contains(&owner.krate),
+        ParamOwner::Library(_) | ParamOwner::Placeholder(_) => true,
+    })
+}
+
+/// What a crate's own code keeps, and what generating it asks of that.
+#[derive(Clone, Debug)]
+pub struct OwnAddressed {
+    set: Addressed,
+    asking: Asking,
+}
+
+impl OwnAddressed {
+    /// Whether a shared reference to `pointee` is addressed.
+    pub fn holds(&self, pointee: &Type) -> bool {
+        let held = self.set.holds(pointee);
+        if !held {
+            self.asking.held(pointee);
+        }
+        held
+    }
+
+    /// Whether a box of `held` is a cell.
+    pub fn cells_box(&self, held: &Type) -> bool {
+        let cell = self.set.cells_box(held);
+        if !cell {
+            self.asking.cell(held);
+        }
+        cell
+    }
+
+    /// Whether it keeps the places of references to any type of `kind`.
+    pub fn holds_any(&self, kind: AddressedKind) -> bool {
+        let held = self.set.every().any(|ty| kind.has(ty));
+        if !held {
+            self.asking.kind(kind);
+        }
+        held
+    }
+
+    /// What it keeps.
+    pub fn set(&self) -> &Addressed {
+        &self.set
+    }
+
+    /// What was asked of it that it does not keep.
+    pub fn asked(&self) -> Asked {
+        self.asking.asked()
+    }
+
+    /// The same, keeping `set`, a set grown from its own.
+    fn keeping(&self, set: Addressed) -> OwnAddressed {
+        OwnAddressed {
+            set,
+            asking: self.asking.clone(),
+        }
+    }
+}
+
 /// What a crate keeps of shared references, and what each crate it links does of those its
-/// functions take and give: code calls another crate's function as that crate generated it. A
-/// published translation's functions keep them as its own code does, which its registry entry
+/// functions take and give. The crates a build generates keep them alike: what one keeps, each
+/// does, and the build generates them until they agree. A published translation was generated
+/// before, and code calls its functions as it generated them. A published translation's functions keep them as its own code does, which its registry entry
 /// says to the programs that import it (`PublishedAddressed`).
 #[derive(Clone, Debug)]
 pub struct CrateAddresses {
-    /// What the crate's own code keeps, which every crate it links keeps of its own.
-    own: Addressed,
+    /// What the crate's own code keeps, and that of each crate generated with it, what each crate
+    /// it links keeps among it.
+    own: OwnAddressed,
     key: CrateKey,
-    /// What each crate it links keeps.
-    linked: BTreeMap<CrateKey, Addressed>,
+    /// The crate, and those it links that the build generates.
+    alike: BTreeSet<CrateKey>,
+    /// What each published translation it links keeps.
+    published: BTreeMap<CrateKey, Addressed>,
     /// The type parameters of the crate's own items that may stand for an unsized type.
     may_be_unsized: HashSet<GenericParamId>,
 }
@@ -156,18 +244,34 @@ impl CrateAddresses {
     /// What `krate` keeps before its generation refuses any: what the crates it links keep, and
     /// what a generation of it whole kept where the crates that link it were generated against that.
     pub fn of(krate: &Crate) -> CrateAddresses {
-        let linked: BTreeMap<CrateKey, Addressed> = krate
+        let mut alike = BTreeSet::from([krate.key]);
+        let mut published = BTreeMap::new();
+        for linked in &krate.linked {
+            match &linked.origin {
+                Origin::Published(_) => {
+                    published.insert(linked.key, linked.addressed.clone());
+                }
+                Origin::Package { .. } | Origin::Dependency { .. } => {
+                    alike.insert(linked.key);
+                }
+            }
+        }
+        // What the program keeps may name what only a crate that links this one declares.
+        let known: BTreeSet<CrateKey> = alike.iter().chain(published.keys()).copied().collect();
+        let own = krate
             .linked
             .iter()
-            .map(|linked| (linked.key, linked.addressed.clone()))
-            .collect();
-        let own = linked
-            .values()
-            .fold(krate.addressed.clone(), |joined, kept| joined.joined(kept));
+            .fold(krate.addressed.known_to(&known), |joined, linked| {
+                joined.joined(&linked.addressed)
+            });
         CrateAddresses {
-            own,
+            own: OwnAddressed {
+                set: own,
+                asking: Asking::of(known),
+            },
             key: krate.key,
-            linked,
+            alike,
+            published,
             may_be_unsized: krate
                 .modules
                 .iter()
@@ -185,24 +289,39 @@ impl CrateAddresses {
         matches!(held, Type::Parameter(param) if self.may_be_unsized.contains(param))
     }
 
+    /// The types whose addresses the crate's code may read before its generation finds any: what the
+    /// other crates of the program and those it links keep, as a reference it hands them may reach
+    /// that reading. What it reads of its own type parameters its generation finds.
+    pub fn read_elsewhere(&self) -> Vec<Type> {
+        let own = |ty: &&Type| {
+            let mut named = Vec::new();
+            ty.collect_parameters(&mut named);
+            named.iter().any(
+                |param| matches!(param.owner, ParamOwner::Item(owner) if owner.krate == self.key),
+            )
+        };
+        let types = self.own.set.types().iter();
+        types.filter(|ty| !own(ty)).cloned().collect()
+    }
+
     /// What the crate's own code keeps.
-    pub fn own(&self) -> &Addressed {
+    pub fn own(&self) -> &OwnAddressed {
         &self.own
     }
 
     /// These with the boxes of `cells` cells in the crate's own code.
     pub fn with_cells(self, cells: Vec<Type>) -> CrateAddresses {
         CrateAddresses {
-            own: self.own.with_cells(cells),
+            own: self.own.keeping(self.own.set.clone().with_cells(cells)),
             ..self
         }
     }
 
     /// These with the crate's own grown by `refused` and `kept`, where they add any.
     pub fn grown(&self, refused: Vec<Type>, kept: Vec<Type>) -> Option<CrateAddresses> {
-        let own = self.own.grown(refused, kept)?;
+        let own = self.own.set.grown(refused, kept)?;
         Some(CrateAddresses {
-            own,
+            own: self.own.keeping(own),
             ..self.clone()
         })
     }
@@ -210,35 +329,34 @@ impl CrateAddresses {
     /// Whether `function` takes and gives a shared reference to `pointee` as the place it was
     /// made of, as the crate that generated it keeps them.
     pub fn signature_holds(&self, function: &Function, pointee: &Type) -> bool {
-        self.kept_of(function.symbol.krate)
-            .is_some_and(|kept| kept.holds(pointee))
+        self.crate_holds(function.symbol.krate, pointee)
     }
 
     /// Whether the methods of `trait_item`, which every impl of it meets, take and give a shared
     /// reference to `pointee` as the place it was made of, as the crate that declares it keeps them.
     pub fn trait_holds(&self, trait_item: &Trait, pointee: &Type) -> bool {
-        self.kept_of(trait_item.symbol.krate)
-            .is_some_and(|kept| kept.holds(pointee))
+        self.crate_holds(trait_item.symbol.krate, pointee)
     }
 
-    /// Whether the crate `krate`, one this one links, writes a shared reference to `pointee` as the
-    /// place it was made of inside what its functions take and give.
+    /// Whether the crate `krate`, this one or one it links, writes a shared reference to `pointee`
+    /// as the place it was made of inside what its functions take and give. One this crate does
+    /// not link writes none.
     pub fn crate_holds(&self, krate: CrateKey, pointee: &Type) -> bool {
-        self.kept_of(krate).is_some_and(|kept| kept.holds(pointee))
+        if self.alike(krate) {
+            return self.own.holds(pointee);
+        }
+        self.published
+            .get(&krate)
+            .is_some_and(|kept| kept.holds(pointee))
     }
 
     /// Whether what the methods of `trait_item` keep is this generation's to add to.
     pub fn trait_grows(&self, trait_item: &Trait) -> bool {
-        trait_item.symbol.krate == self.key
+        self.alike(trait_item.symbol.krate)
     }
 
-    /// What the crate `krate` keeps of what an item of it takes and gives: `None` for a crate this
-    /// one does not link.
-    fn kept_of(&self, krate: CrateKey) -> Option<&Addressed> {
-        if krate == self.key {
-            Some(&self.own)
-        } else {
-            self.linked.get(&krate)
-        }
+    /// Whether the crate `krate` keeps what this one does: it is this one, or generated with it.
+    pub fn alike(&self, krate: CrateKey) -> bool {
+        self.alike.contains(&krate)
     }
 }

@@ -1,5 +1,5 @@
-//! What a call hands and is given where another crate generated its function apart from this one:
-//! that crate holds a shared reference, or what a `Cow` borrows, as the value where it reads no
+//! What a call hands and is given where its function is a published translation's, which another
+//! build generated: that crate holds a shared reference, or what a `Cow` borrows, as the value where it reads no
 //! address of one, and this one as the `Ref` of where it lies. What passes the call inside
 //! another type is walked as what holds a pinned `Cow` is (`given_within.rs`), each such reference
 //! made the other side's.
@@ -205,7 +205,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let CallItem::Function(symbol) = &call.item else {
             return false;
         };
-        symbol.krate != self.krate.key
+        !self.addressed.alike(symbol.krate)
             && self
                 .index
                 .function(*symbol)
@@ -250,7 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// What `function`, another crate's, declares `declared`, at `actual`, with a stand-in for each
+    /// What `function`, a published translation's, declares `declared`, at `actual`, with a stand-in for each
     /// value inside it the two crates hold otherwise, and `actual`: what the reference is to where
     /// it is itself passed as the value, as one not `kept` is. None where they hold it alike.
     pub(super) fn parts_apart(
@@ -261,7 +261,7 @@ impl<'a> TsCodegen<'_, 'a> {
         toward: Toward,
     ) -> Option<(Type, Type)> {
         let krate = function.symbol.krate;
-        if krate == self.krate.key || matches!(function.code, Code::Island(_)) {
+        if self.addressed.alike(krate) || matches!(function.code, Code::Island(_)) {
             return None;
         }
         let (declared, actual) = match (declared, actual) {

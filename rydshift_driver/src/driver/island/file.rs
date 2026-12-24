@@ -173,6 +173,7 @@ impl FileCrate {
             root: resolved(&self.file)?,
             features: BTreeSet::new(),
             out_dir: PathBuf::new(),
+            fresh: false,
         };
         // A single file has no dependencies.
         let program = Program {

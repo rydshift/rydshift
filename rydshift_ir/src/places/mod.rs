@@ -6,6 +6,7 @@
 //! variable stays where it is while the variable is assigned (`storage.rs`).
 
 mod addressed;
+mod asked;
 mod bound;
 mod boxes;
 mod callables;
@@ -36,7 +37,8 @@ pub use roots::{
     referring_local, scoped_value, temporary,
 };
 
-pub use addressed::{Addressed, CrateAddresses};
+pub use addressed::{Addressed, CrateAddresses, OwnAddressed};
+pub use asked::{AddressedKind, Asked};
 pub use dereferenced::dereferenced_calls;
 pub use formatted::{
     formatted_elements, formatted_guard, formatted_reference, only_places, read_again,
@@ -215,6 +217,28 @@ impl Addresses {
                     .map(|(holder, _)| holder.clone()),
             )
             .collect()
+    }
+
+    /// The types of the pointers made of places the back end cannot name, at the types the crate
+    /// instances them at, and whether one of them is of any type.
+    pub fn unnamed(&self) -> (Vec<Type>, bool) {
+        let made = self
+            .unplaced
+            .iter()
+            .map(|(made, _)| made)
+            .chain(self.handed.iter().map(|(_, made, _)| made))
+            .chain(self.through.iter().map(|(_, part)| part))
+            .chain(self.changed.iter().map(|(changed, _)| changed));
+        let mut named = Vec::new();
+        let mut any = false;
+        for instance in made.flat_map(|made| self.instances.instanced(made)) {
+            if instance.mentions_parameters() {
+                any = true;
+            } else if !named.contains(&instance) {
+                named.push(instance);
+            }
+        }
+        (named, any)
     }
 
     /// Refuses, with `message`, each pointer made of a place the back end cannot name whose

@@ -28,7 +28,7 @@ pub struct BoxedAlike {
 }
 
 impl BoxedAlike {
-    /// Those of `krate`, with the boxes the crates it links hold as cells.
+    /// Those of `krate`, with the boxes the crates it is generated with and links hold as cells.
     pub fn of(krate: &Crate) -> Result<Self, String> {
         let items = || krate.modules.iter().flat_map(|module| module.items.iter());
         let mut walk = Walk::default();
@@ -39,6 +39,7 @@ impl BoxedAlike {
             .linked
             .iter()
             .flat_map(|linked| linked.addressed.cells())
+            .chain(krate.addressed.cells())
         {
             walk.boxed.insert(held.clone());
         }

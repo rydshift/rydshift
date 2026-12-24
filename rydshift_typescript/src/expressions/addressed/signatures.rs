@@ -242,14 +242,13 @@ impl<'ir> TsCodegen<'ir, '_> {
         }
     }
 
-    /// Notes each type parameter the struct or enum `symbol`, one of the crate's, holds a shared
-    /// reference to a value of, where at `arguments` that is of a type whose place the crate keeps:
-    /// the field holds the place at every type once the parameter is addressed.
+    /// Notes, of the struct or enum `symbol`, generated with the crate's code, at `arguments`, each
+    /// type parameter it holds a shared reference to a value of, or what stands for it there, where
+    /// the crate keeps the place of the one and not of the other: the field is one of both.
     pub(crate) fn keeps_generic_fields(&self, symbol: SymbolId, arguments: &[Type]) {
-        if symbol.krate != self.krate.key
-            || !arguments
-                .iter()
-                .any(|argument| self.addressed_pointee(argument))
+        if arguments.is_empty()
+            || self.addressed.own().set().is_empty()
+            || !self.addressed.alike(symbol.krate)
         {
             return;
         }
@@ -265,14 +264,35 @@ impl<'ir> TsCodegen<'ir, '_> {
             field.ty.shared_pointees(&mut referred);
         }
         for parameter in &referred {
-            if !matches!(parameter, Type::Parameter(_)) || self.addressed_pointee(parameter) {
+            if !matches!(parameter, Type::Parameter(_)) {
                 continue;
             }
             let held = adt.field_type(parameter, arguments, &[]);
-            if self.addressed_pointee(&held) {
-                self.addresses.borrow_mut().through(parameter.clone(), held);
+            if held == *parameter || !self.held_by_value(&held) {
+                continue;
             }
+            let (unkept, kept) = match (
+                self.addressed.own().holds(parameter),
+                self.addressed_pointee(&held),
+            ) {
+                (false, true) => (parameter.clone(), held),
+                (true, false) => (held, parameter.clone()),
+                (true, true) | (false, false) => continue,
+            };
+            self.addresses.borrow_mut().through(unkept, kept);
         }
+    }
+
+    /// Whether `declared`, a field of a struct or an enum, is a reference to a type parameter's
+    /// value whose place the crate keeps, and `held`, the field at a type of the struct or enum,
+    /// one to an object, which lies in itself.
+    pub(crate) fn lends_generic_object(&self, declared: &Type, held: &Type) -> bool {
+        matches!((declared, held), (
+            Type::Reference { mutable: false, pointee: parameter },
+            Type::Reference { mutable: false, pointee: object },
+        ) if matches!(**parameter, Type::Parameter(_))
+            && self.addressed.own().holds(parameter)
+            && !self.held_by_value(object))
     }
 
     /// Whether `declared`, a field of a struct or an enum, refers to a type parameter's value whose

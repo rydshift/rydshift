@@ -130,3 +130,75 @@ impl Crate {
         )
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::capacity::{CapacityReads, StringCapacity};
+    use crate::decisions::{Chosen, Decided, Decisions};
+    use crate::operator::Overflow;
+    use crate::places::Addressed;
+    use crate::symbol::{CrateKey, SymbolTable};
+    use crate::translation::{Bounds, Panics};
+    use crate::types::Type;
+    use crate::{Crate, CrateKind, Origin, Program, TableGroup, TargetFamily};
+
+    fn empty(addressed: Addressed) -> Crate {
+        let key = CrateKey(1);
+        Crate {
+            name: "empty".to_owned(),
+            key,
+            source_files: Vec::new(),
+            std_source: None,
+            payload_identities: None,
+            composed_identities: Vec::new(),
+            origin: Origin::Package { published: None },
+            island: crate::island::home::IslandHome::None,
+            island_payloads: Vec::new(),
+            island_proofs: Vec::new(),
+            island_objects: Vec::new(),
+            kind: CrateKind::Library,
+            decisions: Decisions::new(
+                Decided {
+                    overflow: Overflow::Checked,
+                    bounds: Bounds::Checked,
+                    chosen: Chosen::default(),
+                },
+                Vec::new(),
+            ),
+            program: Program {
+                panics: Panics::Throw,
+                chosen: Chosen::default(),
+                string_capacity: StringCapacity::Unobserved,
+            },
+            integer_sites: Vec::new(),
+            target_family: TargetFamily::Other,
+            table_group: TableGroup::Generic,
+            modules: Vec::new(),
+            capacity: CapacityReads::default(),
+            held: crate::held::HeldItems::default(),
+            linked: Vec::new(),
+            addressed,
+            symbols: SymbolTable::new(key),
+            layouts: crate::layout::Layouts::default(),
+            crossing_closures: Vec::new(),
+            plain_values: Vec::new(),
+            closure_instances: Vec::new(),
+            value_instances: Vec::new(),
+            linked_closure_instances: Vec::new(),
+            linked_value_instances: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn a_crate_crosses_to_a_back_end_with_what_the_program_addresses() -> Result<(), String> {
+        let addressed = Addressed::default()
+            .grown(vec![Type::Str], vec![Type::Bool])
+            .unwrap_or_default()
+            .with_cells(vec![Type::Char]);
+        let bytes =
+            crate::wire::to_vec(&empty(addressed.clone())).map_err(|error| error.to_string())?;
+        let crossed: Crate = crate::wire::from_slice(&bytes).map_err(|error| error.to_string())?;
+        assert_eq!(crossed.addressed, addressed);
+        Ok(())
+    }
+}

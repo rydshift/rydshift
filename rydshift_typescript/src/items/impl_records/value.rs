@@ -160,11 +160,12 @@ impl<'a> TsCodegen<'_, 'a> {
             // iterator's items as the iterator holds them.
             let standard = matches!(trait_ref.trait_id, TraitId::Std(_));
             let called = if standard {
-                CalledWith::Either
+                self.yielded_item(&trait_ref.self_ty)
+                    .map_or(CalledWith::Either, CalledWith::Items)
             } else {
                 CalledWith::Reference
             };
-            let outer = self.valued_callables.replace(called);
+            let outer = self.valued_callables.replace(called.clone());
             let mut own = self
                 .member_generics(
                     member_generics,
@@ -184,7 +185,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }),
                     &self.js,
                 );
-            self.valued_callables.set(outer);
+            self.valued_callables.replace(outer);
             if hashes {
                 own.dictionaries.clear();
                 own.glue.clear();
@@ -457,7 +458,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 &function.generics,
                 Clone::clone,
             );
-            self.valued_callables.set(outer);
+            self.valued_callables.replace(outer);
             properties.push((
                 value_case(&symbol.name),
                 self.js
