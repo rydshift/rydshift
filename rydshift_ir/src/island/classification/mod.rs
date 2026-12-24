@@ -18,6 +18,7 @@ pub mod refusals;
 pub mod shape;
 
 use crate::island::home::ReadOrder;
+use crate::island::lent_layouts::LentLayout;
 use crossing::Crossing;
 use handles::HandleType;
 use homes::Home;
@@ -242,6 +243,8 @@ pub struct Candidate {
     /// Whether its answer says where a shared reference it gives back to a value it was lent
     /// refers among its arguments.
     pub lent_values: crossing::LentValues,
+    /// Where the parts of what it is lent lie, where a reference it gives back may be into one.
+    pub lent_layouts: Vec<LentLayout>,
     pub home: Home,
     /// A type in what it takes and gives that is as wide as a pointer, as Rust names it.
     pub pointer_sized: Option<String>,

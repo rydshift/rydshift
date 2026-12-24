@@ -8,7 +8,7 @@ mod codec_parameters;
 mod instances;
 mod lent;
 mod objects;
-mod placed;
+pub(crate) mod placed;
 mod proxied;
 mod standard_wire;
 mod stepped_items;
@@ -39,6 +39,7 @@ use super::runtime::island_codecs::CodecMethod;
 use super::runtime::types::RuntimeType;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
 use lent::Lent;
+use placed::Placing;
 use proxied::{CallProxies, SLOT_MOVING, SLOT_READING};
 use wire::untyped;
 
@@ -273,7 +274,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // An answer that refers into what was lent to change is found among the places of each
         // parameter, and the codecs they are written with find the parts of what they write.
         let placing = self.lends_to_change(output);
-        let outer_placing = self.placing.replace(placing);
+        let outer_placing = self.placing.replace(Placing::of(placing, export));
         let mut lent_places = Vec::new();
         // Each argument is written in the order the export reads them.
         let mut chunks = Vec::new();

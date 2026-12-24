@@ -314,7 +314,7 @@ pub struct Library {
     /// layouts and codecs it needs and hands (`Extras`).
     pub extras: Vec<(SymbolId, RecordPlace)>,
     /// The symbols by which a crate that reaches them reaches its island functions
-    /// (`island::home::island_symbols`).
+    /// (`island::reaching::island_symbols`).
     pub island_symbols: Vec<SymbolId>,
     /// Its types whose values stay in its island.
     pub opaque: Vec<SymbolId>,

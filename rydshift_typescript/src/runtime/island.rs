@@ -23,6 +23,8 @@ pub enum IslandMember {
     Passed,
     /// A shared reference to an object, which is that object.
     Referred,
+    /// A slice lent, which a reference given back may be into.
+    LentRun,
     /// The call in bytes itself, which gives its answer to read.
     Send,
     /// The same, for a function that is lent values to change.

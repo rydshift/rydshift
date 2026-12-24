@@ -161,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // Codecs that find the parts of what they write are the call's own.
         if matches!(crossing, Crossing::Island)
-            && !self.placing.get()
+            && !self.places_answer()
             && let Some(name) = self.island_codecs.borrow().get(ty)
         {
             return self.js.ident(name);
@@ -218,7 +218,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if !matches!(crossing, Crossing::Island)
             || open
             || scoped
-            || self.placing.get()
+            || self.places_answer()
             || !parameters.is_empty()
         {
             return codec;

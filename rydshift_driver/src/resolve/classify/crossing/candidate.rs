@@ -300,6 +300,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
             crossing,
             order,
             lent_values,
+            lent_layouts: match lent_values {
+                LentValues::Placed => self.lent_layouts(def, &inputs, env),
+                LentValues::Copied => Vec::new(),
+            },
             home: home(tcx, def, self.shared)?,
             pointer_sized: walked.pointer_sized,
             records: walked.records,

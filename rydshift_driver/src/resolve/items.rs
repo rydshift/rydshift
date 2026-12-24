@@ -359,6 +359,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
                         goes_home: entry.goes_home.clone(),
                         lent_text: entry.lent_text,
                         lent_values: entry.lent_values,
+                        lent_layouts: entry.lent_layouts.clone(),
                     },
                     body,
                     proxied,
@@ -370,6 +371,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
                     goes_home: entry.goes_home.clone(),
                     lent_text: entry.lent_text,
                     lent_values: entry.lent_values,
+                    lent_layouts: entry.lent_layouts.clone(),
                 }),
             },
             Through::Instances(exported) => {

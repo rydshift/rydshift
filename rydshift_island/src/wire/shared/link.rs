@@ -2,6 +2,7 @@
 
 use super::super::held::Held;
 use super::super::homes::Home;
+use super::super::located::Target;
 use super::{Change, Input, Keeps, Linked, Malformed, Released, Writing, foreign};
 
 macro_rules! link {
@@ -12,7 +13,8 @@ macro_rules! link {
             use crate::__rydshift_extern_std::{boxed::Box, thread, vec::Vec};
 
             use super::{
-                Change, Held, Home, Input, Keeps, Linked, Malformed, Released, Writing, foreign,
+                Change, Held, Home, Input, Keeps, Linked, Malformed, Released, Target, Writing,
+                foreign,
             };
 
             /// The references the island holds for the program, and where the value lent to the
@@ -217,13 +219,13 @@ macro_rules! link {
                     Ok(None)
                 }
 
-                fn size(&self) -> Option<usize> {
+                fn located(&self, target: Target) -> Option<Vec<u32>> {
                     if let Some(first) = self.strong.first() {
-                        return Some(size_of_val(&**first));
+                        return first.located(target);
                     }
                     let at = self.lent.filter(|_| self.loans > 0)?;
                     // SAFETY: as in `anchored`, the value lent to a call still running lives.
-                    Some(size_of_val(unsafe { &*at }))
+                    unsafe { &*at }.located(target)
                 }
 
                 fn counts(&self) -> (usize, usize) {

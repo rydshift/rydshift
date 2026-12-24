@@ -347,6 +347,7 @@ mod tests {
             goes_home: Vec::new(),
             lent_text: LentText::Copied,
             lent_values: Default::default(),
+            lent_layouts: Vec::new(),
         }
     }
 
@@ -406,6 +407,7 @@ mod tests {
             goes_home: Vec::new(),
             lent_text: LentText::Copied,
             lent_values: Default::default(),
+            lent_layouts: Vec::new(),
         };
         let text = [Type::Str];
         assert_eq!(

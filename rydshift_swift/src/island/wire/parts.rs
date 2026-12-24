@@ -3,6 +3,7 @@
 //! the place of the field at a position, of the variant the value is for an enum.
 
 use rydshift_ir::adt::{AdtKind, Fields, Variant};
+use rydshift_ir::island::reaching::gives_placed_values;
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -36,8 +37,9 @@ fn number(index: usize) -> Expression {
 }
 
 impl SwiftCodegen<'_> {
-    /// Whether an island function of the crate gives back a mutable reference into what it was
-    /// lent to change, which the codecs of what crosses find the parts of what they write for.
+    /// Whether an island function of the crate gives back a reference into what it was lent, a
+    /// mutable one or a shared one whose address may be read, which the codecs of what crosses
+    /// find the parts of what they write for.
     pub(super) fn answers_in_place(&self) -> bool {
         let answers = |function: &Function| {
             matches!(function.code, Code::Island(_))
@@ -46,12 +48,12 @@ impl SwiftCodegen<'_> {
                     &|symbol| self.context.index.adt(symbol).and_then(|adt| adt.fields()),
                 )
         };
-        self.context
-            .krate
-            .modules
-            .iter()
-            .flat_map(|module| &module.items)
-            .any(|item| match item {
+        let items = || {
+            let modules = self.context.krate.modules.iter();
+            modules.flat_map(|module| &module.items)
+        };
+        gives_placed_values(items())
+            || items().any(|item| match item {
                 Item::Function(function) => answers(function),
                 Item::Impl(implementation) => implementation.functions.iter().any(answers),
                 Item::Trait(trait_item) => trait_item
@@ -73,12 +75,12 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<Statement> {
         let mut body = Vec::new();
-        for variant in &fields.variants {
+        for (number_of, variant) in fields.variants.iter().enumerate() {
             let mut found = Vec::new();
             for (position, field) in variant.fields.iter().enumerate() {
                 let field_ty = field_type(&field.ty);
                 let place = self.field_place(
-                    (fields.kind, variant),
+                    (fields.kind, number_of, variant),
                     position,
                     (ty, &self.swift_type(&field_ty, Some(span))?),
                     self.island_codec(&field_ty, span)?,
@@ -143,7 +145,7 @@ impl SwiftCodegen<'_> {
     /// struct's by its name, an enum's by binding the variant's fields and making it again.
     fn field_place(
         &self,
-        (kind, variant): (AdtKind, &Variant),
+        (kind, number_of, variant): (AdtKind, usize, &Variant),
         position: usize,
         (record, field): (&SwiftType, &SwiftType),
         codec: Expression,
@@ -224,37 +226,47 @@ impl SwiftCodegen<'_> {
             Runtime::Island(IslandType::Parts)
                 .value()
                 .member("field")
-                .call_with(vec![
-                    Argument {
-                        label: None,
-                        value: Expression::name(PLACE),
-                    },
-                    Argument {
-                        label: None,
-                        value: codec,
-                    },
-                    Argument {
-                        label: Some("get".to_owned()),
-                        value: Expression::Closure {
-                            params: vec![(RECORD.to_owned(), record.clone())],
-                            throws: None,
-                            output: field.clone(),
-                            body: get,
+                .call_with(
+                    [
+                        Argument {
+                            label: None,
+                            value: Expression::name(PLACE),
                         },
-                    },
-                    Argument {
-                        label: Some("set".to_owned()),
-                        value: Expression::Closure {
-                            params: vec![
-                                (RECORD.to_owned(), record.clone()),
-                                (LEFT.to_owned(), field.clone()),
-                            ],
-                            throws: None,
-                            output: record.clone(),
-                            body: set,
+                        Argument {
+                            label: None,
+                            value: codec,
                         },
-                    },
-                ]),
+                    ]
+                    .into_iter()
+                    .chain((number_of > 0).then(|| Argument {
+                        label: Some("variant".to_owned()),
+                        value: number(number_of),
+                    }))
+                    .chain([
+                        Argument {
+                            label: Some("get".to_owned()),
+                            value: Expression::Closure {
+                                params: vec![(RECORD.to_owned(), record.clone())],
+                                throws: None,
+                                output: field.clone(),
+                                body: get,
+                            },
+                        },
+                        Argument {
+                            label: Some("set".to_owned()),
+                            value: Expression::Closure {
+                                params: vec![
+                                    (RECORD.to_owned(), record.clone()),
+                                    (LEFT.to_owned(), field.clone()),
+                                ],
+                                throws: None,
+                                output: record.clone(),
+                                body: set,
+                            },
+                        },
+                    ])
+                    .collect(),
+                ),
         )
     }
 }

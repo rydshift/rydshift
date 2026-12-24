@@ -81,7 +81,10 @@ public struct IslandReader {
     /// writes them (`lent_values.rs`): where in the answer its value is, and what of `lent`, the
     /// program's references by where in the arguments each value was written, it is to or into, or
     /// where the island has it. How many bytes they are is the last `u32`.
-    mutating func givenLentValues(_ lent: [Swift.Int: [Any]]) throws(Panic) {
+    mutating func givenLentValues(
+        _ lent: [Swift.Int: [IslandLentValue]], _ layouts: IslandLentLayouts = IslandLentLayouts([], []),
+        shared: (UInt64) -> IslandLentValue? = { _ in nil }
+    ) throws(Panic) {
         let counted = bytes.count - 4
         guard counted >= at, let length = IslandReader.word(bytes, counted), length <= counted - at else {
             fatalError("rydshift: the island's answer does not say how many bytes say where its references refer")
@@ -91,7 +94,7 @@ public struct IslandReader {
         var given: [Swift.Int: [IslandGivenReference]] = [:]
         while entries.at < entries.bytes.count {
             let answered = try entries.length()
-            given[answered, default: []].append(try IslandGivenReference(reading: &entries, lent))
+            given[answered, default: []].append(try IslandGivenReference(reading: &entries, lent, layouts, shared))
         }
         bytes.removeSubrange(start...)
         givenReferences = given

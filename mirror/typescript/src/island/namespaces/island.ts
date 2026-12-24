@@ -124,7 +124,7 @@ export {
   u8,
   usize,
 } from "../codec.ts";
-export { addressed, givingLentValues, passed, referred } from "../held-wires.ts";
+export { addressed, givingLentValues, lentRun, passed, referred } from "../held-wires.ts";
 export {
 	array,
 	finish,

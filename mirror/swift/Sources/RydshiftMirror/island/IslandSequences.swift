@@ -48,13 +48,19 @@ extension IslandCodecs {
             },
             // An element, and a run of them that is one slice of its ring.
             parts: IslandParts(
-                part: IslandParts.listed(VecDeque<Element>.self, element) { (deque: VecDeque<Element>, index: Swift.Int) in
-                    Swift.UInt(index) < deque.len ? deque.place(index) : nil
-                }.part,
+                part: { (place: IslandPlace, index: Swift.Int) -> IslandPlace? in
+                    let deque = place.held(VecDeque<Element>.self)
+                    return Swift.UInt(index) < deque.len ? IslandParts.referred(deque.place(index), element) : nil
+                },
                 range: { (place: IslandPlace, start: Swift.Int, count: Swift.Int) -> Any? in
                     let deque = place.held(VecDeque<Element>.self)
                     let first = deque.slot(start)
                     return MutSlice(deque: deque, first..<(first + count))
+                },
+                element: { (place: IslandPlace, index: Swift.Int, laid: IslandLentRow) -> PlaceAddress? in
+                    let deque = place.held(VecDeque<Element>.self)
+                    guard case .row(let row) = laid, Swift.UInt(index) < deque.len else { return nil }
+                    return deque.slotPlace(deque.slot(index), row)
                 }))
     }
 
@@ -69,10 +75,13 @@ extension IslandCodecs {
                 for held in try IslandCodecs.repeated(element, try reader.length(), &reader) { list.pushBack(held) }
                 return list
             },
-            parts: IslandParts.listed(LinkedList<Element>.self, element) { (list: LinkedList<Element>, index: Swift.Int) in
+            parts: IslandParts.listed(LinkedList<Element>.self, element, { (list: LinkedList<Element>, index: Swift.Int) in
                 let places = list.places
                 return index < places.count ? places[index] : nil
-            })
+            }, lying: { (list: LinkedList<Element>, index: Swift.Int, row: IslandLentRow) -> PlaceAddress? in
+                guard case .payload(let offset) = row else { return nil }
+                return list.elementPlace(index, offset)
+            }))
     }
 
     /// `BinaryHeap<T>`: the vector it is.
@@ -86,6 +95,12 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> BinaryHeap<Element> in
                 keys.made(try vector.decode(&reader))
-            })
+            },
+            parts: IslandParts.listed(BinaryHeap<Element>.self, element, { (heap: BinaryHeap<Element>, index: Swift.Int) in
+                index < heap.values.count ? RawPointers.fixed(heap.values[index]) : nil
+            }, lying: { (heap: BinaryHeap<Element>, index: Swift.Int, laid: IslandLentRow) -> PlaceAddress? in
+                guard case .row(let row) = laid else { return nil }
+                return heap.data.elementPlace(index, row)
+            }))
     }
 }

@@ -35,7 +35,9 @@ public struct IslandWriter {
     /// Where a call whose answer may give back a reference to what it lends writes each shared
     /// reference the program has the place of, by where its value starts, which another's may
     /// too, as a value's first field does (`IslandLentValues.swift`).
-    var lentValues: [Swift.Int: [Any]]?
+    var lentValues: [Swift.Int: [IslandLentValue]]?
+    /// Where the parts of what the call lends lie, for a reference given back into one.
+    var lentLayouts = IslandLentLayouts([], [])
     /// Whether text is written with the storage it is in, as a call lends it; bytes that stand
     /// for a value alone, as the corpus's, are written as text of its own.
     var placesText = true

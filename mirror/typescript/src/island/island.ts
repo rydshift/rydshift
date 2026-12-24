@@ -445,7 +445,9 @@ export function sendChanging(island: Island, name: string, writer: Writer, chang
 	reader.lentTexts = writer.lentTexts;
 	reader.lentRuns = writer.lentRuns;
 	reader.lentErrors = writer.lentErrors;
-	if (writer.lentValues !== undefined) readGivenReferences(reader, writer.lentValues);
+	if (writer.lentValues !== undefined) {
+		readGivenReferences(reader, writer.lentValues, writer.lentLayouts, writer.sharedValues);
+	}
 	changed(reader);
 	return reader;
 }

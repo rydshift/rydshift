@@ -42,6 +42,13 @@ extension LinkedList {
         tail.map { (node: Node) in placed(node, offset) }
     }
 
+    /// Where the element at `index` lies, `offset` bytes into its node.
+    func elementPlace(_ index: Swift.Int, _ offset: Swift.UInt) -> PlaceAddress? {
+        var node = head
+        for _ in 0..<index { node = node?.next }
+        return node.map { (held: Node) in PlaceAddress(held, offset: offset) }
+    }
+
     /// `iter` and `iter_mut`, of the place of each element where it lies.
     public func iterPlaced(_ offset: Swift.UInt) -> Elements<MutRef<Held>> {
         var gathered: [MutRef<Held>] = []

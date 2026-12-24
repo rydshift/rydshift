@@ -11,8 +11,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use rydshift_ir::LinkedLocations;
 use rydshift_ir::backend::{Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
-use rydshift_ir::island::home::{IslandHome, reaches_island_functions, releases_island_values};
+use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::island::manifest::{Built, Manifest, Unit};
+use rydshift_ir::island::reaching::{reaches_island_functions, releases_island_values};
 use rydshift_ir::link::read_library;
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SpanLocations, SymbolId};
 

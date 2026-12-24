@@ -29,6 +29,7 @@ mod given;
 mod instances;
 mod kept_lent;
 mod lending;
+mod lent_layouts;
 mod lived;
 mod normalized;
 mod order;

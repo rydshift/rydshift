@@ -78,6 +78,7 @@ pub(in crate::resolve) fn instances(
                 goes_home: exported.entry.goes_home.clone(),
                 lent_text: exported.entry.lent_text,
                 lent_values: exported.entry.lent_values,
+                lent_layouts: exported.entry.lent_layouts.clone(),
             },
             proxied,
         });

@@ -13,6 +13,7 @@ impl IslandMember {
             Self::GivingLentValues => "givingLentValues",
             Self::Passed => "passed",
             Self::Referred => "referred",
+            Self::LentRun => "lentRun",
             Self::Send => "send",
             Self::SendChanging => "sendChanging",
             Self::GoesHome => "goesHome",

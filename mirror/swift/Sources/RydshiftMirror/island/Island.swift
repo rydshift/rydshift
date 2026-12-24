@@ -80,7 +80,7 @@ public enum Island {
         calling(export)
         try ended(entries, try outcome(entries))
         var reader = try answer(entries)
-        if let lent = writer.lentValues { try reader.givenLentValues(lent) }
+        if let lent = writer.lentValues { try reader.givenLentValues(lent, writer.lentLayouts) { IslandLinks.lent(entries.key.description, $0) } }
         return reader
     }
 
@@ -103,7 +103,7 @@ public enum Island {
         switch try outcome(entries) {
         case .returned:
             var reader = try answer(entries)
-            if let lent = writer.lentValues { try reader.givenLentValues(lent) }
+            if let lent = writer.lentValues { try reader.givenLentValues(lent, writer.lentLayouts) { IslandLinks.lent(entries.key.description, $0) } }
             try changed(&reader)
             return reader
         case .panicked:

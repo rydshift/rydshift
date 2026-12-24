@@ -127,6 +127,7 @@ impl Resolver<'_> {
                             goes_home: entry.goes_home.clone(),
                             lent_text: entry.lent_text,
                             lent_values: entry.lent_values,
+                            lent_layouts: entry.lent_layouts.clone(),
                         }),
                     }),
                     reachable: false,

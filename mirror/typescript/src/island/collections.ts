@@ -15,7 +15,8 @@ import { LinkedList, pushBack as pushBackLinkedList } from "../collections/linke
 import { iterMut as listPlaces } from "../collections/linked-list/records.ts";
 import { elements, place as dequePlace, ringOf, slot, VecDeque, zeroSized } from "../collections/vec-deque/vec-deque.ts";
 import { sliceMut } from "../vec/indexing.ts";
-import { misplaced, placedParts } from "./parts.ts";
+import { type Lent, misplaced, type Parted, placedParts } from "./parts.ts";
+import { ref } from "../lang/ref.ts";
 import type { BuildHasher } from "../hash/build.ts";
 import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
@@ -117,6 +118,13 @@ export function linkedList<T>(element: Wire<T>): Wire<LinkedList<T>> {
   };
 }
 
+/** The part a key or an element a collection keeps in order is, which nothing is lent to change. */
+function keyPart(entry: { readonly key: unknown } | undefined, wire: Parted): Lent | undefined {
+  if (entry === undefined) return undefined;
+  const { key } = entry;
+  return { place: ref(() => key, () => misplaced("a key")), wire };
+}
+
 /** The deque's elements in order, in an array that holds its buffer. */
 function intoBuffer<T>(deque: VecDeque<T>): T[] {
   const held = elements(deque);
@@ -127,6 +135,10 @@ function intoBuffer<T>(deque: VecDeque<T>): T[] {
 export function binaryHeap<T>(element: Wire<T>, order: PartialOrd<T> | undefined): Wire<BinaryHeap<T>> {
   const values = ownedVec(element);
   return {
+    ...placedParts(
+      (held): held is BinaryHeap<unknown> => held instanceof BinaryHeap,
+      (heap, index) => index < heap.values.length ? keyPart({ key: heap.values[index] }, element) : undefined,
+    ),
     encode(writer, heap) {
       values.encode(writer, heap.values);
     },
@@ -163,7 +175,8 @@ export function hashMap<K, V, S>(
     ...placedParts(
       (held): held is HashMap<unknown, unknown, unknown> => held instanceof HashMap,
       (map, index) => {
-        if (index === 0 || index % 2 === 1) return undefined;
+        if (index === 0) return undefined;
+        if (index % 2 === 1) return keyPart([...map.store.entries()][(index - 1) / 2]?.pair, key);
         const found = hashValues(map).values[index / 2 - 1];
         return found === undefined ? undefined : { place: found.value, wire: value };
       },
@@ -191,6 +204,11 @@ export function hashSet<T, S>(
 ): Wire<HashSet<T, S>> {
   const map = hashMap(element, present, state, hash, eq, build, group);
   return {
+    // What builds its hashers, then each element.
+    ...placedParts(
+      (held): held is HashSet<unknown, unknown> => held instanceof HashSet,
+      (set, index) => index === 0 ? undefined : keyPart([...set.map.store.entries()][index - 1]?.pair, element),
+    ),
     encode(writer, set) {
       map.encode(writer, set.map);
     },
@@ -205,7 +223,10 @@ export function btreeMap<K, V>(key: Wire<K>, value: Wire<V>, keyOrd: Ord<K> | un
     ...placedParts(
       (held): held is BTreeMap<unknown, unknown> => held instanceof BTreeMap,
       (tree, index) => {
-        if (index % 2 === 0) return undefined;
+        if (index % 2 === 0) {
+          const entry = [...tree][index / 2];
+          return keyPart(entry === undefined ? undefined : { key: entry[0] }, key);
+        }
         const found = treeValues(tree).values[(index - 1) / 2];
         return found === undefined ? undefined : { place: found.value, wire: value };
       },
@@ -240,6 +261,13 @@ export function btreeSet<T>(element: Wire<T>, ord: Ord<T> | undefined): Wire<BTr
   const order = ord ?? unordered<T>();
   const map = btreeMap(element, present, order);
   return {
+    ...placedParts(
+      (held): held is BTreeSet<unknown> => held instanceof BTreeSet,
+      (set, index) => {
+        const entry = [...set.map][index];
+        return keyPart(entry === undefined ? undefined : { key: entry[0] }, element);
+      },
+    ),
     encode(writer, set) {
       map.encode(writer, set.map);
     },

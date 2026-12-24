@@ -125,7 +125,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     Linked::Strong => IslandMember::Shared,
                     Linked::Weak => IslandMember::Weak,
                 }),
-                [self.island_instance(), part(0)],
+                [self.island_instance(), part(0)]
+                    .into_iter()
+                    .chain(self.shared_kind(arguments)),
             ),
             // A buffer of vectored io the island hands the program is the bytes it views.
             (Carried::Message(Message::IoSlice), Crossing::Island) => self.crossing_wire(

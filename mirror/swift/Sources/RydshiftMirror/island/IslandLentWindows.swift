@@ -90,22 +90,28 @@ extension IslandCodecs {
     /// crosses: it crosses as the value. What comes back to a value the call lent is the program's
     /// own reference (`IslandLentValues.swift`), and one to the island's own memory lies there; any
     /// other is a reference of no place the program names, whose address is refused where it is read.
-    public static func heldValue<Value>(_ value: IslandCodec<Value>) -> IslandCodec<MutRef<Value>> {
+    public static func heldValue<Value>(_ value: IslandCodec<Value>, _ kind: Swift.String) -> IslandCodec<MutRef<Value>> {
         IslandCodec(
             encode: { (reference: MutRef<Value>, writer: inout IslandWriter) throws(Panic) in
-                writer.lentValues?[writer.bytes.count, default: []].append(reference)
+                writer.lend(
+                    IslandLentValue(
+                        reference: reference, kind: kind, place: IslandParts.referred(reference, value),
+                        lying: { reference.placeAddress }))
                 try value.encode(reference.value, &writer)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> MutRef<Value> in
                 let given = reader.takeGivenReference()
                 let read = try value.decode(&reader)
                 switch given {
-                case .lent(let noted, let path) where path.isEmpty:
+                case .lent(let own, let parts):
                     // Of the references whose values were written there, the one to a value of this type.
-                    return noted.lazy.compactMap { (noted: Any) in noted as? MutRef<Value> }.first ?? RawPointers.fixed(read)
+                    if let lent = own.lazy.compactMap({ $0.reference as? MutRef<Value> }).first { return lent }
+                    guard let part = parts.first(where: { $0.place.read() is Value }) else { return RawPointers.fixed(read) }
+                    let reference = MutRef<Value>(get: { part.place.held(Value.self) }, set: { (left: Value) in part.place.put(left) })
+                    return part.lying.map { reference.placed(at: $0) } ?? reference
                 case .island(let address):
                     return RawPointers.fixed(read, at: IslandGivenReference.place(address))
-                case .lent, .shared, nil:
+                case nil:
                     return RawPointers.fixed(read)
                 }
             })
@@ -113,9 +119,16 @@ extension IslandCodecs {
 
     /// `&[T]` the program holds where it lies, as a `MutSlice`, inside a value that crosses: what
     /// comes back of a run it lent is its own window of it.
-    public static func heldSlice<Element>(_ element: IslandCodec<Element>) -> IslandCodec<MutSlice<Element>> {
+    public static func heldSlice<Element>(_ element: IslandCodec<Element>, _ kind: Swift.String) -> IslandCodec<MutSlice<Element>> {
         IslandCodec(
             encode: { (value: MutSlice<Element>, writer: inout IslandWriter) throws(Panic) in
+                writer.lend(
+                    IslandLentValue(
+                        reference: value, kind: kind,
+                        place: IslandPlace(
+                            read: { value }, write: { _ in },
+                            parts: IslandParts.elements(element, MutSlice<Element>.self) { $0 }),
+                        lying: { nil }))
                 let shared = value.shared
                 if let allocation = try writer.runLength(shared) {
                     IslandLentWindows.lent(value, allocation, first: shared.startIndex)

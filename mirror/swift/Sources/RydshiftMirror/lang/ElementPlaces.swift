@@ -258,14 +258,20 @@ extension BTreeMap {
         kv.node.elementsLying.address(Swift.Int(row.node))
     }
 
+    /// Where the key or the value of `kv` lies.
+    func entryPlace(_ kv: TreeHandle<MapKey, Payload>, _ row: NodeRow, key: Swift.Bool) -> PlaceAddress {
+        let index = Swift.UInt(kv.index)
+        return nodePlace(kv, row).at(key ? row.keys &+ index &* row.key : row.values &+ index &* row.value)
+    }
+
     /// The place of the key of `kv`, where it lies.
     func rowKeyPlace(_ kv: TreeHandle<MapKey, Payload>, _ row: NodeRow) -> MutRef<MapKey> {
-        RawPointers.fixed(kv.key, at: nodePlace(kv, row).at(row.keys &+ Swift.UInt(kv.index) &* row.key))
+        RawPointers.fixed(kv.key, at: entryPlace(kv, row, key: true))
     }
 
     /// The place of the value of `kv`, where it lies.
     func rowValuePlace(_ kv: TreeHandle<MapKey, Payload>, _ row: NodeRow) -> MutRef<Payload> {
-        place(kv).placed(at: nodePlace(kv, row).at(row.values &+ Swift.UInt(kv.index) &* row.value))
+        place(kv).placed(at: entryPlace(kv, row, key: false))
     }
 
     /// `get` and `get_mut`, of the place where the value lies.

@@ -31,6 +31,18 @@ fn to_own<Value>(at: u32, value: &Value) -> Vec<u8> {
     written
 }
 
+/// What it writes of one into the allocation of `link`, down the parts `path`.
+fn to_shared(at: u32, link: u64, path: &[u32]) -> Vec<u8> {
+    let count = u32::try_from(path.len()).unwrap_or(u32::MAX);
+    let mut written = at.to_le_bytes().to_vec();
+    written.push(2);
+    written.extend(link.to_le_bytes());
+    for number in [count].iter().chain(path) {
+        written.extend(number.to_le_bytes());
+    }
+    written
+}
+
 /// `answer`, then `given`, each a reference it gave, then how many bytes those are.
 fn answered(answer: &[u8], given: &[Vec<u8>]) -> Vec<u8> {
     let given = given.concat();
@@ -159,5 +171,24 @@ fn what_an_allocation_of_the_islands_alone_holds_is_its_own() -> Result<(), Faul
     let shared = Rc::new(12_u16);
     let output = answer(|answer| Encode::encode(&&*shared, answer))?;
     assert_eq!(output, answered(&[12, 0], &[to_own(0, &*shared)]));
+    Ok(())
+}
+
+#[test]
+fn a_reference_into_a_shared_allocation_names_its_link() -> Result<(), Fault> {
+    // Link 77, lent, with the value, a pair, and one strong reference the program holds besides.
+    let mut arguments = 77_u64.to_le_bytes().to_vec();
+    arguments.extend([1, 1, 3, 4, 0]);
+    arguments.extend(1_u64.to_le_bytes());
+    arguments.extend(0_u64.to_le_bytes());
+    let _frame = Frame::enter(&arguments);
+    let held = Held::new();
+    let pair: &Rc<(u8, u16)> = lent(&arguments, &held)?;
+    let output = answer(|answer| {
+        Encode::encode(&&**pair, answer)?;
+        Encode::encode(&&pair.1, answer)
+    })?;
+    let given = [to_shared(0, 77, &[]), to_shared(3, 77, &[1])];
+    assert_eq!(output, answered(&[3, 4, 0, 4, 0], &given));
     Ok(())
 }

@@ -8,6 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
 
 use super::FreshNames;
+use super::layouts::kind;
 use crate::SwiftCodegen;
 use crate::island::wire::codecs;
 use crate::runtime::island::{Codec, IslandMember};
@@ -113,7 +114,7 @@ impl SwiftCodegen<'_> {
             // Each says where it lies itself.
             Type::Str | Type::Slice(_) | Type::TraitObject(_) => borrowed,
             _ if mutable_reference_is_object(pointee) => {
-                codecs(Codec::Referred).call(vec![borrowed])
+                codecs(Codec::Referred).call(vec![borrowed, kind(pointee)])
             }
             _ => codecs(Codec::Passed).call(vec![borrowed]),
         }

@@ -47,9 +47,10 @@ public struct PointerKey: Comparable, Sendable {
 }
 
 extension RawPointers {
-    /// The address of an object, 0 for `nil`.
+    /// The address of an object, 0 for `nil`: where the island has it, of one of an island's own.
     @inlinable public static func objectAddress(_ object: AnyObject?) -> Swift.UInt {
         guard let object else { return 0 }
+        if let placed = PlacedObjects.address(object) { return placed }
         return Swift.UInt(bitPattern: Unmanaged<AnyObject>.passUnretained(object).toOpaque())
     }
 

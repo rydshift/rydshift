@@ -19,6 +19,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
+use super::binding::layouts::kind;
 use crate::SwiftCodegen;
 use crate::runtime::island::{Codec, IslandMember};
 use crate::runtime::{IslandType, Runtime};
@@ -143,7 +144,8 @@ impl SwiftCodegen<'_> {
                 && self.written_as_place(ty)
                 && let Type::Slice(element) = &**pointee =>
             {
-                let held = codecs(Codec::HeldSlice).call(vec![self.island_codec(element, span)?]);
+                let held = codecs(Codec::HeldSlice)
+                    .call(vec![self.island_codec(element, span)?, kind(pointee)]);
                 let shares = rydshift_ir::island::shared::holds_shared(pointee, &|symbol| {
                     self.context.index.adt(symbol).and_then(|adt| adt.fields())
                 });
@@ -171,7 +173,7 @@ impl SwiftCodegen<'_> {
                 } else {
                     value
                 };
-                Some(codecs(Codec::HeldValue).call(vec![value]))
+                Some(codecs(Codec::HeldValue).call(vec![value, kind(pointee)]))
             }
             // What is borrowed crosses as what it borrows, which a shared borrow is in Swift, and
             // an allocation shared with the island inside it is lent for the call.
@@ -259,6 +261,9 @@ impl SwiftCodegen<'_> {
                             value: held?,
                         },
                     ];
+                    if matches!(linked, StdType::Rc | StdType::Weak) {
+                        arguments.push(Argument::unlabelled(kind(value)));
+                    }
                     // Which kind of once cell it is, which differs where it is initialized
                     // from within its own closure.
                     if let once @ (StdType::OnceCell | StdType::OnceLock) = linked {

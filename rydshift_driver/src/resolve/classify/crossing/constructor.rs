@@ -84,6 +84,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             order: ReadOrder::default(),
             // A constructor is lent nothing, so what it gives refers to nothing it was lent.
             lent_values: LentValues::Copied,
+            lent_layouts: Vec::new(),
             pointer_sized: walked.pointer_sized,
             records: walked.records,
             handles: walked.handles,

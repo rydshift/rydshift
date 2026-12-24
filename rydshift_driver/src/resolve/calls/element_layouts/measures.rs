@@ -222,6 +222,19 @@ impl<'tcx> Measures<'_, 'tcx> {
         }
     }
 
+    /// How what `holder` holds lies, where it is a collection of the standard library's whose types
+    /// name no parameter.
+    pub(in crate::resolve) fn known_layout(
+        self,
+        holder: Ty<'tcx>,
+        span: Span,
+    ) -> Option<ElementLayout> {
+        match self.laid_elements(self.held_layout(holder)?, span)? {
+            LaidElements::Known(layout) => Some(layout),
+            LaidElements::Handed(_) => None,
+        }
+    }
+
     /// How what `holder` holds lies, where it is a collection of the standard library's.
     pub(super) fn held_layout(self, holder: Ty<'tcx>) -> Option<Measured<'tcx>> {
         std_type_of(self.resolver.tcx, holder)

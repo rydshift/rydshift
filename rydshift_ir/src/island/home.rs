@@ -1,89 +1,16 @@
 //! A function that is not translated, as the IR carries it: rustc compiles it for a target of
 //! the back end's choosing, and generated code reaches it through an export.
 
-use std::collections::BTreeSet;
-
 use super::classification::crossing::LentValues;
 use super::classification::proxies::{Answered, Handed, Receiver};
-use crate::adt::Representation;
+use super::lent_layouts::LentLayout;
 use crate::body::Body;
 use crate::call::{CallItem, TypeIdentity};
 use crate::expression::{Expression, ExpressionKind};
 use crate::generics::GenericParamId;
-use crate::item::{Code, Function, Item};
 use crate::symbol::SymbolId;
 use crate::types::{FloatType, IntType, Type};
 use crate::walk_ref::visit_expression;
-
-/// Whether any function of `items` is reached through an island.
-pub fn has_island_functions<'item>(items: impl IntoIterator<Item = &'item Item>) -> bool {
-    let is_island = |function: &Function| matches!(function.code, Code::Island(_));
-    items.into_iter().any(|item| match item {
-        Item::Function(function) => is_island(function),
-        Item::Impl(implementation) => implementation.functions.iter().any(is_island),
-        Item::Trait(trait_item) => trait_item
-            .methods
-            .iter()
-            .filter_map(|method| method.default.as_ref())
-            .any(is_island),
-        Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => false,
-    })
-}
-
-/// Whether any of `items` that `reached` names is an island function or holds one, counting
-/// only the members `reached` names of an inherent impl.
-pub fn reaches_island_functions<'item>(
-    items: impl IntoIterator<Item = &'item Item>,
-    reached: &BTreeSet<SymbolId>,
-) -> bool {
-    island_symbols(items)
-        .iter()
-        .any(|symbol| reached.contains(symbol))
-}
-
-/// Whether any of `items` that `reached` names is a type the island holds whose values generated
-/// code lets go of through it, which the crate's code calls the island to drop.
-pub fn releases_island_values<'item>(
-    items: impl IntoIterator<Item = &'item Item>,
-    reached: &BTreeSet<SymbolId>,
-) -> bool {
-    items.into_iter().any(|item| {
-        matches!(item, Item::Adt(adt)
-            if reached.contains(&adt.symbol)
-                && matches!(&adt.representation, Representation::Opaque(opaque)
-                    if opaque.drop.is_some()))
-    })
-}
-
-/// The symbols of `items` by which a crate reaches an island function: an inherent impl's island
-/// functions, and every other item that is one or holds one.
-pub fn island_symbols<'item>(items: impl IntoIterator<Item = &'item Item>) -> Vec<SymbolId> {
-    let mut symbols = Vec::new();
-    for item in items {
-        match item {
-            Item::Impl(implementation) if implementation.trait_ref.is_none() => {
-                symbols.extend(
-                    implementation
-                        .functions
-                        .iter()
-                        .filter(|function| matches!(function.code, Code::Island(_)))
-                        .map(|function| function.symbol),
-                );
-            }
-            Item::Adt(_)
-            | Item::TypeAlias(_)
-            | Item::Constant(_)
-            | Item::Function(_)
-            | Item::Trait(_)
-            | Item::Impl(_) => {
-                if has_island_functions(std::iter::once(item)) {
-                    symbols.push(item.symbol());
-                }
-            }
-        }
-    }
-    symbols
-}
 
 /// Where the island a crate's generated code calls into is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
@@ -223,6 +150,8 @@ pub struct IslandExport {
     pub goes_home: Vec<u32>,
     pub lent_text: LentText,
     pub lent_values: LentValues,
+    /// Where the parts of what it is lent lie, where `lent_values` places it.
+    pub lent_layouts: Vec<LentLayout>,
 }
 
 /// How an export is lent text and runs of elements: with the allocation of the program's each lies
@@ -273,6 +202,21 @@ pub enum Reached {
     },
     /// Through an export for each instance the program makes of a generic function.
     Instances(Box<Instances>),
+}
+
+impl Reached {
+    /// Each export the function is reached through.
+    pub fn exports(&self) -> impl Iterator<Item = &IslandExport> {
+        let (one, each) = match self {
+            Reached::Whole(export) | Reached::Proxies { export, .. } => (Some(export), None),
+            Reached::Instances(instances) => (None, Some(instances)),
+        };
+        one.into_iter().chain(
+            each.into_iter()
+                .flat_map(|instances| &instances.each)
+                .map(|instance| &instance.export),
+        )
+    }
 }
 
 /// The instances of a generic island function the program makes, each an export of its own.

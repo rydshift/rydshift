@@ -4,7 +4,8 @@
 use super::cells;
 use super::forget::Forget;
 use super::handle::Address;
-use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
+use super::located::Target;
+use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length, lent_values};
 use crate::__rydshift_extern_std::convert::TryFrom;
 
 pub mod wide;
@@ -81,6 +82,12 @@ pub trait Held {
 
     fn write(&self, output: &mut Vec<u8>) -> Result<(), TooLong>;
 
+    /// The path of parts to `target` in the value, where it is there: nowhere in one that has no
+    /// parts of its own, as text and a value that stays in the island.
+    fn located(&self, _target: Target) -> Option<Vec<u32>> {
+        None
+    }
+
     /// Gives the cells of `numbers` in the value, which is where it stays, their addresses, and
     /// each shared allocation in it what the program makes references of.
     fn place(&self, numbers: Vec<u64>);
@@ -139,6 +146,10 @@ impl<Value: Decode + Encode + Give + Forget> Held for Value {
 
     fn kept(input: &Input<'_>) -> Option<*const Value> {
         <Value as Decode>::kept(input)
+    }
+
+    fn located(&self, target: Target) -> Option<Vec<u32>> {
+        lent_values::part_of(self, target)
     }
 
     fn write(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
@@ -325,6 +336,10 @@ impl<Element: Decode + Encode + Give + Forget> Held for [Element] {
 
     fn read(input: &mut Input<'_>) -> Result<Box<[Element]>, Malformed> {
         Box::<[Element]>::decode(input)
+    }
+
+    fn located(&self, target: Target) -> Option<Vec<u32>> {
+        lent_values::part_of_run(self, target)
     }
 
     fn write(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {

@@ -272,6 +272,7 @@ pub(super) fn choose<'classification>(
                             goes_home: candidate.crossing.goes_home(),
                             lent_text: lent_text(classification, *root),
                             lent_values: candidate.lent_values,
+                            lent_layouts: candidate.lent_layouts.clone(),
                             params: candidate.names.clone(),
                         },
                         forwarded: forwarded(candidate),
@@ -288,6 +289,7 @@ pub(super) fn choose<'classification>(
                                     goes_home: candidate.crossing.goes_home(),
                                     lent_text: lent_text(classification, *root),
                                     lent_values: candidate.lent_values,
+                                    lent_layouts: candidate.lent_layouts.clone(),
                                     params: candidate.names.clone(),
                                 },
                                 forwarded: (!candidate.proxies.is_empty())

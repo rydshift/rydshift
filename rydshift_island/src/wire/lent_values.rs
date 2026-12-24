@@ -44,8 +44,9 @@ enum Refers {
     Lent { read_at: u32, path: Vec<u32> },
     /// To the island's own memory, at an address.
     Island(usize),
-    /// Into an allocation both sides share, whose value the island has a copy of.
-    Shared,
+    /// To the value of an allocation both sides share, by its link, or the part of it the path
+    /// leads to.
+    Shared { link: u64, path: Vec<u32> },
 }
 
 /// What one call notes: where its arguments lie and how many bytes they are, what it lent, the
@@ -161,7 +162,17 @@ unsafe fn find_in_run<Element: Forget>(
     target: Target,
 ) -> Option<Vec<u32>> {
     // SAFETY: as the caller says, `at` is the first of `count` elements held for the call.
-    let elements = unsafe { slice::from_raw_parts(at.cast::<Element>(), count) };
+    part_of_run(
+        unsafe { slice::from_raw_parts(at.cast::<Element>(), count) },
+        target,
+    )
+}
+
+/// The path of parts to `target` in `elements`, whose first is which of them it is in.
+pub(super) fn part_of_run<Element: Forget>(
+    elements: &[Element],
+    target: Target,
+) -> Option<Vec<u32>> {
     let found = |index: usize| {
         let mut path = Vec::from([u32::try_from(index).ok()?]);
         path.extend(part_of(elements.get(index)?, target)?);
@@ -169,14 +180,14 @@ unsafe fn find_in_run<Element: Forget>(
     };
     // The element it lies in, where it lies in one, and otherwise what one of them owns.
     target
-        .past(at.addr())
+        .past(elements.as_ptr().addr())
         .and_then(|past| past.checked_div(size_of::<Element>()))
         .and_then(found)
-        .or_else(|| (0..count).find_map(found))
+        .or_else(|| (0..elements.len()).find_map(found))
 }
 
 /// The path of parts to `target` in `value`, none where it is the value itself.
-fn part_of<Value: Forget>(value: &Value, target: Target) -> Option<Vec<u32>> {
+pub(super) fn part_of<Value: Forget>(value: &Value, target: Target) -> Option<Vec<u32>> {
     let mut walker = Walker::locating(target);
     walker.visit(value);
     walker.located().map(|Found { path, .. }| path)
@@ -229,20 +240,28 @@ pub(super) fn given<Value: ?Sized>(value: &Value, output: &mut Vec<u8>) {
             })
         });
         let refers = lent.unwrap_or_else(|| {
-            if super::shared::holds(address) {
-                Refers::Shared
-            } else {
-                Refers::Island(address)
-            }
+            super::shared::located(target).map_or(Refers::Island(address), |(link, path)| {
+                Refers::Shared { link, path }
+            })
         });
         call.given.push((output.len(), refers));
     });
 }
 
+fn count(count: usize) -> Result<u32, TooLong> {
+    u32::try_from(count).map_err(|_| TooLong(count))
+}
+
+/// Writes how many parts are on `path`, then each, a `u32`.
+fn write_path(path: &[u32], output: &mut Vec<u8>) -> Result<(), TooLong> {
+    count(path.len())?.encode(output)?;
+    path.iter().try_for_each(|step| step.encode(output))
+}
+
 /// Writes after the answer, which starts `answer` bytes into `output`, each reference it gave:
 /// where in `output` its value is, a `u32`, and where it refers, a byte for which way and then
-/// where what it was lent was read with the path of parts from there, each a `u32` after how many
-/// there are, or the island's address; then how many bytes all of that is.
+/// where what it was lent was read or the link of a shared allocation, with the path of parts from
+/// there, or the island's address; then how many bytes all of that is.
 pub fn write_given(output: &mut Vec<u8>, answer: usize) -> Result<(), TooLong> {
     let given = CALLS.with_borrow_mut(|calls| {
         calls
@@ -250,7 +269,6 @@ pub fn write_given(output: &mut Vec<u8>, answer: usize) -> Result<(), TooLong> {
             .map(|call| mem::take(&mut call.given))
             .unwrap_or_default()
     });
-    let count = |count: usize| u32::try_from(count).map_err(|_| TooLong(count));
     let start = output.len();
     for (at, refers) in &given {
         count(at.checked_add(answer).ok_or(TooLong(*at))?)?.encode(output)?;
@@ -258,8 +276,7 @@ pub fn write_given(output: &mut Vec<u8>, answer: usize) -> Result<(), TooLong> {
             Refers::Lent { read_at, path } => {
                 0_u8.encode(output)?;
                 read_at.encode(output)?;
-                count(path.len())?.encode(output)?;
-                path.iter().try_for_each(|step| step.encode(output))?;
+                write_path(path, output)?;
             }
             Refers::Island(address) => {
                 1_u8.encode(output)?;
@@ -267,7 +284,11 @@ pub fn write_given(output: &mut Vec<u8>, answer: usize) -> Result<(), TooLong> {
                     .map_err(|_| TooLong(*address))?
                     .encode(output)?;
             }
-            Refers::Shared => 2_u8.encode(output)?,
+            Refers::Shared { link, path } => {
+                2_u8.encode(output)?;
+                link.encode(output)?;
+                write_path(path, output)?;
+            }
         }
     }
     count(output.len().saturating_sub(start))?.encode(output)

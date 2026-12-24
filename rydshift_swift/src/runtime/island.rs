@@ -394,6 +394,10 @@ impl Codec {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum IslandType {
     Island,
+    /// Where the parts of what a call lends lie, and of one type.
+    LentLayouts,
+    LentLayout,
+    LentRow,
     Codec,
     Codecs,
     Entries,
@@ -451,6 +455,9 @@ impl IslandType {
             IslandType::Placed => "IslandPlaced",
             IslandType::Place => "IslandPlace",
             IslandType::Parts => "IslandParts",
+            IslandType::LentLayouts => "IslandLentLayouts",
+            IslandType::LentLayout => "IslandLentLayout",
+            IslandType::LentRow => "IslandLentRow",
             IslandType::Payloads => "IslandPayloads",
             IslandType::Reader => "IslandReader",
             IslandType::Writer => "IslandWriter",

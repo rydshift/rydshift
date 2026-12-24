@@ -42,15 +42,15 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
 | [Closures and function values](closures.md) | 40 of 40 | 40 of 40 | 0 of 40 | 0 of 40 |
 | [Collections and slices](collections.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
-| [Crates, dependencies and layouts](crates.md) | 45 of 45 | 45 of 45 | 0 of 45 | 0 of 45 |
+| [Crates, dependencies and layouts](crates.md) | 47 of 47 | 47 of 47 | 0 of 47 | 0 of 47 |
 | [Drops and ownership](drops.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
 | [Expressions, items and values](language.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Files, processes, I/O and the environment](system.md) | 33 of 33 | 33 of 33 | 0 of 33 | 0 of 33 |
 | [Formatting](formatting.md) | 28 of 28 | 28 of 28 | 0 of 28 | 0 of 28 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
-| [Islands](islands.md) | 172 of 172 | 172 of 172 | 0 of 172 | 0 of 172 |
+| [Islands](islands.md) | 176 of 176 | 176 of 176 | 0 of 176 | 0 of 176 |
 | [Iterators](iterators.md) | 69 of 69 | 69 of 69 | 0 of 69 | 0 of 69 |
-| [Memory, layouts and pointers](memory.md) | 84 of 84 | 84 of 84 | 0 of 84 | 0 of 84 |
+| [Memory, layouts and pointers](memory.md) | 86 of 86 | 86 of 86 | 0 of 86 | 0 of 86 |
 | [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 19 of 19 | 39 of 39 | n/a | n/a |
@@ -60,5 +60,5 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
 | [Translation settings and decisions](settings.md) | 58 of 58 | 44 of 44 | 0 of 42 | 0 of 42 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1195 of 1195 | 1193 of 1193 | 0 of 1136 | 0 of 1136 |
+| Total | 1203 of 1203 | 1201 of 1201 | 0 of 1144 | 0 of 1144 |
 <!-- capabilities: end -->

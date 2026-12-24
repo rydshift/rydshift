@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::wire::{decoded, encoded, inout};
+use super::layouts::lent_layouts;
 use super::lent::Call;
 use super::proxied::{CallProxies, SLOT_MOVING};
 use super::{FreshNames, export_call, island_member};
@@ -115,7 +116,8 @@ impl SwiftCodegen<'_> {
         let begun = island_member(begin).call(Vec::new());
         let begun = Some(match export.lent_values {
             LentValues::Copied => begun,
-            LentValues::Placed => island_member(IslandMember::GivingLentValues).call(vec![begun]),
+            LentValues::Placed => island_member(IslandMember::GivingLentValues)
+                .call(vec![begun, lent_layouts(&export.lent_layouts)]),
         });
         let mut body = vec![if written.is_empty() {
             Statement::Let {

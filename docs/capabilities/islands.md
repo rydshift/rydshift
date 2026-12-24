@@ -11,6 +11,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_addresses` | held | held | not held | not held |
 | `fixtures_islands::island_borrowing_records` | held | held | not held | not held |
 | `fixtures_islands::island_borrows` | held | held | not held | not held |
+| `fixtures_islands::island_boxes` | held | held | not held | not held |
 | `fixtures_islands::island_built` | held | held | not held | not held |
 | `fixtures_islands::island_bytes` | held | held | not held | not held |
 | `fixtures_islands::island_capacities` | held | held | not held | not held |
@@ -33,6 +34,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_generic_handles` | held | held | not held | not held |
 | `fixtures_islands::island_generics` | held | held | not held | not held |
 | `fixtures_islands::island_given_handles` | held | held | not held | not held |
+| `fixtures_islands::island_given_references` | held | held | not held | not held |
 | `fixtures_islands::island_going_home` | held | held | not held | not held |
 | `fixtures_islands::island_handles` | held | held | not held | not held |
 | `fixtures_islands::island_hashed` | held | held | not held | not held |
@@ -107,6 +109,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_addresses` | held | held | not held | not held |
 | `testground_islands::crossed_borrowing_records` | held | held | not held | not held |
 | `testground_islands::crossed_borrows` | held | held | not held | not held |
+| `testground_islands::crossed_boxes` | held | held | not held | not held |
 | `testground_islands::crossed_built` | held | held | not held | not held |
 | `testground_islands::crossed_cells_changing` | held | held | not held | not held |
 | `testground_islands::crossed_cells_referring` | held | held | not held | not held |
@@ -122,6 +125,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_generic_handles` | held | held | not held | not held |
 | `testground_islands::crossed_generics` | held | held | not held | not held |
 | `testground_islands::crossed_given_handles` | held | held | not held | not held |
+| `testground_islands::crossed_given_references` | held | held | not held | not held |
 | `testground_islands::crossed_going_home` | held | held | not held | not held |
 | `testground_islands::crossed_hashed` | held | held | not held | not held |
 | `testground_islands::crossed_held_handles` | held | held | not held | not held |

@@ -32,6 +32,7 @@ use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, thread_local, v
 
 use super::held::Parted;
 use super::kept::Keeps;
+use super::located::Target;
 use super::{Decode, Encode, Fault, Input, Malformed, TooLong};
 
 /// The links the program makes have this bit clear, and those the island makes have it set.
@@ -105,8 +106,8 @@ trait Linked: Any {
     /// Holds one reference more or fewer for the program, and gives the strong one it let go of.
     fn change(&mut self, change: Change) -> Result<Option<Released>, Malformed>;
 
-    /// How many bytes the value is, where the link reaches it.
-    fn size(&self) -> Option<usize>;
+    /// The path of parts to `target` in the value, where the link reaches it and it is there.
+    fn located(&self, target: Target) -> Option<Vec<u32>>;
 
     /// The allocation's strong and weak counts.
     fn counts(&self) -> (usize, usize);
@@ -226,14 +227,15 @@ fn with_links_once<Answer>(mut body: impl FnMut(&mut Links) -> Option<Answer>) -
     }
 }
 
-/// Whether `address` lies in the value of an allocation the program shares.
-pub(super) fn holds(address: usize) -> bool {
+/// The link of the allocation the program shares whose value `target` is, or is a part of, and the
+/// path of parts to it there.
+pub(super) fn located(target: Target) -> Option<(u64, Vec<u32>)> {
     with_links(|links| {
-        let (at, link) = links.addresses.range(..=address).next_back()?;
-        let size = links.entries.get(link)?.0.size()?;
-        address.checked_sub(*at).map(|past| past < size.max(1))
+        links
+            .entries
+            .iter()
+            .find_map(|(link, entry)| Some((*link, entry.0.located(target)?)))
     })
-    .unwrap_or(false)
 }
 
 fn wide(value: usize) -> u64 {

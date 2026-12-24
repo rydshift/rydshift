@@ -23,12 +23,16 @@ import {
 	HAND_WEAK,
 	handedOver,
 	type Link,
+	originOf,
 	Rc,
 	RELEASE_STRONG,
 	Weak,
 	weakHandedOver,
 } from "../rc/rc.ts";
+import { PlaceAddress } from "../lang/address.ts";
+import { ref } from "../lang/ref.ts";
 import { abandon } from "./cells.ts";
+import type { LentValue } from "./given-references.ts";
 import { ask, begin, entryName, type Instance, type Island } from "./island.ts";
 import { detach, finish, type Reader, readU64, readU8, type Wire, type Writer, writeU64, writeU8 } from "./wire.ts";
 
@@ -103,6 +107,8 @@ class IslandLink<T> implements Link<T> {
 		readonly island: Island,
 		readonly id: bigint,
 		readonly value: Wire<T>,
+		/** The name of the value's type, which a reference the island gives back into it is found by. */
+		readonly kind: string,
 	) {}
 
 	/** Calls the support's export `name` with the link and `flags`, and reads its answer. */
@@ -269,7 +275,7 @@ function lentBack<T>(reader: Reader, island: Island, id: bigint, allocation: All
 	}
 	if (reader.showing === 0) {
 		detach(reader);
-		const pointer = new IslandLink(island, id, link.value).foreign(strong ? SURRENDER_STRONG : SURRENDER_WEAK, []);
+		const pointer = new IslandLink(island, id, link.value, link.kind).foreign(strong ? SURRENDER_STRONG : SURRENDER_WEAK, []);
 		home.foreign(strong ? ADOPT_STRONG : ADOPT_WEAK, pointer);
 	}
 	return allocation;
@@ -299,11 +305,11 @@ function linkedTo<T>(link: Link<T>, island: Island): link is IslandLink<T> {
 }
 
 /** The link of `allocation` to `island`, made where it has none. */
-function linkOf<T>(island: Island, allocation: Allocation<T>, value: Wire<T>): IslandLink<T> {
+function linkOf<T>(island: Island, allocation: Allocation<T>, value: Wire<T>, kind: string): IslandLink<T> {
 	const link = allocation.link;
 	if (link === undefined) {
 		const links = linksOf(island);
-		const made = new IslandLink(island, links.next, value);
+		const made = new IslandLink(island, links.next, value, kind);
 		links.next = (links.next + 1n) & (ISLAND_LINK - 1n);
 		links.name(made.id, allocation);
 		allocation.link = made;
@@ -313,14 +319,27 @@ function linkOf<T>(island: Island, allocation: Allocation<T>, value: Wire<T>): I
 	return link;
 }
 
+/** The value of the allocation `island` names `id`, where the program holds it: it lies in the allocation. */
+export function sharedValue(island: Island, id: bigint): LentValue | undefined {
+	const allocation = linksOf(island).allocations.get(id)?.deref();
+	const link = allocation?.link;
+	if (allocation === undefined || !(link instanceof IslandLink) || !link.held) return undefined;
+	return {
+		kind: link.kind,
+		reference: ref(() => allocation.value, (value) => { allocation.value = value; }),
+		wire: link.value,
+		lying: () => new PlaceAddress(originOf(allocation), 0n),
+	};
+}
+
 /** The program's half of the allocation the island names `id`: one whose value it has not read. */
-function allocationOf<T>(island: Island, id: bigint, value: Wire<T>): Allocation<T> {
+function allocationOf<T>(island: Island, id: bigint, value: Wire<T>, kind: string): Allocation<T> {
 	const links = linksOf(island);
 	const found = links.allocations.get(id)?.deref();
 	if (named<T>(found, island)) return found;
 	// One the program lent the island from another crate's (`lentBack`).
 	if (found?.link instanceof IslandLink && named<T>(found, found.link.island)) return found;
-	const link = new IslandLink(island, id, value);
+	const link = new IslandLink(island, id, value, kind);
 	link.held = false;
 	link.given = true;
 	const made: Allocation<T> = Object.assign(Object.create(Object.prototype), { strong: 0, weak: 0, link });
@@ -332,13 +351,13 @@ function allocationOf<T>(island: Island, id: bigint, value: Wire<T>): Allocation
  * The codec of an `Rc` or an `Arc` whose value crosses by `value`, to and from `island`. A
  * reference written while the writer lends is the program's again once the call is over.
  */
-export function shared<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Rc<T>> {
+export function shared<T>(island: Island, value: Wire<T, NoInfer<T>>, kind = ""): Wire<Rc<T>> {
 	return {
 		encode(writer: Writer, handed: Rc<T>): undefined {
 			const allocation = handed.allocation;
 			const home = elsewhere(allocation, island);
 			if (home !== undefined) return lentElsewhere(writer, home, allocation, true, () => handedOver(handed));
-			const link = linkOf(island, allocation, value);
+			const link = linkOf(island, allocation, value, kind);
 			if (writer.handing) {
 				handedOver(handed);
 				link.changed(allocation, HAND_STRONG);
@@ -359,7 +378,7 @@ export function shared<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Rc<T
 		},
 		decode(reader: Reader): Rc<T> {
 			const id = readU64(reader);
-			const found = allocationOf(island, id, value);
+			const found = allocationOf(island, id, value, kind);
 			reader.parts += 1;
 			const link = found.link;
 			if (found.strong === 0 && link !== undefined && linkedTo(link, island)) {
@@ -380,7 +399,7 @@ export function shared<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Rc<T
 }
 
 /** The codec of a `Weak` to a value that crosses by `value`, to and from `island`. */
-export function weak<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Weak<T>> {
+export function weak<T>(island: Island, value: Wire<T, NoInfer<T>>, kind = ""): Wire<Weak<T>> {
 	return {
 		encode(writer: Writer, handed: Weak<T>): undefined {
 			const allocation = handed.allocation;
@@ -389,7 +408,7 @@ export function weak<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Weak<T
 			if (home !== undefined) {
 				return lentElsewhere(writer, home, allocation, false, () => weakHandedOver(handed, allocation));
 			}
-			const link = linkOf(island, allocation, value);
+			const link = linkOf(island, allocation, value, kind);
 			if (writer.handing) {
 				weakHandedOver(handed, allocation);
 				link.changed(allocation, HAND_WEAK);
@@ -413,7 +432,7 @@ export function weak<T>(island: Island, value: Wire<T, NoInfer<T>>): Wire<Weak<T
 		decode(reader: Reader): Weak<T> {
 			if (readU8(reader) === 0) return new Weak<T>(null);
 			const id = readU64(reader);
-			const allocation = lentBack(reader, island, id, allocationOf(island, id, value), false);
+			const allocation = lentBack(reader, island, id, allocationOf(island, id, value, kind), false);
 			reader.parts += 1;
 			if (reader.showing === 0) allocation.weak += 1;
 			return new Weak(allocation);

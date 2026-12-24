@@ -16,6 +16,7 @@ use super::classification::crossing::LentValues;
 use super::classification::handles::{HandleHosting, Instances};
 use super::classification::refusals::CannotCross;
 use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach};
+use super::lent_layouts::LentLayout;
 use super::manifest::IslandBuild;
 use crate::adt::{Opaque, Pointer};
 use crate::backend::{Capabilities, IslandSupport};
@@ -117,6 +118,7 @@ pub struct Entry {
     pub goes_home: Vec<u32>,
     pub lent_text: LentText,
     pub lent_values: LentValues,
+    pub lent_layouts: Vec<LentLayout>,
     pub params: Vec<String>,
 }
 

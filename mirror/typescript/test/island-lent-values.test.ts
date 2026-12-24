@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { u16, u8 } from "../src/island/codec.ts";
-import { type LentValue, readGivenReferences } from "../src/island/given-references.ts";
+import { type LentValue, readGivenReferences, type SharedValues } from "../src/island/given-references.ts";
 import { addressed, givingLentValues, passed, referred } from "../src/island/held-wires.ts";
+import type { LentLayouts } from "../src/island/lent-parts.ts";
 import { keyedParts } from "../src/island/parts.ts";
 import { Reader, type Wire, Writer } from "../src/island/wire.ts";
+import { PlaceAddress } from "../src/lang/address.ts";
 import { cell, type Ref } from "../src/lang/ref.ts";
 import { address } from "../src/ptr/ptr.ts";
 
@@ -25,10 +27,16 @@ function toOwn(at: number, address: number): number[] {
 }
 
 /** A reader of `answer`, whose references refer as each of `given` says, among those `lent`. */
-function answered(answer: number[], given: number[][], lent: ReadonlyMap<number, readonly LentValue[]>): Reader {
+function answered(
+  answer: number[],
+  given: number[][],
+  lent: ReadonlyMap<number, readonly LentValue[]>,
+  layouts?: LentLayouts,
+  shared?: SharedValues,
+): Reader {
   const said = given.flat();
   const reader = new Reader(new Uint8Array([...answer, ...said, ...words(said.length)]));
-  readGivenReferences(reader, lent);
+  readGivenReferences(reader, lent, layouts, shared);
   return reader;
 }
 
@@ -65,8 +73,8 @@ describe("a shared reference an island gives back to what the call lent it", () 
     const first = cell(7);
     const second = cell(8);
     const lent = lending(first, second).lentValues;
-    expect(lent?.get(1)).toEqual([{ kind: "u16", reference: first, wire: u16 }]);
-    expect(lent?.get(3)).toEqual([{ kind: "u16", reference: second, wire: u16 }]);
+    expect(lent?.get(1)).toMatchObject([{ kind: "u16", reference: first }]);
+    expect(lent?.get(3)).toMatchObject([{ kind: "u16", reference: second }]);
     // A call whose answer gives none back notes none.
     const plain = new Writer();
     NUMBER.encode(plain, first);
@@ -110,8 +118,27 @@ describe("a shared reference an island gives back to what the call lent it", () 
     };
     const writer = givingLentValues(new Writer());
     referred(HOLDER, "Holder").encode(writer, holder);
-    const reader = answered([6, 0], [toLent(0, 0, 0)], writer.lentValues ?? new Map());
+    const reader = answered([6, 0], [toLent(0, 0, 0)], writer.lentValues ?? new Map(), {
+      kinds: ["Holder", "Point"],
+      layouts: [{ fields: [[8n, 1]] }, { fields: [[0n, 2]] }],
+    });
+    const at = address(holder) + 8n;
     expect(referred(POINT, "Point").decode(reader)).toBe(inner);
+    expect(address(inner)).toBe(at);
+  });
+
+  it("lies at its field's offset into what was lent, and reads the program's value", () => {
+    const point = { x: 4 };
+    const writer = givingLentValues(new Writer());
+    referred(POINT, "Point").encode(writer, point);
+    const layouts = { kinds: ["Point"], layouts: [{ fields: [[4n, 1]] }] } as const;
+    const x = addressed(u16, "u16").decode(answered([4, 0], [toLent(0, 0, 0)], writer.lentValues ?? new Map(), {
+      kinds: [...layouts.kinds, "u16"],
+      layouts: [...layouts.layouts, undefined],
+    }));
+    expect(address(x)).toBe(address(point) + 4n);
+    point.x = 12;
+    expect(x.v).toBe(12);
   });
 
   it("lies where the island has it where it is an object of the island's own", () => {
@@ -121,11 +148,25 @@ describe("a shared reference an island gives back to what the call lent it", () 
     expect(address(point)).toBe(256n);
   });
 
-  it("has no address the program can read where it is into an allocation both sides share", () => {
-    const reader = answered([7, 0], [[...words(0), 2]], new Map());
-    const shared = NUMBER.decode(reader);
-    expect(shared.v).toBe(7);
-    expect(() => address(shared)).toThrow();
+  it("lies in the allocation both sides share that its link names", () => {
+    const allocation = { value: { x: 3 } };
+    const shared = (link: bigint): LentValue | undefined => link !== 77n ? undefined : {
+      kind: "Point",
+      reference: cell(allocation.value),
+      wire: POINT,
+      lying: () => new PlaceAddress(allocation, 0n),
+    };
+    const into = (link: number, ...path: number[]) => [...words(0), 2, ...words(link, 0, path.length, ...path)];
+    const layouts = { kinds: ["Point", "u16"], layouts: [{ fields: [[2n, 1]] }, undefined] } as const;
+    const point = referred(POINT, "Point").decode(answered([3, 0], [into(77)], new Map(), layouts, shared));
+    expect(point).toBe(allocation.value);
+    expect(address(point)).toBe(address(allocation));
+    const x = NUMBER.decode(answered([3, 0], [into(77, 0)], new Map(), layouts, shared));
+    expect(address(x)).toBe(address(allocation) + 2n);
+    // One the program lets go of has no place it can name.
+    const gone = NUMBER.decode(answered([3, 0], [into(5, 0)], new Map(), layouts, shared));
+    expect(gone.v).toBe(3);
+    expect(() => address(gone)).toThrow();
   });
 
   it("is refused where the answer says too little or what there is no way to refer", () => {
@@ -135,7 +176,7 @@ describe("a shared reference an island gives back to what the call lent it", () 
   });
 
   it("is refused where the value it was lent is not of its type", () => {
-    const lent = new Map<number, LentValue[]>([[0, [{ kind: "u16", reference: cell("seven"), wire: u16 }]]]);
+    const lent = new Map<number, LentValue[]>([[0, [{ kind: "u16", reference: cell("seven"), wire: u16, lying: () => undefined }]]]);
     expect(() => NUMBER.decode(answered([7, 0], [toLent(0, 0)], lent))).toThrow();
   });
 });

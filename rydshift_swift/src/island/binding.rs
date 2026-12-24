@@ -8,6 +8,7 @@
 
 mod bytes;
 mod instances;
+pub(super) mod layouts;
 mod lent;
 mod objects;
 mod placed;

@@ -1,6 +1,7 @@
 import { elementParts, type Lent, optionParts, type Parted, resultParts } from "./parts.ts";
-import type { GivenReference, LentValue } from "./given-references.ts";
+import type { GivenReference, LentValue, SharedValues } from "./given-references.ts";
 import type { Island } from "./island.ts";
+import type { LentLayouts } from "./lent-parts.ts";
 import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import type { Ref } from "../lang/ref.ts";
 import type { Option } from "../option/option.ts";
@@ -89,6 +90,10 @@ export class Writer {
    * reference whose address the crate reads, by where its value starts (`held-wires.ts`).
    */
   lentValues: Map<number, LentValue[]> | undefined = undefined;
+  /** Where the parts of what the call lends lie, for a reference given back into one. */
+  lentLayouts: LentLayouts | undefined = undefined;
+  /** The value of an allocation the program shares with the island called. */
+  sharedValues: SharedValues | undefined = undefined;
 }
 
 /** Reads what the island left of one place back into it. */
