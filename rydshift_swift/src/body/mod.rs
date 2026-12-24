@@ -212,6 +212,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// `format_args!` borrows its arguments into, and one a standard trait's object is made over,
     /// whose witnesses take values.
     pub(crate) unread: Vec<SpanId>,
+    /// The spans of the standard calls whose text nothing reads the place of: owned at once, or
+    /// only formatted (`places::shown_values`).
+    pub(crate) shown: Vec<SpanId>,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
@@ -271,6 +274,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             called_with: None,
             std_closures: Vec::new(),
             unread: rydshift_ir::places::formatted_elements(body),
+            shown: rydshift_ir::places::shown_values(body),
         }
     }
 

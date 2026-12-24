@@ -18,6 +18,7 @@ mod published;
 mod ranged;
 mod reached;
 mod roots;
+mod shown;
 mod storage;
 mod temporary_parts;
 
@@ -42,6 +43,7 @@ pub use parameters::{Parameter, Use};
 pub use published::{PublishedAddressed, PublishedItem};
 pub use ranged::indexes;
 pub use reached::reads_place_of;
+pub use shown::shown_values;
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
 pub use temporary_parts::temporary_root;
 

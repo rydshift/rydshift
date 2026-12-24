@@ -1,6 +1,7 @@
 //! Text the standard library makes of bytes, in a crate that reads where text lies: it lies where
 //! they do (`str/PlacedBytesText.swift`), so the bytes are handed as the `MutSlice` that says where
-//! they lie, made so by generating the crate again with slices of bytes addressed.
+//! they lie, made so by generating the crate again with slices of bytes addressed. Text owned at
+//! once or only formatted is made as any other call makes it, as nothing reads where it lies.
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::places::Keeping;
@@ -53,8 +54,9 @@ impl<'ir> Lowering<'ir, '_> {
             .iter()
             .find(|(listed, _, _)| *listed == function)
             .map(|(_, member, panics)| (*member, *panics))?;
-        // The text lies where the bytes do, which is read only where the address of text is.
-        if !self.module.context.addressed.own().holds(&Type::Str) {
+        // The text lies where the bytes do, which is read only where the address of text is, and
+        // not of text owned at once or only formatted.
+        if !self.module.context.addressed.own().holds(&Type::Str) || self.shown.contains(&span) {
             return None;
         }
         let bytes = Type::Slice(Ty::new(Type::Int(IntType::U8)));

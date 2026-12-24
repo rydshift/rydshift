@@ -104,7 +104,7 @@ fn made_of(reference: &Expression) -> Option<&Expression> {
 }
 
 /// The local tuple and the position `args.N` reads.
-fn tuple_element(expression: &Expression) -> Option<(LocalId, usize)> {
+pub(super) fn tuple_element(expression: &Expression) -> Option<(LocalId, usize)> {
     let ExpressionKind::TupleField { base, index } = &uncopied(expression).kind else {
         return None;
     };
@@ -115,7 +115,7 @@ fn tuple_element(expression: &Expression) -> Option<(LocalId, usize)> {
 }
 
 /// The element at `index` of the tuple `local` is bound to by a `let` of the body.
-fn bound_element(body: &Body, local: LocalId, index: usize) -> Option<&Expression> {
+pub(super) fn bound_element(body: &Body, local: LocalId, index: usize) -> Option<&Expression> {
     let mut found = None;
     visit_expression(&body.value, &mut |expression| {
         let ExpressionKind::Block(block) = &expression.kind else {
