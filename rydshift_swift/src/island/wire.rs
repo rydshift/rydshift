@@ -82,6 +82,11 @@ impl SwiftCodegen<'_> {
 
     /// The codec of a value of type `ty`, whose `Value` is the Swift type the back end gives it.
     pub(crate) fn island_codec(&self, ty: &Type, span: SpanId) -> Option<Expression> {
+        self.deeper(|| self.written_codec(ty, span))
+    }
+
+    /// The codec of a value of type `ty`, inside what `island_codec` was asked for.
+    fn written_codec(&self, ty: &Type, span: SpanId) -> Option<Expression> {
         if let Some(scalar) = Scalar::of(ty) {
             return Some(codecs(Codec::Scalar(scalar)));
         }
@@ -129,6 +134,25 @@ impl SwiftCodegen<'_> {
                 Some(codecs(Codec::HandleElements))
             }
             Type::Slice(_) if self.kept_elements(ty) => Some(codecs(Codec::HandleElements)),
+            // A shared slice the program holds where it lies, as the type printer writes it but at
+            // the top of an island's signature, comes back as the program's own window of it.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if !self.signature_value()
+                && self.written_as_place(ty)
+                && let Type::Slice(element) = &**pointee =>
+            {
+                let held = codecs(Codec::HeldSlice).call(vec![self.island_codec(element, span)?]);
+                let shares = rydshift_ir::island::shared::holds_shared(pointee, &|symbol| {
+                    self.context.index.adt(symbol).and_then(|adt| adt.fields())
+                });
+                Some(if shares {
+                    codecs(Codec::Lending).call(vec![held])
+                } else {
+                    held
+                })
+            }
             // What is borrowed crosses as what it borrows, which a shared borrow is in Swift, and
             // an allocation shared with the island inside it is lent for the call.
             Type::Reference {

@@ -71,6 +71,22 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// Whether a shared reference being written, or given a codec, is the value it refers to: at
+    /// the top of an island's signature, which the call converts to and from what the program
+    /// holds; anywhere inside it the program's own type is handed as it is.
+    pub(crate) fn signature_value(&self) -> bool {
+        self.island_signature.get() && self.type_depth.get() <= 1
+    }
+
+    /// `write`, one level deeper inside the type being written.
+    pub(crate) fn deeper<Made>(&self, write: impl FnOnce() -> Made) -> Made {
+        let outer = self.type_depth.get();
+        self.type_depth.set(outer.saturating_add(1));
+        let made = write();
+        self.type_depth.set(outer);
+        made
+    }
+
     /// `write`, which writes the type of a callable: one an island takes is the program's, called as
     /// the program calls it.
     pub(crate) fn called_by_program<Made>(&self, write: impl FnOnce() -> Made) -> Made {

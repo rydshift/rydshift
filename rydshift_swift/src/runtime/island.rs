@@ -190,6 +190,8 @@ pub(crate) enum Codec {
     FmtError,
     Vec,
     Slice,
+    /// A shared slice the program holds where it lies, as a `MutSlice`.
+    HeldSlice,
     Array,
     Option,
     Result,
@@ -311,6 +313,7 @@ impl Codec {
             Codec::FmtError => "fmtError",
             Codec::Vec => "vec",
             Codec::Slice => "slice",
+            Codec::HeldSlice => "heldSlice",
             Codec::Array => "array",
             Codec::Option => "option",
             Codec::Result => "result",
