@@ -87,6 +87,20 @@ impl Addresses {
         }
     }
 
+    /// These, where the crate instances its type parameters at `instances`, which a generation
+    /// asks of before its reads are instanced (`instances_of`).
+    pub fn with_instances(mut self, instances: &ParameterInstances) -> Self {
+        self.instances = instances.clone();
+        self
+    }
+
+    /// The types `ty`, which names type parameters, stands for at the types the crate instances
+    /// them at: `None` where it does not know them all.
+    pub fn instances_of(&self, ty: &Type) -> Option<Vec<Type>> {
+        let instanced = self.instances.instanced(ty);
+        (!instanced.iter().any(Type::mentions_parameters)).then_some(instanced)
+    }
+
     /// The types the crate reads the addresses of pointers to.
     pub fn reads(&self) -> &[Type] {
         &self.read

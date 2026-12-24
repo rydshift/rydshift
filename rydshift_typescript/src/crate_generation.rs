@@ -59,7 +59,9 @@ pub(super) fn generated(
                 lowered.items,
             ),
             kernels: KernelUse::new(lowered.islands),
-            addresses: RefCell::new(Addresses::of(addressed.own(), std::mem::take(&mut read))),
+            addresses: RefCell::new(
+                Addresses::of(addressed.own(), std::mem::take(&mut read)).with_instances(&instances),
+            ),
             addressed: &addressed,
         };
         let files = modules(&context);

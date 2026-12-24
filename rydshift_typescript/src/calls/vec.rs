@@ -255,14 +255,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(value) = values.into_iter().next() else {
                     return self.rejected(span, "rydshift: Box::leak without a box");
                 };
-                // A box that is a cell is already the place, and keeps where it lies.
-                let celled = matches!(receiver_ty, Some(boxed @ Type::Std(StdType::Box, held))
-                    if held.first().is_some_and(|held| boxed_mutable_reference(held, self.index))
-                        && !self.celled_box_type(boxed));
-                return if celled {
-                    self.js.call(self.runtime(RuntimeValue::CellRef), [value])
-                } else {
-                    value
+                // A box that is a cell is already the place, and keeps where it lies; the `&mut`
+                // of an object is the object, which the cell holds.
+                let Some((boxed, Type::Std(StdType::Box, held))) =
+                    receiver_ty.map(|boxed| (boxed, boxed))
+                else {
+                    return value;
+                };
+                let Some(held) = held.first() else {
+                    return value;
+                };
+                let referenced = boxed_mutable_reference(held, self.index);
+                return match (self.celled_box_type(boxed), referenced) {
+                    (false, true) => self.js.call(self.runtime(RuntimeValue::CellRef), [value]),
+                    (true, false)
+                        if !matches!(held, Type::Parameter(_) | Type::Projection { .. }) =>
+                    {
+                        self.js.member(value, "v")
+                    }
+                    (true, true | false) | (false, false) => value,
                 };
             }
             VecFunction::BoxNew => {

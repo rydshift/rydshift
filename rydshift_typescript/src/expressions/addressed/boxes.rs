@@ -1,6 +1,7 @@
 //! Boxes whose addresses the crate reads: a box of a value TypeScript holds by value is a cell,
-//! with an address of its own, every box is one where generic code reads where what its box holds
-//! lies, and a box of a zero-sized value lies at its alignment.
+//! with an address of its own, as generic code's box of a type parameter is where the crate keeps
+//! where it lies, and so the box of each type the parameter is instanced at; a box of a zero-sized
+//! value lies at its alignment.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::CallItem;
@@ -35,34 +36,42 @@ pub(crate) enum PinnedPlace {
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether a box of `held` is a cell, which has an address of its own: where TypeScript holds
-    /// `held` by value and the crate reads the address of such a box. A crate that reads where
-    /// what a box generic code holds lies holds every box as a cell, so that generic code and the
-    /// code that names the type hold one alike; elsewhere generic code holds a box as its value.
+    /// `held` by value and the crate reads the address of such a box. Generic code holds a box of
+    /// a type parameter as a cell where the crate keeps where one lies, and the code that names
+    /// a type the parameter is instanced at holds a box of it as one too, so that both hold it
+    /// alike; elsewhere a box is its value.
     pub(crate) fn celled_box(&self, held: &Type) -> bool {
         // Boxed text lies where its buffer does, as a `&str` of it does in a crate that places
         // text, so the cell is where it lies.
         if *held == Type::Str {
             return self.places_pieces();
         }
-        if matches!(
-            held,
-            Type::Slice(_) | Type::TraitObject(_) | Type::Function { .. }
-        ) {
-            return false;
+        match held {
+            Type::Slice(_) | Type::TraitObject(_) | Type::Function { .. } => false,
+            Type::Parameter(_) | Type::Projection { .. } => {
+                self.addressed.own().holds(&boxed(held))
+            }
+            _ => {
+                (self.held_by_value(held) && self.addressed.own().holds(&boxed(held)))
+                    || self.instances_celled_parameter(held)
+            }
         }
-        if self.cells_every_box() {
-            return true;
-        }
-        !matches!(held, Type::Parameter(_) | Type::Projection { .. })
-            && self.held_by_value(held)
-            && self.addressed.own().holds(&boxed(held))
     }
 
-    /// Whether the crate reads where what a box of a type parameter or a projection holds lies.
-    fn cells_every_box(&self) -> bool {
+    /// Whether `held` is a type the crate instances a type parameter at whose box generic code
+    /// holds as a cell.
+    fn instances_celled_parameter(&self, held: &Type) -> bool {
+        let instances_held = |parameter: &Type| {
+            matches!(parameter, Type::Parameter(_) | Type::Projection { .. })
+                && self
+                    .addresses
+                    .borrow()
+                    .instances_of(parameter)
+                    .is_some_and(|instances| instances.contains(held))
+        };
         self.addressed.own().every().any(|ty| {
-            matches!(ty, Type::Std(StdType::Box, held)
-                if matches!(held.first(), Some(Type::Parameter(_) | Type::Projection { .. })))
+            matches!(ty, Type::Std(StdType::Box, boxed)
+                if boxed.first().is_some_and(instances_held))
         })
     }
 

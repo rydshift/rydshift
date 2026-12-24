@@ -50,7 +50,10 @@ pub(crate) fn generated(
             main_actor: &main_actor,
             decisions: decisions.clone(),
             nothrow: nothrow.clone(),
-            addresses: RefCell::new(Addresses::of(addressed.own(), std::mem::take(&mut read))),
+            addresses: RefCell::new(
+                Addresses::of(addressed.own(), std::mem::take(&mut read))
+                    .with_instances(&instances),
+            ),
             addressed: &addressed,
         };
         let files = generated_modules(&context, krate, items);

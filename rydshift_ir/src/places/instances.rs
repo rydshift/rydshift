@@ -44,14 +44,33 @@ impl ParameterInstances {
         let items = || krate.modules.iter().flat_map(|module| module.items.iter());
         let mut parameters: HashMap<SymbolId, Vec<GenericParamId>> = HashMap::new();
         for item in items() {
-            if let Item::Function(function) = item
-                && !function.reachable
-                && matches!(function.code, Code::Body { .. })
-            {
-                let types = type_parameters(&function.generics);
-                if !types.is_empty() {
-                    parameters.insert(function.symbol, types);
+            match item {
+                Item::Function(function)
+                    if !function.reachable && matches!(function.code, Code::Body { .. }) =>
+                {
+                    let types = type_parameters(&function.generics);
+                    if !types.is_empty() {
+                        parameters.insert(function.symbol, types);
+                    }
                 }
+                // A call of an inherent method hands the impl's type arguments, then its own.
+                Item::Impl(implementation) if implementation.trait_ref.is_none() => {
+                    let own = type_parameters(&implementation.generics);
+                    for function in &implementation.functions {
+                        if function.reachable || !matches!(function.code, Code::Body { .. }) {
+                            continue;
+                        }
+                        let types: Vec<GenericParamId> = own
+                            .iter()
+                            .cloned()
+                            .chain(type_parameters(&function.generics))
+                            .collect();
+                        if !types.is_empty() {
+                            parameters.insert(function.symbol, types);
+                        }
+                    }
+                }
+                _ => {}
             }
         }
         let mut calls: Vec<(SymbolId, &[Type])> = Vec::new();
@@ -149,10 +168,17 @@ fn called_instances(
             }
         }
     }
+    // A parameter that functions share, as an impl's is its methods', is known only where the
+    // calls of every one of them are.
+    let unknown_params: HashSet<GenericParamId> = parameters
+        .iter()
+        .filter(|(symbol, _)| unknown.contains(symbol))
+        .flat_map(|(_, params)| params.iter().cloned())
+        .collect();
     parameters
-        .into_iter()
-        .filter(|(symbol, _)| !unknown.contains(symbol))
-        .flat_map(|(_, params)| params)
+        .into_values()
+        .flatten()
+        .filter(|param| !unknown_params.contains(param))
         .map(|param| {
             let instances = found.remove(&param).unwrap_or_default();
             (param, instances)

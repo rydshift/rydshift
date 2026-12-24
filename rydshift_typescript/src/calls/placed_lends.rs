@@ -429,14 +429,25 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// `part`, which `boxed` holds, is borrowed: it lies in the box, once that is a cell.
+    /// `part`, which `boxed` holds, is borrowed: it lies in the box, once that is a cell. A box of
+    /// a type parameter needs one only where the parameter may stand for a value held by value:
+    /// an object lies in itself.
     pub(crate) fn reached_box(&self, boxed: &Type, part: &Type) {
         let Type::Std(_, held) = boxed else {
             return;
         };
-        if held.first().is_some_and(|held| self.held_by_value(held))
-            && !self.addressed.own().holds(boxed)
-        {
+        let by_value = |held: &Type| match held {
+            Type::Parameter(_) | Type::Projection { .. } => {
+                match self.addresses.borrow().instances_of(held) {
+                    Some(instances) => instances
+                        .iter()
+                        .any(|instance| self.held_by_value(instance)),
+                    None => true,
+                }
+            }
+            _ => self.held_by_value(held),
+        };
+        if held.first().is_some_and(by_value) && !self.addressed.own().holds(boxed) {
             self.addresses
                 .borrow_mut()
                 .through(boxed.clone(), part.clone());

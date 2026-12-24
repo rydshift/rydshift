@@ -88,8 +88,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     let drop = self.runtime_member(RuntimeValue::Io, IO_DROP_ERROR);
                     return Some(self.js.expr_stmt(self.js.call(drop, [value])));
                 }
-                // A box is the value it holds.
-                StdDrop::Boxed => return self.drop_call(arguments.first()?, value),
+                // A box is the value it holds, or the cell of it (`addressed/boxes.rs`).
+                StdDrop::Boxed => {
+                    let held = if *std_type == StdType::Box && self.celled_box_type(ty) {
+                        self.js.member(value, "v")
+                    } else {
+                        value
+                    };
+                    return self.drop_call(arguments.first()?, held);
+                }
                 StdDrop::Field => {
                     return self.drop_call(
                         arguments.first()?,
