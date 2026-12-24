@@ -6,6 +6,9 @@ publish = false
 
 [lib]
 
+[dependencies]
+fixtures_islands_plain_dependency = { path = "../../fixtures/islands_plain_dependency" }
+
 # A case is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }

@@ -23,6 +23,7 @@ mod bounds;
 mod handed;
 mod observed;
 mod recorded;
+mod related;
 
 use self::observed::Unobserved;
 

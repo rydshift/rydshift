@@ -78,3 +78,14 @@ impl<P> Index<P> {
 pub fn shared_total(values: Vec<u32>) -> u32 {
     Index(Sum).all::<Rows>(&Arc::new(Rows(values)))
 }
+
+/// How far into one piece of text another starts, by where each lies, as `nom::Offset` tells.
+pub trait Offset {
+    fn offset(&self, second: &Self) -> usize;
+}
+
+impl Offset for str {
+    fn offset(&self, second: &Self) -> usize {
+        (second.as_ptr() as usize).wrapping_sub(self.as_ptr() as usize)
+    }
+}

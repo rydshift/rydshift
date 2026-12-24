@@ -51,7 +51,7 @@ use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed, Template};
 use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
-use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
+use rustc_middle::ty::{GenericArgsRef, Ty, TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Opaque;
 use rydshift_ir::call::TypeIdentity;
@@ -197,6 +197,8 @@ pub struct Resolver<'tcx> {
     valued_owners: RefCell<FxHashSet<LocalDefId>>,
     /// Where each function value of generic code that names none of its parameters is made.
     plain_values: RefCell<FxHashSet<SpanId>>,
+    /// Whether each function of another crate, at its arguments, turns a pointer into an address.
+    address_readers: RefCell<FxHashMap<(DefId, GenericArgsRef<'tcx>), bool>>,
     /// Whether a worker's message was walked, which only a crate that spawns workers does.
     messages_walked: Cell<bool>,
     /// The closures of linked crates a worker's message may hold, each with a body of the

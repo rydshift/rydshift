@@ -55,8 +55,9 @@ impl<'tcx> BodyScan<'_, 'tcx> {
     }
 
     /// Whether a call of `ty` gives the address of a run or an element of one it is lent, as
-    /// `str::as_ptr` and `ptr::from_ref` do: a raw pointer of it, made by another crate's code,
-    /// whose body is not scanned.
+    /// `str::as_ptr` and `ptr::from_ref` do, a raw pointer of it made by another crate's code, or
+    /// may relate where such runs lie, as code of a crate other than the standard library's that
+    /// turns a pointer into an address does (`related.rs`).
     pub(super) fn may_read_address(&self, ty: Ty<'tcx>) -> bool {
         let Some((function, arguments)) = self.callee(ty) else {
             return false;
@@ -87,13 +88,24 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                 (signature.inputs().to_vec(), Some(signature.output()))
             }
         };
-        output.is_some_and(|output| output.is_raw_ptr())
-            && inputs.into_iter().any(|input| {
-                holds_run(tcx, input)
-                    || self
-                        .lent_in_runs
-                        .contains(&tcx.erase_and_anonymize_regions(input.peel_refs()))
-            })
+        let lent_runs = inputs.into_iter().any(|input| {
+            holds_run(tcx, input)
+                || self
+                    .lent_in_runs
+                    .contains(&tcx.erase_and_anonymize_regions(input.peel_refs()))
+        });
+        // Code of another crate that turns a pointer into an address may relate where the runs
+        // it is lent lie, as `nom::Offset` does of two pieces of text.
+        lent_runs
+            && (output.is_some_and(|output| output.is_raw_ptr())
+                || (!matches!(
+                    tcx.crate_name(function.krate).as_str(),
+                    "core" | "alloc" | "std"
+                ) && self.resolver.reads_addresses(
+                    self.typing_env,
+                    function,
+                    arguments,
+                )))
     }
 
     pub(super) fn mention(&mut self, ty: Ty<'tcx>) {

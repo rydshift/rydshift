@@ -17,10 +17,13 @@ byte that says whether it is in an allocation the island keeps a copy of, and wh
 (`wire/allocations.rs`), and a slice, a vector or a boxed slice says the same after a bit of its
 length (`wire/lend/runs.rs`, `wire/lend/rows.rs`). Both are placed so only for a function
 whose code, or the crate's code it calls, reads the address of text, of a run or of an element of
-one: makes a raw pointer of it, writes one with `{:p}`, or calls a function that gives a raw pointer
-of text it is lent (`IslandExport::lent_text`). A pointer it only reads through, offsets, casts to
-another or tests for null says nothing of where the text lies (`classify/scan/observed.rs`), and
-another crate's code is not read, as text libraries make raw pointers of the text they search. A
+one: makes a raw pointer of it, writes one with `{:p}`, calls a function that gives a raw pointer
+of text it is lent, or lends text or a run to another crate's code that turns a pointer into an
+address, as `nom::Offset` subtracts two pieces' (`IslandExport::lent_text`). That code is read of
+its MIR at the types it is called at, through what it calls outside the standard library; a call
+no body is known for counts as one (`classify/scan/related.rs`). A pointer the function only reads
+through, offsets, casts to another or tests for null says nothing of where the text lies
+(`classify/scan/observed.rs`). A
 function that may give back some of what it is lent, or hand it to what it calls of the program's (a
 closure, a trait object or a method of the crate's traits handed a reference to a run,
 `classify/scan/handed.rs`), is lent it so too, where the program keeps the place of it already

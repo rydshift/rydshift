@@ -190,6 +190,7 @@ pub fn declare_crate(
         closure_spans: RefCell::default(),
         valued_owners: RefCell::default(),
         plain_values: RefCell::default(),
+        address_readers: RefCell::default(),
         messages_walked: Cell::new(false),
         linked_crossing: RefCell::default(),
         messages_owner: Cell::new(None),
