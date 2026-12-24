@@ -15,7 +15,7 @@ private enum Word: TypeLayoutKind {
 private typealias Words = RawPointers.Elements<Int32, Word>
 
 /// A struct that ends in a slice of words, beside a field that takes no bytes.
-private struct Counted {
+private struct CountedWords {
     var marker: ()
     var words: ArraySlice<Int32>
 }
@@ -29,13 +29,13 @@ private struct Named {
     let slice = MutSlice(vector: Vec<Int32>(elements: [1, 2, 3, 4]))
     let tail = slice.window(1..<4)
     let wrapped = try #require(
-        Words.wrapped(tail, in: { Counted(marker: (), words: $0) }, field: { $0.words }))
+        Words.wrapped(tail, in: { CountedWords(marker: (), words: $0) }, field: { $0.words }))
     #expect(Array(wrapped.value.words) == [2, 3, 4])
     wrapped.value.words[wrapped.value.words.startIndex] = 20
     #expect(slice[1] == 20)
     #expect(slice[0] == 1)
     #expect(wrapped.placeAddress?.address == Words.address(tail))
-    #expect(Words.wrapped(nil, in: { Counted(marker: (), words: $0) }, field: { $0.words }) == nil)
+    #expect(Words.wrapped(nil, in: { CountedWords(marker: (), words: $0) }, field: { $0.words }) == nil)
 }
 
 @Test func aTextPointerWrappedReadsAndWritesTheTextWhereItLies() throws {
