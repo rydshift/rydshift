@@ -7,7 +7,7 @@
 mod projected;
 mod selected;
 
-use projected::Targets;
+pub(super) use projected::Targets;
 use selected::LinkedOwners;
 
 use std::collections::{HashMap, HashSet};
@@ -24,7 +24,7 @@ use crate::walk_ref::visit_expression;
 
 /// How many types one read may stand for before it is kept as it is: a function that calls itself
 /// at a type made of its parameter has no end of them.
-const MOST_INSTANCES: usize = 256;
+pub(super) const MOST_INSTANCES: usize = 256;
 
 /// The types each type parameter of a free function or a trait impl of the crate is instanced at.
 #[derive(Clone, Default)]
@@ -130,7 +130,7 @@ impl ParameterInstances {
 }
 
 /// The type parameters `generics` declares, in order.
-fn type_parameters(generics: &Generics) -> Vec<GenericParamId> {
+pub(super) fn type_parameters(generics: &Generics) -> Vec<GenericParamId> {
     generics
         .params
         .iter()

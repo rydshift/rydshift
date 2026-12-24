@@ -222,6 +222,11 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             let made_from_part = parts.first() == Some(source);
             if *std_type == StdType::Box && made_from_part {
+                if self.celled_box(source) {
+                    return self
+                        .js
+                        .call(self.runtime_member(RuntimeValue::Ptr, "boxedCell"), [value]);
+                }
                 return value;
             }
             // A box gives up what it holds to the `Rc` or `Arc` made of it, a cell its value.

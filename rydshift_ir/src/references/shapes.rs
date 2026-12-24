@@ -70,6 +70,7 @@ fn binding_read_symbols(read: &BindingRead, symbols: &mut dyn References) {
 }
 
 pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
+    symbols.ty(ty);
     match ty {
         Type::Reference { pointee, .. }
         | Type::RawPointer { pointee, .. }

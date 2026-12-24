@@ -115,6 +115,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             };
         }
+        let (value, lying) = self.unsized_cell(value, kind, (&operand.ty, &expression.ty));
         if let CoercionKind::FunctionTraitObject { trait_id, vtable } = kind {
             return self.callable_with_vtable(
                 (value, &expression.ty),
@@ -151,6 +152,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.object_within(value, made, types, expression.span);
             }
             let made = self.trait_object(value, made, expression.span);
+            if let Some(lying) = lying {
+                return js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "dynPlaced"),
+                    [made, lying],
+                );
+            }
             return self.placed_object(made, operand, &expression.ty, expression.span);
         }
         if let CoercionKind::Relocated(storage) = kind {

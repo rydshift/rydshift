@@ -94,6 +94,8 @@ export {
 export {
 	boxedGeneric,
 	boxFromRaw,
+	boxObject,
+	boxOfObject,
 	boxPlace,
 	CellClone,
 	CellDefault,

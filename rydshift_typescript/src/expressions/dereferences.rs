@@ -20,7 +20,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A box that is a cell holds its value in the cell.
         if self.celled_box_type(&inner.ty) {
-            return self.js.member(reference, ReferenceField::Value.as_str());
+            return self.cell_value(reference, &inner.ty);
         }
         if let Type::Reference {
             mutable: true,

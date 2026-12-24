@@ -71,7 +71,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if let ExpressionKind::Deref(holder) = &place.kind
             && self.celled_box_type(&holder.ty)
         {
-            return self.compile_expr(holder);
+            let cell = self.compile_expr(holder);
+            return if boxed {
+                cell
+            } else {
+                self.cell_borrowed(cell, &holder.ty)
+            };
         }
         // A box is the value it holds, so what it holds is borrowed where the box is. A trait
         // object is that object, which nothing replaces, and an object a borrow lends itself is

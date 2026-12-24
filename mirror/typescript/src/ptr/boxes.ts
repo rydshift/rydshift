@@ -1,6 +1,6 @@
 // Boxes in a crate that reads their addresses: a box of a value held by value is a cell, which has
 // an address of its own, and a box of a zero-sized value lies at its alignment, as Rust's does.
-import { danglingAt, PlaceAddress } from "../lang/address.ts";
+import { address, danglingAt, fixedPlace, PlaceAddress, placePart } from "../lang/address.ts";
 import type { ErrorRecord } from "../lang/dyn.ts";
 import { boxedCell, isRef, placeOfRef, type Ref } from "../lang/ref.ts";
 import type { Clone, Default } from "../lang/traits.ts";
@@ -47,6 +47,20 @@ export function boxPlace<T>(boxed: Ref<T>): PlaceAddress {
 	return new PlaceAddress(boxed, 0n);
 }
 
+/** The object the box `boxed`, a cell, holds, which lies where the box does. */
+export function boxObject<T extends object>(boxed: Ref<T>): T {
+	const held = boxed.v;
+	placePart(held, boxPlace(boxed));
+	return held;
+}
+
+/** `Box::from_raw` of a pointer to an object, which is that object: the cell a box of it is, where it lies. */
+export function boxOfObject<T extends object>(object: T): Ref<T> {
+	const made = boxedCell(object);
+	placePart(made, fixedPlace(address(object)));
+	return made;
+}
+
 /** `Clone` of a box that is a cell, by `inner`'s of its value: a box of its own. */
 export function CellClone<T>(inner: Clone<T>): Clone<Ref<T>> {
 	return { clone: (boxed, at) => boxedCell(inner.clone(boxed.v, at)) };
@@ -72,6 +86,8 @@ export function CellError(inner: ErrorRecord): ErrorRecord {
  * value lent as `Box::into_raw` made it (`boxLent`).
  */
 export function boxFromRaw<T>(pointer: Ref<T>): Ref<T> {
+	// Generic code is handed a pointer to an object as that object.
+	if (!isRef<unknown>(pointer)) return boxOfObject(pointer);
 	const place = placeOfRef(pointer);
 	return place?.offset === 0n && isCellOf(pointer, place.storage) ? place.storage : pointer;
 }

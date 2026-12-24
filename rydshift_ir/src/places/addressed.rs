@@ -18,6 +18,10 @@ pub struct Addressed {
     /// Those the crate reads no address of, but hands to code that may: a pointer to one is made of
     /// its place where that has a name, and is none a generation refuses.
     kept: Vec<Type>,
+    /// The types whose boxes the crate holds as cells, each a place of its own, where the back end
+    /// holds another box as the value in it.
+    #[serde(default)]
+    cells: Vec<Type>,
 }
 
 impl Addressed {
@@ -30,6 +34,27 @@ impl Addressed {
     pub fn joined(&self, other: &Addressed) -> Addressed {
         self.grown(other.read.clone(), other.kept.clone())
             .unwrap_or_else(|| self.clone())
+            .with_cells(other.cells.clone())
+    }
+
+    /// Whether a box of `held` is a cell.
+    pub fn cells_box(&self, held: &Type) -> bool {
+        self.cells.contains(held)
+    }
+
+    /// Each type whose box is a cell.
+    pub fn cells(&self) -> &[Type] {
+        &self.cells
+    }
+
+    /// This set with the boxes of `cells` cells too.
+    pub fn with_cells(mut self, cells: Vec<Type>) -> Addressed {
+        for held in cells {
+            if !self.cells.contains(&held) {
+                self.cells.push(held);
+            }
+        }
+        self
     }
 
     /// Each type of the set the crate reads the address of a pointer to.
@@ -73,12 +98,13 @@ impl Addressed {
         Ok(Addressed {
             read: each(&self.read)?,
             kept: each(&self.kept)?,
+            cells: each(&self.cells)?,
         })
     }
 
     /// Whether the set has no type.
     pub fn is_empty(&self) -> bool {
-        self.read.is_empty() && self.kept.is_empty()
+        self.read.is_empty() && self.kept.is_empty() && self.cells.is_empty()
     }
 }
 
@@ -117,6 +143,14 @@ impl CrateAddresses {
     /// What the crate's own code keeps.
     pub fn own(&self) -> &Addressed {
         &self.own
+    }
+
+    /// These with the boxes of `cells` cells in the crate's own code.
+    pub fn with_cells(self, cells: Vec<Type>) -> CrateAddresses {
+        CrateAddresses {
+            own: self.own.with_cells(cells),
+            ..self
+        }
     }
 
     /// These with the crate's own grown by `refused` and `kept`, where they add any.

@@ -227,7 +227,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 if self.celled_box_type(output) {
                     js.call(
-                        self.runtime_member(RuntimeValue::Ptr, "boxFromRaw"),
+                        self.runtime_member(
+                            RuntimeValue::Ptr,
+                            if self.cell_of_object(held) {
+                                "boxOfObject"
+                            } else {
+                                "boxFromRaw"
+                            },
+                        ),
                         [reference],
                     )
                 } else if boxed_mutable_reference(held, self.index) {

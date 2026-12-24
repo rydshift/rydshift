@@ -257,7 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Std(StdType::Box, held), _)
                 if self.celled_box_type(from) && held.first() == Some(to) =>
             {
-                return Some(self.js.member(value, ReferenceField::Value.as_str()));
+                return Some(self.cell_value(value, from));
             }
             (Type::Std(StdType::Box, held), _) => held.first() == Some(to),
             (Type::Array { element: held, .. }, Type::Slice(element)) => held == element,

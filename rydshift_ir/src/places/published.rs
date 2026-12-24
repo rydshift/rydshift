@@ -39,7 +39,7 @@ impl PublishedAddressed {
         name: &mut dyn FnMut(SymbolId) -> Result<PublishedItem, String>,
     ) -> Result<PublishedAddressed, String> {
         let mut items: BTreeMap<SymbolId, PublishedItem> = BTreeMap::new();
-        for ty in addressed.every() {
+        for ty in addressed.every().chain(addressed.cells()) {
             let named = ty.named_items().map_err(|unmapped| {
                 format!(
                     "rydshift: a type whose places are kept holds what another build has no name for: {unmapped:?}"

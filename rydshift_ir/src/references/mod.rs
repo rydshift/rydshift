@@ -28,6 +28,9 @@ use shapes::{pattern_symbols, type_symbols};
 pub trait References {
     fn symbol(&mut self, symbol: SymbolId);
 
+    /// `ty` is named, by itself or inside another type, which is reported before it.
+    fn ty(&mut self, _ty: &crate::types::Type) {}
+
     /// `implementation`, an impl of the crate's, is the one `proof` selects.
     fn selected(&mut self, _proof: &Proof, implementation: SymbolId) {
         self.symbol(implementation);

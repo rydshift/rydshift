@@ -8,8 +8,10 @@ use std::path::PathBuf;
 use oxc_allocator::Allocator;
 use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
-use rydshift_ir::places::{Addressed, Addresses, CrateAddresses, ParameterInstances};
+use rydshift_ir::places::{Addressed, Addresses, BoxedAlike, CrateAddresses, ParameterInstances};
 use rydshift_ir::plugin::{Islands, Kept};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::types::Type;
 
 use super::decisions::{ItemDecisions, TsProgram};
 use super::host::worker_modules;
@@ -18,6 +20,7 @@ use super::island::{has_island, island_loader};
 use super::kernels::KernelUse;
 use super::naming::Naming;
 use super::paths::module_file;
+use super::types::boxed::boxed_mutable_reference;
 use super::{CrateContext, TsCodegen, expressions, host, std_locations, tabled_layouts};
 
 /// What a crate is generated from, once lowered.
@@ -41,9 +44,11 @@ pub(super) fn generated(
     // What the crates it links address, its code hands and takes addressed as they do.
     let mut addressed = CrateAddresses::of(lowered.krate);
     let instances = ParameterInstances::of(lowered.krate)?;
+    let boxes = BoxedAlike::of(lowered.krate)?;
     // A reference to what a linked crate reads the address of may reach that reading.
     let mut read = addressed.own().types().to_vec();
     loop {
+        addressed = celled(addressed, &boxes, lowered.index);
         let kept = Kept::default();
         let context = CrateContext {
             krate: lowered.krate,
@@ -60,7 +65,8 @@ pub(super) fn generated(
             ),
             kernels: KernelUse::new(lowered.islands),
             addresses: RefCell::new(
-                Addresses::of(addressed.own(), std::mem::take(&mut read)).with_instances(&instances),
+                Addresses::of(addressed.own(), std::mem::take(&mut read))
+                    .with_instances(&instances),
             ),
             addressed: &addressed,
         };
@@ -83,6 +89,35 @@ pub(super) fn generated(
             ..generated
         });
     }
+}
+
+/// `addressed` with a cell for each box whose address the crate reads and whose value TypeScript
+/// holds by value, and for every box held as one of those is.
+fn celled(addressed: CrateAddresses, boxes: &BoxedAlike, index: &CrateIndex<'_>) -> CrateAddresses {
+    let cells = boxes.held_as(|held| {
+        let boxed = Type::Std(StdType::Box, vec![held.clone()].into());
+        let own = addressed.own();
+        own.cells_box(held)
+            || (own.holds(&boxed)
+                && match held {
+                    Type::Parameter(_) | Type::Projection { .. } => true,
+                    Type::Unit | Type::Str | Type::Slice(_) | Type::TraitObject(_) => false,
+                    Type::Never
+                    | Type::Bool
+                    | Type::Char
+                    | Type::Int(_)
+                    | Type::Float(_)
+                    | Type::Reference { .. }
+                    | Type::RawPointer { .. }
+                    | Type::Tuple(_)
+                    | Type::Array { .. }
+                    | Type::Function { .. }
+                    | Type::Adt(..)
+                    | Type::Std(..)
+                    | Type::Host(_) => boxed_mutable_reference(held, index),
+                })
+    });
+    addressed.with_cells(cells)
 }
 
 /// The file of each module of the crate that holds an item generated.

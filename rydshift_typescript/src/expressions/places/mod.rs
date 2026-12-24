@@ -37,9 +37,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js
                     .member(self.compile_expr(inner), ReferenceField::Value.as_str())
             }
-            ExpressionKind::Deref(inner) if self.celled_box_type(&inner.ty) => self
-                .js
-                .member(self.compile_expr(inner), ReferenceField::Value.as_str()),
+            ExpressionKind::Deref(inner) if self.celled_box_type(&inner.ty) => {
+                self.cell_value(self.compile_expr(inner), &inner.ty)
+            }
             ExpressionKind::Deref(inner) => self.compile_place(inner),
             ExpressionKind::StaticMut(symbol) => self.js.member(
                 self.static_cell(*symbol, place.span),

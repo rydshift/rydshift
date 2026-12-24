@@ -16,12 +16,12 @@ const MOST_PASSES: usize = 16;
 /// The crate's own impls of `Deref` and `Index` of no parameters: the type, the trait's arguments
 /// and what the impl's associated type is.
 #[derive(Clone, Default)]
-pub(super) struct Targets {
+pub(in crate::places) struct Targets {
     own: Vec<(TraitId, Type, Vec<Type>, Type)>,
 }
 
 impl Targets {
-    pub(super) fn of(krate: &Crate) -> Self {
+    pub(in crate::places) fn of(krate: &Crate) -> Self {
         let own = krate
             .modules
             .iter()
@@ -58,7 +58,7 @@ impl Targets {
     }
 
     /// `ty` with each projection it names of known types written as the type it is.
-    pub(super) fn resolved(&self, ty: &Type) -> Type {
+    pub(in crate::places) fn resolved(&self, ty: &Type) -> Type {
         let mut current = ty.clone();
         for _ in 0..MOST_PASSES {
             let next = current.replaced(&|part| self.projected(part));

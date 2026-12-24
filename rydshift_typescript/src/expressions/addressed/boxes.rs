@@ -5,6 +5,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::CallItem;
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::places::{PlaceRoot, boxed_pointer, dereferenced_holder, place_root, reborrowed};
@@ -16,11 +17,21 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::javascript::ReferenceField;
 use super::super::access::without_copy;
+use crate::types::boxed::boxed_mutable_reference;
 
 /// A box of `held`.
 fn boxed(held: &Type) -> Type {
     Type::Std(StdType::Box, vec![held.clone()].into())
+}
+
+/// What the box `ty`, or the pin of one, holds.
+fn held_in(ty: &Type) -> Option<&Type> {
+    match boxed_pointer(ty)? {
+        Type::Std(_, held) => held.first(),
+        _ => None,
+    }
 }
 
 /// How a shared pin made of another pin refers to what that one pins.
@@ -36,43 +47,60 @@ pub(crate) enum PinnedPlace {
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether a box of `held` is a cell, which has an address of its own: where TypeScript holds
-    /// `held` by value and the crate reads the address of such a box. Generic code holds a box of
-    /// a type parameter as a cell where the crate keeps where one lies, and the code that names
-    /// a type the parameter is instanced at holds a box of it as one too, so that both hold it
-    /// alike; elsewhere a box is its value.
+    /// `held` by value and the crate reads the address of such a box, and where code holds a box of
+    /// a type that needs one as the same box (`BoxedAlike`), as generic code does a box of a type
+    /// parameter it is instanced at `held` for. Elsewhere a box is its value.
     pub(crate) fn celled_box(&self, held: &Type) -> bool {
-        // Boxed text lies where its buffer does, as a `&str` of it does in a crate that places
-        // text, so the cell is where it lies.
-        if *held == Type::Str {
-            return self.places_pieces();
-        }
         match held {
-            Type::Slice(_) | Type::TraitObject(_) | Type::Function { .. } => false,
-            Type::Parameter(_) | Type::Projection { .. } => {
-                self.addressed.own().holds(&boxed(held))
-            }
-            _ => {
-                (self.held_by_value(held) && self.addressed.own().holds(&boxed(held)))
-                    || self.instances_celled_parameter(held)
-            }
+            // Boxed text lies where its buffer does, as a `&str` of it does in a crate that places
+            // text, so the cell is where it lies.
+            Type::Str => self.places_pieces(),
+            Type::Slice(_) | Type::TraitObject(_) => false,
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::RawPointer { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Function { .. }
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. } => self.addressed.own().cells_box(held),
         }
     }
 
-    /// Whether `held` is a type the crate instances a type parameter at whose box generic code
-    /// holds as a cell.
-    fn instances_celled_parameter(&self, held: &Type) -> bool {
-        let instances_held = |parameter: &Type| {
-            matches!(parameter, Type::Parameter(_) | Type::Projection { .. })
-                && self
-                    .addresses
-                    .borrow()
-                    .instances_of(parameter)
-                    .is_some_and(|instances| instances.contains(held))
-        };
-        self.addressed.own().every().any(|ty| {
-            matches!(ty, Type::Std(StdType::Box, boxed)
-                if boxed.first().is_some_and(instances_held))
-        })
+    /// Whether the cell a box of `held` is holds an object, which code that names the type borrows
+    /// as itself: generic code borrows what it holds as the `Ref` the cell is.
+    pub(crate) fn cell_of_object(&self, held: &Type) -> bool {
+        !matches!(held, Type::Parameter(_) | Type::Projection { .. })
+            && !self.reference_is_boxed(held)
+    }
+
+    /// The value `cell`, a box of the type `ty` that is a cell, holds: an object lies where the
+    /// box does.
+    pub(crate) fn cell_value(&self, cell: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        if held_in(ty).is_some_and(|held| self.cell_of_object(held)) {
+            return self
+                .js
+                .call(self.runtime_member(RuntimeValue::Ptr, "boxObject"), [cell]);
+        }
+        self.js.member(cell, ReferenceField::Value.as_str())
+    }
+
+    /// The `&mut` of what `cell`, a box of the type `ty` that is a cell, holds: the cell, or the
+    /// object in it.
+    pub(crate) fn cell_borrowed(&self, cell: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        if held_in(ty).is_some_and(|held| self.cell_of_object(held)) {
+            self.cell_value(cell, ty)
+        } else {
+            cell
+        }
     }
 
     /// Whether `ty` is a box that is a cell, or the pin of one, which is that box.
@@ -89,12 +117,56 @@ impl<'a> TsCodegen<'_, 'a> {
             && self.places_pieces()
     }
 
-    /// The `Ref` of what `boxed`, a box of the type `ty` that is a cell, or the place of one, holds.
-    pub(crate) fn box_lent(&self, boxed: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
-        let held = match boxed_pointer(ty) {
-            Some(Type::Std(_, held)) => held.first(),
-            _ => None,
+    /// `value`, a pointer of the type `source` that `kind` makes one of `target`: a box made one of
+    /// an unsized type is no cell, so it gives up what its cell holds, with where the cell lies.
+    pub(crate) fn unsized_cell(
+        &self,
+        value: JsExpression<'a>,
+        kind: &CoercionKind,
+        (source, target): (&Type, &Type),
+    ) -> (JsExpression<'a>, Option<JsExpression<'a>>) {
+        let unsizes = matches!(
+            kind,
+            CoercionKind::Unsize
+                | CoercionKind::FunctionTraitObject { .. }
+                | CoercionKind::TraitObject { .. }
+        );
+        if !unsizes || !self.celled_box_type(source) || self.celled_box_type(target) {
+            return (value, None);
+        }
+        let cell = self.spill("cell", value, source);
+        let lying = self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "boxPlace"),
+            [self.js.ident(&cell)],
+        );
+        (self.cell_value(self.js.ident(&cell), source), Some(lying))
+    }
+
+    /// `Box::leak` of `value`, a box of the type `boxed`: a box that is a cell is already the
+    /// place, and keeps where it lies; the `&mut` of an object is the object, which the cell holds.
+    pub(crate) fn box_leaked(&self, value: JsExpression<'a>, boxed: &Type) -> JsExpression<'a> {
+        let Type::Std(StdType::Box, held) = boxed else {
+            return value;
         };
+        if self.celled_box_type(boxed) {
+            return self.cell_borrowed(value, boxed);
+        }
+        if held
+            .first()
+            .is_some_and(|held| boxed_mutable_reference(held, self.index))
+        {
+            return self.js.call(self.runtime(RuntimeValue::CellRef), [value]);
+        }
+        value
+    }
+
+    /// The `Ref` of what `boxed`, a box of the type `ty` that is a cell, or the place of one, holds,
+    /// or that itself where it is an object.
+    pub(crate) fn box_lent(&self, boxed: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        let held = held_in(ty);
+        if held.is_some_and(|held| self.cell_of_object(held)) {
+            return self.cell_value(boxed, ty);
+        }
         self.js.call_typed(
             self.runtime_member(RuntimeValue::Ptr, "boxLent"),
             held.map(|held| self.compile_type(held))
@@ -207,7 +279,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(handed) => self.js.call(
                     self.runtime_member(
                         RuntimeValue::Ptr,
-                        if celled { "cellGeneric" } else { "boxedGeneric" },
+                        if celled {
+                            "cellGeneric"
+                        } else {
+                            "boxedGeneric"
+                        },
                     ),
                     [value, handed],
                 ),
@@ -227,10 +303,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Ptr, "danglingObject"),
                 [value, align],
             ),
-            (false, true, _) => self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "boxedCell"),
-                [value],
-            ),
+            (false, true, _) => self
+                .js
+                .call(self.runtime_member(RuntimeValue::Ptr, "boxedCell"), [value]),
             (true | false, false, _) => value,
         }
     }
