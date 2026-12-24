@@ -309,19 +309,57 @@ pub struct IslandBuild {
     pub foreign: Vec<ForeignImport>,
     /// How many functions of each signature the crate's code may hand the island as pointers.
     pub trampolines: BTreeMap<String, u64>,
+    /// The build with only the exports that let go of values the island holds.
+    pub releasing: Releasing,
+}
+
+/// The exports that let go of values an island holds, and what they stand on, which the island
+/// is built with where the program's code drops such values but reaches no island function of
+/// the crate: those functions are left out, as the source they were read from may be another
+/// target's than the island's.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug, Default)]
+#[serde(deny_unknown_fields)]
+pub struct Releasing {
+    pub injections: Vec<Injection>,
+}
+
+/// Which of a crate's exports its island is built with.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Built {
+    /// Every export: the program reaches the crate's island functions.
+    Whole,
+    /// Only those that let go of values the island holds, which the program's code drops.
+    Releasing,
 }
 
 impl IslandBuild {
     /// The manifest of the crate `crate_name`, told from others by `identity`, whose island goes to `artifact` and whose
-    /// generated code is the files of `output`.
+    /// generated code is the files of `output`, built with the exports `built` says.
     pub fn manifest(
         self,
-        crate_name: String,
-        identity: String,
+        (crate_name, identity): (String, String),
         unit: Unit,
-        artifact: PathBuf,
-        output: Vec<PathBuf>,
+        (artifact, output): (PathBuf, Vec<PathBuf>),
+        built: Built,
     ) -> Manifest {
+        let (exports, injections, records, hosted, tuples) = match built {
+            Built::Whole => (
+                self.exports,
+                self.injections,
+                self.records,
+                self.hosted,
+                self.tuples,
+            ),
+            Built::Releasing => (
+                // The island need not have one: the program holds no value of a type that is not
+                // compiled for the island's target, so it lets go of none.
+                Vec::new(),
+                self.releasing.injections,
+                Vec::new(),
+                Vec::new(),
+                BTreeSet::new(),
+            ),
+        };
         Manifest {
             features: self.features,
             crate_name,
@@ -336,12 +374,12 @@ impl IslandBuild {
             debug_assertions: self.debug_assertions,
             panics: self.panics,
             artifact,
-            exports: self.exports,
+            exports,
             root: self.root,
-            injections: self.injections,
-            tuples: self.tuples,
-            records: self.records,
-            hosted: self.hosted,
+            injections,
+            tuples,
+            records,
+            hosted,
             layouts: self.layouts,
             foreign: self.foreign,
             trampolines: self.trampolines,

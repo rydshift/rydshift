@@ -12,7 +12,7 @@ use rydshift_ir::LinkedLocations;
 use rydshift_ir::backend::{Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions, releases_island_values};
-use rydshift_ir::island::manifest::{Manifest, Unit};
+use rydshift_ir::island::manifest::{Built, Manifest, Unit};
 use rydshift_ir::link::read_library;
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SpanLocations, SymbolId};
 
@@ -59,11 +59,10 @@ fn published_islands(
             manifests.insert(
                 key,
                 build.manifest(
-                    library.name,
-                    identity,
+                    (library.name, identity),
                     Unit::Library,
-                    PathBuf::new(),
-                    Vec::new(),
+                    (PathBuf::new(), Vec::new()),
+                    Built::Whole,
                 ),
             );
         }
@@ -330,16 +329,21 @@ fn generate_one(
         });
     }
     let output: Vec<PathBuf> = files.into_iter().map(|file| file.path).collect();
-    let manifest = if let (true, Some(build)) = (reaches_island, built) {
-        Some(build.manifest(
-            name,
-            identity.clone(),
+    // A crate the program only lets go of island values of compiles only the exports that drop
+    // them into the island.
+    let exports = match (reaches_island, loads_island) {
+        (true, _) => Some(Built::Whole),
+        (false, true) => Some(Built::Releasing),
+        (false, false) => None,
+    };
+    let manifest = match (exports, built) {
+        (Some(exports), Some(build)) => Some(build.manifest(
+            (name, identity.clone()),
             Unit::Library,
-            PathBuf::new(),
-            output,
-        ))
-    } else {
-        None
+            (PathBuf::new(), output),
+            exports,
+        )),
+        (None, _) | (_, None) => None,
     };
     Ok(DependencyOutcome {
         key,

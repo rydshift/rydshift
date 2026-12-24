@@ -2,19 +2,21 @@
 //! export stands on.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::ops::RangeFrom;
 use std::path::{Path, PathBuf};
 
 use super::super::classification::handles::HandleHosting;
 use super::super::classification::homes::{Alias, Place, Relay};
 use super::super::classification::records::{Record, RecordKey, Writer};
 use super::super::classification::{Candidate, Classification};
-use super::super::manifest::{Hosted, Injection, IslandBuild, Position, crate_key};
+use super::super::manifest::{Hosted, Injection, IslandBuild, Position, Releasing, crate_key};
 use super::super::shim::{
     Copied, Declaring, Exported, Released, entries_module, exports_module, payload_module,
     payloads_module, support_module, wire_module,
 };
 use crate::adt::Opaque;
 use crate::backend::IslandHost;
+use crate::call::TypeIdentity;
 use crate::symbol::SymbolId;
 
 /// An export of the island: its name, that of the function written for it, and what it reaches.
@@ -29,6 +31,102 @@ pub(super) struct Exporting<'classification> {
 struct Written<'selection> {
     functions: Vec<Exported<'selection>>,
     released: Vec<Released<'selection>>,
+}
+
+impl<'selection> Written<'selection> {
+    /// Every export written into the module.
+    fn whole(&self) -> (&[Exported<'selection>], &[Released<'selection>]) {
+        (&self.functions, &self.released)
+    }
+
+    /// Only the exports that let go of values the island holds.
+    fn releasing(&self) -> (&[Exported<'selection>], &[Released<'selection>]) {
+        (&[], &self.released)
+    }
+}
+
+/// The source written into each of `modules`, of the exports `chosen` takes of what is written
+/// there: the exports of a module whose source others have too are each relayed through a group
+/// of modules of their own, numbered by `groups`.
+fn written_modules<'selection>(
+    classification: &Classification,
+    modules: &BTreeMap<(&Place, &Relay), Written<'selection>>,
+    chosen: for<'written> fn(
+        &'written Written<'selection>,
+    ) -> (
+        &'written [Exported<'selection>],
+        &'written [Released<'selection>],
+    ),
+    groups: &mut RangeFrom<usize>,
+) -> Vec<Injection> {
+    let mut injections = Vec::new();
+    for ((place, relay), written) in modules {
+        let (functions, released) = chosen(written);
+        if functions.is_empty() && released.is_empty() {
+            continue;
+        }
+        let group = groups.next().unwrap_or_default();
+        let declaring = match place.position {
+            Position::Block(_) => Declaring::block(),
+            Position::Brace(_)
+            | Position::After(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues
+                if !relay.0.is_empty() =>
+            {
+                Declaring::copied(format!("__rydshift_copied_{group}"))
+            }
+            Position::Brace(_)
+            | Position::After(_)
+            | Position::End
+            | Position::IslandValuesModule
+            | Position::IslandValues => Declaring::named(),
+        };
+        injections.push(Injection {
+            file: place.file.clone(),
+            position: place.position,
+            source: classification
+                .renamed
+                .applied(&exports_module(functions, released, &declaring)),
+        });
+        injections.extend(declaring.relays(relay, group));
+    }
+    injections
+}
+
+/// What every export of the crate stands on, written into its root module `root`: the support,
+/// the wire, the table of the payloads of `io::Error` by `payloads`, the entries of the crate
+/// `key` names.
+fn root_modules(root: &Path, key: &str, payloads: &[TypeIdentity]) -> Vec<Injection> {
+    [
+        support_module(),
+        wire_module(),
+        payloads_module(payloads),
+        entries_module(key),
+    ]
+    .into_iter()
+    .map(|source| Injection {
+        file: root.to_path_buf(),
+        position: Position::End,
+        source,
+    })
+    .collect()
+}
+
+/// The module of island values, written into the crate's root module `root`: its code names what
+/// the exports of the crate's island functions declare, so it is written only beside those.
+fn values_module(classification: &Classification, root: &Path) -> Vec<Injection> {
+    let Some(module) = &classification.island_values else {
+        return Vec::new();
+    };
+    std::iter::once(Injection {
+        file: root.to_path_buf(),
+        position: Position::IslandValuesModule,
+        source: module.source.clone(),
+    })
+    .chain(module.homed.iter().cloned())
+    .collect()
 }
 
 /// The records `crossing` reaches, and those their codecs reach in turn: those written into the
@@ -137,40 +235,9 @@ pub(super) fn build<'selection>(
                 });
         }
     }
-    // The exports of a module whose source others have too are each relayed through a group of
-    // modules of their own.
     let mut groups = 0_usize..;
-    let mut injections = Vec::new();
-    for ((place, relay), written) in modules {
-        let group = groups.next().unwrap_or_default();
-        let declaring = match place.position {
-            Position::Block(_) => Declaring::block(),
-            Position::Brace(_)
-            | Position::After(_)
-            | Position::End
-            | Position::IslandValuesModule
-            | Position::IslandValues
-                if !relay.0.is_empty() =>
-            {
-                Declaring::copied(format!("__rydshift_copied_{group}"))
-            }
-            Position::Brace(_)
-            | Position::After(_)
-            | Position::End
-            | Position::IslandValuesModule
-            | Position::IslandValues => Declaring::named(),
-        };
-        injections.push(Injection {
-            file: place.file.clone(),
-            position: place.position,
-            source: classification.renamed.applied(&exports_module(
-                &written.functions,
-                &written.released,
-                &declaring,
-            )),
-        });
-        injections.extend(declaring.relays(relay, group));
-    }
+    let mut injections = written_modules(classification, &modules, Written::whole, &mut groups);
+    let mut releasing = written_modules(classification, &modules, Written::releasing, &mut groups);
     let aliases: BTreeSet<&Alias> = islands
         .iter()
         .flat_map(|export| &export.candidate.aliases)
@@ -218,31 +285,10 @@ pub(super) fn build<'selection>(
         }
     }
     let key = crate_key(session.unit, &session.identity);
-    for source in [
-        support_module(),
-        wire_module(),
-        payloads_module(
-            &payloads
-                .iter()
-                .map(|(_, identity)| *identity)
-                .collect::<Vec<_>>(),
-        ),
-        entries_module(&key),
-    ] {
-        injections.push(Injection {
-            file: root.to_path_buf(),
-            position: Position::End,
-            source,
-        });
-    }
-    if let Some(module) = &classification.island_values {
-        injections.push(Injection {
-            file: root.to_path_buf(),
-            position: Position::IslandValuesModule,
-            source: module.source.clone(),
-        });
-        injections.extend(module.homed.iter().cloned());
-    }
+    let identities: Vec<_> = payloads.iter().map(|(_, identity)| *identity).collect();
+    injections.extend(root_modules(root, &key, &identities));
+    injections.extend(values_module(classification, root));
+    releasing.extend(root_modules(root, &key, &[]));
     // Whatever is set aside is compiled into the island, so one item with threads is enough
     // for every thread of it to share its memory.
     let threads = classification.runs_threads();
@@ -269,6 +315,9 @@ pub(super) fn build<'selection>(
             .map(|export| export.name.clone())
             .chain(released)
             .collect(),
+        releasing: Releasing {
+            injections: releasing,
+        },
         root: root.to_path_buf(),
         injections,
         tuples: classification.tuples.clone(),

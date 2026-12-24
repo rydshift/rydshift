@@ -282,7 +282,12 @@ With the opt-in, a dependency's functions set aside are compiled into the island
 package's crate that reaches them, which is the program's island: a crate that links a
 dependency with island functions has an island even with none of its own, the driver hands the
 island build a manifest for each dependency whose island functions are reached, and the island
-session writes its exports into the dependency's source as rustc reads it. A dependency's
+session writes its exports into the dependency's source as rustc reads it. A dependency whose
+generated code only lets go of values the island holds, through their drop glue, reaches none of
+its island functions: its manifest holds only the exports that drop and copy those values
+(`Built::Releasing`), since the source its island functions were read from may be another
+target's than the island's, as mio's is read for Linux's epoll and compiled for WASI. The island
+may lack one of those exports: a type it does not compile has no value to let go of. A dependency's
 generated code loads the program's island under its own key, and `Island.load` gives every
 crate that loads one address the same instance, so a program has one copy of each static.
 

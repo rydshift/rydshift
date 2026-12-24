@@ -8,7 +8,7 @@ use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
 use rydshift_ir::backend::{Codegen, Diagnostics, Items, OutputFile};
 use rydshift_ir::capacity::{CapacityReads, StringCapacity};
-use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
+use rydshift_ir::island::manifest::{Built, IslandBuild, Manifest, Unit};
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
     BodyWriter, Failure, ItemKey, ItemPath, LibraryRef, PortableNeed, PortableTemplate,
@@ -186,9 +186,9 @@ impl Resolved<'_> {
         let failure = failure.or(reporter.failure.get());
         let output = files.iter().map(|file| file.path.clone()).collect();
         Generated {
-            island: island
-                .zip(island_file.clone())
-                .map(|(build, artifact)| build.manifest(name, identity, unit, artifact, output)),
+            island: island.zip(island_file.clone()).map(|(build, artifact)| {
+                build.manifest((name, identity), unit, (artifact, output), Built::Whole)
+            }),
             island_file,
             files,
             failure,
