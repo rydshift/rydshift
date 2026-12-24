@@ -138,6 +138,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// Whether an island function's binding is written, whose slice of values the island keeps
     /// is where they are rather than a slice of handles.
     pub(crate) island_signature: Cell<bool>,
+    /// Whether that binding takes and gives a shared reference to a sized value the crate
+    /// addresses as its `MutRef` at the top of its signature (`places_island_references`).
+    pub(crate) island_places: Cell<bool>,
     /// How deep inside the type being written, or the value being given a codec, the writing is:
     /// an island's signature holds a shared reference as its value only at its top.
     pub(crate) type_depth: Cell<u32>,
@@ -308,6 +311,7 @@ impl<'ir> SwiftCodegen<'ir> {
             held_projections: RefCell::new(Vec::new()),
             pinned: RefCell::new(Vec::new()),
             island_signature: Cell::new(false),
+            island_places: Cell::new(false),
             type_depth: Cell::new(0),
             written_for: Cell::new(types::passed::WrittenFor::Own),
             library_called: Cell::new(false),

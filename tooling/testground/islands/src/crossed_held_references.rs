@@ -2,8 +2,8 @@
 //! Shared references to a struct the program reads the addresses of, inside what crosses to an
 //! island: fields of a record lent by reference and by value, elements of a slice lent, and one
 //! given back inside an option, read for what they refer to on both sides; the program's own still
-//! compare by where they lie, and one given back to a point the program lent is the program's
-//! reference to it, at its address.
+//! compare by where they lie, and one given back to a point the program lent, inside a record or
+//! as an argument of its own, is the program's reference to it, at its address.
 
 use crate::aside::set_aside;
 
@@ -43,6 +43,17 @@ pub fn farther<'point>(pair: Pair<'point>) -> Option<&'point Point> {
         std::cmp::Ordering::Greater => Some(pair.first),
         std::cmp::Ordering::Less => Some(pair.second),
         std::cmp::Ordering::Equal => None,
+    }
+}
+
+/// The nearer of two points to the origin, the first where they are as near.
+pub fn nearer<'point>(first: &'point Point, second: &'point Point) -> &'point Point {
+    set_aside!();
+    let reach = |point: &Point| point.x.wrapping_abs().wrapping_add(point.y.wrapping_abs());
+    if reach(second) < reach(first) {
+        second
+    } else {
+        first
     }
 }
 
@@ -100,5 +111,12 @@ pub fn main() {
         "address: {} {}",
         again.map(|point| point as *const Point) == Some(&far as *const Point),
         again.map(|point| point as *const Point) == Some(&near as *const Point)
+    );
+    let closer = nearer(&far, &near);
+    println!(
+        "nearer: {:?} {} {}",
+        closer,
+        std::ptr::eq(closer, &near),
+        std::ptr::eq(closer, &far)
     );
 }

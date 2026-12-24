@@ -31,5 +31,6 @@ writer notes where it wrote each reference and the type it refers to, as a value
 starts where the value does (`givingLentValues`), and the reference given back is the program's own
 of that type, at its address (`IslandLentValues.swift`, `held-wires.ts`). Any other the island
 gives back is a cell in TypeScript and a pointer of no place in Swift, whose address is refused
-where it is read, as the wire says where no sized value lies. A reference Swift's signature takes
-as a parameter crosses as its value, so one given back to it is of no place too.
+where it is read, as the wire says where no sized value lies. A function of a module or of a type's
+own impl that an island reaches through one export takes and gives such a reference at the top of
+its signature as the program's `MutRef` in Swift too (`places_island_references`).

@@ -154,11 +154,14 @@ impl SwiftCodegen<'_> {
                 })
             }
             // A shared reference to a sized value the program holds where it lies, inside what
-            // crosses, is the program's `MutRef` of it.
+            // crosses or where the binding keeps it at the top, is the program's `MutRef` of it.
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if !self.signature_value() && self.written_as_place(ty) => {
+            } if self.written_as_place(ty)
+                && (!self.signature_value()
+                    || self.island_places.get() && !matches!(**pointee, Type::Slice(_))) =>
+            {
                 let value = self.island_codec(pointee, span)?;
                 let shares = rydshift_ir::island::shared::holds_shared(pointee, &|symbol| {
                     self.context.index.adt(symbol).and_then(|adt| adt.fields())

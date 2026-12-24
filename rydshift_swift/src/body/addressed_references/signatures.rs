@@ -5,7 +5,8 @@
 //! and gives the value, as a trait's requirement declares it.
 
 use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId, TraitMethodId};
-use rydshift_ir::item::{Function, Trait, TraitMethod};
+use rydshift_ir::island::home::Reached;
+use rydshift_ir::item::{Code, Function, Trait, TraitMethod};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -34,6 +35,17 @@ impl<'ir> SwiftCodegen<'ir> {
                     || !matches!(**pointee, Type::Str | Type::Slice(_) | Type::TraitObject(_))
                         && self.addressed_pointee(pointee)
         )
+    }
+
+    /// Whether `function`, a function of a module or of a type's own impl an island reaches through
+    /// one export, takes and gives a shared reference to a sized value the crate addresses as its
+    /// `MutRef`, which crosses as the value and is given back as the program's own where it refers
+    /// to what the program lent (`IslandCodecs.heldValue`).
+    pub(crate) fn places_island_references(&self, function: &Function) -> bool {
+        matches!(
+            self.context.index.function(function.symbol),
+            Some((Owner::Module | Owner::Inherent(_), _))
+        ) && matches!(&function.code, Code::Island(island) if matches!(island.reached, Reached::Whole(_)))
     }
 
     /// Whether `function` takes or gives the addressed reference `ty` at `slot` as its `MutRef`.

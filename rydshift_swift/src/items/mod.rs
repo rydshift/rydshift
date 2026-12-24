@@ -231,6 +231,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 // A slice of values the island keeps crosses as where they are, which the
                 // binding names; translated code holds a slice of handles.
                 let outer = self.island_signature.replace(true);
+                let outer_places = self
+                    .island_places
+                    .replace(self.places_island_references(function));
                 let binding = match &island.reached {
                     Reached::Whole(export) => self.island_binding(function, island, export, member),
                     Reached::Proxies { body, proxied, .. }
@@ -248,6 +251,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 };
                 self.island_signature.set(outer);
+                self.island_places.set(outer_places);
                 return self.tracked_binding(function, member, binding?);
             }
             Code::Declared { .. } => {

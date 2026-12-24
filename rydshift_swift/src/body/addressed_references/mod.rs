@@ -73,7 +73,9 @@ impl SwiftCodegen<'_> {
                 mutable: false,
                 pointee,
             } => {
-                self.addresses_signature(function)
+                (self.addresses_signature(function)
+                    || self.places_island_references(function)
+                        && !matches!(**pointee, Type::Slice(_)))
                     && self.addressed_reference(ty)
                     && self.context.addressed.signature_holds(function, pointee)
             }
