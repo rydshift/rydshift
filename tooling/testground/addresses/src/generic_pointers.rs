@@ -1,10 +1,34 @@
-//! Covers: fixtures_generic_addresses::generic_places.
+//! Covers: fixtures_generic_addresses::generic_places, fixtures_generic_addresses::generic_guards,
+//! fixtures_generic_addresses::generic_ranges.
 //! Where generic code's pointers point: a field of a generic struct behind `&self` made into a
 //! trait object, `self` erased to `*const ()` in a trait's provided method, and the pieces of a
-//! slice of a type parameter split apart, each where the value lies.
+//! slice of a type parameter split apart, each where the value lies. What a bound's `DerefMut`
+//! lends to change, a guard, a box and a reference, is written through, and a range a bound's
+//! `Index` gives and text a `Deref` gives lie in the row and the buffer they are of.
 
+use std::borrow::Cow;
+use std::cell::RefCell;
 use std::fmt::Debug;
+use std::ops::{Deref, DerefMut, Index, Range};
 use std::ptr;
+
+fn set<Target: DerefMut<Target = i32>>(target: &mut Target, value: i32) {
+    **target = value;
+}
+
+fn reached_at<Held: ?Sized>(place: &Held) -> usize {
+    ptr::from_ref(place).cast::<()>().addr()
+}
+
+/// How far `part` of `row` starts from `whole` of it.
+fn apart<Row: Index<Range<usize>>>(row: &Row, part: Range<usize>, whole: Range<usize>) -> usize {
+    reached_at(&row[part]).wrapping_sub(reached_at(&row[whole]))
+}
+
+/// Whether what `holder` dereferences to lies in one place however often it is asked.
+fn steady<Holder: Deref>(holder: &Holder) -> bool {
+    reached_at(&**holder) == reached_at(holder.deref())
+}
 
 struct Labelled<T> {
     label: u8,
@@ -73,5 +97,20 @@ pub fn main() {
         "splits {} {}",
         split_apart(&words, 2),
         split_apart(&pairs, 3) == 3 * size_of::<Pair>()
+    );
+    let cell = RefCell::new(6);
+    set(&mut cell.borrow_mut(), 8);
+    let mut boxed = Box::new(4);
+    set(&mut boxed, 5);
+    let mut referred = 6;
+    set(&mut &mut referred, 7);
+    println!("lent {} {boxed} {referred}", cell.into_inner());
+    let owned: Cow<str> = Cow::Owned(String::from("owned"));
+    println!(
+        "reached {} {} {} {}",
+        apart(&vec![1u32, 2, 3], 1..2, 0..3),
+        apart(&[1u16, 2, 3], 2..3, 0..3),
+        steady(&owned),
+        steady(&String::from("string"))
     );
 }

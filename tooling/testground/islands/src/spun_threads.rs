@@ -1,12 +1,15 @@
 //! Covers: fixtures_threads::threads_spawned, fixtures_threads::threads_shared,
-//! fixtures_threads::threads_output, fixtures_threads::threads_parallelism.
+//! fixtures_threads::threads_output, fixtures_threads::threads_parallelism,
+//! fixtures_threads::threads_tracked.
 //! Threads, which the island runs each in a worker sharing its memory: spawned, scoped, named
 //! and joined, with distinct ids numbered upward, thread-locals of their own, sleeps, and one left
 //! running past the call that started it; what they share (locks, atomics, channels with and
 //! without room, a barrier, a condition variable, a reader-writer lock); and what they print, on
-//! the process's streams behind whatever the program left of a line.
+//! the process's streams behind whatever the program left of a line. A `#[track_caller]`
+//! closure a thread starts with reports the standard library's line that calls it.
 
 use std::cell::Cell;
+use std::panic::Location;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Barrier, Condvar, Mutex, RwLock};
@@ -249,6 +252,22 @@ fn printed(count: u32, code: u32) {
         .unwrap();
 }
 
+/// The location a tracked closure reports where a thread, spawned or scoped, calls it.
+fn tracked_starts() {
+    let started = thread::spawn(
+        #[track_caller]
+        || Location::caller().to_string(),
+    );
+    println!("started {:?}", started.join());
+    thread::scope(|scope| {
+        let scoped = scope.spawn(
+            #[track_caller]
+            || Location::caller().to_string(),
+        );
+        println!("scoped {:?}", scoped.join());
+    });
+}
+
 pub fn main() {
     let mut values = vec![1, 2, 3, 4, 5, 6, 7];
     println!(
@@ -274,4 +293,5 @@ pub fn main() {
         waits(5, 41)
     );
     printed(3, 7);
+    tracked_starts();
 }

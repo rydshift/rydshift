@@ -1,4 +1,5 @@
-//! Covers: fixtures_islands_released::island_reexported_generics.
+//! Covers: fixtures_islands_released::island_reexported_generics,
+//! fixtures_islands_dependency::converting.
 //! Generic functions and trait methods only an island runs, of a module another crate re-exports
 //! whole: the crate that names them through the re-export instantiates them in its own island, and
 //! none of them is translated. A field of a measured value converts by the impl of `Field`, which

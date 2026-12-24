@@ -3,7 +3,7 @@
 //! from the generated code, threads that share the island's memory, and the translation
 //! decisions a build configures.
 
-#![feature(const_trait_impl, thread_id_value)]
+#![feature(closure_track_caller, const_trait_impl, thread_id_value)]
 
 // The crate names itself as its dependents do, as `syn` does, which leaves `crate` the root in
 // what is written into the island.
