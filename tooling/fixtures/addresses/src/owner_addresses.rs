@@ -150,8 +150,10 @@ fn values_and_closures() {
     let counting: Box<dyn Fn() -> u8> = Box::new(move || base);
     let shown = format!("{counting:p}");
     let kept = counting;
+    // A vtable lies where the program was loaded, which differs from run to run.
     println!(
-        "closures {quiet:p} {} {} {} {}",
+        "closures {} {} {} {} {}",
+        format!("{quiet:p}").starts_with("Pointer { addr: 0x1, metadata: DynMetadata(0x"),
         format!("{quiet:p}") == format!("{other:p}"),
         shown == format!("{kept:p}"),
         shown == format!("{quiet:p}"),
