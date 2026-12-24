@@ -19,6 +19,7 @@ use crate::calls::indexing::generic::slice_index_of;
 use crate::items::names::lent_name;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::types::lends_apart;
 
 /// Whether `ty`, behind any reference, is what only a bound says the impls of.
 pub(super) fn bounded(ty: &Type) -> bool {
@@ -173,6 +174,7 @@ impl<'ir> Lowering<'ir, '_> {
             if let Type::Reference {
                 pointee: holder, ..
             } = &receiver.ty
+                && !lends_apart(holder)
             {
                 self.module
                     .context

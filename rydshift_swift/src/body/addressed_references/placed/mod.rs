@@ -238,6 +238,22 @@ impl<'ir> Lowering<'ir, '_> {
         {
             self.through_row(array, element, at);
         }
+        // A slice a closure borrows is read through the local its body names: the `MutSlice` of
+        // the reference it was borrowed through, where that keeps where its elements lie.
+        if let ExpressionKind::Local(local) = &inner.kind
+            && matches!(receiver.ty, Type::Slice(_))
+        {
+            if let Some(name) = self.locals.get(local)
+                && self.lent_rows.contains(name)
+            {
+                return Some(SwiftExpression::Name(name.clone()));
+            }
+            if !self.module.addressed_slice(&receiver.ty) {
+                self.through_row(&receiver.ty, element, at);
+                let value = self.value(receiver, out)?;
+                return Some(super::unplaced_slice(value));
+            }
+        }
         match &receiver.ty {
             Type::Reference { mutable: true, .. } => return self.value(receiver, out),
             Type::Reference { mutable: false, .. } => {}
@@ -247,13 +263,15 @@ impl<'ir> Lowering<'ir, '_> {
                 return Some(super::unplaced_slice(slice));
             }
         }
-        // `&*r` of a reference to the row is `r`.
+        // `&*r` of a reference to the row is `r`, and `&*boxed` of a boxed slice is the box.
         if let ExpressionKind::Borrow {
             mutable: false,
             place,
         } = &inner.kind
             && let ExpressionKind::Deref(referent) = &without_copy(place).kind
-            && matches!(&referent.ty, Type::Reference { pointee, .. } if row_element(pointee).is_some())
+            && (matches!(&referent.ty, Type::Reference { pointee, .. } if row_element(pointee).is_some())
+                || matches!(&referent.ty, Type::Std(StdType::Box, held)
+                    if matches!(held.first(), Some(Type::Slice(_)))))
         {
             return self.row_source(referent, element, at, out);
         }

@@ -265,8 +265,9 @@ impl<'ir> Lowering<'ir, '_> {
         if let ExpressionKind::Borrow { place, .. } =
             &without_copy(reborrowed(operand.unscoped())).kind
         {
+            // What is read is the object, which lies where the part does.
             if self.module.context.addressed.own().holds(object) {
-                self.reached_through(place, concrete);
+                self.reached_through(place, object);
             }
         } else if self.module.pointer_addressing(concrete) == Some(Addressing::Valued)
             && !self.module.addressed_pointee(concrete)

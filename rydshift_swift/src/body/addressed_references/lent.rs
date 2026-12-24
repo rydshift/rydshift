@@ -3,7 +3,7 @@
 //! at the call that lends it (`rydshift_ir::body::ElementLayout`).
 
 use rydshift_ir::body::ElementLayout;
-use rydshift_ir::call::{CallItem, TraitMethodId};
+use rydshift_ir::call::{Call, CallItem, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
     Keeping, PlaceRoot, box_local, dereferenced_guard, dereferenced_holder, entered_map,
@@ -21,6 +21,7 @@ use rydshift_ir::types::Type;
 use super::super::Lowering;
 use super::super::references::without_copy;
 use super::placed::collections::collection_row;
+use super::signatures::Slot;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::{Addressing, mutable_reference_is_object};
@@ -392,20 +393,44 @@ impl<'ir> Lowering<'ir, '_> {
             .then(|| Runtime::PlaceAddress.value().call(vec![value.clone()]))
     }
 
+    /// `made` gives back `Self` of an impl of a reference to a generic `own`, as a reference to
+    /// `part`: the impl writes its type as the place it keeps where `part` is read.
+    fn selected_self_through(&self, made: &Call, part: &Type) {
+        if let Some(Type::Reference {
+            mutable: false,
+            pointee: own,
+        }) = self.module.selected_self(made, Slot::Output)
+            && own.mentions_parameters()
+            && !self.module.addressed_pointee(own)
+        {
+            self.module
+                .context
+                .addresses
+                .borrow_mut()
+                .through(own.as_ref().clone(), part.clone());
+        }
+    }
+
     /// `call`, a call of a function of the crate's that gives a reference to one of its type
     /// parameters, gives a reference to `part`: where that lies, once the function keeps it.
     pub(super) fn given_through(&self, call: &Expression, part: &Type) {
+        // Nothing here yet: `selected_self_through` below.
         if let ExpressionKind::Call { call: made, .. } = &call.kind
             && let CallItem::TraitMethod {
                 method: TraitMethodId::User(method),
                 ..
             } = &made.item
         {
-            if let Some((trait_item, method)) = self.module.context.index.declared_method(*method) {
+            if let Some((trait_item, declared)) = self.module.context.index.declared_method(*method)
+            {
                 self.module
-                    .refuse_apart(trait_item, &method.output, &call.ty, call.span);
+                    .refuse_apart(trait_item, &declared.output, &call.ty, call.span);
             }
+            self.selected_self_through(made, part);
             return;
+        }
+        if let ExpressionKind::Call { call: made, .. } = &call.kind {
+            self.selected_self_through(made, part);
         }
         if let ExpressionKind::Call { call, .. } = &call.kind
             && let CallItem::Function(symbol) = &call.item

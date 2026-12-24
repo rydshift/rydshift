@@ -40,11 +40,15 @@ impl<'ir> Lowering<'ir, '_> {
                         self.module.signature_ref(callee, Slot::Output, declared)
                             || matches!(declared, Type::Parameter(_) | Type::Projection { .. })
                     })
+                    || self.gives_selected_self(call)
             }
             CallItem::TraitMethod {
                 method: TraitMethodId::User(method),
                 ..
-            } => self.module.requirement_ref(*method, Slot::Output, output),
+            } => {
+                self.module.requirement_ref(*method, Slot::Output, output)
+                    || self.gives_selected_self(call)
+            }
             CallItem::Std(_)
             | CallItem::Host(_)
             | CallItem::TraitMethod {
@@ -52,6 +56,13 @@ impl<'ir> Lowering<'ir, '_> {
                 ..
             } => !gives_buffer(&call.item) && self.handed_reference(pointee, arguments, span),
         }
+    }
+
+    /// Whether `call` gives back `Self` of an impl that holds its type as the place it keeps.
+    fn gives_selected_self(&self, call: &Call) -> bool {
+        self.module
+            .selected_self(call, Slot::Output)
+            .is_some_and(|own| self.module.held_reference(own))
     }
 
     /// Whether a call at `span` is handed a shared reference to `pointee` it may give back: one
@@ -74,6 +85,10 @@ impl<'ir> Lowering<'ir, '_> {
             }
             let mut held = Vec::new();
             argument.ty.shared_pointees(&mut held);
+            // What a callable gives, as `map`'s closure does, is placed where its code made it.
+            if let Type::Function { output, .. } = argument.ty.peel_references() {
+                output.shared_pointees(&mut held);
+            }
             // An iterator of a type parameter holds the items the parameter's bounds name.
             if let iterator @ (Type::Parameter(_) | Type::Projection { .. }) =
                 argument.ty.peel_references()

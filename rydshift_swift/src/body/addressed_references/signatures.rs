@@ -4,7 +4,7 @@
 //! it is instantiated at, or of a type the crate that declares the trait keeps. Any other slot takes
 //! and gives the value, as a trait's requirement declares it.
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::item::{Function, Trait, TraitMethod};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use crate::SwiftCodegen;
 use crate::index::Owner;
 use crate::swift::Type as SwiftType;
-use crate::types::mutable_reference_is_object;
+use crate::types::{lends_apart, mutable_reference_is_object};
 
 /// A parameter of a function, by position, or its result.
 #[derive(Clone, Copy, Debug)]
@@ -116,6 +116,35 @@ impl<'ir> SwiftCodegen<'ir> {
                 .declared_method(method)
                 .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
                 .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
+    }
+
+    /// The type of the impl of a trait of the crate's whose method `call` calls, where the trait's
+    /// requirement declares `Self` at `slot`: what the call has there is held as that impl writes
+    /// its type. The impl is the method's own, or the one the call's proof selects.
+    pub(crate) fn selected_self(&self, call: &Call, slot: Slot) -> Option<&'ir Type> {
+        let index = &self.context.index;
+        let (declared, implementation) = match &call.item {
+            CallItem::Function(function) => {
+                let (_, declared) = self.trait_requirement_of(*function)?;
+                let Owner::TraitImpl(implementation) = index.function(*function)?.0 else {
+                    return None;
+                };
+                (declared, implementation)
+            }
+            CallItem::TraitMethod {
+                method: TraitMethodId::User(method),
+                ..
+            } => {
+                let (_, declared) = index.declared_method(*method)?;
+                let ProofSource::Local(implementation) = call.proofs.first()?.source else {
+                    return None;
+                };
+                (declared, index.implementation(implementation)?)
+            }
+            CallItem::Std(_) | CallItem::Host(_) | CallItem::TraitMethod { .. } => return None,
+        };
+        matches!(declared_at(declared, slot)?, Type::Parameter(id) if id.is_self)
+            .then_some(&implementation.self_ty)
     }
 
     /// The method of a trait that `function` is an impl's of, or the default of, with the trait.
@@ -222,7 +251,9 @@ impl<'ir> SwiftCodegen<'ir> {
             let mut addresses = self.context.addresses.borrow_mut();
             addresses.unplaced(pointee.as_ref().clone(), span);
             // Every impl takes the place its trait's method does, whatever reads it.
-            addresses.through(pointee.as_ref().clone(), declared.as_ref().clone());
+            if !lends_apart(pointee) {
+                addresses.through(pointee.as_ref().clone(), declared.as_ref().clone());
+            }
         }
     }
 

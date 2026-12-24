@@ -288,6 +288,13 @@ pub(crate) fn lends_object(reference: &Type) -> bool {
     matches!(reference, Type::Reference { mutable: true, pointee } if mutable_reference_is_object(pointee))
 }
 
+/// Whether what `holder`, a `Cow` of a slice or of text, lends lies apart from it: where it
+/// borrows it, or in the buffer of what it owns. Its witness reads no place of the `Cow`'s own.
+pub(crate) fn lends_apart(holder: &Type) -> bool {
+    matches!(holder, Type::Std(StdType::Cow, held)
+        if matches!(held.first(), Some(Type::Slice(_) | Type::Str)))
+}
+
 /// Whether `ty` is a function pointer, which the runtime's `FnPointer` holds beside its address.
 pub(crate) fn is_pointer(ty: &Type) -> bool {
     matches!(

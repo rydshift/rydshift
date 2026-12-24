@@ -18,6 +18,7 @@ use rydshift_ir::places::{
     AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, guard_local,
     place_root, pointer_local, reborrowed, referring_local, scoped_value, temporary,
 };
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -281,6 +282,19 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(local) = box_local(inner) {
                     return Some(raw("placeAddress").call_labelled("ofBox", held(local)?));
                 }
+                // So does that of a box a reference local refers to, the box being an object.
+                if matches!(inner.ty, Type::Std(StdType::Box, _))
+                    && let ExpressionKind::Deref(reference) = &without_copy(inner).kind
+                    && let ExpressionKind::Local(local) = &without_copy(reference).kind
+                {
+                    let boxed = held(*local)?;
+                    let boxed = if self.module.addressed_reference(&reference.ty) {
+                        boxed.member("value")
+                    } else {
+                        boxed
+                    };
+                    return Some(raw("placeAddress").call_labelled("ofBox", boxed));
+                }
                 // One of a value not addressed yet was borrowed with no place.
                 if let Some(local) = guard_local(inner)
                     && let Type::Reference { pointee, .. } = &inner.ty
@@ -413,12 +427,15 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) {
         let context = self.module.context;
-        if let CallItem::Function(symbol) = item
-            && symbol.krate == context.krate.key
-            && context
-                .index
-                .function(*symbol)
-                .is_some_and(|(_, callee)| !callee.output.mentions_parameters())
+        let callee = match item {
+            CallItem::Function(symbol) if symbol.krate == context.krate.key => {
+                context.index.function(*symbol).map(|(_, callee)| callee)
+            }
+            _ => None,
+        };
+        // A leaked box lends its value where the box keeps it (`leaked_box`).
+        if callee.is_some_and(|callee| !callee.output.mentions_parameters())
+            || matches!(item, CallItem::Std(StdItem::Vec(VecFunction::BoxLeak)))
         {
             return;
         }
@@ -443,10 +460,24 @@ impl<'ir> Lowering<'ir, '_> {
             }
             _ => None,
         };
-        for pointee in given {
-            if !handed.contains(&pointee) && through != Some(&pointee) {
-                self.unplaced(&pointee, span);
+        given.retain(|pointee| !handed.contains(pointee) && through != Some(pointee));
+        if given.is_empty() {
+            return;
+        }
+        // A function of the crate's gives what its body placed where it keeps the places of what
+        // its result is generic over, and refuses it there otherwise: those are what is refused.
+        if let Some(callee) = callee {
+            let mut declared = Vec::new();
+            callee.output.mutable_pointees(&mut declared);
+            for pointee in declared {
+                if !self.module.addressed_pointee(&pointee) {
+                    self.unplaced(&pointee, span);
+                }
             }
+            return;
+        }
+        for pointee in given {
+            self.unplaced(&pointee, span);
         }
     }
 

@@ -24,11 +24,13 @@ mod split;
 pub(crate) mod standing;
 mod uses;
 
-use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::call::{CallItem, Proof, TraitId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::{Code, Function, Param};
-use rydshift_ir::places::{Keeping, Parameter, formatted_guard, formatted_reference, read_again};
+use rydshift_ir::places::{
+    Keeping, Parameter, boxed_pointer, formatted_guard, formatted_reference, read_again,
+};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
@@ -170,6 +172,25 @@ impl<'ir> Lowering<'ir, '_> {
         }
         let span = expression.span;
         let inner = without_copy(without_copy(expression).unscoped());
+        // What a standard `deref` gives of what a holder other than a box owns lies apart from
+        // the holder, which is handed to the standard library, and so read nowhere.
+        if self.handed_to.is_some()
+            && let ExpressionKind::Call { call, arguments } = &inner.kind
+            && let CallItem::TraitMethod {
+                trait_id: TraitId::Std(StdTrait::Deref | StdTrait::DerefMut),
+                ..
+            } = &call.item
+            && arguments
+                .first()
+                .is_some_and(|holder| boxed_pointer(holder.ty.peel_references()).is_none())
+        {
+            let outer = self.handed_to.take();
+            let made = self.unread_in(arguments, |lowering| {
+                lowering.addressed(expression, keeping, out)
+            });
+            self.handed_to = outer;
+            return made;
+        }
         if let Some(standing) = self
             .standing_for(expression)
             .or_else(|| self.standing_for(inner))
