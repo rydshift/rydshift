@@ -25,6 +25,25 @@ use crate::types::mutable_reference_is_object;
 use crate::types::passed::WrittenFor;
 
 impl<'ir> SwiftCodegen<'ir> {
+    /// The codec of a value of type `ty` that crosses as its value, each reference inside it
+    /// too: what a proxy reads and writes, made the program's around it (`held_by_program`).
+    fn plain_codec(&self, ty: &Type, place: SpanId) -> Option<Expression> {
+        self.written_for(WrittenFor::Values, || self.island_codec(ty, place))
+    }
+
+    /// The same, each value of a slot it holds crossing by its holder's codec `member`.
+    fn plain_slot_codec(
+        &self,
+        proxies: &CallProxies<'_>,
+        member: &'static str,
+        ty: &Type,
+        place: SpanId,
+    ) -> Option<Expression> {
+        self.written_for(WrittenFor::Values, || {
+            self.slot_codec(proxies, member, ty, place)
+        })
+    }
+
     /// `value`, a `ty` as its codec reads it, as the program holds it: each slice inside it whose
     /// addresses the program reads a window of its elements, which lie where the island says.
     fn held_by_program(&self, value: Expression, ty: &Type, place: SpanId) -> Option<Expression> {
@@ -222,7 +241,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 | Handed::IslandValue { .. }
                 | Handed::Kept { .. }
                 | Handed::Changed(_) => self
-                    .island_codec(ty, place)?
+                    .plain_codec(ty, place)?
                     .member(IslandMember::Decode.as_str())
                     .call(vec![inout(input())])
                     .tried(),
@@ -234,7 +253,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     } else {
                         SLOT_READING
                     };
-                    self.slot_codec(proxies, member, ty, place)?
+                    self.plain_slot_codec(proxies, member, ty, place)?
                         .member(IslandMember::Decode.as_str())
                         .call(vec![inout(input())])
                         .tried()
@@ -316,12 +335,12 @@ impl<'ir> SwiftCodegen<'ir> {
             // Each value of a slot the answer holds is kept as a new entry, and each island
             // value is the record of its entry.
             Answered::Decoded => self
-                .slot_codec(proxies, SLOT_MOVING, &method.output, place)?
+                .plain_slot_codec(proxies, SLOT_MOVING, &method.output, place)?
                 .member(IslandMember::Encode.as_str())
                 .call(vec![given, output])
                 .tried(),
             Answered::IslandValue { .. } => self
-                .island_codec(&method.output, place)?
+                .plain_codec(&method.output, place)?
                 .member(IslandMember::Encode.as_str())
                 .call(vec![given, output])
                 .tried(),
