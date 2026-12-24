@@ -3,6 +3,7 @@
 mod functions;
 mod pointers;
 mod tries;
+mod wrapping;
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::coercion::CoercionKind;
@@ -264,6 +265,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
             CoercionKind::PointerReference { check } => {
                 self.pointer_reference(operand, check.as_ref(), ty, span, out)
+            }
+            CoercionKind::Wrapping { levels, elements } => {
+                self.wrapping_pointer(operand, (levels.as_slice(), *elements), ty, span, out)
             }
             // A function pointer is handed as the function it holds.
             CoercionKind::PointerFunction => Some(self.value(operand, out)?.member("function")),

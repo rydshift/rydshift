@@ -1,9 +1,11 @@
 //! `mem::zeroed` and `MaybeUninit::zeroed`: the value of which every byte is zero, built field by
 //! field as the type's layout reads those bytes. A type with no such value, as one that holds a
-//! reference, gives a `MaybeUninit` that holds nothing, which no code may read.
+//! reference, gives a `MaybeUninit` that holds nothing, which no code may read. A zero-sized
+//! type's one value is that value too.
 
 use rustc_abi::{TagEncoding, VariantIdx, Variants};
 use rustc_middle::ty::{AdtDef, GenericArgsRef, Ty, TyKind, TypeVisitableExt, Unnormalized};
+use rustc_span::Span;
 use rydshift_ir::call::Call;
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue};
@@ -23,19 +25,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if site.output.has_param() {
             return self.unsupported_call(site, "the zeroed value of a type parameter");
         }
-        if let Some(zero) = self.zero(site.output, site) {
+        if let Some(zero) = self.zero(site.output, site.span) {
             return zero;
         }
         self.unsupported_call(site, &format!("the zeroed value of `{}`", site.output))
     }
 
-    /// The value of `ty` of which every byte is zero, where it has one.
-    fn zero(&mut self, ty: Ty<'tcx>, site: &CallSite<'tcx>) -> Option<Expression> {
+    /// The value of `ty` of which every byte is zero, where it has one, made at `span`.
+    pub(in crate::resolve) fn zero(&mut self, ty: Ty<'tcx>, span: Span) -> Option<Expression> {
         let tcx = self.resolver.tcx;
         let made = |kind: ExpressionKind, resolver: &Self| Expression {
             kind,
-            ty: resolver.ty(ty, site.span),
-            span: resolver.resolver.span(site.span),
+            ty: resolver.ty(ty, span),
+            span: resolver.resolver.span(span),
         };
         let call = |function: MemFunction, arguments: Vec<Expression>| ExpressionKind::Call {
             call: Call::std(StdItem::Mem(function)),
@@ -53,14 +55,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Tuple(fields) => ExpressionKind::Tuple(
                 fields
                     .iter()
-                    .map(|field| self.zero(field, site))
+                    .map(|field| self.zero(field, span))
                     .collect::<Option<_>>()?,
             ),
-            TyKind::Array(element, length) => ExpressionKind::Repeat {
-                value: Box::new(self.zero(*element, site)?),
-                length: ArrayLength::Constant(length.try_to_target_usize(tcx)?),
-                bound_parts: Vec::new(),
-                each: RepeatedValue::Evaluated,
+            TyKind::Array(element, length) => match length.try_to_target_usize(tcx)? {
+                // An empty array has no element to make, whatever its elements are.
+                0 => ExpressionKind::Array(Vec::new()),
+                count => ExpressionKind::Repeat {
+                    value: Box::new(self.zero(*element, span)?),
+                    length: ArrayLength::Constant(count),
+                    bound_parts: Vec::new(),
+                    each: RepeatedValue::Evaluated,
+                },
             },
             TyKind::RawPtr(pointee, _) if pointee.is_sized(tcx, self.typing_env) => {
                 call(MemFunction::PointerNull, Vec::new())
@@ -68,15 +74,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             TyKind::Adt(adt, arguments) => {
                 if tcx.lang_items().maybe_uninit() == Some(adt.did()) {
                     let held = arguments.type_at(0);
-                    match self.zero(held, site) {
+                    match self.zero(held, span) {
                         Some(value) => call(MemFunction::MaybeUninitNew, vec![value]),
                         None => call(MemFunction::MaybeUninitUninit, Vec::new()),
                     }
                 } else if adt.is_manually_drop() {
-                    let value = self.zero(arguments.type_at(0), site)?;
+                    let value = self.zero(arguments.type_at(0), span)?;
                     call(MemFunction::ManuallyDrop, vec![value])
                 } else {
-                    self.zero_adt(ty, *adt, arguments, site)?
+                    self.zero_adt(ty, *adt, arguments, span)?
                 }
             }
             _ => return None,
@@ -90,7 +96,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ty: Ty<'tcx>,
         adt: AdtDef<'tcx>,
         arguments: GenericArgsRef<'tcx>,
-        site: &CallSite<'tcx>,
+        span: Span,
     ) -> Option<ExpressionKind> {
         let tcx = self.resolver.tcx;
         if adt.is_union() {
@@ -117,7 +123,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Unnormalized::new_wip(field.ty(tcx, arguments).skip_norm_wip()),
                 )
                 .ok()?;
-            fields.push(self.zero(field_ty, site)?);
+            fields.push(self.zero(field_ty, span)?);
         }
         Some(match constructor {
             Some(Ok(item)) => ExpressionKind::Call {
@@ -131,12 +137,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             None => ExpressionKind::Adt {
                 symbol: self.resolver.symbol_of(adt.did())?,
                 variant: index.as_usize(),
-                destructor: self.destructor(adt.did(), arguments, site.span),
+                destructor: self.destructor(adt.did(), arguments, span),
                 fields: fields.into_iter().enumerate().collect(),
                 base: None,
                 copied_base_fields: Vec::new(),
                 bound_parts: Vec::new(),
-                proofs: self.call_proofs(adt.did(), arguments, site.span),
+                proofs: self.call_proofs(adt.did(), arguments, span),
             },
         })
     }

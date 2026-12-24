@@ -249,12 +249,14 @@ pub struct Spelled([u8]);
 
 impl Spelled {
     pub fn new(bytes: &[u8]) -> &Spelled {
+        set_aside!();
         // SAFETY: `Spelled` is `repr(transparent)` over the slice, so a pointer to one is a
         // pointer to the other with the same length.
         unsafe { &*(std::ptr::from_ref(bytes) as *const Spelled) }
     }
 
     pub fn boxed(text: &str) -> Box<Spelled> {
+        set_aside!();
         let bytes: Box<[u8]> = text.as_bytes().into();
         // SAFETY: as in `new`, for the box of the slice.
         unsafe { Box::from_raw(Box::into_raw(bytes) as *mut Spelled) }
@@ -270,6 +272,7 @@ impl Spelled {
 
     /// The bytes from `from` on, a value of its own at the same address.
     pub fn tail(&self, from: usize) -> &Spelled {
+        set_aside!();
         Spelled::new(self.0.get(from..).unwrap_or_default())
     }
 }

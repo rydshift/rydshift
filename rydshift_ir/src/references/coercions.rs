@@ -1,5 +1,6 @@
-//! What a coercion names: the impl a trait object's vtable is made of, and the function a worker
-//! runs where a function becomes a value.
+//! What a coercion names: the impl a trait object's vtable is made of, the function a worker runs
+//! where a function becomes a value, and what a struct made around what a pointer points at is
+//! made of.
 
 use super::proofs::{proof_symbols, proofs_symbols};
 use super::shapes::type_symbols;
@@ -43,6 +44,18 @@ pub(super) fn coercion_symbols(kind: &CoercionKind, symbols: &mut dyn References
         | CoercionKind::ClosureFunctionPointer { worker } => {
             if let Some(worker) = worker {
                 worker_symbols(worker, symbols);
+            }
+        }
+        // Each struct made names its type's destructor's bounds, and what its other fields are
+        // made of.
+        CoercionKind::Wrapping { levels, .. } => {
+            for level in levels {
+                for (_, other) in &level.others {
+                    expression_symbols(other, symbols);
+                }
+                if let Some(destructor) = &level.destructor {
+                    proofs_symbols(&destructor.proofs, symbols);
+                }
             }
         }
         CoercionKind::Unsize

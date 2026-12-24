@@ -8,6 +8,7 @@ pub(in crate::resolve) mod pointers;
 mod std_aggregate;
 mod tries;
 pub(in crate::resolve) mod within;
+mod wrapping;
 
 use rustc_hir::def::DefKind;
 use rustc_middle::mir::{BorrowKind, UnOp};
@@ -222,8 +223,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         .checks())
                 .then(|| self.caller(span)),
             },
-            ExprKind::Cast { source } => match self.erased_slice_cast(*source, expr.ty, span) {
-                Some(erased) => erased,
+            ExprKind::Cast { source } => match self
+                .erased_slice_cast(*source, expr.ty, span)
+                .or_else(|| self.wrapping_cast(*source, expr.ty, span))
+            {
+                Some(made) => made,
                 None => ExpressionKind::Cast(Box::new(self.expr(*source))),
             },
             ExprKind::PointerCoercion { cast, source, .. } => match cast {

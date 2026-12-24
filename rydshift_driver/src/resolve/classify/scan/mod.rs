@@ -209,7 +209,9 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             }
             ExprKind::Cast { source } => {
                 let source = self.thir[*source].ty;
-                if let Some(need) = pointer_cast_need(self.tcx, source, expr.ty) {
+                if let Some(need) =
+                    pointer_cast_need(self.resolver, self.typing_env, source, expr.ty)
+                {
                     self.site(need, expr.span);
                 }
                 if let (TyKind::Ref(_, pointee, _), TyKind::RawPtr(..)) =

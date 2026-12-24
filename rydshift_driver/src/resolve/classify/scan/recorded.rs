@@ -101,11 +101,9 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                 || (!matches!(
                     tcx.crate_name(function.krate).as_str(),
                     "core" | "alloc" | "std"
-                ) && self.resolver.reads_addresses(
-                    self.typing_env,
-                    function,
-                    arguments,
-                )))
+                ) && self
+                    .resolver
+                    .reads_addresses(self.typing_env, function, arguments)))
     }
 
     pub(super) fn mention(&mut self, ty: Ty<'tcx>) {
@@ -222,10 +220,9 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                 "core::ptr::const_ptr::cast" | "core::ptr::mut_ptr::cast"
             ) {
                 let signature = ty.fn_sig(self.tcx).skip_binder();
-                return signature
-                    .inputs()
-                    .first()
-                    .and_then(|pointer| pointer_cast_need(self.tcx, *pointer, signature.output()));
+                return signature.inputs().first().and_then(|pointer| {
+                    pointer_cast_need(self.resolver, self.typing_env, *pointer, signature.output())
+                });
             }
             cached_std_function_need(*function, || {
                 Need::of_std_function(&path)

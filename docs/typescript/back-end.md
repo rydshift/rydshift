@@ -273,7 +273,13 @@ A dereference the IR checks is `Ptr.referenced`, `Ptr.dereferenced` or, handed t
 layout, `Ptr.dereferencedSized`, each aborting on null through `panicNounwind` with Rust's
 message; one it does not check is the pointer asserted non-null, which costs nothing. A pointer
 erased to `*const ()` is typed `unknown`, the object it was made of, and a cast back asserts the
-pointer type. The pointer records are functions of the pointer type, `Ptr.ThinHash<T>()`, so what
+pointer type. A pointer to a trait object, a slice or text cast to one to a struct that ends in it
+(`CoercionKind::Wrapping`) is the struct made around what it points at, its other fields the
+zero-sized values the driver hands and each level keeping its destructor, and null stays null
+(`expressions/wrapping.rs`). It lies where the object's data does (`Ptr.wrapping`), where the
+slice's first element does (`Ptr.wrappingSlice`), or where the text does, its field reading and
+writing the text's `Ref` (`Ptr.wrappingText`); a slice field is the slice itself, so a write
+through the struct reaches the elements it was made of. The pointer records are functions of the pointer type, `Ptr.ThinHash<T>()`, so what
 they are handed is typed by it.
 
 ## Patterns and callables

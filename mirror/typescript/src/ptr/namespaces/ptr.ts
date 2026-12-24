@@ -37,6 +37,7 @@ export {
 	referenced,
 	storage,
 	wrapping,
+	wrappingText,
 } from "../ptr.ts";
 export {
 	CountedDynPointer,
@@ -76,6 +77,7 @@ export {
 	SlicePartialEq,
 	SlicePartialOrd,
 	SlicePointer,
+	wrappingSlice,
 } from "../slices.ts";
 export {
 	callableEq,

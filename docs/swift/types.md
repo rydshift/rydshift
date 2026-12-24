@@ -193,7 +193,13 @@ A callable of the program's takes the `MutRef`, which the program and an island 
 standard library calls with a value takes one of no place (`calls/iterators/owning.rs`,
 `generics/handed/valued.rs`). A reference that keeps no place is refused where the address of its
 place is read. A pointer to a value an island keeps or to one Swift holds by
-value erased to `*const ()` is a `RawPointers.Placement`, the pointer beside its address. An
+value erased to `*const ()` is a `RawPointers.Placement`, the pointer beside its address. A
+pointer to a trait object, a slice or text cast to one to a struct that ends in it
+(`CoercionKind::Wrapping`, `body/coercions/wrapping.rs`) is a `MutRef` of the struct made around
+what it points at, its other fields the zero-sized values the driver hands and each level keeping
+its destructor: it reads the struct and writes back the field that holds what it wraps, and lies
+where the object does (`RawPointers.wrapped`), where the slice's first element does
+(`RawPointers.Elements.wrapped`) or where the text does (`RawPointers.Text.wrapped`). An
 `AtomicPtr` is the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries
 the driver's null check: `RawPointers.referenced` and `dereferenced` report the panic and abort as
 Rust's non-unwinding one does, and an unchecked read of a null pointer to a zero-sized value reads

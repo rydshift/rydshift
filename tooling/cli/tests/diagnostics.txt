@@ -1159,6 +1159,8 @@ internal: rydshift: an unwitnessed bound `{trait_id:?}` reached witness generati
 internal: rydshift: memory wrapper without a value
 internal: rydshift: `ptr::fn_addr_eq` without two function pointers
 internal: rydshift: a pointer cast of no pointer
+internal: rydshift: a pointer cast to a struct that wraps what it pointed at through no struct
+internal: rydshift: a field of type `{other}`, which takes no bytes, has no value the driver writes; this is a bug in rydshift
 internal: rydshift: a raw pointer cast as no pointer or integer
 internal: rydshift: a cast between raw pointers to different types was not classified as reaching memory; this is a bug in rydshift
 internal: rydshift: `into_raw` without its pointer

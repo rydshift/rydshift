@@ -156,6 +156,14 @@ impl<'a> TsCodegen<'_, 'a> {
         if let CoercionKind::Relocated(storage) = kind {
             return self.relocated(value, storage, expression.span);
         }
+        if let CoercionKind::Wrapping { levels, elements } = kind {
+            return self.wrapping_pointer(
+                value,
+                (levels.as_slice(), *elements),
+                (&operand.ty, &expression.ty),
+                expression.span,
+            );
+        }
         if let CoercionKind::PointerReference { check } = kind {
             return self.pointer_referenced(
                 value,

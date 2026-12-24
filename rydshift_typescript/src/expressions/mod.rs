@@ -41,6 +41,7 @@ mod tries;
 mod try_casts;
 mod values;
 pub(crate) mod within;
+mod wrapping;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;

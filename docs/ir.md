@@ -119,7 +119,11 @@ the text of `rydshift_island`'s sources.
     variable that pointers are made of places in while the function assigns those places, or what
     holds them, says which in its `Storage` (`places/storage.rs`), and each value moved out of one
     is a `Relocated` coercion or binding: a back end whose pointer to a place is the object in it
-    keeps that object there and moves its contents.
+    keeps that object there and moves its contents. A pointer to a trait object, a slice or text
+    cast to one to a struct that holds it in its last field is a `Wrapping` coercion: each struct
+    on the way, outermost first, with the value of each other field, which takes no bytes, and its
+    destructor, and a slice's element layout; the struct is made around what the pointer points
+    at and lies where that does.
     A web
     feature-token conversion carries the token's Rust shape so an inbound proof can be rebuilt
     while outbound conversion erases the proof from the platform value. A web union records

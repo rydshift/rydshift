@@ -21,6 +21,7 @@ mod statics;
 mod through;
 mod trampolines;
 mod type_needs;
+pub(in crate::resolve) mod wrapping;
 
 use std::collections::{BTreeMap, BTreeSet};
 

@@ -236,13 +236,43 @@ export function dynData(target: unknown): Thin {
 }
 
 /**
- * `object as *mut Outer`, a pointer to a trait object made one to `made`, the struct that only
- * wraps the object: which lies where the object's data does.
+ * `object as *mut Outer`, a pointer to a trait object made one to `made`, a struct that holds the
+ * object in its last field beside fields that take no bytes: which lies where the object's data
+ * does.
  */
 export function wrapping<Outer extends object>(made: Outer, object: Dyn<unknown>): Outer {
 	const data = object.data;
 	if (object.place !== undefined) placePart(made, object.place);
 	else if ((typeof data === "object" && data !== null) || typeof data === "function") viewing(made, data);
+	return made;
+}
+
+/**
+ * `text as *mut Outer`, a pointer to text made one to `made`, a struct that holds the text in its
+ * last field beside fields that take no bytes, `path` the key of that field in each struct on the
+ * way: the field reads and writes the text where it lies, and the struct lies where the text
+ * does.
+ */
+export function wrappingText<Outer extends object>(made: Outer, text: Ref<string>, path: readonly string[]): Outer {
+	let holder: object = made;
+	for (const key of path.slice(0, -1)) {
+		const next: unknown = Reflect.get(holder, key);
+		if (typeof next !== "object" || next === null) throw new Error(`rydshift: no struct at \`${key}\` on the way to the text`);
+		holder = next;
+	}
+	const last = path.at(-1);
+	if (last === undefined) throw new Error("rydshift: text wrapped in no struct");
+	Object.defineProperty(holder, last, {
+		configurable: true,
+		enumerable: true,
+		get: (): string => text.v,
+		set: (value: string) => {
+			text.v = value;
+		},
+	});
+	const place = placeOfRef(text);
+	if (place !== undefined) placePart(made, place);
+	else viewing(made, text);
 	return made;
 }
 

@@ -3,11 +3,13 @@
 use rustc_hir::Mutability;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{Expr, ExprKind, Thir};
-use rustc_middle::ty::{Ty, TyCtxt, TyKind};
+use rustc_middle::ty::{Ty, TyCtxt, TyKind, TypingEnv};
 use rustc_span::{DUMMY_SP, Span};
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::item::StdItem;
 
+use super::wrapping::wrapping_levels;
+use crate::resolve::Resolver;
 use crate::resolve::calls::reference_pointers::REFERENCE_POINTERS;
 use crate::resolve::paths::std_key;
 
@@ -99,12 +101,16 @@ pub(super) fn pointer_function_need(tcx: TyCtxt<'_>, function: DefId, path: &str
 /// made of an integer or a function points at no value the program has, and one cast to point at
 /// another type reads its memory as that type. A pointer may be erased to `*const ()` and back,
 /// and one to a trait object made thin, where the object is of the type it is cast to, or made a
-/// pointer to another object or to a struct that only wraps the object.
+/// pointer to another object. One to a trait object, a slice or text may be made one to a struct
+/// that holds it in its last field beside fields that take no bytes, through any number of such
+/// structs, with or without destructors (`wrapping.rs`).
 pub(super) fn pointer_cast_need<'tcx>(
-    tcx: TyCtxt<'tcx>,
+    resolver: &Resolver<'tcx>,
+    typing_env: TypingEnv<'tcx>,
     source: Ty<'tcx>,
     target: Ty<'tcx>,
 ) -> Option<Need> {
+    let tcx = resolver.tcx;
     let (TyKind::RawPtr(target_pointee, _), source_kind) = (target.kind(), source.kind()) else {
         return None;
     };
@@ -118,8 +124,11 @@ pub(super) fn pointer_cast_need<'tcx>(
         || target_pointee.is_unit()
         || (matches!(source_pointee.kind(), TyKind::Dynamic(..))
             && (matches!(target_pointee.kind(), TyKind::Dynamic(..))
-                || !unsized_tail(tcx, target_pointee)
-                || wraps(tcx, target_pointee, source_pointee)));
+                || !unsized_tail(tcx, target_pointee)))
+        || (matches!(
+            source_pointee.kind(),
+            TyKind::Dynamic(..) | TyKind::Slice(_) | TyKind::Str
+        ) && wrapping_levels(resolver, typing_env, target_pointee, source_pointee).is_some());
     (!kept).then_some(Need::PointerMemory)
 }
 
@@ -133,35 +142,13 @@ fn unsized_tail<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
                 let Some(last) = adt.non_enum_variant().fields.iter().next_back() else {
                     return false;
                 };
-                tail = tcx.erase_and_anonymize_regions(last.ty(tcx, arguments).skip_normalization());
+                tail =
+                    tcx.erase_and_anonymize_regions(last.ty(tcx, arguments).skip_normalization());
             }
             TyKind::Dynamic(..) | TyKind::Slice(_) | TyKind::Str | TyKind::Foreign(_) => {
                 return true;
             }
             _ => return false,
         }
-    }
-}
-
-/// Whether `outer` is `inner` wrapped in structs of one field each, none with a destructor of its
-/// own: what a pointer to `inner` is a pointer to as well, whose value each back end makes around
-/// what it points at.
-fn wraps<'tcx>(tcx: TyCtxt<'tcx>, outer: Ty<'tcx>, inner: Ty<'tcx>) -> bool {
-    let mut level = outer;
-    loop {
-        if level == inner {
-            return true;
-        }
-        let TyKind::Adt(adt, arguments) = level.kind() else {
-            return false;
-        };
-        if !adt.is_struct() || adt.has_dtor(tcx) {
-            return false;
-        }
-        let mut fields = adt.non_enum_variant().fields.iter();
-        let (Some(field), None) = (fields.next(), fields.next()) else {
-            return false;
-        };
-        level = tcx.erase_and_anonymize_regions(field.ty(tcx, arguments).skip_normalization());
     }
 }

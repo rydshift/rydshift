@@ -3,7 +3,6 @@
 //! `pointer_records.rs`).
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin};
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -142,23 +141,6 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match (source.as_ref(), target.as_ref()) {
             (Type::TraitObject(_), Type::TraitObject(_)) => value,
-            // A pointer to a trait object made one to a struct that only wraps it is the struct
-            // made around the object, lying where the object's data does.
-            (Type::TraitObject(_), Type::Adt(..))
-                if let Some(keys) = self.wrapping_keys(target, source) =>
-            {
-                let object = self.spill("object", value, source);
-                let made = keys
-                    .into_iter()
-                    .rev()
-                    .fold(self.js.ident(&object), |inner, key| {
-                        self.js.object([(key, inner)])
-                    });
-                self.js.call(
-                    self.runtime_member(RuntimeValue::Ptr, "wrapping"),
-                    [made, self.js.ident(&object)],
-                )
-            }
             // A pointer to a trait object made thin points at the object's data, which is the
             // object it was made of.
             (Type::TraitObject(_), Type::Unit) => self
@@ -182,29 +164,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: a cast between raw pointers to different types was not classified as reaching memory; this is a bug in rydshift",
             ),
         }
-    }
-
-    /// The key of the one field of each struct `outer` wraps `inner` in, outermost first, where it
-    /// is one that only wraps it.
-    fn wrapping_keys(&self, outer: &Type, inner: &Type) -> Option<Vec<String>> {
-        let mut keys = Vec::new();
-        let mut level = outer.clone();
-        while level != *inner {
-            let Type::Adt(symbol, arguments, constants) = &level else {
-                return None;
-            };
-            let adt = self.index.adt(*symbol)?;
-            let fields = adt.fields()?;
-            let [field] = fields.variants.first()?.fields.as_slice() else {
-                return None;
-            };
-            if fields.kind != AdtKind::Struct {
-                return None;
-            }
-            keys.push(self.naming.fields.get(&(*symbol, 0, 0))?.clone());
-            level = adt.field_type(&field.ty, arguments, constants);
-        }
-        Some(keys)
     }
 
     /// The pointer `operand`, a reference, is made: the reference where a `&mut` is written as it

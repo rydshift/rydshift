@@ -20,7 +20,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The layout of the elements of the slice the pointer of type `pointer` points at, the next
     /// of `elements`: a shared slice is a view of its elements where the crate reads the address
     /// of one, made so by generating it again, and any other may be a copy of them.
-    fn slice_pointer_layout(
+    pub(super) fn slice_pointer_layout(
         &self,
         pointer: Option<&Type>,
         elements: &mut std::vec::IntoIter<JsExpression<'a>>,

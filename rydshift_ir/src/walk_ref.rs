@@ -4,6 +4,7 @@
 use crate::Module;
 use crate::body::{Block, Statement};
 use crate::call::ConstArgument;
+use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Function, Item, Param};
 use crate::pattern::Pattern;
@@ -185,6 +186,17 @@ fn visit_expression_impl<'ir>(
                 } = &given.argument
                 {
                     visit_expression_impl(built, descend_closures, visit);
+                }
+            }
+        }
+        ExpressionKind::Coerce {
+            kind: CoercionKind::Wrapping { levels, .. },
+            operand,
+        } => {
+            visit_expression_impl(operand, descend_closures, visit);
+            for level in levels {
+                for (_, other) in &level.others {
+                    visit_expression_impl(other, descend_closures, visit);
                 }
             }
         }

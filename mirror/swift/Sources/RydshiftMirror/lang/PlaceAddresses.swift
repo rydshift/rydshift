@@ -42,7 +42,9 @@ extension RawPointers {
         fixed(text.bytes, at: place(of: text))
     }
 
-    private static func place(of text: Str) -> PlaceAddress {
+    /// Where `text` lies: where its first byte does, or, where it has none, at the alignment of a
+    /// byte.
+    static func place(of text: Str) -> PlaceAddress {
         let kept = ManagedBuffer<Str, Swift.UInt8>.create(minimumCapacity: 0) { _ in text }
         return PlaceAddress(kept, dangling: text.placedAt ?? 1)
     }

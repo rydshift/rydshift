@@ -3,7 +3,7 @@
 import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL } from "../cmp/ordering.ts";
 import { lengthPointer } from "../fmt/pointer.ts";
-import { danglingAt, fixedPlace, layElements, type PlaceAddress, placeElements, rowAddress, rowPlace } from "../lang/address.ts";
+import { danglingAt, fixedPlace, layElements, type PlaceAddress, placeElements, placePart, rowAddress, rowPlace } from "../lang/address.ts";
 import { indexRefUnchecked, laidOutElement, PlacedRef, type Ref, SliceRef } from "../lang/ref.ts";
 import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
@@ -41,6 +41,18 @@ export function placedSlice<S extends Slice<unknown>>(slice: S, size: bigint, al
 export function placedRange<T>(view: Slice<T>, size: bigint, align: bigint): Ref<T[]> {
 	const [array, start, end] = bounds(view);
 	return new SliceRef(fixed(array.slice(start, end)), rowPlace(array, size, align, BigInt(start) * size));
+}
+
+/**
+ * `slice as *mut Outer`, a pointer to a slice made one to `made`, a struct that holds the slice in
+ * its last field beside fields that take no bytes, its elements laid out as `layout`: which lies
+ * where the first element does.
+ */
+export function wrappingSlice<Outer extends object>(made: Outer, slice: Slice<unknown>, layout: RustLayout): Outer {
+	const [array, start] = bounds(slice);
+	const size = exactSize(layout.size);
+	placePart(made, rowPlace(array, size, BigInt(layout.align), BigInt(start) * size));
+	return made;
 }
 
 /** `<*const [T]>::addr`: where the first element of the slice lies, its elements laid out as `layout`. */

@@ -1,6 +1,7 @@
 //! How a coercion changes a value's representation.
 
 use super::call::{Proof, TraitId, TypeIdentity};
+use super::expression::{Destructor, Expression};
 use super::layout::LayoutSite;
 use super::places::Storage;
 use super::symbol::CallerLocation;
@@ -79,6 +80,14 @@ pub enum CoercionKind {
     /// A value moved out of a place that raw pointers go on pointing at, which keeps the objects
     /// the place holds: the value is of objects of its own (`places::Storage`).
     Relocated(Box<Storage>),
+    /// A raw pointer to a trait object, a slice or text cast `as` one to a struct that ends in
+    /// it: the struct made around what the pointer points at, lying where that does. `levels` are
+    /// the structs on the way, outermost first, and `elements` hands the layout of a slice's
+    /// elements, where the pointer points at one.
+    Wrapping {
+        levels: Vec<WrappingLevel>,
+        elements: Option<LayoutSite>,
+    },
     /// A raw pointer read as a reference, as `*pointer` and `&*pointer` read one, which Rust's
     /// checks of undefined behavior refuse null where `check` is.
     PointerReference {
@@ -141,6 +150,16 @@ pub enum CoercionKind {
     RangeBounds {
         proof: Box<Proof>,
     },
+}
+
+/// A struct a `Wrapping` coercion makes: the field that holds the next struct on the way, or what
+/// the pointer points at, which is its last; the value of each other field, which is zero-sized,
+/// by its index; and what the struct keeps for its destructor, where it has one.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct WrappingLevel {
+    pub field: usize,
+    pub others: Vec<(usize, Expression)>,
+    pub destructor: Option<Destructor>,
 }
 
 /// What a worker's message copies a trait object by: the value it was made of, which crosses as

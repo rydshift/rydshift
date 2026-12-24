@@ -9,6 +9,7 @@ pub use crate::walk_ref::{
 use crate::Module;
 use crate::body::{Block, Statement};
 use crate::call::ConstArgument;
+use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Function, Item};
 use crate::pattern::Pattern;
@@ -172,6 +173,19 @@ pub(crate) fn children(value: &mut Expression, visit: &mut dyn FnMut(&mut Expres
                 } = &mut given.argument
                 {
                     visit(built);
+                }
+            }
+        }
+        // What a struct made around what a pointer points at holds beside it is written after
+        // the pointer.
+        ExpressionKind::Coerce {
+            kind: CoercionKind::Wrapping { levels, .. },
+            operand,
+        } => {
+            visit(operand);
+            for level in levels {
+                for (_, other) in &mut level.others {
+                    visit(other);
                 }
             }
         }

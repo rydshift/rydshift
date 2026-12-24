@@ -28,5 +28,19 @@ extension RawPointers {
             else { mismatched() }
             return text
         }
+
+        /// `pointer as *mut Outer`, where `Outer` is a struct that holds the text in its last
+        /// field beside fields that take no bytes: the text's place read as the struct `made`
+        /// around it and written as the `field` that holds it, which lies where its first byte
+        /// does.
+        public static func wrapped<Outer>(
+            _ pointer: MutRef<Str>?, in made: @escaping (Str) -> Outer,
+            field: @escaping (Outer) -> Str
+        ) -> MutRef<Outer>? {
+            guard let pointer else { return nil }
+            return MutRef(
+                read: { made(pointer.value) }, write: { pointer.value = field($0) },
+                exchange: nil, placeAddress: RawPointers.place(of: pointer.value))
+        }
     }
 }
