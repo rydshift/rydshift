@@ -81,7 +81,10 @@ impl TsCodegen<'_, '_> {
             );
             self.deliver(dest, unreachable, &Type::Never);
         });
-        if matches!(dest, Dest::Return) {
+        // An arm of type `()` may run to its end without returning.
+        let returns =
+            matches!(dest, Dest::Return) && arms.iter().all(|arm| arm.body.ty != Type::Unit);
+        if returns {
             for statement in fallback {
                 self.push(statement);
             }
