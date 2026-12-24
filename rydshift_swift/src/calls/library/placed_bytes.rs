@@ -1,4 +1,4 @@
-//! Text the standard library makes of bytes, in a crate that reads where bytes lie: it lies where
+//! Text the standard library makes of bytes, in a crate that reads where text lies: it lies where
 //! they do (`str/PlacedBytesText.swift`), so the bytes are handed as the `MutSlice` that says where
 //! they lie, made so by generating the crate again with slices of bytes addressed.
 
@@ -40,8 +40,8 @@ const MADE_OF_BYTES: &[(LibraryFunction, &str, Panics)] = &[
 
 impl<'ir> Lowering<'ir, '_> {
     /// The call of the library's `function` that makes text of the bytes `arguments` begin with,
-    /// where it lies, in a crate that reads where a byte or a slice of bytes lies; `None` where it
-    /// is made as any other call is, and `Some(None)` once it is refused.
+    /// where it lies, in a crate that reads where text lies; `None` where it is made as any other
+    /// call is, and `Some(None)` once it is refused.
     pub(super) fn placed_bytes_text(
         &mut self,
         function: LibraryFunction,
@@ -53,11 +53,11 @@ impl<'ir> Lowering<'ir, '_> {
             .iter()
             .find(|(listed, _, _)| *listed == function)
             .map(|(_, member, panics)| (*member, *panics))?;
-        let byte = Type::Int(IntType::U8);
-        let bytes = Type::Slice(Ty::new(byte.clone()));
-        if !self.module.addressed_pointee(&byte) && !self.module.addressed_slice(&bytes) {
+        // The text lies where the bytes do, which is read only where the address of text is.
+        if !self.module.context.addressed.own().holds(&Type::Str) {
             return None;
         }
+        let bytes = Type::Slice(Ty::new(Type::Int(IntType::U8)));
         let handed = arguments.first()?;
         if !matches!(&handed.ty, Type::Reference { mutable: false, pointee } if **pointee == bytes)
         {
