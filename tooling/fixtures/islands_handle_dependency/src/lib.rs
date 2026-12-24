@@ -314,6 +314,7 @@ pub struct Described(dyn std::fmt::Display);
 
 impl Described {
     pub fn boxed(number: u32) -> Box<Described> {
+        set_aside!();
         let shown: Box<dyn std::fmt::Display> = Box::new(number);
         // SAFETY: a `Described` is its trait object, so a pointer to one is a pointer to the
         // other with the same vtable.

@@ -36,6 +36,7 @@ export {
 	placeOf,
 	referenced,
 	storage,
+	wrapping,
 } from "../ptr.ts";
 export {
 	CountedDynPointer,

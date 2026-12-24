@@ -1,6 +1,7 @@
 //! A box given up by `Box::into_raw` and taken back by `Box::from_raw`: of a number, a struct, a
 //! trait object, a slice, text, `()` and a closure, written through the pointer between, and of a
-//! value generic code boxes, each read where it lies before and after.
+//! value generic code boxes, each read where it lies before and after; and a trait object's taken
+//! back as a struct that only wraps it, and as one that wraps that, lying where the object does.
 
 use std::fmt::Debug;
 use std::ptr;
@@ -24,6 +25,23 @@ impl Shape for Point {
 impl Drop for Point {
     fn drop(&mut self) {
         println!("drop {} {}", self.x, self.y);
+    }
+}
+
+/// A trait object that ends the value: a pointer to one is a pointer to its object.
+struct Outlined(dyn Shape);
+
+/// What wraps one again.
+struct Framed(Outlined);
+
+impl Outlined {
+    fn boxed(shape: Box<dyn Shape>) -> Box<Outlined> {
+        // SAFETY: an `Outlined` is its trait object, with the same vtable.
+        unsafe { Box::from_raw(Box::into_raw(shape) as *mut Outlined) }
+    }
+
+    fn area(&self) -> i32 {
+        self.0.area()
     }
 }
 
@@ -90,6 +108,20 @@ pub fn main() {
     // SAFETY: `raw` is what `into_raw` gave, taken back once.
     let back = unsafe { Box::from_raw(raw) };
     println!("closure {}", back(4));
+    let shape: Box<dyn Shape> = Box::new(Point { x: 3, y: 5 });
+    let at = ptr::from_ref(&*shape).addr();
+    let outlined = Outlined::boxed(shape);
+    println!(
+        "outlined {} {}",
+        outlined.area(),
+        ptr::from_ref(&*outlined).addr() == at
+    );
+    drop(outlined);
+    let shape: Box<dyn Shape> = Box::new(Point { x: 6, y: 1 });
+    // SAFETY: a `Framed` is the `Outlined` it holds, which is its trait object.
+    let framed = unsafe { Box::from_raw(Box::into_raw(shape) as *mut Framed) };
+    println!("framed {:?} {}", &framed.0.0, framed.0.area());
+    drop(framed);
     let (same, back) = round(Point { x: 1, y: 1 });
     println!("generic point {same} {back:?}");
     let (same, back) = round(3_u8);

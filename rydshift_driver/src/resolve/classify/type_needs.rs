@@ -98,7 +98,8 @@ pub(super) fn pointer_function_need(tcx: TyCtxt<'_>, function: DefId, path: &str
 /// The need of a cast from `source` to `target` for what it does through a raw pointer: a pointer
 /// made of an integer or a function points at no value the program has, and one cast to point at
 /// another type reads its memory as that type. A pointer may be erased to `*const ()` and back,
-/// and one to a trait object made thin, where the object is of the type it is cast to.
+/// and one to a trait object made thin, where the object is of the type it is cast to, or made a
+/// pointer to another object or to a struct that only wraps the object.
 pub(super) fn pointer_cast_need<'tcx>(
     tcx: TyCtxt<'tcx>,
     source: Ty<'tcx>,
@@ -115,6 +116,52 @@ pub(super) fn pointer_cast_need<'tcx>(
     let kept = source_pointee == target_pointee
         || source_pointee.is_unit()
         || target_pointee.is_unit()
-        || matches!(source_pointee.kind(), TyKind::Dynamic(..));
+        || (matches!(source_pointee.kind(), TyKind::Dynamic(..))
+            && (matches!(target_pointee.kind(), TyKind::Dynamic(..))
+                || !unsized_tail(tcx, target_pointee)
+                || wraps(tcx, target_pointee, source_pointee)));
     (!kept).then_some(Need::PointerMemory)
+}
+
+/// Whether `ty` ends in a value whose size only a pointer to it knows: the last field of each
+/// struct on the way, to a trait object, a slice or text.
+fn unsized_tail<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
+    let mut tail = ty;
+    loop {
+        match tail.kind() {
+            TyKind::Adt(adt, arguments) if adt.is_struct() => {
+                let Some(last) = adt.non_enum_variant().fields.iter().next_back() else {
+                    return false;
+                };
+                tail = tcx.erase_and_anonymize_regions(last.ty(tcx, arguments).skip_normalization());
+            }
+            TyKind::Dynamic(..) | TyKind::Slice(_) | TyKind::Str | TyKind::Foreign(_) => {
+                return true;
+            }
+            _ => return false,
+        }
+    }
+}
+
+/// Whether `outer` is `inner` wrapped in structs of one field each, none with a destructor of its
+/// own: what a pointer to `inner` is a pointer to as well, whose value each back end makes around
+/// what it points at.
+fn wraps<'tcx>(tcx: TyCtxt<'tcx>, outer: Ty<'tcx>, inner: Ty<'tcx>) -> bool {
+    let mut level = outer;
+    loop {
+        if level == inner {
+            return true;
+        }
+        let TyKind::Adt(adt, arguments) = level.kind() else {
+            return false;
+        };
+        if !adt.is_struct() || adt.has_dtor(tcx) {
+            return false;
+        }
+        let mut fields = adt.non_enum_variant().fields.iter();
+        let (Some(field), None) = (fields.next(), fields.next()) else {
+            return false;
+        };
+        level = tcx.erase_and_anonymize_regions(field.ty(tcx, arguments).skip_normalization());
+    }
 }

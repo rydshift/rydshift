@@ -1,7 +1,7 @@
 import { standingFor } from "../lang/closure.ts";
 import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
-import { address as objectAddress, layElements, PlaceAddress, Placed, placeElements, placePart, reserved, rowAddress } from "../lang/address.ts";
+import { address as objectAddress, layElements, PlaceAddress, Placed, placeElements, placePart, reserved, rowAddress, viewing } from "../lang/address.ts";
 import { type Dyn, isDyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
@@ -233,6 +233,17 @@ export function dynData(target: unknown): Thin {
 	// Data held by value lies where the object was made of it.
 	const data = target.data;
 	return new PlacedRef(isRef(data) ? data : fixed(data), target.place);
+}
+
+/**
+ * `object as *mut Outer`, a pointer to a trait object made one to `made`, the struct that only
+ * wraps the object: which lies where the object's data does.
+ */
+export function wrapping<Outer extends object>(made: Outer, object: Dyn<unknown>): Outer {
+	const data = object.data;
+	if (object.place !== undefined) placePart(made, object.place);
+	else if ((typeof data === "object" && data !== null) || typeof data === "function") viewing(made, data);
+	return made;
 }
 
 /** `<*const T>::as_ref`: the reference a pointer is, unless it is null. */

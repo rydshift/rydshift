@@ -61,6 +61,31 @@ public enum RawPointers {
         fixed(value).placed(at: address)
     }
 
+    /// `pointer as *mut Outer`, of a pointer to a trait object, where `Outer` is a struct that only
+    /// wraps the object: the place `pointer` points at, read as the struct `made` around it and
+    /// written as the `field` the struct holds it in, which lies where the object does.
+    public static func wrapped<Inner, Outer>(
+        _ pointer: MutRef<Inner>?, in made: @escaping (Inner) -> Outer,
+        field: @escaping (Outer) -> Inner
+    ) -> MutRef<Outer>? {
+        guard let pointer else { return nil }
+        return MutRef(
+            read: { made(pointer.value) }, write: { pointer.value = field($0) }, exchange: nil,
+            placeAddress: placeAddress(ofObject: pointer.value) ?? pointer.placeAddress)
+    }
+
+    /// `pointer as *mut Outer`, of a pointer to a trait object that is an object of the runtime's,
+    /// where `Outer` is a struct that only wraps it: the struct `made` around the object, whose
+    /// field Rust never assigns, as the object's size only a pointer to it knows.
+    public static func wrapped<Inner, Outer>(
+        object pointer: Inner?, in made: @escaping (Inner) -> Outer
+    ) -> MutRef<Outer>? {
+        guard let pointer else { return nil }
+        return MutRef(
+            read: { made(pointer) }, write: { _ in }, exchange: nil,
+            placeAddress: placeAddress(ofObject: pointer))
+    }
+
     /// Where the place `pointer` points at lies, if it is not null and was made where it does.
     @inlinable public static func placeAddress<Element>(_ pointer: MutRef<Element>?) -> PlaceAddress? {
         pointer?.placeAddress
