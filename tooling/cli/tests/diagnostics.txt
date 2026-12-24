@@ -89,6 +89,10 @@ environment: rydshift: there is no cache directory to build the island of {} in:
 environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
 environment: rydshift: {} cannot be on the library path: {error}
 
+internal: rydshift: `Box::from_raw` of no box
+internal: rydshift: `Box::from_raw` without its pointer
+internal: rydshift: `Box::into_raw` of no raw pointer
+internal: rydshift: `Box::into_raw` without its box
 internal: rydshift: `CString::new` without the `Into<Vec<u8>>` it is bound by
 internal: rydshift: `CString::new` without what it is made of
 internal: rydshift: `Location::caller` reached ordinary unwind lowering
@@ -773,6 +777,7 @@ internal: rydshift: a future handed to the platform without the proof of its `Fu
 internal: rydshift: a Rust future crosses to the platform only as a binding's argument
 internal: rydshift: a statement owns a local its body does not declare
 internal: rydshift: a box of nothing
+internal: rydshift: a box of no type
 internal: rydshift: a failed comparison without its sides, its message and their `Debug`
 internal: rydshift: a failed comparison's operands were lost
 internal: rydshift: an island's session is not told the platforms its back end reaches: {error}
