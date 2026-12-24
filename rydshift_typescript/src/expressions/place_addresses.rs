@@ -11,7 +11,8 @@ use rydshift_ir::body::Body;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
     AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, dereferenced_holder, guard_local,
-    place_root, pointer_local, referring_local, scoped_value, temporary, temporary_root,
+    only_places, place_root, pointer_local, referring_local, scoped_value, temporary,
+    temporary_root,
 };
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -127,8 +128,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     fn reserve_storage(&self, local: LocalId, size: u64, statements: &mut Vec<Statement<'a>>) {
         {
             let declared = self.body.get().and_then(|body| body.local(local));
-            // An object has an address of its own, which `&local` is too.
-            if declared.is_some_and(|declared| !self.held_by_value(&declared.ty)) {
+            // An object has an address of its own, which `&local` is too. `()` is no object.
+            if declared.is_some_and(|declared| {
+                declared.ty != Type::Unit && !self.held_by_value(&declared.ty)
+            }) {
                 self.place_addresses
                     .borrow_mut()
                     .storage
@@ -342,16 +345,18 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return None;
         }
+        // What a box that is a cell holds lies in the cell, wherever the box is held.
+        if self.celled_box_type(pointer) {
+            return only_places(inner).then(|| {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "boxPlace"),
+                    [self.compile_expr(inner)],
+                )
+            });
+        }
         let ExpressionKind::Local(local) = &without_copy(inner).kind else {
             return None;
         };
-        // What a box that is a cell holds lies in the cell.
-        if self.celled_box_type(pointer) {
-            return Some(self.js.call(
-                self.runtime_member(RuntimeValue::Ptr, "boxPlace"),
-                [self.js.ident(&self.local_name(*local)?)],
-            ));
-        }
         Some(self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "objectPlace"),
             [

@@ -37,6 +37,10 @@ const copyingFunctions = new WeakMap<object, Map<string, (...handed: unknown[]) 
  * to a copy of it, which lies in storage of its own. One function for each, as a function's value
  * is one.
  */
+export function lentCopies<Given>(
+	called: (...handed: never[]) => Given,
+	copies: readonly LentCopy[],
+): (...handed: unknown[]) => Given;
 export function lentCopies(
 	called: (...handed: never[]) => unknown,
 	copies: readonly LentCopy[],

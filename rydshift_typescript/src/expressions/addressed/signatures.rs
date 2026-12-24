@@ -271,7 +271,9 @@ impl<'ir> TsCodegen<'ir, '_> {
         else {
             return;
         };
+        // A slice and a trait object say where they lie themselves (`addressed_pointee`).
         if names_parameter(declared)
+            || matches!(**required, Type::Slice(_) | Type::TraitObject(_))
             || !required.mentions_parameters()
             || !self.held_by_value(given)
         {

@@ -52,6 +52,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// a type that needs one as the same box (`BoxedAlike`), as generic code does a box of a type
     /// parameter it is instanced at `held` for. Elsewhere a box is its value.
     pub(crate) fn celled_box(&self, held: &Type) -> bool {
+        // A trait object of a function is unsized, however the driver writes its type.
+        if held.is_callable_object() {
+            return false;
+        }
         match held {
             // Boxed text lies where its buffer does, as a `&str` of it does in a crate that places
             // text, so the cell is where it lies.
@@ -287,7 +291,9 @@ impl<'a> TsCodegen<'_, 'a> {
         if !celled && !self.keeps_box_places() {
             return value;
         }
-        let object = !self.held_by_value(held) || matches!(held, Type::Function { .. });
+        // `()` has no object of its own to lie anywhere.
+        let object = *held != Type::Unit
+            && (!self.held_by_value(held) || matches!(held, Type::Function { .. }));
         let Some(layout) = layouts.and_then(|site| self.krate.known_layout(site)) else {
             // Generic code is handed the layout of what it boxes, which says at run time whether
             // the value is zero-sized.

@@ -48,7 +48,7 @@ export function placedRange<T>(view: Slice<T>, size: bigint, align: bigint): Ref
  * its last field beside fields that take no bytes, its elements laid out as `layout`: which lies
  * where the first element does.
  */
-export function wrappingSlice<Outer extends object>(made: Outer, slice: Slice<unknown>, layout: RustLayout): Outer {
+export function wrappingSlice<Outer extends object>(made: Outer, slice: Slice<unknown>, layout: SortLayout): Outer {
 	const [array, start] = bounds(slice);
 	const size = exactSize(layout.size);
 	placePart(made, rowPlace(array, size, BigInt(layout.align), BigInt(start) * size));

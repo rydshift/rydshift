@@ -38,7 +38,9 @@ pub use roots::{
 
 pub use addressed::{Addressed, CrateAddresses};
 pub use dereferenced::dereferenced_calls;
-pub use formatted::{formatted_elements, formatted_guard, formatted_reference, read_again};
+pub use formatted::{
+    formatted_elements, formatted_guard, formatted_reference, only_places, read_again,
+};
 pub use instances::ParameterInstances;
 pub use kept::{Keeping, KeptReferences};
 pub use parameters::{Parameter, Use};

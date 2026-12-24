@@ -164,7 +164,7 @@ pub fn read_again(reference: &Expression) -> bool {
 
 /// Whether reading `place` reads only places: a local, its fields, its elements at a local or a
 /// literal index, and what a local or a borrow of such a place refers to.
-fn only_places(place: &Expression) -> bool {
+pub fn only_places(place: &Expression) -> bool {
     match &uncopied(place).kind {
         ExpressionKind::Local(_) => true,
         ExpressionKind::Field { base, .. } | ExpressionKind::TupleField { base, .. } => {

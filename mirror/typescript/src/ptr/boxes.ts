@@ -89,7 +89,7 @@ export function CellError(inner: ErrorRecord): ErrorRecord {
  * `Box::from_raw` of a box that is a cell: the cell the pointer lies in, which is what the box's
  * value lent as `Box::into_raw` made it (`boxLent`).
  */
-export function boxFromRaw<T>(pointer: Ref<T>): Ref<T>;
+export function boxFromRaw<T>(pointer: T | Ref<T>): Ref<T>;
 export function boxFromRaw(pointer: object): unknown {
 	// Generic code is handed a pointer to an object as that object.
 	if (isDyn(pointer)) return pointer;

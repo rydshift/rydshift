@@ -259,8 +259,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 {
                     return self.compile_expr(referent);
                 }
-                // Boxed text lies in its cell, wherever the box is held.
-                if self.boxed_text_cell(&referent.ty) {
+                // Boxed text lies in its cell, wherever the box is held, and so does any other value
+                // a cell holds.
+                if self.boxed_text_cell(&referent.ty)
+                    || self.celled_box_type(&referent.ty)
+                        && !self.addressed.may_be_unsized(&pointee)
+                {
                     return self.box_lent(self.compile_expr(referent), &referent.ty);
                 }
             }

@@ -51,12 +51,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let promoted = temporary(place)
             && self.body.get()?.promoted(borrow.span).is_some()
             && !place.ty.mentions_parameters()
-            && !self.held_by_value(&place.ty)
-            && self.addressed.own().holds(&place.ty);
+            && !self.held_by_value(&place.ty);
         if !promoted {
             return None;
         }
         let span = borrow.span;
+        // The crate is generated again with one object of the site where it reads the address.
+        if !self.addressed.own().holds(&place.ty) {
+            self.unplaced(&place.ty, span);
+            return None;
+        }
         let key = format!("promoted-object:{}:{}", span.krate.0, span.index);
         let known = self
             .hoisted_pointers

@@ -45,6 +45,13 @@ impl<'a> TsCodegen<'_, 'a> {
         // An object whose trait has a function supertrait is called as the function it holds,
         // and dropped, where the call consumes it, as the object.
         let function = |object: JsExpression<'a>| {
+            // A box that is a cell holds the function it is called as.
+            let boxed = callee.ty.peel_references();
+            let object = if self.celled_box_type(boxed) {
+                self.cell_value(object, boxed)
+            } else {
+                object
+            };
             if self.callable_object(&callee.ty) {
                 self.object_function(object)
             } else {

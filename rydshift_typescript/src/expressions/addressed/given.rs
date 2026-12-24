@@ -112,6 +112,11 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: &[Expression],
         span: SpanId,
     ) {
+        // What the standard library makes of nothing holds no reference: an empty collection, or
+        // the box `vec!` writes its elements in.
+        if arguments.is_empty() && matches!(call.item, CallItem::Std(_)) {
+            return;
+        }
         let mut given = Vec::new();
         output.mutable_pointees(&mut given);
         given.retain(|pointee| self.addressed_mutable_pointee(pointee));
