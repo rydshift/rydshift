@@ -9,7 +9,7 @@ pub mod addresses_of_owners;
 pub mod addresses_shared;
 pub mod async_addresses;
 pub mod bound_addresses;
-pub mod boxed_round_trips;
+pub mod boxes_given_up;
 pub mod called_addresses;
 pub mod changed_boxes;
 pub mod copied_addresses;

@@ -132,7 +132,11 @@ pub fn main() {
     unsafe { (*raw).x = 5 };
     // SAFETY: `raw` is what `into_raw` gave, taken back once.
     let back = unsafe { Box::from_raw(raw) };
-    println!("point {} {} {back:?}", raw.addr() == at, ptr::from_ref(&*back).addr() == at);
+    println!(
+        "point {} {} {back:?}",
+        raw.addr() == at,
+        ptr::from_ref(&*back).addr() == at
+    );
     drop(back);
     let shape: Box<dyn Shape> = Box::new(Point { x: 4, y: 4 });
     let raw = Box::into_raw(shape);
@@ -154,7 +158,10 @@ pub fn main() {
     let raw = Box::into_raw(unit);
     // SAFETY: `raw` is what `into_raw` gave, taken back once.
     let back = unsafe { Box::from_raw(raw) };
-    println!("unit {back:?} {}", raw.addr() == ptr::from_ref(&*back).addr());
+    println!(
+        "unit {back:?} {}",
+        raw.addr() == ptr::from_ref(&*back).addr()
+    );
     let add = 3_i32;
     let call: Box<dyn Fn(i32) -> i32> = Box::new(move |value: i32| value.wrapping_add(add));
     let raw = Box::into_raw(call);
@@ -225,7 +232,9 @@ pub fn main() {
     println!(
         "tail letters {:?} {}",
         &tail.0,
-        ptr::from_ref(tail).addr().wrapping_sub(ptr::from_ref(letters).addr())
+        ptr::from_ref(tail)
+            .addr()
+            .wrapping_sub(ptr::from_ref(letters).addr())
     );
     let mut held = vec![5_u8, 6, 7];
     let first = held.as_ptr().addr();
