@@ -1,5 +1,5 @@
 //! Impls of no trait: one adds its functions to its type, an extension of it, and one of a type
-//! of the platform's is a namespace of its own. One of a type at some types its own parameters
+//! of the platform's or of a trait object is a namespace of its own. One of a type at some types its own parameters
 //! are not adds to every instance of the type, whose functions a call names at those types, each
 //! declaring the impl's type parameters that are not the type's own in their places.
 
@@ -17,8 +17,9 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(super) fn inherent_impl(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {
         let span = self.symbol_span(implementation.symbol);
         // The platform's type is not extended: what the crate adds to it is a namespace of its
-        // own, which nothing of the framework's can collide with.
-        if let Type::Host(_) = &implementation.self_ty {
+        // own, which nothing of the framework's can collide with. Nor is a trait object, which
+        // Swift has no declaration of to extend.
+        if let Type::Host(_) | Type::TraitObject(_) = &implementation.self_ty {
             let mut members = Vec::new();
             for function in implementation
                 .functions
@@ -45,7 +46,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let Type::Adt(symbol, arguments, _) = &implementation.self_ty else {
             self.error_at(
                 span,
-                "rydshift: rustc analysis handed an inherent impl whose self type is not a local ADT or host type",
+                "rydshift: rustc analysis handed an inherent impl whose self type is not a local ADT, a trait object or a host type",
             );
             return None;
         };

@@ -374,9 +374,13 @@ impl<'ir> CrateIndex<'ir> {
     pub(crate) fn path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
         let name = self.item_name(krate, symbol)?;
         let mut path = match self.owners.get(&symbol) {
-            // An impl of a type of the platform's is a namespace of its own, as a witness is.
+            // An impl of a type of the platform's, or of a trait object, is a namespace of its
+            // own, as a witness is.
             Some(Owner::Inherent(implementation))
-                if matches!(implementation.self_ty.peel_references(), Type::Host(_)) =>
+                if matches!(
+                    implementation.self_ty.peel_references(),
+                    Type::Host(_) | Type::TraitObject(_)
+                ) =>
             {
                 self.witness(krate, implementation.symbol)?
             }

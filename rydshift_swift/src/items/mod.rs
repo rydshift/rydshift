@@ -59,8 +59,9 @@ pub(crate) enum Member<'ir> {
     Module,
     /// The type of an impl of no trait: it is handed the impl's and its own.
     Inherent(&'ir Generics),
-    /// The namespace of an impl of a type of the platform's, which no type of the crate's holds the
-    /// impl's parameters of: it declares them, and is handed the impl's witnesses and its own.
+    /// The namespace of an impl of a type of the platform's or of a trait object, which no type of
+    /// the crate's holds the impl's parameters of: it declares them, and is handed the impl's
+    /// witnesses and its own.
     Platform(&'ir Generics),
     /// The witness of a trait impl, which holds the impl's: it is handed only its own, and
     /// is named as the trait's protocol names it.
