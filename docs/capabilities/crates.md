@@ -17,6 +17,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::bin::dependent_tool` | held | held | not held | not held |
 | `fixtures_dependent::deps` | held | held | not held | not held |
 | `fixtures_dependent::held_across` | held | held | not held | not held |
+| `fixtures_dependent::placed_across` | held | held | not held | not held |
 | `fixtures_dependent::portable_layouts` | held | held | not held | not held |
 | `fixtures_dependent::private_glue` | held | held | not held | not held |
 | `fixtures_dependent::projected_across` | held | held | not held | not held |

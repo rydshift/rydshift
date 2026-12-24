@@ -5,6 +5,10 @@
 
 use crate::aside::set_aside;
 
+#[expect(
+    clippy::drop_non_drop,
+    reason = "the fixture ends what the island holds at an explicit drop, where its output says it ends"
+)]
 pub fn main() {
     #[derive(Debug)]
     struct Reading {

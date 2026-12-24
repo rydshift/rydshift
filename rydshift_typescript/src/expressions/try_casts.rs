@@ -33,16 +33,21 @@ impl<'a> TsCodegen<'_, 'a> {
             Ok(made) => return made,
             Err(value) => value,
         };
-        // `TryFrom<&OsStr> for &str`: the text, or where its bytes stop being UTF-8.
+        // `TryFrom<&OsStr> for &str`: the text, or where its bytes stop being UTF-8. The text lies
+        // where the bytes do in a crate that reads where text lies.
         if matches!(
             from.peel_references(),
             Type::Std(StdType::Path(PathType::OsStr), _)
         ) && *to.peel_references() == Type::Str
         {
-            return self.js.call(
-                self.runtime_member(RuntimeValue::OsStr, "tryIntoStr"),
-                [value],
-            );
+            let member = if self.places_pieces() {
+                "placedTryIntoStr"
+            } else {
+                "tryIntoStr"
+            };
+            return self
+                .js
+                .call(self.runtime_member(RuntimeValue::OsStr, member), [value]);
         }
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();

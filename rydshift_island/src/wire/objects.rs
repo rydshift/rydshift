@@ -180,9 +180,9 @@ macro_rules! objects {
             ) -> Result<bool, TooLong> {
                 let at = address(Pointer::as_ptr(&held));
                 if $with(|marks| marks.is_proxy(at)) {
+                    let raw = Pointer::into_raw(held).cast::<Made>();
                     // SAFETY: the allocation was made of a `Made`, and coerced to `Value`.
-                    let proxy =
-                        unsafe { Pointer::from_raw(Pointer::into_raw(held).cast::<Made>()) };
+                    let proxy = unsafe { Pointer::from_raw(raw) };
                     return Ok(match Pointer::into_inner(proxy) {
                         Some(last) => {
                             last.forget();

@@ -323,12 +323,11 @@ impl<'a> TsCodegen<'_, 'a> {
             };
         }
         // A `Cow` is made from what it borrows or owns.
-        if let Type::Std(StdType::Cow, _) = proof.trait_ref.self_ty.peel_references() {
-            if method == StdTraitMethodName::From
-                && let Some(source) = proof.trait_ref.types().next()
-            {
-                return self.cow_from(source, arguments, span);
-            }
+        if let Type::Std(StdType::Cow, _) = proof.trait_ref.self_ty.peel_references()
+            && method == StdTraitMethodName::From
+            && let Some(source) = proof.trait_ref.types().next()
+        {
+            return self.cow_from(source, arguments, span);
         }
         if let Some(dereferenced) = self.wrapper_deref((method, proof), arguments, output, span) {
             return dereferenced;

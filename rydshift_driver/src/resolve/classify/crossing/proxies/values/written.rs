@@ -338,8 +338,7 @@ pub(super) fn program<'tcx>(
                         });
                         let (method_text, function_text) = method(
                             family,
-                            &item_name,
-                            &name,
+                            (&item_name, &name),
                             place,
                             receiver,
                             answers_reference.zip(constructor),

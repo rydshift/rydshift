@@ -13,7 +13,7 @@ use crate::swift::Type;
 
 /// A layout a site hands on, as the code it is in holds it.
 pub(super) enum Held {
-    Known(TypeLayout),
+    Known(Box<TypeLayout>),
     /// The module's enum that composes it, of what the code it is composed in holds: all of it
     /// where each part must be there, and only what a hash map's growth reads where one may be
     /// missing.

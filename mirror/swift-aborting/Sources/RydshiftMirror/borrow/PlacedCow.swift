@@ -162,3 +162,27 @@ where Owning.Value == ArraySlice<Element>, Owning.Owned == Vec<Element>, Kind.Ro
         }
     }
 }
+
+/// The same of a `Cow` of a slice as generic code that keeps where what its `Cow` borrows lies
+/// holds it: its borrow the place of the window it was made of.
+public enum PlacedCowLentRow<Element, Owning: ToOwnedWitness, Kind: LaidKind>: AsRefWitness, BorrowWitness, DerefWitness
+where Owning.Value == ArraySlice<Element>, Owning.Owned == Vec<Element>, Kind.Row == ElementRow {
+    public typealias Value = Cow<MutRef<ArraySlice<Element>>, Vec<Element>>
+    public typealias Target = ArraySlice<Element>
+    public typealias Borrowed = ArraySlice<Element>
+
+    public static func asRef(_ value: Value) -> Target { row(value).shared }
+    public static func borrow(_ value: Value) -> Target { row(value).shared }
+    public static func deref(_ value: Value) -> Target { row(value).shared }
+
+    public static func asRefLent(_ value: MutRef<Value>) -> MutRef<Target> { row(value.value).lent }
+    public static func borrowLent(_ value: MutRef<Value>) -> MutRef<Target> { row(value.value).lent }
+    public static func derefLent(_ value: MutRef<Value>) -> MutRef<Target> { row(value.value).lent }
+
+    private static func row(_ value: Value) -> MutSlice<Element> {
+        switch value {
+        case .Borrowed(let borrowed): MutSlice(slice: borrowed).laidOut(Kind.row)
+        case .Owned(let owned): MutSlice(vector: owned).laidOut(Kind.row)
+        }
+    }
+}

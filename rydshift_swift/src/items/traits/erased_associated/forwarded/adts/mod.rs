@@ -10,6 +10,7 @@
 //! objects of the runtime's are views of the other's (`Crossing::Placed`).
 
 mod kept;
+pub(crate) mod local;
 mod objects;
 pub(super) mod recasting;
 mod written;
@@ -49,6 +50,8 @@ pub(super) struct Adts<'codegen, 'ir> {
     /// The path of each type whose recaster is declared so far (`recasting.rs`).
     pub(super) recasters: RefCell<Vec<Vec<String>>>,
     pub(super) functions: RefCell<Vec<Declaration>>,
+    /// How a borrow the caller holds by value is placed, by its type (`local::laid_lent`).
+    pub(super) laid: Vec<(SwiftType, local::Laying)>,
 }
 
 /// The function that makes a type of the crate's of the other side's, whether it is handed what
@@ -172,6 +175,10 @@ impl Remade for Adts<'_, '_> {
             leaf,
             (self, self),
         )
+    }
+
+    fn lent(&self, value: Expression, types: (&SwiftType, &SwiftType)) -> Option<Expression> {
+        local::laid_lent(&self.laid, value, types)
     }
 }
 

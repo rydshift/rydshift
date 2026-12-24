@@ -25,6 +25,8 @@ pub(crate) enum PlacedName {
     /// A `Cow` whose borrow keeps where that lies.
     Cow,
     CowRow,
+    /// One of a slice as generic code that keeps where what its `Cow` borrows lies holds it.
+    CowLentRow,
     HeldOwning,
     FromHeldCow,
     IntoHeldCow,
@@ -51,6 +53,7 @@ impl PlacedName {
             PlacedName::LazyMut => "PlacedLazyMut",
             PlacedName::Cow => "PlacedCow",
             PlacedName::CowRow => "PlacedCowRow",
+            PlacedName::CowLentRow => "PlacedCowLentRow",
             PlacedName::HeldOwning => "HeldOwning",
             PlacedName::FromHeldCow => "FromHeldCow",
             PlacedName::IntoHeldCow => "IntoHeldCow",

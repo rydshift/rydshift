@@ -64,10 +64,17 @@ impl<'a> TsCodegen<'_, 'a> {
         let held = match proof.trait_ref.self_ty.peel_references() {
             Type::Std(StdType::Cow, parts) => parts
                 .first()
-                .is_some_and(|borrowed| self.addressed_pointee(borrowed)),
-            _ => false,
+                .filter(|borrowed| self.addressed_pointee(borrowed)),
+            _ => None,
         };
-        let member = if held { "derefHeld" } else { "deref" };
+        // Generic code holds what it was handed, the `Ref` or an object, which lies in itself.
+        let member = if matches!(held, Some(Type::Parameter(_) | Type::Projection { .. })) {
+            "derefKept"
+        } else if held.is_some() {
+            "derefHeld"
+        } else {
+            "deref"
+        };
         match owning {
             Some(owning) => self.js.call(
                 self.runtime_member(RuntimeValue::Cow, member),

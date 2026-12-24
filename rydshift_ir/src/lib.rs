@@ -373,8 +373,8 @@ pub struct Module {
 /// rustc keeps of it, resolved in the item it is written in.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct ComputedConst {
-    /// Its path and the arguments its item is at, which the expression that names it holds.
-    pub key: String,
+    /// Its body and the arguments its item is at, which the expression that names it holds.
+    pub key: call::ComputedKey,
     /// The item it is written in, whose generics and translation it is computed with.
     pub item: symbol::SymbolId,
     pub body: body::Body,

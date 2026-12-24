@@ -42,6 +42,19 @@ export {
 	tryReserveExact,
 	withCapacity,
 } from "../os-str.ts";
+export {
+	placedFromBytes,
+	placedFromRustString,
+	placedIntoRustString,
+	placedOfText,
+	placedSliceEncodedBytes,
+	placedSplitAt,
+	placedSplitAtChecked,
+	placedToStr,
+	placedToStringLossy,
+	placedToStringLossyHeld,
+	placedTryIntoStr,
+} from "../placed-os-str.ts";
 export { collectCows, collectOwned, collectViewed, extendViewed, extendViewedCows, extendViewedOwned } from "../accumulate.ts";
 export {
 	CloneBytes as Clone,

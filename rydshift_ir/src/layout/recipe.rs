@@ -120,7 +120,7 @@ pub enum LayoutFlag {
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum NamePiece {
     Text(String),
-    Part(LayoutRecipe),
+    Part(Box<LayoutRecipe>),
 }
 
 impl LayoutRecipe {
@@ -193,7 +193,7 @@ mod tests {
         assert!(
             laid(vec![
                 NamePiece::Text("Vec<".into()),
-                NamePiece::Part(unread.clone())
+                NamePiece::Part(Box::new(unread.clone()))
             ])
             .holds_unread()
         );
@@ -220,7 +220,7 @@ mod tests {
         assert!(
             !laid(vec![
                 NamePiece::Text("Vec<".into()),
-                NamePiece::Part(handed)
+                NamePiece::Part(Box::new(handed))
             ])
             .holds_unread()
         );

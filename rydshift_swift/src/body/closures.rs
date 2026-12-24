@@ -16,6 +16,7 @@ use rydshift_ir::places::Keeping;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{Captures, Cloning, Type};
 
+use super::addressed_references::copied::copy_lent;
 use super::locations::CALLER;
 use super::owned::Layer;
 use super::parts::PartFlag;
@@ -400,11 +401,18 @@ impl<'ir> Lowering<'ir, '_> {
             .find(|(at, _)| *at == span)
             .map(|(_, fed)| fed.clone());
         for param in params {
+            // One lent a copy of the item the call holds keeps the place the copy lies in.
+            let mut copied = None;
             let valued = match (&param.ty, &fed) {
                 (Type::Reference { pointee, .. }, Some(fed))
                     if self.module.held_reference(&param.ty) && fed.as_ref() != Some(&param.ty) =>
                 {
-                    self.value_local(param.local);
+                    copied = self.param_lent_copy(param.local, pointee, Some(fed));
+                    if copied.is_some() {
+                        self.refer_local(param.local);
+                    } else {
+                        self.value_local(param.local);
+                    }
                     Some(pointee.as_ref())
                 }
                 _ => {
@@ -415,10 +423,19 @@ impl<'ir> Lowering<'ir, '_> {
             let bound = self.bound_param(param)?;
             // Swift infers the hidden concrete type of an opaque result when the closure leaves
             // its parameter annotation out.
-            swift_params.push((
-                bound.name,
-                self.ty(valued.unwrap_or(&param.ty), param.span)?,
-            ));
+            let ty = self.ty(valued.unwrap_or(&param.ty), param.span)?;
+            match copied {
+                Some(size) => {
+                    let handed = self.fresh("handed");
+                    statements.push(Statement::Let {
+                        name: bound.name,
+                        ty: None,
+                        value: Some(copy_lent(SwiftExpression::name(&handed), size)),
+                    });
+                    swift_params.push((handed, ty));
+                }
+                None => swift_params.push((bound.name, ty)),
+            }
             statements.extend(bound.statements);
             layers.push(Layer::parameter(
                 param.local,

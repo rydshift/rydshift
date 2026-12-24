@@ -64,6 +64,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         self.handed_layouts.append(&mut inner.handed_layouts);
         self.generic_operands.append(&mut inner.generic_operands);
         self.operand_rows.append(&mut inner.operand_rows);
+        self.param_referents.append(&mut inner.param_referents);
+        self.value_referents.append(&mut inner.value_referents);
     }
 
     pub fn closure(&mut self, id: ExprId, closure: &ClosureExpr<'tcx>) -> Expression {
@@ -180,6 +182,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let clone = self.closure_clone(&ty, &taken_types, span);
         let params = inner.params(true);
         let body = inner.expr(root);
+        inner.record_param_referents(&params, &body);
         self.absorb(inner);
         Expression {
             kind: ExpressionKind::Closure {

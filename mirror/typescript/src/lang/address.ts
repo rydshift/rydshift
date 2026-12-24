@@ -16,6 +16,12 @@ export function viewing<View extends object>(view: View, origin: object): View {
 	return view;
 }
 
+/** The object `object` is a view of, through views of views: itself where it views none. */
+export function viewedOrigin(object: object): object {
+	const origin: unknown = Reflect.get(object, VIEWED);
+	return typeof origin === "object" && origin !== null ? viewedOrigin(origin) : object;
+}
+
 /** The values boxed at no allocation, each at its alignment, as Rust's box of a zero-sized value is. */
 const dangling = new WeakMap<object, bigint>();
 
@@ -102,6 +108,14 @@ export function elementsAddress(array: object, size: bigint): bigint {
 }
 
 /**
+ * The elements `array` keeps lie at `at`, in `spanned` bytes another side has, until they outgrow
+ * them. Elements of no bytes lie at their alignment, wherever that side says.
+ */
+export function elementsAt(array: object, at: bigint, spanned: bigint): void {
+	if (spanned > 0n) elements.set(array, { address: at, spanned });
+}
+
+/**
  * Where a place the program holds by value lies, as the address Rust gives it: `offset` bytes
  * into storage the runtime reserves for the variable or allocation the place is a part of.
  */
@@ -150,6 +164,24 @@ export function layElements(array: readonly unknown[], size: bigint, align: bigi
 	layouts.set(array, { size, align, lying });
 }
 
+/** The row each copy of one lies in, and which of its elements the copy starts at. */
+const rowViews = new WeakMap<readonly unknown[], { readonly array: readonly unknown[]; readonly start: number }>();
+
+/**
+ * `copy`, which holds what `array` does from element `start`, lies where those elements do, as a
+ * copy generic code is handed in place of a shared row does.
+ */
+export function viewRow(copy: readonly unknown[], array: readonly unknown[], start: number): void {
+	const viewed = rowViews.get(array);
+	rowViews.set(copy, viewed === undefined ? { array, start } : { array: viewed.array, start: viewed.start + start });
+}
+
+/** Whether the elements of `array` were laid out where they lie. */
+export function isLaidOut(array: readonly unknown[]): boolean {
+	const viewed = rowViews.get(array);
+	return viewed === undefined ? layouts.has(array) : isLaidOut(viewed.array);
+}
+
 /**
  * Where what holds `array`, of elements of `size` bytes each, lies: the variable they were laid out
  * in, or the array itself where it was made a slice. None where its elements are an allocation's.
@@ -166,6 +198,8 @@ function heldAt(array: readonly unknown[], size: bigint): PlaceAddress | undefin
  * by no variable lie at their alignment, as those of Rust's dangling buffer do.
  */
 export function elementPlace(array: readonly unknown[], index: number): PlaceAddress | undefined {
+	const viewed = rowViews.get(array);
+	if (viewed !== undefined) return elementPlace(viewed.array, viewed.start + index);
 	const layout = layouts.get(array);
 	if (layout === undefined) return undefined;
 	const offset = BigInt(index) * layout.size;
@@ -179,6 +213,8 @@ export function elementPlace(array: readonly unknown[], index: number): PlaceAdd
  * vector that allocated none do.
  */
 export function rowAddress(array: readonly unknown[], size: bigint, align: bigint): bigint {
+	const viewed = rowViews.get(array);
+	if (viewed !== undefined) return rowAddress(viewed.array, size, align) + BigInt(viewed.start) * size;
 	const lying = heldAt(array, size);
 	if (lying !== undefined) return lying.address;
 	const held = BigInt(heldElements(array)) * size;
@@ -187,6 +223,8 @@ export function rowAddress(array: readonly unknown[], size: bigint, align: bigin
 
 /** Where the part `offset` bytes into the elements of `array`, of `size` bytes each, lies, as `rowAddress` places them. */
 export function rowPlace(array: readonly unknown[], size: bigint, align: bigint, offset: bigint): PlaceAddress {
+	const viewed = rowViews.get(array);
+	if (viewed !== undefined) return rowPlace(viewed.array, size, align, offset + BigInt(viewed.start) * size);
 	const lying = heldAt(array, size);
 	if (lying !== undefined) return lying.at(offset);
 	return BigInt(heldElements(array)) * size === 0n ? new FixedPlace(align + offset) : new ElementPlace(array, size, offset);

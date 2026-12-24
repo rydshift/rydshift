@@ -21,7 +21,8 @@ it crosses names it; one inside a record that holds itself refers to that record
 a mutable slice view and decodes an owned array; `Option` and `Result` preserve that distinction for
 nested slices. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making room
 may replace it. Each collection's codec takes it
-apart and makes it again as it is laid out (`island/collections.ts`, `docs/islands/functions.md`), so no
+apart and makes it again as it is laid out (`island/collections.ts`,
+`docs/islands/functions/collections.md`), so no
 comparison or hash of the program's runs. A mutable reference inside another value has a codec that
 records its place on the call's writer, and `Island.changed` reads back what each parameter recorded
 (`island/changing.ts`).

@@ -26,7 +26,7 @@ export interface Holder<T> {
 }
 
 /** Makes `view` read and write each of `keys` in what `origin` gives. */
-function shared<View extends object>(view: View, origin: () => object, keys: readonly string[]): View {
+export function shared<View extends object>(view: View, origin: () => object, keys: readonly PropertyKey[]): View {
 	for (const key of keys) {
 		Object.defineProperty(view, key, {
 			configurable: true,

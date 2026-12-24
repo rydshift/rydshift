@@ -9,6 +9,7 @@ import { some, unwrapSome } from "../option/option.ts";
 import { cloneEach } from "../vec/element.ts";
 import { cloneShared } from "../lang/closure.ts";
 import { stdAt } from "../lang/std-site.ts";
+import { carryCharacters } from "./character-places.ts";
 import {
 	ARRAY_INTO_ITER_CLONE_ELEMENT,
 	CLONED_OPTION_CLONE,
@@ -137,11 +138,14 @@ export function cloneUncounted<T>(): Clone<UncountedIter<T>> {
   };
 }
 
-/** What is left of the characters of a string. */
+/** What is left of the characters of a string, which lies where that does. */
 export function cloneText<T>(): Clone<TextIter<T>> {
   return {
-    clone: (iterator) =>
-      new TextIter(iterator.items.slice(iterator.front, iterator.back), iterator.widths.slice(iterator.front, iterator.back)),
+    clone: (iterator) => {
+      const cloned = new TextIter(iterator.items.slice(iterator.front, iterator.back), iterator.widths.slice(iterator.front, iterator.back));
+      carryCharacters(iterator, cloned);
+      return cloned;
+    },
   };
 }
 

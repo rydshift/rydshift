@@ -38,7 +38,7 @@ public struct MutSlice<Subject> {
         case .deque(let deque, let slots): deque.slotPlace(slots.lowerBound + index, row)
         case .boxed(let boxed): boxed.lying.at(offset)
         case .array(let place): place.placeAddress?.at(offset)
-        case .slice(let place): place.placeAddress?.at(offset)
+        case .slice(let place): (place.placeAddress ?? islandLying?.place)?.at(offset)
         }
     }
 
@@ -181,7 +181,7 @@ public struct MutSlice<Subject> {
                     all.replaceSubrange(bounds, with: written)
                 }
             },
-            exchange: nil, placeAddress: row.flatMap { elementPlace(start, $0) }, window: HeldWindow(self))
+            exchange: nil, placeAddress: placedRow.flatMap { elementPlace(start, $0) }, window: HeldWindow(self))
     }
 
     public var genericPlace: MutRef<ArraySlice<Subject>> { lent }
@@ -235,7 +235,7 @@ public struct MutSlice<Subject> {
     /// The place of the element at `position`, which is in bounds: what a `&mut` of it is.
     public func place(_ position: Swift.Int) -> MutRef<Subject> {
         let made = MutRef(get: { self[position] }, set: { (written: Subject) in self[position] = written })
-        guard let row else { return made }
+        guard let row = placedRow else { return made }
         return made.placed(at: elementPlace(start + position, row))
     }
 

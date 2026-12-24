@@ -11,6 +11,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::CallItem;
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::places::Keeping;
@@ -258,6 +259,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 {
                     return self.compile_expr(referent);
                 }
+                // Boxed text lies in its cell, wherever the box is held.
+                if self.boxed_text_cell(&referent.ty) {
+                    return self.box_lent(self.compile_expr(referent), &referent.ty);
+                }
             }
             let lying = self.borrowed_address(inner, place, self.place_within(inner.span));
             if lying.is_none()
@@ -319,6 +324,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             && let ExpressionKind::Literal(Literal::Str(text)) = &constant.body.value.kind
         {
             return self.literal_text(text, constant.body.value.span);
+        }
+        // A reference made of a raw pointer is the `Ref` the pointer is, which keeps its place.
+        if let ExpressionKind::Coerce {
+            kind: CoercionKind::PointerReference { check },
+            operand,
+        } = &inner.kind
+        {
+            let pointer = self.compile_expr(operand);
+            return self.pointer_checked(pointer, check.as_ref(), &operand.ty, inner.span);
         }
         if let Some(placed) = self
             .placed_lent(inner)
@@ -415,7 +429,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             return value;
         };
         let fed = self.fed_at(span);
-        let (mut valued, mut refs) = (Vec::new(), Vec::new());
+        let (mut valued, mut refs, mut copies) = (Vec::new(), Vec::new(), Vec::new());
         for (position, ty) in callee.function.parameter_types().iter().enumerate() {
             let Type::Reference { pointee, .. } = ty.as_ref() else {
                 continue;
@@ -426,6 +440,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             let at = self.js.number(crate::index_number(position));
             if !self.signature_ref(callee.function, Slot::Parameter(position), ty) {
                 valued.push(at);
+            } else if let Some(copy) = self.lent_value_copy((span, position), pointee, fed.as_ref())
+            {
+                copies.push(copy);
             } else if let Some(fed) = &fed
                 && let Some(refused) = self.unfed(fed.as_ref(), ty, pointee)
             {
@@ -439,6 +456,15 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if let (true, Type::Reference { pointee, .. }) = (returns, output) {
             self.unplaced(pointee, span);
         }
+        // A copy the standard library lends it is made a reference to where the copy lies.
+        let value = if copies.is_empty() {
+            value
+        } else {
+            self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "lentCopies"),
+                [value, self.js.array(copies)],
+            )
+        };
         if valued.is_empty() && refs.is_empty() && !returns {
             return value;
         }

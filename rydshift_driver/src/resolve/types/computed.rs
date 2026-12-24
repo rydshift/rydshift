@@ -7,6 +7,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{ExprKind, Thir};
 use rustc_middle::ty::{self, Ty, TyCtxt, TyKind};
 use rustc_span::Span;
+use rydshift_ir::call::{ComputedKey, ConstKey};
 use rydshift_ir::expression::{Expression, ExpressionKind, GivenConstant};
 use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::types::Type;
@@ -54,11 +55,11 @@ fn instantiated<'tcx>(
 }
 
 /// What tells `constant`, resolved as `expression`, apart from every other.
-pub(in crate::resolve) fn const_key(constant: ty::Const<'_>, expression: &Expression) -> String {
+pub(in crate::resolve) fn const_key(constant: ty::Const<'_>, expression: &Expression) -> ConstKey {
     if let ExpressionKind::Computed { key, .. } = &expression.kind {
-        return key.clone();
+        return ConstKey::Computed(key.clone());
     }
-    constant.to_string()
+    ConstKey::Spelled(constant.to_string())
 }
 
 impl<'tcx> Resolver<'tcx> {
@@ -96,16 +97,18 @@ impl<'tcx> Resolver<'tcx> {
                     .pop()
             })
             .collect();
-        let key = format!(
-            "{}{} at {given:?}",
-            self.tcx.crate_name(def_id.krate),
-            self.tcx.def_path(def_id).to_string_no_crate_verbose(),
-        );
+        let key = ComputedKey {
+            // The body is no item, so the nearest it is nested in stands for its crate.
+            item: std::iter::successors(Some(def_id), |within| self.tcx.opt_parent(*within))
+                .find_map(|within| self.symbol_of(within))?,
+            path: crate::resolve::item_path(self.tcx, def_id),
+            given,
+        };
         let within = self.enter(item);
         let generics = self.tcx.generics_of(def_id);
         let mut constants = Vec::new();
         let mut elsewhere = false;
-        for (index, argument) in (0_u32..).zip(given) {
+        for (index, argument) in (0_u32..).zip(key.given.iter().cloned()) {
             let Some(argument) = argument else {
                 continue;
             };

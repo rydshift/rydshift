@@ -95,6 +95,9 @@ impl SwiftCodegen<'_> {
         if let Some(pointer) = self.pointer_witness(witnessed, ty, proof, span)? {
             return Some(pointer);
         }
+        if let Some(placed) = self.placed_text_witness(witnessed, ty) {
+            return Some(placed);
+        }
         Some(match ty {
             Type::Reference { .. } | Type::RawPointer { .. } => {
                 return self.reference_witness(witnessed, ty, proof, span);

@@ -51,7 +51,7 @@ pub struct DiscriminantVariant {
 /// A layout a site hands on, as the item the site is in knows it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum ArgumentLayout {
-    Known(TypeLayout),
+    Known(Box<TypeLayout>),
     /// One of the layouts the item was handed, by its position among what the item needs.
     Need(usize),
     /// One of the layouts a call of a trait's method hands the member of a record that meets it,

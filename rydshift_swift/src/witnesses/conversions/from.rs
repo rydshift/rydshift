@@ -215,7 +215,13 @@ impl SwiftCodegen<'_> {
             (Type::Std(StdType::String, _), Type::Std(StdType::Vec, held))
                 if held.as_slice() == [Type::Int(IntType::U8)] =>
             {
-                runtime_type(Runtime::StringIntoVec, Vec::new())
+                // The string's buffer, where it lies where the crate reads where.
+                let witness = runtime_type(Runtime::StringIntoVec, Vec::new());
+                if self.places_viewed_text() {
+                    witness.member("Placed", Vec::new())
+                } else {
+                    witness
+                }
             }
             (
                 Type::Std(StdType::VecDeque | StdType::BinaryHeap, held),
@@ -264,6 +270,12 @@ impl SwiftCodegen<'_> {
         target: &Type,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
+        if let Some(placed) = self
+            .placed_boxed_text_from(source, target)
+            .or_else(|| self.placed_owned_text_from(source, target))
+        {
+            return Some(Some(placed));
+        }
         let cow_of_text =
             matches!(source, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str));
         let read =
@@ -479,7 +491,7 @@ impl SwiftCodegen<'_> {
 
 impl Conversion {
     /// The runtime's reader `self` names, generic at `arguments`.
-    fn read(self, arguments: Vec<SwiftType>) -> SwiftType {
+    pub(super) fn read(self, arguments: Vec<SwiftType>) -> SwiftType {
         runtime_type(Runtime::Conversion(self), arguments)
     }
 }

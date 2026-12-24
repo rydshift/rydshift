@@ -174,13 +174,26 @@ pub(super) fn proxy_method(
             }
             Handed::Placed => {
                 written.push_str(&format!(
-                    "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::lent_where::lent_where({name}, &mut input).and_then(|()| {wire}::Encode::encode(&{name}, &mut input)) {{ {broke} }} "
+                    "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::lent_where::lent({name}, &mut input) {{ {broke} }} "
                 ));
                 continue;
             }
             Handed::Encoded { .. } | Handed::Lent => {
                 written.push_str(&format!(
                     "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::Encode::encode(&{name}, &mut input) {{ {broke} }} "
+                ));
+                continue;
+            }
+            // Text and runs of the island's own in it say where they lie.
+            Handed::Addressed { access } => {
+                let write = match access {
+                    Access::Moved => format!("{wire}::Give::give({name}, &mut input)"),
+                    Access::Copied | Access::Shared | Access::Mutable => {
+                        format!("{wire}::Encode::encode(&{name}, &mut input)")
+                    }
+                };
+                written.push_str(&format!(
+                    "if let crate::__rydshift_extern_core::result::Result::Err(failure) = {wire}::lent_where::addressed(|| {write}) {{ {broke} }} "
                 ));
                 continue;
             }

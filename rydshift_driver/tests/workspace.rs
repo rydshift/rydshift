@@ -197,7 +197,9 @@ fn exports_of(path: &Path, krate: &str) -> Result<usize, String> {
             .filter(|window| *window == name.as_bytes())
             .count()
     };
-    Ok(count(format!("rydshift:lib:{krate}:")) + count(format!("rydshift:lib:{krate}-")))
+    count(format!("rydshift:lib:{krate}:"))
+        .checked_add(count(format!("rydshift:lib:{krate}-")))
+        .ok_or_else(|| format!("{}: more exports than a count holds", path.display()))
 }
 
 #[test]

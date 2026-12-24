@@ -81,13 +81,15 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             return Err(value);
         };
+        // A `Cow<str>` gives up the string it owns, or a string of the text it borrows.
+        if matches!(from, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str)) {
+            return Ok(self.js.call(
+                self.runtime_member(RuntimeValue::Cow, "intoString"),
+                [value],
+            ));
+        }
         let value = if member == StrMethod::IntoBytes {
             value
-        } else if matches!(from, Type::Std(StdType::Cow, parts) if parts.first() == Some(&Type::Str))
-        {
-            // A `Cow<str>` gives the text it owns or borrows.
-            self.js
-                .call(self.runtime_member(RuntimeValue::Cow, "intoText"), [value])
         } else if matches!(from, Type::Reference { mutable: true, pointee } if **pointee == Type::Str)
             && self.reference_is_boxed(&Type::Str)
         {
@@ -96,10 +98,14 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.text_of(value, from)
         };
-        Ok(self.js.call(
-            self.runtime_member(RuntimeValue::RustString, member.as_str()),
-            [value],
-        ))
+        // A vector of a string's buffer lies where the buffer did, where the crate reads where.
+        let name = match self.kept_string_bytes() {
+            Some(kept) if member == StrMethod::IntoBytes => kept,
+            Some(_) | None => member.as_str(),
+        };
+        Ok(self
+            .js
+            .call(self.runtime_member(RuntimeValue::RustString, name), [value]))
     }
 
     /// Whether a conversion from `source` to `target` reads a `String` held as an object as

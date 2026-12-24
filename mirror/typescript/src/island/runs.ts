@@ -2,7 +2,7 @@
 // slice and a vector, whose elements the island reads where the program has them where the call
 // places what it lends (`rydshift_island`'s `wire/lend/`).
 
-import { layGivenBack, runPlace } from "../lang/address.ts";
+import { elementsAt, fixedPlace, layElements, layGivenBack, runPlace } from "../lang/address.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
 import type { Slice } from "../vec/indexing.ts";
@@ -19,14 +19,41 @@ const PLACED = 1;
 /** The byte before an allocation the program let go of, which another placement follows. */
 const RELEASED = 2;
 
-/** The allocation what follows lies in, and where in it, where it says. */
-export function readPlacement(reader: Reader): [bigint, bigint] | undefined {
+/**
+ * The byte before text or a run of the island's own it lends a program that reads addresses, which
+ * where it lies there follows, and for a run the size and the alignment of each element.
+ */
+const ISLANDS = 3;
+
+/**
+ * Where the text that follows lies, where it says: in an allocation and where in it, or at an
+ * address of the island's own.
+ */
+export function readTextPlacement(reader: Reader): [bigint, bigint] | bigint | undefined {
   const placement = readU8(reader);
   if (placement === PLACED) return [readU64(reader), readU64(reader)];
+  if (placement === ISLANDS) return readU64(reader);
   if (placement !== UNPLACED) {
     throw new Error(`the island's answer says ${placement} of where it is`);
   }
   return undefined;
+}
+
+/** Where a run of the island's own lies, and the size and the alignment of each of its elements. */
+interface IslandRun {
+  readonly at: bigint;
+  readonly size: bigint;
+  readonly align: bigint;
+}
+
+/**
+ * Where the elements of the run that follows lie, where it says: in an allocation and from which
+ * of its elements, or at an address of the island's own, laid out in its rows.
+ */
+function readRunPlacement(reader: Reader): [bigint, bigint] | IslandRun | undefined {
+  const placement = readTextPlacement(reader);
+  if (typeof placement !== "bigint") return placement;
+  return { at: placement, size: readU64(reader), align: readU64(reader) };
 }
 
 /** Writes that what follows is at `offset` in `allocation`, which `storage` is, after what of the others is gone. */
@@ -73,15 +100,20 @@ export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Inpu
     },
     decode(reader) {
       const written = readU32(reader);
-      const placement = written < PLACED_RUN ? undefined : readPlacement(reader);
+      const placement = written < PLACED_RUN ? undefined : readRunPlacement(reader);
       const length = written % PLACED_RUN;
       const value: T[] = [];
       for (let index = 0; index < length; index += 1) {
         value.push(element.decode(reader));
       }
-      // What it is of what the call lent lies where the program has it.
-      const lent = placement === undefined ? undefined : reader.lentRuns.get(placement[0]);
-      if (placement !== undefined && lent !== undefined) layGivenBack(value, lent, placement[1]);
+      if (Array.isArray(placement)) {
+        // What it is of what the call lent lies where the program has it.
+        const lent = reader.lentRuns.get(placement[0]);
+        if (lent !== undefined) layGivenBack(value, lent, placement[1]);
+      } else if (placement !== undefined) {
+        // One of the island's own it lends a program that reads addresses lies where it says.
+        layElements(value, placement.size, placement.align, fixedPlace(placement.at));
+      }
       return value;
     },
   };
@@ -111,7 +143,12 @@ export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
       writeU64(writer, BigInt(buffer.layout.align));
     },
     decode(reader) {
-      const length = readU32(reader);
+      const written = readU32(reader);
+      const placement = written < PLACED_RUN ? undefined : readRunPlacement(reader);
+      if (Array.isArray(placement)) {
+        throw new Error("the island's answer places a vector it owns in what the call lent");
+      }
+      const length = written % PLACED_RUN;
       const value: T[] = [];
       for (let index = 0; index < length; index += 1) {
         value.push(element.decode(reader));
@@ -121,7 +158,11 @@ export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
         size: Number(readU64(reader)),
         align: Number(readU64(reader)),
       };
-      return layout.align === 0 ? value : made(value, layout, cap);
+      const vector = layout.align === 0 ? value : made(value, layout, cap);
+      // A buffer of the island's own it hands a program that reads addresses lies there, until the
+      // vector outgrows it as Rust's moves when it grows.
+      if (placement !== undefined) elementsAt(vector, placement.at, cap * placement.size);
+      return vector;
     },
   };
 }

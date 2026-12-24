@@ -43,8 +43,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(Declaration::Function(self.bounded_conformer_method(
                     shape,
                     method,
-                    trait_item,
-                    &trait_name,
+                    (trait_item, &trait_name),
                     holder,
                     witness,
                     place,

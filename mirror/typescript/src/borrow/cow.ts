@@ -1,4 +1,4 @@
-import { type Ref, ref } from "../lang/ref.ts";
+import { isRef, type Ref, ref } from "../lang/ref.ts";
 import type { Clone, Debug, Default, Display, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
@@ -14,6 +14,8 @@ import { RustString } from "../string/rust-string.ts";
 import { from as fromRustString } from "../string/basics.ts";
 import { heldPlace, placed, replacedByClone } from "../mem/clone-from.ts";
 import { fixed } from "../ptr/ptr.ts";
+import { placedSlice } from "../ptr/slices.ts";
+import type { Slice } from "../vec/indexing.ts";
 import { cloneInto } from "./clone-into.ts";
 
 /**
@@ -44,9 +46,37 @@ export function derefHeld<B, O>(self: Cow<Ref<B>, NoInfer<O>>, owned: ToOwned<B,
 	return self.tag === "Borrowed" ? self[0].v : owned.owned_0.borrow(self[0]);
 }
 
+/**
+ * `Deref` of a `Cow` generic code holds where it keeps where what it borrows lies: the value of the
+ * `Ref` it was handed, or the object, which lies in itself.
+ */
+export function derefKept<B, O>(self: Cow<B | Ref<B>, NoInfer<O>>, owned: ToOwned<B, O>): B {
+	if (self.tag === "Owned") return owned.owned_0.borrow(self[0]);
+	const lent = self[0];
+	return isRef(lent) ? lent.v : lent;
+}
+
 /** The `Cow` `self` of the value its borrow keeps the place of, as generic code over what a `Cow` borrows holds one. */
 export function plain<B, O>(self: Cow<Ref<B>, O>): Cow<B, O> {
 	return self.tag === "Borrowed" ? { tag: "Borrowed", 0: self[0].v } : self;
+}
+
+/**
+ * The `Cow` `self` generic code gives where it keeps where what it borrows lies, as code that holds
+ * what it borrows by value holds one: the value of a `Ref`, and an object, which lies in itself.
+ */
+export function plainGiven<B, O>(self: Cow<B | Ref<B>, O>): Cow<B, O> {
+	if (self.tag === "Owned") return self;
+	const lent = self[0];
+	return { tag: "Borrowed", 0: isRef(lent) ? lent.v : lent };
+}
+
+/**
+ * The `Cow` `self` of a slice as generic code that keeps where what its `Cow` borrows lies takes
+ * it: what it borrows placed where its first element lies, of elements `size` bytes each at `align`.
+ */
+export function placedRow<T, O>(self: Cow<Slice<T>, O>, size: bigint, align: bigint): Cow<Slice<T> | Ref<Slice<T>>, O> {
+	return self.tag === "Borrowed" ? { tag: "Borrowed", 0: placedSlice(self[0], size, align) } : self;
 }
 
 /** `owned`, the `ToOwned` of a value, as that of a `Cow` whose borrow is the `Ref` of where one lies. */
@@ -194,6 +224,15 @@ function textOf(value: Text): string {
 /** The text a `Cow<str>` owns or borrows, moved into an owning text representation. */
 export function intoText(value: Cow<string | Ref<string>, string | RustString>): string {
 	return textOf(value);
+}
+
+/**
+ * `String::from` of a `Cow<str>` where a `String` is an object: the string it owns, its buffer and
+ * room kept, or one with room for exactly the text it borrows.
+ */
+export function intoString(value: Cow<string | Ref<string>, string | RustString>): RustString {
+	if (value.tag === "Owned" && value[0] instanceof RustString) return value[0];
+	return fromRustString(textOf(value));
 }
 
 /**

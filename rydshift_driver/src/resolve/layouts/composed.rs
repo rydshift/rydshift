@@ -413,9 +413,9 @@ impl<'tcx> Resolver<'tcx> {
                 );
                 return None;
             };
-            pieces.push(NamePiece::Part(LayoutRecipe::Part(
+            pieces.push(NamePiece::Part(Box::new(LayoutRecipe::Part(
                 self.atom_need(owner, *atom, needs, span)?,
-            )));
+            ))));
             rest = after;
         }
         if !rest.is_empty() {

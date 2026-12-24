@@ -12,6 +12,9 @@ use crate::SwiftCodegen;
 use crate::items::objects::shape::{ObjectAssociated, ObjectMember, ObjectShape};
 use crate::swift::{Declaration, Type as SwiftType};
 
+/// The member of a supertrait's glue, and the type of what it drops.
+pub(super) type SupertraitGlue = (ObjectMember, SwiftType);
+
 impl<'ir> SwiftCodegen<'ir> {
     /// The members of the supertrait type `associated` of `conformed`'s trait, in the witness for
     /// the object of `owner`'s trait, and the glue that drops it, with its member, where it has
@@ -23,7 +26,7 @@ impl<'ir> SwiftCodegen<'ir> {
         associated: &ObjectAssociated,
         span: Option<SpanId>,
         place: SpanId,
-    ) -> Option<(Vec<Declaration>, Option<(ObjectMember, SwiftType)>)> {
+    ) -> Option<(Vec<Declaration>, Option<SupertraitGlue>)> {
         let mut members = Vec::new();
         let mut glue = None;
         // A supertrait's type is what the object fixes it at, dropped by the glue of that.

@@ -14,9 +14,12 @@ mod guards;
 mod instances;
 mod kept;
 mod parameters;
+mod published;
 mod ranged;
+mod reached;
 mod roots;
 mod storage;
+mod temporary_parts;
 
 pub use bound::{bound_parts, names_reference, parts_behind};
 pub use callables::{Enclosing, Receiving, bound_params, carried_back};
@@ -36,8 +39,11 @@ pub use formatted::{formatted_elements, formatted_guard, formatted_reference, re
 pub use instances::ParameterInstances;
 pub use kept::{Keeping, KeptReferences};
 pub use parameters::{Parameter, Use};
+pub use published::{PublishedAddressed, PublishedItem};
 pub use ranged::indexes;
+pub use reached::reads_place_of;
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
+pub use temporary_parts::temporary_root;
 
 use std::collections::BTreeMap;
 

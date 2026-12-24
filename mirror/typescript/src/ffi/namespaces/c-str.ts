@@ -28,6 +28,19 @@ export {
 	toStringLossy,
 	toStringLossyHeld,
 } from "../c-str.ts";
+export {
+	placedFromBytesUntilNul,
+	placedFromBytesWithNul,
+	PlacedIndexFromCStr as PlacedIndexFrom,
+	placedFromVecWithNul,
+	placedIntoBytes,
+	placedIntoBytesWithNul,
+	placedIntoRustString,
+	placedToBytes,
+	placedToStr,
+	placedToStringLossy,
+	placedToStringLossyHeld,
+} from "../placed-c-str.ts";
 export { bytes, cloneBytes, DebugCStrBytes, DebugCStrBytesUnsigned } from "../bytes.ts";
 export {
 	fromVecErrorAsBytes,

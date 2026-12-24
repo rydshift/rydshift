@@ -296,6 +296,25 @@ impl<'tcx> Resolver<'tcx> {
             && (held.is_slice() || held.is_str() || held.is_sized(self.tcx, typing_env))
     }
 
+    /// Whether an island that moves or copies `held` to the program writes where each text, run
+    /// and buffer of its own in it lies: what `makes_addresses` may read, in text, a slice, a
+    /// string or a vector.
+    pub fn moves_placed(&self, held: Ty<'tcx>) -> bool {
+        self.makes_addresses()
+            && held
+                .walk()
+                .filter_map(|part| part.as_type())
+                .any(|part| match part.kind() {
+                    rustc_middle::ty::TyKind::Str | rustc_middle::ty::TyKind::Slice(_) => true,
+                    rustc_middle::ty::TyKind::Adt(adt, _) => {
+                        self.tcx
+                            .is_diagnostic_item(rustc_span::sym::String, adt.did())
+                            || self.tcx.is_diagnostic_item(rustc_span::sym::Vec, adt.did())
+                    }
+                    _ => false,
+                })
+    }
+
     /// Notes that the crate's own code makes a raw pointer or writes one with `{:p}`.
     pub fn note_pointers(&self, made: bool) {
         self.makes_addresses.set(self.makes_addresses.get() || made);

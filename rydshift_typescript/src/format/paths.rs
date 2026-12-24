@@ -6,6 +6,7 @@ use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::path::{PathFunction, PathLowering, TextResult};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
@@ -49,8 +50,16 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             *value = self.view_of(held, ViewTrait::AsRef, proof, span);
         }
+        // A view, or the text of one, keeps where its bytes lie where the crate reads where text does.
+        let placed = self.placed_path_member(function);
+        if placed.is_some() {
+            values.extend(self.view_bytes_operands(StdItem::Path(function), arguments, span));
+        }
         let call = |namespace: RuntimeValue, name: &str, values: Vec<JsExpression<'a>>| {
-            js.call(self.runtime_member(namespace, name), values)
+            js.call(
+                self.runtime_member(namespace, placed.unwrap_or(name)),
+                values,
+            )
         };
         let made = match function.lowering() {
             PathLowering::Same => match values.into_iter().next() {

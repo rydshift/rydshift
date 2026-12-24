@@ -89,6 +89,8 @@ pub fn scan_crate<'tcx>(
     let mut island_callers = BTreeMap::new();
     let mut linked_threads = false;
     let mut makes_pointers = false;
+    // The functions that hand what they call of the program's a run they are lent.
+    let mut handing = BTreeSet::new();
     let mut through = Through::new(resolver);
     let mut reified = Vec::new();
     for def in tcx.hir_body_owners() {
@@ -149,10 +151,16 @@ pub fn scan_crate<'tcx>(
         if scanned.reads_address {
             found.reads_addresses.insert(by);
         }
-        if let Owner::Item(symbol) = by
-            && scan::gives_lent_run(tcx, def)
-        {
-            found.gives_lent.insert(symbol);
+        if let Owner::Item(symbol) = by {
+            match scan::gives_lent_run(tcx, def) {
+                scan::LentRun::Given => {
+                    found.gives_lent.insert(symbol);
+                }
+                scan::LentRun::Handed => {
+                    handing.insert(symbol);
+                }
+                scan::LentRun::Kept => {}
+            }
         }
         if let (Owner::Item(item), Some((binding, span))) = (by, scanned.platform.first()) {
             platform.entry(item).or_insert_with(|| PlatformCall {
@@ -219,6 +227,10 @@ pub fn scan_crate<'tcx>(
                 .entry(found.owner(maker))
                 .or_insert_with(|| (function, resolver.span(tcx.def_span(maker))));
         }
+    }
+    // Where the program reads no address, where what it calls is handed lies is never read.
+    if makes_pointers || resolver.makes_addresses() {
+        found.gives_lent.extend(handing);
     }
     let enclosing: BTreeMap<SymbolId, SymbolId> = resolver
         .symbol_ids

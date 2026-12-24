@@ -198,12 +198,20 @@ impl SwiftCodegen<'_> {
             {
                 self.same_bytes()
             }
-            StdTrait::From => c_str_from(own, argument?).map(|name| named(name).flatten()),
+            // What is made of a C string's buffer lies where it did, where the crate reads where.
+            StdTrait::From => c_str_from(own, argument?).map(|name| {
+                let kept = name == "IntoVec" && self.places_viewed_text();
+                named(if kept { "PlacedIntoVec" } else { name }).flatten()
+            }),
             StdTrait::TryFrom
                 if matches!(own, Type::Std(StdType::String, _))
                     && argument.is_some_and(|source| is(source, CStrType::CString)) =>
             {
-                named("IntoString")
+                named(if self.places_viewed_text() {
+                    "PlacedIntoString"
+                } else {
+                    "IntoString"
+                })
             }
             StdTrait::Fmt(_)
             | StdTrait::Clone

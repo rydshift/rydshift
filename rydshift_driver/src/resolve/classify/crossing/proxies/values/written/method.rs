@@ -7,11 +7,10 @@ use super::super::signature::Signature;
 use super::super::{Family, mention_name};
 use super::{Reference, ValueReceiver, at_root, lifetime_name, value_type};
 
-/// A method of an island value's impl, and the island function it calls.
+/// A method of an island value's impl, named `name`, and the island function `function` it calls.
 pub(super) fn method(
     family: &Family<'_>,
-    name: &str,
-    function: &str,
+    (name, function): (&str, &str),
     node: usize,
     receiver: ValueReceiver,
     answers_reference: Option<(Reference, String)>,
@@ -66,8 +65,8 @@ pub(super) fn method(
     };
     let parameters: Vec<String> = inputs
         .iter()
-        .enumerate()
-        .map(|(index, ty)| format!("argument{}: {ty}", index + offset))
+        .zip(offset..)
+        .map(|(ty, index)| format!("argument{index}: {ty}"))
         .collect();
     // The island function takes each argument of a tuple of them on its own.
     let arguments: Vec<String> = (0..function_inputs.len())
@@ -144,7 +143,7 @@ pub(super) fn method(
     if receiver == ValueReceiver::Mutable && is_copied(node) {
         renewed.push_str(&format!("self.0 = {renew}(self.0); "));
     }
-    for (index, ty) in inputs.iter().enumerate() {
+    for (ty, index) in inputs.iter().zip(offset..) {
         let is_changed = ty.strip_prefix('&').is_some_and(|referred| {
             let (_, held) = referred.split_once("mut ").unwrap_or_default();
             referred.contains("mut ")
@@ -152,7 +151,6 @@ pub(super) fn method(
                     .any(|node| is_copied(node) && held == value_type(family, node))
         });
         if is_changed {
-            let index = index + offset;
             renewed.push_str(&format!("argument{index}.0 = {renew}(argument{index}.0); "));
         }
     }

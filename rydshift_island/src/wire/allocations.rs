@@ -62,9 +62,15 @@ const UNPLACED: u8 = 0;
 const PLACED: u8 = 1;
 /// The byte before an allocation the program let go of, which another placement follows.
 const RELEASED: u8 = 2;
+/// The byte before text of the island's own it lends a program that reads addresses, which where
+/// the text lies follows.
+const ISLANDS: u8 = 3;
+
+/// Where in the program's memory something lies: the allocation, and where in it it starts.
+pub(super) type Placement = (u64, usize);
 
 /// The allocation the text that follows is in, and where it starts there, where it says.
-pub(super) fn read_placement(input: &mut Input<'_>) -> Result<Option<(u64, usize)>, Malformed> {
+pub(super) fn read_placement(input: &mut Input<'_>) -> Result<Option<Placement>, Malformed> {
     loop {
         match u8::decode(input)? {
             UNPLACED => return Ok(None),
@@ -126,8 +132,42 @@ pub(super) fn write_placement(text: &str, output: &mut Vec<u8>) -> Result<(), To
         .flatten()
     {
         Some((allocation, offset)) => write_placed(allocation, offset, output),
+        // The program places text the island lends it where the island has it.
+        None if super::lent_where::is_addressed() => write_islands(at, output),
         None => write_unplaced(output),
     }
+}
+
+/// Writes that what follows is the island's own, at `at`.
+fn write_islands(at: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
+    ISLANDS.encode(output)?;
+    u64::try_from(at).map_err(|_| TooLong(at))?.encode(output)
+}
+
+/// The length of a run, with the bit that says where it is follows it.
+pub(super) fn placed_run_length(length: usize) -> Result<u32, TooLong> {
+    u32::try_from(length)
+        .ok()
+        .filter(|written| written & super::input::PLACED_RUN == 0)
+        .map(|written| written | super::input::PLACED_RUN)
+        .ok_or(TooLong(length))
+}
+
+/// Writes how many elements of `run` follow, and that they are the island's own: where they lie
+/// and the size and alignment of each, which a program that holds them by value has no layout of.
+/// A vector's buffer starts where its elements do.
+pub(super) fn write_island_run<Element>(
+    run: &[Element],
+    output: &mut Vec<u8>,
+) -> Result<(), TooLong> {
+    placed_run_length(run.len())?.encode(output)?;
+    write_islands(run.as_ptr().addr(), output)?;
+    for measure in [size_of::<Element>(), align_of::<Element>()] {
+        u64::try_from(measure)
+            .map_err(|_| TooLong(measure))?
+            .encode(output)?;
+    }
+    Ok(())
 }
 
 /// Writes that what follows is at `offset` in `allocation`.
@@ -145,7 +185,7 @@ pub(super) fn write_placed(
 
 /// The program's allocation `run` is lent from, and which of its elements the first is, where it
 /// is of one: in the copy its plain values are in, or in the slots of a row.
-pub(super) fn lent_run<Element>(run: &[Element]) -> Option<(u64, usize)> {
+pub(super) fn lent_run<Element>(run: &[Element]) -> Option<Placement> {
     let size = size_of::<Element>();
     if size == 0 || run.is_empty() {
         return None;
@@ -164,7 +204,7 @@ pub(super) fn lent_run<Element>(run: &[Element]) -> Option<(u64, usize)> {
 }
 
 /// The allocation whose copy holds the `length` bytes at `at`, and where in it, if any.
-fn found(at: usize, length: usize) -> Option<(u64, usize)> {
+fn found(at: usize, length: usize) -> Option<Placement> {
     // A map changed only by whole insertions is whole even where a holder panicked.
     let copies = COPIES.lock().unwrap_or_else(PoisonError::into_inner);
     let (start, (allocation, held)) = copies.every.range(..=at).next_back()?;

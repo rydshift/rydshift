@@ -11,6 +11,7 @@
 import { Cell, type CellLink, RefCell } from "../cell/cell.ts";
 import { ask, begin, entryName, type Instance, type Island } from "./island.ts";
 import { celled } from "./held-wires.ts";
+import { LINKED } from "./linked-cells.ts";
 import {
 	finish,
 	moved,
@@ -313,9 +314,6 @@ function stateOf<T>(cell: RefCell<T>): number {
 	if (cell.mutableBorrowed) return -1;
 	return cell.sharedBorrows > 0 ? 1 : 0;
 }
-
-/** Each cell's number with each crate it has crossed to, which it keeps from one loan to the next. */
-export const LINKED = new WeakMap<object, Numbered>();
 
 /** What `cell` is to the crate of `cells`, which is the one its value is in while it is in any. */
 export function linkedIn(cells: Cells, cell: object): Numbered | undefined {

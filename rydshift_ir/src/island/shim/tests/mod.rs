@@ -39,6 +39,7 @@ fn home(function: &str, safety: Safety) -> Home {
     }
 }
 
+mod addressed;
 mod bridged;
 mod kept;
 mod lent;

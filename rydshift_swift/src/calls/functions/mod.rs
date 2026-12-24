@@ -9,8 +9,11 @@
 mod boxed_selves;
 mod crossed_places;
 mod given_objects;
+mod given_within;
 mod glues;
 pub(super) mod handed_values;
+mod handed_within;
+mod kept_cows;
 pub(super) mod trait_methods;
 
 use crate::body::addressed_references::signatures::{Slot, calls_through};
@@ -282,6 +285,7 @@ impl<'ir> Lowering<'ir, '_> {
         {
             *value = self.handed_value(value.clone(), function, (position, &ty), argument, span);
         }
+        self.witnessed_cows(values, (arguments, function, &call.proofs), span);
         self.handed_apart(values, arguments, function, span, out)?;
         self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
@@ -419,6 +423,9 @@ impl<'ir> Lowering<'ir, '_> {
         let called = self.given_apart(called, function, output, span, out)?;
         let called = self.given_back(called, given, span, out)?;
         let called = self.given_generic(called, function, output);
+        let called = self.given_kept_cow(called, function, output, span)?;
+        let called =
+            self.given_witnessed_cow(called, (&function.output, &call.proofs), output, span)?;
         let called = self.objects_given(called, &function.output, output, span)?;
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }

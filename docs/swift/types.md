@@ -100,11 +100,82 @@ collection's elements lie on the impl's proof (`ProofNode::elements`), which the
 witness as a type (`layouts/rows.rs`, `witnesses/placed.rs`), and a call by a bound that reads an
 address calls that member (`body/addressed_references/bounded.rs`). A `Cow` whose borrow keeps its
 place holds the `MutRef` or the `MutSlice` of it, and takes the impls of what it borrows by that
-(`witnesses/cows.rs`). A witness that has no place to give traps where the address is read.
+(`witnesses/cows.rs`); one `From` or `Into` makes of an array borrowed whole lends the array's
+elements where they lie (`calls/numbers/converted.rs`, the array's storage `rydshift_ir`'s
+`places/ranged.rs`).
+A function of the crate that gives a `Cow` of one of its type parameters to a caller whose `Cow`
+keeps its place keeps the place too: the crate is generated again with that parameter addressed, so
+the function holds the reference it is handed, and its `Cow`, by the `MutRef`, which the caller takes
+as its own `Cow` holds it (`calls/functions/kept_cows.rs`). The same holds of an impl of a trait for
+every `Cow`, noted where a call hands it a `Cow` that keeps its place, and of generic code that hands
+its own `Cow` on to such code: a slice is handed as the window of where it lies (`genericPlace`),
+laid out by the row the driver records for a `Cow` of a slice handed to generic code (`cow_row` in
+`resolve/calls/element_layouts.rs`), and text as the place it says it lies at. Generic code whose
+type parameter a call fixes at a `Cow` that such an impl's witness proves the bound of holds a value
+of it as that witness's `Value`: the caller's `Cow` is crossed to the impl's where the call hands it,
+and what the code gives back crossed to the caller's (`witnessed_cows`, and `witnessed_method_cows`
+for a trait's method generic over its own). The standard library's witnesses of other bounds on the
+same parameter are written at that `Value` too: the borrow's witness that of the `MutRef` and the
+`ToOwned` a `HeldOwning` where the impl keeps the place, and the value's own where it keeps none
+(`witnesses/cow_forms.rs`); its `Deref`, `AsRef` and `Borrow` are `PlacedCow` of the `MutRef`, or
+`PlacedCowLentRow` for a slice, where the impl keeps the place, and otherwise the plain `Cow`'s,
+the impl noted as one that must (`witnesses/cow_views.rs`). What the code gives back holding such
+values inside another type, behind a reference or inside a holder of the standard library's among
+them, is recast whole to the caller's (`calls/functions/given_within.rs`). A struct or an enum of
+the crate's is made again by a local function of its own, which calls itself where the type holds
+itself and moves the fields of one that keeps its destructor out and back without running it
+(`forwarded/adts/local.rs`); a pointer, a cell, a lock, a guard or a channel crosses through the
+runtime's `crossed` and `placed` of it (`items/recast/held.rs`); a range, an iterator, a `Cursor`
+and an io adapter through its `crossed`, a writer in a place through `viewed`
+(`items/recast/streams.rs`); a map's entry as the entry of the same bucket or pair of a view of its
+map (`items/recast/keyed.rs`, `EntryPlaced.swift`); a thread's key as a view of the key whose every
+thread's slot is the original's (`LocalKeyPlaced.swift`). The recaster witness a struct holding a
+trait object needs is declared once in the module (`GivenRecasts`). What a call hands generic code
+holding such values inside another type is recast whole the other way
+(`calls/functions/handed_within.rs`, `recast_handed`): each `Cow` the caller holds of a slice is laid
+out in the row the driver measured for that `Cow` (`OperandRow::nested`) and handed as its
+`genericPlace`, text at the place it says, and what sits behind a reference crosses as a place both
+sides reach, a mutable slice as a view of the caller's elements (`MutSlicePlaced.swift`), whose every
+write is made back the caller's. A witness that has no place to give traps where the address is read.
+Text lies where the storage of its bytes does (`Str.placedAt`), except text made of bytes whose places
+the crate reads: what `from_utf8`, `from_utf8_unchecked`, `from_utf8_lossy` and `utf8_chunks` make of
+them is handed the bytes' `MutSlice`, and the storage of the text is kept in a table beside where its
+first byte lies, so the text and every piece of it lie where the bytes do (`str/PlacedBytesText.swift`,
+`calls/library/placed_bytes.rs`). A path, an `OsStr` and a `CStr` are vectors of their own, so in a
+crate that reads where text or a byte lies (generated again with `str` addressed) each view is kept
+in a table beside the slice of storage it views: of the text `Path::new` and `OsStr::new` are handed,
+of the bytes `from_bytes` and `from_bytes_with_nul` are handed as their `MutSlice`, or of the view a
+part, component or ancestor is cut from. The text `to_str` and `to_string_lossy` give of a view is
+that slice, which lies where Rust's does (`path/PlacedPathViews.swift`, `calls/placed_views.rs`).
+In such a crate an owned conversion that Rust makes by handing a buffer on keeps where it lies: a
+vector made of a string's buffer (`into_bytes`, `Vec::from`, `OsString` and `PathBuf::from`) is
+given the place its text lay at, and the storage of a string made of a vector's buffer
+(`from_utf8`, `from_utf8_unchecked`, `TryFrom`, `into_string` of operating-system text and of a C
+string) or handed on to a box (`into_boxed_str` and back) is kept in a table beside the place the
+buffer lay at. A C string's bytes, with and without the nul, `from_vec_with_nul` and the C string an
+`into_string` error gives back lie where its bytes did (`string/KeptBuffers.swift`,
+`calls/library/kept_buffers.rs`). The error of `from_utf8` and of `OsString::into_string`,
+`into_os_string`, and boxing a path or operating-system text and unboxing it hand on the vector itself.
+`String::from` of boxed text is `into_string`, and boxed text made of borrowed text and a clone of
+boxed text copy it into storage of their own, which nothing else shares, as Rust's allocate a buffer
+for it (`string/BoxedText.swift`). A string made of borrowed text (`String::from` and `From` handed
+to generic code, `to_owned`, `to_string` and that of a `Cow`, `parse`, `format!` of a template with
+no arguments, `Cow::into_owned`, a `String` or a `Box<str>` of a `Cow`, and collecting `Cow`s whose
+first borrows, into a `String` or an `Option` or a `Result` of one) and a string's clone are copied
+into storage of their own, as `Array` of a slice that spans a whole array would share its storage
+(`string/OwnedBytes.swift`). A crate that places no text cannot tell the shared storage from a copy,
+so there the plain `RustString(_:)`, `Clone`, `Display`, `ToOwned` and conversions share it.
+`String::from` of a `String` is the string itself, room and all.
 A part a pattern binds behind a reference that is itself a part of what is matched lies in what that
-reference refers to. A pointer made of a place Swift cannot name, as the item a copying iterator lends
-its adapters, is refused where it is made when the crate reads the address of a pointer to what it
-points at (`addresses.rs`). Each pointer type has a kind of the runtime's that says how its
+reference refers to. A copy of an item the standard library lends a closure or a function of the
+program's made a value, as a copying iterator lends its adapters', is the `RawPointers.fixed(_:at:)`
+`MutRef` of storage of its own of the size rustc gives what the parameter refers to, or, of a
+generic type, the size the item is handed (`Body::param_referents` and `value_referents`,
+`body/addressed_references/copied.rs`, `calls/iterators/owning.rs`), as Rust's lies in a slot of
+the adapter's. A pointer made of a place Swift cannot name is refused where it is made when the crate reads the address of a pointer to what it
+points at (`addresses.rs`). A trait object made of a reference to a value Swift holds by value, or
+of a borrow of a part of what one refers to, addresses what holds that value, so that the next
+generation's reference keeps its place (`items/objects/made.rs`). Each pointer type has a kind of the runtime's that says how its
 pointers have addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const
 ()`, and `Unaddressed` of a slice or a string), and one with an address is compared, ordered,
 hashed, written by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an
@@ -135,7 +206,11 @@ begins, so the runtime's `Slices` reads it by position and slices it at a range 
 checks one (`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector,
 the deque, the boxed slice, the array place or the slice it borrows, which it reads and writes in
 place (`slice/MutSlice.swift`, `body/references.rs`); its `Default` is an empty mutable slice, so
-`mem::take` rebinds the reference without changing what it viewed.
+`mem::take` rebinds the reference without changing what it viewed. Where the crate reads where a
+shared slice or its elements lie, `split_first` and `split_last` give what the written type of
+`Option<(&T, &[T])>` holds: the element as the `MutRef` of where it lies in the row the driver lays
+out at the call, and the rest as the window of where it lies (`body/addressed_references/placed/ends.rs`,
+`slice/MutSliceEnds.swift`).
 
 A sort is handed the slice as the elements it views, sorted by the runtime's `Sorts` by the layout
 of what they are (`calls/sorts.rs`); a slice pattern tests its length and reads its elements by

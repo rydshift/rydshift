@@ -5,6 +5,7 @@
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::path::{PathFunction, PathLowering, TextResult};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
@@ -26,6 +27,9 @@ const OS_STR_PANICS: &[&str] = &[
     "truncate",
     "splitAt",
     "sliceEncodedBytes",
+    "placedToStringLossy",
+    "placedSplitAt",
+    "placedSliceEncodedBytes",
 ];
 
 /// The functions of the runtime's `Paths` that may panic.
@@ -63,6 +67,10 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Some(placed) = self.placed_bytes_view(StdItem::Path(function), arguments, span, out)
+        {
+            return placed;
+        }
         let mut values = self.operands(arguments.iter(), out)?;
         let mut dropped = Vec::new();
         if let Some(position) = function.viewed_operand() {
@@ -89,10 +97,14 @@ impl<'ir> Lowering<'ir, '_> {
                 } else {
                     value.clone()
                 };
-            *value = SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
-                .member("asRef")
-                .call(vec![held])
-                .tried();
+            // Text the crate reads where it lies is viewed kept beside it.
+            *value = match self.placed_text_view(proof) {
+                Some(member) => Runtime::OsStrs.value().member(member).call(vec![held]),
+                None => SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
+                    .member("asRef")
+                    .call(vec![held])
+                    .tried(),
+            };
         }
         // A slice of bytes is a view of them, which the vector of the text is not.
         if matches!(
@@ -106,6 +118,7 @@ impl<'ir> Lowering<'ir, '_> {
                 span,
             );
         }
+        let placed = self.placed_path_member(function);
         let made = match function.lowering() {
             PathLowering::Same => {
                 let Some(value) = values.into_iter().next() else {
@@ -115,18 +128,24 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 value
             }
-            PathLowering::OsStr(name) => self.runtime_call_values(
-                Called::Made(Runtime::OsStrs, name),
-                may_panic(OS_STR_PANICS, name),
-                values,
-                span,
-            )?,
-            PathLowering::Path(name) => self.runtime_call_values(
-                Called::Made(Runtime::Paths, name),
-                may_panic(PATH_PANICS, name),
-                values,
-                span,
-            )?,
+            PathLowering::OsStr(name) => {
+                let name = placed.unwrap_or(name);
+                self.runtime_call_values(
+                    Called::Made(Runtime::OsStrs, name),
+                    may_panic(OS_STR_PANICS, name),
+                    values,
+                    span,
+                )?
+            }
+            PathLowering::Path(name) => {
+                let name = placed.unwrap_or(name);
+                self.runtime_call_values(
+                    Called::Made(Runtime::Paths, name),
+                    may_panic(PATH_PANICS, name),
+                    values,
+                    span,
+                )?
+            }
             // What a path is made of, and its iterators, answer by their own methods.
             PathLowering::Component(name)
             | PathLowering::Prefix(name)
@@ -137,13 +156,13 @@ impl<'ir> Lowering<'ir, '_> {
                 self.runtime_call_values(Called::Method("asPath"), Panics::Never, values, span)?
             }
             PathLowering::Text(TextResult::ToStringLossy) => self.runtime_call_values(
-                Called::Made(Runtime::OsStrs, "toStringLossy"),
+                Called::Made(Runtime::OsStrs, placed.unwrap_or("toStringLossy")),
                 Panics::May,
                 values,
                 span,
             )?,
             PathLowering::Text(TextResult::IntoString) => self.runtime_call_values(
-                Called::Made(Runtime::OsStrs, "intoString"),
+                Called::Made(Runtime::OsStrs, placed.unwrap_or("intoString")),
                 Panics::Never,
                 values,
                 span,

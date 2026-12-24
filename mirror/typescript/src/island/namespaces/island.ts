@@ -138,7 +138,7 @@ export {
 	writeVariant,
 } from "../wire.ts";
 export { ownedVec, vec } from "../runs.ts";
-export { placedText, rustString, string, text } from "../text-wire.ts";
+export { boxedText, placedText, rustString, string, text } from "../text-wire.ts";
 export { lentPlace, lentPlaces, placed } from "../placed.ts";
 export { fieldPart, variantPart } from "../parts.ts";
 export { binaryHeap, btreeMap, btreeSet, hashMap, hashSet, linkedList, vecDeque } from "../collections.ts";

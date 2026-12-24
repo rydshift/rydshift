@@ -54,7 +54,7 @@ impl<'held, Part: Lent<'held>> Lent<'held> for Box<[Part]> {
     where
         Self: Forget + 'held,
     {
-        Part::lend_box(input, held)
+        Part::lend_box(input, held).map(|boxed| boxed.0)
     }
 }
 

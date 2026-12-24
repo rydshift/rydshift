@@ -59,6 +59,27 @@ pub struct BoundElement {
     pub align: Option<u64>,
 }
 
+/// What the closure parameter `local`, a shared reference to a sized value, refers to, measured
+/// `within` as rustc lays it out or as the item is handed: the size of the slot a copy the standard
+/// library lends the closure lies in, as Rust's lies in its adapter's.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub struct ParamReferent {
+    pub local: LocalId,
+    pub within: BoundWithin,
+}
+
+/// What the parameter at `position` of the function of the program's made a value at `span`, a
+/// shared reference to the sized `referent` where the value is made, refers to, measured `within`
+/// as rustc lays it out or as the item is handed: the size of the slot a copy the standard library
+/// lends the function lies in.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct ValueReferent {
+    pub span: SpanId,
+    pub position: usize,
+    pub referent: crate::types::Type,
+    pub within: BoundWithin,
+}
+
 /// A borrow at `span` of a part of a place whose type is generic, which lies `within` it as the
 /// layouts its item is handed say.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]

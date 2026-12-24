@@ -123,6 +123,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             })
             .collect();
+        // Renaming apart keeps the order, so each own parameter's declared name, which the proofs
+        // of its bounds name, is the one at its place in the declaration.
+        let declared_own: Vec<Type> = declared
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .map(|param| Type::Parameter(param.id.clone()))
+            .collect();
         let instantiated = |ty: &Type| {
             ty.with_parameters(&|parameter| {
                 own.iter()
@@ -131,10 +140,19 @@ impl<'a> TsCodegen<'_, 'a> {
             })
         };
         let callables = self.own_callables(Some(&trait_item.generics), &generics);
+        // The proofs of the method's own bounds, after the trait's, each matched by the declared
+        // parameter its bound is of, so two parameters at one type take each its own.
+        let own_proofs = call.proofs.get(1..).unwrap_or_default();
         let type_arguments: Option<Vec<TSType<'a>>> = own
             .iter()
-            .filter(|(id, _)| !callables.iter().any(|(callable, _)| callable == *id))
-            .map(|(_, argument)| argument.map(|argument| self.generic_argument_type(argument)))
+            .zip(declared_own.iter().map(Some).chain(std::iter::repeat(None)))
+            .filter(|((id, _), _)| !callables.iter().any(|(callable, _)| callable == *id))
+            .map(|((_, argument), generic)| {
+                argument.map(|argument| {
+                    self.witnessed_argument_type((generic, argument), own_proofs)
+                        .unwrap_or_else(|| self.generic_argument_type(argument))
+                })
+            })
             .collect();
         let associated: Option<Vec<TSType<'a>>> = keys
             .iter()

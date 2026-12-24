@@ -20,6 +20,7 @@ use crate::resolve::host::has_host_attribute;
 use crate::resolve::selection::revealed;
 
 mod bounds;
+mod handed;
 mod observed;
 mod recorded;
 
@@ -357,28 +358,48 @@ fn types_lent_in_runs<'tcx>(tcx: TyCtxt<'tcx>, thir: &Thir<'tcx>) -> FxHashSet<T
         .collect()
 }
 
-/// Whether what the function `def` gives may borrow text or a run it is lent: a reference to one,
-/// or a type that names a lifetime.
-pub(super) fn gives_lent_run(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
+/// How what the function `def` gives, or hands what it calls of the program's, may borrow text or a
+/// run it is lent.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum LentRun {
+    /// Neither may borrow one.
+    Kept,
+    /// What it gives may: a reference to one, or a type that names a lifetime.
+    Given,
+    /// Only what it hands what it calls may (`handed.rs`), which matters where the program reads
+    /// addresses.
+    Handed,
+}
+
+/// How what the function `def` gives, or hands what it calls of the program's, may borrow text or
+/// a run it is lent.
+pub(super) fn gives_lent_run(tcx: TyCtxt<'_>, def: LocalDefId) -> LentRun {
     if !matches!(tcx.def_kind(def), DefKind::Fn | DefKind::AssocFn) {
-        return false;
+        return LentRun::Kept;
     }
     let signature = tcx
         .fn_sig(def)
         .instantiate_identity()
         .skip_normalization()
         .skip_binder();
-    signature
-        .inputs()
-        .iter()
-        .any(|input| holds_run(tcx, *input))
-        && signature
-            .output()
-            .walk()
-            .filter_map(|part| part.as_type())
-            .any(|part| match part.kind() {
-                TyKind::Ref(region, pointee, _) => !region.is_static() && holds_run(tcx, *pointee),
-                TyKind::Adt(_, arguments) => arguments.regions().any(|region| !region.is_static()),
-                _ => false,
-            })
+    let inputs = signature.inputs();
+    if !inputs.iter().any(|input| holds_run(tcx, *input)) {
+        return LentRun::Kept;
+    }
+    let given = signature
+        .output()
+        .walk()
+        .filter_map(|part| part.as_type())
+        .any(|part| match part.kind() {
+            TyKind::Ref(region, pointee, _) => !region.is_static() && holds_run(tcx, *pointee),
+            TyKind::Adt(_, arguments) => arguments.regions().any(|region| !region.is_static()),
+            _ => false,
+        });
+    if given {
+        LentRun::Given
+    } else if handed::hands_runs(tcx, def, inputs) {
+        LentRun::Handed
+    } else {
+        LentRun::Kept
+    }
 }

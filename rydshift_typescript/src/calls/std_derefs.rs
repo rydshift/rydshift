@@ -48,9 +48,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.rejected(span, "rydshift: `deref` without its `Cow`"),
             });
         }
-        // A box that is a cell holds its value.
+        // A box that is a cell holds its value, and boxed text is a `&str` where its cell lies.
         if self.celled_box_type(wrapper) {
             return Some(match held() {
+                Some(boxed) if self.boxed_text_cell(wrapper) => self.box_lent(boxed, wrapper),
                 Some(boxed) => self.js.call(self.runtime(RuntimeValue::Deref), [boxed]),
                 None => self.rejected(span, "rydshift: `deref` without its box"),
             });

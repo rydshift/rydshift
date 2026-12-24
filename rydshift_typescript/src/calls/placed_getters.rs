@@ -16,36 +16,15 @@ use super::super::expressions::access::without_copy;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::option_result::OptionResultMethod;
 
-/// Which parts of an entry a getter gives references to.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Given {
-    Keys,
-    Values,
-    Entries,
-}
+mod operations;
 
-/// How the result of a placed getter holds the `Ref`s of objects it gives, which are mapped to
-/// the objects, each placed where its `Ref` lies.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum ObjectsGiven {
-    /// An option of one.
-    One,
-    /// An iterator of each.
-    Each,
-}
+use operations::{Given, Lent, ObjectsGiven, given_parts, gives_one, placed_member};
 
 /// The placed getter of a collection's call: its member, and how what it gives holds objects.
 pub(crate) struct PlacedGetter {
     member: &'static str,
     /// The part of `Ptr` each `Ref` it gives is given as, where that is not the `Ref`.
     given: Option<(ObjectsGiven, &'static str)>,
-}
-
-/// How a getter lends what it gives.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Lent {
-    Shared,
-    Mutable,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -388,51 +367,6 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-/// What the getter `operation` of a collection of `kind` gives references to, and how it lends
-/// them. None for anything else.
-fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<(Given, Lent)> {
-    let given = if matches!(
-        operation,
-        CollectionOperation::Get
-            | CollectionOperation::Values
-            | CollectionOperation::First
-            | CollectionOperation::Last
-            | CollectionOperation::Front
-            | CollectionOperation::Back
-            | CollectionOperation::Peek
-    ) {
-        (Given::Values, Lent::Shared)
-    } else if matches!(
-        operation,
-        CollectionOperation::GetMut
-            | CollectionOperation::ValuesMut
-            | CollectionOperation::FrontMut
-            | CollectionOperation::BackMut
-            | CollectionOperation::PeekMut
-    ) {
-        (Given::Values, Lent::Mutable)
-    } else if operation == CollectionOperation::Keys {
-        (Given::Keys, Lent::Shared)
-    } else if matches!(
-        operation,
-        CollectionOperation::Iter
-            | CollectionOperation::FirstKeyValue
-            | CollectionOperation::LastKeyValue
-    ) {
-        (Given::Entries, Lent::Shared)
-    } else if operation == CollectionOperation::IterMut {
-        (Given::Entries, Lent::Mutable)
-    } else {
-        return None;
-    };
-    // What a set or a sequence holds is in its keys' place, which each of its getters gives.
-    if matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap) {
-        Some(given)
-    } else {
-        Some((Given::Keys, given.1))
-    }
-}
-
 /// The namespace of a collection of `kind`.
 pub(crate) fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
     match kind {
@@ -444,83 +378,6 @@ pub(crate) fn collection_namespace(kind: CollectionKind) -> RuntimeValue {
         CollectionKind::BinaryHeap => RuntimeValue::BinaryHeap,
         CollectionKind::LinkedList => RuntimeValue::LinkedList,
     }
-}
-
-/// How the placed getter `operation` gives what it gives: one, or each of an iterator.
-fn gives_one(operation: CollectionOperation) -> ObjectsGiven {
-    if matches!(
-        operation,
-        CollectionOperation::Get
-            | CollectionOperation::GetMut
-            | CollectionOperation::First
-            | CollectionOperation::Last
-            | CollectionOperation::Front
-            | CollectionOperation::Back
-            | CollectionOperation::FrontMut
-            | CollectionOperation::BackMut
-            | CollectionOperation::Peek
-            | CollectionOperation::FirstKeyValue
-            | CollectionOperation::LastKeyValue
-    ) {
-        ObjectsGiven::One
-    } else {
-        ObjectsGiven::Each
-    }
-}
-
-/// The member of the placed getter `operation` of a collection of `kind`.
-fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option<&'static str> {
-    let map = matches!(kind, CollectionKind::HashMap | CollectionKind::BTreeMap);
-    let linked = matches!(kind, CollectionKind::VecDeque | CollectionKind::LinkedList);
-    let member = if operation == CollectionOperation::Peek {
-        "peekPlaced"
-    } else if operation == CollectionOperation::PeekMut {
-        "peekMutPlaced"
-    } else if matches!(
-        operation,
-        CollectionOperation::Get | CollectionOperation::GetMut
-    ) {
-        "getPlaced"
-    } else if matches!(
-        operation,
-        CollectionOperation::Iter | CollectionOperation::IterMut
-    ) {
-        "iterPlaced"
-    } else if map && operation == CollectionOperation::Keys {
-        "keysPlaced"
-    } else if map
-        && matches!(
-            operation,
-            CollectionOperation::Values | CollectionOperation::ValuesMut
-        )
-    {
-        "valuesPlaced"
-    } else if kind == CollectionKind::BTreeMap && operation == CollectionOperation::FirstKeyValue {
-        "firstKeyValuePlaced"
-    } else if kind == CollectionKind::BTreeMap && operation == CollectionOperation::LastKeyValue {
-        "lastKeyValuePlaced"
-    } else if kind == CollectionKind::BTreeSet && operation == CollectionOperation::First {
-        "firstPlaced"
-    } else if kind == CollectionKind::BTreeSet && operation == CollectionOperation::Last {
-        "lastPlaced"
-    } else if linked
-        && matches!(
-            operation,
-            CollectionOperation::Front | CollectionOperation::FrontMut
-        )
-    {
-        "frontPlaced"
-    } else if linked
-        && matches!(
-            operation,
-            CollectionOperation::Back | CollectionOperation::BackMut
-        )
-    {
-        "backPlaced"
-    } else {
-        return None;
-    };
-    Some(member)
 }
 
 /// Whether `part` is of a type parameter, whose references generic code holds as an object where

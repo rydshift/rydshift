@@ -22,6 +22,10 @@ enum Shape {
     Rectangle { width: f64, height: f64 },
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn slot(values: &mut Vec<u32>, index: usize) -> &mut u32 {
     set_aside!();
     &mut values[index]
@@ -32,12 +36,20 @@ fn last(values: &mut [u32]) -> Option<&mut u32> {
     values.last_mut()
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn middle(values: &mut Vec<u32>) -> &mut [u32] {
     set_aside!();
     let end = values.len() - 1;
     &mut values[1..end]
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn nothing(values: &mut Vec<u32>) -> &mut [u32] {
     set_aside!();
     &mut values[0..0]
@@ -53,6 +65,10 @@ fn field(point: &mut Point) -> &mut i32 {
     &mut point.y
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn element(points: &mut Vec<Point>, index: usize) -> &mut Point {
     set_aside!();
     &mut points[index]
@@ -72,6 +88,10 @@ fn width(shape: &mut Shape) -> Option<&mut f64> {
     }
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn tail(text: &mut String) -> &mut str {
     set_aside!();
     let start = text.len() - 3;
@@ -103,12 +123,20 @@ fn queued(queue: &mut VecDeque<i8>, index: usize) -> Option<&mut i8> {
     queue.get_mut(index)
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn chosen<'second>(first: &mut Vec<u8>, second: &'second mut Vec<u8>) -> &'second mut u8 {
     set_aside!();
     first.push(0);
     &mut second[0]
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function takes the owned buffer by mutable reference, which is what crosses"
+)]
 fn split(values: &mut Vec<u32>) -> (&mut u32, &mut [u32]) {
     set_aside!();
     let (head, rest) = values.split_at_mut(1);

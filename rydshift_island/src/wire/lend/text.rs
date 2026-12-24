@@ -58,7 +58,7 @@ impl<'held> Lent<'held> for &'held mut str {
             let (number, waits) = cells::referred::numbered(input)?;
             if waits {
                 allocations::skip_placement(input)?;
-                let text = held.hold_home(number, LentString::read(input)?);
+                let text = held.hold_home(number, LentString::read(input)?).into_mut();
                 return Ok(text.0.as_mut_str());
             }
             return cells::referred::read_text_numbered(number, waits, input, None);

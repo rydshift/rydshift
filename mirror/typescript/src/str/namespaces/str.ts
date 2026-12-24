@@ -149,6 +149,19 @@ export {
 	placedTrimPrefix,
 	placedTrimSuffix,
 } from "../placed-pieces.ts";
+export {
+	placedCharIndices,
+	placedCharIndicesAsStr,
+	placedCharIndicesWide,
+	placedChars,
+	placedCharsAsStr,
+	placedFromUtf8,
+	placedFromUtf8Lossy,
+	placedFromUtf8Unchecked,
+	placedUtf8ChunkValid,
+	placedUtf8Chunks,
+} from "../placed-made.ts";
+export { charIndicesAsStr, charIndicesOffset, charIndicesOffsetWide } from "../char-indices.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
 export { chars, charsAsStr, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } from "../iterators.ts";
 export { DisplayTextEscape, escapeDefaultText as escapeDefault, escapeUnicodeText as escapeUnicode } from "../../char/escapes.ts";
@@ -157,3 +170,4 @@ export { reserve, tryReserve, withCapacity } from "../room.ts";
 export { getRangeMut, sliceRangeMut } from "../range-mut.ts";
 export { cloneEncodeUtf16, encodeUtf16 } from "../utf16.ts";
 export { Add, CowAdd, CowAddCow } from "../cow-add.ts";
+export { boxedOfCow, boxedText, BoxedTextClone, placedIntoBoxedStr, placedIntoString } from "../boxed-text.ts";

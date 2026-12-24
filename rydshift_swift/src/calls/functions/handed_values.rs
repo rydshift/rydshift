@@ -14,7 +14,8 @@ impl Lowering<'_, '_> {
     /// `value`, `argument` lowered, as `function` takes it at `position`, which it declares
     /// `declared`: the window of where a slice lies where generic code keeps that, and a `Cow`
     /// whose borrow keeps its place as the `Cow` of the value it borrows where generic code holds a
-    /// `Cow` of what one of its type parameters is.
+    /// `Cow` of what one of its type parameters is, or as that code's `Cow` where it keeps the
+    /// place too (`kept_cows.rs`).
     pub(super) fn handed_value(
         &mut self,
         value: SwiftExpression,
@@ -48,19 +49,20 @@ impl Lowering<'_, '_> {
         if !taken && self.module.plain_cow(declared, &argument.ty) {
             return value.member("plain");
         }
-        value
+        self.handed_kept_cow(value, function, (position, declared), &argument.ty, span)
     }
 
     /// Each of `values`, of `arguments` to a method declared to take `params`, handed as `Self` to
-    /// the impl `receiver` selects where that impl is generic over what a `Cow` borrows: a `Cow`
-    /// whose borrow keeps its place as the `Cow` of the value. One handed as its `MutRef`, as `kept`
-    /// says, keeps its place.
+    /// the impl `receiver` selects at the call at `span` where that impl is generic over what a
+    /// `Cow` borrows: a `Cow` whose borrow keeps its place as the `Cow` of the value, or as the
+    /// impl's `Cow` where it keeps the place too (`kept_cows.rs`). One handed as its `MutRef`, as
+    /// `kept` says, keeps its place.
     pub(super) fn plain_selves(
         &self,
         values: &mut [SwiftExpression],
         (receiver, params): (Option<&Proof>, &[Type]),
-        arguments: &[Expression],
-        kept: &[bool],
+        (arguments, kept): (&[Expression], &[bool]),
+        span: SpanId,
     ) {
         let Some(ProofSource::Local(symbol)) = receiver.map(|proof| &proof.source) else {
             return;
@@ -69,15 +71,24 @@ impl Lowering<'_, '_> {
             return;
         };
         let own = &implementation.self_ty;
-        for (((value, argument), declared), kept) in
-            values.iter_mut().zip(arguments).zip(params).zip(kept)
+        for (position, (((value, argument), declared), kept)) in values
+            .iter_mut()
+            .zip(arguments)
+            .zip(params)
+            .zip(kept)
+            .enumerate()
         {
             let declared = declared.replaced(&|part| {
                 matches!(part, Type::Parameter(parameter) if parameter.is_self).then(|| own.clone())
             });
-            if !kept && self.module.plain_cow(&declared, &argument.ty) {
-                *value = value.clone().member("plain");
+            if *kept {
+                continue;
             }
+            *value = if self.module.plain_cow(&declared, &argument.ty) {
+                value.clone().member("plain")
+            } else {
+                self.kept_self_cow(value.clone(), &declared, &argument.ty, (span, position))
+            };
         }
     }
 }

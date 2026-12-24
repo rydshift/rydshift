@@ -7,8 +7,10 @@
 //! runtime's in it a view of the other's, each of whose changes is made that one's too
 //! (`Crossing::Placed`, the runtime's `Placing.swift`).
 
+mod held;
 mod keyed;
 mod lent;
+mod streams;
 
 use std::cell::Cell;
 
@@ -17,8 +19,10 @@ use rydshift_ir::types::Type;
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
+use held::recast_held;
 use keyed::recast_keyed;
 use lent::{recast_lent, recast_slice};
+use streams::recast_stream;
 
 /// The runtime's types that hold values of their one argument, each made again of them crossed:
 /// a vector, a deque and a box, by `crossed`, and in a place by `placed`.
@@ -67,6 +71,12 @@ pub(crate) trait Remade {
         leaf: Leaf<'_>,
         crossing: Crossing,
     ) -> Option<Expression>;
+
+    /// A borrow the caller holds by value made the `MutRef` of where it lies, as the caller's code
+    /// places it: none where the caller places none, and `recast_lent` makes it.
+    fn lent(&self, _value: Expression, _types: (&SwiftType, &SwiftType)) -> Option<Expression> {
+        None
+    }
 }
 
 /// What makes no value of a type `recast` knows no shape of.
@@ -322,7 +332,8 @@ pub(crate) fn recast_crossing(
         }
     }
     let element = |from: &SwiftType, to: &SwiftType| each(from, to, leaf, remade, crossing);
-    if let Some(sliced) = recast_slice(value.clone(), (from, to), &element) {
+    let back = |from: &SwiftType, to: &SwiftType| each(from, to, leaf, remade, Crossing::Moved);
+    if let Some(sliced) = recast_slice(value.clone(), (from, to), (&element, &back), crossing) {
         return sliced;
     }
     // A `Cow` is one of either form of what it holds.
@@ -337,6 +348,12 @@ pub(crate) fn recast_crossing(
     }
     if let Some(keyed) = recast_keyed(value.clone(), (from, to), leaf, remade, crossing) {
         return keyed;
+    }
+    if let Some(held) = recast_held(value.clone(), (from, to), leaf, remade, crossing) {
+        return held;
+    }
+    if let Some(stream) = recast_stream(value.clone(), (from, to), leaf, remade, crossing) {
+        return stream;
     }
     // A result maps what it holds either way.
     if let (Some([from_ok, from_err]), Some([to_ok, to_err])) = (
@@ -404,7 +421,10 @@ pub(crate) fn recast_crossing(
             },
         ]));
     }
-    if let Some(lent) = recast_lent(value.clone(), (from, to)) {
+    if let Some(lent) = remade
+        .lent(value.clone(), (from, to))
+        .or_else(|| recast_lent(value.clone(), (from, to)))
+    {
         return Some(lent);
     }
     remade.remade(value, (from, to), leaf, crossing)

@@ -252,6 +252,22 @@ package among its imports, and `jsr:<name>@<version>` as the specifier by defaul
 package exports has its type written out, as JSR takes nothing by inference) and its registry entry, and
 refuses a library that uses a dependency with no published translation.
 
+A published package's functions take and give a shared reference to a type whose addresses its
+code reads (its `Addressed` set, `rydshift_ir/src/places/addressed.rs`) as the place it was made
+of, as the package's own code does: TypeScript's `Ref` and Swift's `MutRef` of the value, which
+keep where it lies, so `ptr::eq` of two references a caller hands compares their places as Rust
+does. Any other shared reference is the value. The entry carries the set as `addressed`, JSON
+of `places::PublishedAddressed`: its types as the publishing build numbered their items, and
+each item by its crate's name and its `ItemPath`, since an item's key changes with the crate's
+identity, which cargo gives anew for each build. A build that imports the package names each
+item by its own id of it (`Type::rekeyed`, which names again the items of a constant a type
+carries too: the expression that builds or computes it and its `ConstKey`) where its
+session analyses the dependency, and keeps
+the set beside the dependency's IR, where the crates that link it read it
+(`driver/published_addresses.rs`); an item two crates of one name both have a path of is named
+by neither, and the build stops.
+JavaScript that calls the package hands a `Ref` where its signature names one.
+
 A package of a library with island functions has the library's island beside its code, for a
 program with no island of its own. A package rydshift builds that links one holds all of its island
 functions in its own island, whatever it calls of them, as the package's code calls any: a program

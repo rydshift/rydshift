@@ -1,6 +1,7 @@
 //! The witnesses of the standard library's impls of its primitive types: the runtime's, of the
 //! type the runtime formats them by.
 
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -71,5 +72,26 @@ impl SwiftCodegen<'_> {
                 None
             }
         }
+    }
+
+    /// The witness of `witnessed` for the text `ty` where the crate reads where text lies: its
+    /// `to_string` and a string's clone copy the text into storage of its own
+    /// (`string/OwnedBytes.swift`). `None` for any other, or where the crate reads none.
+    pub(super) fn placed_text_witness(&self, witnessed: Witnessed, ty: &Type) -> Option<SwiftType> {
+        let display = witnessed == Witnessed::Format(FmtTrait::Display);
+        let runtime = if *ty == Type::Str && display {
+            Runtime::Str
+        } else if matches!(ty, Type::Std(StdType::String, _))
+            && (display || witnessed == Witnessed::Clone)
+        {
+            Runtime::RustString
+        } else {
+            return None;
+        };
+        if !self.places_viewed_text() {
+            return None;
+        }
+        let name = format!("Placed{}", witnessed.name());
+        Some(runtime_type(runtime, Vec::new()).member(&name, Vec::new()))
     }
 }

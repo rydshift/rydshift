@@ -24,6 +24,10 @@ use super::super::body::BodyResolver;
 /// A method of the crate's that a call reaches, with the types of its own type parameters.
 type Reached<'tcx> = (DefId, Vec<Ty<'tcx>>);
 
+/// The instance a method is reached under, where what reaches it is generic, and the types the
+/// method's own type parameters are at there.
+type FramedArguments<'tcx> = (Option<GenericArgsRef<'tcx>>, Vec<Ty<'tcx>>);
+
 impl<'tcx> Resolver<'tcx> {
     /// Whether `function` is a method of the crate's impl of another crate's trait with type
     /// parameters of its own, which that crate's calls of the method choose.
@@ -189,8 +193,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let tcx = self.resolver.tcx;
         let root = tcx.typeck_root_def_id(self.owner);
         let generic = tcx.generics_of(root).requires_monomorphization(tcx);
-        let mut reached: FxHashMap<DefId, Vec<(Option<GenericArgsRef<'tcx>>, Vec<Ty<'tcx>>)>> =
-            FxHashMap::default();
+        let mut reached: FxHashMap<DefId, Vec<FramedArguments<'tcx>>> = FxHashMap::default();
         let instances = if generic {
             self.resolver
                 .root_instances(root)

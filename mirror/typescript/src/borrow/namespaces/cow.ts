@@ -2,12 +2,16 @@
 export {
 	deref,
 	derefHeld,
+	derefKept,
 	HeldOwned,
 	plain,
+	plainGiven,
+	placedRow,
 	toMut,
 	toMutRef,
 	intoOwned,
 	intoText,
+	intoString,
 	intoVec,
 	intoElements,
 	isBorrowed,
@@ -23,6 +27,95 @@ export {
 	Default,
 	PartialEqText,
 } from "../cow.ts";
+export { keptClone, keptFmt, keptHash, keptOrd, keptPartialEq, keptPartialOrd } from "../kept-records.ts";
+export { keptAsRef, keptBorrow, keptDeref } from "../kept-views.ts";
+export { givenElements, givenFunction, givenParts, givenRemade, givenResult, givenSome } from "../kept-given.ts";
+export {
+	givenAssertUnwindSafe,
+	givenBound,
+	givenCell,
+	givenLazyCell,
+	givenMutex,
+	givenMutexGuard,
+	givenOnceCell,
+	givenPoisonError,
+	givenPoll,
+	givenRc,
+	givenRef,
+	givenRefCell,
+	givenRefMut,
+	givenReverse,
+	givenRwLock,
+	givenRwLockWriteGuard,
+	givenTryLockError,
+	givenWeak,
+} from "../kept-holders.ts";
+export { givenMut, givenPointer, givenSlice, givenUninit, placedRowIn, plainGivenIn } from "../kept-places.ts";
+export { givenCallable, givenDyn, givenMethod } from "../kept-objects.ts";
+export {
+	handedCopy,
+	handedElements,
+	handedParts,
+	handedRef,
+	handedShell,
+	handedSlice,
+	lending,
+	lentMut,
+	plainIn,
+	returned,
+} from "../kept-handed.ts";
+export {
+	handedBTreeMap,
+	handedBTreeSet,
+	handedCell,
+	handedDeque,
+	handedGuard,
+	handedHeap,
+	handedLazyCell,
+	handedLineWriter,
+	handedList,
+	handedLocalKey,
+	handedMutex,
+	handedOnceCell,
+	handedRc,
+	handedRefCell,
+	handedRwLock,
+	handedTryLockError,
+	handedWeak,
+} from "../kept-handed-holders.ts";
+export { handedBTreeEntry, handedEntry, handedHashMap, handedHashSet } from "../kept-handed-maps.ts";
+export {
+	givenBorrowRef,
+	givenBTreeEntry,
+	givenEntry,
+	givenLocalKey,
+	givenPeekMut,
+	givenRange,
+	givenRangeFrom,
+	givenRangeInclusive,
+	givenRangeTo,
+	givenRangeToInclusive,
+	givenReadGuard,
+} from "../kept-guards.ts";
+export {
+	givenBufReader,
+	givenBufWriter,
+	givenChain,
+	givenCursor,
+	givenIntoInnerError,
+	givenLineWriter,
+	givenTake,
+} from "../kept-io.ts";
+export { givenIterator, handedIterator } from "../kept-iterators.ts";
+export {
+	givenBTreeMap,
+	givenBTreeSet,
+	givenDeque,
+	givenHashMap,
+	givenHashSet,
+	givenHeap,
+	givenList,
+} from "../kept-collections.ts";
 export {
 	cloneInto,
 	cloneIntoValue,

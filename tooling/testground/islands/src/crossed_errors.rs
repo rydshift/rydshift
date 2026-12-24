@@ -312,6 +312,10 @@ fn shown(error: &io::Error) {
     }
 }
 
+#[expect(
+    clippy::io_other_error,
+    reason = "the fixture holds `io::Error::new` of `ErrorKind::Other`, whose payload crosses as written"
+)]
 pub fn main() {
     shown(&os_error(2));
     shown(&kind_error());

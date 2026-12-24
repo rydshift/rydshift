@@ -1,5 +1,5 @@
 //! The runtime's maps and sets crossing a call: each made again around its keys and values
-//! recast.
+//! recast, and an entry of one as an entry of a view of its map.
 
 use super::{Crossing, Leaf, Remade, each, runtime_arguments};
 use crate::runtime::Runtime;
@@ -13,6 +13,9 @@ const KEYED: [Runtime; 4] = [
     Runtime::BTreeSet,
 ];
 
+/// The runtime's entries of a map, each made the other's as an entry of a view of its map.
+const ENTRIES: [Runtime; 2] = [Runtime::HashEntry, Runtime::BTreeEntry];
+
 /// `value`, a map or a set of the runtime's of `from`, as `to`, where it is one: made again around
 /// each key and value made the other's, each key made back where it hashes or compares, or in a
 /// place, a view of the other's (`HashMapPlaced.swift`, `BTreeMapPlaced.swift`). None where it is
@@ -24,6 +27,14 @@ pub(super) fn recast_keyed(
     remade: &dyn Remade,
     crossing: Crossing,
 ) -> Option<Option<Expression>> {
+    if let Some((froms, tos)) = ENTRIES.into_iter().find_map(|runtime| {
+        Some((
+            runtime_arguments(from, runtime)?,
+            runtime_arguments(to, runtime)?,
+        ))
+    }) {
+        return Some(placed_entry(value, (froms, tos), leaf, remade));
+    }
     let (runtime, froms, tos) = KEYED.into_iter().find_map(|runtime| {
         Some((
             runtime,
@@ -39,6 +50,26 @@ pub(super) fn recast_keyed(
         remade,
         crossing,
     ))
+}
+
+/// `value`, an entry of a map whose keys and values are `froms`, as one of `tos`: the entry of the
+/// same bucket or pair of a view of the map, each change through it the map's as it ends
+/// (`EntryPlaced.swift`).
+fn placed_entry(
+    value: Expression,
+    (froms, tos): (&[SwiftType], &[SwiftType]),
+    leaf: Leaf<'_>,
+    remade: &dyn Remade,
+) -> Option<Expression> {
+    let ([from_key, from_value], [to_key, to_value]) = (froms, tos) else {
+        return None;
+    };
+    Some(value.member("placedEntry").call(vec![
+        each(from_key, to_key, leaf, remade, Crossing::Moved)?,
+        each(to_key, from_key, leaf, remade, Crossing::Moved)?,
+        each(from_value, to_value, leaf, remade, Crossing::Placed)?,
+        each(to_value, from_value, leaf, remade, Crossing::Moved)?,
+    ]))
 }
 
 /// `value`, a map or a set of `runtime` whose type arguments are `froms`, as one of `tos`.

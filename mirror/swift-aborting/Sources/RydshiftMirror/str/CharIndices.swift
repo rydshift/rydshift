@@ -51,6 +51,12 @@ public final class CharIndices: Iter<(Swift.UInt, Unicode.Scalar)> {
         frontOffset
     }
 
+    /// `CharIndices::as_str`: the text of the characters it has left, from either end, a view of
+    /// the bytes of the text it goes over, which lies where they do.
+    public func asStr() -> Str {
+        chars.asStr()
+    }
+
     /// `CharIndices` derives `Clone`: its offset, and a clone of the `Chars` it steps.
     public enum Clone: CloneWitness {
         public typealias Value = CharIndices

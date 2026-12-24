@@ -87,6 +87,10 @@ fn gauged(gauge: &Gauge<'_>) -> u32 {
     gauge.shape.area() + 1
 }
 
+#[expect(
+    clippy::drop_non_drop,
+    reason = "the fixture ends what the island holds at an explicit drop, where its output says it ends"
+)]
 pub fn main() {
     let square = Square { side: 3 };
     let first = measure(&square, 2);

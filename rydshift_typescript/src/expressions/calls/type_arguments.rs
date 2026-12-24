@@ -136,7 +136,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     Type::Reference { .. } if callable => {
                         self.generic_argument_type(argument.peel_references())
                     }
-                    _ => self.generic_argument_type(argument),
+                    _ => self
+                        .witnessed_argument_type((Some(&parameter), argument), &call.proofs)
+                        .unwrap_or_else(|| self.generic_argument_type(argument)),
                 }
             })
             .chain(associated)

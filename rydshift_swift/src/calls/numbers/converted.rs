@@ -20,7 +20,7 @@ use crate::types::integer;
 
 impl Lowering<'_, '_> {
     /// A `String` of `value`, text of the type `ty`: a copy of a `str`'s bytes, or of a
-    /// `String`'s.
+    /// `String`'s, in storage of its own where the crate reads where text lies.
     pub(in crate::calls) fn owned_text(
         &self,
         value: SwiftExpression,
@@ -32,7 +32,22 @@ impl Lowering<'_, '_> {
             } else {
                 value
             };
+        if self.module.places_viewed_text() {
+            return Runtime::RustString
+                .value()
+                .call_labelled("ownedCopyOf", text);
+        }
         Runtime::RustString.value().call(vec![text])
+    }
+
+    /// The runtime's method of a `Cow<str>` that gives up its string, where a borrow is copied
+    /// into storage of its own if the crate reads where text lies.
+    pub(in crate::calls) fn cow_into_string(&self) -> &'static str {
+        if self.module.places_viewed_text() {
+            "placedIntoString"
+        } else {
+            "intoString"
+        }
     }
 
     /// `value`, of `source`, as `target` by the standard library's `From`, which `proofs` select:
@@ -106,6 +121,10 @@ impl Lowering<'_, '_> {
         {
             return Some(self.owned_text(value.member("value"), Some(&Type::Str)));
         }
+        // `From<String> for String` is the string itself, its buffer and room kept.
+        if matches!(source, Type::Std(StdType::String, _)) && source == target {
+            return Some(value);
+        }
         if let (Type::Str | Type::Std(StdType::String, _), Type::Std(StdType::String, _)) = pair {
             return Some(self.owned_text(value, Some(source)));
         }
@@ -113,13 +132,16 @@ impl Lowering<'_, '_> {
             && parts.first() == Some(&Type::Str)
             && matches!(target, Type::Std(StdType::String, _))
         {
-            return Some(value.member("intoString").call(Vec::new()));
+            return Some(value.member(self.cow_into_string()).call(Vec::new()));
         }
         if let Type::Std(StdType::Cow, parts) = source
             && parts.first() == Some(&Type::Str)
             && matches!(target, Type::Std(StdType::Box | StdType::Rc, held) if held.first() == Some(&Type::Str))
         {
-            let text = value.member("intoString").call(Vec::new()).member("str");
+            let text = value
+                .member(self.cow_into_string())
+                .call(Vec::new())
+                .member("str");
             return Some(
                 SwiftExpression::TypeName(self.module.swift_type(target, Some(span))?)
                     .call(vec![text]),
@@ -140,6 +162,15 @@ impl Lowering<'_, '_> {
             } else {
                 value
             };
+            // Where the crate reads where text lies, a box of borrowed text is a copy of its own.
+            if matches!(source, Type::Reference { .. }) && self.module.places_viewed_text() {
+                return Some(
+                    Runtime::RustString
+                        .value()
+                        .member("placedBoxedCopy")
+                        .call(vec![text]),
+                );
+            }
             return Some(
                 SwiftExpression::TypeName(self.module.swift_type(target, Some(span))?)
                     .call(vec![text]),
@@ -258,8 +289,8 @@ impl Lowering<'_, '_> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `From` of `argument`, a slice or a vector borrowed, for `target`, a `Cow` whose borrow keeps
-    /// where the elements lie. `None` for any other conversion.
+    /// `From` of `argument`, a slice, an array or a vector borrowed, for `target`, a `Cow` whose
+    /// borrow keeps where the elements lie. `None` for any other conversion.
     pub(in crate::calls) fn cow_of_place(
         &mut self,
         argument: &'ir Expression,
@@ -286,6 +317,9 @@ impl<'ir> Lowering<'ir, '_> {
         } else if matches!(**source, Type::Std(StdType::Vec, _)) {
             self.value(argument, out)
                 .map(|vector| Runtime::MutSlice.value().call_labelled("vector", vector))
+        } else if matches!(**source, Type::Array { .. }) {
+            // An array borrowed whole lends all of its elements where they lie.
+            self.addressed_array(argument, borrowed, span, out)
         } else {
             return None;
         };

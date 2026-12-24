@@ -7,6 +7,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Ty, Type};
 
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Type as SwiftType};
 
 impl Lowering<'_, '_> {
@@ -98,11 +99,19 @@ impl Lowering<'_, '_> {
                 return Some(self.vector_of(text.member("bytes"), target, layouts, span));
             }
         }
-        // The text boxed text holds.
+        // The text boxed text holds, and where the crate reads where text lies, the box's buffer.
         if *std_type == StdType::String
             && let Type::Std(StdType::Box, boxed) = source
             && boxed.first() == Some(&Type::Str)
         {
+            if self.module.places_viewed_text() {
+                return Some(Some(
+                    Runtime::RustString
+                        .value()
+                        .member("placedIntoString")
+                        .call(vec![value]),
+                ));
+            }
             return Some(Some(
                 self.owned_text(value.member("value"), Some(&Type::Str)),
             ));

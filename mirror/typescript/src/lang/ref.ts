@@ -14,7 +14,9 @@ abstract class RuntimeRef<T> implements Ref<T> {
 	/** Where the place the reference is of lies, where the runtime knows it. */
 	get place(): PlaceAddress | undefined { return undefined; }
 	/** Lays out the row of elements of `size` bytes the reference is of one of, where it is. */
-	layOutRow(_size: bigint, _align: bigint): void {}
+	layOutRow(_size: bigint, _align: bigint): void {
+		// A reference of no place the runtime knows has no row to lay out.
+	}
 }
 
 class ClosureRef<T> extends RuntimeRef<T> {

@@ -172,6 +172,10 @@ pub(super) fn cached_std_trait(
 pub(super) type TypeCacheKey<'tcx> = (Option<DefId>, Option<DefId>, bool, Ty<'tcx>);
 pub(super) type MirProjectionList<'tcx> = Rc<[(DefId, GenericArgsRef<'tcx>)]>;
 
+/// The crate's methods an instance reaches through other crates' code, each with the types its
+/// own type parameters are at (`calls/framings.rs`).
+pub(super) type FramedReached<'tcx> = Vec<(DefId, Vec<Ty<'tcx>>)>;
+
 /// Per-`Resolver` caches holding `'tcx`-indexed memoization tables.
 pub(super) struct ResolverCaches<'tcx> {
     /// Index from linked `CrateKey` to its position in `Resolver::linked_crates`.
@@ -207,7 +211,7 @@ pub(super) struct ResolverCaches<'tcx> {
     pub(super) island_only_impls: RefCell<FxHashMap<DefId, bool>>,
     /// The crate's methods each instance reaches through other crates' code
     /// (`calls/framings.rs`).
-    pub(super) framed_reached: RefCell<FxHashMap<Instance<'tcx>, Rc<Vec<(DefId, Vec<Ty<'tcx>>)>>>>,
+    pub(super) framed_reached: RefCell<FxHashMap<Instance<'tcx>, Rc<FramedReached<'tcx>>>>,
     /// The methods whose own type parameters' layouts the calls they run under hand
     /// (`ArgumentLayout::Framed`).
     pub(super) framed_members: RefCell<std::collections::BTreeSet<SymbolId>>,

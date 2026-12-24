@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ThinPartialEq } from "../src/ptr/ptr.ts";
+import { ThinPartialEq } from "../src/ptr/pointer-traits.ts";
 import {
 	functionAddress,
 	functionAddressNumber,

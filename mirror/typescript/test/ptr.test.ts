@@ -11,9 +11,6 @@ import {
 	asRef,
 	dereferenced,
 	dereferencedSized,
-	DynHash,
-	DynOrd,
-	DynPointer,
 	dynAddrEq,
 	dynAddress,
 	dynData,
@@ -27,10 +24,15 @@ import {
 	intoRaw,
 	placed,
 	referenced,
+} from "../src/ptr/ptr.ts";
+import {
+	DynHash,
+	DynOrd,
+	DynPointer,
 	ThinHash,
 	ThinOrd,
 	ThinPointer,
-} from "../src/ptr/ptr.ts";
+} from "../src/ptr/pointer-traits.ts";
 import { rc } from "../src/lang/unsized.ts";
 import { clone, newRc, ptrEq, strongCountRc } from "../src/rc/rc.ts";
 import { Handle, WideHandle } from "../src/island/handle.ts";

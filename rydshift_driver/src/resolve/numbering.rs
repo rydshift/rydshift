@@ -40,7 +40,7 @@ pub(crate) fn numbering(tcx: TyCtxt<'_>) -> Result<Numbering, String> {
         let Some(name) = LibcName::parse(child.ident.name.as_str()) else {
             continue;
         };
-        let Res::Def(DefKind::Const { .. }, constant) = child.res else {
+        let Res::Def(DefKind::Const, constant) = child.res else {
             continue;
         };
         values.push((name, value_of(tcx, constant, name)?));
@@ -77,5 +77,5 @@ fn value_of(tcx: TyCtxt<'_>, constant: DefId, name: LibcName) -> Result<i64, Str
         TyKind::Uint(_) => i64::try_from(bits),
         _ => return Err(failed()),
     };
-    value.map_err(|_| failed())
+    value.map_err(|error| format!("{}: {error}", failed()))
 }

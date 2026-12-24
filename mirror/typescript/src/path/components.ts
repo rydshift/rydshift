@@ -135,10 +135,16 @@ export class Components extends Iter<Component> implements DoubleEndedIter<Compo
 
 	/** `as_path`: what is left, trimmed of the separators at an end in the body. */
 	asPath(): OsBytes {
+		const [start, end] = this.asPathRange();
+		return this.path.slice(start, end);
+	}
+
+	/** Where what `as_path` gives starts and ends in the path. */
+	asPathRange(): [number, number] {
 		const left = this.clone();
 		if (left.front === BODY) left.trimLeft();
 		if (left.back === BODY) left.trimRight();
-		return left.path.slice(left.start, left.end);
+		return [left.start, left.end];
 	}
 
 	next(): Option<Component> {

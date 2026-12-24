@@ -159,7 +159,7 @@ impl ToOwned for Badge {
 struct Loud(u32);
 
 #[expect(
-    clippy::expl_impl_clone_on_copy,
+    clippy::non_canonical_clone_impl,
     reason = "the case holds a clone that says it ran, which a copy must not call"
 )]
 impl Clone for Loud {

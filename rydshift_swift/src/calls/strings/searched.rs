@@ -112,7 +112,7 @@ enum PatternShape {
     Owned,
     /// A closure that tracks its caller, handed the line of `MultiCharEq::matches`, where Rust's
     /// searcher calls it, or the locations the library is known to hand it.
-    Tracked(Option<[SwiftExpression; 2]>),
+    Tracked(Option<Box<[SwiftExpression; 2]>>),
 }
 
 impl PatternShape {
@@ -136,7 +136,8 @@ impl PatternShape {
             Self::Tracked(None) => {
                 return SwiftExpression::Implicit("tracked".to_owned()).call(vec![value]);
             }
-            Self::Tracked(Some([caller, trait_caller])) => {
+            Self::Tracked(Some(callers)) => {
+                let [caller, trait_caller] = *callers;
                 return SwiftExpression::Implicit("tracked".to_owned()).call(vec![
                     value,
                     caller,
@@ -195,10 +196,10 @@ impl<'ir> Lowering<'ir, '_> {
                         trait_caller,
                     },
                 ..
-            } => PatternShape::Tracked(Some([
+            } => PatternShape::Tracked(Some(Box::new([
                 self.caller_location(*caller, span)?,
                 self.caller_location(*trait_caller, span)?,
-            ])),
+            ]))),
             _ if searcher_owns(searched, arguments) => PatternShape::Owned,
             _ => self.pattern_shape(&pattern.ty, span)?,
         };

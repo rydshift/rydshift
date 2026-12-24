@@ -36,6 +36,7 @@ impl IslandMember {
             Self::Addressed => "addressed",
             Self::String => "string",
             Self::RustString => "rustString",
+            Self::BoxedText => "boxedText",
             Self::Unit => "unit",
             Self::Vec => "vec",
             Self::OwnedVec => "ownedVec",

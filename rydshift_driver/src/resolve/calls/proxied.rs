@@ -177,7 +177,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     let caller = body.call_caller(method.method, arguments, span);
                     let called =
                         body.coercing_closure(span, method.method, arguments, caller, &objects);
-                    let Some(ty) = closure_type(&body, &called, span) else {
+                    let Some(ty) = closure_type(body, &called, span) else {
                         resolver.error(
                         span,
                         "rydshift: an island function's proxy forwards to what is not a closure; this is a bug in rydshift",
@@ -256,6 +256,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             if resolver.lends_place(held, body.typing_env) =>
                         {
                             Handed::Placed
+                        }
+                        (None, false, Access::Moved | Access::Copied)
+                            if resolver.moves_placed(held) =>
+                        {
+                            Handed::Addressed { access }
                         }
                         (None, false, _) => Handed::Encoded { access },
                         (None, true, Access::Moved | Access::Copied) => Handed::Given,
@@ -353,7 +358,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
             let arguments = tcx.mk_args(&[slot.ty.into()]);
             let called = body.coercing_closure(span, replace, arguments, None, &[]);
-            replaces.push(closure_type(&body, &called, span).map(|ty| Expression {
+            replaces.push(closure_type(body, &called, span).map(|ty| Expression {
                 kind: called.closure,
                 ty,
                 span: resolver.span(span),

@@ -1,6 +1,7 @@
 //! Whether a program can read a `String`'s capacity: through `String::capacity`, or through the
 //! capacity of the byte vector, or the `OsString` or `PathBuf`, a string hands its buffer to, or
-//! through the address of text, which lies in the string's buffer. A back end that cannot carry a
+//! where the bytes of a buffer a string hands on or is made of lie, or through the address of
+//! text, which lies in the string's buffer. A back end that cannot carry a
 //! string's capacity at no cost carries it only for a program that can.
 
 use std::collections::HashSet;
@@ -10,6 +11,7 @@ use crate::call::std_methods::StdTraitMethodName;
 use crate::call::{CallItem, Proof, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
 use crate::item::{Code, Function, Item};
+use crate::std_item::c_str::CStrFunction;
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;
 use crate::std_item::fmt::{FmtFunction, FmtTrait};
@@ -59,6 +61,9 @@ pub struct CapacityReads {
     text_addresses: bool,
     /// A raw pointer to, or `{:p}` of, a value of a generic type, which may be text.
     generic_addresses: bool,
+    /// A raw pointer to, or `{:p}` of, a byte: where the bytes of a buffer a string hands on, or
+    /// is made of, lie, which is where its text does.
+    byte_addresses: bool,
     /// Text handed to generic code: `str` as a type argument, or what an impl of a bound lends.
     generic_text: bool,
 }
@@ -94,16 +99,17 @@ impl CapacityReads {
             buffers: self.buffers || other.buffers,
             text_addresses: self.text_addresses || other.text_addresses,
             generic_addresses: self.generic_addresses || other.generic_addresses,
+            byte_addresses: self.byte_addresses || other.byte_addresses,
             generic_text: self.generic_text || other.generic_text,
         }
     }
 
-    /// Whether a string's capacity can be read: a byte vector's capacity can be one only where a
-    /// string hands a vector its buffer. Text lies in the buffer of the string it is of, which is
-    /// moved where the string grows past its capacity.
+    /// Whether a string's capacity can be read: a byte vector's capacity, or where its bytes lie,
+    /// can be one only where a string hands a vector its buffer or is made of one. Text lies in the
+    /// buffer of the string it is of, which is moved where the string grows past its capacity.
     pub const fn string_capacity(self) -> StringCapacity {
         if self.string
-            || (self.string_buffer && self.buffers)
+            || (self.string_buffer && (self.buffers || self.byte_addresses))
             || self.text_addresses
             || (self.generic_addresses && self.generic_text)
         {
@@ -118,6 +124,7 @@ impl CapacityReads {
         match ty {
             Type::Str => self.text_addresses = true,
             Type::Parameter(_) | Type::Projection { .. } => self.generic_addresses = true,
+            Type::Int(IntType::U8) => self.byte_addresses = true,
             _ => {}
         }
     }
@@ -148,7 +155,16 @@ impl CapacityReads {
         }
         match &call.item {
             CallItem::Std(StdItem::String(StringFunction::Capacity)) => self.string = true,
-            CallItem::Std(StdItem::Library(LibraryFunction::StringIntoBytes)) => {
+            // A string that hands its buffer on, or is made of a vector's.
+            CallItem::Std(
+                StdItem::Library(
+                    LibraryFunction::StringIntoBytes
+                    | LibraryFunction::StringFromUtf8
+                    | LibraryFunction::StringFromUtf8Unchecked,
+                )
+                | StdItem::Path(PathFunction::OsStringIntoString | PathFunction::PathBufIntoString)
+                | StdItem::CStr(CStrFunction::CStringIntoString),
+            ) => {
                 self.string_buffer = true;
             }
             CallItem::Std(StdItem::Path(
@@ -295,9 +311,10 @@ mod tests {
     use crate::expression::{Expression, ExpressionKind};
     use crate::generics::{GenericParamId, ParamOwner};
     use crate::std_item::item::StdItem;
+    use crate::std_item::library::LibraryFunction;
     use crate::std_item::mem::MemFunction;
     use crate::symbol::{CrateKey, SpanId, SymbolId};
-    use crate::types::{Ty, Type};
+    use crate::types::{IntType, Ty, Type};
 
     fn parameter() -> Type {
         Type::Parameter(GenericParamId {
@@ -351,6 +368,36 @@ mod tests {
     fn a_generic_pointer_alone_reads_no_text() {
         let made = pointer_call(parameter(), vec![Type::Bool]);
         assert_eq!(observed(&[made]), StringCapacity::Unobserved);
+    }
+
+    /// A call of the library's `function` of no arguments.
+    fn library_call(function: LibraryFunction) -> Expression {
+        Expression {
+            kind: ExpressionKind::Call {
+                call: Call::std(StdItem::Library(function)),
+                arguments: Vec::new(),
+            },
+            ty: Type::Unit,
+            span: SpanId {
+                krate: CrateKey(0),
+                index: 0,
+            },
+        }
+    }
+
+    #[test]
+    fn where_bytes_lie_reads_a_string_made_of_their_buffer() {
+        let made = library_call(LibraryFunction::StringFromUtf8);
+        let read = pointer_call(Type::Int(IntType::U8), Vec::new());
+        assert_eq!(observed(&[made, read]), StringCapacity::Observed);
+    }
+
+    #[test]
+    fn where_bytes_lie_alone_reads_no_string() {
+        let read = pointer_call(Type::Int(IntType::U8), Vec::new());
+        assert_eq!(observed(&[read]), StringCapacity::Unobserved);
+        let handed = library_call(LibraryFunction::StringIntoBytes);
+        assert_eq!(observed(&[handed]), StringCapacity::Unobserved);
     }
 
     #[test]

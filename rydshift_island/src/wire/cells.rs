@@ -334,12 +334,13 @@ pub fn discard<Value: Forget>(value: Value) {
 }
 
 /// Sends home what the cells of `numbers` hold, and lets go of what they are in with `body`: once
-/// no other call reaches any of them (`loans.rs`).
+/// no other call reaches any of them (`loans.rs`). A body let go of now is in the batch the cells
+/// went home in, so what it writes of them names them by their numbers.
 pub fn over(numbers: Vec<u64>, body: impl FnOnce() + 'static) {
     if numbers.is_empty() {
         return body();
     }
-    send_home(numbers).leave(body);
+    homeward::together(|| send_home(numbers).leave(body));
 }
 
 /// Writes `number`, a place the program lent to change, and what `write` writes of it, among the
@@ -410,7 +411,9 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
     });
     let Some((at, acting, mut guards)) = found else {
         // The borrows this thread held of a cell that went home are of what is not there.
-        with_local(|local| local.guards.remove(&number)).map(mem::forget);
+        if let Some(gone) = with_local(|local| local.guards.remove(&number)) {
+            mem::forget(gone);
+        }
         false.encode(output)?;
         return Ok(());
     };
@@ -436,7 +439,9 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
         None => Some(guards),
     });
     // The cell went home while it was asked of, and what was borrowed of it is gone.
-    kept.map(mem::forget);
+    if let Some(gone) = kept {
+        mem::forget(gone);
+    }
     acted?;
     Ok(input.finish()?)
 }

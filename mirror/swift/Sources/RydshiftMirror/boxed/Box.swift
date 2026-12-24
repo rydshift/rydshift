@@ -10,8 +10,8 @@ public final class Box<Subject> {
     /// Where the box is the source of views (`placed`): what makes each hold its value again as a
     /// change of it ends.
     @usableFromInline var viewers: Viewers? = nil
-    /// Where it lies where it holds a zero-sized value: at the value's alignment, as Rust's box of
-    /// one does.
+    /// Where it lies where no storage of the runtime's stands for it: at the alignment of a
+    /// zero-sized value, as Rust's box of one does, or where an island has what it moved.
     public var dangling: Swift.UInt? = nil
 
     @inlinable public var value: Subject {

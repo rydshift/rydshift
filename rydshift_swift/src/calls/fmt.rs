@@ -260,12 +260,18 @@ impl<'ir> Lowering<'ir, '_> {
                 let template = self.one(arguments, span, out)?;
                 Some(template.member("asStr").call(Vec::new()))
             }
+            // Where the crate reads where text lies, text with no arguments is copied.
             FmtFunction::Format => {
                 let arguments = self.one(arguments, span, out)?;
+                let format = if self.module.places_viewed_text() {
+                    "placedFormat"
+                } else {
+                    "format"
+                };
                 Some(
                     Runtime::RustString
                         .value()
-                        .member("format")
+                        .member(format)
                         .call(vec![arguments])
                         .tried(),
                 )

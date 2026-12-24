@@ -13,8 +13,16 @@ macro_rules! set_aside {
     };
 }
 
+#[expect(
+    clippy::duplicate_mod,
+    reason = "the fixture holds two modules of one file, whose exports each reach their own module"
+)]
 #[path = "island_placed/shared.rs"]
 pub mod first;
+#[expect(
+    clippy::duplicate_mod,
+    reason = "the fixture holds two modules of one file, whose exports each reach their own module"
+)]
 #[path = "island_placed/shared.rs"]
 pub mod second;
 

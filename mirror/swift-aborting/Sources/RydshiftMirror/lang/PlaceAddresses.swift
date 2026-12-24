@@ -45,7 +45,7 @@ extension RawPointers {
 
     private static func place(of text: Str) -> PlaceAddress {
         let kept = ManagedBuffer<Str, Swift.UInt8>.create(minimumCapacity: 0) { _ in text }
-        return PlaceAddress(kept, dangling: text.lying ?? 1)
+        return PlaceAddress(kept, dangling: text.placedAt ?? 1)
     }
 
     /// Pointers to a value Swift holds by value, each the `MutRef` of the place it was made of,

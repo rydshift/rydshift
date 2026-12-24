@@ -66,6 +66,21 @@ impl Lowering<'_, '_> {
         }
     }
 
+    /// The row of `borrowed`, the slice a `Cow` nested in the operand at `position` of the call at
+    /// `span` borrows, which generic code holding the `Cow` as a type parameter's value places it
+    /// by (`Body::nested_row`).
+    pub(crate) fn nested_operand_row(
+        &self,
+        (span, position): (SpanId, usize),
+        borrowed: &rydshift_ir::types::Type,
+    ) -> Option<SwiftExpression> {
+        let layout = match self.body.nested_row(span, position, borrowed)? {
+            LaidElements::Known(layout) => layout.measured(|bytes| Some(unsigned(bytes))),
+            LaidElements::Handed(handed) => self.handed_elements(handed, span),
+        };
+        layout.and_then(element_row)
+    }
+
     /// The same, as the `MutRef` generic code takes.
     pub(crate) fn lent_operand(
         &self,
@@ -85,7 +100,7 @@ impl Lowering<'_, '_> {
         let kinds = self
             .module
             .site_layouts(handed.site, span)?
-            .into_iter()
+            .iter()
             .map(|layout| {
                 self.module
                     .layout_kind(layout, span)

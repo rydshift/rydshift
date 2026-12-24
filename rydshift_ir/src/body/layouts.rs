@@ -105,7 +105,17 @@ pub enum LaidElements {
 pub struct OperandRow {
     pub span: crate::symbol::SpanId,
     pub position: usize,
+    /// The slice a `Cow` nested inside the operand borrows, where the row is that `Cow`'s, of a
+    /// value of a type parameter generic code takes inside another type: none for the operand's
+    /// own slice or `Cow`.
+    pub nested: Option<crate::types::Type>,
     pub elements: LaidElements,
+}
+
+impl OperandRow {
+    /// The position of the rows of what the call gives rather than of an operand: each `Cow`
+    /// nested in it, which generic code lends the methods of an object it gives.
+    pub const OUTPUT: usize = usize::MAX;
 }
 
 /// A measure of the layout at `layout` among those a site hands.

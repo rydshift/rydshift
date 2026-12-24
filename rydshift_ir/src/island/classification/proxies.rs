@@ -163,6 +163,9 @@ pub enum Handed {
     /// A shared reference to what crosses as bytes, in a program that reads addresses: the island
     /// writes where it lies, and then as any other.
     Placed,
+    /// A value that holds text or a run, moved or copied to a program that reads addresses: the
+    /// island writes each text and run of its own in it with where it lies, and then as `Encoded`.
+    Addressed { access: Access },
     /// A value that holds values of slots, moved: the island gives it, each slot's value given
     /// up to the program, which reads it with each of those moved into its code.
     Given,
@@ -200,6 +203,7 @@ impl Handed {
             | Handed::Proxy { .. }
             | Handed::Encoded { .. }
             | Handed::Placed
+            | Handed::Addressed { .. }
             | Handed::SharedObject
             | Handed::Given
             | Handed::Lent => false,

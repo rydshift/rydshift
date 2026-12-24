@@ -6,6 +6,7 @@
 //! instance the program has, so no value the enum gives panics.
 
 use rydshift_ir::body::Block;
+use rydshift_ir::call::{ComputedKey, ConstKey};
 use rydshift_ir::expression::{Expression, ExpressionKind, GivenConstant, Literal};
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::symbol::SpanId;
@@ -13,7 +14,7 @@ use rydshift_ir::types::Type;
 
 use rydshift_ir::ComputedConst;
 
-use super::{HeldConst, const_kind_name, scalar_literal};
+use super::{HandedConst, HeldConst, const_kind_name, scalar_literal};
 use crate::SwiftCodegen;
 use crate::body::operators::infix;
 use crate::body::scope::CodeScope;
@@ -63,12 +64,12 @@ fn operator(op: BinaryOp, ty: &Type) -> &'static str {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// The enum that gives `expression`, which rustc spells `key`, computed of the const
+    /// The enum that gives `expression`, which `key` identifies, computed of the const
     /// parameters in scope: generic at the kind of each, and named at those where it is used.
     pub(super) fn computed_const_type(
         &self,
         expression: &Expression,
-        key: &str,
+        key: &ConstKey,
         span: SpanId,
     ) -> Option<SwiftType> {
         let mut scope = Scoped::default();
@@ -100,7 +101,13 @@ impl<'ir> SwiftCodegen<'ir> {
             });
             scope.arguments.push(kind);
         }
-        self.const_expression_type(key, scope, body, &expression.ty, span)
+        self.const_expression_type(
+            HandedConst::Keyed(key.clone()),
+            scope,
+            body,
+            &expression.ty,
+            span,
+        )
     }
 
     /// The value of `expression`, a constant whose body is kept apart, where code reads it: the
@@ -108,7 +115,7 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn computed_read(
         &self,
         expression: &Expression,
-        key: &str,
+        key: &ComputedKey,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         if let ExpressionKind::Computed {
@@ -127,9 +134,13 @@ impl<'ir> SwiftCodegen<'ir> {
             );
         }
         Some(
-            SwiftExpression::TypeName(self.computed_const_type(expression, key, span)?)
-                .member("value")
-                .call(Vec::new()),
+            SwiftExpression::TypeName(self.computed_const_type(
+                expression,
+                &ConstKey::Computed(key.clone()),
+                span,
+            )?)
+            .member("value")
+            .call(Vec::new()),
         )
     }
 
@@ -137,7 +148,7 @@ impl<'ir> SwiftCodegen<'ir> {
     /// in lowers it, each const parameter of that item what `constants` gives it.
     fn computed_body(
         &self,
-        key: &str,
+        key: &ComputedKey,
         constants: &[GivenConstant],
         span: SpanId,
     ) -> Option<Vec<Statement>> {

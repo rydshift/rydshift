@@ -5,15 +5,20 @@
 use rustc_hir::Mutability;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgsRef, Instance, InstanceKind, Ty, TyKind};
+use rustc_middle::ty::{
+    ExistentialPredicate, GenericArgsRef, Instance, InstanceKind, PolyExistentialPredicate, Ty,
+    TyCtxt, TyKind,
+};
 use rustc_span::{Span, sym};
 use rydshift_ir::body::{ElementLayout, HandedLayout, LaidElements, OperandRow};
 use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::std_item::collection_method::CollectionOperation;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 pub(in crate::resolve) mod measures;
 mod payloads;
@@ -33,8 +38,8 @@ pub(in crate::resolve) struct Pending {
     handed: Vec<HandedLayout>,
     operands: Vec<Vec<usize>>,
     /// How the elements lie of each slice handed as a reference to a type parameter, by its
-    /// position.
-    rows: Vec<(usize, LaidElements)>,
+    /// position, and of each a `Cow` nested in an operand borrows, with that slice.
+    rows: Vec<(usize, Option<Type>, LaidElements)>,
 }
 
 /// How much was pending where an expression began, which what it records follows.
@@ -76,18 +81,22 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .operands
             .drain(mark.operands.min(self.pending.operands.len())..)
             .collect();
-        let rows: Vec<(usize, LaidElements)> = self
+        let rows: Vec<(usize, Option<Type>, LaidElements)> = self
             .pending
             .rows
             .drain(mark.rows.min(self.pending.rows.len())..)
             .collect();
         if let Some(at) = at {
             self.operand_rows
-                .extend(rows.into_iter().map(|(position, elements)| OperandRow {
-                    span: at,
-                    position,
-                    elements,
-                }));
+                .extend(
+                    rows.into_iter()
+                        .map(|(position, nested, elements)| OperandRow {
+                            span: at,
+                            position,
+                            nested,
+                            elements,
+                        }),
+                );
             self.handed_layouts
                 .extend(handed.into_iter().map(|layout| (at, layout)));
             self.element_layouts
@@ -265,7 +274,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Records how the elements lie of each slice the call of `def_id` at `site` hands as a
-    /// reference to a type parameter.
+    /// reference to a type parameter, or borrowed by a `Cow` generic code takes (`cow_row`).
     pub(super) fn record_operand_rows(&mut self, def_id: DefId, site: &CallSite<'tcx>) {
         let tcx = self.resolver.tcx;
         if !self.resolver.makes_addresses() || !tcx.def_kind(def_id).is_fn_like() {
@@ -286,10 +295,120 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 && let Some(measured) = row_layout(*row)
                 && let Some(elements) = self.measures().laid_elements(measured, site.span)
             {
-                self.pending.rows.push((position, elements));
+                self.pending.rows.push((position, None, elements));
+            } else if let Some(row) = cow_row(tcx, *declared, *handed)
+                && let Some(measured) = row_layout(row)
+                && let Some(elements) = self.measures().laid_elements(measured, site.span)
+            {
+                self.pending.rows.push((position, None, elements));
+            } else {
+                self.record_nested_rows(position, (*declared, *handed), site.span);
+            }
+        }
+        // Generic code lends what holds the same `Cow`s to the methods of an object it gives.
+        self.record_nested_rows(
+            OperandRow::OUTPUT,
+            (signature.output(), site.output),
+            site.span,
+        );
+    }
+
+    /// Records the row of each slice a `Cow` nested in what the call hands at `position`, or gives,
+    /// borrows, `declared` as the callee declares it and `handed` at the call.
+    fn record_nested_rows(
+        &mut self,
+        position: usize,
+        (declared, handed): (Ty<'tcx>, Ty<'tcx>),
+        span: Span,
+    ) {
+        let mut nested = Vec::new();
+        nested_cow_rows(self.resolver.tcx, (declared, handed), &mut nested);
+        for row in nested {
+            if let Some(measured) = row_layout(row)
+                && let Some(elements) = self.measures().laid_elements(measured, span)
+            {
+                let borrowed = self.ty(row, span);
+                self.pending.rows.push((position, Some(borrowed), elements));
             }
         }
     }
+}
+
+/// Each slice a `Cow` inside `handed` borrows where `declared`, the same type as the callee
+/// declares it, holds a type parameter's value or a `Cow` of one there: what generic code places
+/// by how its elements lie, once each.
+fn nested_cow_rows<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    (declared, handed): (Ty<'tcx>, Ty<'tcx>),
+    found: &mut Vec<Ty<'tcx>>,
+) {
+    if let Some(row) = cow_row(tcx, declared, handed) {
+        if !found.contains(&row) {
+            found.push(row);
+        }
+        return;
+    }
+    match (declared.kind(), handed.kind()) {
+        (TyKind::Ref(_, declared, _), TyKind::Ref(_, handed, _))
+        | (TyKind::RawPtr(declared, _), TyKind::RawPtr(handed, _))
+        | (TyKind::Slice(declared), TyKind::Slice(handed))
+        | (TyKind::Array(declared, _), TyKind::Array(handed, _)) => {
+            nested_cow_rows(tcx, (*declared, *handed), found);
+        }
+        (TyKind::Tuple(declared), TyKind::Tuple(handed)) => {
+            for parts in declared.iter().zip(handed.iter()) {
+                nested_cow_rows(tcx, parts, found);
+            }
+        }
+        (TyKind::Adt(declared_adt, declared), TyKind::Adt(handed_adt, handed))
+            if declared_adt.did() == handed_adt.did() =>
+        {
+            for parts in declared.types().zip(handed.types()) {
+                nested_cow_rows(tcx, parts, found);
+            }
+        }
+        // An object's methods are lent and give what its trait's arguments and bound types name.
+        (TyKind::Dynamic(declared, ..), TyKind::Dynamic(handed, ..)) => {
+            let named = |predicate: PolyExistentialPredicate<'tcx>| -> Vec<Ty<'tcx>> {
+                match tcx.instantiate_bound_regions_with_erased(predicate) {
+                    ExistentialPredicate::Trait(trait_ref) => trait_ref.args.types().collect(),
+                    ExistentialPredicate::Projection(projection) => projection
+                        .args
+                        .types()
+                        .chain(projection.term.as_type())
+                        .collect(),
+                    ExistentialPredicate::AutoTrait(_) => Vec::new(),
+                }
+            };
+            for (declared, handed) in declared.iter().zip(handed.iter()) {
+                for parts in named(declared).into_iter().zip(named(handed)) {
+                    nested_cow_rows(tcx, parts, found);
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// The slice a `Cow` of one borrows, `handed` by value or behind a reference, where the callee
+/// declares it `declared`, a type parameter's value or a `Cow` of one, or a reference to either:
+/// generic code that keeps where what its `Cow` borrows lies places it by how its elements lie.
+fn cow_row<'tcx>(tcx: TyCtxt<'tcx>, declared: Ty<'tcx>, handed: Ty<'tcx>) -> Option<Ty<'tcx>> {
+    let peeled = |ty: Ty<'tcx>| match ty.kind() {
+        TyKind::Ref(_, inner, _) => *inner,
+        _ => ty,
+    };
+    let generic = |ty: Ty<'tcx>| matches!(ty.kind(), TyKind::Param(_) | TyKind::Alias(..));
+    let cow_of = |ty: Ty<'tcx>| match ty.kind() {
+        TyKind::Adt(adt, held) if tcx.is_diagnostic_item(sym::Cow, adt.did()) => {
+            held.types().next()
+        }
+        _ => None,
+    };
+    let declared = peeled(declared);
+    let row = cow_of(peeled(handed))?;
+    let takes = generic(declared) || cow_of(declared).is_some_and(generic);
+    (takes && row.is_slice()).then_some(row)
 }
 
 /// Whether `item` gives references to the elements of what it is called on.
@@ -307,6 +426,7 @@ fn gives_element_references(item: StdItem) -> bool {
                     | SliceFunction::SplitFirstMut
                     | SliceFunction::SplitLastMut
             )
+            | StdItem::Library(LibraryFunction::SliceSplitFirst | LibraryFunction::SliceSplitLast)
     );
     row || matches!(item, StdItem::CollectionMethod(call) if matches!(
             call.operation,

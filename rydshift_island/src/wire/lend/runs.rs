@@ -8,14 +8,14 @@ use crate::__rydshift_extern_core::{ptr, slice};
 use crate::__rydshift_extern_std::mem::ManuallyDrop;
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
-use super::super::allocations::{self, Lasting};
+use super::super::allocations::{self, Lasting, Placement};
 use super::super::cells::Walker;
 use super::super::forget::Forget;
 use super::super::input::RunLength;
 use super::super::parts::{exact_vec, take_elements, take_vector_layout};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
 use super::slices::LentVec;
-use super::{Held, Lent};
+use super::{Changing, Held, Lent, LentBox};
 
 /// A value of the machine, whose bytes are all it is: none is padding, and it owns nothing.
 trait Plain: Copy + Decode + Encode + Give + Forget + 'static {}
@@ -35,12 +35,12 @@ impl<Owner> Forget for Lodged<Owner> {
 }
 
 /// A run in the island's copy the function was lent to change, given back as it left it.
-struct Changing<Element> {
+struct ChangedRun<Element> {
     at: *mut Element,
     length: usize,
 }
 
-impl<Element: Plain> Changing<Element> {
+impl<Element: Plain> ChangedRun<Element> {
     fn elements(&self) -> &[Element] {
         // SAFETY: the run is `length` elements the copy holds while the call lasts, and what the
         // function was lent of them is no longer used where they are read.
@@ -48,7 +48,7 @@ impl<Element: Plain> Changing<Element> {
     }
 }
 
-impl<Element: Plain> Give for Changing<Element> {
+impl<Element: Plain> Give for ChangedRun<Element> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         encode_length(self.length, output)?;
         self.elements()
@@ -57,7 +57,7 @@ impl<Element: Plain> Give for Changing<Element> {
     }
 }
 
-impl<Element: Plain> Forget for Changing<Element> {
+impl<Element: Plain> Forget for ChangedRun<Element> {
     fn forget(self) {}
 
     fn walk(&self, walker: &mut Walker) {
@@ -99,7 +99,7 @@ fn placed<Element: Plain>(
 
 fn read<Element: Plain>(
     input: &mut Input<'_>,
-) -> Result<(Vec<Element>, Option<(u64, usize)>), Malformed> {
+) -> Result<(Vec<Element>, Option<Placement>), Malformed> {
     let RunLength { length, placement } = input.run_length()?;
     let elements = take_elements(input, length, Element::decode)?;
     Ok((elements, placement))
@@ -122,21 +122,22 @@ fn lend_elements<'held, Element: Plain>(
 fn lend_changed<'held, Element: Plain>(
     input: &mut Input<'_>,
     held: &'held Held,
-) -> Result<&'held mut [Element], Malformed> {
+) -> Result<Changing<'held, [Element]>, Malformed> {
     let (elements, placement) = read::<Element>(input)?;
     let Some(placement) = placement else {
-        return Ok(held
-            .hold_changed(LentVec(elements))
-            .into_mut()
-            .0
-            .as_mut_slice());
+        return Ok(Changing::lent(
+            held.hold_changed(LentVec(elements))
+                .into_mut()
+                .0
+                .as_mut_slice(),
+        ));
     };
     let length = elements.len();
     let at = placed(placement, &elements, length, Lasting::Call)?;
-    held.hold_changed(Changing { at, length });
-    // SAFETY: as for `lend_elements`; the program lends nothing else of a run it lends to change,
-    // and the holder reads it again only once the call is over.
-    Ok(unsafe { slice::from_raw_parts_mut(at, length) })
+    held.hold_changed(ChangedRun { at, length });
+    // As for `lend_elements`: the program lends nothing else of a run it lends to change, and the
+    // holder reads it again only once the call is over.
+    Ok(Changing::placed(ptr::slice_from_raw_parts_mut(at, length)))
 }
 
 fn lend_vec<'held, Element: Plain>(
@@ -161,17 +162,17 @@ fn lend_vec<'held, Element: Plain>(
 fn lend_box<'held, Element: Plain>(
     input: &mut Input<'_>,
     held: &'held Held,
-) -> Result<&'held Box<[Element]>, Malformed> {
+) -> Result<LentBox<'held, Box<[Element]>>, Malformed> {
     let (elements, placement) = read::<Element>(input)?;
     let Some(placement) = placement else {
-        return Ok(held.hold(elements.into_boxed_slice()));
+        return Ok(LentBox(held.hold(elements.into_boxed_slice())));
     };
     let length = elements.len();
     let at = placed(placement, &elements, length, lasting(held))?;
     // SAFETY: the copy holds the run at `at`, and as for `lend_vec`, the box is lent shared and
     // never dropped.
     let boxed = unsafe { Box::from_raw(ptr::slice_from_raw_parts_mut(at, length)) };
-    Ok(&held.hold(Lodged::of(boxed)).0)
+    Ok(LentBox(&held.hold(Lodged::of(boxed)).0))
 }
 
 macro_rules! plain {
@@ -193,7 +194,7 @@ macro_rules! plain {
             fn lend_elements_changed(
                 input: &mut Input<'_>,
                 held: &'held Held,
-            ) -> Result<&'held mut [Self], Malformed> {
+            ) -> Result<Changing<'held, [Self]>, Malformed> {
                 lend_changed(input, held)
             }
 
@@ -207,7 +208,7 @@ macro_rules! plain {
             fn lend_box(
                 input: &mut Input<'_>,
                 held: &'held Held,
-            ) -> Result<&'held Box<[Self]>, Malformed> {
+            ) -> Result<LentBox<'held, Box<[Self]>>, Malformed> {
                 lend_box(input, held)
             }
         }

@@ -8,6 +8,7 @@ mod loops;
 mod moves;
 mod patterns;
 pub(in crate::resolve) mod proofs;
+mod referents;
 mod temporaries;
 
 use rustc_ast::ByRef;
@@ -95,6 +96,10 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(in crate::resolve) generic_operands: Vec<(rydshift_ir::symbol::SpanId, Vec<usize>)>,
     /// The slices calls hand as references to type parameters (`Body::operand_rows`).
     pub(in crate::resolve) operand_rows: Vec<rydshift_ir::body::OperandRow>,
+    /// What closure parameters that are shared references refer to (`Body::param_referents`).
+    pub(in crate::resolve) param_referents: Vec<rydshift_ir::body::ParamReferent>,
+    /// What parameters of functions made values refer to (`Body::value_referents`).
+    pub(in crate::resolve) value_referents: Vec<rydshift_ir::body::ValueReferent>,
     /// What a call or an index records of those before the span id of its expression is made,
     /// which `claim_pending` keys by that id.
     pub(in crate::resolve) pending: crate::resolve::calls::element_layouts::Pending,
@@ -163,6 +168,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             handed_layouts: Vec::new(),
             generic_operands: Vec::new(),
             operand_rows: Vec::new(),
+            param_referents: Vec::new(),
+            value_referents: Vec::new(),
             pending: crate::resolve::calls::element_layouts::Pending::default(),
         }
     }
@@ -240,6 +247,8 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             handed_layouts: self.handed_layouts,
             generic_operands: self.generic_operands,
             operand_rows: self.operand_rows,
+            param_referents: self.param_referents,
+            value_referents: self.value_referents,
         }
     }
 

@@ -39,6 +39,16 @@ impl<'a> TsCodegen<'_, 'a> {
             ObjectStringLibrary::Unchanged => (namespace, false),
             ObjectStringLibrary::Makes => (RuntimeValue::RustString, true),
         };
+        // A string made of a vector's buffer, or a vector of a string's, lies where the buffer did.
+        let member = match self.kept_library_member(function) {
+            Some(kept) if made => kept,
+            Some(_) | None => member,
+        };
+        // Boxed text held as a cell takes a string's buffer whole, and gives its own up whole.
+        let (namespace, member, made) = match self.boxed_text_member(function) {
+            Some(boxed) => (RuntimeValue::Str, boxed, true),
+            None => (namespace, member, made),
+        };
         // A function of text reads a string held as an object as its text; what makes one, or
         // holds what it is handed, as `Arc::new` and `Mutex::new` do, takes it whole.
         let reads_text = !made && namespace == RuntimeValue::Str;
@@ -52,6 +62,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 (true, None) | (false, _) => value,
             })
             .collect();
+        if let Some(split) = self.placed_end(function, arguments, &mut operands, span) {
+            return split;
+        }
         // `decode_utf16` decodes the iterator its units' `IntoIterator` makes of them: one of
         // the standard library's is the runtime's, and a program's is stepped by its record.
         if function == LibraryFunction::CharDecodeUtf16 {
@@ -148,6 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
         if placed {
+            operands.extend(self.made_text_operands(function, arguments, span));
             return self
                 .placed_library_call(function, arguments, output, operands)
                 .unwrap_or_else(|| {

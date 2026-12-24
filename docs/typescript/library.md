@@ -120,7 +120,8 @@ of text, itself or through generic code that is handed `str`: the build
 decides that once for every crate of the program (`rydshift_ir::capacity`,
 `Program::string_capacity`), and such a program holds each `String` as the runtime's `RustString`
 (`string/`), its text, its length and its cap, which every operation grows, keeps or makes as Rust's
-does (`StringHolding`, `calls/string_objects.rs`). The checked UTF-8 constructors validate with the
+does (`StringHolding`, `calls/string_objects.rs`); `String::from` of a `String` or of a `Cow` that
+owns one is that string (`Cow.intoString`). The checked UTF-8 constructors validate with the
 runtime's Rust validator; their unsafe unchecked forms decode the caller-guaranteed valid bytes
 directly and an owned one preserves its vector's capacity. What reads a string as text reads its
 `text`; `format!` and `to_string` write it write by write through the formatter, `to_string`
@@ -133,14 +134,84 @@ A `Cow`, of `str` as of anything else, is tagged with its variant (`borrow/cow.t
 read as what it borrows through the record of `ToOwned`, whose `borrow` is the owned value itself
 except for a `String` held as an object, which borrows as its text; a `Cow` of `str` compares with
 text of another type by the text of each (`PartialEqText`), and conversion to a boxed `str` moves
-that same text from either variant. `Option::as_deref` maps a cell or lock guard to its `v`, while
+that same text from either variant. A function of the crate that gives a `Cow` of one of its type
+parameters to a caller whose `Cow` holds the `Ref` of what it borrows keeps that place: the crate is
+generated again with the parameter addressed, so the `Cow` holds what the function was handed, the
+`Ref` or an object, which a caller whose `Cow` borrows by value takes by `Cow.plainGiven`
+(`expressions/calls/given.rs`). An impl of a trait for every `Cow` keeps it the same way, noted where
+a call hands it a `Cow` whose borrow keeps its place; such code is handed a slice placed where its
+elements lie (`Cow.placedRow`, by the row the driver records), and reads what its `Cow` borrows by
+`Cow.derefKept` (`expressions/calls/kept_cows.rs`). Generic code whose type parameter a call fixes
+at a `Cow` such an impl proves the bound of, a trait's method generic over its own among it, is
+handed the slice placed the same way. The call names the parameter at the `Cow` the impl's record
+takes, of the slice or its `Ref` (`witnessed_argument_type`). What the code gives back is taken by
+`Cow.plainGivenIn`, and the standard library's records of other bounds on the parameter read the
+`Cow` of the placed value (`Cow.keptFmt` and its kin, `borrow/kept-records.ts`); those of
+`Deref`, `AsRef` and `Borrow` lend a placed borrow's own `Ref` (`Cow.keptDeref`, `keptAsRef`,
+`keptBorrow`, `borrow/kept-views.ts`). What the code gives back holding such values inside an
+option, a result, a vector or an array, a tuple, a shared reference, or a struct or an enum of the
+crate's is made the caller's part by part, an object in place (`Cow.givenSome`, `givenResult`,
+`givenElements`, `givenParts`, `borrow/kept-given.ts`, written by
+`expressions/calls/given_within.rs`). A struct or an enum met again inside itself, at any
+arguments, is made by one function generic at what makes each of its type parameters and each
+projection its fields name, one function each way a value is made, typed
+`<From, To extends From>(held: T<From>, made_given: (part: From) => To, ..): T<To>`, a projection's
+as the projection at either side, which calls itself with what makes its arguments there, so one
+whose arguments and projections grow without end through a reference is made too
+(`given_adts.rs`, `given_walk.rs`). Inside a pointer, a cell, a lock, a guard, a wrapper or a
+collection of the standard library's, each value is made the caller's where it lies, so the allocation, the buffer,
+the nodes and where each key hashes stay as generic code left them (`Cow.givenRc`, `givenRefCell`,
+`givenDeque`, `givenHashMap` and their kin, `borrow/kept-holders.ts` and
+`borrow/kept-collections.ts`, written by `given_held.rs`); each narrows what it hands back by a
+check of what it made (`Making`, `narrowed`), not by a cast. A guard, a range, a thread's key, a map
+entry, a cursor and the io adapters are made the caller's where they hold the value
+(`borrow/kept-guards.ts`, `borrow/kept-io.ts`); a `&mut` generic code holds as `T | Ref<T>`, a
+slice and a raw pointer in the place they reach (`Cow.givenMut`, `givenSlice`, `givenPointer`,
+`borrow/kept-places.ts`); an iterator each item as it gives it, in place where it holds them
+(`givenIterator`, `borrow/kept-iterators.ts`), and a function each result (`givenFunction`,
+`givenRemade`), written by `given_places.rs`. The pinned `Cow` itself is made the caller's in place
+(`Cow.plainGivenIn`), so every other reach of it reads the caller's form. A trait object of the crate's
+passes as it is where its methods give back nothing of its arguments; one whose methods give, or are
+lent by `&mut`, what holds a pinned `Cow` gets a vtable of its own, each such method of its trait,
+spread and in its record by name, and of each supertrait's record wrapped to make what it gives,
+and to hand what it is lent placed, made back as it returns however it returns (`Cow.givenDyn`,
+`givenMethod`, `borrow/kept-objects.ts`, written by `given_objects.rs`); one whose trait has a
+function supertrait holds the function wrapped to make what each call gives (`Cow.givenCallable`).
+What a call hands generic code holding such values inside another type is walked the other way,
+and the caller never sees the placed form: each `Cow` the caller holds of a slice is handed as a
+shell of its own, at the caller's address, whose borrow is placed where the slice lies, in the row
+the driver measured for that `Cow` (`Cow.handedShell`, `OperandRow::nested`), and generic code that
+gives a shell back gives back the caller's `Cow` (`Cow.plainGivenIn`). What the call owns or is lent
+by `&mut` is converted in place, a shell it writes written back to the caller's `Cow`, and a `&mut`
+made the caller's again as the call ends, however it ends (`Cow.lentMut`, `lending`, `returned`).
+What it is shared, behind a `&` or a pointer, is a copy that lies where what it copies does
+(`handedElements`, `handedSlice`, `handedParts`, `handedRef`, `lang/address.ts`'s `viewRow`); a
+shared hash map, hash set, entry or tree entry is a copy whose pairs lie in the caller's buckets
+and nodes, and a shared iterator a copy of what it holds (`borrow/kept-handed-maps.ts`,
+`handedIterator`). A shared cell or lock is a view of the caller's that shares its borrows and lock,
+its value read as a copy and lent in place only while a mutable borrow, a lock or a write holds it
+(`borrow/kept-handed.ts`, `borrow/kept-handed-holders.ts`, written by `handed_reach.rs` and
+`handed_within.rs`). A view is the cell it views to the rest of the runtime (`viewedOrigin`): its
+island link, a running lazy or once closure, and where a borrow laid out its value are the
+original's, and a lazy cell forced through one hands a closure that tracks its caller the line of
+the force. The function a struct or an enum that holds itself is made by is handed what its call
+lends by, so a `&mut` a trait object's method is lent inside it is lent and made back. So code of
+the caller's form reached during the call, a closure holding a shared reference to the caller's
+`Cow`, reads the caller's form, and what Rust writes through a `&mut` is all that is written back.
+Generic code calling a method of the caller's lends it each `&mut` argument in the caller's form and
+places it again as the method returns (`Cow.plainIn`, `placedRowIn`).
+`Option::as_deref` maps a cell or lock guard to its `v`, while
 an `Arc` maps to the value its shared runtime pointer holds.
 
 ## Slices
 
 A mutable slice is a view of its source; a mutable reference to that reference is a `Ref` place, not
 the slice view itself. `chunks_mut` and `chunks_exact_mut` return disjoint views that write through
-it, with the exact form omitting the trailing short window. A shared reborrow of a mutable slice and
+it, with the exact form omitting the trailing short window. Where the crate reads where a shared
+slice's elements lie, `split_at`, `windows` and `chunks` give views of it, and `split_first` and
+`split_last` give the rest as one (`vec/placed-ends.ts`), and the element as the `Ref` of where it
+lies in the row the driver lays out at the call where the crate reads where elements lie
+(`format/placed_ends.rs`). A shared reborrow of a mutable slice and
 an unsized slice used as a generic argument preserve that view representation. A `&mut [T; N]` that
 part of a slice lends is an array whose element reads and writes reach the slice
 (`vec/array-view.ts`'s `arrayProxy`). This covers `first_chunk_mut` and its kin, `as_mut_array` and

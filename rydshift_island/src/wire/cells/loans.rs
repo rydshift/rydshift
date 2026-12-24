@@ -153,8 +153,13 @@ pub(super) fn answered(number: u64, act: Act, output: &mut Vec<u8>) -> Result<bo
             };
             ended.is_some().encode(output)?;
             if let Some(orphan) = ended {
-                let sent = sent_home(number, output);
-                orphan.released();
+                // What the call that lent it left goes in the cell's batch: a place it sends
+                // home that refers to the cell writes it by its number.
+                let sent = super::homeward::together(|| {
+                    let sent = sent_home(number, output);
+                    orphan.released();
+                    sent
+                });
                 sent?;
             }
         }

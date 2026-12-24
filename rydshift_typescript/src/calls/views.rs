@@ -252,9 +252,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (Type::Std(StdType::Vec, held), Type::Slice(element)) => {
                 held.first() == Some(element.as_ref())
             }
-            // A box that is a cell holds its value.
+            // A box that is a cell holds its value, and a `&mut` of the box holds the cell, which
+            // is the `&mut` of the value.
             (Type::Std(StdType::Box, held), _)
-                if !mutable && self.celled_box_type(from) && held.first() == Some(to) =>
+                if self.celled_box_type(from) && held.first() == Some(to) =>
             {
                 return Some(self.js.member(value, ReferenceField::Value.as_str()));
             }
@@ -320,6 +321,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let call = |namespace: RuntimeValue, name: &str, value: JsExpression<'a>| {
             self.js.call(self.runtime_member(namespace, name), [value])
         };
+        // Text the crate reads the address of is viewed where it lies, a string's in its buffer.
+        if self.places_pieces() && matches!(from, Type::Str | Type::Std(StdType::String, _)) {
+            return Some(call(RuntimeValue::OsStr, "placedOfText", value));
+        }
         match from {
             Type::Str => Some(call(RuntimeValue::OsStr, "ofText", value)),
             Type::Std(StdType::String, _) => {

@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(self.runtime_member(RuntimeValue::CStr, "Index"));
         }
         if !mutable && c_str(CStrType::CStr) && by(StdType::RangeFrom) {
-            return Some(self.runtime_member(RuntimeValue::CStr, "IndexFrom"));
+            return Some(self.runtime_member(RuntimeValue::CStr, self.c_str_index_from()));
         }
         // An element by a position, or a range of them as a slice.
         let output = index.and_then(|index| match self_ty {

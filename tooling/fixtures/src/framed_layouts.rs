@@ -21,6 +21,10 @@ impl<Item: Copy> Iterator for Countdown<Item> {
         Some(self.each)
     }
 
+    #[expect(
+        clippy::while_let_on_iterator,
+        reason = "the fold calls `next` through the iterator it measures, as written"
+    )]
     fn fold<Folded, Step>(mut self, init: Folded, mut step: Step) -> Folded
     where
         Step: FnMut(Folded, Item) -> Folded,

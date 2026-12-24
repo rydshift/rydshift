@@ -1,7 +1,7 @@
 //! A constant generic code computes of its const parameters, compiled where it is read.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::ConstArgument;
+use rydshift_ir::call::{ComputedKey, ConstArgument};
 use rydshift_ir::expression::GivenConstant;
 use rydshift_ir::symbol::SpanId;
 
@@ -12,7 +12,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `constants` gives it. Its body binds nothing: rustc takes no block that does.
     pub(super) fn computed_constant(
         &self,
-        key: &str,
+        key: &ComputedKey,
         constants: &[GivenConstant],
         span: SpanId,
     ) -> JsExpression<'a> {

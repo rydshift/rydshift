@@ -88,14 +88,14 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(function)
     }
 
-    /// The member of a conformer of `holder` that meets the object requirement of `method`: the
-    /// impl's, on what the conformer holds, handed all the requirement is.
+    /// The member of a conformer of `holder` that meets the object requirement of `method` of
+    /// `trait_item`, named `trait_name`: the impl's, on what the conformer holds, handed all the
+    /// requirement is.
     pub(super) fn bounded_conformer_method(
         &self,
         shape: &ObjectShape<'ir>,
         method: &ObjectMethod<'ir>,
-        trait_item: &'ir Trait,
-        trait_name: &str,
+        (trait_item, trait_name): (&'ir Trait, &str),
         holder: Holder,
         witness: &SwiftType,
         place: SpanId,

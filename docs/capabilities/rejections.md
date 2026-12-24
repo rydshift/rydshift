@@ -12,7 +12,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::apple_protocols` | n/a | held | n/a | n/a |
 | `fail::child_setup` | held | n/a | n/a | n/a |
 | `fail::config_unknown_key` | held | held | not held | not held |
-| `fail::copied_item_address` | held | held | not held | not held |
 | `fail::dependency_reached` | held | held | not held | not held |
 | `fail::foreign_function` | held | n/a | n/a | n/a |
 | `fail::host_attributes` | held | n/a | n/a | n/a |
@@ -26,7 +25,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_dropped_uncopied` | held | held | not held | not held |
 | `fail::island_helpers` | held | held | not held | not held |
 | `fail::island_host_import` | held | n/a | n/a | n/a |
-| `fail::island_lent_text` | n/a | held | n/a | n/a |
 | `fail::island_native_asm` | held | n/a | n/a | n/a |
 | `fail::island_native_simd` | held | n/a | n/a | n/a |
 | `fail::island_platform_apple` | n/a | held | n/a | n/a |

@@ -42,7 +42,7 @@ pub(crate) fn generated(
         let kept = Kept::default();
         let context = CrateContext {
             program,
-            krate: krate,
+            krate,
             index: &index,
             diagnostics: &kept,
             items,

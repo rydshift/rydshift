@@ -26,6 +26,10 @@ impl<'a> TsCodegen<'_, 'a> {
         if matches!(ty.peel_references(), Type::Std(StdType::PhantomData, _)) {
             return self.phantom_record(member);
         }
+        // Boxed text held as a cell is cloned into a buffer of its own.
+        if member == TraitRecordMember::Clone && self.boxed_text_cell(ty.peel_references()) {
+            return Some(self.runtime_member(RuntimeValue::Str, "BoxedTextClone"));
+        }
         // Boxed text is the text, a string no change is made in, so its clone is the string.
         if member == TraitRecordMember::Clone
             && matches!(ty.peel_references(), Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))

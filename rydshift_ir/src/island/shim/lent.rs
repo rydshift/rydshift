@@ -136,6 +136,10 @@ pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: boo
         let slice = |borrow: &str| {
             format!("{elements} {result}::Ok(unsafe {{ {from}::handle::{borrow}(elements) }})")
         };
+        let changed_slice = format!(
+            "{elements} {result}::Ok({to}::lend::Changing::lent(unsafe {{ {from}::handle::borrow_elements_mut(elements) }}))"
+        );
+        let changing = format!("{to}::lend::Changing<'held, [Self]>");
         [
             kept_referred((to, from)),
             method("lend_shared", "&'held Self", &lent, &value("borrow_placed")),
@@ -151,12 +155,7 @@ pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: boo
                 &lent,
                 &slice("borrow_elements"),
             ),
-            method(
-                "lend_elements_changed",
-                "&'held mut [Self]",
-                &changed,
-                &slice("borrow_elements_mut"),
-            ),
+            method("lend_elements_changed", &changing, &changed, &changed_slice),
         ]
         .concat()
     } else {

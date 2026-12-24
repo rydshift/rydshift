@@ -26,11 +26,15 @@ extension IslandCodecs {
                 writer.number(UInt64(cap))
             },
             decode: { (reader: inout IslandReader) -> RustString in
-                let bytes = reader.ownText()
+                let (text, at) = reader.ownText()
                 let cap = reader.number(UInt64.self)
-                guard let capacity = Swift.UInt(exactly: cap), capacity >= bytes.count else {
+                guard let capacity = Swift.UInt(exactly: cap), capacity >= text.count else {
                     fatalError("rydshift: the island's answer has an invalid string capacity")
                 }
+                // A buffer of the island's own lies where it has it, with room for its capacity.
+                let bytes = at.map { (at: Swift.UInt) in
+                    IslandLentTextPlaces.bytes(text, at: at, capacity: capacity)
+                } ?? text
                 return RustString(bytes: bytes, cap: capacity)
             },
             // A run of its bytes, which a change writes back into it.
@@ -68,7 +72,7 @@ extension IslandCodecs {
                 writer.number(UInt64(layout.align))
             },
             decode: { (reader: inout IslandReader) -> Vec<Element> in
-                let length = reader.length()
+                let (length, placement) = reader.runLength()
                 let elements = IslandCodecs.repeated(element, length, &reader)
                 let rawCap = reader.number(UInt64.self)
                 let rawSize = reader.number(UInt64.self)
@@ -78,7 +82,14 @@ extension IslandCodecs {
                       size >= 0, align > 0
                 else { fatalError("rydshift: the island's answer has an invalid vector capacity or layout") }
                 let growth = VecGrowth(size: size, align: align)
-                return Vec(elements: elements, growth: growth, cap: cap)
+                let vector = Vec(elements: elements, growth: growth, cap: cap)
+                switch placement {
+                case .nowhere: break
+                // A buffer of the island's own it hands a program that reads addresses lies there.
+                case .island(let at, let row): vector.lies(atIsland: at, row, cap: cap)
+                case .program: fatalError("rydshift: the island's answer places a vector it owns in what the call lent")
+                }
+                return vector
             },
             parts: IslandParts.elements(element, Vec<Element>.self) { MutSlice(vector: $0) })
     }
@@ -92,13 +103,19 @@ extension IslandCodecs {
             decode: { (reader: inout IslandReader) -> ArraySlice<Element> in
                 let (length, placement) = reader.runLength()
                 let elements = IslandCodecs.repeated(element, length, &reader)
+                switch placement {
                 // What it is of what the call lent is the program's own.
-                if let (allocation, first) = placement, let first = Swift.Int(exactly: first),
-                    let found: ArraySlice<Element> = reader.lentTexts.found(allocation, run: first, length)
-                {
-                    return found
+                case .program(let allocation, let first):
+                    if let first = Swift.Int(exactly: first),
+                        let found: ArraySlice<Element> = reader.lentTexts.found(allocation, run: first, length)
+                    {
+                        return found
+                    }
+                    return ArraySlice(elements)
+                // One of the island's own it lends a program that reads addresses lies where it says.
+                case .island(let at, let row): return IslandLentRunPlaces.run(elements, at: at, row)
+                case .nowhere: return ArraySlice(elements)
                 }
-                return ArraySlice(elements)
             },
             // A slice lent to change is where its elements are.
             parts: IslandParts.elements(element, MutSlice<Element>.self) { $0 })
@@ -279,7 +296,7 @@ extension IslandCodecs {
                 inner.encode(value.value, &writer)
             },
             decode: { (reader: inout IslandReader) -> Box<Inner> in
-                Box(inner.decode(&reader))
+                IslandCodecs.boxed(inner.decode(&reader))
             },
             // A box is no part of its own: what it holds is where it is.
             parts: IslandParts(through: { (place: IslandPlace) -> IslandPlace in

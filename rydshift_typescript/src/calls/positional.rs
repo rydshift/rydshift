@@ -15,7 +15,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// by position: a primitive, a shared reference, and a tuple, an array or an option of
     /// such, or a type of the crate's with an impl of `Copy`. A type parameter is taken not to
     /// be.
-    pub(super) fn is_copy(&self, ty: &Type) -> bool {
+    pub(crate) fn is_copy(&self, ty: &Type) -> bool {
         match ty {
             Type::Unit
             | Type::Never

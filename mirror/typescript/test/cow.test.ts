@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Clone as CloneCow, type Cow, deref, intoOwned, PartialEq as PartialEqCow, plain, toMut, type ToOwned } from "../src/borrow/cow.ts";
-import { cell } from "../src/lang/ref.ts";
+import { Clone as CloneCow, type Cow, deref, derefKept, intoOwned, PartialEq as PartialEqCow, plain, plainGiven, placedRow, toMut, type ToOwned } from "../src/borrow/cow.ts";
+import { cell, isRef, type Ref } from "../src/lang/ref.ts";
 import type { RustString } from "../src/string/rust-string.ts";
 import { ToOwnedStr } from "../src/string/records.ts";
 import type { PartialEq } from "../src/lang/traits.ts";
@@ -72,5 +72,34 @@ describe("a Cow whose borrow keeps where it lies", () => {
 		expect(plain(borrowed)).toEqual({ tag: "Borrowed", 0: 4 });
 		const owned: Cow<ReturnType<typeof cell<number>>, number> = { tag: "Owned", 0: 5 };
 		expect(plain(owned)).toBe(owned);
+	});
+
+	it("is the Cow of the value generic code that keeps the place gives, an object as itself", () => {
+		const lent: Cow<number | Ref<number>, number> = { tag: "Borrowed", 0: cell(6) };
+		expect(plainGiven(lent)).toEqual({ tag: "Borrowed", 0: 6 });
+		const row = [1, 2];
+		const object: Cow<number[] | Ref<number[]>, number[]> = { tag: "Borrowed", 0: row };
+		const given = plainGiven(object);
+		expect(given.tag === "Borrowed" && given[0]).toBe(row);
+		const owned: Cow<number | Ref<number>, number> = { tag: "Owned", 0: 7 };
+		expect(plainGiven(owned)).toBe(owned);
+	});
+
+	it("dereferences what generic code that keeps the place holds, a Ref or an object", () => {
+		const { owned } = counting();
+		const row = [1];
+		expect(derefKept<number[], number[]>({ tag: "Borrowed", 0: cell(row) }, owned)).toBe(row);
+		expect(derefKept<number[], number[]>({ tag: "Borrowed", 0: row }, owned)).toBe(row);
+		const kept = [2];
+		expect(derefKept<number[], number[]>({ tag: "Owned", 0: kept }, owned)).toBe(kept);
+	});
+
+	it("lends generic code that keeps the place a slice it borrows as the reference to where it lies", () => {
+		const row = [1, 2, 3];
+		const placed = placedRow<number, number[]>({ tag: "Borrowed", 0: row }, 4n, 4n);
+		const lent = placed.tag === "Borrowed" ? placed[0] : undefined;
+		expect(lent !== undefined && isRef(lent) && lent.v).toBe(row);
+		const owned: Cow<number[], number[]> = { tag: "Owned", 0: [4] };
+		expect(placedRow(owned, 4n, 4n)).toBe(owned);
 	});
 });

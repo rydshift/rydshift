@@ -94,6 +94,10 @@ impl<'a> TsCodegen<'_, 'a> {
             Ok(converted) => return converted,
             Err(value) => value,
         };
+        let value = match self.boxed_text_converted(value, from, to) {
+            Ok(converted) => return converted,
+            Err(value) => value,
+        };
         let source = from.peel_references();
         let target = to.peel_references();
         let value = match self.object_string_converted(value, from, to) {

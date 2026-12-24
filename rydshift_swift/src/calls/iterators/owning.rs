@@ -12,6 +12,7 @@ use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
+use crate::body::addressed_references::copied::{copy_lent, function_value_span};
 use crate::body::addressed_references::given::fed_item;
 use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::body::locations::std_location;
@@ -50,7 +51,12 @@ struct Feeds {
     item: Option<Type>,
     /// Whether it is a closure written where it is handed, which takes what it is fed.
     written: bool,
+    /// Where it is a function of the program's made a value, which the body says it lends.
+    function: Option<SpanId>,
 }
+
+/// What a closure takes, each parameter by its name and type.
+type Taken = Vec<(String, SwiftType)>;
 
 impl<'ir> Lowering<'ir, '_> {
     /// `values`, of `arguments`, each that is a closure owning a value with glue held in a
@@ -117,6 +123,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .first()
                     .and_then(|receiver| fed_item(&receiver.ty)),
                 written: handed_closure(argument).is_some(),
+                function: function_value_span(argument),
             };
             let turned = !feeds.written && self.feeds_values(&feeds, &argument.ty);
             if !owning && !lent && !turned && !self.module.takes_locations(&argument.ty) {
@@ -239,18 +246,25 @@ impl<'ir> Lowering<'ir, '_> {
         params: &[Type],
         feeds: &Feeds,
         span: SpanId,
-    ) -> Option<(Vec<(String, SwiftType)>, Vec<SwiftExpression>)> {
+    ) -> Option<(Taken, Vec<SwiftExpression>)> {
         let mut taken = Vec::new();
         let mut handed = Vec::new();
-        for param in params {
+        for (position, param) in params.iter().enumerate() {
             let name = self.fresh("argument");
             let value = SwiftExpression::Name(name.clone());
             let (ty, value) = match param {
                 Type::Reference { pointee, .. }
                     if self.module.held_reference(param) && feeds.item.as_ref() != Some(param) =>
                 {
+                    // A copy of the item lent a function of the program's lies where it is kept.
+                    let copied = feeds
+                        .function
+                        .filter(|_| !feeds.written && feeds.item.as_ref() == Some(pointee.as_ref()))
+                        .and_then(|function| self.lent_value_copy(function, position, pointee));
                     let turned = if feeds.written {
                         value
+                    } else if let Some(size) = copied {
+                        copy_lent(value, size)
                     } else if matches!(**pointee, Type::Slice(_)) {
                         unplaced_slice(value)
                     } else {

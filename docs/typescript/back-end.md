@@ -179,13 +179,17 @@ lies at the offset rustc lays it out at, which the driver gives with the coercio
 A reference local the function binds once keeps the place it was made of, and a pointer read
 through keeps its own (`expressions/place_addresses.rs`, with what the places are in
 `rydshift_ir::places`). A pointer or an object made of a place none of those name is refused only
-where the crate reads the address of a pointer to what it points at, or to a type parameter.
+where the crate reads the address of a pointer to what it points at, or to a type parameter. An
+object made of a reference to a value held by value, or of a borrow of a part of what one refers
+to, addresses what holds that value, so that the next generation's reference keeps its place
+(`expressions/placed_borrows.rs`).
 A shared reference to a value held by value is a copy of it, except where the crate reads the
 address of a pointer to its type: the crate is generated again with that type addressed
 (`rydshift_ir::places::Addressed`, `crate_generation.rs`), and a shared reference to it is the
 `Ref` of the place it was made of wherever its type is written, as a `&mut` of a value held by
 value is: a local, a field, an element, an item, a callable's parameter and result. It is read
-through where its value is read, and records of `&T` read through it (`RefRecord.placed*`). A
+through where its value is read, and records of `&T` read through it (`RefRecord.placed*`). One
+made of a raw pointer, `&*pointer`, is the `Ref` the pointer is. A
 function of a module or of a type's own impl takes and gives it so, as the crate that generated
 it keeps them, and so does a trait's method where the trait declares it of a type parameter;
 another trait's method, and a function of a published translation another crate reaches, takes and
@@ -204,10 +208,17 @@ gives what its method does, and the standard library's by how the collection's e
 the driver puts on the impl's proof (`ProofNode::elements`). A record without one throws where the
 address is read. What a pattern binds by reference lies at its offset in what is matched, or at its
 index in the slice (`rydshift_ir::body::BoundPart`, `patterns/bound.rs`), and behind a reference that
-is itself a part of what is matched, in what that reference refers to. A reference that keeps no
-place, as the item a copying iterator lends its adapters, is followed through the locals it reaches
-and refused where the address of its place is read (`rydshift_ir::places::KeptReferences`); one that cannot be followed,
-as what generic code gives nested in what it gives, is refused where it is made.
+is itself a part of what is matched, in what that reference refers to. A copy of an item the
+standard library lends a closure or a function of the program's made a value, as a copying iterator
+lends its adapters' and an option's `filter` lends its own, lies in storage of its own of the size
+rustc gives what the parameter refers to, or, of a generic type, the size the item is handed; a type
+parameter's object lies in itself (`Body::param_referents` and `value_referents`, `Ptr.lentCopy`,
+`lentGenericCopy` and `lentCopies`, `expressions/closures/copied.rs`), as Rust's lies in a slot of
+the adapter's. A closure of a generic parameter is handed that size only where its body may read
+the parameter's place (`rydshift_ir::places::reads_place_of`). A reference that keeps no place is
+followed through the locals it reaches and refused where the address of its place is read
+(`rydshift_ir::places::KeptReferences`); one that cannot be followed, as what generic code gives
+nested in what it gives, is refused where it is made.
 A slice and a box of one keep their elements in one array, whose first lies at the array's
 `elementsAddress`, a part of one cut out as an array laid where its elements lie in the whole
 (`lang/address.ts`), so a pointer to one is the address of its first element, by the layout of the elements its proof hands, beside its
@@ -215,6 +226,44 @@ length; the `Debug` of `chunks_mut` and its kin writes it. A box is written by `
 it holds, and refused where it holds a value held by value; an `Rc` as where its value lies. A
 pointer to a trait object is written with its vtable's address, as Rust's `DynMetadata` is; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
 aside.
+
+In a crate that reads the address of text, a `&str` is the `Ref` of where its first byte lies: in
+its string's buffer (`string/buffer.ts`), in storage a literal is given once, or past the start of
+the text it was cut from by the bytes before it. What the standard library cuts out of text, its
+ranges, trims, strips, splits and each piece of a search, is placed so (`calls/string/placed_text.rs`,
+`str/placed.ts`, `str/placed-pieces.ts`). Text written by `encode_utf8` lies where the bytes it
+wrote do, and text `from_utf8`, `from_utf8_unchecked`, `from_utf8_lossy` and `utf8_chunks` make of
+bytes where those do, for which the crate reads the address of `[u8]`, so its shared byte slices
+are views; `chars` and `char_indices` keep where their text lies, and the `as_str` of each gives
+the rest there, a clone of the characters too (`calls/string/placed_made.rs`, `str/placed-made.ts`,
+`iter/character-places.ts`). A path, an `OsStr` or a `CStr` is still a copy of the bytes it
+views, but in such a crate each view is laid out where those bytes lie: `Path::new` and
+`OsStr::new` of text, `from_bytes` and `from_bytes_with_nul` of a byte slice, and `parent`,
+`file_name`, `file_stem`, `extension`, `strip_prefix`, `split_at`, each component and ancestor of
+another view. So the text `to_str` and `to_string_lossy` give of one lies where Rust's does
+(`calls/string/placed_views.rs`, `path/placed-os-str.ts`, `path/placed-paths.ts`,
+`ffi/placed-c-str.ts`). A crate that reads no text address keeps the plain copies.
+
+An owned conversion that Rust makes by handing a buffer on keeps where it lies, in a crate that
+reads the address of text, of a byte or of a slice of bytes: `into_bytes`, `Vec::from` and the
+`OsString` and `PathBuf` of a string lay the bytes where its text was, and `from_utf8`,
+`from_utf8_unchecked`, `into_string` of operating-system text and of a C string give the string a
+buffer placed where the bytes were. A C string's `into_bytes`, `into_bytes_with_nul`,
+`from_vec_with_nul` and the C string `into_string` gives back in its error lie where its bytes did
+(`calls/string/kept_buffers.rs`, `string/kept-buffers.ts`). Such a crate holds its strings as
+objects (`rydshift_ir::capacity`). What gives back the same array needs nothing: the error of
+`from_utf8`, that of `OsString::into_string`, `into_os_string`, and boxing a path, operating-system
+text or a C string and unboxing it.
+
+A `Box<str>` in a crate that places text is a cell of its text, a celled box as one of a value held
+by value is, typed `Ref<string>`, and lies in a buffer of exactly its bytes, or dangles at 1 when
+empty (`calls/string/boxed_text.rs`, `str/boxed-text.ts`). `into_boxed_str` and the `Box<str>`
+collected from text lie where the string's buffer did when it had no spare room, and move as a
+shrink does when it had; `<str>::into_string` and `String::from` lay the string's buffer where the
+box was; one made of borrowed text, `Default` and a clone get a buffer of their own. `&*boxed`,
+`deref`, `as_deref` and `Box::leak` lend the cell, so `as_ptr` reads where the box lies. Its other
+records are its text's through the cell, and it crosses to an island as its text. A crate that
+reads no text address holds a `Box<str>` as its text.
 
 A dereference the IR checks is `Ptr.referenced`, `Ptr.dereferenced` or, handed the pointee's
 layout, `Ptr.dereferencedSized`, each aborting on null through `panicNounwind` with Rust's

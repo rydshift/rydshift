@@ -21,7 +21,6 @@ import {
 	KEEP,
 	LEAVE,
 	Linked,
-	LINKED,
 	linkedIn,
 	linkValue,
 	LOCK,
@@ -38,6 +37,7 @@ import {
 	unlinkValue,
 } from "./cells.ts";
 import { begin } from "./island.ts";
+import { LINKED } from "./linked-cells.ts";
 import { celled } from "./held-wires.ts";
 import { moved, type Reader, readI8, readU64, readU8, type Wire, type Writer, writeI32, writeI8, writeU64, writeU8 } from "./wire.ts";
 

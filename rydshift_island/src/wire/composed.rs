@@ -118,7 +118,9 @@ impl<Value: Decode + Encode + super::Give> Decode for &mut Value {
         }
         let (number, waits) = super::cells::referred::numbered(input)?;
         if let Some(kept) = Value::referred(input)? {
-            return super::cells::referred::kept_place(number, waits, kept);
+            // SAFETY: `referred` reads where the island keeps a value the host holds, which the
+            // cell lends only through this reference.
+            return unsafe { super::cells::referred::kept_place(number, waits, kept) };
         }
         super::cells::referred::read_numbered(
             number,

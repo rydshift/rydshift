@@ -4,6 +4,7 @@
 use crate::__rydshift_extern_core::mem;
 use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
 
+use super::allocations::Placement;
 use super::{Decode, Malformed};
 
 /// The bytes a call was handed, read from the front.
@@ -183,5 +184,5 @@ pub(super) const PLACED_RUN: u32 = 1 << 31;
 /// it they start at, where the program placed them.
 pub(super) struct RunLength {
     pub(super) length: usize,
-    pub(super) placement: Option<(u64, usize)>,
+    pub(super) placement: Option<Placement>,
 }

@@ -237,6 +237,6 @@ impl<'tcx> Resolver<'tcx> {
             return Some(ArgumentLayout::Unread);
         }
         self.type_layout(owner, typing_env, ty, span)
-            .map(ArgumentLayout::Known)
+            .map(|layout| ArgumentLayout::Known(Box::new(layout)))
     }
 }

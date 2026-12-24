@@ -3,8 +3,9 @@
 /// and if so which and where in it (`rydshift_island`'s `wire/allocations.rs`). The program lends
 /// text with the array storage it is in, so the island reads text lent again where it read it
 /// before; text the island gives back from its copy of one is the program's own text there, a
-/// slice of what the call lent. A run of elements crosses the same way, a bit of its length
-/// saying that where it is follows.
+/// slice of what the call lent, and text of its own it lends a program that reads addresses lies
+/// where it says (`IslandLentWhereText.swift`). A run of elements crosses the same way, a bit of
+/// its length saying that where it is follows.
 struct IslandLentTexts {
     private var byAllocation: [UInt64: [Str]] = [:]
     /// The runs lent, each an `ArraySlice` of its elements.
@@ -113,36 +114,66 @@ extension IslandReader {
     /// Text the island wrote: the program's own where it is in a copy of what the call lent, and
     /// otherwise text of its own.
     mutating func lentText() -> Str {
-        let placement = self.placement()
+        let placement = textPlacement()
         let bytes = IslandCodecs.utf8(&self)
-        if let (allocation, offset) = placement, let offset = Swift.Int(exactly: offset),
-            let found = lentTexts.found(allocation, offset, bytes.count)
-        {
-            return found
+        switch placement {
+        case .program(let allocation, let offset):
+            if let offset = Swift.Int(exactly: offset), let found = lentTexts.found(allocation, offset, bytes.count) {
+                return found
+            }
+            return Str(bytes: bytes[...])
+        case .island(let at): return IslandLentTextPlaces.text(bytes, at: at)
+        case .nowhere: return Str(bytes: bytes[...])
         }
-        return Str(bytes: bytes[...])
     }
 
-    /// How many elements of a run follow, and where in the program's allocation they are where
-    /// the length says so.
-    mutating func runLength() -> (count: Swift.Int, placement: (UInt64, UInt64)?) {
+    /// How many elements of a run follow, and where they are where the length says so.
+    mutating func runLength() -> (count: Swift.Int, placement: RunPlacement) {
         let length = number(UInt32.self)
-        let placement = length & placedRun == 0 ? nil : self.placement()
+        let placement = length & placedRun == 0 ? RunPlacement.nowhere : runPlacement()
         return (Swift.Int(length & ~placedRun), placement)
     }
 
-    /// The bytes of text the island wrote, made a value of its own.
-    mutating func ownText() -> [UInt8] {
-        _ = placement()
-        return IslandCodecs.utf8(&self)
+    /// The bytes of text the island wrote, made a value of its own, and where the island has them
+    /// where it says so (`IslandLentTextPlaces.bytes`).
+    mutating func ownText() -> (bytes: [UInt8], at: Swift.UInt?) {
+        let placement = textPlacement()
+        let bytes = IslandCodecs.utf8(&self)
+        guard case .island(let at) = placement else { return (bytes, nil) }
+        return (bytes, at)
     }
 
-    /// The allocation the text that follows is in, and where there, where it says.
-    private mutating func placement() -> (UInt64, UInt64)? {
+    /// Where the elements of the run that follows are, as it says: one of the island's own is
+    /// followed by the size and the alignment of each.
+    private mutating func runPlacement() -> RunPlacement {
+        switch textPlacement() {
+        case .nowhere: return .nowhere
+        case .program(let allocation, let offset): return .program(allocation: allocation, first: offset)
+        case .island(let at):
+            let size = Swift.UInt(number(UInt64.self))
+            return .island(at: at, row: ElementRow(size, Swift.UInt(number(UInt64.self))))
+        }
+    }
+
+    /// Where the text that follows is, as it says.
+    private mutating func textPlacement() -> TextPlacement {
         switch number(UInt8.self) {
-        case unplaced: return nil
-        case placed: return (number(UInt64.self), number(UInt64.self))
+        case unplaced: return .nowhere
+        case placed: return .program(allocation: number(UInt64.self), offset: number(UInt64.self))
+        case islands: return .island(at: Swift.UInt(number(UInt64.self)))
         case let other: fatalError("rydshift: the island's answer says \(other) of where text is")
         }
     }
+}
+
+/// The byte before text or a run of the island's own it lends a program that reads addresses, which
+/// where it lies there follows, and for a run the size and the alignment of each element.
+private let islands: UInt8 = 3
+
+/// Where text the island wrote is: in no allocation of the program's it keeps a copy of, at a place
+/// in one, or at an address of the island's own.
+private enum TextPlacement {
+    case nowhere
+    case program(allocation: UInt64, offset: UInt64)
+    case island(at: Swift.UInt)
 }

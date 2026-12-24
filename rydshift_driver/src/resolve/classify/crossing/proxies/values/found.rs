@@ -114,7 +114,7 @@ impl<'tcx> IslandValues<'tcx> {
             .map(|_| ())
             .map_err(|why| UnproxiedMethod::Unhomed {
                 module: path_named(tcx, home.to_def_id()),
-                why,
+                why: Box::new(why),
             })
     }
 

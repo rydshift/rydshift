@@ -363,10 +363,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     span: self.resolver.span(span),
                 };
                 self.record_borrowed_part(*arg, borrowed.span, span);
+                // A promoted part of a temporary, as `&CONSTANT.field`, lies in the constant the
+                // whole is promoted to.
                 if let ExpressionKind::Borrow { place, .. } = &borrowed.kind
-                    && rydshift_ir::places::temporary(place)
+                    && (rydshift_ir::places::temporary(place)
+                        || rydshift_ir::places::temporary_root(place).is_some())
                     && self.promoted(span)
-                    && let Some(size) = self.size_of(thir[*arg].ty)
+                    && let Some(size) = if rydshift_ir::places::temporary(place) {
+                        self.size_of(thir[*arg].ty)
+                    } else {
+                        self.within(*arg).map(|within| within.size)
+                    }
                 {
                     self.promoted_borrows
                         .push(rydshift_ir::body::PromotedBorrow {

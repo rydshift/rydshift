@@ -255,8 +255,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(value) = values.into_iter().next() else {
                     return self.rejected(span, "rydshift: Box::leak without a box");
                 };
-                let celled = matches!(receiver_ty, Some(Type::Std(StdType::Box, held))
-                    if held.first().is_some_and(|held| boxed_mutable_reference(held, self.index)));
+                // A box that is a cell is already the place, and keeps where it lies.
+                let celled = matches!(receiver_ty, Some(boxed @ Type::Std(StdType::Box, held))
+                    if held.first().is_some_and(|held| boxed_mutable_reference(held, self.index))
+                        && !self.celled_box_type(boxed));
                 return if celled {
                     self.js.call(self.runtime(RuntimeValue::CellRef), [value])
                 } else {

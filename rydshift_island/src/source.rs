@@ -47,7 +47,7 @@ pub fn tuple_codec(length: usize) -> String {
 }
 
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
-pub const WIRE: [(&str, &str); 72] = [
+pub const WIRE: [(&str, &str); 75] = [
     ("mod.rs", include_str!("wire/mod.rs")),
     ("addresses.rs", include_str!("wire/addresses.rs")),
     ("allocations.rs", include_str!("wire/allocations.rs")),
@@ -87,10 +87,13 @@ pub const WIRE: [(&str, &str); 72] = [
     ("homes.rs", include_str!("wire/homes.rs")),
     ("input.rs", include_str!("wire/input.rs")),
     ("io_slice.rs", include_str!("wire/io_slice.rs")),
+    ("lend/adopting.rs", include_str!("wire/lend/adopting.rs")),
     ("lend/homes.rs", include_str!("wire/lend/homes.rs")),
+    ("lend/pools.rs", include_str!("wire/lend/pools.rs")),
     ("lend/rows.rs", include_str!("wire/lend/rows.rs")),
     ("lend/runs.rs", include_str!("wire/lend/runs.rs")),
     ("lend/slices.rs", include_str!("wire/lend/slices.rs")),
+    ("lend/slots.rs", include_str!("wire/lend/slots.rs")),
     ("lend/text.rs", include_str!("wire/lend/text.rs")),
     ("interned.rs", include_str!("wire/interned.rs")),
     ("io.rs", include_str!("wire/io.rs")),

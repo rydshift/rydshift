@@ -16,7 +16,7 @@ use crate::island::home::Island;
 pub enum Item {
     Adt(Adt),
     TypeAlias(TypeAlias),
-    Constant(Constant),
+    Constant(Box<Constant>),
     Function(Function),
     Trait(Trait),
     Impl(Impl),

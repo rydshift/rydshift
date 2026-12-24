@@ -5,7 +5,7 @@ use crate::__rydshift_extern_core::{any::TypeId, mem, ptr};
 use crate::__rydshift_extern_std::vec::Vec;
 
 use super::super::homes::Home;
-use super::super::located::{Locating, Target};
+use super::super::located::{Found, Locating, Target};
 use super::super::{Forget, Malformed};
 use super::foreign::identity;
 use super::{Numbered, type_of, with_cells, with_local};
@@ -29,7 +29,7 @@ impl Walker {
     }
 
     /// Where the target was found, as `locating` looks for it.
-    pub(in super::super) fn located(self) -> Option<(Vec<u32>, Option<(u64, u64)>)> {
+    pub(in super::super) fn located(self) -> Option<Found> {
         self.locating.and_then(Locating::found)
     }
 

@@ -4,6 +4,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::places::{reborrowed, temporary_root};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -42,6 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return made;
         }
         let Some(lying) = self.referent_address(operand) else {
+            self.object_reached_through(operand, pointee, trait_object);
             self.unplaced(trait_object, span);
             return made;
         };
@@ -49,6 +51,19 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Ptr, "dynPlaced"),
             [made, lying],
         )
+    }
+
+    /// The object of type `object`, made of `operand`, a reference to `pointee` of no place the
+    /// back end names, lies where what holds it does once that is addressed: the holder of the
+    /// part a borrow is of, or `pointee`, where the reference is one that keeps its place then.
+    fn object_reached_through(&self, operand: &Expression, pointee: &Type, object: &Type) {
+        if let ExpressionKind::Borrow { place, .. } = &without_copy(reborrowed(operand)).kind {
+            self.reached_through(place, object);
+        } else if !self.addressed.own().holds(pointee) {
+            self.addresses
+                .borrow_mut()
+                .through(pointee.clone(), object.clone());
+        }
     }
 
     /// `made`, the pointer `operand` is made as, at where its place lies, `within` what it is a
@@ -139,7 +154,12 @@ impl<'a> TsCodegen<'_, 'a> {
             return placed;
         }
         let value = held(place);
-        let lying = self.place_address(place, Some(within));
+        let lying = match temporary_root(place) {
+            // A part of a temporary lies in storage made for the whole only where it is read.
+            Some(_) if !self.addressed.own().holds(&place.ty) => None,
+            Some(_) => self.borrowed_address(borrow, place, Some(within)),
+            None => self.place_address(place, Some(within)),
+        };
         let Some(lying) = lying.filter(|_| self.addressed.own().holds(&place.ty)) else {
             self.reached_through(place, &place.ty);
             self.unplaced(&place.ty, borrow.span);

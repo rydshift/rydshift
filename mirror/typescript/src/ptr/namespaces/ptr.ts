@@ -8,21 +8,12 @@ export {
 	asRefValue,
 	at,
 	counted,
-	CountedDynPointer,
-	CountedPointer,
-	CountedSlicePointer,
-	CountedStrPointer,
 	dereferenced,
 	dereferencedSized,
 	dynAddrEq,
 	dynAddress,
 	dynAddressNumber,
 	dynData,
-	DynHash,
-	DynOrd,
-	DynPartialEq,
-	DynPartialOrd,
-	DynPointer,
 	dynEq,
 	dynFromRaw,
 	dynIntoRaw,
@@ -43,21 +34,33 @@ export {
 	placedPart,
 	placedRow,
 	placeOf,
-	PointerClone,
 	referenced,
 	storage,
+} from "../ptr.ts";
+export {
+	CountedDynPointer,
+	CountedPointer,
+	CountedSlicePointer,
+	CountedStrPointer,
+	DynHash,
+	DynOrd,
+	DynPartialEq,
+	DynPartialOrd,
+	DynPointer,
+	PointerClone,
 	ThinHash,
 	ThinOrd,
 	ThinPartialEq,
 	ThinPartialOrd,
 	ThinPointer,
-} from "../ptr.ts";
+} from "../pointer-traits.ts";
 export { elementAddress, guarded, guardLent, guardPlace, mapGuardFromRef, mapGuardObjectToRef, mapGuardToRef, optionPlaced, placedValue, resultPlaced, unplacedPart } from "../payloads.ts";
 export { guardedObject } from "../../cell/borrow-guards.ts";
 export { arrayLent, arrayRow, boxLent, cowLent, cowSlice, cowText, countedLent, countedObject, firstPart, indexedLent, lazyLent, lazyObject, lending, lentBy, referredLent } from "../lent.ts";
 export { genericPart, genericParts, keptPart, objectPart, objectParts, valuePart } from "../parts.ts";
 export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq } from "../text.ts";
 export { genericPlace, handedAlign, handedElement, handedField, handedSize } from "../handed.ts";
+export { lentCopies, lentCopy, lentGenericCopy } from "../copies.ts";
 export {
 	elementsObject,
 	elementsPointer,

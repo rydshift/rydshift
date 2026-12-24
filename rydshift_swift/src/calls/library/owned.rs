@@ -131,8 +131,14 @@ impl SwiftCodegen<'_> {
         if !matches!(proof.source, ProofSource::Standard) {
             return self.witness_type(proof, span);
         }
+        // Where the crate reads where text lies, the string is a copy in storage of its own.
         if proof.trait_ref.self_ty == Type::Str {
-            return Some(Runtime::Str.ty(Vec::new()).member("ToOwned", Vec::new()));
+            let owning = if self.places_viewed_text() {
+                "PlacedToOwned"
+            } else {
+                "ToOwned"
+            };
+            return Some(Runtime::Str.ty(Vec::new()).member(owning, Vec::new()));
         }
         // Operating-system text and a path own a copy of their bytes.
         if matches!(&proof.trait_ref.self_ty, Type::Std(StdType::Path(path), _) if path.is_text()) {

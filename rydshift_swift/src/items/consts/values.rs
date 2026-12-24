@@ -6,7 +6,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::computed::Scoped;
-use super::scalar_literal;
+use super::{ConstValueKey, HandedConst, scalar_literal};
 use crate::SwiftCodegen;
 use crate::body::adts::built;
 use crate::paths;
@@ -38,7 +38,7 @@ impl SwiftCodegen<'_> {
             None
         })?;
         self.const_expression_type(
-            &format!("{value:?}"),
+            HandedConst::Scalar(value.clone()),
             Scoped::default(),
             vec![Statement::Return(Some(literal))],
             ty,
@@ -49,7 +49,7 @@ impl SwiftCodegen<'_> {
     /// The enum that gives a const expression to generic Swift code, whose `value` runs `body`.
     pub(super) fn const_expression_type(
         &self,
-        key: &str,
+        constant: HandedConst,
         scope: Scoped,
         body: Vec<Statement>,
         ty: &Type,
@@ -60,10 +60,10 @@ impl SwiftCodegen<'_> {
             requirements,
             arguments,
         } = scope;
-        // A constant computed of the parameters in scope is its own wherever those differ.
-        let key = arguments.iter().fold(key.to_owned(), |key, argument| {
-            format!("{key}|{argument:?}")
-        });
+        let key = ConstValueKey {
+            constant,
+            kinds: arguments.clone(),
+        };
         let known = self
             .const_values
             .borrow()

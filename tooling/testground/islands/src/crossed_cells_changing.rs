@@ -5,11 +5,15 @@
 //! sorts where they are; text the island makes uppercase; a cell of a reference to the island's
 //! own count, which the program adds to and the island reads; and cells of references to the
 //! program's strong and weak references, which the island replaces, changes alone and upgrades.
+//! A cell moved into a function whose reference refers to a pair that refers to an atomic the
+//! same call lends comes back referring to the program's own atomic.
 
 use crate::aside::set_aside;
 use std::cell::{Cell, RefCell};
+use std::ptr;
 use std::rc::{Rc, Weak};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Adds `amount` to the count the slot refers to, where it refers to one: the count then.
 pub fn bumped(slot: &RefCell<Option<&mut u32>>, amount: u32) -> u32 {
@@ -28,6 +32,15 @@ pub fn doubled(cell: RefCell<&mut u32>) -> u32 {
     let mut count = cell.borrow_mut();
     **count *= 2;
     **count
+}
+
+/// Adds one to the pair the cell moved into the call refers to, and counts once on the atomic
+/// the pair refers to, which the same call lends: the count before.
+pub fn tallied(cell: RefCell<&mut (u32, &AtomicU32)>) -> u32 {
+    set_aside!();
+    let mut pair = cell.borrow_mut();
+    pair.0 += 1;
+    pair.1.fetch_add(1, Ordering::SeqCst)
 }
 
 /// Sorts the elements the lock refers to, where they are: how many there are.
@@ -118,6 +131,11 @@ pub fn main() {
     println!("count: {count}");
     println!("doubled: {}", doubled(RefCell::new(&mut count)));
     println!("count after doubling: {count}");
+    let tally = AtomicU32::new(7);
+    let mut pair = (3_u32, &tally);
+    println!("tallied: {}", tallied(RefCell::new(&mut pair)));
+    let own = ptr::eq(pair.1, &tally);
+    println!("pair: {} {} {own}", pair.0, pair.1.load(Ordering::SeqCst));
     let empty: RefCell<Option<&mut u32>> = RefCell::new(None);
     println!("bumped nothing: {}", bumped(&empty, 1));
     let mut elements = [9_u32, 3, 7, 1];

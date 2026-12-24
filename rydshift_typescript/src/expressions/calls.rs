@@ -1,6 +1,15 @@
 //! Resolved calls.
 
 mod given;
+mod given_adts;
+mod given_held;
+mod given_objects;
+mod given_places;
+mod given_walk;
+mod given_within;
+mod handed_reach;
+mod handed_within;
+mod kept_cows;
 mod type_arguments;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -234,7 +243,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: trait method without its name");
                 };
                 let mut values = self.method_arguments(*method, &arguments, span);
-                self.plain_selves(&mut values, (proof, *method), &arguments);
+                self.plain_selves(&mut values, (proof, *method), &arguments, span);
+                self.witnessed_method_cows(
+                    &mut values,
+                    (*method, &arguments),
+                    call.proofs.get(1..).unwrap_or_default(),
+                    span,
+                );
                 values.extend(self.method_generic_arguments(
                     *trait_id,
                     *method,
@@ -417,6 +432,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 })
                 .filter_map(|proof| {
                     let record = self.trait_record(proof, span)?;
+                    let record = self.kept_cow_record(record, proof, &call.proofs);
                     Some(self.held_callable_record(record, proof, call, span))
                 }),
         );

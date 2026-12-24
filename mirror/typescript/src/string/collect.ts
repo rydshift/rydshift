@@ -8,7 +8,7 @@ import { Iter, isPresent, owning } from "../iter/iter.ts";
 import { consumeForEach } from "../iter/consume.ts";
 import { from } from "../iter/sources.ts";
 import { ShuntIter, optionStep, resultStep, shunted } from "../iter/shunt.ts";
-import { cell, type Ref } from "../lang/ref.ts";
+import { cell, isRef, type Ref } from "../lang/ref.ts";
 import { stdAt, type StdSite } from "../lang/std-site.ts";
 import {
 	STRING_EXTEND_BOXES_FOR_EACH,
@@ -23,15 +23,17 @@ import {
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
-import { newString, push, pushStr, reserve } from "./basics.ts";
+import { from as fromText, newString, push, pushStr, reserve } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
 import { textLength } from "../str/utf8.ts";
 import type { Count } from "../vec/capacity.ts";
 
-type StrView = string | { tag: "Borrowed"; 0: string } | { tag: "Owned"; 0: RustString };
+/** Text an item is: a box of it, in a crate that reads where text lies, is the cell of it. */
+type StrView = string | Ref<string> | { tag: "Borrowed"; 0: string } | { tag: "Owned"; 0: RustString };
 
 function viewedText(value: StrView): string {
 	if (typeof value === "string") return value;
+	if (isRef<unknown>(value)) return value.v;
 	return value.tag === "Borrowed" ? value[0] : value[0].text;
 }
 
@@ -100,7 +102,10 @@ export function collectStrings(items: Iter<RustString>): RustString {
 	return place.v;
 }
 
-/** `FromIterator<Cow<str>>`: the first cow made owned, which the rest extend. */
+/**
+ * `FromIterator<Cow<str>>`: the first cow made owned, which the rest extend. A borrow made owned
+ * has room for exactly its text, as `to_owned` allocates.
+ */
 export function collectCows(items: Iter<StrView>): RustString {
 	const first = owning(items, () => items.next(STRING_FROM_COWS_NEXT));
 	if (!isPresent(first)) {
@@ -108,7 +113,7 @@ export function collectCows(items: Iter<StrView>): RustString {
 		return newString();
 	}
 	const owned = unwrapSome(first);
-	const place = cell(typeof owned !== "string" && owned.tag === "Owned" ? owned[0] : pushStr(newString(), viewedText(owned)));
+	const place = cell(typeof owned !== "string" && !isRef<unknown>(owned) && owned.tag === "Owned" ? owned[0] : fromText(viewedText(owned)));
 	extendCows(place, items);
 	return place.v;
 }

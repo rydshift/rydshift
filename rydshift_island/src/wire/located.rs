@@ -95,6 +95,13 @@ impl Encode for Location {
     }
 }
 
+/// Where the target lies in a value: the position of each part on the way to it among those of
+/// what holds it, and the elements or bytes it spans there, where it spans some.
+pub struct Found {
+    pub path: Vec<u32>,
+    pub range: Option<(u64, u64)>,
+}
+
 /// The search of one value for the target, as the walker visits its parts.
 pub struct Locating {
     target: Target,
@@ -102,7 +109,7 @@ pub struct Locating {
     path: Vec<u32>,
     /// How many parts of each part being visited were visited so far.
     counts: Vec<u32>,
-    found: Option<(Vec<u32>, Option<(u64, u64)>)>,
+    found: Option<Found>,
 }
 
 impl Locating {
@@ -143,13 +150,17 @@ impl Locating {
         if at != self.target.address || type_of::<Part>() != self.target.kind {
             return false;
         }
-        self.found = Some(match self.target.length {
+        let range = match self.target.length {
             // An element is found by the part that holds it, and its position there.
             Some(length) => {
                 let first = self.path.pop().map_or(0, u64::from);
-                (self.path.clone(), Some((first, wide(length))))
+                Some((first, wide(length)))
             }
-            None => (self.path.clone(), None),
+            None => None,
+        };
+        self.found = Some(Found {
+            path: self.path.clone(),
+            range,
         });
         true
     }
@@ -171,11 +182,14 @@ impl Locating {
         let length = self.target.length.unwrap_or(0);
         if offset.saturating_add(length) <= text.len() {
             // The text is the part being visited, which holds its bytes.
-            self.found = Some((self.path.clone(), Some((wide(offset), wide(length)))));
+            self.found = Some(Found {
+                path: self.path.clone(),
+                range: Some((wide(offset), wide(length))),
+            });
         }
     }
 
-    pub(super) fn found(self) -> Option<(Vec<u32>, Option<(u64, u64)>)> {
+    pub(super) fn found(self) -> Option<Found> {
         self.found
     }
 }
@@ -196,7 +210,7 @@ pub fn located<Referred: Placed + ?Sized>(
         return Location::Nowhere;
     }
     let found = lent.iter().find_map(|(parameter, held)| {
-        let (place, path, range) = held.locate(target)?;
+        let (place, Found { path, range }) = held.locate(target)?;
         Some(Location::At {
             parameter: *parameter,
             place,

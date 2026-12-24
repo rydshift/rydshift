@@ -2,6 +2,8 @@
 //! types a crate reads the addresses of decides how it holds every reference to them, so they are a
 //! crate of their own, which leaves the rest of the suite holding them as values.
 
+#![feature(closure_track_caller)]
+
 pub mod addresses_mutable;
 pub mod addresses_of_owners;
 pub mod addresses_shared;
@@ -9,6 +11,8 @@ pub mod async_addresses;
 pub mod bound_addresses;
 pub mod called_addresses;
 pub mod changed_boxes;
+pub mod copied_addresses;
+pub mod cow_places;
 pub mod element_addresses;
 pub mod generic_cows;
 pub mod generic_pointers;
@@ -16,3 +20,4 @@ pub mod lent_addresses;
 pub mod raw_addresses;
 pub mod std_addresses;
 pub mod trait_addresses;
+pub mod visited_objects;

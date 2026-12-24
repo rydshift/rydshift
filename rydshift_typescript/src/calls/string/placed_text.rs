@@ -302,6 +302,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 .places_pieces()
                 .then_some(Placing::Placed("placedEncodeUtf8"));
         }
+        // Text made of bytes lies where they do, and what characters have left where it lies.
+        if let Some(member) = self.placed_made_text(item, arguments, output) {
+            return Some(Placing::Placed(member));
+        }
         let receiver = arguments.first()?;
         // `as_deref` of an optional string gives its text, where the string's buffer lies.
         if item == StdItem::OptionResult(OptionResultFunction::OptionAsDeref) {
@@ -360,7 +364,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         let arguments: Vec<&Expression> = arguments.iter().collect();
-        self.placing(item, &arguments, output).is_some()
+        self.gives_viewed_text(item, &arguments) || self.placing(item, &arguments, output).is_some()
     }
 
     /// Whether the receiver of the standard call of `item` is handed as the `Ref` of the text it

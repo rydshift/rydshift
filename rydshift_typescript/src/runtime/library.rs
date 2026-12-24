@@ -14,6 +14,9 @@ pub fn library_member_held(
     holding: IntegerHolding,
 ) -> (RuntimeValue, &'static str) {
     match (function, holding) {
+        (LibraryFunction::CharIndicesOffset, IntegerHolding::Bigint) => {
+            (RuntimeValue::Str, "charIndicesOffsetWide")
+        }
         (LibraryFunction::StrMatchIndices, IntegerHolding::Bigint) => {
             (RuntimeValue::Str, "matchIndicesWide")
         }
@@ -158,6 +161,8 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::SliceEscapeAscii => (RuntimeValue::Vec, "escapeAscii"),
         LibraryFunction::SliceEqIgnoreAsciiCase => (RuntimeValue::Vec, "eqIgnoreAsciiCase"),
         LibraryFunction::CharsAsStr => (RuntimeValue::Str, "charsAsStr"),
+        LibraryFunction::CharIndicesAsStr => (RuntimeValue::Str, "charIndicesAsStr"),
+        LibraryFunction::CharIndicesOffset => (RuntimeValue::Str, "charIndicesOffset"),
         LibraryFunction::SliceIterAsSlice => (RuntimeValue::Vec, "iterAsSlice"),
         LibraryFunction::SliceIterMutIntoSlice => (RuntimeValue::Vec, "iterMutIntoSlice"),
         LibraryFunction::AsciiEscapeDefault => (RuntimeValue::Vec, "asciiEscapeDefault"),

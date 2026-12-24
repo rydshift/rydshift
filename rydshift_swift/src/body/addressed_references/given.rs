@@ -7,7 +7,7 @@ use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::item::Code;
-use rydshift_ir::places::{Enclosing, Parameter, Receiving, Use, bound_params, carried_back};
+use rydshift_ir::places::{Enclosing, Parameter, Receiving, bound_params, carried_back};
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -231,15 +231,6 @@ impl<'ir> Lowering<'ir, '_> {
                     .flat_map(|generics| &generics.bounds)
                     .chain(&declaration.generics.bounds);
                 bound_params(bounds, callable.peel_references())
-            });
-        }
-        // Text says where its own bytes lie, so what an island lends lies at no address it has there.
-        let lends_text = |param: &Type| matches!(param, Type::Reference { pointee, .. } if **pointee == Type::Str);
-        if receiving.copies && params.iter().any(lends_text) {
-            self.module.context.addresses.borrow_mut().refuse(Use {
-                pointee: Type::Str,
-                span,
-                to: None,
             });
         }
         enclosing.hand(

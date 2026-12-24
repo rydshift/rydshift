@@ -5,6 +5,7 @@ use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::c_str::{CStrFunction, CStrLowering, CStrText};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -67,9 +68,18 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Some(placed) = self.placed_bytes_view(StdItem::CStr(function), arguments, span, out)
+        {
+            return placed;
+        }
         let values = self.operands(arguments.iter(), out)?;
+        // The text of a C string the crate reads where it lies lies where the bytes it views do.
+        let placed = self.placed_c_str_member(function);
         let runtime = |name: &str, values: Vec<SwiftExpression>| {
-            CText::CStrs.value().member(name).call(values)
+            CText::CStrs
+                .value()
+                .member(placed.unwrap_or(name))
+                .call(values)
         };
         match function.lowering() {
             CStrLowering::Same => {

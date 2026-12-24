@@ -4,7 +4,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::c_str::CStrType;
+use rydshift_ir::std_item::c_str::{CStrFunction, CStrType};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
@@ -93,6 +93,12 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match made(from, to) {
             Some(Made::Same) => Ok(value),
+            // The vector of a C string's buffer lies where it did, where the crate reads where.
+            Some(Made::Runtime("intoBytes")) => Ok(call(
+                self.kept_c_str_member(CStrFunction::CStringIntoBytes)
+                    .unwrap_or("intoBytes"),
+                value,
+            )),
             Some(Made::Runtime(name)) => Ok(call(name, value)),
             // A shared pointer holds a copy of the bytes, which nothing changes after.
             Some(Made::Shared) => Ok(self.js.call(
@@ -115,7 +121,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return Err(value);
         }
         let name = if self.holds_string_objects() {
-            "intoRustString"
+            self.kept_c_str_member(CStrFunction::CStringIntoString)
+                .unwrap_or("intoRustString")
         } else {
             "intoString"
         };

@@ -2,9 +2,17 @@
 //! what nothing uses is not, whatever it holds: `spawned` cannot be translated, and nothing
 //! reaches it, and `first_byte` has a need, which only a build that opts in to WebAssembly can
 //! set aside. A build script hands it a value, and a macro it exports names its items through
-//! `$crate`.
+//! `$crate`. `placed` takes a constant built of parts and a length computed of a const parameter,
+//! which only a crate that turns on their features writes.
+
+#![feature(adt_const_params, generic_const_exprs)]
+#![expect(
+    incomplete_features,
+    reason = "a length computed of a const parameter is the case"
+)]
 
 pub mod held;
+pub mod placed;
 pub mod raising;
 pub mod sealed;
 pub mod shapes;

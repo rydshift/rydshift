@@ -5,6 +5,7 @@
 // `Once` waits for the initialization it is inside of, which never ends.
 import { type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
+import { viewedOrigin } from "../lang/address.ts";
 import type { Glue } from "../lang/closure.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
@@ -70,7 +71,7 @@ function slotRef<T>(cell: OnceCell<T>, slot: { full: true; value: T }): Ref<T> {
 
 /** Waits for the initialization it is inside of, as Rust's `Once` does: it never ends. */
 /** The once cells whose closures are running. */
-const initializing = new WeakSet<OnceCell<unknown>>();
+const initializing = new WeakSet<object>();
 
 export function newOnce<T>(kind: Kind): OnceCell<T> {
   return new OnceCell<T>(EMPTY, kind);
@@ -121,13 +122,15 @@ function initialized<T>(
     return held;
   }
   // A `OnceLock` initialized from within its own closure waits for that closure to end.
-  if (cell.kind === "lock" && initializing.has(cell)) waitForever();
-  initializing.add(cell);
+  // A view of a cell, as generic code is handed, initializes the cell it views.
+  const initialized = viewedOrigin(cell);
+  if (cell.kind === "lock" && initializing.has(initialized)) waitForever();
+  initializing.add(initialized);
   let value: T;
   try {
     value = make();
   } finally {
-    initializing.delete(cell);
+    initializing.delete(initialized);
   }
   if (cell.slot.full) {
     if (cell.kind === "lock") waitForever();
@@ -291,17 +294,19 @@ function forced<T>(lazy: LazyCell<T>, mutable: boolean): { tag: "init"; value: T
   if (state.tag === "init") return state;
   if (state.tag === "poisoned") {
     // A `LazyLock` forced from within its own closure waits for itself.
-    if (lazy.kind === "lock" && running.has(lazy)) waitForever();
+    if (lazy.kind === "lock" && running.has(viewedOrigin(lazy))) waitForever();
     poisoned(lazy.kind);
   }
   lazy.state = POISONED;
-  running.add(lazy);
+  // A view of a cell, as generic code is handed, forces the cell it views.
+  const forcing = viewedOrigin(lazy);
+  running.add(forcing);
   let value: T;
   try {
     const tracked = trackedOf(state.make);
     value = tracked === undefined ? state.make() : tracked(stdAt(forceSite(lazy.kind, mutable)), stdAt(FN_ONCE_CALL_ONCE));
   } finally {
-    running.delete(lazy);
+    running.delete(forcing);
   }
   const made: { tag: "init"; value: T } = { tag: "init", value };
   lazy.state = made;
@@ -314,7 +319,7 @@ function forceSite(kind: Kind, mutable: boolean) {
 }
 
 /** The lazy cells whose closures are running. */
-const running = new WeakSet<LazyCell<unknown>>();
+const running = new WeakSet<object>();
 
 /** `force` and `Deref`. */
 export function force<T>(lazy: LazyCell<T>): T {

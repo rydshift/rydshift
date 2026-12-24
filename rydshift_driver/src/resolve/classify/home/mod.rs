@@ -464,7 +464,9 @@ fn implementor_in_place(
             .source_map()
             .span_to_snippet(span)
             .map(|written| inferred(written.trim()))
-            .map_err(|_| CannotCross::ImplFromMacro)
+            .map_err(|error| CannotCross::ImplUnread {
+                why: format!("{error:?}"),
+            })
     };
     let implementor = snippet(header.self_ty.span)?;
     Ok(match header.of_trait {

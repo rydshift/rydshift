@@ -17,8 +17,10 @@ use crate::swift::Type as SwiftType;
 use crate::types::{float, integer};
 
 mod arrays;
+mod boxed_text;
 mod from;
 pub(super) mod net;
+mod owned_text;
 mod shaped;
 mod shared;
 
@@ -307,7 +309,13 @@ impl SwiftCodegen<'_> {
         } else if let (Type::Std(StdType::Vec, arguments), Type::Std(StdType::String, _)) = pair
             && arguments.as_slice() == [Type::Int(IntType::U8)]
         {
-            runtime_type(Runtime::StringTryFromVec, Vec::new())
+            // The vector's buffer, where it lies where the crate reads where.
+            let witness = runtime_type(Runtime::StringTryFromVec, Vec::new());
+            if self.places_viewed_text() {
+                witness.member("Placed", Vec::new())
+            } else {
+                witness
+            }
         } else if let (Type::Char, Type::Int(to)) = pair {
             runtime_type(Runtime::IntegerTryFromChar, vec![integer(*to)])
         } else {
@@ -353,6 +361,11 @@ impl SwiftCodegen<'_> {
             Type::Float(float_type) => runtime_type(Runtime::Floating, vec![float(*float_type)]),
             Type::Bool => runtime_type(Runtime::Boolean, Vec::new()),
             Type::Char => runtime_type(Runtime::Char, Vec::new()),
+            // Where the crate reads where text lies, the string is a copy of its own.
+            Type::Std(StdType::String, _) if self.places_viewed_text() => {
+                let namespace = runtime_type(Runtime::RustString, Vec::new());
+                return Some(namespace.member("PlacedFromStr", Vec::new()));
+            }
             Type::Std(StdType::String, _) => runtime_type(Runtime::RustString, Vec::new()),
             Type::Std(standard, _) if let Some(address) = net_runtime_of(*standard) => {
                 runtime_type(address, Vec::new())

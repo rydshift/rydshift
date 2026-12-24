@@ -89,6 +89,10 @@ fn parts() {
     }
 }
 
+#[expect(
+    clippy::useless_vec,
+    reason = "the case reads the addresses of a vector's elements, which lie in its buffer"
+)]
 fn nested() {
     let rows = vec![vec![1u32, 2], vec![3, 4]];
     println!("vectors {}", address(&rows[1][1]) - address(&rows[1][0]));

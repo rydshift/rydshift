@@ -12,6 +12,10 @@ final class LocalSlot<Value> {
         state = .alive(value)
     }
 
+    init(state: State) {
+        self.state = state
+    }
+
     /// The value, while it is alive.
     var value: Value? {
         guard case .alive(let held) = state else { return nil }
@@ -40,6 +44,9 @@ public final class LocalKey<Value>: @unchecked Sendable {
     /// When a thread has its value: as it first reads it, or, for a `const { .. }` one, from the
     /// start, so that a `set` replaces it rather than stands in for it.
     let made: Made
+    /// The key this one is a view of, whose every thread's value it reads and writes, made
+    /// another side's (`LocalKeyPlaced.swift`).
+    var viewing: LocalViewing<Value>? = nil
 
     /// When a thread has the value of a key.
     enum Made {
@@ -83,13 +90,15 @@ public final class LocalKey<Value>: @unchecked Sendable {
     }
 
     /// The calling thread's slot, where it has one.
-    private var slot: LocalSlot<Value>? {
-        ThreadState.current.locals[ObjectIdentifier(self)] as? LocalSlot<Value>
+    var slot: LocalSlot<Value>? {
+        if let viewing { return viewing.slot() }
+        return ThreadState.current.locals[ObjectIdentifier(self)] as? LocalSlot<Value>
     }
 
     /// Makes `value` the calling thread's, which has none yet: one with glue is dropped as the
     /// thread exits, as Rust registers its destructor where it first makes it.
-    private func store(_ value: Value) {
+    func store(_ value: Value) {
+        if let viewing { return viewing.store(value) }
         let state = ThreadState.current
         let made = LocalSlot(value)
         state.locals[ObjectIdentifier(self)] = made
@@ -101,6 +110,7 @@ public final class LocalKey<Value>: @unchecked Sendable {
     /// An initializer that reads the key itself makes a value the outer one then replaces and
     /// drops, as Rust's lazy storage does.
     func accessed() throws(Panic) -> Value? {
+        if let viewing { return try viewing.accessed() }
         if let slot { return slot.value }
         let made = try initializer()
         guard let slot else {

@@ -9,6 +9,7 @@ use rydshift_ir::Origin;
 use rydshift_ir::backend::{Codegen, Package, REGISTRY_ENTRY};
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::link::{Failure, ItemPath, read_library};
+use rydshift_ir::places::PublishedAddressed;
 use rydshift_ir::symbol::CrateKey;
 use serde::{Deserialize, Serialize};
 
@@ -18,6 +19,8 @@ use super::registry::{Generator, Published, entry_text};
 /// What the session of a packaged library keeps for the build.
 #[derive(Serialize, Deserialize, Debug)]
 pub(super) struct Kept {
+    /// What its functions keep of shared references, for its registry entry.
+    pub addressed: PublishedAddressed,
     /// Its items the package does not have.
     pub absent: Vec<ItemPath>,
     /// The features it is built with.
@@ -94,6 +97,7 @@ pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
         absent: &kept.absent,
         interface: &packaged.interface,
         generator: packaged.generator,
+        addressed: &kept.addressed,
     })?;
     write(&packaged.out.join(REGISTRY_ENTRY), &entry)?;
     print!("{entry}");

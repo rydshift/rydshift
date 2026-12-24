@@ -48,7 +48,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     call(RuntimeValue::OsStr, "toOsString", viewed)
                 } else if matches!(source, Type::Std(StdType::String, _)) {
                     if self.holds_string_objects() {
-                        call(RuntimeValue::OsStr, "fromRustString", value)
+                        // The string's buffer, where it lies where the crate reads where.
+                        let member = self.kept_os_string_of_string().unwrap_or("fromRustString");
+                        call(RuntimeValue::OsStr, member, value)
                     } else {
                         call(RuntimeValue::OsStr, "fromText", value)
                     }

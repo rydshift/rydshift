@@ -8,6 +8,7 @@
 //! handed, `values` declares the module's enums that give a constant, and `computed` those that
 //! compute one of the const parameters in scope.
 
+use rydshift_ir::call::ConstKey;
 use rydshift_ir::expression::Literal;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::types::Type;
@@ -27,6 +28,22 @@ pub(crate) enum HeldConst {
     /// A type parameter of the witness, the runtime's `ConstValue` that gives it, of the
     /// constant's type.
     Kind { kind: SwiftType, ty: Type },
+}
+
+/// A constant the module hands its witnesses: a scalar by its value, one built of parts or
+/// computed by its key.
+#[derive(Clone, PartialEq, Debug)]
+pub(crate) enum HandedConst {
+    Scalar(Literal),
+    Keyed(ConstKey),
+}
+
+/// What tells apart the enums that give the module's constants: the constant, and the kinds of
+/// the const parameters in scope it is computed of, as it is its own wherever those differ.
+#[derive(Clone, PartialEq, Debug)]
+pub(crate) struct ConstValueKey {
+    pub(crate) constant: HandedConst,
+    pub(crate) kinds: Vec<SwiftType>,
 }
 
 /// The name of the type parameter of a witness that gives its const parameter `param`.

@@ -14,6 +14,7 @@ mod link;
 mod messages;
 mod metadata;
 mod packaging;
+mod published_addresses;
 mod registry;
 mod resume;
 mod roles;

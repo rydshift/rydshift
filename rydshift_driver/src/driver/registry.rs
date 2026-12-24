@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use rydshift_ir::backend::Capabilities;
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::link::ItemPath;
+use rydshift_ir::places::PublishedAddressed;
 use serde::Deserialize;
 
 /// Names a registry to read in place of the one built into rydshift.
@@ -64,9 +65,27 @@ pub(super) struct Entry {
     /// which cross between the two, and the runtime both import.
     #[serde(default)]
     interface: Chosen,
+    /// The types whose shared references its functions take and give as the places they were
+    /// made of (`places::PublishedAddressed`), as JSON, whose integers no TOML integer holds.
+    #[serde(default)]
+    addressed: Option<String>,
 }
 
 impl Entry {
+    /// What the published translation keeps of shared references: none where the entry says
+    /// nothing of them.
+    pub(super) fn addressed(&self) -> Result<PublishedAddressed, String> {
+        match &self.addressed {
+            Some(text) => serde_json::from_str(text).map_err(|error| {
+                format!(
+                    "rydshift: the registry's entry of `{}` {} says what it keeps of references in a form this rydshift cannot read: {error}",
+                    self.name, self.version
+                )
+            }),
+            None => Ok(PublishedAddressed::default()),
+        }
+    }
+
     /// The items the published translation does not have.
     pub(super) fn absent(&self) -> Result<BTreeSet<ItemPath>, String> {
         self.absent
@@ -157,6 +176,8 @@ pub(super) struct Published<'entry> {
     pub(super) absent: &'entry [ItemPath],
     pub(super) interface: &'entry Chosen,
     pub(super) generator: Generator<'entry>,
+    /// What its functions keep of shared references.
+    pub(super) addressed: &'entry PublishedAddressed,
 }
 
 /// The registry entry of a crate a build packaged, as it is written.
@@ -179,8 +200,15 @@ pub(super) fn entry_text(published: &Published<'_>) -> Result<String, String> {
             .collect::<Result<_, String>>()?;
         format!("interface = {{ {} }}\n", pairs.join(", "))
     };
+    let addressed = if published.addressed.is_empty() {
+        String::new()
+    } else {
+        let json = serde_json::to_string(published.addressed)
+            .map_err(|error| format!("cannot write the entry: {error}"))?;
+        format!("addressed = {}\n", quoted(&json)?)
+    };
     Ok(format!(
-        "[[crate]]\nname = {}\nversion = {}\nfeatures = {}\nback-end = {}\nconventions = {}\nspecifier = {}\nabsent = {}\n{shared}",
+        "[[crate]]\nname = {}\nversion = {}\nfeatures = {}\nback-end = {}\nconventions = {}\nspecifier = {}\nabsent = {}\n{shared}{addressed}",
         quoted(published.name)?,
         quoted(published.version)?,
         list(&mut published.features.iter().cloned())?,
@@ -195,6 +223,8 @@ pub(super) fn entry_text(published: &Published<'_>) -> Result<String, String> {
 mod tests {
     use rydshift_ir::decisions::Chosen;
     use rydshift_ir::link::ItemPath;
+    use rydshift_ir::places::{Addressed, PublishedAddressed};
+    use rydshift_ir::types::Type;
 
     use super::{Generator, Published, Registry, entry_text, parse_path};
 
@@ -217,7 +247,42 @@ mod tests {
             absent,
             interface,
             generator: GENERATOR,
+            addressed: &PublishedAddressed::default(),
         })
+    }
+
+    #[test]
+    fn an_entry_carries_what_its_translation_keeps_of_references() {
+        let mut kept = Addressed::default();
+        if let Some(grown) = kept.grown(vec![Type::Bool], Vec::new()) {
+            kept = grown;
+        }
+        let addressed = PublishedAddressed::of(&kept, &mut |item| {
+            Err(format!("a boolean names no item, not {item:?}"))
+        });
+        let defaults = Chosen::default();
+        let outcome = addressed.and_then(|addressed| {
+            let text = entry_text(&Published {
+                name: "codec",
+                version: "1.2.0",
+                features: &[],
+                specifier: "jsr:@scope/codec@1.2.0",
+                absent: &[],
+                interface: &defaults,
+                generator: GENERATOR,
+                addressed: &addressed,
+            })?;
+            let registry = Registry::parse(&text)?;
+            let found = registry
+                .find("codec", "1.2.0", &[], &defaults, GENERATOR)
+                .ok_or_else(|| "the entry is not found".to_owned())?;
+            Ok((addressed.clone(), found.addressed()?))
+        });
+        let Ok((written, read)) = outcome else {
+            panic!("the entry does not read back: {outcome:?}");
+        };
+        assert_eq!(written, read);
+        assert!(!read.is_empty());
     }
 
     #[test]

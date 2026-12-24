@@ -79,9 +79,11 @@ environment: rydshift: the plugin `{}` was not built
 environment: rydshift: the plugin at {} is the back end `{}`, and the build names `{name}`
 environment: rydshift: the plugin's directory cannot be on the path: {error}
 environment: rydshift: the published translation of its crate does not have `{}`, which the compiler that published it could not translate
+environment: rydshift: the published translation of `{}` keeps the places of references to a type naming `{}`, which this build of the crate does not have
 environment: rydshift: the package has no binary target for the crate `{}`
 environment: rydshift: the registry cannot be read: {error}
 environment: rydshift: the registry's entry of `{}` {} names `{path}` as an absent item, which is not a path from a crate's root
+environment: rydshift: the registry's entry of `{}` {} says what it keeps of references in a form this rydshift cannot read: {error}
 environment: rydshift: the toolchain rydshift is built with, at {}, has no {name}
 environment: rydshift: there is no cache directory to build the island of {} in: set {COMPILE_DIR_ENV}
 environment: rydshift: there is no home directory to keep the driver in: set RYDSHIFT_HOME
@@ -97,6 +99,10 @@ internal: rydshift: `fchown` without the descriptor it lends by `AsFd`
 internal: rydshift: `join_paths` without the iterator or the view of its items
 internal: rydshift: `{}` changed as it was analysed: it has no byte {}
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
+internal: rydshift: a type whose places a registry entry keeps holds what this build has no name for: {unmapped:?}
+internal: rydshift: a type whose places are kept holds what another build has no name for: {unmapped:?}
+internal: rydshift: the package keeps the places of references to a type naming an item of `{crate_name}` the session cannot name: {item:?}
+internal: rydshift: the package keeps the places of references to a type naming an item of a crate whose IR the build did not keep: {item:?}
 internal: rydshift: a `MaybeUninit` method without its slot
 internal: rydshift: a `MaybeUninit` written without its value
 internal: rydshift: a `NonZero` operator the standard library does not have
@@ -687,6 +693,7 @@ internal: rydshift: a where-clause fixes `{}`, which the erased witness of its t
 internal: rydshift: the glue of an associated type generic over parameters of its own, asked without the arguments a projection gives it
 internal: rydshift: a value an impl's method takes of another form than its requirement's
 internal: rydshift: a value an impl's method gives of another form than its requirement's
+internal: rydshift: a value an island hands a method of the program's that the program holds as nothing it is read as
 internal: rydshift: a forwarding enum of a bound by a trait of the standard library's
 internal: rydshift: a binding that throws gives no `Result`
 internal: rydshift: a callback argument the resolver never hands on
@@ -832,6 +839,7 @@ internal: rydshift: a call through a trait object of a receiver other than a ref
 internal: rydshift: a field step of what is no field of the standard library's
 internal: rydshift: `cloned` without the `Clone` it clones by
 internal: rydshift: a `Cow` without the type that owns what it borrows
+internal: rydshift: a `Cow` of a type parameter whose place generic code keeps, of a borrow no conversion is written of
 internal: rydshift: a method of `Cow` without the `ToOwned` it owns by
 internal: rydshift: a method of a formatter without the formatter
 internal: rydshift: a method of a `Debug` builder without the builder

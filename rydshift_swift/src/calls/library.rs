@@ -23,9 +23,11 @@ use crate::types::changed_in_place;
 mod arrays;
 pub(super) mod called;
 mod choices;
+mod kept_buffers;
 mod members;
 mod owned;
 mod pieces;
+mod placed_bytes;
 mod runs;
 mod special;
 
@@ -39,6 +41,12 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        if let Some(placed) = self.placed_bytes_text(function, arguments, span, out) {
+            return placed;
+        }
+        if let Some(kept) = self.kept_buffer_call(function, arguments, span, out) {
+            return kept;
+        }
         let runtime = match library_member(function) {
             LibraryMember::Called(called, panics) => (called, panics),
             LibraryMember::Special(special) => match special {

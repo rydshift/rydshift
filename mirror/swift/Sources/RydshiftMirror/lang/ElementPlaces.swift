@@ -5,7 +5,7 @@
 // alignment, as Rust's dangling buffer does.
 
 /// The layout of a row of elements: each `size` bytes, at `align`.
-public struct ElementRow {
+public struct ElementRow: Sendable {
     public let size: Swift.UInt
     public let align: Swift.UInt
 

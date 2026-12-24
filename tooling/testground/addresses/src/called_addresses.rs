@@ -61,6 +61,10 @@ impl Asked for [u32] {
     }
 }
 
+#[expect(
+    clippy::redundant_closure,
+    reason = "the case hands a closure of its own, which calls the function with what it is lent"
+)]
 fn closures(ends: &[u32; 3]) {
     let start = address(ends);
     println!("applied {}", applied(|end| address(end), &ends[1]) - start);

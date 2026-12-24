@@ -105,15 +105,15 @@ impl<Value: Encode + Decode + Give + Forget> Celled for Mutex<Value> {
         let lock = unsafe { &*at.cast::<Mutex<Value>>() };
         let value = lock.data_ptr().cast_const();
         match act {
-            // SAFETY (each arm that moves the value out): the guard keeps it from everyone else
-            // until the program puts it back.
             Act::Take => match tried(lock.try_lock()) {
                 Some(locked) => {
                     true.encode(output)?;
+                    // SAFETY: the guard keeps the value from others until it is put back.
                     unsafe { moved_out(locked, value, guards, output) }?;
                 }
                 None => false.encode(output)?,
             },
+            // SAFETY: as for `Take`, the guard keeps the value from everyone else.
             Act::Lock => unsafe { moved_out(guarded(lock.lock()), value, guards, output) }?,
             // SAFETY: the program's guard is the last, as only one holds the lock.
             Act::Put | Act::Leave => unsafe {
@@ -205,15 +205,15 @@ impl<Value: Encode + Decode + Give + Forget> Celled for RwLock<Value> {
                 guards.push(Guard::new::<RwLockReadGuard<'_, Value>>(guard));
             }
             Act::Release => drop(guards.pop().ok_or(Malformed::Cell)?),
-            // SAFETY (each arm that moves the value out): the guard keeps it from everyone else
-            // until the program puts it back.
             Act::Take => match tried(lock.try_write()) {
                 Some(written) => {
                     true.encode(output)?;
+                    // SAFETY: the write guard keeps the value from others until it is put back.
                     unsafe { moved_out(written, value, guards, output) }?;
                 }
                 None => false.encode(output)?,
             },
+            // SAFETY: as for `Take`, the write guard keeps the value from everyone else.
             Act::Lock => unsafe { moved_out(guarded(lock.write()), value, guards, output) }?,
             // SAFETY: the program's write guard is the last, as no other borrow lasts beside it.
             Act::Put | Act::Leave => unsafe {

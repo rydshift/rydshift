@@ -86,6 +86,10 @@ struct Picker {
 
 impl Picker {
     /// The same picked through a method, of a pair taken apart where it is taken.
+    #[expect(
+        clippy::type_complexity,
+        reason = "the island function takes this signature as written, which is what crosses"
+    )]
     const fn pick(&self, (first, second): (fn(u32) -> u32, fn(u32) -> u32)) -> fn(u32) -> u32 {
         set_aside!();
         if self.takes_first { first } else { second }

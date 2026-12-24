@@ -19,11 +19,13 @@ mod made;
 pub mod operated;
 mod pointees;
 mod queries;
+mod rekeyed;
 mod replace;
 pub mod tried;
 
 pub use flags::TypeFlags;
 pub use interned::{Ty, Tys};
+pub use rekeyed::Unmapped;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IntType {
@@ -77,11 +79,11 @@ pub enum ArrayLength {
 }
 
 /// An array length that is a const expression: the operation over its operands rustc retained,
-/// a `usize`, which rustc's canonical spelling identifies.
+/// a `usize`, which its key identifies.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct ComputedLength {
     pub expression: Box<crate::expression::Expression>,
-    pub key: String,
+    pub key: crate::call::ConstKey,
 }
 
 impl PartialEq for ComputedLength {

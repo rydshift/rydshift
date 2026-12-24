@@ -92,12 +92,12 @@ extension RawPointers {
         return callable
     }
 
-    /// `fmt::Pointer` of a reference to text: where its first byte lies in the storage of the
-    /// bytes it is a view of, or, where it has none, at the alignment of a byte, as Rust's empty
-    /// string's does, beside its length in bytes.
+    /// `fmt::Pointer` of a reference to text: where it lies (`Str.placedAt`), or, where its bytes
+    /// have no storage, at the alignment of a byte, as Rust's empty string's does, beside its
+    /// length in bytes.
     public enum TextReferenced: PointerWitness {
         public static func fmt(_ value: Str, _ formatter: Formatter) -> FmtResult {
-            formatter.lengthPointer(value.lying ?? 1, value.len)
+            formatter.lengthPointer(value.placedAt ?? 1, value.len)
         }
     }
 

@@ -238,8 +238,7 @@ export function iterMutObjects<T extends object>(
 }
 
 /** `slice::IterMut::into_slice`: what the iterator has not given, lent as its slice was. */
-export function iterMutIntoSlice<T>(iterator: ArrayIter<Ref<T>>): SliceMut<T>;
-export function iterMutIntoSlice<T>(iterator: ArrayIter<T | Ref<T>>): SliceMut<T>;
+export function iterMutIntoSlice<T>(iterator: ArrayIter<Ref<T>> | ArrayIter<T | Ref<T>>): SliceMut<T>;
 export function iterMutIntoSlice<T>(iterator: ArrayIter<T> | ArrayIter<Ref<T>>): SliceMut<T> {
   if (!(iterator instanceof SliceIterMut)) throw new Error("rydshift: a slice's `IterMut` that no slice made");
   return sliceMut<T>(iterator.slice, iterator.front, iterator.back);

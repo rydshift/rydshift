@@ -324,20 +324,22 @@ fn bytes_export(
         held.push_str(reads.get(position).map_or("", String::as_str));
     }
     // A cell one holder lent may hold a borrow of what another holds: every cell of the call
-    // goes home before any holder lets go (`lend/homes.rs`).
-    let holders: Vec<String> = params
-        .iter()
-        .enumerate()
-        .filter(|(_, lend)| {
+    // goes home before any holder lets go, and the holders that end with the call let go in
+    // the batch the cells went home in, the last read first (`lend/homes.rs`).
+    let holders: Vec<String> = exported
+        .order
+        .positions(params.len())
+        .into_iter()
+        .filter(|position| {
             matches!(
-                lend,
-                Lend::Lent {
+                params.get(*position),
+                Some(Lend::Lent {
                     held: HeldFor::Call | HeldFor::Answer,
                     ..
-                }
+                })
             )
         })
-        .map(|(index, _)| format!("&held{index}"))
+        .map(|position| format!("&held{position}"))
         .collect();
     if holders.len() > 1 {
         held.push_str(&format!(

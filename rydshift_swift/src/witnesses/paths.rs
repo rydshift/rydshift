@@ -206,7 +206,13 @@ impl SwiftCodegen<'_> {
                 .next()
                 .is_some_and(|source| text(source.peel_references()))
         {
-            return Some(Some(member(Runtime::OsStrs, "TryIntoStr")));
+            // Text of a view the crate reads where it lies lies where the bytes it views do.
+            let witness = if self.places_viewed_text() {
+                "PlacedTryIntoStr"
+            } else {
+                "TryIntoStr"
+            };
+            return Some(Some(member(Runtime::OsStrs, witness)));
         }
         None
     }
@@ -242,7 +248,12 @@ impl SwiftCodegen<'_> {
                 ));
             }
             return Some(Some(if matches!(held, Type::Std(StdType::String, _)) {
-                os("FromString")
+                // The string's buffer, where it lies where the crate reads where.
+                os(if self.places_viewed_text() {
+                    "PlacedFromString"
+                } else {
+                    "FromString"
+                })
             } else if holding(held, StdType::Box) {
                 os("FromBoxed")
             } else if holding(held, StdType::Cow) {

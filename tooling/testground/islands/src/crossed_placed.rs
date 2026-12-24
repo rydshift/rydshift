@@ -4,8 +4,16 @@
 //! module whose closing brace has code after it on its line. Each export reaches its own function,
 //! which says which module it is in.
 
+#[expect(
+    clippy::duplicate_mod,
+    reason = "the fixture holds two modules of one file, whose exports each reach their own module"
+)]
 #[path = "crossed_placed/shared.rs"]
 pub mod first;
+#[expect(
+    clippy::duplicate_mod,
+    reason = "the fixture holds two modules of one file, whose exports each reach their own module"
+)]
 #[path = "crossed_placed/shared.rs"]
 pub mod second;
 

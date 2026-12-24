@@ -16,6 +16,7 @@ use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::rooted::standard_names;
 use rydshift_ir::island::shim::values::{Families, INTERNAL_FEATURES, program_module};
 use rydshift_ir::link::{BodyWriter, ItemPath, write_library};
+use rydshift_ir::places::PublishedAddressed;
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 use rydshift_ir::{Origin, Release};
@@ -25,6 +26,7 @@ use super::injected::Appending;
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_reach};
 use super::packaging::Kept;
+use super::published_addresses::{keep_imported, published_of};
 use super::unnamed::{self, Unnamed};
 use crate::pipeline::{Analyzed, Resolved};
 use crate::resolve::local_crate_key;
@@ -54,6 +56,9 @@ pub(super) enum Role {
         origin: Origin,
         /// The items a published translation of it does not have.
         absent: BTreeSet<ItemPath>,
+        /// What a published translation of it keeps of shared references, which the crates that
+        /// link it hand its functions as it keeps them.
+        addressed: PublishedAddressed,
     },
 }
 
@@ -198,7 +203,7 @@ impl Callbacks {
                 packaging: Some(packaging),
                 ..
             } => Analyzed::packaged(tcx, packaging.published.clone()),
-            Role::Dependency { origin, absent } => Analyzed::dependency(
+            Role::Dependency { origin, absent, .. } => Analyzed::dependency(
                 tcx,
                 identified_dependency(origin, local_crate_key(tcx)),
                 absent.clone(),
@@ -263,13 +268,18 @@ impl Callbacks {
             && tcx.entry_fn(()).is_none()
         {
             let bodies = resolved.take_bodies();
-            write_library(
-                links,
-                local_crate_key(tcx),
-                &resolved.library(&resolved.locations()),
-                bodies,
-            )
-            .map_err(|message| format!("rydshift: {message}"))?;
+            let locations = resolved.locations();
+            let library = resolved.library(&locations);
+            write_library(links, local_crate_key(tcx), &library, bodies)
+                .map_err(|message| format!("rydshift: {message}"))?;
+            // A published translation's functions keep what its entry says, which the crates that
+            // link it read as this build numbers its items.
+            if let Role::Dependency { addressed, .. } = &self.role
+                && !addressed.is_empty()
+            {
+                let back_end = self.back_end.validated_capabilities()?.name;
+                keep_imported(tcx, links, &library, &back_end, addressed)?;
+            }
         }
         match &self.role {
             // What it wrote out of a crate no other links is never read again.
@@ -300,6 +310,7 @@ impl Callbacks {
                     (
                         &packaging.kept,
                         Kept {
+                            addressed: PublishedAddressed::default(),
                             absent: resolved.absent_paths().to_vec(),
                             features: packaging.features.clone(),
                             failures: resolved.failures().to_vec(),
@@ -334,6 +345,12 @@ impl Callbacks {
                         .map_err(|message| format!("rydshift: {message}"))?;
                 }
                 if let Some((path, mut kept)) = kept {
+                    // The back end kept what the library's functions keep of references as it
+                    // generated them, which its registry entry names by item paths.
+                    if let Some(links) = &self.links {
+                        let back_end = self.back_end.validated_capabilities()?.name;
+                        kept.addressed = published_of(tcx, links, local_crate_key(tcx), &back_end)?;
+                    }
                     kept.files = generation.files;
                     kept.files
                         .extend(generation.island_file.filter(|_| has_island));

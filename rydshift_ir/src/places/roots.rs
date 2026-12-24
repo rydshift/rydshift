@@ -118,11 +118,15 @@ pub fn reborrowed(reference: &Expression) -> &Expression {
     }
 }
 
-/// The borrow `reference` is, where it borrows a temporary.
+/// The borrow `reference` is, where it borrows a temporary or a part of one.
 pub fn borrowed_temporary(reference: &Expression) -> Option<&Expression> {
     let borrow = uncopied(reference);
     match &borrow.kind {
-        ExpressionKind::Borrow { place, .. } if temporary(place) => Some(borrow),
+        ExpressionKind::Borrow { place, .. }
+            if temporary(place) || super::temporary_root(place).is_some() =>
+        {
+            Some(borrow)
+        }
         _ => None,
     }
 }

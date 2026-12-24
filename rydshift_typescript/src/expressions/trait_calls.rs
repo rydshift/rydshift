@@ -57,6 +57,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .filter(|proof| runtime_dictionary(proof.trait_ref.trait_id))
                 .filter_map(|proof| {
                     let record = self.trait_record(proof, span)?;
+                    let record = self.kept_cow_record(record, proof, own.proofs);
                     Some(match own.call {
                         Some(call) => self.held_callable_record(record, proof, call, span),
                         None => record,

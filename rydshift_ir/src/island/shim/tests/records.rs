@@ -366,7 +366,9 @@ fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
         format!("Ok(unsafe {{ {wire}::handle::borrow_placed(placed) }})"),
         format!("Ok(unsafe {{ {wire}::handle::borrow_placed_mut(placed) }})"),
         format!("Ok(unsafe {{ {wire}::handle::borrow_elements(elements) }})"),
-        format!("Ok(unsafe {{ {wire}::handle::borrow_elements_mut(elements) }})"),
+        format!(
+            "Ok({wire}::lend::Changing::lent(unsafe {{ {wire}::handle::borrow_elements_mut(elements) }}))"
+        ),
     ] {
         assert!(moved.contains(&expected), "{expected} in {moved}");
     }

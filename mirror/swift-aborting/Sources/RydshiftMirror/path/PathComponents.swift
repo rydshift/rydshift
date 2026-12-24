@@ -138,12 +138,18 @@ public enum PathComponent {
     public func asOsStr() -> Vec<UInt8> {
         switch self {
         case .Prefix(let prefix): prefix.raw
-        case .RootDir: OsStrs.made([PathComponents.separator])
-        case .CurDir: OsStrs.made([PathComponents.dot])
-        case .ParentDir: OsStrs.made([PathComponents.dot, PathComponents.dot])
+        case .RootDir: PathComponent.rootDir
+        case .CurDir: PathComponent.curDir
+        case .ParentDir: PathComponent.parentDir
         case .Normal(let name): name
         }
     }
+
+    // What a root, a `.` and a `..` view lies in the same storage each time, as Rust's literals do.
+    // Shared across threads safely: each is only read, as nothing changes what an `&OsStr` views.
+    nonisolated(unsafe) static let rootDir = OsStrs.made([PathComponents.separator])
+    nonisolated(unsafe) static let curDir = OsStrs.made([PathComponents.dot])
+    nonisolated(unsafe) static let parentDir = OsStrs.made([PathComponents.dot, PathComponents.dot])
 }
 
 /// Rust's `State`, ordered as its discriminants are; a Unix path starts past `Prefix`.
@@ -167,6 +173,9 @@ public final class PathComponents: Iter<PathComponent> {
     var back: PathState
     /// Where the last component `next_back` gave starts in the path.
     var lastBackStart = 0
+    /// The text the path views, in a program that reads where text lies, beside which each name
+    /// and what `as_path` leaves are kept (`ViewedBytes`).
+    var viewing: ArraySlice<UInt8>?
 
     init(_ path: [UInt8], _ start: Swift.Int, _ end: Swift.Int, _ root: Swift.Bool, _ front: PathState, _ back: PathState) {
         self.path = path
@@ -184,7 +193,17 @@ public final class PathComponents: Iter<PathComponent> {
     }
 
     func copied() -> PathComponents {
-        PathComponents(path, start, end, hasPhysicalRoot, front, back)
+        let copy = PathComponents(path, start, end, hasPhysicalRoot, front, back)
+        copy.viewing = viewing
+        return copy
+    }
+
+    /// `part`, the bytes `range` of the path, kept beside the text they are of where the path
+    /// views text.
+    func placedPart(_ part: Vec<UInt8>, _ range: Range<Swift.Int>) -> Vec<UInt8> {
+        guard let viewing else { return part }
+        let first = viewing.startIndex
+        return ViewedBytes.shared.kept(part, viewing[(first + range.lowerBound)..<(first + range.upperBound)])
     }
 
     func lenBeforeBody() -> Swift.Int {
@@ -204,7 +223,7 @@ public final class PathComponents: Iter<PathComponent> {
         let length = to - from
         if length == 0 || (length == 1 && path[from] == PathComponents.dot) { return nil }
         if length == 2 && path[from] == PathComponents.dot && path[from + 1] == PathComponents.dot { return .ParentDir }
-        return .Normal(OsStrs.made(Array(path[from..<to])))
+        return .Normal(placedPart(OsStrs.made(Array(path[from..<to])), from..<to))
     }
 
     func parseNext() -> (Swift.Int, PathComponent?) {
@@ -240,10 +259,16 @@ public final class PathComponents: Iter<PathComponent> {
 
     /// `as_path`: what is left, trimmed of the separators at an end in the body.
     public func asPath() -> Vec<UInt8> {
+        let range = asPathRange()
+        return placedPart(OsStrs.made(Array(path[range])), range)
+    }
+
+    /// Where what `as_path` gives starts and ends in the path.
+    func asPathRange() -> Range<Swift.Int> {
         let left = copied()
         if left.front == .body { left.trimLeft() }
         if left.back == .body { left.trimRight() }
-        return OsStrs.made(Array(left.path[left.start..<left.end]))
+        return left.start..<left.end
     }
 
     override func nextImpl() -> PathComponent? { step() }
@@ -322,14 +347,17 @@ public final class PathIter: Iter<Vec<UInt8>> {
 /// `path::Ancestors`: the path, then each parent.
 public final class PathAncestors: Iter<Vec<UInt8>> {
     var following: Vec<UInt8>?
+    /// What gives each parent: `Paths.placedParent` where the program reads where text lies.
+    let parentOf: (Vec<UInt8>) -> Vec<UInt8>?
 
-    init(_ following: Vec<UInt8>?) {
+    init(_ following: Vec<UInt8>?, parentOf: @escaping (Vec<UInt8>) -> Vec<UInt8>? = Paths.parent) {
         self.following = following
+        self.parentOf = parentOf
     }
 
     override func nextImpl() -> Vec<UInt8>? {
         let yielded = following
-        following = yielded.flatMap(Paths.parent)
+        following = yielded.flatMap(parentOf)
         return yielded
     }
 }

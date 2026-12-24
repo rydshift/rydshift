@@ -256,7 +256,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `pointer`, of the raw pointer type `ty`, not null where `check` refuses it null.
-    fn pointer_checked(
+    pub(crate) fn pointer_checked(
         &self,
         pointer: JsExpression<'a>,
         check: Option<&NullCheck>,

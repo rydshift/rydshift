@@ -87,10 +87,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             // What the island lends has no place of the program's but where it says it lies.
             if let ExpressionKind::Closure { params, .. } = &method.call.kind {
                 for (position, param) in params.iter().enumerate() {
-                    let placed = method
-                        .inputs
-                        .get(position)
-                        .is_some_and(|(_, handed)| *handed == Handed::Placed);
+                    let placed = method.inputs.get(position).is_some_and(|(_, handed)| {
+                        matches!(handed, Handed::Placed | Handed::Addressed { .. })
+                    });
                     if !placed {
                         self.taint_addressed(param.local);
                     }
@@ -186,6 +185,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 // An island value is a record of the program's that holds its entry, and a value
                 // the island keeps is read as its handle.
                 Handed::Encoded { .. }
+                | Handed::Addressed { .. }
                 | Handed::SharedObject
                 | Handed::IslandValue { .. }
                 | Handed::Kept { .. }

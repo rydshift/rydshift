@@ -237,8 +237,14 @@ impl<'ir> Lowering<'ir, '_> {
         self.plain_selves(
             &mut passed_arguments.values,
             (site.receiver, site.params),
-            arguments,
-            &kept_at,
+            (arguments, &kept_at),
+            span,
+        );
+        self.witnessed_method_cows(
+            &mut passed_arguments.values,
+            (arguments, site.params, site.generics),
+            site.proofs,
+            span,
         );
         let values = &mut passed_arguments.values;
         // A box of `Self` the protocol takes is its `Box`, of the callable the body holds as one.
@@ -356,6 +362,12 @@ impl<'ir> Lowering<'ir, '_> {
             .call(std::mem::take(values))
             .tried();
         let called = self.given_back(called, given, span, out)?;
+        let called = self.given_method_cow(
+            called,
+            (site.output, site.generics, site.proofs),
+            output,
+            span,
+        )?;
         let called = match site.self_ty {
             Some(self_ty) => {
                 self.boxed_selves(called, site.output, self_ty, BoxedToward::Body, span)?

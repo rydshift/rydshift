@@ -1,7 +1,7 @@
 //! Expressions.
 
 use super::body::Block;
-use super::call::{Call, ConstArgument, Proof};
+use super::call::{Call, ComputedKey, ConstArgument, Proof};
 use super::coercion::CoercionKind;
 use super::constructor::StdConstructor;
 use super::format::Piece;
@@ -111,7 +111,7 @@ pub enum ExpressionKind {
     /// The constant of this `key` (`Crate::computed_constant`), where each const parameter of the item
     /// it is written in is what `constants` gives it.
     Computed {
-        key: String,
+        key: ComputedKey,
         constants: Vec<GivenConstant>,
     },
     Local(LocalId),

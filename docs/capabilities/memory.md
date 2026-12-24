@@ -6,6 +6,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | --- | --- | --- | --- | --- |
 | `fixtures::borrowed_wrappers` | held | held | not held | not held |
 | `fixtures::composed_layouts` | held | held | not held | not held |
+| `fixtures_addresses::dangling_elements` | held | held | not held | not held |
 | `fixtures::disjoint_borrows` | held | held | not held | not held |
 | `fixtures_addresses::element_pointers` | held | held | not held | not held |
 | `fixtures::enclosed_sizes` | held | held | not held | not held |
@@ -30,6 +31,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::pointer_format` | held | held | not held | not held |
 | `fixtures::pointer_identity` | held | held | not held | not held |
 | `fixtures::pointer_integers` | held | held | not held | not held |
+| `fixtures_addresses::promoted_constants` | held | held | not held | not held |
 | `fixtures_addresses::raw_objects` | held | held | not held | not held |
 | `fixtures_addresses::raw_pointers` | held | held | not held | not held |
 | `fixtures_addresses::replaced_places` | held | held | not held | not held |
@@ -54,6 +56,8 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::bound_addresses` | held | held | not held | not held |
 | `testground_addresses::called_addresses` | held | held | not held | not held |
 | `testground_addresses::changed_boxes` | held | held | not held | not held |
+| `testground_addresses::copied_addresses` | held | held | not held | not held |
+| `testground_addresses::cow_places` | held | held | not held | not held |
 | `testground_addresses::element_addresses` | held | held | not held | not held |
 | `testground_addresses::generic_cows` | held | held | not held | not held |
 | `testground_addresses::generic_pointers` | held | held | not held | not held |
@@ -74,5 +78,6 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::std_addresses` | held | held | not held | not held |
 | `testground_addresses::trait_addresses` | held | held | not held | not held |
 | `testground::unselected_requirements` | held | held | not held | not held |
+| `testground_addresses::visited_objects` | held | held | not held | not held |
 | `testground::wide_sizes` | held | held | not held | not held |
 | `testground::wrapped_reads` | held | held | not held | not held |

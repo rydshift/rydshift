@@ -18,6 +18,7 @@ mod option_deref;
 mod option_result;
 mod panics;
 mod paths;
+mod placed_ends;
 mod proc_macro;
 mod process;
 mod ranges;
@@ -168,7 +169,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         // A pattern text is searched for is read, wherever it lies.
                         && !(position > 0 && matches!(item, StdItem::String(_)))
                         || is_field(position)
-                        || position == 0 && self.hands_placed_text(item, arguments, output))
+                        || position == 0 && self.hands_placed_text(item, arguments, output)
+                        || self.keeps_viewed_text(item, position))
             })
             .collect();
         let mut values = self.operands_keeping(arguments, &kept);

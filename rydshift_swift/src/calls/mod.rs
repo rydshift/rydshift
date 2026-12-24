@@ -42,6 +42,7 @@ mod options;
 mod panic;
 pub(crate) mod passed;
 mod paths;
+mod placed_views;
 mod proc_macro;
 mod process;
 pub(crate) mod provided;

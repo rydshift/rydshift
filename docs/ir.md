@@ -69,9 +69,12 @@ the text of `rydshift_island`'s sources.
     proofs of those at the arguments its use gives them, of which an impl's record of the bound
     is made, with the constants its use gives the type's own const parameters.
     A constant generic code computes under `generic_const_exprs` is an `ExpressionKind::Computed`:
-    the key of the body its module keeps (`Module::computed`, `Crate::computed_constant`), which is
-    the body's path and its arguments, and what the naming code gives each const parameter of the
-    item the body is written in. One that reads a type parameter is
+    the key of the body its module keeps (`Module::computed`, `Crate::computed_constant`), a
+    `call::ComputedKey` of the item the body is nested in, the body's path and the arguments it is
+    given as typed values, and what the naming code gives each const parameter of the item the
+    body is written in. A constant built of parts and a computed array length are compared and
+    hashed by a `call::ConstKey`: that computed key, or rustc's spelling of an evaluated value.
+    One that reads a type parameter is
     an error where the item is at another type, as only that item is handed its layout.
     A call's `Proof` keeps both its selected concrete trait reference and, when it is handed to a
     generic callee, the callee's declaration-form reference. The latter preserves representation

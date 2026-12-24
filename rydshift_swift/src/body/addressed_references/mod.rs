@@ -11,6 +11,7 @@
 
 pub(crate) mod bound;
 mod bounded;
+pub(crate) mod copied;
 mod elements;
 pub(crate) mod given;
 mod held;

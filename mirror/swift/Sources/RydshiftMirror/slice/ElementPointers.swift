@@ -13,7 +13,7 @@ extension RawPointers {
     /// element, or where that would lie where it has none.
     public static func elementsPointer<Element>(_ slice: MutSlice<Element>) -> MutRef<Element> {
         if slice.count > 0 { return slice.place(0) }
-        guard let row = slice.row else { return pastElements() }
+        guard let row = slice.placedRow else { return pastElements() }
         return pastElements().placed(at: slice.elementPlace(slice.start, row))
     }
 

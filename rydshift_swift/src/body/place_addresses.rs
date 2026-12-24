@@ -5,6 +5,7 @@
 //! reference local of the body was made of (`rydshift_ir::places`).
 
 mod machine;
+mod temporary_parts;
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
@@ -55,6 +56,9 @@ pub(crate) struct PlaceAddresses {
     machine: Option<Box<machine::MachinePlaces>>,
 }
 
+/// Whether a reference to a pointee keeps the place of what it refers to.
+pub(crate) type Keeps<'keeps> = &'keeps dyn Fn(&rydshift_ir::types::Type) -> bool;
+
 impl PlaceAddresses {
     /// What `body` reserves storage for and keeps the places of, named among `names`.
     /// `addressed` and `addressed_mutably` say what a shared and a mutable reference keep the
@@ -62,10 +66,7 @@ impl PlaceAddresses {
     pub(crate) fn of(
         body: &Body,
         names: &mut Names,
-        (addressed, addressed_mutably): (
-            &dyn Fn(&rydshift_ir::types::Type) -> bool,
-            &dyn Fn(&rydshift_ir::types::Type) -> bool,
-        ),
+        (addressed, addressed_mutably): (Keeps<'_>, Keeps<'_>),
     ) -> Self {
         let AddressedPlaces {
             storage,
@@ -226,7 +227,9 @@ impl<'ir> Lowering<'ir, '_> {
         within: Option<Within>,
     ) -> Option<SwiftExpression> {
         if !temporary(place) {
-            return self.place_address(place, within);
+            return self
+                .temporary_part_address(borrow, place, within)
+                .or_else(|| self.place_address(place, within));
         }
         if let Some(size) = self.body.promoted(borrow.span) {
             return Some(self.module.promoted_place(borrow.span, size));

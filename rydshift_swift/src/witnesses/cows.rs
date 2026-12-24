@@ -15,15 +15,17 @@ use crate::swift::Type as SwiftType;
 impl SwiftCodegen<'_> {
     /// Whether a `Cow` handed by value as `handed` to what is declared `declared` is handed as the
     /// `Cow` of the value it borrows: generic code holds a `Cow` of one of its type parameters so,
-    /// and the handed one's borrow keeps where what it borrows lies.
+    /// unless it keeps where what that borrows lies, and the handed one's borrow keeps where what
+    /// it borrows lies.
     pub(crate) fn plain_cow(&self, declared: &Type, handed: &Type) -> bool {
+        let reference = |pointee: &Type| Type::Reference {
+            mutable: false,
+            pointee: Ty::new(pointee.clone()),
+        };
         generic_cow(declared)
-            && cow_borrowed(handed).is_some_and(|borrowed| {
-                self.held_reference(&Type::Reference {
-                    mutable: false,
-                    pointee: Ty::new(borrowed.clone()),
-                })
-            })
+            && !cow_borrowed(declared).is_some_and(|param| self.held_reference(&reference(param)))
+            && cow_borrowed(handed)
+                .is_some_and(|borrowed| self.held_reference(&reference(borrowed)))
     }
 
     /// The type of a borrow of `borrowed` that keeps where it lies, where the crate holds it so.

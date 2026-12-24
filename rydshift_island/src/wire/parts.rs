@@ -139,7 +139,7 @@ pub fn give_vec<Element>(
     give: impl FnMut(Element, &mut Vec<u8>) -> Result<(), TooLong>,
 ) -> Result<(), TooLong> {
     let capacity = elements.capacity();
-    give_elements(elements, output, give)?;
+    give_buffer(elements, output, give)?;
     encode_vector_layout::<Element>(capacity, output)
 }
 
@@ -149,7 +149,23 @@ pub fn give_slice<Element>(
     output: &mut Vec<u8>,
     give: impl FnMut(Element, &mut Vec<u8>) -> Result<(), TooLong>,
 ) -> Result<(), TooLong> {
-    give_elements(elements.into_vec(), output, give)
+    give_buffer(elements.into_vec(), output, give)
+}
+
+/// Writes the elements of a buffer the program is given, which moves with them: in a program
+/// that reads addresses, with where it lies (`allocations::write_island_run`).
+fn give_buffer<Element>(
+    elements: Vec<Element>,
+    output: &mut Vec<u8>,
+    mut give: impl FnMut(Element, &mut Vec<u8>) -> Result<(), TooLong>,
+) -> Result<(), TooLong> {
+    if !super::lent_where::is_addressed() {
+        return give_elements(elements, output, give);
+    }
+    super::allocations::write_island_run(&elements, output)?;
+    elements
+        .into_iter()
+        .try_for_each(|element| give(element, output))
 }
 
 pub fn give_elements<Element>(

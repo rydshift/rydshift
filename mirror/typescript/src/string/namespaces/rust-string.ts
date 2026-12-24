@@ -56,6 +56,7 @@ export {
 	joinBorrowed,
 } from "../remade.ts";
 export { fromUtf8, fromUtf8Unchecked, fromUtf8Lossy, intoBytes } from "../bytes.ts";
+export { placedFromUtf8, placedFromUtf8Unchecked, placedIntoBytes } from "../kept-buffers.ts";
 export { format, display, shown, toString, unspecialized, writeString } from "../format.ts";
 export {
 	extendChars,

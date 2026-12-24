@@ -374,6 +374,10 @@ fn keyed() {
 
 /// What a pattern binds behind a reference inside what it matches lies where that reference says:
 /// in an option, a tuple, a loop's item, a closure's parameter and either side of an alternative.
+#[expect(
+    clippy::useless_vec,
+    reason = "the case reads the addresses of a vector's elements, which lie in its buffer"
+)]
 fn nested() {
     let points = vec![
         Point { x: 1, y: 2 },

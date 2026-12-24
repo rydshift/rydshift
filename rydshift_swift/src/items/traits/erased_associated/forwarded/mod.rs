@@ -6,7 +6,7 @@
 //! of them, where `Any` holds a value of the impl's.
 
 mod adapters;
-mod adts;
+pub(crate) mod adts;
 mod functions;
 mod leaves;
 
@@ -425,6 +425,7 @@ impl SwiftCodegen<'_> {
             declared: RefCell::new(Vec::new()),
             recasters: RefCell::new(Vec::new()),
             functions: RefCell::new(Vec::new()),
+            laid: Vec::new(),
         };
         for (index, requirement) in requirements.iter().enumerate() {
             let Declaration::Function(function) = requirement else {

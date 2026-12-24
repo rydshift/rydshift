@@ -4,8 +4,9 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::item::{Item, Trait, TraitMethod};
+use rydshift_ir::item::{Function, Item, Trait, TraitMethod};
 use rydshift_ir::places::{cow_borrowed, generic_cow};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -29,6 +30,13 @@ impl<'a> TsCodegen<'_, 'a> {
         match &call.item {
             CallItem::Function(symbol) => match self.index.function(*symbol) {
                 Some(callee) => {
+                    let called = self.given_kept_cow(called, callee.function, output);
+                    let called = self.given_witnessed_cow(
+                        called,
+                        (&callee.function.output, &call.proofs),
+                        output,
+                        span,
+                    );
                     self.given_by_generic(called, Some(&callee.function.output), output, span)
                 }
                 None => called,
@@ -38,6 +46,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 ..
             } => match self.declared_method(*method) {
                 Some((_, declared)) => {
+                    let own = call.proofs.get(1..).unwrap_or_default();
+                    let called = self.given_method_cow(called, (*method, own), output, span);
                     self.given_by_generic(called, Some(&declared.output), output, span)
                 }
                 None => called,
@@ -172,14 +182,16 @@ fn reaches_program(proof: &Proof) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// Each of `values`, of `arguments` to `method`, handed as `Self` to the impl `proof` selects
-    /// where that impl is generic over what a `Cow` borrows: a `Cow` whose borrow keeps where what it
-    /// borrows lies as the `Cow` of the value. One handed as its `Ref` keeps its place.
+    /// Each of `values`, of `arguments` to `method` at the call at `span`, handed as `Self` to the
+    /// impl `proof` selects where that impl is generic over what a `Cow` borrows: a `Cow` whose
+    /// borrow keeps where what it borrows lies as the `Cow` of the value, or as the impl's `Cow`
+    /// where it keeps the place too. One handed as its `Ref` keeps its place.
     pub(in crate::expressions) fn plain_selves(
         &self,
         values: &mut [JsExpression<'a>],
         (proof, method): (&Proof, SymbolId),
         arguments: &[&Expression],
+        span: SpanId,
     ) {
         let ProofSource::Local(symbol) = proof.source else {
             return;
@@ -202,13 +214,15 @@ impl<'a> TsCodegen<'_, 'a> {
             });
             let kept = self.requirement_ref(method, Slot::Parameter(position), &argument.ty);
             let handed = std::mem::replace(value, self.js.undefined());
-            *value = self.plain_cow(handed, &declared, &argument.ty, kept);
+            let handed = self.plain_cow(handed, &declared, &argument.ty, kept);
+            *value = self.kept_self_cow(handed, &declared, &argument.ty, kept, (span, position));
         }
     }
 
     /// `value`, of `handed`, as code that declares it `declared` takes it: a `Cow` whose borrow keeps
     /// where what it borrows lies as the `Cow` of the value, where that code is generic over what a
-    /// `Cow` borrows. One handed as its `Ref`, as `kept` says, keeps its place.
+    /// `Cow` borrows and keeps no place of what that borrows. One handed as its `Ref`, as `kept`
+    /// says, keeps its place.
     pub(crate) fn plain_cow(
         &self,
         value: JsExpression<'a>,
@@ -229,7 +243,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let (Some(borrowed), Some(owned)) = (cow_borrowed(handed), owned) else {
             return value;
         };
-        if kept || !held || !generic_cow(declared) {
+        let keeps_param = cow_borrowed(declared).is_some_and(|param| self.addressed_pointee(param));
+        if kept || !held || !generic_cow(declared) || keeps_param {
             return value;
         }
         // Inference would take the type of the borrow for what the `Cow` owns.
@@ -237,6 +252,54 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Cow, "plain"),
             vec![self.compile_type(borrowed), self.compile_type(owned)],
             vec![value],
+        )
+    }
+
+    /// `called`, what a call of `function` gives as `output`, where the function gives a `Cow` of
+    /// one of its type parameters: where it keeps where what that borrows lies, the `Cow` this code
+    /// holds, and where it keeps none but this code's `Cow` does, the function is noted as one that
+    /// must, which the crate's next generation makes it.
+    fn given_kept_cow(
+        &self,
+        called: JsExpression<'a>,
+        function: &Function,
+        output: &Type,
+    ) -> JsExpression<'a> {
+        let (Type::Std(StdType::Cow, declared), Type::Std(StdType::Cow, given)) =
+            (&function.output, output)
+        else {
+            return called;
+        };
+        let (Some(param @ Type::Parameter(_)), [borrowed, owned]) =
+            (declared.first(), given.as_slice())
+        else {
+            return called;
+        };
+        if function.symbol.krate != self.krate.key || !self.addresses_signature(function) {
+            return called;
+        }
+        if !self.addressed_pointee(param) {
+            // A slice keeps its place by its row, which `addressed_pointee` does not count.
+            if self.addressed.own().holds(borrowed) {
+                self.addresses
+                    .borrow_mut()
+                    .through(param.clone(), param.clone());
+            }
+            return called;
+        }
+        // The function holds what it borrows as it was handed it: a `Ref`, or an object, which
+        // lies in itself.
+        if self.addressed_pointee(borrowed) {
+            return self.js.as_type(called, self.compile_type(output));
+        }
+        // What the `Cow` borrows is named as the call names the type parameter.
+        self.js.call_typed(
+            self.runtime_member(RuntimeValue::Cow, "plainGiven"),
+            vec![
+                self.generic_argument_type(borrowed),
+                self.compile_type(owned),
+            ],
+            vec![called],
         )
     }
 }

@@ -4,6 +4,7 @@ use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::places::reborrowed;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -18,7 +19,7 @@ use crate::body::references::without_copy;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::mutable_reference_is_object;
+use crate::types::{Addressing, mutable_reference_is_object};
 
 /// The layout of the value a trait object is made of: the kind the program declares of it, whose
 /// `rust` is the layout and whose `id()` the identity of the value's type, which an error object
@@ -213,17 +214,12 @@ impl<'ir> Lowering<'ir, '_> {
         let address = match pointer {
             Pointer::Shared | Pointer::Mutable => {
                 let address = self.referent_address(operand);
-                // An object the crate reads the address of, made of a part of what a reference
-                // refers to, lies where the referent does once its reference keeps that.
                 if address.is_none()
-                    && let ExpressionKind::Borrow { place, .. } =
-                        &without_copy(operand.unscoped()).kind
                     && let Type::Reference {
                         pointee: object, ..
                     } = ty
-                    && self.module.context.addressed.own().holds(object)
                 {
-                    self.reached_through(place, concrete);
+                    self.object_reached_through(operand, concrete, object);
                 }
                 address
             }
@@ -260,6 +256,27 @@ impl<'ir> Lowering<'ir, '_> {
             address,
         };
         self.made_trait_object(principal, proof, making, ty, span, out)
+    }
+
+    /// The object of type `object`, made of `operand`, a reference to `concrete` of no place Swift
+    /// names, lies where what holds it does once that is addressed: the holder of the part a borrow
+    /// is of, or `concrete`, where the reference is one that keeps its place then.
+    fn object_reached_through(&self, operand: &Expression, concrete: &Type, object: &Type) {
+        if let ExpressionKind::Borrow { place, .. } =
+            &without_copy(reborrowed(operand.unscoped())).kind
+        {
+            if self.module.context.addressed.own().holds(object) {
+                self.reached_through(place, concrete);
+            }
+        } else if self.module.pointer_addressing(concrete) == Some(Addressing::Valued)
+            && !self.module.addressed_pointee(concrete)
+        {
+            self.module
+                .context
+                .addresses
+                .borrow_mut()
+                .through(concrete.clone(), object.clone());
+        }
     }
 
     /// The trait object of `ty` of `principal` that `making` says, whose impl `proof` selects.

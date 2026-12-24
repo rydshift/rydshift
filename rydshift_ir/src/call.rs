@@ -8,10 +8,13 @@ use super::std_item::item::StdItem;
 use super::symbol::{CallerLocation, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 
+mod const_key;
 pub mod proofs;
 mod std_method_paths;
 pub mod std_methods;
 pub mod supertraits;
+
+pub use const_key::{ComputedKey, ConstKey};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Call {
@@ -306,8 +309,8 @@ pub enum ConstArgument {
     /// values and of scalars.
     Built {
         expression: Box<super::expression::Expression>,
-        /// rustc's canonical spelling, which identifies this structural constant.
-        key: String,
+        /// What identifies this constant.
+        key: ConstKey,
     },
 }
 

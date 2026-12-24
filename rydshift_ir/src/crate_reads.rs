@@ -1,7 +1,7 @@
 //! What a crate is read for: its modules with those of the crates it links, its island
 //! instances, its computed constants and layouts, and the crates it links taken out and put back.
 
-use crate::call::TypeIdentity;
+use crate::call::{ComputedKey, TypeIdentity};
 use crate::island::home::{Island, Reached};
 use crate::item::{Code, Item};
 use crate::layout::{self, Layouts};
@@ -47,19 +47,19 @@ impl Crate {
 
     /// The computed constant with this key: the crate's own, or one of a crate it links, which is
     /// read only where the crate has none.
-    pub fn computed_constant(&self, key: &str) -> Result<Option<&ComputedConst>, String> {
+    pub fn computed_constant(&self, key: &ComputedKey) -> Result<Option<&ComputedConst>, String> {
         let own = self
             .modules
             .iter()
             .flat_map(|module| &module.computed)
-            .find(|computed| computed.key == key);
+            .find(|computed| computed.key == *key);
         if own.is_some() {
             return Ok(own);
         }
         Ok(self
             .all_modules()?
             .flat_map(|module| &module.computed)
-            .find(|computed| computed.key == key))
+            .find(|computed| computed.key == *key))
     }
 
     /// The crate `key` links, when it is not the crate itself.

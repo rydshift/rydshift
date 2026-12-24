@@ -25,6 +25,26 @@ use crate::types::mutable_reference_is_object;
 use crate::types::passed::WrittenFor;
 
 impl<'ir> SwiftCodegen<'ir> {
+    /// `value`, a `ty` as its codec reads it, as the program holds it: each slice inside it whose
+    /// addresses the program reads a window of its elements, which lie where the island says.
+    fn held_by_program(&self, value: Expression, ty: &Type, place: SpanId) -> Option<Expression> {
+        let own = self.called_by_program(|| self.swift_type(ty, Some(place)))?;
+        let plain = self.called_by_program(|| {
+            self.written_for(WrittenFor::Values, || self.swift_type(ty, Some(place)))
+        })?;
+        if own == plain {
+            return Some(value);
+        }
+        let held = recast(value, &plain, &own, &|_, _| false);
+        if held.is_none() {
+            self.error(
+                place,
+                "rydshift: a value an island hands a method of the program's that the program holds as nothing it is read as",
+            );
+        }
+        held
+    }
+
     /// What the island lends to change behind a mutable reference of type `ty`, which it moved to
     /// the program for the call: the reference `name` is bound to, made of what the input of
     /// `call` holds, and what writes what is there to its `left` as the call ends.
@@ -78,10 +98,9 @@ impl<'ir> SwiftCodegen<'ir> {
         // What the island lends has no place of the program's but where it says it lies.
         if let ExpressionKind::Closure { params, .. } = &method.call.kind {
             for (position, param) in params.iter().enumerate() {
-                let placed = method
-                    .inputs
-                    .get(position)
-                    .is_some_and(|(_, handed)| *handed == Handed::Placed);
+                let placed = method.inputs.get(position).is_some_and(|(_, handed)| {
+                    matches!(handed, Handed::Placed | Handed::Addressed { .. })
+                });
                 if !placed {
                     lowering.taint_addressed(param.local);
                 }
@@ -143,17 +162,27 @@ impl<'ir> SwiftCodegen<'ir> {
                 left.push(Statement::Expression(write));
                 continue;
             }
-            let lent_where = (*handed == Handed::Placed).then(|| {
+            let read_where = || {
+                Runtime::Island(IslandType::LentWhere)
+                    .value()
+                    .call_labelled("reading", inout(input()))
+                    .tried()
+            };
+            // Where a reference the program holds at no place lies is stepped past: text, among
+            // them, says where it lies itself.
+            let held = self.held_reference(ty);
+            if *handed == Handed::Placed && !held {
+                statements.push(Statement::Assign {
+                    target: Expression::name("_"),
+                    value: read_where(),
+                });
+            }
+            let lent_where = (*handed == Handed::Placed && held).then(|| {
                 let name = lowering.fresh("lentWhere");
                 statements.push(Statement::Let {
                     name: name.clone(),
                     ty: None,
-                    value: Some(
-                        Runtime::Island(IslandType::LentWhere)
-                            .value()
-                            .call_labelled("reading", inout(input()))
-                            .tried(),
-                    ),
+                    value: Some(read_where()),
                 });
                 Expression::Name(name)
             });
@@ -188,6 +217,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 // the island keeps is read as its handle.
                 Handed::Encoded { .. }
                 | Handed::Placed
+                | Handed::Addressed { .. }
                 | Handed::SharedObject
                 | Handed::IslandValue { .. }
                 | Handed::Kept { .. }
@@ -209,6 +239,24 @@ impl<'ir> SwiftCodegen<'ir> {
                         .call(vec![inout(input())])
                         .tried()
                 }
+            };
+            // What a codec reads is held as the program holds it.
+            let value = match handed {
+                Handed::Encoded { .. } | Handed::Placed | Handed::Addressed { .. } => {
+                    let read = match ty {
+                        Type::Reference { pointee, .. } if self.held_reference(ty) => &**pointee,
+                        _ => ty,
+                    };
+                    self.held_by_program(value, read, place)?
+                }
+                Handed::Formatter
+                | Handed::Proxy { .. }
+                | Handed::SharedObject
+                | Handed::IslandValue { .. }
+                | Handed::Kept { .. }
+                | Handed::Changed(_)
+                | Handed::Given
+                | Handed::Lent => value,
             };
             // What the island lends lies where it says, or at no place of the program's.
             let value = match ty {

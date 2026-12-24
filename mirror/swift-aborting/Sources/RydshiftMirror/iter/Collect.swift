@@ -386,3 +386,35 @@ extension Iter {
         return .ok(text)
     }
 }
+
+extension Iter {
+    public func collectOptionString() -> RustString? where Item == Box<Str>? {
+        let shunt = Shunt(self, optionBranch, someOf)
+        let text = shunt.collectString()
+        return shunt.residual == nil ? text : nil
+    }
+
+    public func collectResultString<Failure>() -> RustResult<RustString, Failure>
+    where Item == RustResult<Box<Str>, Failure> {
+        let shunt = Shunt(self, resultBranch, okOf)
+        let text = shunt.collectString()
+        if let failure = shunt.residual { return .err(failure) }
+        return .ok(text)
+    }
+}
+
+extension Iter {
+    public func collectOptionString() -> RustString? where Item == Cow<Str, RustString>? {
+        let shunt = Shunt(self, optionBranch, someOf)
+        let text = shunt.collectString()
+        return shunt.residual == nil ? text : nil
+    }
+
+    public func collectResultString<Failure>() -> RustResult<RustString, Failure>
+    where Item == RustResult<Cow<Str, RustString>, Failure> {
+        let shunt = Shunt(self, resultBranch, okOf)
+        let text = shunt.collectString()
+        if let failure = shunt.residual { return .err(failure) }
+        return .ok(text)
+    }
+}

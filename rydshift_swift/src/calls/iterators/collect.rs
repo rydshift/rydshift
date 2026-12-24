@@ -157,7 +157,14 @@ impl<'ir> Lowering<'ir, '_> {
                     ) || matches!(part, Type::Std(StdType::Cow | StdType::Box, parts) if parts.first() == Some(&Type::Str))
                 }) =>
             {
-                "String"
+                // Where the crate reads where text lies, a first `Cow` that borrows is copied.
+                if gathered_item.is_some_and(|part| matches!(part, Type::Std(StdType::Cow, _)))
+                    && self.module.places_viewed_text()
+                {
+                    "PlacedString"
+                } else {
+                    "String"
+                }
             }
             Type::Never
             | Type::Bool

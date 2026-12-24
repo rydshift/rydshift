@@ -5,6 +5,9 @@
 //! are lent text where it lies.
 
 pub mod byte_closures;
+pub mod closure_text;
+pub mod kept_buffers;
 pub mod lent_text;
 pub mod text_addresses;
+pub mod text_made;
 pub mod text_pieces;

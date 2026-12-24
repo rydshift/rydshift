@@ -94,6 +94,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         {
                             Handed::Placed
                         }
+                        (false, Access::Moved | Access::Copied)
+                            if self.resolver.moves_placed(held) =>
+                        {
+                            Handed::Addressed { access }
+                        }
                         (false, _) => Handed::Encoded { access },
                         (true, Access::Moved | Access::Copied) => Handed::Given,
                         (true, Access::Shared | Access::Mutable) => Handed::Lent,

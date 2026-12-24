@@ -35,6 +35,19 @@ export {
 	withFileName,
 	withTrailingSep,
 } from "../path.ts";
+export {
+	placedAncestors,
+	placedComponents,
+	placedExtension,
+	placedFileName,
+	placedFilePrefix,
+	placedFileStem,
+	placedIter,
+	placedParent,
+	placedStripPrefix,
+	placedTrimPrefix,
+	placedTrimTrailingSep,
+} from "../placed-paths.ts";
 export { collectPaths, extendPathsViewed } from "../accumulate.ts";
 export {
 	CloneBytes as Clone,

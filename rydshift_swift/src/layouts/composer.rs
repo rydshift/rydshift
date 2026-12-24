@@ -153,7 +153,7 @@ pub(super) fn canonical(recipe: &LayoutRecipe, atoms: &mut Vec<ArgumentLayout>) 
             .iter()
             .map(|piece| match piece {
                 NamePiece::Text(written) => NamePiece::Text(written.clone()),
-                NamePiece::Part(part) => NamePiece::Part(canonical(part, atoms)),
+                NamePiece::Part(part) => NamePiece::Part(Box::new(canonical(part, atoms))),
             })
             .collect()
     };
@@ -328,7 +328,7 @@ impl Composer<'_, '_> {
                         if position > 0 {
                             pieces.push(NamePiece::Text(", ".to_owned()));
                         }
-                        pieces.push(NamePiece::Part(part.clone()));
+                        pieces.push(NamePiece::Part(Box::new(part.clone())));
                     }
                     let close = if parts.len() == 1 { ",)" } else { ")" };
                     pieces.push(NamePiece::Text(close.to_owned()));
@@ -347,7 +347,7 @@ impl Composer<'_, '_> {
                 Read::DropFree => self.read(element, read)?,
                 Read::Name => self.named(&[
                     NamePiece::Text("[".to_owned()),
-                    NamePiece::Part((**element).clone()),
+                    NamePiece::Part(element.clone()),
                     NamePiece::Text(format!("; {count}]")),
                 ])?,
             },

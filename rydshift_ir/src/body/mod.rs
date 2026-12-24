@@ -4,7 +4,8 @@ mod borrows;
 mod layouts;
 
 pub use borrows::{
-    BorrowedArray, BoundElement, BoundPart, BoundWithin, HandedBorrow, PlacedBorrow, PromotedBorrow,
+    BorrowedArray, BoundElement, BoundPart, BoundWithin, HandedBorrow, ParamReferent, PlacedBorrow,
+    PromotedBorrow, ValueReferent,
 };
 pub use layouts::{ElementLayout, HandedBytes, HandedLayout, LaidElements, OperandRow};
 
@@ -163,6 +164,12 @@ pub struct Body {
     /// How the elements lie of each slice a call hands as a reference to a type parameter.
     #[serde(default)]
     pub operand_rows: Vec<OperandRow>,
+    /// What each closure parameter that is a shared reference refers to, as it is laid out.
+    #[serde(default)]
+    pub param_referents: Vec<ParamReferent>,
+    /// The same of each parameter of a function of the program's made a value.
+    #[serde(default)]
+    pub value_referents: Vec<ValueReferent>,
 }
 
 /// What a call at `span` hands, while it runs, a method of the program's impl of another crate's
@@ -205,6 +212,26 @@ impl Body {
         found.all(|other| other == first).then_some(*first)
     }
 
+    /// How what the closure parameter `local` refers to is laid out, where it is a shared
+    /// reference to a sized value.
+    pub fn param_referent(&self, local: LocalId) -> Option<BoundWithin> {
+        self.param_referents
+            .iter()
+            .find(|referent| referent.local == local)
+            .map(|referent| referent.within)
+    }
+
+    /// How what the parameter at `position` of the function made a value at `span` refers to is
+    /// laid out, where every value made there says the same.
+    pub fn value_referent(&self, span: SpanId, position: usize) -> Option<&ValueReferent> {
+        let mut found = self
+            .value_referents
+            .iter()
+            .filter(|referent| referent.span == span && referent.position == position);
+        let first = found.next()?;
+        found.all(|other| other == first).then_some(first)
+    }
+
     /// How the elements lie that the call of a standard getter at `span` gives references to.
     pub fn element_layout(&self, span: SpanId) -> Option<ElementLayout> {
         self.element_layouts
@@ -237,8 +264,28 @@ impl Body {
     pub fn operand_row(&self, span: SpanId, position: usize) -> Option<&LaidElements> {
         self.operand_rows
             .iter()
-            .find(|row| row.span == span && row.position == position)
+            .find(|row| row.span == span && row.position == position && row.nested.is_none())
             .map(|row| &row.elements)
+    }
+
+    /// How the elements lie of `borrowed`, the slice a `Cow` borrows that the call at `span` hands
+    /// inside the operand at `position`, generic code holding the `Cow` as a type parameter's
+    /// value: the operand's own row where the `Cow` is the operand, or behind a reference.
+    pub fn nested_row(
+        &self,
+        span: SpanId,
+        position: usize,
+        borrowed: &crate::types::Type,
+    ) -> Option<&LaidElements> {
+        self.operand_rows
+            .iter()
+            .find(|row| {
+                row.span == span
+                    && row.position == position
+                    && row.nested.as_ref() == Some(borrowed)
+            })
+            .map(|row| &row.elements)
+            .or_else(|| self.operand_row(span, position))
     }
 
     /// What the call at `span` hands the program's members the code it calls reaches.
@@ -313,6 +360,8 @@ impl Body {
             handed_layouts: Vec::new(),
             generic_operands: Vec::new(),
             operand_rows: Vec::new(),
+            param_referents: Vec::new(),
+            value_referents: Vec::new(),
             value: Expression {
                 kind: ExpressionKind::Literal(Literal::Unit),
                 ty: Type::Unit,

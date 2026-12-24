@@ -6,7 +6,8 @@ import type { Hasher } from "../hash/hash.ts";
 import { address as objectAddress } from "../lang/address.ts";
 import type { Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Rc } from "../rc/rc.ts";
-import { address, countedAddress, ordered } from "./ptr.ts";
+import { countedAddress } from "./pointer-traits.ts";
+import { address, ordered } from "./ptr.ts";
 
 /** A pointer to a trait object of a callable: the callable, which is an object of its own. */
 type Callable = object | null;

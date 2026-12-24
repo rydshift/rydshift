@@ -330,7 +330,8 @@ fn form_within<'tcx>(
                 Container::ControlFlow
             } else if item(sym::Vec) {
                 Container::Vector
-            } else if let Some(fields) = record_fields(tcx, ty) {
+            } else {
+                let fields = record_fields(tcx, ty)?;
                 if within.contains(&adt.did()) {
                     return None;
                 }
@@ -345,8 +346,6 @@ fn form_within<'tcx>(
                 );
                 within.pop();
                 return form;
-            } else {
-                return None;
             };
             let parts = match container {
                 Container::Result | Container::ControlFlow => arguments.types().take(2).collect(),

@@ -17,6 +17,9 @@ export {
 	itemsOf,
 	mapRemaining,
 	variantOf,
+	takenBy as taken,
+} from "../closure.ts";
+export {
 	mapInPlace,
 	mapInner,
 	mapChainFirst,
@@ -29,8 +32,7 @@ export {
 	mapShared,
 	mapWeak,
 	mapSliceInPlace,
-	takenBy as taken,
-} from "../closure.ts";
+} from "../held-in-place.ts";
 export {
 	mapBorrowed,
 	mapDeque,

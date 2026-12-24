@@ -146,8 +146,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ty: Ty<'tcx>,
         span: Span,
     ) -> Expression {
-        if let TyKind::FnDef(..) = ty.kind() {
+        if let TyKind::FnDef(def_id, _) = ty.kind() {
             self.resolver.record_function_value(self.owner, ty, span);
+            if self.resolver.is_user(*def_id) {
+                self.record_value_referents(id, ty, span);
+            }
         }
         let kind = self.function_named(id, ty, span);
         let mut written = self.ty(ty, span);

@@ -143,7 +143,10 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
                 items.extend(resolve_generic_constant(resolver, def_id).map(Item::Function));
             }
             DefKind::Const | DefKind::Static { .. } => {
-                items.extend(resolve_constant(resolver, def_id).map(Item::Constant));
+                items.extend(
+                    resolve_constant(resolver, def_id)
+                        .map(|constant| Item::Constant(Box::new(constant))),
+                );
             }
             DefKind::Trait => items.extend(resolve_trait(resolver, def_id).map(Item::Trait)),
             DefKind::Impl { .. } => items.extend(resolve_impl(resolver, def_id).map(Item::Impl)),

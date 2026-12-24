@@ -1,5 +1,6 @@
 // The `PathComponent` namespace, of `path::Component`.
 export { componentBytes as asOsStr } from "../components.ts";
+export { placedComponentBytes as placedAsOsStr } from "../placed-paths.ts";
 export {
 	CloneComponent as Clone,
 	CloneComponent as Copy,

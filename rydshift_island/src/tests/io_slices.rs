@@ -7,9 +7,12 @@ use std::vec::Vec;
 use crate::wire::lent_out::lend_io_slices;
 use crate::wire::{Decode, Encode, Input, Malformed};
 
+/// What an element views: a run of a buffer, as `(buffer, start, length)`, or bytes of its own.
+type View<'bytes> = Result<(u64, u64, u64), &'bytes [u8]>;
+
 /// What the program leaves: each buffer's bytes, then what each element views, as
 /// `(buffer, start, length)` or bytes of its own.
-fn left(buffers: &[&[u8]], views: &[Result<(u64, u64, u64), &[u8]>]) -> Vec<u8> {
+fn left(buffers: &[&[u8]], views: &[View<'_>]) -> Vec<u8> {
     let mut left = Vec::new();
     for buffer in buffers {
         assert!(buffer.encode(&mut left).is_ok());
@@ -68,7 +71,7 @@ fn the_program_writes_into_the_buffers_and_moves_what_each_views() {
 
 #[test]
 fn a_view_past_its_buffer_or_over_another_is_malformed() {
-    let refused = |views: &[Result<(u64, u64, u64), &[u8]>]| {
+    let refused = |views: &[View<'_>]| {
         let mut first = [0_u8; 4];
         let mut second = [0_u8; 2];
         let mut buffers = [IoSliceMut::new(&mut first), IoSliceMut::new(&mut second)];
@@ -108,6 +111,6 @@ fn a_buffer_handed_to_write_is_written_as_the_bytes_it_views() {
             .encode(&mut handed)
             .is_ok()
     );
-    assert!((&bytes[..3]).encode(&mut viewed).is_ok());
+    assert!(bytes[..3].encode(&mut viewed).is_ok());
     assert_eq!(handed, viewed);
 }

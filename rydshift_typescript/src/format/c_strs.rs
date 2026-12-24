@@ -7,6 +7,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::c_str::{CStrFunction, CStrLowering, CStrText};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -63,8 +64,17 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        // A view, or the text of one, keeps where its bytes lie where the crate reads where text does.
+        let placed = self.placed_c_str_member(function);
+        let mut values = values;
+        if placed.is_some() {
+            values.extend(self.view_bytes_operands(StdItem::CStr(function), arguments, span));
+        }
         let call = |name: &str, values: Vec<JsExpression<'a>>| {
-            js.call(self.runtime_member(RuntimeValue::CStr, name), values)
+            js.call(
+                self.runtime_member(RuntimeValue::CStr, placed.unwrap_or(name)),
+                values,
+            )
         };
         match function.lowering() {
             CStrLowering::Same => match values.into_iter().next() {

@@ -12,6 +12,7 @@ use rydshift_ir::island::manifest::{Unit, unit_name};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::link::ItemPath;
+use rydshift_ir::places::PublishedAddressed;
 use rydshift_ir::plugin::{Islands, Options};
 use rydshift_ir::translation::{Declared, Translation};
 use rydshift_ir::{Origin, Release};
@@ -115,7 +116,11 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             let generator = Generator::of(&generating.capabilities);
             let interface = generating.translation.interface();
             match dependency_origin(rustc_args, crate_name, &interface, generator) {
-                Ok((origin, absent)) => Some(Role::Dependency { origin, absent }),
+                Ok((origin, absent, addressed)) => Some(Role::Dependency {
+                    origin,
+                    absent,
+                    addressed,
+                }),
                 Err(message) => {
                     eprintln!("error: {message}");
                     return ExitCode::FAILURE;
@@ -317,15 +322,16 @@ fn compiled(rustc_args: &[String]) -> Option<Compiled<'_>> {
 }
 
 /// Where the generated code of the dependency these rustc arguments compile is: the package
-/// the registry has a translation of it in, with the items that translation does not have, or
-/// else a directory of the output named for the crate and its version. Once rustc exposes the
-/// stable crate key, the callback appends it so distinct instances never share an output path.
+/// the registry has a translation of it in, with the items that translation does not have and
+/// what its functions keep of shared references, or else a directory of the output named for the
+/// crate and its version. Once rustc exposes the stable crate key, the callback appends it so
+/// distinct instances never share an output path.
 fn dependency_origin(
     rustc_args: &[String],
     crate_name: &str,
     interface: &Chosen,
     generator: Generator<'_>,
-) -> Result<(Origin, BTreeSet<ItemPath>), String> {
+) -> Result<(Origin, BTreeSet<ItemPath>, PublishedAddressed), String> {
     let version = std::env::var("CARGO_PKG_VERSION").map_err(|error| {
         format!(
             "rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}"
@@ -345,12 +351,14 @@ fn dependency_origin(
                 version,
             }),
             entry.absent()?,
+            entry.addressed()?,
         )),
         None => Ok((
             Origin::Dependency {
                 directory: format!("{crate_name}-{version}"),
             },
             BTreeSet::new(),
+            PublishedAddressed::default(),
         )),
     }
 }

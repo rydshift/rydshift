@@ -1,7 +1,9 @@
 //! Collecting into `Option<C>` or `Result<C, E>` builds `C` from the items before the one that
 //! stops it, drops the rest of the iterator, then drops what it built. A map or a set of the
-//! tree sorts what it is built from and keeps the last of equal keys.
+//! tree sorts what it is built from and keeps the last of equal keys. A string is gathered so from
+//! each kind of text item.
 
+use std::borrow::Cow;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
 use std::future::{Future, ready};
@@ -109,6 +111,64 @@ pub fn main() {
     drop(polled);
     let unpolled = ready(Noisy(31));
     drop(unpolled);
+    texts_collected();
+}
+
+/// Text gathered into `Option<String>` and `Result<String, E>` from characters, borrowed
+/// characters, borrowed and boxed text, strings and cows of text: what the items before the one
+/// that stops it make, which items were taken, and the room of the string a cow first makes.
+fn texts_collected() {
+    let chars: Option<String> = [Some('a'), None, Some('b')]
+        .into_iter()
+        .inspect(|item| println!("char {item:?}"))
+        .collect();
+    let lent: Option<String> = ['a', 'b'].iter().map(Some).collect();
+    let strs: Option<String> = [Some("ab"), None, Some("cd")]
+        .into_iter()
+        .inspect(|item| println!("str {item:?}"))
+        .collect();
+    let all_strs: Result<String, u8> = [Ok("ab"), Ok("cd")].into_iter().collect();
+    println!("{chars:?} {lent:?} {strs:?} {all_strs:?}");
+    let strings: Result<String, u8> = [Ok(String::from("ab")), Err(1), Ok(String::from("cd"))]
+        .into_iter()
+        .inspect(|item| println!("string {item:?}"))
+        .collect();
+    let all_strings: Option<String> = [Some(String::from("ab")), Some(String::from("cd"))]
+        .into_iter()
+        .collect();
+    let boxes: Result<String, u8> = [Ok(Box::<str>::from("ab")), Err(2), Ok(Box::from("cd"))]
+        .into_iter()
+        .inspect(|item| println!("box {item:?}"))
+        .collect();
+    let all_boxes: Option<String> = [Some(Box::<str>::from("ab")), Some(Box::from("cd"))]
+        .into_iter()
+        .collect();
+    println!("{strings:?} {all_strings:?} {boxes:?} {all_boxes:?}");
+    let cows: Option<String> = [Some(Cow::Borrowed("ab")), None, Some(Cow::Borrowed("cd"))]
+        .into_iter()
+        .inspect(|item| println!("cow {item:?}"))
+        .collect();
+    let all_cows: Option<String> = [Some(Cow::Borrowed("ab")), Some(Cow::Owned("cd".to_owned()))]
+        .into_iter()
+        .collect();
+    let cow_results: Result<String, u8> =
+        [Ok(Cow::Borrowed("ab")), Err(3), Ok(Cow::Borrowed("cd"))]
+            .into_iter()
+            .inspect(|item| println!("cow result {item:?}"))
+            .collect();
+    let all_cow_results: Result<String, u8> = [Ok(Cow::Borrowed("ab")), Ok(Cow::Borrowed("cd"))]
+        .into_iter()
+        .collect();
+    println!("{cows:?} {all_cows:?} {cow_results:?} {all_cow_results:?}");
+    let borrowed: Option<String> = [Some(Cow::Borrowed("abc"))].into_iter().collect();
+    let mut spare = String::with_capacity(16);
+    spare.push_str("ab");
+    let owned: Result<String, u8> = [Ok(Cow::<str>::Owned(spare))].into_iter().collect();
+    println!(
+        "room {:?} {:?}",
+        borrowed.as_ref().map(String::capacity),
+        owned.as_ref().map(String::capacity)
+    );
 }
 
 pub async fn panic_case_ready_polled_twice() {

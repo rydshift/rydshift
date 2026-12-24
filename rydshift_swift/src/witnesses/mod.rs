@@ -11,6 +11,8 @@ mod clones;
 mod collections;
 mod conversion_members;
 mod conversions;
+mod cow_forms;
+mod cow_views;
 mod cows;
 mod defaults;
 pub(crate) mod descriptors;

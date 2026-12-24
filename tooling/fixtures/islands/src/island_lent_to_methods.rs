@@ -235,6 +235,10 @@ impl Read for Spread {
 
 /// Reads a source by one vectored read into two buffers: what it read, the buffers, and what each
 /// element views once it returns.
+#[expect(
+    clippy::type_complexity,
+    reason = "the island function takes this signature as written, which is what crosses"
+)]
 pub fn spread<Source: Read>(
     source: &mut Source,
 ) -> io::Result<(usize, Vec<u8>, Vec<u8>, Vec<Vec<u8>>)> {

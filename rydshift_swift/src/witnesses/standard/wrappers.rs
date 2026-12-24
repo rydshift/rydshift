@@ -48,6 +48,13 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Box, held)
                 if witnessed == Witnessed::Clone && held.first() == Some(&Type::Str) =>
             {
+                // Where the crate reads where text lies, the copy is in storage of its own.
+                if self.places_viewed_text() {
+                    return Some(
+                        runtime_type(Runtime::RustString, Vec::new())
+                            .member("BoxedTextClone", Vec::new()),
+                    );
+                }
                 let text = self.primitive_witness(Runtime::Str, &Type::Str, witnessed, span)?;
                 Some(self.swift_type(ty, Some(span))?.member(name, vec![text]))
             }

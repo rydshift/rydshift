@@ -21,12 +21,18 @@ Suites built with a setting of `rydshift.toml`, or with a decision only some bac
 | `fixtures_numbers::wide_crossings` | held | n/a | n/a | n/a |
 | `fixtures_numbers::wide_integers` | held | n/a | n/a | n/a |
 | `fixtures_strings::ascii_offsets` | held | n/a | n/a | n/a |
+| `fixtures_generic_addresses::erased_receivers` | held | held | not held | not held |
 | `fixtures_generic_addresses::generic_guards` | held | held | not held | not held |
 | `fixtures_generic_addresses::generic_places` | held | held | not held | not held |
 | `fixtures_generic_addresses::generic_ranges` | held | held | not held | not held |
+| `fixtures_generic_addresses::recorded_values` | held | held | not held | not held |
+| `fixtures_generic_addresses::stream_offsets` | held | held | not held | not held |
 | `fixtures_text_addresses::byte_closures` | held | held | not held | not held |
+| `fixtures_text_addresses::closure_text` | held | held | not held | not held |
+| `fixtures_text_addresses::kept_buffers` | held | held | not held | not held |
 | `fixtures_text_addresses::lent_text` | held | held | not held | not held |
 | `fixtures_text_addresses::text_addresses` | held | held | not held | not held |
+| `fixtures_text_addresses::text_made` | held | held | not held | not held |
 | `fixtures_text_addresses::text_pieces` | held | held | not held | not held |
 | `fixtures_translation::bounds` | held | held | not held | not held |
 | `fixtures_translation::by_attribute` | held | held | not held | not held |
@@ -47,8 +53,11 @@ Suites built with a setting of `rydshift.toml`, or with a decision only some bac
 | `testground_numbers::held_checked` | held | n/a | n/a | n/a |
 | `testground_numbers::held_numbers` | held | n/a | n/a | n/a |
 | `testground_text_addresses::bytes_called` | held | held | not held | not held |
+| `testground_text_addresses::closure_text_placed` | held | held | not held | not held |
+| `testground_text_addresses::kept_buffers_placed` | held | held | not held | not held |
 | `testground_text_addresses::lent_to_closures` | held | held | not held | not held |
 | `testground_text_addresses::text_lent_placed` | held | held | not held | not held |
+| `testground_text_addresses::text_made_placed` | held | held | not held | not held |
 | `testground_text_addresses::text_pieces_placed` | held | held | not held | not held |
 | `testground_text_addresses::text_placed` | held | held | not held | not held |
 | `testground_wide_atomics::wide_atomic_ops` | held | held | not held | not held |

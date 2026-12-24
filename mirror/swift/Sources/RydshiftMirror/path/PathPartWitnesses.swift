@@ -238,7 +238,7 @@ extension PathAncestors {
 
     public enum Clone: CloneWitness {
         public static func clone(_ value: PathAncestors, at location: Location) throws(Panic) -> PathAncestors {
-            PathAncestors(value.following)
+            PathAncestors(value.following, parentOf: value.parentOf)
         }
     }
 

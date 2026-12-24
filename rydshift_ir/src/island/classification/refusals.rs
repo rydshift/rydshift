@@ -50,6 +50,10 @@ pub enum CannotCross {
     CodeAfterModule,
     /// Its impl is not source the export could name it through.
     ImplFromMacro,
+    /// The source of its impl cannot be read, as the source map says why.
+    ImplUnread {
+        why: String,
+    },
     Parameter {
         name: String,
         ty: Uncrossed,
@@ -149,7 +153,7 @@ pub enum UnproxiedMethod {
     /// What its island values name is private to `module`, which nothing can be written into.
     Unhomed {
         module: String,
-        why: CannotCross,
+        why: Box<CannotCross>,
     },
     Async,
     /// It returns an `impl Trait`, whose type an impl leaves unnamed and no proxy states.
@@ -272,6 +276,7 @@ impl CannotCross {
             | CannotCross::ModuleFileShared
             | CannotCross::CodeAfterModule
             | CannotCross::ImplFromMacro
+            | CannotCross::ImplUnread { .. }
             | CannotCross::Width { .. }
             | CannotCross::Unproxied { .. }
             | CannotCross::Unnamed { .. } => None,
@@ -321,6 +326,9 @@ impl fmt::Display for CannotCross {
                 "the closing brace of the module it is declared in has code after it on the same line",
             ),
             CannotCross::ImplFromMacro => formatter.write_str("its impl is written by a macro"),
+            CannotCross::ImplUnread { why } => {
+                write!(formatter, "the source of its impl cannot be read: {why}")
+            }
             CannotCross::Parameter { name, ty } => {
                 write!(formatter, "its parameter `{name}` is {ty}")
             }

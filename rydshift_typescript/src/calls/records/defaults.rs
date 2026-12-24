@@ -1,6 +1,7 @@
 //! The record a `Default` of a type of the standard library's is made of.
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -16,6 +17,11 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 Some(self.default_value(ty, span))
             }
+            // Boxed text held as a cell is empty in no buffer, and dangles.
+            Type::Std(StdType::Box, _) if self.boxed_text_cell(ty) => Some(self.js.call(
+                self.runtime_member(RuntimeValue::Str, "boxedText"),
+                [self.js.string("")],
+            )),
             Type::Std(StdType::Box, held)
                 if let Some(inner @ (Type::Str | Type::Slice(_))) = held.first() =>
             {

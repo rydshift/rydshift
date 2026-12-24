@@ -5,6 +5,7 @@
 //! getters are in `collections.rs`.
 
 pub(super) mod collections;
+mod ends;
 mod runs;
 
 use rydshift_ir::body::ElementLayout;
@@ -114,6 +115,9 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if let StdItem::CollectionMethod(method) = item {
             return self.placed_collection_getter(method, call, arguments, span, out);
+        }
+        if let Some(split) = self.placed_split_end(item, arguments, span, out) {
+            return Some(split);
         }
         self.placed_lending(item, arguments, span, out)
     }

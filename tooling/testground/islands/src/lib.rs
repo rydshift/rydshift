@@ -60,6 +60,7 @@ pub mod crossed_shapes;
 pub mod crossed_shared;
 pub mod crossed_shared_objects;
 pub mod crossed_shared_receivers;
+pub mod crossed_shared_runs;
 pub mod crossed_sync_cells;
 pub mod crossed_system;
 pub mod crossed_taken_handles;

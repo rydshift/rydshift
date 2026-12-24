@@ -9,7 +9,7 @@
 
 mod enums;
 mod erasures;
-mod forwarded;
+pub(crate) mod forwarded;
 
 use rydshift_ir::call::{ConstArgument, TraitId};
 use rydshift_ir::generics::{

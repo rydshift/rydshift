@@ -1,6 +1,7 @@
 //! Closure expressions.
 
 mod called;
+mod copied;
 mod crossing;
 mod lent;
 mod taken;
@@ -341,13 +342,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 {
                     let handed = self.temp("handed");
                     let name = self.bind_local(param.local, &wanted);
-                    if fed
-                        .as_ref()
-                        .is_some_and(|fed| fed.as_ref() != Some(&param.ty))
+                    let copied = self.lent_copy(param.local, pointee, fed.as_ref());
+                    if copied.is_none()
+                        && fed
+                            .as_ref()
+                            .is_some_and(|fed| fed.as_ref() != Some(&param.ty))
                     {
                         self.taint_addressed(param.local);
                     }
-                    kept.push((name, handed.clone(), param.ty.clone()));
+                    kept.push((name, handed.clone(), param.ty.clone(), pointee, copied));
                     let ty = self.js.ty_union(vec![
                         self.compile_type(pointee),
                         self.compile_type(&param.ty),
@@ -393,11 +396,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let resumed = matches!(kind, ClosureKind::Coroutine { caller } if caller.tracks());
         let outer = self.resumed_caller.replace(resumed);
         let mut statements = self.collect(|| {
-            for (name, handed, ty) in kept {
-                let made = self.js.call(
-                    self.runtime_member(RuntimeValue::Ptr, "kept"),
-                    [self.js.ident(&handed)],
-                );
+            for (name, handed, ty, pointee, copied) in kept {
+                let made = self.kept_param(&handed, pointee, copied);
                 self.push(
                     self.js
                         .let_decl(&name, Some(self.compile_type(&ty)), Some(made), true),

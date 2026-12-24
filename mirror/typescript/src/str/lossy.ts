@@ -11,12 +11,13 @@ import { escapeCharDebug } from "../char/char.ts";
 import { listOf } from "../iter/debug.ts";
 import { DebugStr } from "./records.ts";
 import { arrayOf, type Slice } from "../vec/indexing.ts";
+import type { PlaceAddress } from "../lang/address.ts";
 
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
 
-/** `Utf8Chunk`: a run of valid UTF-8, and the invalid bytes after it. */
+/** `Utf8Chunk`: a run of valid UTF-8, and the invalid bytes after it, and where the run lies where the program reads that. */
 export class Utf8Chunk {
-  constructor(readonly valid: string, readonly invalid: number[]) {}
+  constructor(readonly valid: string, readonly invalid: number[], readonly lying?: PlaceAddress) {}
 }
 
 export const valid = (chunk: Utf8Chunk): string => chunk.valid;
@@ -62,9 +63,9 @@ function secondFits(first: number, second: number, count: number): boolean {
   return first === 0xf4 && second >= 0x80 && second <= 0x8f;
 }
 
-/** `Utf8Chunks`: the chunks of what it has left of the bytes. */
+/** `Utf8Chunks`: the chunks of what it has left of the bytes, whose first lies at `lying` where the program reads that. */
 export class Utf8Chunks extends Iter<Utf8Chunk> {
-  constructor(readonly source: readonly number[], public start = 0) {
+  constructor(readonly source: readonly number[], public start = 0, readonly lying?: PlaceAddress) {
     super();
   }
 
@@ -96,8 +97,9 @@ export class Utf8Chunks extends Iter<Utf8Chunk> {
       validUpTo = index;
     }
     const inspected = source.slice(this.start, this.start + index);
+    const lying = this.lying?.at(BigInt(this.start));
     this.start += index;
-    return some(new Utf8Chunk(decoder.decode(Uint8Array.from(inspected.slice(0, validUpTo))), inspected.slice(validUpTo)));
+    return some(new Utf8Chunk(decoder.decode(Uint8Array.from(inspected.slice(0, validUpTo))), inspected.slice(validUpTo), lying));
   }
 }
 
@@ -106,7 +108,7 @@ export function utf8Chunks(bytes: Slice<number>): Utf8Chunks {
 }
 
 export function cloneUtf8Chunks(): Clone<Utf8Chunks> {
-  return { clone: (chunks) => new Utf8Chunks(chunks.source, chunks.start) };
+  return { clone: (chunks) => new Utf8Chunks(chunks.source, chunks.start, chunks.lying) };
 }
 
 /** `Utf8Chunks { source: ".." }`: what it has left, as text where it is valid, each `char` escaped

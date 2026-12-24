@@ -1,8 +1,10 @@
 //! Where what the island lends a method of the program's lies, written before its bytes: a program
-//! that reads addresses reads that of what it is lent as the island would.
+//! that reads addresses reads that of what it is lent as the island would. Text and runs of the
+//! island's own inside it, or inside what it moves to such a program, say where they lie too
+//! (`allocations::write_placement`, `allocations::write_island_run`).
 
 use crate::__rydshift_extern_core::ptr;
-use crate::__rydshift_extern_std::{convert::TryFrom, vec::Vec};
+use crate::__rydshift_extern_std::{convert::TryFrom, thread_local, vec::Vec};
 
 use super::{Encode, TooLong};
 
@@ -41,4 +43,40 @@ pub fn lent_where<Value: Lies + ?Sized>(
             .encode(output)?;
     }
     Ok(())
+}
+
+/// Writes where `value` lies, then `value`, each text of the island's own in it with where it lies.
+pub fn lent<Value: Lies + Encode + ?Sized>(
+    value: &Value,
+    output: &mut Vec<u8>,
+) -> Result<(), TooLong> {
+    lent_where(value, output)?;
+    addressed(|| value.encode(output))
+}
+
+thread_local! {
+    /// How deep the values being written are inside what the island lends a method of a program
+    /// that reads addresses.
+    static ADDRESSED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
+/// Writes what `body` writes as what the island lends or moves to a method of a program that reads
+/// addresses.
+pub fn addressed<Answer>(body: impl FnOnce() -> Answer) -> Answer {
+    /// Lowers the depth as the write ends, however it ends.
+    struct Ended;
+    impl Drop for Ended {
+        fn drop(&mut self) {
+            ADDRESSED.with(|depth| depth.set(depth.get().saturating_sub(1)));
+        }
+    }
+    ADDRESSED.with(|depth| depth.set(depth.get().saturating_add(1)));
+    let _ended = Ended;
+    body()
+}
+
+/// Whether what is being written is inside what the island lends a method of a program that reads
+/// addresses, where its own text says where it lies.
+pub(super) fn is_addressed() -> bool {
+    ADDRESSED.with(|depth| depth.get() > 0)
 }

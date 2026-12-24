@@ -204,6 +204,14 @@ impl Lowering<'_, '_> {
             Some(Type::Float(float_type)) => Runtime::Floating.ty(vec![float(*float_type)]),
             Some(Type::Bool) => Runtime::Boolean.ty(Vec::new()),
             Some(Type::Char) => Runtime::Char.ty(Vec::new()),
+            // Where the crate reads where text lies, the string is a copy of its own.
+            Some(Type::Std(StdType::String, _)) if self.module.places_viewed_text() => {
+                return Some(
+                    SwiftExpression::TypeName(Runtime::RustString.ty(Vec::new()))
+                        .member("placedFromStr")
+                        .call(vec![text]),
+                );
+            }
             Some(Type::Std(StdType::String, _)) => Runtime::RustString.ty(Vec::new()),
             Some(Type::Std(StdType::CStr(CStrType::CString), _)) => CText::CStrs.ty(Vec::new()),
             Some(Type::Std(standard, _)) if let Some(address) = net_runtime_of(*standard) => {

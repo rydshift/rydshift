@@ -108,6 +108,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 let value = self.laid_operand(value, (own, &argument.ty), (span, index));
                 let kept = self.signature_ref(callee.function, Slot::Parameter(index), own);
                 let value = self.plain_cow(value, own, &argument.ty, kept);
+                let value = self.handed_kept_cow(
+                    value,
+                    callee.function,
+                    (&**own, &argument.ty),
+                    kept,
+                    (span, index),
+                );
+                let value = self.witnessed_cow(
+                    value,
+                    (&**own, &argument.ty),
+                    (&call.proofs, kept),
+                    (span, index),
+                );
                 self.lent_guard(value, own, argument, span)
             }
             None => value,

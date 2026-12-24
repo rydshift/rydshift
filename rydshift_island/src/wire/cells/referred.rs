@@ -71,6 +71,25 @@ pub fn in_cell() -> bool {
     CELLED.with(|depth| depth.get() > 0)
 }
 
+/// How many cells' values deep what is read or written now is.
+pub fn depth() -> usize {
+    CELLED.with(Cell::get)
+}
+
+/// `body`, which lets go of copies read within a cell's value whose places another copy still
+/// refers to, so it leaves those places as they are.
+pub fn uncelled<Answer>(body: impl FnOnce() -> Answer) -> Answer {
+    /// Puts the depth back as the body ends, however it ends.
+    struct Restored(usize);
+    impl Drop for Restored {
+        fn drop(&mut self) {
+            CELLED.with(|depth| depth.set(self.0));
+        }
+    }
+    let _restored = Restored(CELLED.with(|depth| depth.replace(0)));
+    body()
+}
+
 /// Writes among the news the places of the program the call read, which the program waits for.
 pub fn send_home() {
     for (number, home) in HOMES.with(|homes| homes.take()) {
@@ -192,7 +211,12 @@ fn kept<Value: ?Sized>(kept: *mut Value, number: u64) {
 
 /// A mutable reference a cell holds to `kept`, a value the island keeps, which changes where it is.
 /// The program's place `number` holds it, and goes on naming it as it comes back.
-pub fn kept_place<'place, Value>(
+///
+/// # Safety
+///
+/// `kept_at` points to a live value the island keeps, which nothing reaches but the reference
+/// made here for as long as the cell holds it.
+pub unsafe fn kept_place<'place, Value>(
     number: u64,
     waits: bool,
     kept_at: *mut Value,
@@ -207,7 +231,8 @@ pub fn kept_place<'place, Value>(
             1,
         )?;
     }
-    // SAFETY: the host holds the value, which only the reference reaches while the cell holds it.
+    // SAFETY: the caller holds that the value lives, and only the reference reaches it while the
+    // cell holds it.
     Ok(unsafe { &mut *kept_at })
 }
 

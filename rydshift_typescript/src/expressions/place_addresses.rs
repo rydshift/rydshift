@@ -11,7 +11,7 @@ use rydshift_ir::body::Body;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
     AddressedPlaces, BorrowSite, PlaceRoot, dereferenced_calls, dereferenced_holder, guard_local,
-    place_root, pointer_local, referring_local, scoped_value, temporary,
+    place_root, pointer_local, referring_local, scoped_value, temporary, temporary_root,
 };
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -84,22 +84,21 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// The storage of the body's variables that pointers are made of places of, which a
     /// function's body begins with.
     pub(crate) fn place_storage(&self) -> Vec<Statement<'a>> {
-        let (sizes, temporaries): (Vec<(LocalId, u64)>, Vec<(BorrowSite, u64)>) = {
+        let (sizes, temporaries) = {
             let addresses = self.place_addresses.borrow();
-            (
-                addresses
-                    .places
-                    .storage
-                    .iter()
-                    .map(|(local, size)| (*local, *size))
-                    .collect(),
-                addresses
-                    .places
-                    .temporaries
-                    .iter()
-                    .map(|(site, size)| (*site, *size))
-                    .collect(),
-            )
+            let sizes: Vec<(LocalId, u64)> = addresses
+                .places
+                .storage
+                .iter()
+                .map(|(local, size)| (*local, *size))
+                .collect();
+            let temporaries: Vec<(BorrowSite, u64)> = addresses
+                .places
+                .temporaries
+                .iter()
+                .map(|(site, size)| (*site, *size))
+                .collect();
+            (sizes, temporaries)
         };
         let mut statements = Vec::new();
         // A temporary lies in a slot of its own wherever the borrow is made, as rustc gives it.
@@ -202,6 +201,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         within: Option<Within>,
     ) -> Option<JsExpression<'a>> {
         if !temporary(place) {
+            // A part of a temporary lies at its offset in where the whole does.
+            if let Some(whole) = temporary_root(place) {
+                let lying = self.borrowed_address(borrow, whole, within)?;
+                return Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "at"),
+                    [lying, self.within_offset(within?)?],
+                ));
+            }
             return self.place_address(place, within);
         }
         if let Some(promoted) = self.promoted_place(borrow.span) {

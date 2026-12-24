@@ -20,6 +20,10 @@ impl<Borrowed: ?Sized + ToOwned + Debug> Described for Cow<'_, Borrowed> {
     }
 }
 
+#[expect(
+    clippy::ptr_arg,
+    reason = "the helper reads what a `Cow` lends through the `Cow`"
+)]
 fn length<Borrowed: ?Sized + ToOwned + AsRef<[u32]>>(cow: &Cow<'_, Borrowed>) -> usize {
     (**cow).as_ref().len()
 }
@@ -28,6 +32,10 @@ fn address<Held: ?Sized>(place: &Held) -> usize {
     ptr::from_ref(place).cast::<()>().addr()
 }
 
+#[expect(
+    clippy::useless_vec,
+    reason = "the case reads the addresses of a vector's elements, which lie in its buffer"
+)]
 pub fn main() {
     let numbers = vec![1u32, 2, 3];
     let borrowed: Cow<'_, [u32]> = Cow::Borrowed(&numbers[1..]);

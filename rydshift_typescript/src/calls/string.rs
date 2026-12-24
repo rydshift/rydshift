@@ -11,8 +11,12 @@ use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{Type, Tys};
 
+mod boxed_text;
 mod compound_assign;
+mod kept_buffers;
+mod placed_made;
 pub(crate) mod placed_text;
+mod placed_views;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -171,7 +175,6 @@ impl<'a> TsCodegen<'_, 'a> {
             (call, _) => call,
         };
         let mut values = values
-            .into_iter()
             .zip(arguments)
             .map(|(value, argument)| match &argument.ty {
                 Type::Reference {

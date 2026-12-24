@@ -42,6 +42,7 @@ extension RustString {
 
     /// `<str>::into_string` of a boxed text: the box's buffer, which holds exactly the text.
     public static func intoString(_ boxed: Box<Str>) -> RustString {
-        RustString(boxed.value)
+        let length = Swift.UInt(boxed.value.bytes.count)
+        return RustString(bytes: Array(boxed.value.bytes), cap: length)
     }
 }

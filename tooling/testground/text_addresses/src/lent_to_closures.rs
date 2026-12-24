@@ -22,16 +22,28 @@ pub struct Pair {
     pub far: u64,
 }
 
+#[expect(
+    clippy::redundant_closure,
+    reason = "the fixture hands the library a closure of its own, which calls `see` with what it is lent"
+)]
 fn each<See: FnMut(&u32)>(numbers: Vec<u32>, mut see: See) {
     set_aside!();
     numbers.iter().for_each(|number| see(number));
 }
 
+#[expect(
+    clippy::redundant_closure,
+    reason = "the fixture hands the library a closure of its own, which calls `see` with what it is lent"
+)]
 fn each_pair<See: FnMut(&Pair)>(pairs: Vec<Pair>, mut see: See) {
     set_aside!();
     pairs.iter().for_each(|pair| see(pair));
 }
 
+#[expect(
+    clippy::redundant_closure,
+    reason = "the fixture hands the library a closure of its own, which calls `see` with what it is lent"
+)]
 fn runs<See: FnMut(&[u16])>(numbers: Vec<u16>, mut see: See) {
     set_aside!();
     see(&numbers);

@@ -77,6 +77,7 @@ export {
 	cloneFromSlice,
 } from "../indexing.ts";
 export { arrayViewMut } from "../array-view.ts";
+export { splitFirstPlaced, splitLastPlaced } from "../placed-ends.ts";
 export {
 	asChunks,
 	asChunksMut,

@@ -76,8 +76,11 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_sealed_records` | held | held | not held | not held |
 | `fixtures_islands::island_sequences` | held | held | not held | not held |
 | `fixtures_islands::island_shared` | held | held | not held | not held |
+| `fixtures_islands::island_shared_cell_runs` | held | held | not held | not held |
+| `fixtures_islands::island_shared_changed_runs` | held | held | not held | not held |
 | `fixtures_islands::island_shared_objects` | held | held | not held | not held |
 | `fixtures_islands::island_shared_receivers` | held | held | not held | not held |
+| `fixtures_islands::island_shared_runs` | held | held | not held | not held |
 | `fixtures_islands::island_slices` | held | held | not held | not held |
 | `fixtures_islands::island_sockets` | held | held | not held | not held |
 | `fixtures_islands::island_statics` | held | held | not held | not held |
@@ -147,6 +150,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_shapes` | held | held | not held | not held |
 | `testground_islands::crossed_shared_objects` | held | held | not held | not held |
 | `testground_islands::crossed_shared_receivers` | held | held | not held | not held |
+| `testground_islands::crossed_shared_runs` | held | held | not held | not held |
 | `testground_islands::crossed_shared` | held | held | not held | not held |
 | `testground_islands::crossed_sync_cells` | held | held | not held | not held |
 | `testground_islands::crossed_system` | held | held | not held | not held |

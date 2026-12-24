@@ -63,10 +63,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else if let Some(method) = StdTraitMethod::parse(&path)
             && !self.writes_to_std_writer(method, generic_args)
         {
-            match self.std_trait_method_call(method, def_id, generic_args, site, operands) {
-                Ok(kind) => kind,
-                Err(unsupported) => return Err(unsupported),
-            }
+            self.std_trait_method_call(method, def_id, generic_args, site, operands)?
         } else {
             match StdItem::parse(&path)
                 .map(|item| self.of_static(item))
@@ -199,16 +196,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         && let Some(pointee) = generic_args.types().next() =>
                 {
                     match self.enclosed(pointee) {
-                        Ok(Some(enclosed)) => match self.enclosed_layout(
+                        Ok(Some(enclosed)) => self.enclosed_layout(
                             measured,
                             enclosed,
                             (def_id, generic_args),
                             site,
                             operands,
-                        ) {
-                            Ok(kind) => kind,
-                            Err(refused) => return Err(refused),
-                        },
+                        )?,
                         Ok(None) => self.std_call(item, def_id, generic_args, site, operands),
                         Err(what) => return Err(Box::new(self.unsupported_call(site, what))),
                     }

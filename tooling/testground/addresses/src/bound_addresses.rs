@@ -60,11 +60,19 @@ fn borrowed<V: Borrow<T>, T: ?Sized>(holder: &V) -> usize {
 }
 
 /// How far what is lent to change lies from what is lent to read.
+#[expect(
+    clippy::unnecessary_mut_passed,
+    reason = "the case hands a `&mut`, whose address it reads, where a shared reference would do"
+)]
 fn changed<C: IndexMut<usize>>(row: &mut C) -> usize {
     let at = address(&row[1]);
     address(&mut row[2]) - at
 }
 
+#[expect(
+    clippy::unnecessary_mut_passed,
+    reason = "the case hands a `&mut`, whose address it reads, where a shared reference would do"
+)]
 fn changed_target<P: DerefMut>(holder: &mut P) -> bool {
     let at = address(&**holder);
     address(&mut **holder) == at
@@ -275,6 +283,10 @@ fn own() {
 }
 
 /// Where what a row gives at an index of any type starts, from the start of the row.
+#[expect(
+    clippy::ptr_arg,
+    reason = "the case reads what the reference lends through the type that owns it"
+)]
 fn reached<T, I: SliceIndex<[T]>>(row: &Vec<T>, index: I) -> usize {
     address(&row[index]) - address(&row[..])
 }
@@ -317,6 +329,10 @@ fn made_lazily() {
 }
 
 /// What a `Cow` lends lies where what it borrows does, or where it holds what it owns.
+#[expect(
+    clippy::useless_vec,
+    reason = "the case reads the addresses of a vector's elements, which lie in its buffer"
+)]
 fn borrowed_or_owned() {
     let numbers = vec![1u32, 2, 3];
     let part: Cow<[u32]> = Cow::Borrowed(&numbers[1..]);

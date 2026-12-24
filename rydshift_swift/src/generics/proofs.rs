@@ -127,6 +127,7 @@ impl SwiftCodegen<'_> {
             witnesses.push(self.proof_witness(bound, proof, &taken, span)?);
             handed.push((bound, proof));
         }
+        let witnesses = self.cow_formed_witnesses(&handed, witnesses, span)?;
         Some(
             self.tied_witnesses(&handed, witnesses, span)?
                 .into_iter()

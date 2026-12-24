@@ -1,6 +1,6 @@
 // Where the value of each `RefCell` or lock lies whose value's address the program reads: in the cell, at
 // the offset Rust lays it out at, which its guards lend it at.
-import { elementPlace, PlaceAddress, reserved } from "../lang/address.ts";
+import { elementPlace, PlaceAddress, reserved, viewedOrigin } from "../lang/address.ts";
 
 const valuePlaces = new WeakMap<object, PlaceAddress>();
 
@@ -17,7 +17,7 @@ export function placeElement(guard: object, values: readonly unknown[], index: n
   if (lying !== undefined) valuePlaces.set(guard, lying);
 }
 
-/** Where the value of `cell` lies, where a borrow of it laid it out. */
+/** Where the value of `cell` lies, where a borrow of it laid it out: a view's where the cell it views lies. */
 export function valuePlace(cell: object): PlaceAddress | undefined {
-  return valuePlaces.get(cell);
+  return valuePlaces.get(cell) ?? valuePlaces.get(viewedOrigin(cell));
 }

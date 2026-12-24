@@ -215,6 +215,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Rc, CollectionMethod::New.as_str()),
                 [self.text_of(gathered, &Type::Std(StdType::String, Tys::new(Vec::new())))],
             ),
+            // Boxed text held as a cell is the gathered string's buffer, shrunk to its text.
+            Type::Std(StdType::Box, _) if self.boxed_text_cell(collected) => self.js.call(
+                self.runtime_member(RuntimeValue::Str, "placedIntoBoxedStr"),
+                [gathered],
+            ),
             Type::Std(StdType::Box, parts) if parts.first() == Some(&Type::Str) => {
                 self.text_of(gathered, &Type::Std(StdType::String, Tys::new(Vec::new())))
             }

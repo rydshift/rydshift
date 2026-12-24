@@ -54,7 +54,7 @@ export function ancestors(path: OsBytes): Ancestors {
 }
 
 /** Where the path's file name starts and ends, and its bytes: its last component, if it is a name. */
-function fileNameAt(path: readonly number[]): Option<[number, OsBytes]> {
+export function fileNameAt(path: readonly number[]): Option<[number, OsBytes]> {
 	const left = components(path);
 	const last = left.nextBack();
 	return last !== null && last.tag === "Normal" ? [left.lastBackStart, last[0]] : null;
@@ -105,6 +105,11 @@ function after(iterator: Components, prefix: Components, fromBack: boolean): Opt
 		if (mine === null || !componentEq(mine, theirs)) return null;
 		left = following;
 	}
+}
+
+/** What is left of the components of `path` once those of `base` are its start, if they are. */
+export function strippedOf(path: readonly number[], base: readonly number[]): Option<Components> {
+	return after(components(path), components(base), false);
 }
 
 export function stripPrefix(path: readonly number[], base: readonly number[]): Result<OsBytes, StripPrefixError> {

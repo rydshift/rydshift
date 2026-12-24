@@ -46,8 +46,11 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
             Called::Made(Runtime::Slices, "eqIgnoreAsciiCase"),
             Panics::Never,
         ),
-        LibraryFunction::CharsAsStr => {
+        LibraryFunction::CharsAsStr | LibraryFunction::CharIndicesAsStr => {
             LibraryMember::Called(Called::Method("asStr"), Panics::Never)
+        }
+        LibraryFunction::CharIndicesOffset => {
+            LibraryMember::Called(Called::Method("offset"), Panics::Never)
         }
         LibraryFunction::SliceIterAsSlice => {
             LibraryMember::Called(Called::Method("asSlice"), Panics::Never)

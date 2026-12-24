@@ -3,15 +3,17 @@
 // so which and where in it (`rydshift_island`'s `wire/allocations.rs`). JavaScript text is in no
 // allocation of its own: only text a crate that reads its addresses places, lent to a function
 // that reads addresses, crosses with where it lies, so the island reads it where it read it before.
+// Text of the island's own it lends a program that reads addresses lies where the island says.
 
-import { placedAllocation } from "../lang/address.ts";
+import { fixedPlace, placedAllocation, placePart } from "../lang/address.ts";
 import { cell, PlacedRef, placeOfRef, type Ref } from "../lang/ref.ts";
+import { boxedText as boxedTextOf } from "../str/boxed-text.ts";
 import { stringText } from "../str/placed.ts";
 import { textLength } from "../str/utf8.ts";
-import { RustString } from "../string/rust-string.ts";
+import { RustString, StringBuffer } from "../string/rust-string.ts";
 import { textParts } from "./parts.ts";
 import { readU32, readU64, take, type Reader, type Wire, writeBytes, writeLength, writeU64, writeU8, type Writer } from "./wire.ts";
-import { readPlacement, UNPLACED, writePlaced } from "./runs.ts";
+import { readTextPlacement, UNPLACED, writePlaced } from "./runs.ts";
 
 const encoder = new TextEncoder();
 
@@ -44,7 +46,7 @@ function writeTextBytes(writer: Writer, value: string): number {
 }
 
 function decodeText(reader: Reader): string {
-  readPlacement(reader);
+  readTextPlacement(reader);
   return readTextBytes(reader);
 }
 
@@ -77,9 +79,10 @@ export const placedText: Wire<Ref<string>> = {
     else lent.push(value);
   },
   decode(reader) {
-    const placement = readPlacement(reader);
+    const placement = readTextPlacement(reader);
     const value = readTextBytes(reader);
     if (placement === undefined) return cell(value);
+    if (typeof placement === "bigint") return new PlacedRef(cell(value), fixedPlace(placement));
     const [allocation, offset] = placement;
     const end = offset + BigInt(textLength(value));
     for (const lent of reader.lentTexts.get(allocation) ?? []) {
@@ -117,8 +120,33 @@ export const rustString: Wire<RustString> = {
     writeU64(writer, BigInt(value.cap));
   },
   decode(reader) {
-    const value = decodeText(reader);
+    const placement = readTextPlacement(reader);
+    const value = readTextBytes(reader);
     const cap = Number(readU64(reader));
-    return new RustString(value, textLength(value), cap);
+    const buffer = typeof placement === "bigint" ? islandBuffer(placement, cap) : undefined;
+    return new RustString(value, textLength(value), cap, buffer);
   },
 };
+
+/**
+ * A `Box<str>` of a crate that reads where text lies, the cell of its text. It crosses as its text,
+ * which the island owns a box of its own of, and one the island gives is a buffer of its own here.
+ */
+export const boxedText: Wire<Ref<string>> = {
+  encode(writer, value) {
+    encodeText(writer, value.v);
+  },
+  decode(reader) {
+    return boxedTextOf(decodeText(reader));
+  },
+};
+
+/** The buffer of a string of the island's own it lends, of `cap` bytes, which lies at `at`. */
+function islandBuffer(at: bigint, cap: number): StringBuffer {
+  const storage = {};
+  placePart(storage, fixedPlace(at));
+  const buffer = new StringBuffer();
+  buffer.storage = storage;
+  buffer.cap = cap;
+  return buffer;
+}

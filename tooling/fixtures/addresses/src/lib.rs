@@ -3,10 +3,12 @@
 //! which leaves `fixtures` holding them as values. Each `pub mod` is a fixture module, as in
 //! `fixtures`.
 
+pub mod dangling_elements;
 pub mod element_pointers;
 pub mod given_addresses;
 pub mod mutable_addresses;
 pub mod owner_addresses;
+pub mod promoted_constants;
 pub mod raw_objects;
 pub mod raw_pointers;
 pub mod replaced_places;

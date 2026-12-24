@@ -257,7 +257,7 @@ pub fn panic_case_clone_from_slice_reaches_clone() {
 struct Loud(u32);
 
 #[expect(
-    clippy::expl_impl_clone_on_copy,
+    clippy::non_canonical_clone_impl,
     reason = "the fixture holds a clone that says it ran, which a copy must not call"
 )]
 impl Clone for Loud {

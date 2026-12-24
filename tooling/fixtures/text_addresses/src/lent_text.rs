@@ -29,6 +29,10 @@ pub fn elements_in(whole: &[u32], piece: &[u32]) -> usize {
 
 /// Whether a vector's elements are where the slice of it is, both read in one call that also
 /// takes text, so none of them crosses as itself.
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function reads where the owned buffer lies, which only a reference to it lends"
+)]
 pub fn same_buffer(name: &str, held: &Vec<u16>, slice: &[u16]) -> String {
     set_aside!();
     format!("{name} {} {}", held.as_ptr() == slice.as_ptr(), held.len())
@@ -42,6 +46,10 @@ pub fn reversed_at(changed: &mut [u32]) -> usize {
 }
 
 /// Whether a string's text is where `text` is, which it was made of.
+#[expect(
+    clippy::ptr_arg,
+    reason = "the island function reads where the owned buffer lies, which only a reference to it lends"
+)]
 pub fn same_text(string: &String, text: &str) -> bool {
     set_aside!();
     string.as_ptr() == text.as_ptr()

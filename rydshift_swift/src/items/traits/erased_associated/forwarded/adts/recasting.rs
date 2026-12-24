@@ -179,6 +179,7 @@ impl SwiftCodegen<'_> {
             declared: RefCell::new(Vec::new()),
             recasters: RefCell::new(Vec::new()),
             functions: RefCell::new(Vec::new()),
+            laid: Vec::new(),
         };
         let made = body(&Conformed {
             members,

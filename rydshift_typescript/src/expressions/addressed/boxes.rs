@@ -33,10 +33,14 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `held` by value and the crate reads the address of such a box. Generic code holds a box as
     /// its value, whatever it holds.
     pub(crate) fn celled_box(&self, held: &Type) -> bool {
+        // Boxed text lies where its buffer does, as a `&str` of it does in a crate that places
+        // text, so the cell is where it lies.
+        if *held == Type::Str {
+            return self.places_pieces();
+        }
         !matches!(
             held,
-            Type::Str
-                | Type::Slice(_)
+            Type::Slice(_)
                 | Type::TraitObject(_)
                 | Type::Function { .. }
                 | Type::Parameter(_)
@@ -51,6 +55,12 @@ impl<'a> TsCodegen<'_, 'a> {
             boxed_pointer(ty),
             Some(Type::Std(_, held)) if held.first().is_some_and(|held| self.celled_box(held))
         )
+    }
+
+    /// Whether `ty` is a `Box<str>` held as the cell of its text.
+    pub(crate) fn boxed_text_cell(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
+            && self.places_pieces()
     }
 
     /// The `Ref` of what `boxed`, a box of the type `ty` that is a cell, or the place of one, holds.

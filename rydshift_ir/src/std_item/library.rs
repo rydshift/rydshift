@@ -143,6 +143,10 @@ parsed_items! {
         AsciiEscapeDefault = "core::ascii::escape_default" | "core::num::u8::escape_ascii",
         SliceEqIgnoreAsciiCase = "core::slice::slice::eq_ignore_ascii_case",
         CharsAsStr = "core::str::iter::Chars::as_str",
+        /// What a `CharIndices` has not given, as text.
+        CharIndicesAsStr = "core::str::iter::CharIndices::as_str",
+        /// Where the next character a `CharIndices` gives from the front starts.
+        CharIndicesOffset = "core::str::iter::CharIndices::offset",
         /// What a slice's `Iter` or a vector's `IntoIter` has not given, as a slice.
         SliceIterAsSlice = "core::slice::iter::Iter::as_slice"
             | "alloc::vec::into_iter::IntoIter::as_slice",

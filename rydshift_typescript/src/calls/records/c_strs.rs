@@ -97,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(Type::Std(StdType::RangeFrom, _))
             )
         {
-            return Some(self.runtime_member(RuntimeValue::CStr, "IndexFrom"));
+            return Some(self.runtime_member(RuntimeValue::CStr, self.c_str_index_from()));
         }
         let lent_c_str =
             matches!(own, Type::Reference { pointee, .. } if is(pointee, CStrType::CStr));

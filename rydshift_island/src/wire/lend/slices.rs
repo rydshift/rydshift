@@ -3,13 +3,15 @@
 use crate::__rydshift_extern_core::slice;
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::super::allocations::Placement;
 use super::super::cells::{self, Reading, Walker};
 use super::super::forget::Forget;
 use super::super::input::RunLength;
 use super::super::parts::take_elements;
 use super::super::{Give, Input, Malformed, TooLong, encode_length};
-use super::rows::{self, Lending, Parting, Sharing};
-use super::{Held, Lent};
+use super::adopting::{Adopting, Kept};
+use super::rows::{self, Access, Lending, Parting, Sharing};
+use super::{Changing, Held, Lent};
 
 /// Elements as a borrow of a slice crosses: no room beyond them, and no layout.
 pub(super) struct LentVec<Element>(pub(super) Vec<Element>);
@@ -62,18 +64,55 @@ impl Held {
     ) -> Lending<'bytes> {
         Lending {
             sharing: Sharing::of(self.kept() != before, self.is_answered),
+            access: Access::Shared,
             answered: self.is_answered,
             crossed,
+            adopting: None,
+        }
+    }
+
+    /// As `lends`, of elements lent to change.
+    pub(super) fn lends_changing<'bytes>(
+        &self,
+        before: usize,
+        crossed: Vec<&'bytes [u8]>,
+    ) -> Lending<'bytes> {
+        let lending = self.lends(before, crossed);
+        Lending {
+            access: Access::Changing,
+            ..lending
+        }
+    }
+
+    /// As `lends`, of elements that are no cells themselves, whose slots take over what each
+    /// borrows of what the holder read, which `bounds` says (`adopting.rs`): any lend may share
+    /// them then, on any thread and past any call, where the slots may take it over.
+    pub(super) fn lends_adopted<'lent>(
+        &'lent self,
+        before: usize,
+        crossed: Vec<&'lent [u8]>,
+        bounds: Vec<Kept>,
+    ) -> Lending<'lent> {
+        let Some(adopting) = Adopting::of(self, bounds) else {
+            return self.lends(before, crossed);
+        };
+        Lending {
+            sharing: Sharing::Any,
+            access: Access::Shared,
+            answered: self.is_answered,
+            crossed,
+            adopting: Some(adopting),
         }
     }
 }
 
-/// A run of elements as it was read, where in the program's allocation it is, and there how each
-/// element crossed.
+/// A run of elements as it was read, where in the program's allocation it is, there how each
+/// element crossed, and what the holder kept before the run and once it had read each element.
 pub(super) struct Run<'bytes, Element> {
     pub(super) elements: Vec<Element>,
-    pub(super) placement: Option<(u64, usize)>,
+    pub(super) placement: Option<Placement>,
     pub(super) crossed: Vec<&'bytes [u8]>,
+    pub(super) kept: Vec<Kept>,
 }
 
 impl<'held, 'bytes, Element: Lent<'held>> Run<'bytes, Element> {
@@ -85,12 +124,17 @@ impl<'held, 'bytes, Element: Lent<'held>> Run<'bytes, Element> {
     ) -> Result<Self, Malformed> {
         let RunLength { length, placement } = input.run_length()?;
         let mut crossed = Vec::new();
+        let mut kept = Vec::new();
+        if placement.is_some() {
+            kept.push(held.counts());
+        }
         let elements = take_elements(input, length, |input| {
             let before = input.rest();
             let element = Element::lend(input, held)?;
             if placement.is_some() {
                 let taken = before.len().saturating_sub(input.rest().len());
                 crossed.push(before.get(..taken).unwrap_or_default());
+                kept.push(held.counts());
             }
             each();
             Ok(element)
@@ -99,6 +143,7 @@ impl<'held, 'bytes, Element: Lent<'held>> Run<'bytes, Element> {
             elements,
             placement,
             crossed,
+            kept,
         })
     }
 }
@@ -117,7 +162,10 @@ impl<Element: Give> Give for LentVec<Element> {
 /// a slice's elements is.
 impl<Element: Give> Give for rows::Run<Element> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        LentVec(self.vacate()).give(output)
+        let (elements, adopted) = self.vacate();
+        let given = LentVec(elements).give(output);
+        adopted.let_go();
+        given
     }
 }
 
@@ -143,7 +191,7 @@ impl<'held, Element: Lent<'held> + Give + Forget> Lent<'held> for &'held mut [El
             let (number, waits) = cells::referred::numbered(input)?;
             if waits {
                 let run = Run::read(input, held, || {})?;
-                let elements = held.hold_home(number, LentVec(run.elements));
+                let elements = held.hold_home(number, LentVec(run.elements)).into_mut();
                 return Ok(elements.0.as_mut_slice());
             }
             return cells::referred::read_slice_numbered(
@@ -154,6 +202,6 @@ impl<'held, Element: Lent<'held> + Give + Forget> Lent<'held> for &'held mut [El
                 None,
             );
         }
-        Element::lend_elements_changed(input, held)
+        Element::lend_elements_changed(input, held).map(Changing::into_mut)
     }
 }
