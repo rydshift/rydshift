@@ -23,6 +23,27 @@ pub struct Target {
     length: Option<usize>,
 }
 
+impl Target {
+    /// A sized value of the type `kind` at `address`.
+    pub(super) fn sized(address: usize, kind: TypeId) -> Self {
+        Target {
+            address,
+            kind,
+            length: None,
+        }
+    }
+
+    /// Whether the target is what is at `address`, of the type `kind`.
+    pub(super) fn is(self, address: usize, kind: TypeId) -> bool {
+        self.address == address && self.kind == kind
+    }
+
+    /// How many bytes past `start` the target lies, where it does.
+    pub(super) fn past(self, start: usize) -> Option<usize> {
+        self.address.checked_sub(start)
+    }
+}
+
 /// What can be referred to mutably and given back: a sized value, a slice or text.
 pub trait Placed {
     fn target(&mut self) -> Target;

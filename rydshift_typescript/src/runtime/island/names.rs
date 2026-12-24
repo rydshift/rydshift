@@ -11,6 +11,8 @@ impl IslandMember {
             Self::Begin => "begin",
             Self::BeginPlacing => "beginPlacing",
             Self::GivingLentValues => "givingLentValues",
+            Self::Passed => "passed",
+            Self::Referred => "referred",
             Self::Send => "send",
             Self::SendChanging => "sendChanging",
             Self::GoesHome => "goesHome",

@@ -217,6 +217,15 @@ macro_rules! link {
                     Ok(None)
                 }
 
+                fn size(&self) -> Option<usize> {
+                    if let Some(first) = self.strong.first() {
+                        return Some(size_of_val(&**first));
+                    }
+                    let at = self.lent.filter(|_| self.loans > 0)?;
+                    // SAFETY: as in `anchored`, the value lent to a call still running lives.
+                    Some(size_of_val(unsafe { &*at }))
+                }
+
                 fn counts(&self) -> (usize, usize) {
                     if let Some(anchor) = self.anchored() {
                         // Less the reference just made.

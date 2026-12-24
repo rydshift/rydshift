@@ -7,6 +7,7 @@ use super::super::allocations::Placement;
 use super::super::cells::{self, Reading, Walker};
 use super::super::forget::Forget;
 use super::super::input::RunLength;
+use super::super::lent_values;
 use super::super::parts::take_elements;
 use super::super::{Give, Input, Malformed, TooLong, encode_length};
 use super::adopting::{Adopting, Kept};
@@ -181,7 +182,9 @@ impl<Element: Forget> Forget for LentVec<Element> {
 
 impl<'held, Element: Lent<'held> + Forget> Lent<'held> for &'held [Element] {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        let read_at = lent_values::read_at(input);
         Element::lend_elements(input, held)
+            .inspect(|lent| lent_values::lent_elements(read_at, lent))
     }
 }
 

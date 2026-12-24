@@ -198,6 +198,11 @@ pub(crate) enum Codec {
     HeldSlice,
     /// A shared reference to a sized value the program holds where it lies, as a `MutRef`.
     HeldValue,
+    /// `IslandCodecs.passed`: a shared reference held as its value, in an answer that says where
+    /// each refers.
+    Passed,
+    /// `IslandCodecs.referred`: a shared reference to an object, which is that object.
+    Referred,
     Array,
     Option,
     Result,
@@ -321,6 +326,8 @@ impl Codec {
             Codec::Slice => "slice",
             Codec::HeldSlice => "heldSlice",
             Codec::HeldValue => "heldValue",
+            Codec::Passed => "passed",
+            Codec::Referred => "referred",
             Codec::Array => "array",
             Codec::Option => "option",
             Codec::Result => "result",

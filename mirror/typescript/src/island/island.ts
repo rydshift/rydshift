@@ -12,7 +12,8 @@ import { control, streamsOf } from "./threads.ts";
 import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
 import { thrownBy } from "./proxies.ts";
 import { trackedSite } from "./tracked.ts";
-import { Reader, readLentValues, Writer, written } from "./wire.ts";
+import { readGivenReferences } from "./given-references.ts";
+import { Reader, Writer, written } from "./wire.ts";
 
 // How a call into an island ended, as the `outcome` of the island's support says it.
 const RETURNED = 0;
@@ -444,7 +445,7 @@ export function sendChanging(island: Island, name: string, writer: Writer, chang
 	reader.lentTexts = writer.lentTexts;
 	reader.lentRuns = writer.lentRuns;
 	reader.lentErrors = writer.lentErrors;
-	if (writer.lentValues !== undefined) readLentValues(reader, writer.lentValues);
+	if (writer.lentValues !== undefined) readGivenReferences(reader, writer.lentValues);
 	changed(reader);
 	return reader;
 }

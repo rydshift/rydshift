@@ -182,12 +182,13 @@ impl SwiftCodegen<'_> {
                 self.context.index.adt(symbol).and_then(|adt| adt.fields())
             }) =>
             {
-                Some(codecs(Codec::Lending).call(vec![self.island_codec(pointee, span)?]))
+                let lending = codecs(Codec::Lending).call(vec![self.island_codec(pointee, span)?]);
+                Some(self.referring_codec(lending, pointee))
             }
             Type::Reference {
                 mutable: false,
                 pointee,
-            } => self.island_codec(pointee, span),
+            } => Some(self.referring_codec(self.island_codec(pointee, span)?, pointee)),
             // An answer that refers into what the call lent to change is where it refers.
             Type::Reference {
                 mutable: true,

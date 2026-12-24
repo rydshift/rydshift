@@ -16,9 +16,9 @@ public struct IslandReader {
     /// The program's errors the calls the thread is in lent, by their handles: one the island let
     /// go of as its call ended is still the program's, which a reference it gives back is to.
     let lentErrors: [UInt64: DynError]
-    /// The program's references the answer gives back, by where in it the value of each starts
-    /// (`IslandLentValues.swift`).
-    var lentValues: [Swift.Int: [Any]] = [:]
+    /// Where each shared reference the answer gives refers, by where in it the value of each
+    /// starts, in the order they are read (`IslandLentValues.swift`).
+    var givenReferences: [Swift.Int: [IslandGivenReference]] = [:]
 
     init(bytes: [UInt8]) {
         self.bytes = bytes
@@ -77,25 +77,31 @@ public struct IslandReader {
         try number(UInt32.self)
     }
 
-    /// Takes off the end of the answer where each shared reference it gives back to a value the
-    /// call lent lies in it, and where in the arguments, which `lent` has the program's references
-    /// by, the value was written: each is a `u32` pair, and their count the last `u32`. One to a
-    /// value written by a codec that keeps no place of the program's is read as that codec reads it.
-    mutating func givenLentValues(_ lent: [Swift.Int: [Any]]) {
+    /// Takes off the end of the answer where each shared reference it gives refers, as the island
+    /// writes them (`lent_values.rs`): where in the answer its value is, and what of `lent`, the
+    /// program's references by where in the arguments each value was written, it is to or into, or
+    /// where the island has it. How many bytes they are is the last `u32`.
+    mutating func givenLentValues(_ lent: [Swift.Int: [Any]]) throws(Panic) {
         let counted = bytes.count - 4
-        guard counted >= at, let count = IslandReader.word(bytes, counted), count <= (counted - at) / 8 else {
-            fatalError("rydshift: the island's answer ends in no count of the references it gave back to what it was lent")
+        guard counted >= at, let length = IslandReader.word(bytes, counted), length <= counted - at else {
+            fatalError("rydshift: the island's answer does not say how many bytes say where its references refer")
         }
-        let start = counted - count * 8
-        var given: [Swift.Int: [Any]] = [:]
-        for entry in stride(from: start, to: counted, by: 8) {
-            guard let answered = IslandReader.word(bytes, entry), let read = IslandReader.word(bytes, entry + 4) else {
-                fatalError("rydshift: the island's answer ends inside where its references refer")
-            }
-            if let noted = lent[read] { given[answered, default: []] += noted }
+        let start = counted - length
+        var entries = IslandReader(bytes: Array(bytes[start..<counted]))
+        var given: [Swift.Int: [IslandGivenReference]] = [:]
+        while entries.at < entries.bytes.count {
+            let answered = try entries.length()
+            given[answered, default: []].append(try IslandGivenReference(reading: &entries, lent))
         }
         bytes.removeSubrange(start...)
-        lentValues = given
+        givenReferences = given
+    }
+
+    /// Where the reference whose value is read next refers, where the answer says. One inside
+    /// another may start where it does, so each reference read takes its own, the outer first.
+    mutating func takeGivenReference() -> IslandGivenReference? {
+        guard let given = givenReferences[at], !given.isEmpty else { return nil }
+        return givenReferences[at]?.removeFirst()
     }
 
     /// The `u32` at `start` in `bytes`, least significant byte first.

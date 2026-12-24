@@ -109,6 +109,30 @@ impl<'a> TsCodegen<'_, 'a> {
         ))
     }
 
+    /// The codec of a shared reference to `pointee` by `borrowed`, that of what it refers to: an
+    /// answer that says where its references refer does so of each one to a sized value, whether
+    /// or not the crate reads its address.
+    pub(super) fn referring_wire(
+        &self,
+        borrowed: JsExpression<'a>,
+        pointee: &Type,
+    ) -> JsExpression<'a> {
+        match pointee {
+            // Each says where it lies itself.
+            Type::Str | Type::Slice(_) | Type::TraitObject(_) => borrowed,
+            Type::Unit | Type::Parameter(_) | Type::Projection { .. } => self
+                .js
+                .call(self.island_member(IslandMember::Passed), [borrowed]),
+            _ if self.held_by_value(pointee) => self
+                .js
+                .call(self.island_member(IslandMember::Passed), [borrowed]),
+            _ => self.js.call(
+                self.island_member(IslandMember::Referred),
+                [borrowed, self.js.string(&format!("{pointee:?}"))],
+            ),
+        }
+    }
+
     /// How the part at a position of a struct's, a tuple's or an enum's value is found, where the
     /// codecs being written find them: each field by its key and its codec, in the order they
     /// cross, of the variant the value is for an enum.

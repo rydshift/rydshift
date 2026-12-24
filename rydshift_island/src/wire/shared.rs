@@ -105,6 +105,9 @@ trait Linked: Any {
     /// Holds one reference more or fewer for the program, and gives the strong one it let go of.
     fn change(&mut self, change: Change) -> Result<Option<Released>, Malformed>;
 
+    /// How many bytes the value is, where the link reaches it.
+    fn size(&self) -> Option<usize>;
+
     /// The allocation's strong and weak counts.
     fn counts(&self) -> (usize, usize);
 
@@ -221,6 +224,16 @@ fn with_links_once<Answer>(mut body: impl FnMut(&mut Links) -> Option<Answer>) -
         }
         links = READ.wait(links).unwrap_or_else(PoisonError::into_inner);
     }
+}
+
+/// Whether `address` lies in the value of an allocation the program shares.
+pub(super) fn holds(address: usize) -> bool {
+    with_links(|links| {
+        let (at, link) = links.addresses.range(..=address).next_back()?;
+        let size = links.entries.get(link)?.0.size()?;
+        address.checked_sub(*at).map(|past| past < size.max(1))
+    })
+    .unwrap_or(false)
 }
 
 fn wide(value: usize) -> u64 {

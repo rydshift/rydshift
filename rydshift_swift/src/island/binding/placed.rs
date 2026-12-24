@@ -105,6 +105,20 @@ impl SwiftCodegen<'_> {
         Some((kept, places))
     }
 
+    /// The codec of a shared reference to `pointee` by `borrowed`, that of what it refers to: an
+    /// answer that says where its references refer does so of each one to a sized value, whether
+    /// or not the program holds it where it lies.
+    pub(crate) fn referring_codec(&self, borrowed: Expression, pointee: &Type) -> Expression {
+        match pointee {
+            // Each says where it lies itself.
+            Type::Str | Type::Slice(_) | Type::TraitObject(_) => borrowed,
+            _ if mutable_reference_is_object(pointee) => {
+                codecs(Codec::Referred).call(vec![borrowed])
+            }
+            _ => codecs(Codec::Passed).call(vec![borrowed]),
+        }
+    }
+
     /// The codec of the answer that is a mutable reference to `pointee`, found in the places the
     /// call's parameters lent to change, where those are being read.
     pub(crate) fn placed_codec(&self, pointee: &Type, span: SpanId) -> Option<Expression> {

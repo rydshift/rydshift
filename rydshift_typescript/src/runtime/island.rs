@@ -18,6 +18,11 @@ pub enum IslandMember {
     /// The writer begun, noting where it writes each shared reference whose address the crate
     /// reads, for the answer to give back the one it was lent (`LentValues`).
     GivingLentValues,
+    /// A shared reference whose address the crate reads nowhere, in an answer that says where each
+    /// refers.
+    Passed,
+    /// A shared reference to an object, which is that object.
+    Referred,
     /// The call in bytes itself, which gives its answer to read.
     Send,
     /// The same, for a function that is lent values to change.

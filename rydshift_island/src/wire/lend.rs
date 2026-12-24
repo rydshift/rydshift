@@ -11,7 +11,7 @@ use super::cells::{self, Reading, Walker};
 use super::forget::Forget;
 use super::located::{Found, Target};
 use super::parts::{exact_vec, take_vector_layout};
-use super::{Decode, Give, Input, Malformed, TooLong};
+use super::{Decode, Give, Input, Malformed, TooLong, lent_values};
 
 mod adopting;
 mod homes;
@@ -241,11 +241,9 @@ pub trait Lent<'held>: Sized {
     where
         Self: Forget + 'held,
     {
-        let read_at = super::lent_values::read_at(input);
         let reading = Reading::begin();
         let value = held.lending(input, |input| Self::lend(input, held))?;
         held.hold_shared(value, reading)
-            .inspect(|lent| super::lent_values::lent(read_at, *lent))
     }
 
     /// A value behind a mutable reference: the function's for the call, and given back.
@@ -424,7 +422,8 @@ pub trait Lent<'held>: Sized {
 
 impl<'held, Value: Lent<'held> + Forget> Lent<'held> for &'held Value {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        Value::lend_shared(input, held)
+        let read_at = lent_values::read_at(input);
+        Value::lend_shared(input, held).inspect(|lent| lent_values::lent(read_at, *lent))
     }
 }
 
@@ -451,7 +450,8 @@ impl<'held, Value: Lent<'held> + Give + Forget> Lent<'held> for &'held mut Value
                 None,
             );
         }
-        Value::lend_changed(input, held)
+        let read_at = lent_values::read_at(input);
+        Value::lend_changed(input, held).inspect(|lent| lent_values::lent(read_at, &**lent))
     }
 }
 

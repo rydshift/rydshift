@@ -1,34 +1,62 @@
-//! Where a shared reference a call gives back refers among the values it was lent behind shared
-//! references, for a program that reads their addresses (`IslandExport::lent_values`): the export
-//! notes where in its arguments it read each such value, and after its answer writes, for each
-//! reference the answer gives to one, where in the answer the value is and where in the arguments
-//! the one it refers to was read. The program gives its own reference there, as it lent it.
+//! Where a shared reference to a sized value a call gives back refers, for a program that reads
+//! addresses (`IslandExport::lent_values`): to a value the call was lent, to a part of one or to
+//! an element of a run of them, or to the island's own memory. The export notes where in its
+//! arguments it read each value it was lent, and after its answer writes, for each reference the
+//! answer gives, where in the answer the value is and where it refers. The program gives its own
+//! reference to what it lent, or one to the part of it the path leads to, and any other lies where
+//! the island has it.
 
 use crate::__rydshift_extern_core::any::TypeId;
-use crate::__rydshift_extern_core::{mem, ptr};
+use crate::__rydshift_extern_core::{mem, ptr, slice};
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::{convert::TryFrom, thread_local, vec::Vec};
 
-use super::cells::type_of;
+use super::cells::{Walker, type_of};
+use super::forget::Forget;
+use super::located::{Found, Target};
 use super::{Encode, Input, TooLong};
 
-/// A value read behind a shared reference: where the export holds it, its type, and where in the
-/// arguments it was read.
+/// A value, or a run of them, read behind a reference: where the export holds it, its type or its
+/// elements', how many there are of a run, and where in the arguments it was read.
 struct Lent {
-    address: usize,
+    at: *const (),
     kind: TypeId,
+    count: Option<usize>,
     read_at: u32,
+    /// Where the target is in what is held at `at`, `count` elements of a run.
+    find: unsafe fn(*const (), usize, Target) -> Option<Vec<u32>>,
+}
+
+impl Lent {
+    /// The path of parts to `target`, none where it is what was lent itself.
+    fn path(&self, target: Target) -> Option<Vec<u32>> {
+        if self.count.is_none() && target.is(self.at.addr(), self.kind) {
+            return Some(Vec::new());
+        }
+        // SAFETY: what is lent is held until the call is over, and its answer is written before.
+        unsafe { (self.find)(self.at, self.count.unwrap_or(1), target) }
+    }
+}
+
+/// Where a reference the answer gives refers.
+enum Refers {
+    /// To what was read at a place in the arguments, or the part of it the path leads to.
+    Lent { read_at: u32, path: Vec<u32> },
+    /// To the island's own memory, at an address.
+    Island(usize),
+    /// Into an allocation both sides share, whose value the island has a copy of.
+    Shared,
 }
 
 /// What one call notes: where its arguments lie and how many bytes they are, what it lent, the
-/// buffer its answer is being written to, and each reference the answer gave to what it lent, by
-/// where in that buffer the value is and where the lent one was read.
+/// buffer its answer is being written to, and each reference the answer gave, by where in that
+/// buffer the value is and where it refers.
 struct Calling {
     start: usize,
     length: usize,
     lent: Vec<Lent>,
     answer: Option<usize>,
-    given: Vec<(usize, u32)>,
+    given: Vec<(usize, Refers)>,
 }
 
 thread_local! {
@@ -78,20 +106,80 @@ pub(super) fn read_at(input: &Input<'_>) -> Option<u32> {
 }
 
 /// Notes `value`, read where `read_at` says, as what the innermost call lent.
-pub(super) fn lent<Value>(read_at: Option<u32>, value: &Value) {
+pub(super) fn lent<Value: Forget>(read_at: Option<u32>, value: &Value) {
+    note(
+        read_at,
+        ptr::from_ref(value).cast(),
+        type_of::<Value>(),
+        None,
+        find_in::<Value>,
+    );
+}
+
+/// Notes `elements`, a run read where `read_at` says, as what the innermost call lent.
+pub(super) fn lent_elements<Element: Forget>(read_at: Option<u32>, elements: &[Element]) {
+    note(
+        read_at,
+        elements.as_ptr().cast(),
+        type_of::<Element>(),
+        Some(elements.len()),
+        find_in_run::<Element>,
+    );
+}
+
+fn note(
+    read_at: Option<u32>,
+    at: *const (),
+    kind: TypeId,
+    count: Option<usize>,
+    find: unsafe fn(*const (), usize, Target) -> Option<Vec<u32>>,
+) {
     let Some(read_at) = read_at else {
         return;
     };
-    let lent = Lent {
-        address: ptr::from_ref(value).addr(),
-        kind: type_of::<Value>(),
-        read_at,
-    };
     CALLS.with_borrow_mut(|calls| {
         if let Some(call) = calls.last_mut() {
-            call.lent.push(lent);
+            call.lent.push(Lent {
+                at,
+                kind,
+                count,
+                read_at,
+                find,
+            });
         }
     });
+}
+
+unsafe fn find_in<Value: Forget>(at: *const (), _count: usize, target: Target) -> Option<Vec<u32>> {
+    // SAFETY: as the caller says, `at` is a `Value` held for the call.
+    part_of(unsafe { &*at.cast::<Value>() }, target)
+}
+
+unsafe fn find_in_run<Element: Forget>(
+    at: *const (),
+    count: usize,
+    target: Target,
+) -> Option<Vec<u32>> {
+    // SAFETY: as the caller says, `at` is the first of `count` elements held for the call.
+    let elements = unsafe { slice::from_raw_parts(at.cast::<Element>(), count) };
+    let found = |index: usize| {
+        let mut path = Vec::from([u32::try_from(index).ok()?]);
+        path.extend(part_of(elements.get(index)?, target)?);
+        Some(path)
+    };
+    // The element it lies in, where it lies in one, and otherwise what one of them owns.
+    target
+        .past(at.addr())
+        .and_then(|past| past.checked_div(size_of::<Element>()))
+        .and_then(found)
+        .or_else(|| (0..count).find_map(found))
+}
+
+/// The path of parts to `target` in `value`, none where it is the value itself.
+fn part_of<Value: Forget>(value: &Value, target: Target) -> Option<Vec<u32>> {
+    let mut walker = Walker::locating(target);
+    walker.visit(value);
+    walker.located().map(|Found { path, .. }| path)
 }
 
 /// Writes by `body` the answer of the innermost call to `output`, noting each reference written
@@ -122,28 +210,39 @@ fn set_answer(answer: Option<usize>) {
 }
 
 /// Notes a reference to `value` about to be written to `output`, where that is the answer of the
-/// innermost call and `value` is one the call lent.
+/// innermost call. One to a slice, to text or to a trait object says where it lies itself.
 pub(super) fn given<Value: ?Sized>(value: &Value, output: &mut Vec<u8>) {
+    if size_of::<&Value>() != size_of::<usize>() {
+        return;
+    }
     let buffer = ptr::from_ref::<Vec<u8>>(output).addr();
     let address = ptr::from_ref(value).cast::<()>().addr();
+    let target = Target::sized(address, type_of::<Value>());
     CALLS.with_borrow_mut(|calls| {
         let Some(call) = calls.last_mut().filter(|call| call.answer == Some(buffer)) else {
             return;
         };
-        let kind = type_of::<Value>();
-        if let Some(lent) = call
-            .lent
-            .iter()
-            .find(|lent| lent.address == address && lent.kind == kind)
-        {
-            call.given.push((output.len(), lent.read_at));
-        }
+        let lent = call.lent.iter().find_map(|lent| {
+            Some(Refers::Lent {
+                read_at: lent.read_at,
+                path: lent.path(target)?,
+            })
+        });
+        let refers = lent.unwrap_or_else(|| {
+            if super::shared::holds(address) {
+                Refers::Shared
+            } else {
+                Refers::Island(address)
+            }
+        });
+        call.given.push((output.len(), refers));
     });
 }
 
-/// Writes after the answer, which starts `answer` bytes into `output`, each reference it gave to a
-/// value the call lent: where in `output` its value is and where the one it refers to was read,
-/// each a `u32`, then how many there are.
+/// Writes after the answer, which starts `answer` bytes into `output`, each reference it gave:
+/// where in `output` its value is, a `u32`, and where it refers, a byte for which way and then
+/// where what it was lent was read with the path of parts from there, each a `u32` after how many
+/// there are, or the island's address; then how many bytes all of that is.
 pub fn write_given(output: &mut Vec<u8>, answer: usize) -> Result<(), TooLong> {
     let given = CALLS.with_borrow_mut(|calls| {
         calls
@@ -151,12 +250,25 @@ pub fn write_given(output: &mut Vec<u8>, answer: usize) -> Result<(), TooLong> {
             .map(|call| mem::take(&mut call.given))
             .unwrap_or_default()
     });
-    for (at, read_at) in &given {
-        let at = at.checked_add(answer).ok_or(TooLong(*at))?;
-        u32::try_from(at).map_err(|_| TooLong(at))?.encode(output)?;
-        read_at.encode(output)?;
+    let count = |count: usize| u32::try_from(count).map_err(|_| TooLong(count));
+    let start = output.len();
+    for (at, refers) in &given {
+        count(at.checked_add(answer).ok_or(TooLong(*at))?)?.encode(output)?;
+        match refers {
+            Refers::Lent { read_at, path } => {
+                0_u8.encode(output)?;
+                read_at.encode(output)?;
+                count(path.len())?.encode(output)?;
+                path.iter().try_for_each(|step| step.encode(output))?;
+            }
+            Refers::Island(address) => {
+                1_u8.encode(output)?;
+                u64::try_from(*address)
+                    .map_err(|_| TooLong(*address))?
+                    .encode(output)?;
+            }
+            Refers::Shared => 2_u8.encode(output)?,
+        }
     }
-    u32::try_from(given.len())
-        .map_err(|_| TooLong(given.len()))?
-        .encode(output)
+    count(output.len().saturating_sub(start))?.encode(output)
 }

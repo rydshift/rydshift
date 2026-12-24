@@ -21,6 +21,23 @@ private func words(_ numbers: [UInt32]) -> [UInt8] {
     }
 }
 
+/// What the island writes of a reference whose value is `at` bytes into the answer: to what was
+/// written at `written`, down the parts `path`.
+private func toLent(_ at: UInt32, _ written: UInt32, _ path: [UInt32] = []) -> [UInt8] {
+    words([at]) + [0] + words([written, UInt32(path.count)] + path)
+}
+
+/// What it writes of one to its own memory, at `address`.
+private func toOwn(_ at: UInt32, _ address: UInt32) -> [UInt8] {
+    words([at]) + [1] + words([address, 0])
+}
+
+/// The bytes of `answer`, then where its references refer.
+private func answered(_ answer: [UInt8], _ given: [[UInt8]]) -> [UInt8] {
+    let said = given.flatMap { $0 }
+    return answer + said + words([UInt32(said.count)])
+}
+
 /// A call that lends a byte, then `first` and `second` behind references, at 1 and at 3.
 private func lending(_ first: MutRef<UInt16>, _ second: MutRef<UInt16>) throws(Panic) -> IslandWriter {
     var writer = Island.givingLentValues(Island.begin())
@@ -47,15 +64,15 @@ private func lending(_ first: MutRef<UInt16>, _ second: MutRef<UInt16>) throws(P
     let first = Held(7)
     let second = Held(8)
     let writer = try lending(reference(to: first), reference(to: second))
-    var reader = IslandReader(bytes: [8, 0, 5, 0, 7, 0] + words([0, 3, 4, 1, 2]))
-    reader.givenLentValues(writer.lentValues ?? [:])
+    var reader = IslandReader(bytes: answered([8, 0, 5, 0, 7, 0], [toLent(0, 3), toOwn(2, 4096), toLent(4, 1)]))
+    try reader.givenLentValues(writer.lentValues ?? [:])
     #expect(reader.bytes.count == 6)
     let wire = IslandCodecs.heldValue(IslandCodecs.u16)
     let given = try wire.decode(&reader)
     #expect(given.placeAddress?.storage === second)
-    // One of the island's own is of no place.
+    // One of the island's own lies where the island has it.
     let island = try wire.decode(&reader)
-    #expect(island.placeAddress == nil && island.value == 5)
+    #expect(island.placeAddress?.address == 4096 && island.value == 5)
     let again = try wire.decode(&reader)
     #expect(again.placeAddress?.storage === first)
     try reader.finish()
@@ -83,40 +100,64 @@ private func flaggedCodec() -> IslandCodec<Flagged> {
         })
 }
 
-@Test(.stdLocations) func theReferenceGivenBackIsTheOneOfItsTypeWhereOthersStartToo() throws {
-    // The flagged number and its number are lent where both start.
+@Test(.stdLocations) func eachReferenceTakesItsOwnWhereOthersStartToo() throws {
+    // The flagged number and its number are given back where both start, the outer first.
     let number = Held(4)
     let flagged = MutRef(holding: Flagged(number: 4, flag: 1))
-    var reader = IslandReader(bytes: [4, 0, 1, 4, 0] + words([0, 0, 3, 0, 2]))
-    reader.givenLentValues([0: [flagged, reference(to: number)]])
+    var reader = IslandReader(bytes: answered([4, 0, 1, 4, 0], [toLent(0, 0), toOwn(3, 64), toLent(3, 0)]))
+    try reader.givenLentValues([0: [flagged, reference(to: number)]])
     let givenFlagged = try IslandCodecs.heldValue(flaggedCodec()).decode(&reader)
     givenFlagged.value = Flagged(number: 9, flag: 2)
     #expect(flagged.value.number == 9)
-    let givenNumber = try IslandCodecs.heldValue(IslandCodecs.u16).decode(&reader)
+    // One the program keeps no place of takes what the island says of it all the same.
+    let givenNumber = try IslandCodecs.passed(IslandCodecs.heldValue(IslandCodecs.u16)).decode(&reader)
     #expect(givenNumber.placeAddress?.storage === number)
     try reader.finish()
 }
 
+/// A number the program holds as an object.
+private final class Numbered {
+    let number: UInt16
+    init(_ number: UInt16) { self.number = number }
+}
+
+@Test(.stdLocations) func anObjectGivenBackIsTheProgramsOwn() throws {
+    let codec = IslandCodecs.referred(
+        IslandCodec<Numbered>(
+            encode: { (value: Numbered, writer: inout IslandWriter) throws(Panic) in
+                try IslandCodecs.u16.encode(value.number, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Numbered in
+                Numbered(try IslandCodecs.u16.decode(&reader))
+            }))
+    let numbered = Numbered(6)
+    var writer = Island.givingLentValues(Island.begin())
+    try codec.encode(numbered, &writer)
+    var reader = IslandReader(bytes: answered([6, 0, 6, 0], [toLent(0, 0), toOwn(2, 64)]))
+    try reader.givenLentValues(writer.lentValues ?? [:])
+    #expect(try codec.decode(&reader) === numbered)
+    #expect(try codec.decode(&reader) !== numbered)
+    try reader.finish()
+}
+
 @Test(.stdLocations) func anAnswerThatGivesNoneBackSaysSo() throws {
-    var reader = IslandReader(bytes: [7, 0] + words([0]))
-    reader.givenLentValues([:])
+    var reader = IslandReader(bytes: answered([7, 0], []))
+    try reader.givenLentValues([:])
     let given = try IslandCodecs.heldValue(IslandCodecs.u16).decode(&reader)
     #expect(given.placeAddress == nil && given.value == 7)
     try reader.finish()
 }
 
-@Test(.stdLocations) func aReferenceToWhatTheProgramNotedNoPlaceOfIsOfNoPlace() throws {
-    let held = Held(7)
-    var reader = IslandReader(bytes: [7, 0] + words([0, 3, 1]))
-    reader.givenLentValues([1: [reference(to: held)]])
-    #expect(reader.bytes.count == 2)
+@Test(.stdLocations) func aReferenceIntoAnAllocationBothSidesShareIsOfNoPlace() throws {
+    var reader = IslandReader(bytes: answered([7, 0], [words([0]) + [2]]))
+    try reader.givenLentValues([:])
     let given = try IslandCodecs.heldValue(IslandCodecs.u16).decode(&reader)
     #expect(given.placeAddress == nil && given.value == 7)
 }
 
-@Test(.stdLocations) func anAnswerTooShortForItsCountEndsTheProcess() async {
+@Test(.stdLocations) func anAnswerTooShortForWhatItSaysEndsTheProcess() async {
     await #expect(processExitsWith: .failure) {
-        var reader = IslandReader(bytes: [7, 0] + words([0, 1, 2]))
-        reader.givenLentValues([:])
+        var reader = IslandReader(bytes: [7, 0] + words([9]))
+        try reader.givenLentValues([:])
     }
 }

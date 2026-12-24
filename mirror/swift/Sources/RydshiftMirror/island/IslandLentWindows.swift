@@ -88,8 +88,8 @@ extension MutSlice {
 extension IslandCodecs {
     /// `&T` of a sized `T` the program holds where it lies, as a `MutRef`, inside a value that
     /// crosses: it crosses as the value. What comes back to a value the call lent is the program's
-    /// own reference (`IslandLentValues.swift`); any other is a reference of no place the program
-    /// names, whose address is refused where it is read.
+    /// own reference (`IslandLentValues.swift`), and one to the island's own memory lies there; any
+    /// other is a reference of no place the program names, whose address is refused where it is read.
     public static func heldValue<Value>(_ value: IslandCodec<Value>) -> IslandCodec<MutRef<Value>> {
         IslandCodec(
             encode: { (reference: MutRef<Value>, writer: inout IslandWriter) throws(Panic) in
@@ -97,10 +97,17 @@ extension IslandCodecs {
                 try value.encode(reference.value, &writer)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> MutRef<Value> in
-                // Of the references whose values start here, the one to a value of this type.
-                let lent = reader.lentValues[reader.at]?.lazy.compactMap { (noted: Any) in noted as? MutRef<Value> }.first
+                let given = reader.takeGivenReference()
                 let read = try value.decode(&reader)
-                return lent ?? RawPointers.fixed(read)
+                switch given {
+                case .lent(let noted, let path) where path.isEmpty:
+                    // Of the references whose values were written there, the one to a value of this type.
+                    return noted.lazy.compactMap { (noted: Any) in noted as? MutRef<Value> }.first ?? RawPointers.fixed(read)
+                case .island(let address):
+                    return RawPointers.fixed(read, at: IslandGivenReference.place(address))
+                case .lent, .shared, nil:
+                    return RawPointers.fixed(read)
+                }
             })
     }
 
