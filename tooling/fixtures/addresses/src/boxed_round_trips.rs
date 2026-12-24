@@ -198,7 +198,7 @@ pub fn main() {
     let tagged = unsafe { Box::from_raw(Box::into_raw(shape) as *mut Tagged<u8>) };
     println!(
         "boxed tagged {:?} {} {}",
-        tagged.shown,
+        &tagged.shown,
         tagged.shown.area(),
         ptr::from_ref(&*tagged).addr() == at
     );
