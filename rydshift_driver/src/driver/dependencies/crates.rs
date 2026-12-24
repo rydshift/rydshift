@@ -134,7 +134,7 @@ pub(in crate::driver) fn assemble_crate(links: &Path, key: CrateKey) -> Result<A
 }
 
 /// That the session of the crate `key`, which the build reaches, kept no IR of it.
-pub(super) fn not_kept(key: CrateKey) -> String {
+pub(in crate::driver) fn not_kept(key: CrateKey) -> String {
     format!(
         "rydshift: the IR of the crate {:016x}, which the build reaches, was not kept; this is a bug in rydshift",
         key.0

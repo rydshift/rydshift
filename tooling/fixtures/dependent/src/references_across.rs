@@ -5,8 +5,10 @@
 use std::borrow::Cow;
 
 use fixtures_dependency::references::{
-    Named, Passage, Tagged, counted, every_name, first_over, joined, kept_by, longest, loudly,
-    measured, parted, remade, renamed, settled, taken,
+    counted, first_over, joined, longest, loudly, measured, parted, settled,
+};
+use fixtures_dependency_lent::{
+    Named, Passage, Tagged, every_name, kept_by, remade, renamed, taken,
 };
 
 /// How far `part` lies into `whole`.

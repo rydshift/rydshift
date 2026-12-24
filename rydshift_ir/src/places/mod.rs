@@ -23,6 +23,7 @@ mod roots;
 mod shown;
 mod storage;
 mod temporary_parts;
+mod unconverted;
 
 pub use bound::{bound_parts, names_reference, parts_behind};
 pub use boxes::BoxedAlike;
@@ -52,9 +53,11 @@ pub use reached::reads_place_of;
 pub use shown::shown_values;
 pub use storage::{Storage, StorageStep, keep_storage, stored_at};
 pub use temporary_parts::temporary_root;
+pub use unconverted::{awaits_source, unconverted};
 
 use std::collections::BTreeMap;
 
+use crate::Crate;
 use crate::backend::Diagnostics;
 use crate::symbol::SpanId;
 use crate::types::Type;
@@ -241,12 +244,23 @@ impl Addresses {
         (named, any)
     }
 
-    /// Refuses, with `message`, each pointer made of a place the back end cannot name whose
-    /// address the crate may read.
-    pub fn check(&self, diagnostics: &dyn Diagnostics, message: &str) {
-        for (_, span) in self.made() {
+    /// Refuses, with `message`, each pointer `krate`, which keeps `addressed`, makes of a place the
+    /// back end cannot name whose address it may read, unless a crate it links is yet to be
+    /// generated as the program keeps them.
+    pub fn check(
+        &self,
+        (krate, addressed): (&Crate, &Addressed),
+        diagnostics: &dyn Diagnostics,
+        message: &str,
+    ) -> Result<(), String> {
+        let made = self.made();
+        if made.is_empty() || awaits_source(krate, addressed)? {
+            return Ok(());
+        }
+        for (_, span) in made {
             diagnostics.error(span, message.to_owned());
         }
+        Ok(())
     }
 }
 

@@ -37,16 +37,3 @@ pub fn quietly(text: Cow<'_, str>) -> Cow<'_, str> {
         text
     }
 }
-
-/// Each title `made` makes of one.
-pub fn retitled<'text>(
-    titles: &[&'text str],
-    made: fn(&'text str) -> &'text str,
-) -> Vec<&'text str> {
-    titles.iter().map(|title| made(title)).collect()
-}
-
-/// How many titles `kept` keeps.
-pub fn kept(titles: &[&str], kept: &dyn Fn(Option<&str>) -> bool) -> usize {
-    titles.iter().filter(|title| kept(Some(title))).count()
-}

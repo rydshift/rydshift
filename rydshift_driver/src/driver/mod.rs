@@ -81,6 +81,9 @@ const LINKS_ENV: &str = "RYDSHIFT_LINKS";
 const REACH_ENV: &str = "RYDSHIFT_REACH";
 /// Where the build says what the package's crates are told the program decides.
 const TOLD_ENV: &str = "RYDSHIFT_TOLD";
+/// The dependencies the build generates from their source whatever published translation the
+/// registry has of them, each as `build::sourced` names it, by spaces.
+const SOURCED_ENV: &str = "RYDSHIFT_SOURCED";
 /// Where the library a build packages says which of its items the package does not have.
 const PACKAGED_ENV: &str = "RYDSHIFT_PACKAGED";
 /// What that library is published as.

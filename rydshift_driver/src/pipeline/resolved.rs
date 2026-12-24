@@ -133,6 +133,11 @@ impl Resolved<'_> {
         dependency_roots(&self.krate)
     }
 
+    /// The crates it links.
+    pub fn linked(&self) -> Vec<CrateKey> {
+        self.krate.linked.iter().map(|linked| linked.key).collect()
+    }
+
     /// The published translations with island functions the crate links, which its island holds.
     pub fn published_islands(&self) -> Vec<CrateKey> {
         self.krate

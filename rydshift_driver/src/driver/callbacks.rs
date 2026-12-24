@@ -297,6 +297,7 @@ impl Callbacks {
                 }
                 let reached = resolved.reached_dependencies();
                 let published_islands = resolved.published_islands();
+                let linked = resolved.linked();
                 let has_island = resolved.has_island();
                 let kept = packaging.as_ref().map(|packaging| {
                     (
@@ -328,6 +329,7 @@ impl Callbacks {
                         crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
                         unit,
                         symbols: reached,
+                        linked,
                         published_islands,
                         island_file: generation.island_file.clone(),
                         found: generation.found,

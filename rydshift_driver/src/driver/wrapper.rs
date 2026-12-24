@@ -18,6 +18,7 @@ use rydshift_ir::translation::{Declared, Translation};
 use rydshift_ir::{Origin, Release};
 
 use super::back_end::{self, Plugin};
+use super::build::sourced::named;
 use super::callbacks::{Callbacks, Packaging, Role, is_binary_crate_args, run_rustc};
 use super::island::file::FileCrate;
 use super::island::session;
@@ -28,7 +29,7 @@ use super::toolchain::Toolchain;
 use super::unnamed::{self, Unnamed};
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV,
-    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, TOLD_ENV, TRANSLATION_ENV,
+    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, SOURCED_ENV, TOLD_ENV, TRANSLATION_ENV,
 };
 use crate::pipeline::settled::Told;
 
@@ -341,14 +342,21 @@ fn dependency_origin(
             "rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}"
         )
     })?;
+    let sourced = std::env::var(SOURCED_ENV).is_ok_and(|sourced| {
+        let own = named(crate_name, &version);
+        sourced.split(' ').any(|one| one == own)
+    });
     let registry = Registry::load()?;
-    match registry.find(
-        crate_name,
-        &version,
-        &features(rustc_args),
-        interface,
-        generator,
-    ) {
+    let published = registry
+        .find(
+            crate_name,
+            &version,
+            &features(rustc_args),
+            interface,
+            generator,
+        )
+        .filter(|_| !sourced);
+    match published {
         Some(entry) => Ok((
             Origin::Published(Release {
                 specifier: entry.specifier.clone(),

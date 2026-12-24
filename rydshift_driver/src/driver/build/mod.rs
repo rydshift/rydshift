@@ -17,6 +17,7 @@ use super::toolchain::Toolchain;
 mod check;
 mod package;
 mod settings;
+pub(super) mod sourced;
 
 use check::Checked;
 

@@ -67,10 +67,11 @@ pub(crate) fn generated(
             addressed = grown;
             continue;
         }
-        context
-            .addresses
-            .borrow()
-            .check(&kept, body::place_addresses::UNPLACED);
+        context.addresses.borrow().check(
+            (krate, addressed.own().set()),
+            &kept,
+            body::place_addresses::UNPLACED,
+        )?;
         let unnamed = context.addresses.borrow().unnamed();
         break (files, kept, unnamed);
     };

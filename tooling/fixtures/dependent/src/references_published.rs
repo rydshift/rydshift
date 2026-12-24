@@ -4,9 +4,7 @@
 
 use std::borrow::Cow;
 
-use fixtures_dependency_base::references::{
-    kept, listed, ordered, quietly, retitled, shortest, sized, split,
-};
+use fixtures_dependency_base::references::{listed, ordered, quietly, shortest, sized, split};
 
 pub fn main() {
     let text = "Emma Persuasion Lady Susan";
@@ -21,10 +19,5 @@ pub fn main() {
         "{} {}",
         quietly(Cow::Borrowed(text)),
         quietly(Cow::Borrowed("quiet"))
-    );
-    println!("{:?}", retitled(&titles, |title| &title[..2]));
-    println!(
-        "{}",
-        kept(&titles, &|title| title.is_some_and(|title| title.len() > 4))
     );
 }

@@ -92,7 +92,11 @@ did. A crate is generated taking the crates of the program it links to keep what
 dependencies are generated with what every crate of the package keeps until none adds to it, and a
 crate of the package is analysed again only where its generation asked about a type another added
 (`Asked`, `rydshift_ir/src/places/asked.rs`). A published translation was generated before, and
-keeps its own.
+keeps its own. One that holds a reference as the value where the program keeps its place, in a field
+of its types, in what its traits' methods take and give or in what it calls a callable with, is
+generated from its source in place of the package, with every published translation that links it
+(`rydshift_ir/src/places/unconverted.rs`, `driver/build/sourced.rs`), and the build notes it; a
+library that is itself packaged imports it and is refused.
 
 How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
 `isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still

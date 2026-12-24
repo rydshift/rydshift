@@ -160,10 +160,11 @@ fn beside(
     island_file: PathBuf,
 ) -> Result<GeneratedCrate, String> {
     let krate = context.krate;
-    context
-        .addresses
-        .borrow()
-        .check(context.diagnostics, expressions::place_addresses::UNPLACED);
+    context.addresses.borrow().check(
+        (krate, context.addressed.own().set()),
+        context.diagnostics,
+        expressions::place_addresses::UNPLACED,
+    )?;
     if has_island(krate) {
         files.push(island_loader(krate, context.program));
     }

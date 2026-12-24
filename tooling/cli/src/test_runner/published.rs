@@ -31,6 +31,14 @@ const DEPENDENCY_BASE: Published = Published {
     name: "@fixtures/dependency-base",
 };
 
+/// A crate whose types, traits and callables hold references as values, which a program that reads
+/// where one lies generates from its source.
+const DEPENDENCY_LENT: Published = Published {
+    package: "fixtures_dependency_lent",
+    directory: "tooling/fixtures/dependency_lent",
+    name: "@fixtures/dependency-lent",
+};
+
 /// A crate with island functions, which the island of what uses it holds.
 const ISLANDS_COUNTED: Published = Published {
     package: "fixtures_islands_counted_dependency",
@@ -41,7 +49,7 @@ const ISLANDS_COUNTED: Published = Published {
 /// The dependencies of each suite that it is built against a second time, published.
 const PUBLISHED: &[(&str, &[Published])] = &[
     ("testground_dependent", &[DEPENDENCY_BASE]),
-    ("fixtures_dependent", &[DEPENDENCY_BASE]),
+    ("fixtures_dependent", &[DEPENDENCY_BASE, DEPENDENCY_LENT]),
     ("testground_islands_released", &[ISLANDS_COUNTED]),
     ("fixtures_islands_released", &[ISLANDS_COUNTED]),
 ];

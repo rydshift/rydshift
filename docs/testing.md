@@ -85,7 +85,8 @@ file of its own. A suite of a platform's bindings (`Run::Expected`) is held to i
 place of a native run, which lists its entries too. With no modules named, it also builds a package
 that has no `rydshift.toml` again with `--islands` and has the back end judge the two builds
 (`test_runner/identity.rs`; for TypeScript the same files, but for the kernels they call in place of
-the port), and builds `fixtures_dependent` again with `fixtures_dependency_base` packaged by
+the port), and builds `fixtures_dependent` again with `fixtures_dependency_base` and
+`fixtures_dependency_lent` packaged by
 `rydshift package` and named by a registry, as it does `fixtures_islands_released` with a crate that
 has an island (`test_runner/published.rs`): the TypeScript check finds
 the package through tsconfig `paths` and Deno through an import map, and every entry and binary is
@@ -273,7 +274,9 @@ TypeScript's output in the runner; Node has none, and refuses each lock as a sys
 2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
 `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of
 which depends on the other; `dependency_base` has an item that cannot be translated and that
-nothing reaches, and a build script. `dependency_derive/` is a derive both use, which runs on
+nothing reaches, and a build script. `dependency_lent/` holds references in its types, its traits
+and what it calls, which a program that reads where one lies generates from its source though it is
+published. `dependency_derive/` is a derive both use, which runs on
 the host. `either_two/` is a crate named `either` of a later major version than the one from
 crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
 set aside for an island, and `islands_sealed_dependency/` one with none, whose types only it can
