@@ -146,10 +146,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ty: Ty<'tcx>,
         span: Span,
     ) -> Expression {
+        // The span is the value's once, which what is recorded of it is found by.
+        let at = self.resolver.span(span);
         if let TyKind::FnDef(def_id, _) = ty.kind() {
             self.resolver.record_function_value(self.owner, ty, span);
             if self.resolver.is_user(*def_id) {
-                self.record_value_referents(id, ty, span);
+                self.record_value_referents(id, ty, (span, at));
             }
         }
         let kind = self.function_named(id, ty, span);
@@ -165,7 +167,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Expression {
             kind,
             ty: written,
-            span: self.resolver.span(span),
+            span: at,
         }
     }
 

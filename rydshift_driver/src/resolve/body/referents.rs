@@ -11,6 +11,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::item::Param;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::places::reads_place_of;
+use rydshift_ir::symbol::SpanId;
 
 use super::BodyResolver;
 
@@ -72,19 +73,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// at `id`, refers to is laid out, where it is a shared reference to a sized value, in a crate
     /// that makes addresses. One of a generic type is measured by a layout the item is handed,
     /// which it is handed only where the value is handed to the standard library, which lends it
-    /// copies: one layout for each value, so the first such type alone.
+    /// copies: one layout for each value, so the first such type alone. `at` is the value's
+    /// span as the body names it.
     pub(in crate::resolve) fn record_value_referents(
         &mut self,
         id: ExprId,
         function: Ty<'tcx>,
-        span: Span,
+        (span, at): (Span, SpanId),
     ) {
         if !self.resolver.makes_addresses() || !matches!(function.kind(), TyKind::FnDef(..)) {
             return;
         }
         let tcx = self.resolver.tcx;
         let signature = tcx.instantiate_bound_regions_with_erased(function.fn_sig(tcx));
-        let at = self.resolver.span(span);
         let mut handed: Option<Ty<'tcx>> = None;
         for (position, input) in signature.inputs().iter().enumerate() {
             let Some(referent) = self.sized_referent(*input) else {
