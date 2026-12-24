@@ -363,6 +363,45 @@ pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
     None
 }
 
+/// Whether one of `arguments` is moved into what the call gives as `output`, and holds a shared
+/// reference to `pointee`: a reader the standard library makes of a slice, or of a `&mut` of
+/// one, holds it on, where one a call reads through is not.
+pub(crate) fn moved_in(pointee: &Type, arguments: &[Expression], output: &Type) -> bool {
+    arguments.iter().any(|argument| {
+        let mut held = Vec::new();
+        argument.ty.shared_pointees(&mut held);
+        held.contains(pointee) && holds_type(output, &argument.ty)
+    })
+}
+
+/// Whether `outer` is `inner` or holds a value of it.
+fn holds_type(outer: &Type, inner: &Type) -> bool {
+    if outer == inner {
+        return true;
+    }
+    match outer {
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            holds_type(pointee, inner)
+        }
+        Type::Slice(element) | Type::Array { element, .. } => holds_type(element, inner),
+        Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
+            parts.iter().any(|part| holds_type(part, inner))
+        }
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Host(_) => false,
+    }
+}
+
 /// Whether `item` gives a part of what a reader or a writer of the standard library's buffers, which
 /// is its own whatever it reads.
 pub(crate) fn gives_buffer(item: &CallItem) -> bool {

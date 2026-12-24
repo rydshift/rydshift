@@ -4,12 +4,12 @@
 
 use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::item::Function;
+use rydshift_ir::item::{Code, Function};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::body::addressed_references::given::gives_buffer;
+use crate::body::addressed_references::given::{gives_buffer, moved_in};
 use crate::items::recast::recast;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -32,7 +32,6 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let whose = self.module.writer_of(function);
         for ((value, argument), declared) in values
             .iter_mut()
             .zip(arguments)
@@ -45,7 +44,7 @@ impl Lowering<'_, '_> {
             *value = self.apart(
                 value.clone(),
                 &argument.ty,
-                (whose, Toward::Callee),
+                (function, Toward::Callee),
                 span,
                 out,
             )?;
@@ -77,8 +76,7 @@ impl Lowering<'_, '_> {
                 Some(given)
             };
         }
-        let whose = self.module.writer_of(function);
-        self.apart(given, output, (whose, Toward::Caller), span, out)
+        self.apart(given, output, (function, Toward::Caller), span, out)
     }
 
     /// `called`, what a call of `function` gives as `output`: a slice or text generic code gives as
@@ -121,12 +119,15 @@ impl Lowering<'_, '_> {
         let mut held = Vec::new();
         output.shared_pointees(&mut held);
         held.retain(|pointee| self.module.addressed_slice(pointee));
-        if held.is_empty()
-            || !gives_buffer(item)
-                && held
-                    .iter()
-                    .any(|pointee| self.handed_reference(pointee, arguments, span))
-        {
+        // A reader or a writer gives parts of its own buffer, and holds what is moved into it.
+        let handed_on = |pointee: &Type| {
+            if gives_buffer(item) {
+                moved_in(pointee, arguments, output)
+            } else {
+                self.handed_reference(pointee, arguments, span)
+            }
+        };
+        if held.is_empty() || held.iter().any(handed_on) {
             return Some(made);
         }
         self.made_of_values(made, output, span, out)
@@ -159,10 +160,11 @@ impl Lowering<'_, '_> {
         &mut self,
         value: SwiftExpression,
         ty: &Type,
-        (whose, toward): (WrittenFor, Toward),
+        (function, toward): (&Function, Toward),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let whose = self.module.writer_of(function);
         if whose == WrittenFor::Own {
             return Some(value);
         }
@@ -172,9 +174,15 @@ impl Lowering<'_, '_> {
             _ => ty,
         };
         let own = self.ty(inside, span)?;
-        let theirs = self
-            .module
-            .written_for(whose, || self.module.swift_type(inside, Some(span)))?;
+        // An island's binding holds what is inside a value as the program does, and a reference
+        // as its value only at the top of its signature.
+        let theirs = if matches!(function.code, Code::Island(_)) {
+            self.module
+                .island_written(function, || self.module.swift_type(inside, Some(span)))?
+        } else {
+            self.module
+                .written_for(whose, || self.module.swift_type(inside, Some(span)))?
+        };
         if own == theirs {
             return Some(value);
         }

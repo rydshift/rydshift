@@ -87,6 +87,23 @@ impl SwiftCodegen<'_> {
         made
     }
 
+    /// What `write` writes, of types as the binding of the island function `function` holds them
+    /// (`items/mod.rs`).
+    pub(crate) fn island_written<Made>(
+        &self,
+        function: &Function,
+        write: impl FnOnce() -> Made,
+    ) -> Made {
+        let outer = self.island_signature.replace(true);
+        let outer_places = self
+            .island_places
+            .replace(self.places_island_references(function));
+        let made = self.written_for(WrittenFor::Own, write);
+        self.island_signature.set(outer);
+        self.island_places.set(outer_places);
+        made
+    }
+
     /// `write`, which writes the type of a callable: one an island takes is the program's, called as
     /// the program calls it.
     pub(crate) fn called_by_program<Made>(&self, write: impl FnOnce() -> Made) -> Made {
