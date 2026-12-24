@@ -279,7 +279,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Whether `ty` names a mutable reference to a type this code names.
-    pub(super) fn names_known_reference(&self, ty: &Type) -> bool {
+    pub(in crate::expressions) fn names_known_reference(&self, ty: &Type) -> bool {
         names_reference(ty, &|reference| {
             matches!(reference, Type::Reference { mutable: true, .. })
                 && !self.generic_reference(reference)

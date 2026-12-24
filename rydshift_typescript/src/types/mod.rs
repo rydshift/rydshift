@@ -220,6 +220,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Int(_) | Type::Float(_) => js.ty_number(),
             Type::Parameter(param) if let Some(argument) = self.lambda_argument(param) => argument,
+            Type::Parameter(param) if let Some(cow) = self.kept_stand_in_type(param) => cow,
             Type::Parameter(param) => {
                 let try_fold = self.try_fold.borrow().clone();
                 match try_fold {

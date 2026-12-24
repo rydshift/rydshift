@@ -40,12 +40,12 @@ describe("what a call gives back, made the caller's part by part", () => {
 
 	it("writes a tuple's or an object's parts over its own", () => {
 		const tuple: [number, string] = [1, "kept"];
-		const remade = givenParts(tuple, { 0: "one" });
+		const remade = givenParts<[number, string], [string, string]>(tuple, { 0: "one" });
 		expect(remade).toBe(tuple);
 		expect(remade[0]).toBe("one");
 		expect(remade[1]).toBe("kept");
 		const object = { held: 1, other: true };
-		const rewritten = givenParts(object, { held: "made" });
+		const rewritten = givenParts<typeof object, { held: string; other: boolean }>(object, { held: "made" });
 		expect(rewritten).toBe(object);
 		expect(rewritten).toEqual({ held: "made", other: true });
 	});

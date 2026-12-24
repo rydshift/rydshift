@@ -51,6 +51,12 @@ export function givenRemade<A extends unknown[], R, S extends R>(
 }
 
 /** `value`, an object of the program's or a tuple, with `parts` written over its own. */
-export function givenParts<V extends object, P extends object>(value: V, parts: P): V & P {
+export function givenParts<V extends object, G extends object>(value: V, parts: Written<G>): G;
+export function givenParts(value: object, parts: object): object {
 	return Object.assign(value, parts);
 }
+
+/** Some of the parts of a `G`, an object, a tuple or a variant, by the key each is held at. */
+export type Written<G> = G extends readonly unknown[]
+	? { readonly [K in Exclude<keyof G, keyof unknown[]>]?: G[K] }
+	: G extends unknown ? { readonly [K in keyof G]?: G[K] } : never;

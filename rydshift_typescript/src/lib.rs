@@ -323,21 +323,20 @@ pub struct TsCodegen<'ir, 'a> {
     drop_glue_statements: RefCell<Vec<Statement<'a>>>,
     /// Named types and conversion functions for recursive values crossing the web boundary.
     recursive_statements: RefCell<Vec<Statement<'a>>>,
-    /// What registers each trait object a worker's message can copy, by its place's key, each
-    /// closure made a function pointer the module hoists, and the storage of each promoted
-    /// borrow, and the keys registered (`expressions/coercions/copies.rs`).
+    /// What registers each trait object a message can copy, what the module hoists, and the keys.
     object_registrations: RefCell<Vec<Statement<'a>>>,
     registered_objects: RefCell<Vec<String>>,
-    /// The closures made function pointers the module hoists, by their place's key, each with
-    /// the constant it is, and the storage of each promoted borrow (`promoted_place`).
+    /// The function pointers and promoted storage the module hoists, by their place's key.
     hoisted_pointers: RefCell<Vec<(String, String)>>,
+    /// Each `Cow` a stand-in stands for as generic code keeps it (`calls/given_sides.rs`).
+    kept_cows: RefCell<Vec<(Type, Type)>>,
     /// The closure a worker's message may hold being made by its module's function of what it
     /// captured, and what that function hands it (`expressions/closures/crossing.rs`).
     closure_supply: RefCell<Option<expressions::closures::ClosureSupply>>,
     /// What turns back, as the call being made ends, what its arguments lent turned for generic
     /// code that takes values of the program's as functions (`expressions/program_callables/`).
     lent_restores: RefCell<Vec<Statement<'a>>>,
-    /// The structs and enums whose fields are being turned for generic code, outermost first.
+    /// The structs and enums whose fields are being turned for generic code.
     converting_adts: RefCell<Vec<expressions::program_callables::fields::Converting>>,
     /// Whether a type held as another declares it holds a mutable reference generic code makes.
     reference_holders: RefCell<expressions::program_callables::references::Holders>,
@@ -473,6 +472,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             object_registrations: RefCell::default(),
             registered_objects: RefCell::default(),
             hoisted_pointers: RefCell::default(),
+            kept_cows: RefCell::default(),
             closure_supply: RefCell::default(),
             lent_restores: RefCell::default(),
             converting_adts: RefCell::default(),

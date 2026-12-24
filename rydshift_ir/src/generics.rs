@@ -40,6 +40,9 @@ pub enum Placeholder {
     /// A parameter of an associated type's own, at its place among them, which code written for
     /// any arguments of the type is generic at.
     AssociatedOwn,
+    /// A `Cow` whose borrow generic code keeps the place of, which no type says of itself, at its
+    /// place among those a back end names.
+    KeptCow,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

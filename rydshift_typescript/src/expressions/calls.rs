@@ -5,6 +5,7 @@ mod given_adts;
 mod given_held;
 mod given_objects;
 mod given_places;
+mod given_sides;
 mod given_walk;
 mod given_within;
 mod handed_reach;
@@ -84,7 +85,11 @@ impl<'a> TsCodegen<'_, 'a> {
             });
         self.fed_callables.borrow_mut().truncate(callables);
         let restores = self.lent_restores.replace(outer);
-        let called = self.restored_after(called, restores, output);
+        let called = self.restored_after(
+            called,
+            restores,
+            (output, || self.called_type(call, output)),
+        );
         self.given_back(called, call, output, span)
     }
 
@@ -158,7 +163,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 // What generic code gives back of a value of the program's it took as a function
                 // is that value again.
-                let called = self.restored_after(called, restores, output);
+                let called = self.restored_after(
+                    called,
+                    restores,
+                    (output, || self.called_type(call, output)),
+                );
                 let called = match &callee {
                     Some(callee) => self.program_values_in(
                         called,

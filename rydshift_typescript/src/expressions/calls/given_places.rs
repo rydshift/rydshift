@@ -13,7 +13,6 @@ use rydshift_ir::types::{Cloning, TraitObject, Ty, Type, Tys};
 use super::given_walk::Walk;
 use super::handed_reach::reached;
 use crate::TsCodegen;
-use crate::js::Param as JsParam;
 use crate::runtime::RuntimeValue;
 
 /// What an iterator of the standard library's, or an object of `Iterator`, yields.
@@ -126,17 +125,14 @@ impl<'a> TsCodegen<'_, 'a> {
         object.associated.is_empty() && declaration.supertraits.is_empty() && gives_nothing
     }
 
-    /// `(part) => made`, of what `made` makes of `part`.
+    /// `(part) => made`, of what `made` makes of a value of `part` as `walk` makes it.
     pub(super) fn made_of(
         &self,
+        part: &(Type, Type),
+        making: (&[Proof], Walk<'_>),
         made: impl FnOnce(JsExpression<'a>) -> JsExpression<'a>,
     ) -> JsExpression<'a> {
-        let param = JsParam {
-            name: "part".to_owned(),
-            ty: None,
-            optional: false,
-        };
-        self.js.arrow_expr(vec![param], made(self.js.ident("part")))
+        self.sided_arrow(("part", None), part, making, made(self.js.ident("part")))
     }
 
     /// `Cow.member(value, operands..)`.
@@ -177,7 +173,8 @@ impl<'a> TsCodegen<'_, 'a> {
         // reference whose place either side keeps is either too, read through a `Ref` of the value
         // made the caller's at the same place, as Rust writes nothing through it.
         if mutable && self.generic_reference(declared) {
-            return self.given_by("givenMut", vec![value, made]);
+            let made = self.given_by("givenMut", vec![value, made]);
+            return self.lent_place(made, declared, part, walk);
         }
         if !mutable && (self.addressed_pointee(&part.0) || self.addressed_pointee(&part.1)) {
             return self.given_by("handedRef", vec![value, made]);
@@ -196,12 +193,14 @@ impl<'a> TsCodegen<'_, 'a> {
         part: &(Type, Type),
         (proofs, walk): (&[Proof], Walk<'_>),
     ) -> JsExpression<'a> {
-        let declared = Type::Reference {
+        let lent = |pointee: &Type| Type::Reference {
             mutable: true,
-            pointee: Ty::new(part.0.clone()),
+            pointee: Ty::new(pointee.clone()),
         };
-        let made =
-            self.made_of(|read| self.remade_reference(read, &declared, part, (proofs, walk)));
+        let reference = (lent(&part.0), lent(&part.1));
+        let made = self.made_of(&reference, (proofs, walk), |read| {
+            self.remade_reference(read, &reference.0, part, (proofs, walk))
+        });
         self.given_by("givenPointer", vec![value, made])
     }
 

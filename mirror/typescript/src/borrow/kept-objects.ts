@@ -13,24 +13,30 @@ export function givenDyn<V extends object, W extends V, D>(object: Dyn<V, D>, wr
 	return { ...object, vtable: wrap(object.vtable) };
 }
 
+/** What makes an argument as a method holds it, a method so one of a narrower argument is one. */
+interface Lend {
+	lend(part: unknown, lending: Lending): unknown;
+}
+
+/** What makes each argument a method is lent by `&mut`, by its position. */
+type Lends = { readonly [position: number]: Lend["lend"] };
+
 /**
  * A method of a vtable: what it gives made by `made`, and each argument it is lent by `&mut` made
- * by `lend` as the method holds it, and made back as it returns, however it returns.
+ * by `lends` as the method holds it, and made back as it returns, however it returns.
  */
 export function givenMethod<A extends unknown[], R, S>(
 	method: (...handed: A) => R,
 	made: (given: R) => S,
-	lend: (handed: A, lending: Lending) => void,
-): (...handed: A) => S;
-export function givenMethod<A extends unknown[], R, S extends R>(
-	method: (...handed: A) => R,
-	made: (given: R) => S,
-	lend: (handed: A, lending: Lending) => void,
+	lends: Lends,
 ): (...handed: A) => S {
 	return (...handed: A) => {
 		const lending: Lending = [];
+		const lent: unknown[] = handed;
 		try {
-			lend(handed, lending);
+			for (const [position, lend] of Object.entries(lends)) {
+				lent[Number(position)] = lend(lent[Number(position)], lending);
+			}
 			return made(method(...handed));
 		} finally {
 			returned(lending);

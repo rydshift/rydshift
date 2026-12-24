@@ -162,7 +162,9 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return value;
         }
-        let name = self.spill("slice", value, &argument.ty);
+        let name = self.temp("slice");
+        let held = self.kept_argument_type((&declared, &argument.ty), &call.proofs);
+        self.push(self.js.let_decl(&name, Some(held), Some(value), true));
         let length = self.js.call(
             self.runtime_member(RuntimeValue::Vec, VecMethod::Len.as_str()),
             [self.js.ident(&name)],

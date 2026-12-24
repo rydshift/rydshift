@@ -4,6 +4,7 @@ import { placedSlice } from "../ptr/slices.ts";
 import { moved } from "../vec/capacity.ts";
 import type { Slice } from "../vec/indexing.ts";
 import { type Cow, plainGiven } from "./cow.ts";
+import type { Written } from "./kept-given.ts";
 import { narrowed } from "./kept-holders.ts";
 
 /**
@@ -63,6 +64,7 @@ export function handedBack(self: object): { readonly origin: unknown } | undefin
  * the caller's by `given` as the call ends, however it ends (`returned`). A shell made of a `Cow`
  * it refers to is handed in its place, and written back through `place`.
  */
+export function lentMut<T, H>(lending: Lending, place: Ref<T>, handed: (value: T) => H, given: (value: H) => T): Ref<H>;
 export function lentMut<T, H>(lending: Lending, place: T | Ref<T>, handed: (value: T) => H, given: (value: H) => T): H | Ref<H>;
 export function lentMut<T>(lending: Lending, place: T | Ref<T>, handed: (value: T) => T, given: (value: T) => T): T | Ref<T> {
 	const value = deref(place);
@@ -125,7 +127,8 @@ export function handedSlice<T, U>(slice: Slice<T>, made: (value: T) => U): U[] {
 }
 
 /** A shared tuple, struct or enum: a copy, with `parts` written over its own. */
-export function handedParts<V extends object, P extends object>(value: V, parts: P): V & P {
+export function handedParts<V extends object, G extends object>(value: V, parts: Written<G>): G;
+export function handedParts(value: object, parts: object): object {
 	return Object.assign(handedCopy(value), parts);
 }
 

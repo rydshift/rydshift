@@ -16,7 +16,6 @@ use rydshift_ir::types::{Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::types::RuntimeType;
 use super::super::addressed::signatures::Slot;
 
 /// What a `Cow` held by value, of `ty`, borrows and what owns one.
@@ -224,19 +223,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if !self.addressed_pointee(&param) {
             return None;
         }
-        let lent = Type::Reference {
-            mutable: false,
-            pointee: Ty::new(borrowed.clone()),
-        };
-        let placed =
-            self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(&lent)]);
-        Some(self.runtime_type_with_arguments(
-            RuntimeType::Cow,
-            vec![
-                self.js.ty_union(vec![self.compile_type(&lent), placed]),
-                self.compile_type(owned),
-            ],
-        ))
+        Some(self.kept_cow_type(borrowed, owned))
     }
 
     /// `record`, of `proof`, where it is the standard library's impl for a `Cow` of a slice that

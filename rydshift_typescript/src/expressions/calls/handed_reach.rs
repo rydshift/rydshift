@@ -8,7 +8,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::{EntryVariant, StdType};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type, Tys};
 
 use super::given_walk::{Leaf, Reach, Walk};
 use crate::RuntimeValue;
@@ -172,7 +172,14 @@ impl<'a> TsCodegen<'_, 'a> {
         if let (Type::Slice(declared), Type::Slice(actual)) = part {
             let element = (declared.as_ref().clone(), actual.as_ref().clone());
             let made = self.made_part(Some(&element), proofs, walk);
-            return self.made_of(|read| self.given_by("givenSlice", vec![read, made]));
+            let lent = |slice: &Type| Type::Reference {
+                mutable: true,
+                pointee: Ty::new(slice.clone()),
+            };
+            let slice = (lent(&part.0), lent(&part.1));
+            return self.made_of(&slice, (proofs, walk), |read| {
+                self.given_by("givenSlice", vec![read, made])
+            });
         }
         self.made_part(Some(part), proofs, walk)
     }
@@ -202,7 +209,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.pointee_made(part, proofs, walk),
                     self.pointee_made(part, proofs, back),
                 ];
-                Ok(self.given_by("lentMut", operands))
+                let lent = self.given_by("lentMut", operands);
+                Ok(self.lent_place(lent, declared, part, walk))
             }
             Leaf::Handed(_) => {
                 let shared = walk.reaching(Reach::Shared);
@@ -272,8 +280,17 @@ impl<'a> TsCodegen<'_, 'a> {
         if reach == Reach::Exclusive {
             return match guard {
                 Some((_, member)) if !walk.lending.is_empty() => {
+                    let held = |side: fn(&(Type, Type)) -> &Type| {
+                        Type::Std(
+                            standard,
+                            Tys::new(parts.iter().map(side).cloned().collect()),
+                        )
+                    };
+                    let guard = (held(|part| &part.0), held(|part| &part.1));
                     let in_place = |by: Walk<'_>| {
-                        self.made_of(|read| self.given_by(member, vec![read, made(0, by)]))
+                        self.made_of(&guard, (proofs, by), |read| {
+                            self.given_by(member, vec![read, made(0, by)])
+                        })
                     };
                     let operands = vec![
                         self.js.ident(walk.lending),

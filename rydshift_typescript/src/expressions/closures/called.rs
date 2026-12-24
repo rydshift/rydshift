@@ -22,7 +22,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let outer = self.lent_restores.take();
         let called = self.called_value(callee, arguments, receiver, callers, output, span);
         let restores = self.lent_restores.replace(outer);
-        let called = self.restored_after(called, restores, output);
+        let called = self.restored_after(called, restores, (output, || self.compile_type(output)));
         // Generic code may have made the callable.
         self.given_by_generic(called, None, output, span)
     }

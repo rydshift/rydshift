@@ -70,12 +70,23 @@ pub(super) struct AdtFunction {
     pub(super) ways: Vec<Leaf>,
 }
 
+/// A type parameter of the struct or enum a function makes, inside that function.
+#[derive(Clone)]
+pub(super) struct MadeParam {
+    pub(super) id: GenericParamId,
+    /// What names what makes a value of it, where the function takes that.
+    pub(super) made: Option<String>,
+    /// What the function is generic at for it as generic code holds it, and as the caller does.
+    pub(super) kept: GenericParamId,
+    pub(super) plain: GenericParamId,
+}
+
 /// The walk of a value, at the struct and enum functions in scope.
 #[derive(Clone, Copy)]
 pub(super) struct Walk<'w> {
     pub(super) leaf: Leaf,
-    /// Inside a struct's or an enum's function, what names what makes each of its parameters.
-    pub(super) params: &'w [(GenericParamId, String)],
+    /// Inside a struct's or an enum's function, each parameter of the type it makes.
+    pub(super) params: &'w [MadeParam],
     /// The ways that function takes what makes each.
     pub(super) ways: &'w [Leaf],
     /// The structs and enums whose functions are in scope.
@@ -104,7 +115,8 @@ impl<'w> Walk<'w> {
     /// What makes `param` this walk's way inside the function the walk is in, where it is one of
     /// its parameters and the function takes what makes it so.
     pub(super) fn made(&self, param: &GenericParamId) -> Option<String> {
-        let (_, name) = self.params.iter().find(|(own, _)| own == param)?;
+        let own = self.params.iter().find(|own| own.id == *param)?;
+        let name = own.made.as_ref()?;
         self.ways
             .contains(&self.leaf)
             .then(|| format!("{name}_{}", self.leaf.suffix()))

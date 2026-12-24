@@ -129,7 +129,7 @@ describe("what generic code is shared, as copies that lie where what they copy d
 			) {}
 		}
 		const pair = new Pair({ tag: "Borrowed", 0: [1] }, 2);
-		const made = handedParts(pair, { left: handedShell(pair.left, 4n, 4n, false) });
+		const made = handedParts<Pair, Pair>(pair, { left: handedShell(pair.left, 4n, 4n, false) });
 		expect(made).toBeInstanceOf(Pair);
 		expect(made.right).toBe(2);
 		expect(made.left).not.toBe(pair.left);

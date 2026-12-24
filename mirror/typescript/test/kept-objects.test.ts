@@ -30,7 +30,7 @@ describe("a trait object whose methods give what generic code holds otherwise", 
 		const object: Dyn<Vtable, number> = { data: 2, vtable };
 		const made = givenDyn(object, (held) => ({
 			...held,
-			make: givenMethod(held.make.bind(held), given, () => undefined),
+			make: givenMethod(held.make.bind(held), given, {}),
 		}));
 		expect(made.data).toBe(2);
 		expect(made.vtable.make(made.data)).toEqual({ count: 6, given: true });
@@ -38,8 +38,8 @@ describe("a trait object whose methods give what generic code holds otherwise", 
 	});
 
 	it("lends what a method is lent by &mut as it holds it, and makes it back however it returns", () => {
-		const lend = (handed: [unknown, Held | Ref<Held>], lending: (() => void)[]) => {
-			handed[1] = lentMut<Held>(lending, handed[1], (held) => ({ count: held.count * 10 }), given);
+		const lend = {
+			1: (part: Held | Ref<Held>, lending: (() => void)[]) => lentMut<Held, Held>(lending, part, (held) => ({ count: held.count * 10 }), given),
 		};
 		const seen: number[] = [];
 		const change = givenMethod(

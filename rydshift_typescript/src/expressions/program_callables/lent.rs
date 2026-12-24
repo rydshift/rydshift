@@ -4,7 +4,7 @@
 //! what the callee reads and changes, as the borrow lends it, and no other code runs on it in
 //! between.
 
-use oxc_ast::ast::{Expression as JsExpression, Statement};
+use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
 use rydshift_ir::call::Call;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -134,13 +134,13 @@ impl<'a> TsCodegen<'_, 'a> {
         js.call(self.runtime(RuntimeValue::Ref), [read, write])
     }
 
-    /// `called`, a call of type `output` whose arguments lent `restores` turned: what they lent
-    /// turned back as it ends, however it ends.
+    /// `called`, a call of type `output`, held as `held` where that is not the type's own, whose
+    /// arguments lent `restores` turned: what they lent turned back as it ends, however it ends.
     pub(crate) fn restored_after(
         &self,
         called: JsExpression<'a>,
         restores: Vec<Statement<'a>>,
-        output: &Type,
+        (output, held): (&Type, impl FnOnce() -> TSType<'a>),
     ) -> JsExpression<'a> {
         let js = &self.js;
         if restores.is_empty() {
@@ -150,13 +150,13 @@ impl<'a> TsCodegen<'_, 'a> {
             self.push(self.cleanup(vec![js.expr_stmt(called)], restores));
             return js.undefined();
         }
-        let called = if self.names_known_reference(output) {
-            self.retyped(called, output)
+        let (called, held) = if self.names_known_reference(output) {
+            (self.retyped(called, output), self.compile_type(output))
         } else {
-            called
+            (called, held())
         };
         let slot = self.temp("given");
-        self.push(js.let_decl(&slot, Some(self.compile_type(output)), None, false));
+        self.push(js.let_decl(&slot, Some(held), None, false));
         let store = js.expr_stmt(js.assign(js.target_ident(&slot), called));
         self.push(self.cleanup(vec![store], restores));
         js.ident(&slot)

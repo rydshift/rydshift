@@ -227,7 +227,10 @@ impl<'a> TsCodegen<'_, 'a> {
         walk: Walk<'_>,
     ) -> bool {
         if let Type::Parameter(id) = declared {
-            return walk.params.iter().any(|(own, _)| own == id)
+            return walk
+                .params
+                .iter()
+                .any(|own| own.id == *id && own.made.is_some())
                 || self.pinned_within((declared, actual), proofs).is_some();
         }
         // A marker holds no value of what it names.
@@ -391,14 +394,17 @@ impl<'a> TsCodegen<'_, 'a> {
             Err(value) => value,
         };
         let parts = self.held_parts(declared, actual);
-        let given = |member: &str, operands: Vec<JsExpression<'a>>| self.given_by(member, operands);
         match declared {
-            Type::Std(StdType::Option, _) => given(
+            Type::Std(StdType::Option, _) => self.sided_by(
                 "givenSome",
+                &parts,
+                (proofs, walk),
                 vec![value, self.made_part(parts.first(), proofs, walk)],
             ),
-            Type::Std(StdType::Result, _) => given(
+            Type::Std(StdType::Result, _) => self.sided_by(
                 "givenResult",
+                &parts,
+                (proofs, walk),
                 vec![
                     value,
                     self.made_part(parts.first(), proofs, walk),
@@ -406,8 +412,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 ],
             ),
             // A slice met by value is the array a box of one holds.
-            Type::Std(StdType::Vec, _) | Type::Array { .. } | Type::Slice(_) => given(
+            Type::Std(StdType::Vec, _) | Type::Array { .. } | Type::Slice(_) => self.sided_by(
                 reached("givenElements", walk),
+                &parts,
+                (proofs, walk),
                 vec![value, self.made_part(parts.first(), proofs, walk)],
             ),
             Type::Tuple(_) => {
@@ -423,11 +431,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         (index.to_string(), made)
                     })
                     .collect::<Vec<_>>();
-                let rewritten = given(
-                    reached("givenParts", walk),
-                    vec![self.js.ident("held"), self.js.object(written)],
-                );
-                self.on_held(value, rewritten)
+                let part = (declared.clone(), actual.clone());
+                let rewritten = self.rewritten(&part, (proofs, walk), written);
+                self.on_held(value, &part, (proofs, walk), rewritten)
             }
             Type::Adt(..) => self.remade_adt(value, (declared, actual), proofs, walk),
             Type::Std(..) => self.remade_held(value, declared, (actual, &parts), (proofs, walk)),
@@ -469,25 +475,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Some(_) | None => read,
         };
+        if let Some(part) = part {
+            return self.sided_arrow(("part", None), part, (proofs, walk), made);
+        }
         let param = JsParam {
             name: "part".to_owned(),
             ty: None,
             optional: false,
         };
         self.js.arrow_expr(vec![param], made)
-    }
-
-    /// `((held) => made)(value)`.
-    pub(super) fn on_held(
-        &self,
-        value: JsExpression<'a>,
-        made: JsExpression<'a>,
-    ) -> JsExpression<'a> {
-        let param = JsParam {
-            name: "held".to_owned(),
-            ty: None,
-            optional: false,
-        };
-        self.js.call(self.js.arrow_expr(vec![param], made), [value])
     }
 }

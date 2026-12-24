@@ -3,7 +3,7 @@
 //! name, and of each supertrait's record by name, wrapped to make what it gives as the walk makes
 //! it and what its `&mut` arguments hold as the call ends (`borrow/kept-objects.ts`).
 
-use oxc_ast::ast::{Expression as JsExpression, Statement};
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericArgument, GenericParamKind, TraitRef};
 use rydshift_ir::item::Trait;
@@ -12,7 +12,6 @@ use rydshift_ir::types::{TraitObject, Type};
 use super::given_places::function_outputs;
 use super::given_walk::{Leaf, Reach, Walk};
 use crate::TsCodegen;
-use crate::index_number;
 use crate::js::Param as JsParam;
 use crate::names::value_case;
 
@@ -198,9 +197,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .zip(self.callable_object_function(actual))
             .filter(|function| self.remakes((&function.0, &function.1), proofs, gives));
         match function {
-            Some((declared, actual)) => {
-                let made = self.made_of(|held| {
-                    match self.remade_given(held, (&declared, &actual), (proofs, gives)) {
+            Some(function) => {
+                let made = self.made_of(&function, (proofs, gives), |held| {
+                    match self.remade_given(held, (&function.0, &function.1), (proofs, gives)) {
                         Ok(made) | Err(made) => made,
                     }
                 });
@@ -219,8 +218,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(declared, actual, _)| (declared.clone(), actual.clone()))
     }
 
-    /// `(handed, lending) => { .. }`, which hands `method` each argument it is lent by `&mut` as
-    /// the side it is the caller's of holds it, and makes it back as the method returns: placed
+    /// `{ position: (part, lending) => .. }`, which hands `method` each argument it is lent by `&mut`
+    /// as the side it is the caller's of holds it, and makes it back as the method returns: placed
     /// for a method generic code gave, which the caller calls, and the caller's for a method of
     /// the caller's, which generic code calls.
     fn lent_made(
@@ -229,7 +228,6 @@ impl<'a> TsCodegen<'_, 'a> {
         proofs: &[Proof],
         walk: Walk<'_>,
     ) -> JsExpression<'a> {
-        let js = &self.js;
         let lent = match walk.leaf {
             Leaf::Given if walk.site.is_some() => Some(Leaf::Handed(Reach::Exclusive)),
             Leaf::Handed(_) => Some(Leaf::Plain),
@@ -239,23 +237,19 @@ impl<'a> TsCodegen<'_, 'a> {
             lending: "lending",
             ..walk.with(leaf)
         });
-        let lends: Vec<Statement<'a>> = lent
+        let lends: Vec<(String, JsExpression<'a>)> = lent
             .iter()
             .flat_map(|lent| method.lent.iter().map(move |part| (*lent, part)))
             .filter(|(lent, (_, part))| self.remakes((&part.0, &part.1), proofs, *lent))
-            .map(|(lent, (position, (declared, actual)))| {
-                let at = || js.number(index_number(*position));
-                let read = js.index(js.ident("handed"), at());
-                let made = self.remade_within(read, (declared, actual), proofs, lent);
-                js.expr_stmt(js.assign(js.target_index(js.ident("handed"), at()), made))
+            .map(|(lent, (position, part))| {
+                let read = self.js.ident("part");
+                let made = self.remade_within(read, (&part.0, &part.1), proofs, lent);
+                let lending = Some(self.lending_param());
+                let making = self.sided_arrow(("part", lending), part, (proofs, lent), made);
+                (position.to_string(), making)
             })
             .collect();
-        let param = |name: &str| JsParam {
-            name: name.to_owned(),
-            ty: None,
-            optional: false,
-        };
-        js.arrow(vec![param("handed"), param("lending")], None, lends)
+        self.js.object(lends)
     }
 }
 

@@ -121,7 +121,12 @@ impl<'a> TsCodegen<'_, 'a> {
             &receiver_ir.ty
         };
         let receiver = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
-        let pointer = self.spill("dyn", receiver, held_ty);
+        // One generic code made takes a `&mut` its type names as either of what one is.
+        let pointer = if self.names_known_reference(held_ty) {
+            self.spill_inferred("dyn", receiver)
+        } else {
+            self.spill("dyn", receiver, held_ty)
+        };
         // A method that takes `Rc<Self>` is handed the pointer its object's was made of.
         let counted = counts_object(held_ty);
         let object = if counted {

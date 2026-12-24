@@ -11,12 +11,11 @@ use rydshift_ir::generics::{GenericParamId, GenericParamKind, ParamOwner};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{Type, Tys};
 
-use super::given_walk::{AdtFunction, Leaf, Walk};
+use super::given_sides::Side;
+use super::given_walk::{AdtFunction, Leaf, MadeParam, Walk};
 use super::given_within::Within;
-use super::handed_reach::reached;
 use crate::TsCodegen;
 use crate::js::{Param as JsParam, TypeParam};
-use crate::runtime::RuntimeValue;
 use crate::runtime::javascript::AdtField;
 
 /// The type parameters of `adt`, in order.
@@ -57,21 +56,12 @@ fn projected(symbol: SymbolId, position: usize) -> GenericParamId {
     }
 }
 
-/// Which side of a struct's or an enum's function a type parameter it is generic at is of.
-#[derive(Clone, Copy)]
-enum Side {
-    /// What it is handed.
-    From,
-    /// What it gives.
-    To,
-}
-
 /// A type parameter a function of a struct or an enum at `depth` is generic at, of `side`, for
 /// the type's parameter at `position`.
 fn stand_in(symbol: SymbolId, side: Side, depth: usize, position: usize) -> GenericParamId {
     let (name, offset) = match side {
-        Side::From => ("From", 0),
-        Side::To => ("To", 1),
+        Side::Kept => ("Kept", 0),
+        Side::Plain => ("Plain", 1),
     };
     // Its index tells the two sides apart where the name falls back to one by position.
     let index = u32::try_from(position)
@@ -146,7 +136,8 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if !self.holds_itself(*symbol) {
             let made = self.adt_parts((declared, actual), proofs, walk);
-            return self.on_held(value, made);
+            let part = (declared.clone(), actual.clone());
+            return self.on_held(value, &part, (proofs, walk), made);
         }
         let Some(adt) = self.index.adt(*symbol) else {
             return value;
@@ -170,12 +161,25 @@ impl<'a> TsCodegen<'_, 'a> {
             ways: ways.clone(),
         };
         functions.push(function.clone());
-        let made: Vec<(GenericParamId, String)> = params
+        // `<Kept0, Plain0 extends Kept0>`: what it is not handed what makes is the same either
+        // side.
+        let made: Vec<MadeParam> = params
             .iter()
             .zip(&function.takes)
             .enumerate()
-            .filter(|(_, (_, taken))| **taken)
-            .map(|(position, (id, _))| (id.clone(), format!("made{depth}_{position}")))
+            .map(|(position, (id, taken))| {
+                let kept = stand_in(*symbol, Side::Kept, depth, position);
+                MadeParam {
+                    id: id.clone(),
+                    made: taken.then(|| format!("made{depth}_{position}")),
+                    plain: if *taken {
+                        stand_in(*symbol, Side::Plain, depth, position)
+                    } else {
+                        kept.clone()
+                    },
+                    kept,
+                }
+            })
             .collect();
         // It lends by what each call of it hands it, which is the caller's where it is called.
         let inner = Walk {
@@ -186,77 +190,47 @@ impl<'a> TsCodegen<'_, 'a> {
             ..walk
         };
         let body = self.adt_parts((&template, &template), proofs, inner);
-        // `<From0, To0>(held: T<From0>, made0_given: (part: From0) => To0, ..):
-        // T<To0>`, one function each way: what it is not handed one of is the same either side.
-        let takes = &function.takes;
-        let from: Vec<GenericParamId> = (0..params.len())
-            .map(|position| stand_in(*symbol, Side::From, depth, position))
-            .collect();
-        let to: Vec<GenericParamId> = from
-            .iter()
-            .zip(takes)
-            .enumerate()
-            .map(|(position, (from, taken))| {
-                if *taken {
-                    stand_in(*symbol, Side::To, depth, position)
-                } else {
-                    from.clone()
-                }
-            })
-            .collect();
-        let parameters = |ids: &[GenericParamId]| -> Vec<Type> {
-            ids.iter().cloned().map(Type::Parameter).collect()
-        };
+        // `(held: T<Kept0>, made0_given: (part: Kept0) => Plain0, ..): T<Plain0>`, one function
+        // each way, which takes what its way does.
+        let template = (template.clone(), template);
+        let held = |side| self.side_type((&template.0, &template.1), proofs, inner, side);
         let mut type_params = Vec::new();
         let mut typed = vec![JsParam {
             name: "held".to_owned(),
-            ty: Some(self.compile_type(&at(&parameters(&from)))),
+            ty: Some(held(walk.leaf.from())),
             optional: false,
         }];
-        // A projection is an argument of its own, as the class takes it.
-        let sides = from.iter().zip(&to).zip(takes).enumerate();
-        for (position, ((from_id, to_id), taken)) in sides {
-            type_params.push(self.stand_in_param(from_id));
-            if !*taken {
+        for param in &made {
+            let named = |id: &GenericParamId| self.compile_type(&Type::Parameter(id.clone()));
+            type_params.push(self.stand_in_param(&param.kept, None));
+            let Some(making) = &param.made else {
                 continue;
-            }
-            type_params.push(self.stand_in_param(to_id));
-            let (from, to) = (
-                Type::Parameter(from_id.clone()),
-                Type::Parameter(to_id.clone()),
-            );
+            };
+            type_params.push(self.stand_in_param(&param.plain, Some(named(&param.kept))));
+            let on = |side| {
+                named(match side {
+                    Side::Kept => &param.kept,
+                    Side::Plain => &param.plain,
+                })
+            };
             for way in &ways {
                 let part = JsParam {
                     name: "part".to_owned(),
-                    ty: Some(self.compile_type(&from)),
+                    ty: Some(on(way.from())),
                     optional: false,
                 };
-                let lending = JsParam {
-                    name: "lending".to_owned(),
-                    ty: Some(self.lending_type()),
-                    optional: false,
-                };
-                let made = self
-                    .js
-                    .ty_function(vec![part, lending], self.compile_type(&to));
+                let takes = vec![part, self.lending_param()];
                 typed.push(JsParam {
-                    name: format!("made{depth}_{position}_{}", way.suffix()),
-                    ty: Some(made),
+                    name: format!("{making}_{}", way.suffix()),
+                    ty: Some(self.js.ty_function(takes, on(way.to()))),
                     optional: false,
                 });
             }
         }
-        typed.push(JsParam {
-            name: "lending".to_owned(),
-            ty: Some(self.lending_type()),
-            optional: false,
-        });
-        let remaking = self.js.constrained_arrow_expr(
-            type_params,
-            typed,
-            Some(self.compile_type(&at(&parameters(&to)))),
-            body,
-        );
+        typed.push(self.lending_param());
+        let remaking =
+            self.js
+                .constrained_arrow_expr(type_params, typed, Some(held(walk.leaf.to())), body);
         let called = self.called_adt(&function, self.js.ident("given"), &arguments, proofs, walk);
         let scope = vec![
             self.js.let_decl(&name, None, Some(remaking), true),
@@ -271,11 +245,11 @@ impl<'a> TsCodegen<'_, 'a> {
             .call(self.js.arrow(vec![given], None, scope), [value])
     }
 
-    /// The declaration of the type parameter `id`.
-    fn stand_in_param(&self, id: &GenericParamId) -> TypeParam<'a> {
+    /// The declaration of the type parameter `id`, bound by `constraint` where given.
+    fn stand_in_param(&self, id: &GenericParamId, constraint: Option<TSType<'a>>) -> TypeParam<'a> {
         TypeParam {
             name: self.generic_parameter(id),
-            constraint: None,
+            constraint,
             default: None,
         }
     }
@@ -300,7 +274,12 @@ impl<'a> TsCodegen<'_, 'a> {
         params
             .iter()
             .map(|param| {
-                let made = [(param.clone(), String::new())];
+                let made = [MadeParam {
+                    id: param.clone(),
+                    made: Some(String::new()),
+                    kept: param.clone(),
+                    plain: param.clone(),
+                }];
                 let functions = [AdtFunction {
                     symbol,
                     name: name.to_owned(),
@@ -346,7 +325,15 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
         operands.push(self.lending_of(walk));
-        self.js.call(self.js.ident(&function.name), operands)
+        let mut types = Vec::new();
+        for ((declared, actual), taken) in arguments.iter().zip(&function.takes) {
+            types.push(self.side_type((declared, actual), proofs, walk, Side::Kept));
+            if *taken {
+                types.push(self.side_type((declared, actual), proofs, walk, Side::Plain));
+            }
+        }
+        self.js
+            .call_typed(self.js.ident(&function.name), types, operands)
     }
 
     /// What `walk` lends by, as a function it calls is handed it: a fresh one where it lends by
@@ -373,18 +360,21 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             read
         };
-        let part = JsParam {
-            name: "part".to_owned(),
-            ty: None,
-            optional: false,
-        };
-        let lending = JsParam {
+        self.sided_arrow(
+            ("part", Some(self.lending_param())),
+            part,
+            (proofs, walk),
+            made,
+        )
+    }
+
+    /// `lending: Array<() => void>`, what a function that lends is handed to lend by.
+    pub(super) fn lending_param(&self) -> JsParam<'a> {
+        JsParam {
             name: "lending".to_owned(),
             ty: Some(self.lending_type()),
             optional: false,
-        };
-        let params = vec![part, lending];
-        self.js.arrow_expr(params, made)
+        }
     }
 
     /// `Array<() => void>`, what a call lends by: each restore of a `&mut` it lent (`Cow.lending`).
@@ -402,6 +392,7 @@ impl<'a> TsCodegen<'_, 'a> {
         walk: Walk<'_>,
     ) -> JsExpression<'a> {
         let held = self.js.ident("held");
+        let whole = (declared.clone(), actual.clone());
         let (Type::Adt(symbol, declared_arguments, _), Type::Adt(_, actual_arguments, _)) =
             (declared, actual)
         else {
@@ -447,10 +438,7 @@ impl<'a> TsCodegen<'_, 'a> {
             if written.is_empty() {
                 continue;
             }
-            let parts = self.js.call(
-                self.runtime_member(RuntimeValue::Cow, reached("givenParts", walk)),
-                [self.js.ident("held"), self.js.object(written)],
-            );
+            let parts = self.rewritten(&whole, (proofs, walk), written);
             made = match shape.kind {
                 AdtKind::Struct => parts,
                 // Each test narrows `held` to its variant, and the rest to the others.
