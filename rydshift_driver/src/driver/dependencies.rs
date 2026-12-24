@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use rydshift_ir::LinkedLocations;
 use rydshift_ir::backend::{Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
-use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
+use rydshift_ir::island::home::{IslandHome, reaches_island_functions, releases_island_values};
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::link::read_library;
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SpanLocations, SymbolId};
@@ -288,7 +288,11 @@ fn generate_one(
     krate.program.string_capacity = string_capacity;
     let reaches_island =
         reaches_island_functions(krate.modules.iter().flat_map(|module| &module.items), items);
-    if let (true, Some(program)) = (reaches_island, program) {
+    // A crate that lets go of values the island holds calls into it to drop them, so it loads
+    // the program's island, though it compiles no island function of its own into it.
+    let loads_island = reaches_island
+        || releases_island_values(krate.modules.iter().flat_map(|module| &module.items), items);
+    if let (true, Some(program)) = (loads_island, program) {
         krate.island = IslandHome::Program(program.clone());
     }
     let name = krate.name.clone();

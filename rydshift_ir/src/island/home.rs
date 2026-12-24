@@ -41,19 +41,26 @@ pub fn reaches_island_functions<'item>(
         .any(|symbol| reached.contains(symbol))
 }
 
+/// Whether any of `items` that `reached` names is a type the island holds whose values generated
+/// code lets go of through it, which the crate's code calls the island to drop.
+pub fn releases_island_values<'item>(
+    items: impl IntoIterator<Item = &'item Item>,
+    reached: &BTreeSet<SymbolId>,
+) -> bool {
+    items.into_iter().any(|item| {
+        matches!(item, Item::Adt(adt)
+            if reached.contains(&adt.symbol)
+                && matches!(&adt.representation, Representation::Opaque(opaque)
+                    if opaque.drop.is_some()))
+    })
+}
+
 /// The symbols of `items` by which a crate reaches an island function: an inherent impl's island
-/// functions, a type the island holds whose values generated code lets go of through it, and
-/// every other item that is one or holds one.
+/// functions, and every other item that is one or holds one.
 pub fn island_symbols<'item>(items: impl IntoIterator<Item = &'item Item>) -> Vec<SymbolId> {
     let mut symbols = Vec::new();
     for item in items {
         match item {
-            Item::Adt(adt)
-                if matches!(&adt.representation, Representation::Opaque(opaque)
-                    if opaque.drop.is_some()) =>
-            {
-                symbols.push(adt.symbol);
-            }
             Item::Impl(implementation) if implementation.trait_ref.is_none() => {
                 symbols.extend(
                     implementation
