@@ -47,6 +47,9 @@ pub enum MemFunction {
     CounterIntoRaw,
     /// `Arc::from_raw` and `Rc::from_raw`: the reference `into_raw` gave a pointer for.
     CounterFromRaw,
+    /// `Box::from_raw`: the box whose value the pointer `Box::into_raw` gave points at, where that
+    /// value lies.
+    BoxFromRaw,
 }
 
 impl MemFunction {
@@ -84,6 +87,7 @@ impl MemFunction {
             "alloc::rcs::arc::Arc::from_raw" | "alloc::rcs::rc::Rc::from_raw" => {
                 Self::CounterFromRaw
             }
+            "alloc::boxed::Box::from_raw" => Self::BoxFromRaw,
             "core::mem::manually_drop::ManuallyDrop::new"
             | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,
             "core::mem::maybe_uninit::MaybeUninit::new" => Self::MaybeUninitNew,

@@ -142,9 +142,18 @@ impl<'a> TsCodegen<'_, 'a> {
         let celled = self.celled_box(held);
         let object = !self.held_by_value(held) || matches!(held, Type::Function { .. });
         let Some(layout) = layouts.and_then(|site| self.krate.known_layout(site)) else {
-            // Generic code is handed no layout of what it boxes.
-            self.unplaced(&boxed(held), span);
-            return value;
+            // Generic code is handed the layout of what it boxes, which says at run time whether
+            // the value is zero-sized.
+            return match self.site_layouts(layouts, span).into_iter().next() {
+                Some(handed) => self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "boxedGeneric"),
+                    [value, handed],
+                ),
+                None => {
+                    self.unplaced(&boxed(held), span);
+                    value
+                }
+            };
         };
         let align = self.js.bigint(&layout.memory.align.to_string());
         match (layout.memory.size == 0, celled, object) {

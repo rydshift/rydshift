@@ -107,6 +107,13 @@ extension RawPointers {
         return boxed
     }
 
+    /// `boxed`, made in generic code, lies at its value's alignment where `layout` says the value
+    /// is zero-sized.
+    public static func dangling<Held>(_ boxed: Box<Held>, layout: RustLayout) -> Box<Held> {
+        if layout.size == 0 { boxed.dangling = Swift.UInt(layout.align) }
+        return boxed
+    }
+
     /// `boxed`, a box of a zero-sized function, lies at `align`.
     public static func dangling<each Argument, Output>(
         _ boxed: Owning<repeat each Argument, Output>, _ align: Swift.UInt

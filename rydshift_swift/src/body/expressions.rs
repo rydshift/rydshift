@@ -14,7 +14,6 @@ use super::operators::BinaryOperation;
 use super::{Dest, Lowering};
 use crate::calls::indexing::{Access, IndexSite};
 use crate::generics::values::TraitFunctionValue;
-use crate::items::constants::static_place_name;
 use crate::items::inout::passed_directly;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
@@ -213,12 +212,8 @@ impl<'ir> Lowering<'ir, '_> {
                 span,
             ),
             // A static whose address the crate reads is read through its place.
-            ExpressionKind::Static(symbol) if self.module.held_reference(&expression.ty) => {
-                let context = self.module.context;
-                let mut path = context.index.path(context.krate, *symbol)?;
-                let last = path.last_mut()?;
-                *last = static_place_name(*symbol);
-                SwiftExpression::qualified(&path)
+            ExpressionKind::Static(_) if self.module.held_reference(&expression.ty) => {
+                self.static_place(expression)
             }
             ExpressionKind::Static(symbol) | ExpressionKind::StaticMut(symbol) => {
                 self.constant_path(*symbol, span)

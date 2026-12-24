@@ -2,7 +2,7 @@
 //! by the size of the type they sort and by whether it is `Copy` and `Freeze`, so the order they
 //! compare in, and where an unstable sort leaves equal elements, follow it.
 
-use rustc_middle::ty::{GenericArgsRef, Ty, TyKind, TypeVisitableExt};
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
@@ -66,20 +66,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .layout_site(self.owner, span, DemandKind::Standard(vec![ty]))
             });
         }
-        // A box of a zero-sized value lies at its alignment. Generic code is handed no layout,
-        // and a back end refuses its boxes where the crate reads their addresses.
+        // A box of a zero-sized value lies at its alignment: generic code is handed the layout of
+        // what it boxes.
         if matches!(
             item,
             StdItem::Vec(VecFunction::BoxNew) | StdItem::Future(FutureFunction::BoxPin)
         ) {
-            return generic_args
-                .types()
-                .next()
-                .filter(|ty| !ty.has_param())
-                .map(|ty| {
-                    self.resolver
-                        .layout_site(self.owner, span, DemandKind::Standard(vec![ty]))
-                });
+            return generic_args.types().next().map(|ty| {
+                self.resolver
+                    .layout_site(self.owner, span, DemandKind::Standard(vec![ty]))
+            });
         }
         // A pointer to a slice has the address of its first element, which lies at its index
         // times its element's size into the elements' array: each slice's element, in order. A

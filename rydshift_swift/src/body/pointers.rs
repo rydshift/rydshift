@@ -5,7 +5,6 @@
 use rydshift_ir::coercion::{NullCheck, NullMade};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
@@ -78,7 +77,7 @@ impl SwiftCodegen<'_> {
 
     /// Whether the pointers `left` and `right` to `pointee` are the same: the same object, or the
     /// same address and metadata.
-    fn pointers_same(
+    pub(super) fn pointers_same(
         &self,
         (left, right): (SwiftExpression, SwiftExpression),
         pointee: &Type,
@@ -408,6 +407,10 @@ impl<'ir> Lowering<'ir, '_> {
                         .call(vec![pointer]),
                 )
             }
+            MemFunction::BoxFromRaw => {
+                let pointer = next("`Box::from_raw`")?;
+                self.box_from_raw(pointer, ty, span)
+            }
             MemFunction::Swap
             | MemFunction::Replace
             | MemFunction::Take
@@ -425,69 +428,6 @@ impl<'ir> Lowering<'ir, '_> {
                 None
             }
         }
-    }
-
-    /// `lhs op rhs` of two raw pointers to `pointee`, which Rust compares by their addresses: of a
-    /// slice, by where its first element lies, which the elements' layout `layouts` hands says,
-    /// and then by its length.
-    pub(crate) fn pointer_comparison(
-        &mut self,
-        op: BinaryOp,
-        (lhs, rhs): (&'ir Expression, &'ir Expression),
-        (pointee, layouts): (&Type, Option<LayoutSite>),
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let kind = match pointee {
-            Type::Slice(_) => self.module.elements_kind(pointee, layouts, 0, span)?,
-            _ => {
-                self.module.addressed(pointee, span)?;
-                self.module.pointer_kind(pointee, Some(span))?
-            }
-        };
-        let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
-        let (Some(left), Some(right)) = (values.next(), values.next()) else {
-            self.module
-                .error(span, "rydshift: an operator with other than two operands");
-            return None;
-        };
-        let same = |module: &SwiftCodegen<'_>, left, right| match pointee {
-            Type::Slice(_) => module.elements_same((left, right), pointee, layouts, span),
-            _ => module.pointers_same((left, right), pointee, span),
-        };
-        let key = SwiftExpression::TypeName(kind).member("key");
-        let keyed = |value| key.clone().call(vec![value]);
-        let (operator, left, right) = match op {
-            BinaryOp::Eq => return same(self.module, left, right),
-            BinaryOp::Ne => {
-                let same = same(self.module, left, right)?;
-                return Some(SwiftExpression::Prefix {
-                    operator: "!",
-                    operand: Box::new(same),
-                });
-            }
-            BinaryOp::Lt => ("<", keyed(left), keyed(right)),
-            BinaryOp::Le => ("<=", keyed(left), keyed(right)),
-            BinaryOp::Gt => (">", keyed(left), keyed(right)),
-            BinaryOp::Ge => (">=", keyed(left), keyed(right)),
-            BinaryOp::Add
-            | BinaryOp::Sub
-            | BinaryOp::Mul
-            | BinaryOp::Div
-            | BinaryOp::Rem
-            | BinaryOp::BitAnd
-            | BinaryOp::BitOr
-            | BinaryOp::BitXor
-            | BinaryOp::Shl
-            | BinaryOp::Shr => {
-                self.module.error(
-                    span,
-                    "rydshift: rustc type-checked an arithmetic operator on raw pointers",
-                );
-                return None;
-            }
-        };
-        Some(infix(operator, left, right))
     }
 }
 

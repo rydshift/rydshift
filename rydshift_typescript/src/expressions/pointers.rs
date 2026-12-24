@@ -3,8 +3,12 @@
 //! `pointer_records.rs`).
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
@@ -13,7 +17,6 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::types::is_bigint;
 use super::access::without_copy;
-use super::addressed::generic_pointee;
 use rydshift_ir::places::Keeping;
 
 /// What a pointer reads an address of: the object it is, a trait object's data, or the callable a
@@ -173,15 +176,13 @@ impl<'a> TsCodegen<'_, 'a> {
         within: Option<PlaceWithin>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        // A reference generic code keeps is the pointer: the `Ref` of its place, or the object.
-        if let Type::Reference {
-            mutable: false,
-            pointee,
-        } = &operand.ty
-            && generic_pointee(pointee)
-            && self.holds_addressed(without_copy(operand))
+        // A reference compiled as its `Ref`, which keeps its place, is the pointer, and so is one
+        // generic code keeps, which is the `Ref` or the object; `&*r` of one is `r`.
+        let kept = kept_reference(operand);
+        if matches!(kept.ty, Type::Reference { mutable: false, .. })
+            && self.holds_addressed(without_copy(kept))
         {
-            return self.compile_addressed(operand, Keeping::Elsewhere);
+            return self.compile_addressed(kept, Keeping::Elsewhere);
         }
         if let ExpressionKind::Borrow { place, .. } = &without_copy(operand).kind
             && self.held_by_value(&place.ty)
@@ -189,9 +190,38 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return placed;
         }
+        if let Some(leaked) = self.leaked_box_pointer(operand) {
+            return leaked;
+        }
         let made = self.unplaced_pointer(operand, span);
         let within = self.laid_or_handed(within, without_copy(operand).span);
         self.placed_pointer(made, operand, within, span)
+    }
+
+    /// The pointer of what `operand`, a call of `Box::leak` as `Box::into_raw` makes, lent: of a
+    /// box that is a cell, its value where the cell keeps it, as `&mut *boxed` lends it. A box of
+    /// a value whose address the crate reads is made a cell by generating the crate again.
+    fn leaked_box_pointer(&self, operand: &Expression) -> Option<JsExpression<'a>> {
+        let ExpressionKind::Call { call, arguments } = &without_copy(operand).kind else {
+            return None;
+        };
+        if !matches!(call.item, CallItem::Std(StdItem::Vec(VecFunction::BoxLeak))) {
+            return None;
+        }
+        let [boxed] = arguments.as_slice() else {
+            return None;
+        };
+        let Type::Std(StdType::Box, held) = &boxed.ty else {
+            return None;
+        };
+        let held = held.first()?;
+        if self.celled_box_type(&boxed.ty) {
+            return Some(self.box_lent(self.compile_expr(boxed), &boxed.ty));
+        }
+        if self.addressed_pointee(held) {
+            self.reached_box(&boxed.ty, held);
+        }
+        None
     }
 
     /// The pointer `operand`, a reference, is made, without where its place lies.
@@ -309,4 +339,20 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         checked
     }
+}
+
+/// What `operand` reborrows through `&*`, as coercing a reference to a pointer makes of it, or
+/// `operand` itself.
+fn kept_reference(operand: &Expression) -> &Expression {
+    let inner = without_copy(operand);
+    if let ExpressionKind::Borrow {
+        mutable: false,
+        place,
+    } = &inner.kind
+        && let ExpressionKind::Deref(referent) = &without_copy(place).kind
+        && matches!(referent.ty, Type::Reference { mutable: false, .. })
+    {
+        return kept_reference(referent);
+    }
+    operand
 }

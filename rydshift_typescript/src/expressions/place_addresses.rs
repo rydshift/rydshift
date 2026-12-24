@@ -257,6 +257,34 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     ) -> Option<JsExpression<'a>> {
         self.root_address(root)
             .or_else(|| self.object_referent(root, within))
+            .or_else(|| self.static_place(root, within))
+    }
+
+    /// Where the static `root` refers to lies, of the size `within` gives: the place of the object
+    /// it holds, as a pointer to the whole is placed, or of the function that gives a value held by
+    /// value, which is one object in every module that imports it.
+    fn static_place(
+        &self,
+        root: &PlaceRoot<'_>,
+        within: Option<Within>,
+    ) -> Option<JsExpression<'a>> {
+        let PlaceRoot::Referred(read) = root else {
+            return None;
+        };
+        let (ExpressionKind::Static(symbol), Type::Reference { pointee, .. }) =
+            (&without_copy(read).kind, &read.ty)
+        else {
+            return None;
+        };
+        let holder = if self.held_by_value(pointee) {
+            self.symbol(*symbol, read.span)
+        } else {
+            self.static_cell(*symbol, read.span)
+        };
+        Some(self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "objectPlace"),
+            [holder, self.within_size(within?)?],
+        ))
     }
 
     /// `name` holds where what `local` refers to lies.

@@ -126,6 +126,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if !part || self.held_by_value(&place.ty) {
             return held(place);
         }
+        // `&*r` of a shared borrow `r` is `r`, placed as it is.
+        if let ExpressionKind::Deref(referent) = &place.kind
+            && let ExpressionKind::Borrow { mutable: false, .. } = &without_copy(referent).kind
+        {
+            return self.compile_expr(referent);
+        }
         if let Some(row) = self.row_of_element(place) {
             return self.placed_row_element(row, place, held);
         }

@@ -145,7 +145,8 @@ impl<'ir> Lowering<'ir, '_> {
             | MemFunction::PointerAddress
             | MemFunction::ElementsPointer
             | MemFunction::CounterIntoRaw
-            | MemFunction::CounterFromRaw => {
+            | MemFunction::CounterFromRaw
+            | MemFunction::BoxFromRaw => {
                 self.pointer_call((function, call.layouts), arguments, ty, span, out)
             }
             MemFunction::FunctionAddressEq => {

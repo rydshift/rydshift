@@ -12,6 +12,7 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
+use super::super::types::boxed::boxed_mutable_reference;
 use super::super::types::is_bigint;
 use super::pointers::Addressed;
 
@@ -193,6 +194,40 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 None => self.rejected(span, "rydshift: `from_raw` without its pointer"),
             },
+            // What `Box::leak` and the pointer of its reference made, taken back: the `&mut` the
+            // pointer is, and where the leak gave the value a cell of its own, what that holds.
+            MemFunction::BoxFromRaw => {
+                let (Some(pointer), Some(pointer_ty), Type::Std(StdType::Box, held)) =
+                    (values.next(), first, output)
+                else {
+                    return self.rejected(span, "rydshift: `Box::from_raw` without its pointer");
+                };
+                let Some(held) = held.first() else {
+                    return self.rejected(span, "rydshift: a box of no type");
+                };
+                let reference = self.pointer_referenced(
+                    pointer,
+                    None,
+                    (
+                        pointer_ty,
+                        &Type::Reference {
+                            mutable: true,
+                            pointee: held.clone().into(),
+                        },
+                    ),
+                    span,
+                );
+                if self.celled_box_type(output) {
+                    js.call(
+                        self.runtime_member(RuntimeValue::Ptr, "boxFromRaw"),
+                        [reference],
+                    )
+                } else if boxed_mutable_reference(held, self.index) {
+                    js.member(reference, "v")
+                } else {
+                    js.as_type(reference, self.compile_type(output))
+                }
+            }
             MemFunction::PointerAsRef => match (values.next(), output) {
                 (Some(pointer), Type::Std(StdType::Option, held)) if held.len() == 1 => {
                     let read = match held.first() {

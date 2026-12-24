@@ -4,6 +4,7 @@
 //! place out at, in the storage a pointer it is read through keeps, or in that of the place a
 //! reference local of the body was made of (`rydshift_ir::places`).
 
+mod lasting;
 mod machine;
 mod temporary_parts;
 
@@ -17,6 +18,8 @@ use rydshift_ir::places::{
     AddressedPlaces, BorrowSite, Keeping, PlaceRoot, box_local, dereferenced_calls, guard_local,
     place_root, pointer_local, reborrowed, referring_local, scoped_value, temporary,
 };
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -111,44 +114,6 @@ fn unsigned(value: u64) -> SwiftExpression {
 /// `RawPointers.<name>`.
 fn raw(name: &str) -> SwiftExpression {
     Runtime::RawPointers.value().member(name)
-}
-
-impl crate::SwiftCodegen<'_> {
-    /// Where the borrow at `span`, of `size` bytes, lies where rustc promotes it to a constant of
-    /// its own: in a static of the module's, as Rust's is one wherever the borrow is made.
-    pub(crate) fn promoted_place(&self, span: SpanId, size: u64) -> SwiftExpression {
-        let name = format!("promoted{}_{}", span.krate.0, span.index);
-        let mut places = self.promoted_places.borrow_mut();
-        if !places.iter().any(|(promoted, _)| *promoted == span) {
-            places.push((
-                span,
-                crate::swift::Declaration::Static {
-                    name: name.clone(),
-                    ty: Runtime::PlaceAddress.ty(Vec::new()),
-                    value: raw("storage").call(vec![unsigned(size)]),
-                },
-            ));
-        }
-        let namespace = crate::paths::namespace(self.module);
-        match namespace.split_first() {
-            Some((root, rest)) => rest
-                .iter()
-                .chain(std::iter::once(&name))
-                .fold(SwiftExpression::name(root), |path, member| {
-                    path.member(member)
-                }),
-            None => SwiftExpression::name(&name),
-        }
-    }
-
-    /// The statics the module's promoted borrows lie in.
-    pub(crate) fn promoted_place_declarations(&self) -> Vec<crate::swift::Declaration> {
-        self.promoted_places
-            .take()
-            .into_iter()
-            .map(|(_, declaration)| declaration)
-            .collect()
-    }
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -288,6 +253,9 @@ impl<'ir> Lowering<'ir, '_> {
             // An element of a slice is placed as its index is.
             PlaceRoot::Element(_) => None,
             PlaceRoot::Referred(inner) => {
+                if let Some(lying) = self.static_address(inner) {
+                    return Some(lying);
+                }
                 // A reference local that keeps the place it was made of says where it lies.
                 if let Some(local) = referring_local(inner)
                     && self.holds_addressed_local(local)
@@ -375,6 +343,12 @@ impl<'ir> Lowering<'ir, '_> {
             return placed;
         }
         let made = self.unplaced_pointer(operand, span, out)?;
+        // What a leaked box held keeps the place the leak gave its reference, in the box.
+        if let ExpressionKind::Call { call, .. } = &borrow.kind
+            && matches!(call.item, CallItem::Std(StdItem::Vec(VecFunction::BoxLeak)))
+        {
+            return Some(made);
+        }
         let within = self.laid_or_handed(within, without_copy(operand).span);
         let Type::Reference { pointee, .. } = &operand.ty else {
             return Some(made);

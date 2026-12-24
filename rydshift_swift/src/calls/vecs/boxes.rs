@@ -8,7 +8,7 @@ use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -46,7 +46,24 @@ impl<'ir> Lowering<'ir, '_> {
                     ty: None,
                     value: Some(value),
                 });
-                self.place_reference(SwiftExpression::Name(leaked).member("value"), held, span)?
+                let reference = self.place_reference(
+                    SwiftExpression::Name(leaked.clone()).member("value"),
+                    held,
+                    span,
+                )?;
+                // Where the crate reads where the value lies, it lies in the box, which
+                // `Box::from_raw` takes back from the pointer of the reference.
+                if self.module.addressed_pointee(held) {
+                    reference.member("placed").call_labelled(
+                        "at",
+                        Runtime::RawPointers
+                            .value()
+                            .member("placeAddress")
+                            .call_labelled("ofBox", SwiftExpression::Name(leaked)),
+                    )
+                } else {
+                    reference
+                }
             }
             None => {
                 self.module
@@ -82,6 +99,23 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(boxed);
         }
         let Some(layout) = layouts.and_then(|site| context.krate.known_layout(site)) else {
+            // Generic code is handed the layout of what it boxes, which says at run time whether
+            // the value is zero-sized.
+            if let Some(site) = layouts {
+                let kind = self.module.handed_layout_kind(site, span)?;
+                return Some(
+                    Runtime::RawPointers
+                        .value()
+                        .member("dangling")
+                        .call_with(vec![
+                            Argument::unlabelled(boxed),
+                            Argument {
+                                label: Some("layout".to_owned()),
+                                value: SwiftExpression::TypeName(kind).member("rust"),
+                            },
+                        ]),
+                );
+            }
             self.module
                 .context
                 .addresses

@@ -114,7 +114,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::PointerAddress
             | MemFunction::ElementsPointer
             | MemFunction::CounterIntoRaw
-            | MemFunction::CounterFromRaw => {}
+            | MemFunction::CounterFromRaw
+            | MemFunction::BoxFromRaw => {}
         }
         let Some(place_type) = arguments.first().and_then(|argument| {
             let Type::Reference { pointee, .. } = &argument.ty else {
@@ -166,7 +167,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::PointerAddress
             | MemFunction::ElementsPointer
             | MemFunction::CounterIntoRaw
-            | MemFunction::CounterFromRaw => {
+            | MemFunction::CounterFromRaw
+            | MemFunction::BoxFromRaw => {
                 return self.rejected(span, "rydshift: this is not an operation on a place");
             }
         };
