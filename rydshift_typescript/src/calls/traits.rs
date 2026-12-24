@@ -257,20 +257,23 @@ impl<'a> TsCodegen<'_, 'a> {
                 cloning.then_some(StdPanicSite::Collections(CollectionsSite::VecCloneElement)),
             ),
             // A box that is a cell reads its value's record through the cell.
-            Type::Std(StdType::Box, _) if self.celled_box_type(ty) => {
+            Type::Std(StdType::Box, held) if self.celled_box_type(ty) => {
                 let record = records.into_iter().next()?;
                 // What writes, reads, seeks, hashes into or polls the value takes its place,
-                // which the cell is.
-                if matches!(
-                    member,
-                    TraitRecordMember::FmtWrite
-                        | TraitRecordMember::IoWrite
-                        | TraitRecordMember::IoRead
-                        | TraitRecordMember::BufRead
-                        | TraitRecordMember::Seek
-                        | TraitRecordMember::Hasher
-                        | TraitRecordMember::Future
-                ) {
+                // which the cell is, or the object in it.
+                let placed = !held.first().is_some_and(|held| self.cell_of_object(held));
+                if placed
+                    && matches!(
+                        member,
+                        TraitRecordMember::FmtWrite
+                            | TraitRecordMember::IoWrite
+                            | TraitRecordMember::IoRead
+                            | TraitRecordMember::BufRead
+                            | TraitRecordMember::Seek
+                            | TraitRecordMember::Hasher
+                            | TraitRecordMember::Future
+                    )
+                {
                     return Some(record);
                 }
                 let fmt = RefRecordMethod::Fmt.as_str();

@@ -224,10 +224,15 @@ A slice and a box of one keep their elements in one array, whose first lies at t
 (`lang/address.ts`), so a pointer to one is the address of its first element, by the layout of the elements its proof hands, beside its
 length; the `Debug` of `chunks_mut` and its kin writes it. A box is written by `{:p}` as the object
 it holds; a box of a value held by value whose address the crate reads is a cell (`BoxCell`,
-`Ptr.boxedCell`), which `{:p}` writes the address of. Generic code's box of a type parameter is
-one where the crate keeps where what it holds lies (`Ptr.cellGeneric`), and so is the box of each
-type the crate instances the parameter at, so generic code and the code that names the type hold it
-alike (`expressions/addressed/boxes.rs`); a parameter whose instances are all objects needs none.
+`Ptr.boxedCell`), which `{:p}` writes the address of. Code that takes, gives or opens a box holds it
+as whatever made it does: the types the crate boxes are grouped by the instances its calls and
+proofs name (`rydshift_ir::places::BoxedAlike`), a box of a type parameter with the boxes of the
+types it is instanced at, and where one of a group needs a cell and one is of a value held by value,
+every box of it is one (`Addressed::cells`). An object in a cell is taken out where its type is
+named, and lies where the box does (`Ptr.boxObject`). A box another crate may take, give or let go
+of, one a reachable signature or a type's field names, is a cell whether or not its address is read,
+as crates are generated before those that link them. A cell crosses to an island as what it holds
+(`island/boxed.ts`).
 An `Rc` is written as where its value lies. A
 pointer to a trait object is written with its vtable's address, as Rust's `DynMetadata` is; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
 aside.

@@ -70,6 +70,8 @@ pub enum IslandMember {
     RustString,
     /// A `Box<str>` of a crate that reads the addresses of text, the cell of its text.
     BoxedText,
+    /// A box that is a cell, by the codec of what it holds.
+    Boxed,
     Unit,
     Vec,
     OwnedVec,

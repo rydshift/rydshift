@@ -12,7 +12,9 @@ use super::super::super::TsCodegen;
 use super::super::super::calls::collections::collection_namespace;
 use super::super::super::place::{PatternIndex, PatternPlace};
 use super::super::super::runtime::collection::CollectionMethod;
-use super::super::super::runtime::javascript::{AdtField, ResultField, std_field_member};
+use super::super::super::runtime::javascript::{
+    AdtField, ReferenceField, ResultField, std_field_member,
+};
 
 /// A group of parts that exist together: the fields of one variant, or one payload.
 pub(super) struct Parts<'a> {
@@ -176,11 +178,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     .into_iter()
                     .collect()
             }
-            // A box is the value it holds.
-            Type::Std(StdType::Box, arguments) => arguments
-                .first()
-                .map(|held| self.parts_of(held, place))
-                .unwrap_or_default(),
+            // A box is the value it holds, or the cell of it.
+            Type::Std(StdType::Box, arguments) => {
+                let place = if self.celled_box_type(ty) {
+                    &place.clone().field(ReferenceField::Value.as_str())
+                } else {
+                    place
+                };
+                arguments
+                    .first()
+                    .map(|held| self.parts_of(held, place))
+                    .unwrap_or_default()
+            }
             Type::Std(StdType::Option, arguments) => arguments
                 .first()
                 .map(|payload| Parts {

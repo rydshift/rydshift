@@ -6,6 +6,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | --- | --- | --- | --- | --- |
 | `fixtures::borrowed_wrappers` | held | held | not held | not held |
 | `fixtures_addresses::boxed_round_trips` | held | held | not held | not held |
+| `fixtures_addresses::boxes_held_alike` | held | held | not held | not held |
 | `fixtures::composed_layouts` | held | held | not held | not held |
 | `fixtures_addresses::dangling_elements` | held | held | not held | not held |
 | `fixtures::disjoint_borrows` | held | held | not held | not held |

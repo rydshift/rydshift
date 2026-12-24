@@ -8,7 +8,8 @@ use std::collections::{HashMap, HashSet};
 use crate::Crate;
 use crate::call::{Call, CallItem, Proof, TraitId, TraitMethodId};
 use crate::generics::{GenericParamId, Generics};
-use crate::item::{Impl, Item, Trait};
+use crate::item::{Function, Impl, Item, Trait};
+use crate::references::shapes::type_symbols;
 use crate::references::{References, item_symbols};
 use crate::std_item::StdType;
 use crate::symbol::SymbolId;
@@ -21,6 +22,9 @@ use super::meets;
 #[derive(Default)]
 pub struct BoxedAlike {
     groups: Vec<Vec<Type>>,
+    /// What the boxes hold that another crate may take, give or let go of: those its reachable
+    /// items name, and those the fields of its types are.
+    exposed: HashSet<Type>,
 }
 
 impl BoxedAlike {
@@ -37,6 +41,10 @@ impl BoxedAlike {
             .flat_map(|linked| linked.addressed.cells())
         {
             walk.boxed.insert(held.clone());
+        }
+        let mut exposed = Walk::default();
+        for item in items() {
+            exposed_types(item, &mut |ty| type_symbols(ty, &mut exposed));
         }
         let mut parameters: HashMap<SymbolId, Vec<GenericParamId>> = HashMap::new();
         for item in items() {
@@ -75,7 +83,15 @@ impl BoxedAlike {
             walk.boxed.ordered,
             &instances,
             &Targets::of(krate),
+            exposed.boxed.met,
         ))
+    }
+
+    /// Whether a box of `held` is one another crate may take, give or let go of. A crate is
+    /// generated before those that link it, so a back end holds such a box as a cell whether or
+    /// not the crate reads its address, or the crates would hold one box in two ways.
+    pub fn exposes(&self, held: &Type) -> bool {
+        self.exposed.contains(held)
     }
 
     /// `boxed` in groups: two types are in one where some instance makes them the same.
@@ -83,6 +99,7 @@ impl BoxedAlike {
         boxed: Vec<Type>,
         instances: &HashMap<GenericParamId, Vec<Type>>,
         targets: &Targets,
+        exposed: HashSet<Type>,
     ) -> Self {
         let mut groups: Vec<(Vec<Type>, Forms)> = Vec::new();
         for held in boxed {
@@ -102,14 +119,27 @@ impl BoxedAlike {
         }
         Self {
             groups: groups.into_iter().map(|(group, _)| group).collect(),
+            exposed,
         }
     }
 
-    /// Every type whose box is held as one of a type that `needs` it is.
-    pub fn held_as(&self, needs: impl Fn(&Type) -> bool) -> Vec<Type> {
+    /// Every type whose box is held as one that `asked` says is asked for its address, where a box
+    /// held as that one is of a type `by_value` says the back end holds by value. A group of
+    /// objects alone needs nothing, as each has an address itself, unless another crate may add to
+    /// it: one of a type parameter it `exposes`.
+    pub fn held_as(
+        &self,
+        asked: impl Fn(&Type) -> bool,
+        by_value: impl Fn(&Type) -> bool,
+    ) -> Vec<Type> {
+        let open = |held: &Type| {
+            matches!(held, Type::Parameter(_) | Type::Projection { .. }) && self.exposes(held)
+        };
         self.groups
             .iter()
-            .filter(|group| group.iter().any(&needs))
+            .filter(|group| {
+                group.iter().any(&asked) && group.iter().any(|held| by_value(held) || open(held))
+            })
             .flatten()
             .cloned()
             .collect()
@@ -183,6 +213,53 @@ fn instance(
     let known = instances.entry(param.clone()).or_default();
     if !known.contains(argument) {
         known.push(argument.clone());
+    }
+}
+
+/// Hands `each` the types `item` lets another crate hold a value of: those a reachable function's
+/// signature, a reachable trait's or an impl's names, and those of a type's fields, which another
+/// crate's drop glue of the type lets go of.
+fn exposed_types(item: &Item, each: &mut dyn FnMut(&Type)) {
+    let mut signature = |function: &Function| {
+        if function.reachable {
+            for ty in function.parameter_types() {
+                each(&ty);
+            }
+            each(&function.output);
+        }
+    };
+    match item {
+        Item::Function(function) => signature(function),
+        Item::Impl(implementation) => {
+            for function in &implementation.functions {
+                signature(function);
+            }
+            for associated in &implementation.associated_types {
+                each(&associated.ty);
+            }
+        }
+        Item::Trait(trait_item) => {
+            if trait_item.reachable {
+                for method in &trait_item.methods {
+                    for ty in method.params.iter().chain([&method.output]) {
+                        each(ty);
+                    }
+                }
+            }
+        }
+        Item::Adt(adt) => {
+            for variant in adt.fields().into_iter().flat_map(|fields| &fields.variants) {
+                for field in &variant.fields {
+                    each(&field.ty);
+                }
+            }
+        }
+        Item::Constant(constant) => {
+            if constant.reachable {
+                each(&constant.ty);
+            }
+        }
+        Item::TypeAlias(_) => {}
     }
 }
 
@@ -390,7 +467,7 @@ impl References for Walk {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::HashMap;
+    use std::collections::{HashMap, HashSet};
 
     use super::BoxedAlike;
     use crate::generics::{GenericParamId, ParamOwner};
@@ -415,13 +492,17 @@ mod tests {
         Type::Std(StdType::Vec, Tys::new(vec![element]))
     }
 
+    /// What is held as `needs` is, where every type but a parameter is one held by value.
     fn held_as(
         boxed: Vec<Type>,
         instances: Vec<(GenericParamId, Vec<Type>)>,
         needs: &Type,
     ) -> Vec<Type> {
         let instances: HashMap<_, _> = instances.into_iter().collect();
-        BoxedAlike::grouped(boxed, &instances, &Targets::default()).held_as(|held| held == needs)
+        BoxedAlike::grouped(boxed, &instances, &Targets::default(), HashSet::new()).held_as(
+            |held| held == needs,
+            |held| !matches!(held, Type::Parameter(_)),
+        )
     }
 
     #[test]
@@ -445,6 +526,20 @@ mod tests {
         assert!(held.contains(&byte));
         assert!(held.contains(&Type::Parameter(taker)));
         assert!(!held.contains(&Type::Bool));
+    }
+
+    #[test]
+    fn a_group_of_objects_alone_is_held_as_the_objects() {
+        let reader = Type::Parameter(parameter(0));
+        let instances = HashMap::from([(parameter(0), vec![Type::Bool])]);
+        let group = || vec![reader.clone(), Type::Bool];
+        let held = |exposed: HashSet<Type>| {
+            BoxedAlike::grouped(group(), &instances, &Targets::default(), exposed)
+                .held_as(|held| *held == reader, |_| false)
+        };
+        assert!(held(HashSet::new()).is_empty());
+        // Another crate may instance a parameter it is handed at a type held by value.
+        assert_eq!(held(HashSet::from([reader.clone()])).len(), 2);
     }
 
     #[test]

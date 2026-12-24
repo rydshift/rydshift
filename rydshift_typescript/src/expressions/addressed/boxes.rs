@@ -257,9 +257,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .any(|ty| matches!(ty, Type::Std(StdType::Box, _)))
     }
 
-    /// `Box::new(value)`, of a value of `held` and of the layout `layouts` hands: in a crate that
-    /// reads the addresses of boxes, a cell where it is one, and of a zero-sized value at its
-    /// alignment.
+    /// `Box::new(value)`, of a value of `held` and of the layout `layouts` hands: a cell where it is
+    /// one, and in a crate that reads the addresses of boxes, a zero-sized value at its alignment.
     pub(crate) fn made_box(
         &self,
         value: JsExpression<'a>,
@@ -267,10 +266,10 @@ impl<'a> TsCodegen<'_, 'a> {
         layouts: Option<LayoutSite>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if !self.keeps_box_places() {
+        let celled = self.celled_box(held);
+        if !celled && !self.keeps_box_places() {
             return value;
         }
-        let celled = self.celled_box(held);
         let object = !self.held_by_value(held) || matches!(held, Type::Function { .. });
         let Some(layout) = layouts.and_then(|site| self.krate.known_layout(site)) else {
             // Generic code is handed the layout of what it boxes, which says at run time whether

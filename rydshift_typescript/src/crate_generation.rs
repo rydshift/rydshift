@@ -92,31 +92,33 @@ pub(super) fn generated(
 }
 
 /// `addressed` with a cell for each box whose address the crate reads and whose value TypeScript
-/// holds by value, and for every box held as one of those is.
+/// holds by value, for each of such a value that another crate may hold, and for every box held as
+/// one of those is.
 fn celled(addressed: CrateAddresses, boxes: &BoxedAlike, index: &CrateIndex<'_>) -> CrateAddresses {
-    let cells = boxes.held_as(|held| {
+    let own = addressed.own();
+    let asked = |held: &Type| {
         let boxed = Type::Std(StdType::Box, vec![held.clone()].into());
-        let own = addressed.own();
-        own.cells_box(held)
-            || (own.holds(&boxed)
-                && match held {
-                    Type::Parameter(_) | Type::Projection { .. } => true,
-                    Type::Unit | Type::Str | Type::Slice(_) | Type::TraitObject(_) => false,
-                    Type::Never
-                    | Type::Bool
-                    | Type::Char
-                    | Type::Int(_)
-                    | Type::Float(_)
-                    | Type::Reference { .. }
-                    | Type::RawPointer { .. }
-                    | Type::Tuple(_)
-                    | Type::Array { .. }
-                    | Type::Function { .. }
-                    | Type::Adt(..)
-                    | Type::Std(..)
-                    | Type::Host(_) => boxed_mutable_reference(held, index),
-                })
-    });
+        own.cells_box(held) || own.holds(&boxed) || boxes.exposes(held)
+    };
+    let by_value = |held: &Type| match held {
+        // A linked crate that holds a box of its parameter as a cell does so at any type.
+        Type::Parameter(_) | Type::Projection { .. } => own.cells_box(held),
+        Type::Unit | Type::Str | Type::Slice(_) | Type::TraitObject(_) => false,
+        Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::RawPointer { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Function { .. }
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Host(_) => boxed_mutable_reference(held, index),
+    };
+    let cells = boxes.held_as(asked, by_value);
     addressed.with_cells(cells)
 }
 

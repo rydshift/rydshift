@@ -41,6 +41,11 @@ impl<'a> TsCodegen<'_, 'a> {
         if standard == StdType::Box && self.boxed_text_cell(ty) {
             return self.island_member(IslandMember::BoxedText);
         }
+        if standard == StdType::Box && self.celled_box_type(ty) {
+            return self
+                .js
+                .call(self.island_member(IslandMember::Boxed), [part(0)]);
+        }
         match (carried(standard), crossing) {
             (Carried::Held, _) => part(0),
             (Carried::Shared(shared), _) => self.shared_wire(shared, arguments, crossing, span),
