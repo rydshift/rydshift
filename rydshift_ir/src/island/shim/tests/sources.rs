@@ -21,9 +21,11 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 75);
+    assert_eq!(files.len(), 76);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
+        ("mod.rs", "pub mod lent_values;"),
+        ("lent_values.rs", "pub fn write_given("),
         ("mod.rs", "pub mod cells;"),
         ("cells.rs", "pub fn answer_cell("),
         ("cells/kinds.rs", "for RefCell<Value>"),
