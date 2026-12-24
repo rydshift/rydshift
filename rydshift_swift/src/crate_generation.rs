@@ -33,7 +33,7 @@ pub(crate) fn generated(
     let decisions: FxHashMap<SymbolId, &Decided> = krate.decisions.items().collect();
     let nothrow = nothrow::infer(krate, &index, &decisions, items);
     let mut addressed = CrateAddresses::of(krate);
-    let instances = ParameterInstances::of(krate);
+    let instances = ParameterInstances::of(krate)?;
     // A reference to what a linked crate reads the address of may reach that reading.
     let mut read = addressed.own().types().to_vec();
     // The crate is generated again with shared references to what a generation refused

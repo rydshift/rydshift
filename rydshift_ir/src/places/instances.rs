@@ -1,20 +1,22 @@
-//! The types the crate's own code instances the type parameters of its free functions, its trait
-//! impls and its traits at. Generic code that reads the address of a pointer to a parameter's type reads it at each
-//! of those types, where the crate alone reaches the function or the impl and names them wherever it
-//! does; any other parameter may stand for any type.
+//! The types the crate's own code instances the type parameters of its free functions, of the
+//! free functions of the crates it links, its trait impls and its traits at. Generic code that
+//! reads the address of a pointer to a parameter's type reads it at each of those types, where the
+//! crate alone reaches the function or the impl and names them wherever it does; any other
+//! parameter may stand for any type.
 
 mod projected;
 mod selected;
 
 use projected::Targets;
+use selected::LinkedOwners;
 
 use std::collections::{HashMap, HashSet};
 
 use crate::Crate;
 use crate::body::Body;
-use crate::call::{Call, CallItem};
+use crate::call::CallItem;
 use crate::expression::ExpressionKind;
-use crate::generics::{GenericParamId, GenericParamKind};
+use crate::generics::{GenericParamId, GenericParamKind, Generics};
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 use crate::types::Type;
@@ -35,8 +37,10 @@ pub struct ParameterInstances {
 
 impl ParameterInstances {
     /// The instances `krate`'s bodies name of the type parameters of its free functions, and its
-    /// proofs of those of its trait impls.
-    pub fn of(krate: &Crate) -> Self {
+    /// proofs of those of its trait impls; and of those of the items of the crates it links whose
+    /// places they read, which this crate's references reach only through its own calls and
+    /// proofs.
+    pub fn of(krate: &Crate) -> Result<Self, String> {
         let items = || krate.modules.iter().flat_map(|module| module.items.iter());
         let mut parameters: HashMap<SymbolId, Vec<GenericParamId>> = HashMap::new();
         for item in items() {
@@ -44,46 +48,21 @@ impl ParameterInstances {
                 && !function.reachable
                 && matches!(function.code, Code::Body { .. })
             {
-                let types: Vec<GenericParamId> = function
-                    .generics
-                    .params
-                    .iter()
-                    .filter(|param| matches!(param.kind, GenericParamKind::Type))
-                    .map(|param| param.id.clone())
-                    .collect();
+                let types = type_parameters(&function.generics);
                 if !types.is_empty() {
                     parameters.insert(function.symbol, types);
                 }
             }
         }
-        let mut found: HashMap<GenericParamId, Vec<Type>> = HashMap::new();
-        let mut unknown: HashSet<SymbolId> = HashSet::new();
-        let mut called = |call: &Call| {
-            let CallItem::Function(symbol) = &call.item else {
-                return;
-            };
-            let Some(params) = parameters.get(symbol) else {
-                return;
-            };
-            if params.len() != call.type_arguments.len() {
-                unknown.insert(*symbol);
-                return;
-            }
-            for (param, argument) in params.iter().zip(&call.type_arguments) {
-                // A call at the parameter itself, as a recursive one, instances it at nothing new.
-                if *argument == Type::Parameter(param.clone()) {
-                    continue;
-                }
-                let instances = found.entry(param.clone()).or_default();
-                if !instances.contains(argument) {
-                    instances.push(argument.clone());
-                }
-            }
-        };
+        let mut calls: Vec<(SymbolId, &[Type])> = Vec::new();
         let mut named = HashSet::new();
         for body in items().flat_map(bodies) {
             visit_expression(&body.value, &mut |expression| match &expression.kind {
-                ExpressionKind::Call { call, .. } | ExpressionKind::Function(call) => called(call),
+                ExpressionKind::Call { call, .. } | ExpressionKind::Function(call) => {
+                    if let CallItem::Function(symbol) = &call.item {
+                        calls.push((*symbol, &call.type_arguments));
+                    }
+                }
                 // A function named bare is handed on as it is, at arguments not written here.
                 ExpressionKind::Item(symbol) => {
                     named.insert(*symbol);
@@ -91,22 +70,15 @@ impl ParameterInstances {
                 _ => {}
             });
         }
-        unknown.extend(named);
-        let mut known: HashMap<GenericParamId, Vec<Type>> = parameters
-            .into_iter()
-            .filter(|(symbol, _)| !unknown.contains(symbol))
-            .flat_map(|(_, params)| params)
-            .map(|param| {
-                let instances = found.remove(&param).unwrap_or_default();
-                (param, instances)
-            })
-            .collect();
-        known.extend(selected::impl_instances(krate));
+        let linked = LinkedOwners::of(krate)?;
+        parameters.extend(linked.functions.clone());
+        let mut known = called_instances(parameters, &calls, &named);
+        known.extend(selected::impl_instances(krate, &linked));
         known.extend(selected::trait_instances(krate));
-        ParameterInstances {
+        Ok(ParameterInstances {
             known,
             targets: Targets::of(krate),
-        }
+        })
     }
 
     /// The types `read` stands for: itself at each instance of the parameters it names, where
@@ -138,6 +110,56 @@ impl ParameterInstances {
     }
 }
 
+/// The type parameters `generics` declares, in order.
+fn type_parameters(generics: &Generics) -> Vec<GenericParamId> {
+    generics
+        .params
+        .iter()
+        .filter(|param| matches!(param.kind, GenericParamKind::Type))
+        .map(|param| param.id.clone())
+        .collect()
+}
+
+/// The instances `calls` hand each of `parameters`, by function: those of a function the calls
+/// hand other than one type argument for each of its type parameters, or that is `named` bare,
+/// are not known.
+fn called_instances(
+    parameters: HashMap<SymbolId, Vec<GenericParamId>>,
+    calls: &[(SymbolId, &[Type])],
+    named: &HashSet<SymbolId>,
+) -> HashMap<GenericParamId, Vec<Type>> {
+    let mut found: HashMap<GenericParamId, Vec<Type>> = HashMap::new();
+    let mut unknown: HashSet<SymbolId> = named.clone();
+    for (symbol, arguments) in calls {
+        let Some(params) = parameters.get(symbol) else {
+            continue;
+        };
+        if params.len() != arguments.len() {
+            unknown.insert(*symbol);
+            continue;
+        }
+        for (param, argument) in params.iter().zip(arguments.iter()) {
+            // A call at the parameter itself, as a recursive one, instances it at nothing new.
+            if *argument == Type::Parameter(param.clone()) {
+                continue;
+            }
+            let instances = found.entry(param.clone()).or_default();
+            if !instances.contains(argument) {
+                instances.push(argument.clone());
+            }
+        }
+    }
+    parameters
+        .into_iter()
+        .filter(|(symbol, _)| !unknown.contains(symbol))
+        .flat_map(|(_, params)| params)
+        .map(|param| {
+            let instances = found.remove(&param).unwrap_or_default();
+            (param, instances)
+        })
+        .collect()
+}
+
 /// The bodies of `item`: its functions', and a constant's.
 fn bodies(item: &Item) -> Vec<&Body> {
     let mut found: Vec<&Body> = item
@@ -158,8 +180,10 @@ fn bodies(item: &Item) -> Vec<&Body> {
 mod tests {
     use std::collections::HashMap;
 
+    use std::collections::HashSet;
+
     use super::super::{Addressed, Addresses};
-    use super::{ParameterInstances, Targets};
+    use super::{ParameterInstances, Targets, called_instances};
     use crate::generics::{GenericParamId, ParamOwner};
     use crate::std_item::StdType;
     use crate::symbol::{CrateKey, SpanId, SymbolId};
@@ -187,6 +211,58 @@ mod tests {
 
     fn vector_of(element: Type) -> Type {
         Type::Std(StdType::Vec, Tys::new(vec![element]))
+    }
+
+    fn linked_function() -> SymbolId {
+        SymbolId {
+            krate: CrateKey(2),
+            index: 9,
+        }
+    }
+
+    fn linked_parameter() -> GenericParamId {
+        GenericParamId {
+            index: 0,
+            name: "P".to_owned(),
+            is_self: false,
+            owner: ParamOwner::Item(linked_function()),
+        }
+    }
+
+    #[test]
+    fn a_linked_function_is_instanced_at_what_the_crate_calls_it_with() {
+        let parameters = HashMap::from([(linked_function(), vec![linked_parameter()])]);
+        let at_byte = [Type::Int(IntType::U8)];
+        let at_text = [text()];
+        let calls = [
+            (linked_function(), &at_byte[..]),
+            (linked_function(), &at_text[..]),
+        ];
+        let known = called_instances(parameters, &calls, &HashSet::new());
+        let instances = ParameterInstances {
+            known,
+            targets: Targets::default(),
+        };
+        let read = instances.instanced(&Type::Parameter(linked_parameter()));
+        assert_eq!(read, vec![text(), Type::Int(IntType::U8)]);
+    }
+
+    #[test]
+    fn a_linked_function_named_bare_or_never_called_keeps_what_it_says() {
+        let parameters = HashMap::from([(linked_function(), vec![linked_parameter()])]);
+        let named = HashSet::from([linked_function()]);
+        let known = called_instances(parameters.clone(), &[], &named);
+        let instances = ParameterInstances {
+            known,
+            targets: Targets::default(),
+        };
+        let read = Type::Parameter(linked_parameter());
+        assert_eq!(instances.instanced(&read), vec![read.clone()]);
+        let uncalled = ParameterInstances {
+            known: called_instances(parameters, &[], &HashSet::new()),
+            targets: Targets::default(),
+        };
+        assert!(uncalled.instanced(&read).is_empty());
     }
 
     #[test]

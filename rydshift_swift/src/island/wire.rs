@@ -153,6 +153,23 @@ impl SwiftCodegen<'_> {
                     held
                 })
             }
+            // A shared reference to a sized value the program holds where it lies, inside what
+            // crosses, is the program's `MutRef` of it.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if !self.signature_value() && self.written_as_place(ty) => {
+                let value = self.island_codec(pointee, span)?;
+                let shares = rydshift_ir::island::shared::holds_shared(pointee, &|symbol| {
+                    self.context.index.adt(symbol).and_then(|adt| adt.fields())
+                });
+                let value = if shares {
+                    codecs(Codec::Lending).call(vec![value])
+                } else {
+                    value
+                };
+                Some(codecs(Codec::HeldValue).call(vec![value]))
+            }
             // What is borrowed crosses as what it borrows, which a shared borrow is in Swift, and
             // an allocation shared with the island inside it is lent for the call.
             Type::Reference {

@@ -19,4 +19,9 @@ holds the buffer: a vector's elements until they outgrow its capacity, as Rust's
 (`ElementLying` and `Vec.lies(atIsland:)` in `IslandGivenBuffers.swift`, `elementsAt` in
 `lang/address.ts`), a string's bytes in storage with room for its capacity, and a box at the
 address of what it holds (`Box.dangling`). A function pointer is refused there, as an island calls
-it with copies.
+it with copies. A shared reference to a sized value the program reads the addresses of, nested in
+what crosses (a `&Point` in a `&Pair` or a `&[&Point]`, or given back in an `Option`), crosses as
+the value it refers to: TypeScript's `addressed` wire makes it a cell, Swift's
+`IslandCodecs.heldValue` a pointer of no place (`IslandLentWindows.swift`). The program's own
+references keep their places, and reading the address of one the island gives back is refused
+where it is read, as the wire says where no sized value lies.

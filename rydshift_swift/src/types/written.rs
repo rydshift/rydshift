@@ -61,8 +61,8 @@ impl SwiftCodegen<'_> {
             }
             // A shared reference to a value the crate reads the address of is the `MutRef` of the
             // place it was made of, which keeps where that lies (`body/addressed_references/`);
-            // one an island lends or gives crosses as the value, a slice only at the top of its
-            // signature, as one inside comes back as the program's own window of its run.
+            // one an island lends or gives crosses as the value at the top of its signature, and
+            // as the program holds it inside: a slice as the program's own window of its run.
             Type::Reference {
                 mutable: false,
                 pointee,
@@ -70,11 +70,8 @@ impl SwiftCodegen<'_> {
                 Type::Slice(element) if !self.signature_value() => {
                     Runtime::MutSlice.ty(vec![self.swift_type(element, span)?])
                 }
-                Type::Slice(_) => self.swift_type(pointee, span)?,
-                _ if !self.island_signature.get() => {
-                    Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?])
-                }
-                _ => self.swift_type(pointee, span)?,
+                _ if self.signature_value() => self.swift_type(pointee, span)?,
+                _ => Runtime::MutRef.ty(vec![self.swift_type(pointee, span)?]),
             },
             // A shared reference is the value it refers to: Rust keeps that from changing while
             // it is borrowed.

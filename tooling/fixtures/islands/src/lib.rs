@@ -37,6 +37,7 @@ pub mod island_going_home;
 pub mod island_handles;
 pub mod island_hashed;
 pub mod island_held_handles;
+pub mod island_held_references;
 pub mod island_helpers;
 pub mod island_homes_away;
 pub mod island_hosted;

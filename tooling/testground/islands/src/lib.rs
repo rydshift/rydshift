@@ -33,6 +33,7 @@ pub mod crossed_given_handles;
 pub mod crossed_going_home;
 pub mod crossed_hashed;
 pub mod crossed_held_handles;
+pub mod crossed_held_references;
 pub mod crossed_homes_away;
 pub mod crossed_hosted;
 pub mod crossed_in_bodies;

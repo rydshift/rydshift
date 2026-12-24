@@ -86,6 +86,19 @@ extension MutSlice {
 }
 
 extension IslandCodecs {
+    /// `&T` of a sized `T` the program holds where it lies, as a `MutRef`, inside a value that
+    /// crosses: it crosses as the value, and what comes back is a reference of no place the
+    /// program names, whose address is refused where it is read.
+    public static func heldValue<Value>(_ value: IslandCodec<Value>) -> IslandCodec<MutRef<Value>> {
+        IslandCodec(
+            encode: { (reference: MutRef<Value>, writer: inout IslandWriter) throws(Panic) in
+                try value.encode(reference.value, &writer)
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> MutRef<Value> in
+                RawPointers.fixed(try value.decode(&reader))
+            })
+    }
+
     /// `&[T]` the program holds where it lies, as a `MutSlice`, inside a value that crosses: what
     /// comes back of a run it lent is its own window of it.
     public static func heldSlice<Element>(_ element: IslandCodec<Element>) -> IslandCodec<MutSlice<Element>> {

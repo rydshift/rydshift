@@ -40,7 +40,7 @@ pub(super) fn generated(
 ) -> Result<GeneratedCrate, String> {
     // What the crates it links address, its code hands and takes addressed as they do.
     let mut addressed = CrateAddresses::of(lowered.krate);
-    let instances = ParameterInstances::of(lowered.krate);
+    let instances = ParameterInstances::of(lowered.krate)?;
     // A reference to what a linked crate reads the address of may reach that reading.
     let mut read = addressed.own().types().to_vec();
     loop {

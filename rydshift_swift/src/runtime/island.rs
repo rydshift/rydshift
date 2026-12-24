@@ -192,6 +192,8 @@ pub(crate) enum Codec {
     Slice,
     /// A shared slice the program holds where it lies, as a `MutSlice`.
     HeldSlice,
+    /// A shared reference to a sized value the program holds where it lies, as a `MutRef`.
+    HeldValue,
     Array,
     Option,
     Result,
@@ -314,6 +316,7 @@ impl Codec {
             Codec::Vec => "vec",
             Codec::Slice => "slice",
             Codec::HeldSlice => "heldSlice",
+            Codec::HeldValue => "heldValue",
             Codec::Array => "array",
             Codec::Option => "option",
             Codec::Result => "result",
