@@ -74,16 +74,18 @@ impl<'tcx> Measures<'_, 'tcx> {
             variant: owned.index(),
             field: 0,
         };
-        borrowed
-            .is_sized(self.resolver.tcx, self.typing_env)
-            .then(|| Measured {
-                layouts: vec![holder],
-                elements: ElementLayout::Payloads {
-                    size: HandedBytes::Size { layout: 0 },
-                    first: owned,
-                    second: owned,
-                },
-            })
+        // A `Cow` is sized whatever it borrows, so one of a type parameter lies as the caller hands,
+        // where that parameter may be unsized.
+        let laid = borrowed.is_sized(self.resolver.tcx, self.typing_env)
+            || matches!(borrowed.kind(), TyKind::Param(_) | TyKind::Alias(..));
+        laid.then(|| Measured {
+            layouts: vec![holder],
+            elements: ElementLayout::Payloads {
+                size: HandedBytes::Size { layout: 0 },
+                first: owned,
+                second: owned,
+            },
+        })
     }
 
     /// Where the value a lazy cell or lock makes lies in it: in the `Init` of a cell's state, which is
@@ -143,7 +145,9 @@ impl<'tcx> Measures<'_, 'tcx> {
                             | ViewTrait::Borrow
                             | ViewTrait::BorrowMut
                     )
-            );
+            )
+            // The vector a slice's `ToOwned` makes lends its elements by the `Borrow` of the record.
+            || lending == StdTrait::ToOwned && holder.is_slice();
         if !lends || !self.resolver.makes_addresses() {
             return None;
         }

@@ -68,6 +68,7 @@ function scoped<T, H extends { value: T }>(view: H, source: H, scope: string, co
 	return viewing(view, source);
 }
 
+export function handedCell<T, H>(cell: Cell<T>, made: (value: T) => H, given: (value: H) => T): Cell<H>;
 export function handedCell<T>(cell: Cell<T>, made: (value: T) => T, given: (value: T) => T): Cell<T> {
 	const view = new Cell(cell.value);
 	Object.defineProperty(view, "value", {
@@ -81,22 +82,26 @@ export function handedCell<T>(cell: Cell<T>, made: (value: T) => T, given: (valu
 	return viewing(view, cell);
 }
 
+export function handedRefCell<T, H>(cell: RefCell<T>, made: (value: T) => H, lent: (value: T) => H, given: (value: H) => T): RefCell<H>;
 export function handedRefCell<T>(cell: RefCell<T>, made: (value: T) => T, lent: (value: T) => T, given: (value: T) => T): RefCell<T> {
 	const view = shared(new RefCell(cell.value), () => cell, ["sharedBorrows", "link"]);
 	return scoped(view, cell, "mutableBorrowed", { shared: made, lent, given });
 }
 
+export function handedMutex<T, H>(lock: Mutex<T>, made: (value: T) => H, lent: (value: T) => H, given: (value: H) => T): Mutex<H>;
 export function handedMutex<T>(lock: Mutex<T>, made: (value: T) => T, lent: (value: T) => T, given: (value: T) => T): Mutex<T> {
 	const view = shared(new Mutex(lock.value), () => lock, ["poisoned", "link"]);
 	return scoped(view, lock, "locked", { shared: made, lent, given });
 }
 
+export function handedRwLock<T, H>(lock: RwLock<T>, made: (value: T) => H, lent: (value: T) => H, given: (value: H) => T): RwLock<H>;
 export function handedRwLock<T>(lock: RwLock<T>, made: (value: T) => T, lent: (value: T) => T, given: (value: T) => T): RwLock<T> {
 	const view = shared(new RwLock(lock.value), () => lock, ["readers", "poisoned", "link"]);
 	return scoped(view, lock, "writing", { shared: made, lent, given });
 }
 
 /** `OnceCell` or `OnceLock`: its value read as a copy once it holds one, and set as the caller's. */
+export function handedOnceCell<T, H>(cell: OnceCell<T>, made: (value: T) => H, given: (value: H) => T): OnceCell<H>;
 export function handedOnceCell<T>(cell: OnceCell<T>, made: (value: T) => T, given: (value: T) => T): OnceCell<T> {
 	const view = shared(new OnceCell(cell.slot, cell.kind), () => cell, ["link"]);
 	let seen = cell.slot;
@@ -120,6 +125,7 @@ export function handedOnceCell<T>(cell: OnceCell<T>, made: (value: T) => T, give
 }
 
 /** `LazyCell` or `LazyLock`: its value read as a copy, and the value its closure makes set as the caller's. */
+export function handedLazyCell<T, H>(cell: LazyCell<T>, made: (value: T) => H, given: (value: H) => T): LazyCell<H>;
 export function handedLazyCell<T>(cell: LazyCell<T>, made: (value: T) => T, given: (value: T) => T): LazyCell<T> {
 	const view = new LazyCell(cell.state, cell.kind);
 	Object.defineProperty(view, "state", {
@@ -149,6 +155,7 @@ function madeLazily<T>(make: () => T, made: (value: T) => T): () => T {
 }
 
 /** A thread's local key, which every reach of it shares: the thread's value read as a copy, and set as the caller's. */
+export function handedLocalKey<T, H>(key: LocalKey<T>, made: (value: T) => H, given: (value: H) => T): LocalKey<H>;
 export function handedLocalKey<T>(key: LocalKey<T>, made: (value: T) => T, given: (value: T) => T): LocalKey<T> {
 	const view = new LocalKey(key.initializer, key.dropValue, key.made);
 	const reading = (slot: LocalKey<T>["slot"]): LocalKey<T>["slot"] =>
@@ -175,6 +182,7 @@ export function handedLocalKey<T>(key: LocalKey<T>, made: (value: T) => T, given
 }
 
 /** A guard shared, which lends what it guards only to read: a copy of that made by `made`. */
+export function handedGuard<T, H, G extends { readonly v: T }, J extends { readonly v: H } = { readonly v: H }>(guard: G, made: (value: T) => H): J;
 export function handedGuard<T, G extends { readonly v: T }>(guard: G, made: (value: T) => T): G {
 	const view: G = Object.create(guard);
 	Object.defineProperty(view, "v", { configurable: true, enumerable: true, get: (): T => made(guard.v) });
@@ -182,21 +190,25 @@ export function handedGuard<T, G extends { readonly v: T }>(guard: G, made: (val
 }
 
 /** `Rc` or `Arc`, whose value every pointer to it shares: one of a view of its allocation, which shares its counts. */
+export function handedRc<T, H>(pointer: Rc<T>, made: (value: T) => H): Rc<H>;
 export function handedRc<T>(pointer: Rc<T>, made: (value: T) => T): Rc<T> {
 	return new Rc(unsizedAllocation(pointer.allocation, (held) => made(held.value)));
 }
 
+export function handedWeak<T, H>(pointer: Weak<T>, made: (value: T) => H): Weak<H>;
 export function handedWeak<T>(pointer: Weak<T>, made: (value: T) => T): Weak<T> {
 	const allocation = pointer.allocation;
 	return new Weak(allocation === null ? null : unsizedAllocation(allocation, (held) => made(held.value)));
 }
 
+export function handedTryLockError<T, H>(error: TryLockError<T>, made: (value: T) => H): TryLockError<H>;
 export function handedTryLockError<T>(error: TryLockError<T>, made: (value: T) => T): TryLockError<T> {
 	if (error.tag === "WouldBlock") return error;
 	const poisoned: PoisonError<T> = givenPoisonError(handedCopy(error[0]), made);
 	return { tag: "Poisoned", 0: poisoned };
 }
 
+export function handedLineWriter<W, H>(writer: LineWriter<W>, made: (inner: W) => H): LineWriter<H>;
 export function handedLineWriter<W>(writer: LineWriter<W>, made: (inner: W) => W): LineWriter<W> {
 	const copy = Object.assign(handedCopy(writer), { inner: handedCopy(writer.inner) });
 	return givenLineWriter(copy, made);
@@ -209,14 +221,17 @@ function copiedRow<T>(values: T[]): T[] {
 	return copy;
 }
 
+export function handedDeque<T, H>(deque: VecDeque<T>, made: (value: T) => H): VecDeque<H>;
 export function handedDeque<T>(deque: VecDeque<T>, made: (value: T) => T): VecDeque<T> {
 	return givenDeque(Object.assign(handedCopy(deque), { ring: copiedRow(deque.ring) }), made);
 }
 
+export function handedHeap<T, H>(heap: BinaryHeap<T>, made: (value: T) => H): BinaryHeap<H>;
 export function handedHeap<T>(heap: BinaryHeap<T>, made: (value: T) => T): BinaryHeap<T> {
 	return givenHeap(Object.assign(handedCopy(heap), { values: copiedRow(heap.values) }), made);
 }
 
+export function handedList<T, H>(list: LinkedList<T>, made: (value: T) => H): LinkedList<H>;
 export function handedList<T>(list: LinkedList<T>, made: (value: T) => T): LinkedList<T> {
 	const copy = handedCopy(list);
 	copy.head = null;
@@ -252,10 +267,12 @@ export function copiedTree<K, V>(map: BTreeMap<K, V>, nodes: Map<Node<K, V>, Nod
 	return copy;
 }
 
+export function handedBTreeMap<K, V, L, W>(map: BTreeMap<K, V>, madeKey: (key: K) => L, madeValue: (value: V) => W): BTreeMap<L, W>;
 export function handedBTreeMap<K, V>(map: BTreeMap<K, V>, madeKey: (key: K) => K, madeValue: (value: V) => V): BTreeMap<K, V> {
 	return givenBTreeMap(copiedTree(map), madeKey, madeValue);
 }
 
+export function handedBTreeSet<T, H>(set: BTreeSet<T>, made: (value: T) => H): BTreeSet<H>;
 export function handedBTreeSet<T>(set: BTreeSet<T>, made: (value: T) => T): BTreeSet<T> {
 	return givenBTreeSet(Object.assign(handedCopy(set), { map: copiedTree(set.map) }), made);
 }

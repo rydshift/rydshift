@@ -8,6 +8,7 @@ import { type Lending, returned } from "./kept-handed.ts";
  * what it borrows in: the same value with a vtable `wrap` makes of its own, each such method
  * wrapped by `givenMethod`, so the value and where it lies stay the object's.
  */
+export function givenDyn<V extends object, W extends object, D>(object: Dyn<V, D>, wrap: (vtable: V) => W): Dyn<W, D>;
 export function givenDyn<V extends object, W extends V, D>(object: Dyn<V, D>, wrap: (vtable: V) => W): Dyn<W, D> {
 	return { ...object, vtable: wrap(object.vtable) };
 }
@@ -16,6 +17,11 @@ export function givenDyn<V extends object, W extends V, D>(object: Dyn<V, D>, wr
  * A method of a vtable: what it gives made by `made`, and each argument it is lent by `&mut` made
  * by `lend` as the method holds it, and made back as it returns, however it returns.
  */
+export function givenMethod<A extends unknown[], R, S>(
+	method: (...handed: A) => R,
+	made: (given: R) => S,
+	lend: (handed: A, lending: Lending) => void,
+): (...handed: A) => S;
 export function givenMethod<A extends unknown[], R, S extends R>(
 	method: (...handed: A) => R,
 	made: (given: R) => S,
@@ -38,6 +44,11 @@ export function givenMethod<A extends unknown[], R, S extends R>(
  * one in the place a `Ref` it holds is of, its vtable made as `givenDyn` makes it. Its methods,
  * generic code's, are still handed the function generic code made.
  */
+export function givenCallable<V extends object, W extends object, F, G>(
+	object: Dyn<V, F | Ref<F>>,
+	wrap: (vtable: V) => W,
+	made: (held: F) => G,
+): Dyn<W, G>;
 export function givenCallable<V extends object, W extends V, F, G>(
 	object: Dyn<V, F | Ref<F>>,
 	wrap: (vtable: V) => W,

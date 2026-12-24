@@ -11,7 +11,7 @@ import { SliceMut } from "../vec/slice-mut.ts";
 import { boxPlace } from "./boxes.ts";
 import { genericPlace } from "./handed.ts";
 import { objectPart } from "./parts.ts";
-import { counted, fixed, laidOut, objectPlace, placed } from "./ptr.ts";
+import { counted, fixed, kept, laidOut, objectPlace, placed } from "./ptr.ts";
 import { placedSlice } from "./slices.ts";
 
 /**
@@ -101,6 +101,22 @@ export function cowLent<T>(cow: Cow<Ref<T>, T>, holder: unknown, offset: bigint)
 	if (cow.tag === "Borrowed") return cow[0];
 	const place = genericPlace(holder);
 	return place === undefined ? fixed(cow[0]) : placed(fixed(cow[0]), place.at(offset));
+}
+
+/**
+ * What the `Cow` `cow` of generic code, which `holder` refers to, lends: what it borrows as it was
+ * handed it, or what the value it owns, `offset` bytes into it, lends by the `Borrow` of `owned`.
+ */
+export function cowKept<B, O>(
+	cow: Cow<B | Ref<B>, O>,
+	holder: unknown,
+	offset: bigint,
+	owned: { readonly owned_0: { borrowLent?(value: O | Ref<O>): Ref<B> } },
+): Ref<B> {
+	if (cow.tag === "Borrowed") return kept(cow[0]);
+	const place = genericPlace(holder);
+	const lends = owned.owned_0;
+	return lentBy(lends.borrowLent?.bind(lends))(place === undefined ? fixed(cow[0]) : placed(fixed(cow[0]), place.at(offset)));
 }
 
 /** The value the lazy cell or lock `lazy` makes, `offset` bytes into it, as Rust lays it out. */

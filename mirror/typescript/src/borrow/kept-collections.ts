@@ -18,6 +18,7 @@ import { Making, narrowed } from "./kept-holders.ts";
  */
 
 /** The values of `deque`, front to back, in its ring. */
+export function givenDeque<T, U>(deque: VecDeque<T>, make: (value: T) => U): VecDeque<U>;
 export function givenDeque<T, U extends T>(deque: VecDeque<T>, make: (value: T) => U): VecDeque<U> {
 	const making = new Making(make);
 	for (let index = 0; index < deque.len; index += 1) {
@@ -32,6 +33,7 @@ export function givenDeque<T, U extends T>(deque: VecDeque<T>, make: (value: T) 
 	});
 }
 
+export function givenHeap<T, U>(heap: BinaryHeap<T>, make: (value: T) => U): BinaryHeap<U>;
 export function givenHeap<T, U extends T>(heap: BinaryHeap<T>, make: (value: T) => U): BinaryHeap<U> {
 	const making = new Making(make);
 	const values = heap.values;
@@ -41,6 +43,7 @@ export function givenHeap<T, U extends T>(heap: BinaryHeap<T>, make: (value: T) 
 	return narrowed(heap, (given: BinaryHeap<T>): given is BinaryHeap<U> => given.values.every((value) => making.is(value)));
 }
 
+export function givenList<T, U>(list: LinkedList<T>, make: (value: T) => U): LinkedList<U>;
 export function givenList<T, U extends T>(list: LinkedList<T>, make: (value: T) => U): LinkedList<U> {
 	const making = new Making(make);
 	for (let node = list.head; node !== null; node = node.next) node.element = making.of(node.element);
@@ -75,6 +78,11 @@ export function nodeMade<K, V, L extends K, W extends V>(node: Node<K, V>, keys:
 	);
 }
 
+export function givenBTreeMap<K, V, L, W>(
+	map: BTreeMap<K, V>,
+	makeKey: (key: K) => L,
+	makeValue: (value: V) => W,
+): BTreeMap<L, W>;
 export function givenBTreeMap<K, V, L extends K, W extends V>(
 	map: BTreeMap<K, V>,
 	makeKey: (key: K) => L,
@@ -89,6 +97,7 @@ export function givenBTreeMap<K, V, L extends K, W extends V>(
 	);
 }
 
+export function givenBTreeSet<T, U>(set: BTreeSet<T>, make: (value: T) => U): BTreeSet<U>;
 export function givenBTreeSet<T, U extends T>(set: BTreeSet<T>, make: (value: T) => U): BTreeSet<U> {
 	const keys = new Making(make);
 	if (set.map.root !== null) madeNode(set.map.root, keys, new Making((value: true) => value));
@@ -103,6 +112,11 @@ function keysMade<K, V, L extends K>(node: Node<K, V>, keys: Making<K, L>): bool
 	return node.keys.every((key) => keys.is(key)) && (node.edges ?? []).every((edge) => keysMade(edge, keys));
 }
 
+export function givenHashMap<K, V, S, L, W>(
+	map: HashMap<K, V, S>,
+	makeKey: (key: K) => L,
+	makeValue: (value: V) => W,
+): HashMap<L, W, S>;
 export function givenHashMap<K, V, S, L extends K, W extends V>(
 	map: HashMap<K, V, S>,
 	makeKey: (key: K) => L,
@@ -128,6 +142,7 @@ export function storeMade<K, V, L extends K, W extends V>(store: Store<K, V>, ke
 	return store.entries().every(({ pair }) => keys.is(pair.key) && values.is(pair.value));
 }
 
+export function givenHashSet<T, S, U>(set: HashSet<T, S>, make: (value: T) => U): HashSet<U, S>;
 export function givenHashSet<T, S, U extends T>(set: HashSet<T, S>, make: (value: T) => U): HashSet<U, S> {
 	const keys = new Making(make);
 	for (const { pair } of set.map.store.entries()) pair.key = keys.of(pair.key);

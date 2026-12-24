@@ -141,7 +141,8 @@ generated again with the parameter addressed, so the `Cow` holds what the functi
 (`expressions/calls/given.rs`). An impl of a trait for every `Cow` keeps it the same way, noted where
 a call hands it a `Cow` whose borrow keeps its place; such code is handed a slice placed where its
 elements lie (`Cow.placedRow`, by the row the driver records), and reads what its `Cow` borrows by
-`Cow.derefKept` (`expressions/calls/kept_cows.rs`). Generic code whose type parameter a call fixes
+`Cow.derefKept` (`expressions/calls/kept_cows.rs`). Where it reads the address of
+that, what the `Cow` owns says where it lies by the `Borrow` of its `ToOwned` (`Ptr.cowKept`). Generic code whose type parameter a call fixes
 at a `Cow` such an impl proves the bound of, a trait's method generic over its own among it, is
 handed the slice placed the same way. The call names the parameter at the `Cow` the impl's record
 takes, of the slice or its `Ref` (`witnessed_argument_type`). What the code gives back is taken by

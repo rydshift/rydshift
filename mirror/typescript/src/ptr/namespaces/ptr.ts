@@ -58,7 +58,7 @@ export {
 } from "../pointer-traits.ts";
 export { elementAddress, guarded, guardLent, guardPlace, mapGuardFromRef, mapGuardObjectToRef, mapGuardToRef, optionPlaced, placedValue, resultPlaced, unplacedPart } from "../payloads.ts";
 export { guardedObject } from "../../cell/borrow-guards.ts";
-export { arrayLent, arrayRow, boxLent, cowLent, cowSlice, cowText, countedLent, countedObject, firstPart, indexedLent, lazyLent, lazyObject, lending, lentBy, referredLent } from "../lent.ts";
+export { arrayLent, arrayRow, boxLent, cowKept, cowLent, cowSlice, cowText, countedLent, countedObject, firstPart, indexedLent, lazyLent, lazyObject, lending, lentBy, referredLent } from "../lent.ts";
 export { genericElement, genericPart, genericParts, keptElement, keptPart, objectElement, objectPart, objectParts, valuePart } from "../parts.ts";
 export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq, textFirstByte } from "../text.ts";
 export { genericPlace, handedAlign, handedElement, handedField, handedSize } from "../handed.ts";

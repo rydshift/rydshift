@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
             members.push((member, glue));
         }
         let owned_ty = owned_type(&bound.trait_ref.self_ty);
-        let borrow = Proof::standard(
+        let mut borrow = Proof::standard(
             TraitRef::of_types(
                 TraitId::Std(StdTrait::View(ViewTrait::Borrow)),
                 owned_ty,
@@ -175,7 +175,10 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             Vec::new(),
         );
+        borrow.elements.clone_from(&bound.elements);
+        let lending = StdTrait::View(ViewTrait::Borrow);
         let record = self.view_record(&borrow, ViewTrait::Borrow, span)?;
+        let record = self.with_lent(record, &borrow, lending, span);
         let member =
             self.associated_bound_member_name(&AssociatedTypeId::Std(StdAssociatedType::Owned), 0)?;
         members.push((member, record));

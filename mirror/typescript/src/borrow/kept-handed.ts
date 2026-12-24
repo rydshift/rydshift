@@ -45,8 +45,8 @@ const handings = new WeakMap<object, Handing>();
  * back `self`, with what it wrote in the shell written over it where `writes`: what it owns or is
  * lent by `&mut`, which no other code reaches until the call ends.
  */
-export function handedShell<T, O>(self: Cow<Slice<T>, O>, size: bigint, align: bigint, writes: boolean): Cow<Slice<T>, O> {
-	const shell: Cow<Slice<T>, O> = self.tag === "Borrowed" ? { tag: "Borrowed", 0: self[0] } : { tag: "Owned", 0: self[0] };
+export function handedShell<T, O>(self: Cow<Slice<T>, O>, size: bigint, align: bigint, writes: boolean): Cow<Slice<T> | Ref<Slice<T>>, O> {
+	const shell: Cow<Slice<T> | Ref<Slice<T>>, O> = self.tag === "Borrowed" ? { tag: "Borrowed", 0: self[0] } : { tag: "Owned", 0: self[0] };
 	if (self.tag === "Borrowed") Object.assign(shell, { 0: placedSlice(self[0], size, align) });
 	handings.set(viewing(shell, self), new Handing(self, writes, () => plainGiven(shell)));
 	return shell;
@@ -63,6 +63,7 @@ export function handedBack(self: object): { readonly origin: unknown } | undefin
  * the caller's by `given` as the call ends, however it ends (`returned`). A shell made of a `Cow`
  * it refers to is handed in its place, and written back through `place`.
  */
+export function lentMut<T, H>(lending: Lending, place: T | Ref<T>, handed: (value: T) => H, given: (value: H) => T): H | Ref<H>;
 export function lentMut<T>(lending: Lending, place: T | Ref<T>, handed: (value: T) => T, given: (value: T) => T): T | Ref<T> {
 	const value = deref(place);
 	const made = handed(value);

@@ -40,6 +40,7 @@ export function narrowed<H, G extends H>(holder: H, holds: (holder: H) => holder
 }
 
 /** A `Ref` of a place, as a box the crate reads the address of or a shared reference is. */
+export function givenRef<T, U>(place: Ref<T>, make: (value: T) => U): Ref<U>;
 export function givenRef<T, U extends T>(place: Ref<T>, make: (value: T) => U): Ref<U> {
 	const making = new Making(make);
 	place.v = making.of(place.v);
@@ -47,6 +48,7 @@ export function givenRef<T, U extends T>(place: Ref<T>, make: (value: T) => U): 
 }
 
 /** `Rc` or `Arc`: the value of the allocation, which every pointer to it shares. */
+export function givenRc<T, U>(pointer: Rc<T>, make: (value: T) => U): Rc<U>;
 export function givenRc<T, U extends T>(pointer: Rc<T>, make: (value: T) => U): Rc<U> {
 	const making = new Making(make);
 	pointer.allocation.value = making.of(pointer.allocation.value);
@@ -54,6 +56,7 @@ export function givenRc<T, U extends T>(pointer: Rc<T>, make: (value: T) => U): 
 }
 
 /** `Weak`: the value of the allocation, where one is left. */
+export function givenWeak<T, U>(pointer: Weak<T>, make: (value: T) => U): Weak<U>;
 export function givenWeak<T, U extends T>(pointer: Weak<T>, make: (value: T) => U): Weak<U> {
 	const making = new Making(make);
 	const allocation = pointer.allocation;
@@ -65,24 +68,28 @@ export function givenWeak<T, U extends T>(pointer: Weak<T>, make: (value: T) => 
 	);
 }
 
+export function givenCell<T, U>(cell: Cell<T>, make: (value: T) => U): Cell<U>;
 export function givenCell<T, U extends T>(cell: Cell<T>, make: (value: T) => U): Cell<U> {
 	const making = new Making(make);
 	cell.value = making.of(cell.value);
 	return narrowed(cell, (held: Cell<T>): held is Cell<U> => making.is(held.value));
 }
 
+export function givenRefCell<T, U>(cell: RefCell<T>, make: (value: T) => U): RefCell<U>;
 export function givenRefCell<T, U extends T>(cell: RefCell<T>, make: (value: T) => U): RefCell<U> {
 	const making = new Making(make);
 	cell.value = making.of(cell.value);
 	return narrowed(cell, (held: RefCell<T>): held is RefCell<U> => making.is(held.value));
 }
 
+export function givenMutex<T, U>(lock: Mutex<T>, make: (value: T) => U): Mutex<U>;
 export function givenMutex<T, U extends T>(lock: Mutex<T>, make: (value: T) => U): Mutex<U> {
 	const making = new Making(make);
 	lock.value = making.of(lock.value);
 	return narrowed(lock, (held: Mutex<T>): held is Mutex<U> => making.is(held.value));
 }
 
+export function givenRwLock<T, U>(lock: RwLock<T>, make: (value: T) => U): RwLock<U>;
 export function givenRwLock<T, U extends T>(lock: RwLock<T>, make: (value: T) => U): RwLock<U> {
 	const making = new Making(make);
 	lock.value = making.of(lock.value);
@@ -90,6 +97,7 @@ export function givenRwLock<T, U extends T>(lock: RwLock<T>, make: (value: T) =>
 }
 
 /** `OnceCell` or `OnceLock`: its value, where it holds one. */
+export function givenOnceCell<T, U>(cell: OnceCell<T>, make: (value: T) => U): OnceCell<U>;
 export function givenOnceCell<T, U extends T>(cell: OnceCell<T>, make: (value: T) => U): OnceCell<U> {
 	const making = new Making(make);
 	const slot = cell.slot;
@@ -98,6 +106,7 @@ export function givenOnceCell<T, U extends T>(cell: OnceCell<T>, make: (value: T
 }
 
 /** `LazyCell` or `LazyLock`: its value, or the value its closure will make, as it makes it. */
+export function givenLazyCell<T, U>(cell: LazyCell<T>, make: (value: T) => U): LazyCell<U>;
 export function givenLazyCell<T, U extends T>(cell: LazyCell<T>, make: (value: T) => U): LazyCell<U> {
 	const making = new Making(make);
 	const state = cell.state;
@@ -116,12 +125,17 @@ export function givenLazyCell<T, U extends T>(cell: LazyCell<T>, make: (value: T
 	});
 }
 
+export function givenReverse<T, U>(wrapped: Reverse<T>, make: (value: T) => U): Reverse<U>;
 export function givenReverse<T, U extends T>(wrapped: Reverse<T>, make: (value: T) => U): Reverse<U> {
 	const making = new Making(make);
 	wrapped[0] = making.of(wrapped[0]);
 	return narrowed(wrapped, (held: Reverse<T>): held is Reverse<U> => making.is(held[0]));
 }
 
+export function givenAssertUnwindSafe<T, U>(
+	wrapped: AssertUnwindSafe<T>,
+	make: (value: T) => U,
+): AssertUnwindSafe<U>;
 export function givenAssertUnwindSafe<T, U extends T>(
 	wrapped: AssertUnwindSafe<T>,
 	make: (value: T) => U,
@@ -132,30 +146,38 @@ export function givenAssertUnwindSafe<T, U extends T>(
 }
 
 /** `PoisonError`: the guard or the value it gives back. */
+export function givenPoisonError<T, U>(error: PoisonError<T>, make: (value: T) => U): PoisonError<U>;
 export function givenPoisonError<T, U extends T>(error: PoisonError<T>, make: (value: T) => U): PoisonError<U> {
 	const making = new Making(make);
 	Object.assign(error, { value: making.of(error.value) });
 	return narrowed(error, (held: PoisonError<T>): held is PoisonError<U> => making.is(held.value));
 }
 
+export function givenTryLockError<T, U>(error: TryLockError<T>, make: (value: T) => U): TryLockError<U>;
 export function givenTryLockError<T, U extends T>(error: TryLockError<T>, make: (value: T) => U): TryLockError<U> {
 	if (error.tag === "WouldBlock") return error;
 	return { tag: "Poisoned", 0: givenPoisonError(error[0], make) };
 }
 
 /** A guard of a `RefCell`, which writes what it guards in the cell's place. */
+export function givenRefMut<T, U>(guard: BorrowRefMut<T>, make: (value: T) => U): BorrowRefMut<U>;
 export function givenRefMut<T, U extends T>(guard: BorrowRefMut<T>, make: (value: T) => U): BorrowRefMut<U> {
 	const making = new Making(make);
 	guard.v = making.of(guard.v);
 	return narrowed(guard, (held: BorrowRefMut<T>): held is BorrowRefMut<U> => making.is(held.v));
 }
 
+export function givenMutexGuard<T, U>(guard: MutexGuard<T>, make: (value: T) => U): MutexGuard<U>;
 export function givenMutexGuard<T, U extends T>(guard: MutexGuard<T>, make: (value: T) => U): MutexGuard<U> {
 	const making = new Making(make);
 	guard.v = making.of(guard.v);
 	return narrowed(guard, (held: MutexGuard<T>): held is MutexGuard<U> => making.is(held.v));
 }
 
+export function givenRwLockWriteGuard<T, U>(
+	guard: RwLockWriteGuard<T>,
+	make: (value: T) => U,
+): RwLockWriteGuard<U>;
 export function givenRwLockWriteGuard<T, U extends T>(
 	guard: RwLockWriteGuard<T>,
 	make: (value: T) => U,

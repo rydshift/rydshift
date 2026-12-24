@@ -186,7 +186,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ..walk
         };
         let body = self.adt_parts((&template, &template), proofs, inner);
-        // `<From0, To0 extends From0>(held: T<From0>, made0_given: (part: From0) => To0, ..):
+        // `<From0, To0>(held: T<From0>, made0_given: (part: From0) => To0, ..):
         // T<To0>`, one function each way: what it is not handed one of is the same either side.
         let takes = &function.takes;
         let from: Vec<GenericParamId> = (0..params.len())
@@ -207,36 +207,24 @@ impl<'a> TsCodegen<'_, 'a> {
         let parameters = |ids: &[GenericParamId]| -> Vec<Type> {
             ids.iter().cloned().map(Type::Parameter).collect()
         };
-        // A projection is no parameter of the class: it is the projection at the stand-ins.
-        let count = adt.type_argument_count();
-        let side = |ids: &[GenericParamId], id: &GenericParamId, position: usize| {
-            let projected = position.checked_sub(count);
-            match projected.and_then(|projected| adt.projections.get(projected)) {
-                Some(projection) => projection.with_parameters(&|param| {
-                    let named = params.iter().take(count).position(|own| own == param)?;
-                    ids.get(named).cloned().map(Type::Parameter)
-                }),
-                None => Type::Parameter(id.clone()),
-            }
-        };
         let mut type_params = Vec::new();
         let mut typed = vec![JsParam {
             name: "held".to_owned(),
             ty: Some(self.compile_type(&at(&parameters(&from)))),
             optional: false,
         }];
+        // A projection is an argument of its own, as the class takes it.
         let sides = from.iter().zip(&to).zip(takes).enumerate();
         for (position, ((from_id, to_id), taken)) in sides {
-            if position < count {
-                type_params.push(self.stand_in_param(from_id, None));
-            }
+            type_params.push(self.stand_in_param(from_id));
             if !*taken {
                 continue;
             }
-            let (from, to) = (side(&from, from_id, position), side(&to, to_id, position));
-            if position < count {
-                type_params.push(self.stand_in_param(to_id, Some(self.compile_type(&from))));
-            }
+            type_params.push(self.stand_in_param(to_id));
+            let (from, to) = (
+                Type::Parameter(from_id.clone()),
+                Type::Parameter(to_id.clone()),
+            );
             for way in &ways {
                 let part = JsParam {
                     name: "part".to_owned(),
@@ -283,11 +271,11 @@ impl<'a> TsCodegen<'_, 'a> {
             .call(self.js.arrow(vec![given], None, scope), [value])
     }
 
-    /// The declaration of the type parameter `id`, bound by `constraint` where given.
-    fn stand_in_param(&self, id: &GenericParamId, constraint: Option<TSType<'a>>) -> TypeParam<'a> {
+    /// The declaration of the type parameter `id`.
+    fn stand_in_param(&self, id: &GenericParamId) -> TypeParam<'a> {
         TypeParam {
             name: self.generic_parameter(id),
-            constraint,
+            constraint: None,
             default: None,
         }
     }

@@ -33,7 +33,7 @@ export function plainGivenIn<B, O>(self: Cow<B | Ref<B>, O>): Cow<B, O> {
  * gave it back placed: what it borrows placed in itself where its first element lies, of elements
  * `size` bytes each at `align`, as generic code holds it again.
  */
-export function placedRowIn<T, O>(self: Cow<Slice<T>, O>, size: bigint, align: bigint): Cow<Slice<T>, O> {
+export function placedRowIn<T, O>(self: Cow<Slice<T>, O>, size: bigint, align: bigint): Cow<Slice<T> | Ref<Slice<T>>, O> {
 	if (self.tag === "Borrowed") Object.assign(self, { 0: placedSlice(self[0], size, align) });
 	return self;
 }
@@ -43,6 +43,7 @@ export function placedRowIn<T, O>(self: Cow<Slice<T>, O>, size: bigint, align: b
  * as the object it is: the value written through the one, the object made the caller's in itself
  * by `make`, which keeps it the object it is.
  */
+export function givenMut<T, U>(place: T | Ref<T>, make: (value: T) => U): U | Ref<U>;
 export function givenMut<T, U extends T>(place: T | Ref<T>, make: (value: T) => U): U | Ref<U> {
 	if (isRef(place)) {
 		const making = new Making(make);
@@ -56,6 +57,7 @@ export function givenMut<T, U extends T>(place: T | Ref<T>, make: (value: T) => 
  * A slice, the array it is or the part of one a `SliceMut` lends: each element in its slot, so
  * the vector the slice is of holds each as the caller does.
  */
+export function givenSlice<T, U>(slice: T[] | SliceMut<T>, make: (value: T) => U): U[] | SliceMut<U>;
 export function givenSlice<T, U extends T>(slice: T[] | SliceMut<T>, make: (value: T) => U): U[] | SliceMut<U> {
 	const making = new Making(make);
 	const array = Array.isArray(slice) ? slice : slice.array;
@@ -70,11 +72,13 @@ export function givenSlice<T, U extends T>(slice: T[] | SliceMut<T>, make: (valu
 }
 
 /** A raw pointer, null or what a `&mut` of what it points to is: its place made as `make` does. */
+export function givenPointer<P, Q>(pointer: P | null, make: (place: P) => Q): Q | null;
 export function givenPointer<P, Q extends P>(pointer: P | null, make: (place: P) => Q): Q | null {
 	return pointer === null ? null : make(pointer);
 }
 
 /** A `MaybeUninit`, which holds nothing until it is written: what it holds, where it does. */
+export function givenUninit<T, U>(value: T, make: (value: T) => U): U;
 export function givenUninit<T, U extends T>(value: T, make: (value: T) => U): U {
 	const making = new Making(make);
 	const made = value === undefined ? value : making.of(value);

@@ -33,17 +33,20 @@ function copiedStore<K, V>(store: Store<K, V>): {
 	return { store: copy, located: (found) => across(store, copy, found) };
 }
 
+export function handedHashMap<K, V, S, L, W>(map: HashMap<K, V, S>, makeKey: (key: K) => L, makeValue: (value: V) => W): HashMap<L, W, S>;
 export function handedHashMap<K, V, S>(map: HashMap<K, V, S>, makeKey: (key: K) => K, makeValue: (value: V) => V): HashMap<K, V, S> {
 	const copy = Object.assign(handedCopy(map), { store: copiedStore(map.store).store });
 	return givenHashMap(copy, makeKey, makeValue);
 }
 
+export function handedHashSet<T, S, H>(set: HashSet<T, S>, make: (value: T) => H): HashSet<H, S>;
 export function handedHashSet<T, S>(set: HashSet<T, S>, make: (value: T) => T): HashSet<T, S> {
 	const map = Object.assign(handedCopy(set.map), { store: copiedStore(set.map.store).store });
 	return givenHashSet(Object.assign(handedCopy(set), { map }), make);
 }
 
 /** An entry of a shared hash map: one of a copy of the map, at the copy of the pair it is of. */
+export function handedEntry<K, V, L, W>(entry: Entry<K, V>, makeKey: (key: K) => L, makeValue: (value: V) => W): Entry<L, W>;
 export function handedEntry<K, V>(entry: Entry<K, V>, makeKey: (key: K) => K, makeValue: (value: V) => V): Entry<K, V> {
 	const { store, located } = copiedStore(entry.store);
 	const found = entry.found === null ? null : located(entry.found);
@@ -51,6 +54,11 @@ export function handedEntry<K, V>(entry: Entry<K, V>, makeKey: (key: K) => K, ma
 }
 
 /** An entry of a shared tree map: one of a copy of the tree, at the copy of the node it is at. */
+export function handedBTreeEntry<K, V, L, W>(
+	entry: BTreeEntry<K, V>,
+	makeKey: (key: K) => L,
+	makeValue: (value: V) => W,
+): BTreeEntry<L, W>;
 export function handedBTreeEntry<K, V>(
 	entry: BTreeEntry<K, V>,
 	makeKey: (key: K) => K,

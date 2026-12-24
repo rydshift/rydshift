@@ -41,6 +41,7 @@ import { Making, narrowed } from "./kept-holders.ts";
  */
 
 /** `iter`, the one handed, as what the call's context names it, an iterator of the caller's items. */
+export function givenIterator<T, U, J extends Iter<U> = Iter<U>>(iter: Iter<T>, make: (value: T) => U): J;
 export function givenIterator<T, U extends T, J extends Iter<U> = Iter<U>>(iter: Iter<T>, make: (value: T) => U): J {
 	const making = new Making(make);
 	madeItems(iter, (value: T) => making.of(value));
@@ -51,6 +52,7 @@ export function givenIterator<T, U extends T, J extends Iter<U> = Iter<U>>(iter:
  * `iter`, shared with generic code: a copy of it and of the iterators it adapts, each item made by
  * `make` in the copy, whose rows lie where its own do, so the caller's stays as it holds it.
  */
+export function handedIterator<T, H, J extends Iter<H> = Iter<H>>(iter: Iter<T>, make: (value: T) => H): J;
 export function handedIterator<T, U extends T, J extends Iter<U> = Iter<U>>(iter: Iter<T>, make: (value: T) => U): J {
 	return givenIterator<T, U, J>(copiedIter(iter), make);
 }

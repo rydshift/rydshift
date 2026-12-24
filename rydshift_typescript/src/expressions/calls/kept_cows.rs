@@ -162,15 +162,15 @@ impl<'a> TsCodegen<'_, 'a> {
         handed: &Type,
         (span, position): (SpanId, usize),
     ) -> JsExpression<'a> {
-        let Some((borrowed, _)) = lent_cow_parts(handed) else {
+        let Some((borrowed, owned)) = lent_cow_parts(handed) else {
             return value;
         };
         if matches!(borrowed, Type::Parameter(_)) && !self.addressed_pointee(borrowed) {
             self.keep_cow_param(borrowed);
         }
-        if !matches!(borrowed, Type::Slice(_)) {
+        let Type::Slice(element) = borrowed else {
             return value;
-        }
+        };
         let laid = self
             .body
             .get()
@@ -179,10 +179,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(ElementLayout::Row { size, align }) = layout else {
             return value;
         };
-        self.js.call(
-            self.runtime_member(RuntimeValue::Cow, "placedRow"),
-            [value, size, align],
-        )
+        self.placed_cow("placedRow", (element, owned), vec![value, size, align])
     }
 
     /// The type parameter of the impl of the crate's for every `Cow` that one of `proofs` selects

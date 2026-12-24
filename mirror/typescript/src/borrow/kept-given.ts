@@ -26,6 +26,10 @@ export function givenElements<T, U>(values: T[], made: (value: T) => U): U[] {
 }
 
 /** A function, a closure or a pointer: what it gives, made the caller's as each call gives it. */
+export function givenFunction<A extends unknown[], R, S>(
+	called: (...handed: A) => R,
+	made: (result: R) => S,
+): (...handed: A) => S;
 export function givenFunction<A extends unknown[], R, S extends R>(
 	called: (...handed: A) => R,
 	made: (result: R) => S,
@@ -34,6 +38,10 @@ export function givenFunction<A extends unknown[], R, S extends R>(
 }
 
 /** A closure that holds values a clone copies, as `givenFunction`: its drop drops `called`'s, and its clone is a clone of `called` made the same. */
+export function givenRemade<A extends unknown[], R, S>(
+	called: Remade<(...handed: A) => R>,
+	made: (result: R) => S,
+): Remade<(...handed: A) => S>;
 export function givenRemade<A extends unknown[], R, S extends R>(
 	called: Remade<(...handed: A) => R>,
 	made: (result: R) => S,

@@ -11,6 +11,7 @@ use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::types::Type;
 
 use super::given_walk::{Leaf, Reach, Walk};
+use crate::RuntimeValue;
 use crate::TsCodegen;
 
 /// The holders of the standard library whose shared copy is a copy of the holder, its parts made
@@ -112,15 +113,15 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn handed_leaf(
         &self,
         value: JsExpression<'a>,
-        borrowed: &Type,
+        (borrowed, owned): (&Type, &Type),
         walk: Walk<'_>,
     ) -> JsExpression<'a> {
         let Some((span, position)) = walk.site else {
             return value;
         };
-        if !matches!(borrowed, Type::Slice(_)) {
+        let Type::Slice(element) = borrowed else {
             return value;
-        }
+        };
         let laid = self
             .body
             .get()
@@ -130,13 +131,34 @@ impl<'a> TsCodegen<'_, 'a> {
             return value;
         };
         match walk.leaf {
-            Leaf::Handed(reach) => self.given_by(
-                "handedShell",
-                vec![value, size, align, self.js.bool(reach == Reach::Exclusive)],
-            ),
-            Leaf::Placed => self.given_by("placedRowIn", vec![value, size, align]),
+            Leaf::Handed(reach) => {
+                let writes = self.js.bool(reach == Reach::Exclusive);
+                self.placed_cow(
+                    "handedShell",
+                    (element, owned),
+                    vec![value, size, align, writes],
+                )
+            }
+            Leaf::Placed => {
+                self.placed_cow("placedRowIn", (element, owned), vec![value, size, align])
+            }
             Leaf::Given | Leaf::Plain => value,
         }
+    }
+
+    /// The call of `member`, which places what a `Cow` borrows, named at the slice's `element` and
+    /// what the `Cow` owns: nothing it is handed says what one that borrows owns.
+    pub(super) fn placed_cow(
+        &self,
+        member: &str,
+        (element, owned): (&Type, &Type),
+        operands: Vec<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        self.js.call_typed(
+            self.runtime_member(RuntimeValue::Cow, member),
+            vec![self.compile_type(element), self.compile_type(owned)],
+            operands,
+        )
     }
 
     /// `(part) => made`, which makes what a reference to `part`, a declared type and the one at a

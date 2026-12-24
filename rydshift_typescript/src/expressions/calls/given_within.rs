@@ -370,7 +370,9 @@ impl<'a> TsCodegen<'_, 'a> {
             let member = match walk.leaf {
                 Leaf::Given => "plainGivenIn",
                 Leaf::Plain => "plainIn",
-                Leaf::Handed(_) | Leaf::Placed => return self.handed_leaf(value, borrowed, walk),
+                Leaf::Handed(_) | Leaf::Placed => {
+                    return self.handed_leaf(value, (borrowed, owned), walk);
+                }
             };
             return self.js.call_typed(
                 self.runtime_member(RuntimeValue::Cow, member),

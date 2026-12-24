@@ -4,7 +4,7 @@
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::body::ElementLayout;
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -40,7 +40,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `record`, of the standard library's impl of `lending` that `bound` selects, with where what
     /// the impl lends lies, where the crate reads the address of what a bound lends generic code.
-    pub(super) fn with_lent(
+    pub(crate) fn with_lent(
         &self,
         record: JsExpression<'a>,
         bound: &Proof,
@@ -336,6 +336,15 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             ElementLayout::Payloads { first, .. } => {
                 let holder = self.js.ident(RecordParameter::Value.as_str());
+                // Generic code holds a borrow as it was handed it, and its `ToOwned` says where the
+                // value it owns lends one.
+                if matches!(borrowed, Type::Parameter(_) | Type::Projection { .. }) {
+                    let owning = bound.nested.iter().find(|nested| {
+                        nested.trait_ref.trait_id == TraitId::Std(StdTrait::ToOwned)
+                    })?;
+                    let owning = self.trait_record(owning, span)?;
+                    return Some(self.placing_call("cowKept", [cow, holder, first, owning]));
+                }
                 Some(self.placing_call("cowLent", [cow, holder, first]))
             }
             ElementLayout::Entries { .. } | ElementLayout::Nodes { .. } => None,
