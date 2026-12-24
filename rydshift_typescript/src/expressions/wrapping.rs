@@ -33,6 +33,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 "rydshift: a pointer cast to a struct that wraps what it pointed at through no struct",
             );
         };
+        // The struct lies where what it wraps does, once the crate places that.
+        if matches!(inner.as_ref(), Type::Str | Type::Slice(_))
+            && !self.addressed.own().holds(inner)
+        {
+            self.addresses
+                .borrow_mut()
+                .through(inner.as_ref().clone(), outer.as_ref().clone());
+        }
         let pointer = self.spill("pointer", value, from);
         // Text is held where it lies, which the struct's field reads and writes in its place.
         let mut made = if let Type::Str = inner.as_ref() {

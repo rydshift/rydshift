@@ -78,6 +78,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let Type::Reference { pointee, .. } = &operand.ty else {
             return made;
         };
+        // The crate is generated again with its text placed where it reads the address of any.
+        if **pointee == Type::Str && !self.places_pieces() {
+            self.unplaced(pointee, span);
+        }
         if !self.reference_is_boxed(pointee)
             || matches!(pointee.as_ref(), Type::Str | Type::Slice(_))
         {

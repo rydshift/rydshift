@@ -90,13 +90,21 @@ impl<'a> TsCodegen<'_, 'a> {
         match function {
             MemFunction::PointerNull => js.null(),
             // The pointer at text's first byte, which lies where the text does.
-            MemFunction::TextPointer => match values.next() {
-                Some(text) => js.call(
-                    self.runtime_member(RuntimeValue::Ptr, "textFirstByte"),
-                    [text],
-                ),
-                None => self.rejected(span, "rydshift: `as_ptr` without its text"),
-            },
+            MemFunction::TextPointer => {
+                // Its first byte lies where the text does, once the crate places its text.
+                if !self.places_pieces() {
+                    self.addresses
+                        .borrow_mut()
+                        .through(Type::Str, Type::Int(IntType::U8));
+                }
+                match values.next() {
+                    Some(text) => js.call(
+                        self.runtime_member(RuntimeValue::Ptr, "textFirstByte"),
+                        [text],
+                    ),
+                    None => self.rejected(span, "rydshift: `as_ptr` without its text"),
+                }
+            }
             // The pointer at a slice's first element: the reference to its place, or the object
             // where the elements are objects; where it has none, at where it would lie.
             MemFunction::ElementsPointer => {
@@ -225,7 +233,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     ),
                     span,
                 );
-                if self.celled_box_type(output) {
+                if *held == Type::Unit {
+                    // `()` is held as no value, which its box is.
+                    reference
+                } else if self.celled_box_type(output) {
                     js.call(
                         self.runtime_member(
                             RuntimeValue::Ptr,

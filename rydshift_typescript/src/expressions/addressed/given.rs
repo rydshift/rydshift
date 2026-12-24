@@ -298,14 +298,25 @@ impl<'a> TsCodegen<'_, 'a> {
         if !matches!(iterator, Type::Parameter(_) | Type::Projection { .. }) {
             return None;
         }
-        self.fixed_projection(&Type::Projection {
-            trait_ref: Box::new(TraitRef {
-                trait_id: TraitId::Std(StdTrait::Iterator),
-                self_ty: iterator.clone(),
-                arguments: Vec::new(),
-            }),
-            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-        })
+        let item_of = |trait_id: StdTrait, self_ty: &Type| {
+            self.fixed_projection(&Type::Projection {
+                trait_ref: Box::new(TraitRef {
+                    trait_id: TraitId::Std(trait_id),
+                    self_ty: self_ty.clone(),
+                    arguments: Vec::new(),
+                }),
+                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+            })
+        };
+        // The iterator an iterable makes yields the iterable's items.
+        let iterable = match iterator {
+            Type::Projection {
+                trait_ref,
+                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+            } if trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) => &trait_ref.self_ty,
+            iterable => iterable,
+        };
+        item_of(StdTrait::Iterator, iterator).or_else(|| item_of(StdTrait::IntoIterator, iterable))
     }
 
     /// `iterator`, the runtime's iterator of items of type `item`, as one of the values they refer

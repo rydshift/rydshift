@@ -245,13 +245,29 @@ impl<'a> TsCodegen<'_, 'a> {
                 .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value])
         };
         match &without_copy(operand).kind {
-            ExpressionKind::Borrow { place, .. } => match without_copy(place).kind {
-                ExpressionKind::Local(local) if !self.local_written(local) => {
+            ExpressionKind::Borrow { place, .. } => {
+                if self.never_written(place) {
                     fixed(self.compile_expr(place))
+                } else {
+                    self.mutable_borrow(place, span)
                 }
-                _ => self.mutable_borrow(place, span),
-            },
+            }
             _ => fixed(self.compile_expr(operand)),
+        }
+    }
+
+    /// Whether nothing writes `place` once it is made: a local not declared `mut`, a part of one,
+    /// or what a box held in either holds.
+    fn never_written(&self, place: &Expression) -> bool {
+        match &without_copy(place).kind {
+            ExpressionKind::Local(local) => !self.local_written(*local),
+            ExpressionKind::Field { base, .. } | ExpressionKind::TupleField { base, .. } => {
+                self.never_written(base)
+            }
+            ExpressionKind::Deref(boxed) => {
+                matches!(boxed.ty, Type::Std(StdType::Box, _)) && self.never_written(boxed)
+            }
+            _ => false,
         }
     }
 

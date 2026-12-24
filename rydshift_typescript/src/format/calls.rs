@@ -31,14 +31,17 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let formatted = &bound.trait_ref.self_ty;
-        if bound.trait_ref.trait_id != TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer))
-            || !self.addressed_reference(formatted)
-        {
+        if bound.trait_ref.trait_id != TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer)) {
             return value;
         }
         let Type::Reference { pointee, .. } = formatted else {
             return value;
         };
+        // `()` is held as no value, so nothing but the reference says where it lies.
+        let unit = **pointee == Type::Unit;
+        if !unit && !self.addressed_reference(formatted) {
+            return value;
+        }
         let reference = self
             .body
             .get()
@@ -50,13 +53,24 @@ impl<'a> TsCodegen<'_, 'a> {
             if read_again(reference) {
                 // The tuple's other readers read its value alone; this one reads its place.
                 let unread = self.unread.take();
-                let made = self.compile_addressed(reference, Keeping::Elsewhere);
+                let made = if unit {
+                    self.reference_pointer(reference, None, span)
+                } else {
+                    self.compile_addressed(reference, Keeping::Elsewhere)
+                };
                 self.unread.replace(unread);
                 return made;
             }
             if formatted_guard(reference) {
                 return value;
             }
+        }
+        if unit {
+            // What only a call gives of `()` lies where nothing else does, at its alignment.
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Ptr, "danglingCell"),
+                [self.js.undefined(), self.js.bigint("1")],
+            );
         }
         self.unplaced(pointee, span);
         value
