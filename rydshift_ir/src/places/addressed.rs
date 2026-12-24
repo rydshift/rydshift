@@ -96,7 +96,8 @@ pub struct CrateAddresses {
 }
 
 impl CrateAddresses {
-    /// What `krate` keeps before its generation refuses any: what the crates it links keep.
+    /// What `krate` keeps before its generation refuses any: what the crates it links keep, and
+    /// what a generation of it whole kept where the crates that link it were generated against that.
     pub fn of(krate: &Crate) -> CrateAddresses {
         let linked: BTreeMap<CrateKey, Addressed> = krate
             .linked
@@ -105,7 +106,7 @@ impl CrateAddresses {
             .collect();
         let own = linked
             .values()
-            .fold(Addressed::default(), |joined, kept| joined.joined(kept));
+            .fold(krate.addressed.clone(), |joined, kept| joined.joined(kept));
         CrateAddresses {
             own,
             key: krate.key,

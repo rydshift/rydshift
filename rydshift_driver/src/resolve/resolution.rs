@@ -196,6 +196,7 @@ pub fn resolve_crate<'tcx>(
         capacity,
         held,
         linked: resolver.linked_crates,
+        addressed: rydshift_ir::places::Addressed::default(),
         symbols: resolver.symbols.into_inner(),
         layouts: settled.layouts,
         crossing_closures,

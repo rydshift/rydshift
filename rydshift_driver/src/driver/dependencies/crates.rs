@@ -76,7 +76,7 @@ impl Crates<'_> {
 
 /// The dependency `key` as a crate of its own, with the crates it links, where its spans are, and
 /// how its island is built when it has one.
-pub(super) fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, String> {
+pub(in crate::driver) fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, String> {
     let (own, modules) = read_crate_declarations(links, key)?.ok_or_else(|| not_kept(key))?;
     let mut symbols = SymbolTable::new(key);
     let mut linked = Vec::with_capacity(own.links.len());
@@ -120,6 +120,7 @@ pub(super) fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, S
         capacity: parts.linked.capacity,
         held: rydshift_ir::held::HeldItems::default(),
         linked,
+        addressed: rydshift_ir::places::Addressed::default(),
         symbols,
         layouts: parts.linked.layouts,
         crossing_closures: parts.linked.crossing_closures,

@@ -15,18 +15,19 @@ use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::rooted::standard_names;
 use rydshift_ir::island::shim::values::{Families, INTERNAL_FEATURES, program_module};
-use rydshift_ir::link::{BodyWriter, ItemPath, write_library};
+use rydshift_ir::link::{BodyWriter, ItemPath};
 use rydshift_ir::places::PublishedAddressed;
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 use rydshift_ir::{Origin, Release};
 
 use super::back_end::Plugin;
+use super::handed_on::{Handed, hand_on};
 use super::injected::Appending;
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_reach};
 use super::packaging::Kept;
-use super::published_addresses::{keep_imported, published_of};
+use super::published_addresses::published_of;
 use super::unnamed::{self, Unnamed};
 use crate::pipeline::{Analyzed, Resolved};
 use crate::resolve::local_crate_key;
@@ -267,19 +268,11 @@ impl Callbacks {
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()
         {
-            let bodies = resolved.take_bodies();
-            let locations = resolved.locations();
-            let library = resolved.library(&locations);
-            write_library(links, local_crate_key(tcx), &library, bodies)
-                .map_err(|message| format!("rydshift: {message}"))?;
-            // A published translation's functions keep what its entry says, which the crates that
-            // link it read as this build numbers its items.
-            if let Role::Dependency { addressed, .. } = &self.role
-                && !addressed.is_empty()
-            {
-                let back_end = self.back_end.validated_capabilities()?.name;
-                keep_imported(tcx, links, &library, &back_end, addressed)?;
-            }
+            let handed = match &self.role {
+                Role::Package { .. } => Handed::Package,
+                Role::Dependency { addressed, .. } => Handed::Dependency(addressed),
+            };
+            hand_on(tcx, links, &mut resolved, &self.back_end, handed)?;
         }
         match &self.role {
             // What it wrote out of a crate no other links is never read again.

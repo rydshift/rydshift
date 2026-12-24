@@ -183,6 +183,12 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
                         linked.addressed =
                             crate::link::read_addressed(links, linked.key, &back_end_name)?;
                     }
+                    // A dependency is generated after the crates that link it, which were handed
+                    // its functions as its generation whole kept them.
+                    if matches!(items, Items::Reached(_)) {
+                        krate.addressed =
+                            crate::link::read_addressed(links, krate.key, &back_end_name)?;
+                    }
                     if restore_bodies {
                         crate::link::restore_bodies_for(
                             links,

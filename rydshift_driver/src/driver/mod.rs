@@ -6,6 +6,7 @@ mod callbacks;
 mod config;
 mod dependencies;
 mod freshness;
+mod handed_on;
 mod injected;
 mod island;
 mod jobs;

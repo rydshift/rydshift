@@ -21,7 +21,7 @@ use super::jobs;
 use super::link::{Reach, read_reach};
 use crates::{Crates, assemble_crate, not_kept};
 
-mod crates;
+pub(super) mod crates;
 
 /// What generating a build's dependencies did.
 pub(super) struct Generated {
