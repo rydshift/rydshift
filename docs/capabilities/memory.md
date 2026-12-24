@@ -58,6 +58,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::changed_boxes` | held | held | not held | not held |
 | `testground_addresses::copied_addresses` | held | held | not held | not held |
 | `testground_addresses::cow_places` | held | held | not held | not held |
+| `testground_addresses::dangling_buffers` | held | held | not held | not held |
 | `testground_addresses::element_addresses` | held | held | not held | not held |
 | `testground_addresses::generic_cows` | held | held | not held | not held |
 | `testground_addresses::generic_pointers` | held | held | not held | not held |
@@ -69,6 +70,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::object_layouts` | held | held | not held | not held |
 | `testground::places_replaced` | held | held | not held | not held |
 | `testground::pointers` | held | held | not held | not held |
+| `testground_addresses::promoted_borrows` | held | held | not held | not held |
 | `testground_addresses::raw_addresses` | held | held | not held | not held |
 | `testground::raw_identities` | held | held | not held | not held |
 | `testground::sizes_enclosed` | held | held | not held | not held |

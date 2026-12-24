@@ -39,6 +39,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `testground_dependent::deps_beside` | held | held | not held | not held |
 | `testground_dependent::glued_beside` | held | held | not held | not held |
 | `testground_dependent::held_across_beside` | held | held | not held | not held |
+| `testground_dependent::placed_beside` | held | held | not held | not held |
 | `testground_dependent::published` | held | held | not held | not held |
 | `testground_dependent::reached` | held | held | not held | not held |
 | `testground_dependent::reexports_beside` | held | held | not held | not held |
