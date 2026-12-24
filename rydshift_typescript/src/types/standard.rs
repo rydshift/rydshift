@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let Some(held) = arguments.first()
                     && self.celled_box(held) =>
             {
-                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)])
+                self.cell_type(held)
             }
             // Each is the value it holds: a `NonZero`, a `Wrapping` and a `Saturating` are their
             // integer, and an `UnsafeCell` what only an island changes in place.

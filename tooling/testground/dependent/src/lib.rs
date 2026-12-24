@@ -5,6 +5,7 @@
 #![feature(closure_track_caller, stmt_expr_attributes)]
 
 pub mod associated_beside;
+pub mod boxes_beside;
 pub mod deps_beside;
 pub mod glued_beside;
 pub mod held_across_beside;

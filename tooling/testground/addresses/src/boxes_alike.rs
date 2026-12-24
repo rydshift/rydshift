@@ -66,6 +66,59 @@ fn replaced<Held>(boxed: &mut Box<Held>, with: Held) -> Held {
     std::mem::replace(&mut **boxed, with)
 }
 
+/// What is measured, a box of anything that is included.
+trait Measured {
+    fn measure(&self) -> i32;
+    fn lies(&self) -> usize;
+}
+
+impl Measured for Point {
+    fn measure(&self) -> i32 {
+        self.x.wrapping_add(self.y)
+    }
+
+    fn lies(&self) -> usize {
+        ptr::from_ref(self).addr()
+    }
+}
+
+impl Measured for u32 {
+    fn measure(&self) -> i32 {
+        i32::try_from(*self).unwrap_or(0)
+    }
+
+    fn lies(&self) -> usize {
+        ptr::from_ref(self).addr()
+    }
+}
+
+impl Measured for [u32] {
+    fn measure(&self) -> i32 {
+        self.iter().map(Measured::measure).sum()
+    }
+
+    fn lies(&self) -> usize {
+        self.as_ptr().addr()
+    }
+}
+
+/// The box of a sized value or an unsized one, which lies where its value does.
+impl<Held: Measured + ?Sized> Measured for Box<Held> {
+    fn measure(&self) -> i32 {
+        (**self).measure().wrapping_mul(10)
+    }
+
+    fn lies(&self) -> usize {
+        ptr::from_ref::<Held>(&**self).cast::<()>().addr()
+    }
+}
+
+/// Hands a box on, of a sized value or an unsized one.
+fn handed<Held: Measured + ?Sized>(boxed: Box<Held>) -> (i32, bool, Box<Held>) {
+    let agrees = boxed.lies() == (*boxed).lies();
+    (boxed.measure(), agrees, boxed)
+}
+
 /// Whether a box given on lies where it did.
 fn kept<Held>(boxed: Box<Held>) -> (bool, Box<Held>) {
     let before = lies(&boxed);
@@ -167,4 +220,16 @@ pub fn main() {
     // SAFETY: `raw` is what `into_raw` gave, taken back once.
     let back = unsafe { Box::from_raw(raw) };
     println!("raw {} {:?}", lies(&back) == at, opened(back));
+    let (measure, agrees, number) = handed(Box::new(6_u32));
+    println!("measured number {measure} {agrees} {number}");
+    let (measure, agrees, point) = handed(Box::new(Point { x: 1, y: 6 }));
+    println!("measured point {measure} {agrees} {point:?}");
+    let object: Box<dyn Measured> = number;
+    let (measure, agrees, object) = handed(object);
+    println!("measured object {measure} {agrees} {}", object.measure());
+    let object: Box<dyn Measured> = point;
+    let (measure, agrees, object) = handed(object);
+    println!("measured object {measure} {agrees} {}", object.measure());
+    let (measure, agrees, slice) = handed(vec![1_u32, 2, 3].into_boxed_slice());
+    println!("measured slice {measure} {agrees} {slice:?}");
 }

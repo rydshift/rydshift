@@ -82,17 +82,17 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(boxed @ Type::Std(StdType::Box, parts)) = boxed
             && self.celled_box_type(boxed)
         {
-            let member = if parts
+            let lent = if parts
                 .first()
                 .is_some_and(|held| self.addressed_pointee(held))
             {
-                "boxLent"
+                self.runtime_member(RuntimeValue::Ptr, "boxLent")
             } else {
-                "valuePart"
+                self.runtime(RuntimeValue::Deref)
             };
             return self.js.call(
                 self.runtime_member(RuntimeValue::Option, OptionResultMethod::Map.as_str()),
-                values.chain([self.runtime_member(RuntimeValue::Ptr, member)]),
+                values.chain([lent]),
             );
         }
         // A type of the crate is dereferenced through its own `Deref`, and a `Cow` through the

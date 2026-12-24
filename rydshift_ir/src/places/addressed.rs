@@ -1,10 +1,11 @@
 //! The types whose shared references a crate keeps as the places they were made of, and what each
 //! crate whose functions its code calls keeps of those it takes and gives.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
 use crate::Crate;
-use crate::item::{Function, Trait};
+use crate::generics::{GenericParamId, Generics};
+use crate::item::{Function, Item, Trait};
 use crate::symbol::{CrateKey, SymbolId};
 use crate::types::{Type, Unmapped};
 
@@ -119,6 +120,36 @@ pub struct CrateAddresses {
     key: CrateKey,
     /// What each crate it links keeps.
     linked: BTreeMap<CrateKey, Addressed>,
+    /// The type parameters of the crate's own items that may stand for an unsized type.
+    may_be_unsized: HashSet<GenericParamId>,
+}
+
+/// The generics `item` and what it declares have.
+fn declared_generics(item: &Item) -> Vec<&Generics> {
+    let own = match item {
+        Item::Function(function) => Some(&function.generics),
+        Item::Adt(adt) => Some(&adt.generics),
+        Item::TypeAlias(alias) => Some(&alias.generics),
+        Item::Impl(implementation) => Some(&implementation.generics),
+        Item::Trait(trait_item) => Some(&trait_item.generics),
+        Item::Constant(_) => None,
+    };
+    let required = match item {
+        Item::Trait(trait_item) => trait_item.methods.as_slice(),
+        Item::Function(_)
+        | Item::Adt(_)
+        | Item::TypeAlias(_)
+        | Item::Impl(_)
+        | Item::Constant(_) => &[],
+    };
+    own.into_iter()
+        .chain(
+            item.functions()
+                .into_iter()
+                .map(|function| &function.generics),
+        )
+        .chain(required.iter().map(|method| &method.generics))
+        .collect()
 }
 
 impl CrateAddresses {
@@ -137,7 +168,21 @@ impl CrateAddresses {
             own,
             key: krate.key,
             linked,
+            may_be_unsized: krate
+                .modules
+                .iter()
+                .flat_map(|module| &module.items)
+                .flat_map(declared_generics)
+                .flat_map(|generics| &generics.params)
+                .filter(|param| param.may_be_unsized)
+                .map(|param| param.id.clone())
+                .collect(),
         }
+    }
+
+    /// Whether `held` is a type parameter of the crate's that may stand for an unsized type.
+    pub fn may_be_unsized(&self, held: &Type) -> bool {
+        matches!(held, Type::Parameter(param) if self.may_be_unsized.contains(param))
     }
 
     /// What the crate's own code keeps.

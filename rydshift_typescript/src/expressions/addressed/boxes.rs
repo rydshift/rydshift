@@ -3,7 +3,7 @@
 //! where it lies, and so the box of each type the parameter is instanced at; a box of a zero-sized
 //! value lies at its alignment.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
@@ -18,6 +18,7 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::ReferenceField;
+use super::super::super::runtime::types::RuntimeType;
 use super::super::access::without_copy;
 use crate::types::boxed::boxed_mutable_reference;
 
@@ -75,6 +76,18 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// The type of a box of `held` that is a cell: generic code may be handed one of an unsized value
+    /// instead, which is no cell.
+    pub(crate) fn cell_type(&self, held: &Type) -> TSType<'a> {
+        let cell =
+            self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.compile_type(held)]);
+        if self.addressed.may_be_unsized(held) {
+            self.js.ty_union(vec![self.compile_type(held), cell])
+        } else {
+            cell
+        }
+    }
+
     /// Whether the cell a box of `held` is holds an object, which code that names the type borrows
     /// as itself: generic code borrows what it holds as the `Ref` the cell is.
     pub(crate) fn cell_of_object(&self, held: &Type) -> bool {
@@ -83,12 +96,16 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The value `cell`, a box of the type `ty` that is a cell, holds: an object lies where the
-    /// box does.
+    /// box does. A box of an unsized value is no cell, so generic code whose box may be of one asks
+    /// which it was handed.
     pub(crate) fn cell_value(&self, cell: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
         if held_in(ty).is_some_and(|held| self.cell_of_object(held)) {
             return self
                 .js
                 .call(self.runtime_member(RuntimeValue::Ptr, "boxObject"), [cell]);
+        }
+        if held_in(ty).is_some_and(|held| self.addressed.may_be_unsized(held)) {
+            return self.js.call(self.runtime(RuntimeValue::Deref), [cell]);
         }
         self.js.member(cell, ReferenceField::Value.as_str())
     }

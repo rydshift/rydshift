@@ -150,8 +150,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         return js.call(self.runtime_member(RuntimeValue::Ptr, "boxLent"), [value]);
                     }
                     Some(PinnedPlace::Unread) => {
-                        return js
-                            .call(self.runtime_member(RuntimeValue::Ptr, "valuePart"), [value]);
+                        return js.call(self.runtime(RuntimeValue::Deref), [value]);
                     }
                     None => {}
                 }

@@ -6,6 +6,7 @@
 
 use fixtures_dependency_base::{Describe, GREETING, Loud};
 
+pub mod boxed;
 pub mod planned;
 pub mod relays;
 pub mod unasked;

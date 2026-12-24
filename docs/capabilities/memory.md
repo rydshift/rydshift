@@ -57,6 +57,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::elements_pointed` | held | held | not held | not held |
 | `testground_addresses::async_addresses` | held | held | not held | not held |
 | `testground_addresses::bound_addresses` | held | held | not held | not held |
+| `testground_addresses::boxes_alike` | held | held | not held | not held |
 | `testground_addresses::boxes_given_up` | held | held | not held | not held |
 | `testground_addresses::called_addresses` | held | held | not held | not held |
 | `testground_addresses::changed_boxes` | held | held | not held | not held |

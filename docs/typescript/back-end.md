@@ -229,7 +229,8 @@ as whatever made it does: the types the crate boxes are grouped by the instances
 proofs name (`rydshift_ir::places::BoxedAlike`), a box of a type parameter with the boxes of the
 types it is instanced at, and where one of a group needs a cell and one is of a value held by value,
 every box of it is one (`Addressed::cells`). An object in a cell is taken out where its type is
-named, and lies where the box does (`Ptr.boxObject`). A box another crate may take, give or let go
+named, and lies where the box does (`Ptr.boxObject`). A box of an unsized value is never a cell, so
+generic code whose parameter may stand for one (`GenericParam::may_be_unsized`) asks which it has. A box another crate may take, give or let go
 of, one a reachable signature or a type's field names, is a cell whether or not its address is read,
 as crates are generated before those that link them. A cell crosses to an island as what it holds
 (`island/boxed.ts`).

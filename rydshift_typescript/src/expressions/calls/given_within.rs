@@ -169,6 +169,16 @@ impl<'a> TsCodegen<'_, 'a> {
         if matches!(own, Type::Parameter(_)) {
             return called;
         }
+        // Generic code gives a box of its parameter as one of a sized value or an unsized one,
+        // which the type the caller has says.
+        let called = if matches!(declared, Type::Std(StdType::Box, held)
+            if matches!(held.first(), Some(Type::Parameter(_))))
+            && self.celled_box_type(declared)
+        {
+            self.js.as_type(called, self.compile_type(output))
+        } else {
+            called
+        };
         // The methods of an object it gives are lent what is placed by the rows of what it gives.
         let walk = Walk {
             site: Some((span, OperandRow::OUTPUT)),

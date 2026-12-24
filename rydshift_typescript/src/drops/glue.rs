@@ -91,7 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 // A box is the value it holds, or the cell of it (`addressed/boxes.rs`).
                 StdDrop::Boxed => {
                     let held = if *std_type == StdType::Box && self.celled_box_type(ty) {
-                        self.js.member(value, "v")
+                        self.cell_value(value, ty)
                     } else {
                         value
                     };

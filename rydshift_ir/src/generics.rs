@@ -54,6 +54,9 @@ pub struct GenericParam {
     /// may give one back to its caller or bounds it by a trait beside the function traits and
     /// the markers. False for a const parameter.
     pub value_observed: bool,
+    /// Whether it may stand for an unsized type, as one bounded `?Sized` and a trait's `Self` may.
+    /// False for a const parameter.
+    pub may_be_unsized: bool,
 }
 
 impl GenericParam {

@@ -51,6 +51,9 @@ impl<'tcx> Resolver<'tcx> {
                         .needs_drop(self.tcx, TypingEnv::post_analysis(self.tcx, def_id));
                 let value_observed = matches!(param.kind, GenericParamDefKind::Type { .. })
                     && self.value_observed(def_id, param.index);
+                let may_be_unsized = matches!(param.kind, GenericParamDefKind::Type { .. })
+                    && !ty::Ty::new_param(self.tcx, param.index, param.name)
+                        .is_sized(self.tcx, TypingEnv::post_analysis(self.tcx, def_id));
                 Some(GenericParam {
                     id: GenericParamId {
                         index: param.index,
@@ -61,6 +64,7 @@ impl<'tcx> Resolver<'tcx> {
                     kind,
                     may_need_drop,
                     value_observed,
+                    may_be_unsized,
                 })
             })
             .collect();

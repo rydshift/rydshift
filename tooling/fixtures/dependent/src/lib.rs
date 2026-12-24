@@ -5,6 +5,7 @@
 pub mod across_associated;
 pub mod across_crates;
 pub mod awaited;
+pub mod boxes_across;
 pub mod deps;
 pub mod held_across;
 pub mod placed_across;

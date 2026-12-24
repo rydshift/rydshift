@@ -15,6 +15,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::across_crates` | held | held | not held | not held |
 | `fixtures_dependent::awaited` | held | held | not held | not held |
 | `fixtures_dependent::bin::dependent_tool` | held | held | not held | not held |
+| `fixtures_dependent::boxes_across` | held | held | not held | not held |
 | `fixtures_dependent::deps` | held | held | not held | not held |
 | `fixtures_dependent::held_across` | held | held | not held | not held |
 | `fixtures_dependent::placed_across` | held | held | not held | not held |
@@ -36,6 +37,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_islands_released::published` | held | held | not held | not held |
 | `testground_dependent::associated_beside` | held | held | not held | not held |
 | `testground_dependent::bin::reaching_tool` | held | held | not held | not held |
+| `testground_dependent::boxes_beside` | held | held | not held | not held |
 | `testground_dependent::deps_beside` | held | held | not held | not held |
 | `testground_dependent::glued_beside` | held | held | not held | not held |
 | `testground_dependent::held_across_beside` | held | held | not held | not held |
