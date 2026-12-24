@@ -91,7 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // An iterator of a type parameter holds the items the parameter's bounds name.
             if matches!(
                 argument.ty.peel_references(),
-                Type::Parameter(_) | Type::Projection { .. }
+                Type::Parameter(_) | Type::Projection { .. } | Type::Adt(..)
             ) && let Some(item) = self.yielded_item(&argument.ty)
             {
                 item.shared_pointees(&mut held);
@@ -192,17 +192,30 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Whether the function `call` calls gives its references to `pointee` as those it declares to a
-    /// type parameter whose place it keeps. Notes that it would once it does, where it does not.
+    /// Whether what `call` calls gives its references to `pointee` where they lie: those in a value of
+    /// one of its type parameters as they were handed, those code of the crate's borrows as that
+    /// placed them, and those it declares to a type parameter where it keeps the place of one.
+    /// Notes that it would once it does, where it does not.
     fn given_kept(&self, call: &Call, pointee: &Type) -> bool {
-        let CallItem::Function(symbol) = &call.item else {
-            return false;
-        };
-        let Some(callee) = self.index.function(*symbol) else {
-            return false;
+        let (output, own) = match &call.item {
+            CallItem::Function(symbol) => match self.index.function(*symbol) {
+                Some(callee) => (&callee.function.output, symbol.krate == self.krate.key),
+                None => return false,
+            },
+            CallItem::TraitMethod {
+                method: TraitMethodId::User(method),
+                ..
+            } => match self.declared_method(*method) {
+                Some((_, declared)) => (&declared.output, method.krate == self.krate.key),
+                None => return false,
+            },
+            CallItem::TraitMethod { .. } | CallItem::Std(_) | CallItem::Host(_) => return false,
         };
         let mut declared = Vec::new();
-        callee.function.output.shared_pointees(&mut declared);
+        output.shared_pointees(&mut declared);
+        if declared.is_empty() || own && !declared.iter().any(Type::mentions_parameters) {
+            return true;
+        }
         declared.retain(|declared| matches!(declared, Type::Parameter(_)));
         for declared in &declared {
             if !self.addressed.own().holds(declared) {
@@ -295,6 +308,19 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(item);
         }
         let iterator = receiver.peel_references();
+        // An iterator of the program's yields what its impl says.
+        if let Type::Adt(..) = iterator {
+            let item = Type::Projection {
+                trait_ref: Box::new(TraitRef {
+                    trait_id: TraitId::Std(StdTrait::Iterator),
+                    self_ty: iterator.clone(),
+                    arguments: Vec::new(),
+                }),
+                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+            };
+            let yielded = self.concrete_projections(&item);
+            return (yielded != item).then_some(yielded);
+        }
         if !matches!(iterator, Type::Parameter(_) | Type::Projection { .. }) {
             return None;
         }

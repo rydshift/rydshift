@@ -110,6 +110,8 @@ pub enum VecMethod {
     Splice,
     IterMutObjects,
     GetRange,
+    /// The same as a view of the slice's elements, which lies where they do.
+    GetRangePlaced,
     GetMutRange,
     Fill,
     Repeat,
@@ -239,6 +241,7 @@ impl VecMethod {
             Self::Splice => "splice",
             Self::IterMutObjects => "iterMutObjects",
             Self::GetRange => "getRange",
+            Self::GetRangePlaced => "getRangePlaced",
             Self::GetMutRange => "getMutRange",
             Self::Fill => "fill",
             Self::Repeat => "repeat",

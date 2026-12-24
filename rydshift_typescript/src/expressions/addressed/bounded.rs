@@ -73,7 +73,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let proof = call.proofs.first()?;
         let record = self.trait_record(proof, expression.span)?;
         let receiver = without_copy(receiver);
-        let holder = if self.addressed_reference(&receiver.ty) {
+        // What the island is answered it reads as its own copy, so no place of what a proxy's method
+        // lends is read.
+        let forwarded = self.forwarding.get();
+        let holder = if forwarded {
+            self.compile_expr(receiver)
+        } else if self.addressed_reference(&receiver.ty) {
             self.compile_addressed(receiver, Keeping::Elsewhere)
         } else {
             if let Type::Reference {

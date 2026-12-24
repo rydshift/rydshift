@@ -257,7 +257,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Whether nothing writes `place` once it is made: a local not declared `mut`, a part of one,
-    /// or what a box held in either holds.
+    /// or what a box held in either holds. A cell lends what it holds where it lies.
     fn never_written(&self, place: &Expression) -> bool {
         match &without_copy(place).kind {
             ExpressionKind::Local(local) => !self.local_written(*local),
@@ -265,7 +265,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.never_written(base)
             }
             ExpressionKind::Deref(boxed) => {
-                matches!(boxed.ty, Type::Std(StdType::Box, _)) && self.never_written(boxed)
+                matches!(boxed.ty, Type::Std(StdType::Box, _))
+                    && !self.celled_box_type(&boxed.ty)
+                    && self.never_written(boxed)
             }
             _ => false,
         }

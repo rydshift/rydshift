@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::trait_records::TraitRecordMember;
+use super::super::runtime::types::RuntimeType;
 use super::pointers::Addressed;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -35,6 +36,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     ) =>
             {
                 self.addressed_type(pointee)
+            }
+            // `()` is held as no value, so the `Ref` of where it lies stands for a reference to it.
+            Type::Reference { pointee, .. }
+                if **pointee == Type::Unit && member == TraitRecordMember::Pointer =>
+            {
+                self.runtime_type_with_arguments(RuntimeType::Ref, vec![self.js.ty_undefined()])
             }
             _ => self.compile_type(pointer),
         };

@@ -302,6 +302,7 @@ impl<'a> TsCodegen<'_, 'a> {
             SliceFunction::SplitFirstMut => VecMethod::SplitFirstMutObjects,
             SliceFunction::SplitLastMut if boxed => VecMethod::SplitLastMut,
             SliceFunction::SplitLastMut => VecMethod::SplitLastMutObjects,
+            SliceFunction::Get if by_range && views => VecMethod::GetRangePlaced,
             SliceFunction::Get if by_range => VecMethod::GetRange,
             SliceFunction::Get if placed => VecMethod::GetMut,
             SliceFunction::Get => VecMethod::Get,

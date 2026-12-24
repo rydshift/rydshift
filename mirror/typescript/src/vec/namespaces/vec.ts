@@ -48,6 +48,7 @@ export {
 	setIndex,
 	get,
 	getRange,
+	getRangePlaced,
 	getMutRange,
 	getMut,
 	firstMut,

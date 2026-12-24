@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { indexRef } from "../src/lang/ref.ts";
 import { address, at, fixed, laidOut, placeAddress, placed, storage } from "../src/ptr/ptr.ts";
 import { unwrapSome } from "../src/option/option.ts";
-import { firstMut, iterMut } from "../src/vec/indexing.ts";
+import { firstMut, getRangePlaced, iterMut } from "../src/vec/indexing.ts";
+import { SliceMut } from "../src/vec/slice-mut.ts";
+import { RangeFrom } from "../src/index.ts";
 import { insert, newHashMap, remove } from "../src/collections/hash-map/hash-map.ts";
 import { getPlaced as getMapPlaced, keysPlaced, laidOutEntries, valuesPlaced } from "../src/collections/hash-map/placed.ts";
 import { WIDE } from "../src/collections/hash-map/raw/group.ts";
@@ -29,6 +31,17 @@ describe("element places", () => {
 		const values = laidOut([undefined, undefined], 0n, 8n);
 		expect(address(indexRef(values, 0))).toBe(8n);
 		expect(address(indexRef(values, 1))).toBe(8n);
+	});
+
+	it("gives a shared range as a view of the elements it lends, and none past their end", () => {
+		const values = [1, 2, 3];
+		const found = getRangePlaced(values, RangeFrom.new(1));
+		if (found === null) throw new Error("the range is in the slice");
+		const lent = unwrapSome(found);
+		expect(lent).toBeInstanceOf(SliceMut);
+		values[1] = 20;
+		expect([...lent]).toEqual([20, 3]);
+		expect(getRangePlaced(values, RangeFrom.new(4))).toBeNull();
 	});
 
 	it("gives the same place through each producer of an element's reference", () => {

@@ -168,6 +168,12 @@ export function getRange<T>(values: Slice<T>, range: SliceRange): Option<T[]> {
   return bounds === null ? null : some(slice(values, bounds[0], bounds[1]));
 }
 
+/** `getRange`, as a view of the elements, which lies where they do. */
+export function getRangePlaced<T>(values: Slice<T>, range: SliceRange): Option<Slice<T>> {
+  const bounds = tryIndexedRange(range, length(values));
+  return bounds === null ? null : some(sliceMut(values, bounds[0], bounds[1]));
+}
+
 export function getMutRange<T>(
   values: T[] | SliceMut<T>,
   range: SliceRange,
