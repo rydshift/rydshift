@@ -19,9 +19,12 @@ use super::roots::{PlaceRoot, place_root, reborrowed, referring_local, scoped_va
 /// Whether `value` may read the address of what the reference `local` refers to.
 pub fn reads_place_of(value: &Expression, local: LocalId) -> bool {
     let holders = holders_of(value, local);
+    let lent = lent_of(value, &holders);
     let holds = |reference: &Expression| {
         reached_local(reference).is_some_and(|reached| holders.contains(&reached))
+            || lent_borrowed(reference).is_some_and(|read| lent.contains(&read))
     };
+    let holders: BTreeSet<LocalId> = holders.union(&lent).copied().collect();
     let mut read = false;
     visit_expression(value, &mut |expression| {
         if read {
@@ -101,6 +104,36 @@ fn holders_of(value: &Expression, local: LocalId) -> BTreeSet<LocalId> {
         }
     }
     holders
+}
+
+/// The locals through which closures read the parts of what `holders` refer to that they borrow:
+/// a borrow of one is a reference to that part.
+fn lent_of(value: &Expression, holders: &BTreeSet<LocalId>) -> BTreeSet<LocalId> {
+    let mut lent = BTreeSet::new();
+    visit_expression(value, &mut |expression| {
+        let ExpressionKind::Closure { lent: parts, .. } = &expression.kind else {
+            return;
+        };
+        for part in parts {
+            if let Some((PlaceRoot::Referred(inner), _)) = place_root(&part.value)
+                && referring_local(inner).is_some_and(|reached| holders.contains(&reached))
+            {
+                lent.insert(part.local);
+            }
+        }
+    });
+    lent
+}
+
+/// The local a closure reads a lent part through, where `reference` borrows it or a part of it.
+fn lent_borrowed(reference: &Expression) -> Option<LocalId> {
+    let ExpressionKind::Borrow { place, .. } = &uncopied(reference).kind else {
+        return None;
+    };
+    match place_root(place)? {
+        (PlaceRoot::Variable(read), _) => Some(read),
+        (PlaceRoot::Referred(_) | PlaceRoot::Element(_), _) => None,
+    }
 }
 
 /// The reference local what `reference` refers to, or a part of it, is reached through.

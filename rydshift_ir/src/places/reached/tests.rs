@@ -3,7 +3,7 @@ use crate::body::{Block, Statement};
 use crate::call::std_methods::{StdTraitMethod, StdTraitMethodName};
 use crate::call::{Call, CallItem, TraitId, TraitMethodId};
 use crate::coercion::CoercionKind;
-use crate::expression::{Expression, ExpressionKind};
+use crate::expression::{Capture, ClosureKind, Expression, ExpressionKind};
 use crate::generics::{GenericParamId, ParamOwner};
 use crate::pattern::{BindingRead, Pattern};
 use crate::std_item::StdTrait;
@@ -159,4 +159,51 @@ fn borrowing_the_reference_itself_may_read_its_place() {
         },
     );
     assert!(reads_place_of(&borrowed, LocalId(0)));
+}
+
+/// A closure that borrows what the reference refers to reads it through a local of its own.
+fn lending_closure(body: Expression) -> Expression {
+    let referred = expression(
+        ExpressionKind::Deref(Box::new(local(LocalId(0)))),
+        Type::Int(IntType::U32),
+    );
+    expression(
+        ExpressionKind::Closure {
+            kind: ClosureKind::Function,
+            params: Vec::new(),
+            body: Box::new(body),
+            captures: Vec::new(),
+            lent: vec![Capture {
+                local: LocalId(2),
+                value: referred,
+            }],
+            borrowed: Vec::new(),
+            clone: None,
+        },
+        Type::Unit,
+    )
+}
+
+#[test]
+fn a_pointer_a_closure_makes_of_what_it_borrows_through_the_reference_reads_its_place() {
+    let read = expression(ExpressionKind::Local(LocalId(2)), Type::Int(IntType::U32));
+    let borrowed = expression(
+        ExpressionKind::Borrow {
+            mutable: false,
+            place: Box::new(read.clone()),
+        },
+        reference(),
+    );
+    assert!(reads_place_of(
+        &lending_closure(pointer(borrowed)),
+        LocalId(0)
+    ));
+    let value = expression(
+        ExpressionKind::Copy {
+            operand: Box::new(read),
+            bound_parts: Vec::new(),
+        },
+        Type::Int(IntType::U32),
+    );
+    assert!(!reads_place_of(&lending_closure(value), LocalId(0)));
 }
