@@ -1,4 +1,6 @@
 import type { StrPattern } from "../str/str.ts";
+import { STR_PATTERN_PREDICATE_CALLED } from "../lang/std-locations.ts";
+import { calledAt } from "../lang/tracked.ts";
 import {
 	repeat as repeatPrimitive,
 	replace as replacePrimitive,
@@ -51,7 +53,7 @@ function replacementCapacity(value: string, pattern: StrPattern, replacement: st
 	} else {
 		for (let index = 0; index < value.length && replacements < limited;) {
 			const character = [...value.slice(index)][0] ?? "";
-			const matched = typeof pattern === "function" ? pattern(character) : pattern.includes(character);
+			const matched = typeof pattern === "function" ? calledAt(pattern, STR_PATTERN_PREDICATE_CALLED, character) : pattern.includes(character);
 			if (matched) {
 				made = pushStr(made, value.slice(start, index));
 				made = pushStr(made, replacement);

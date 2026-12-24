@@ -1,6 +1,8 @@
 import { FORMATTED, LITERAL, panic, unwinding } from "../lang/panic.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import type { Location } from "../lang/location.ts";
+import { STR_PATTERN_PREDICATE_CALLED } from "../lang/std-locations.ts";
+import { calledAt } from "../lang/tracked.ts";
 import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import {
@@ -47,7 +49,7 @@ export function matchesCharacter(
   pattern: StrPattern,
 ): boolean {
   return typeof pattern === "function"
-    ? pattern(character)
+    ? calledAt(pattern, STR_PATTERN_PREDICATE_CALLED, character)
     : typeof pattern === "string"
     ? character === pattern
     : pattern.includes(character);
