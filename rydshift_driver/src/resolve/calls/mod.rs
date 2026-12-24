@@ -162,6 +162,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Expression {
         let mark = self.pending_mark();
         self.record_operand_rows(def_id, site);
+        self.record_callable_rows(def_id, generic_args, site);
         let made = self.call_item_made(site, def_id, generic_args, operands);
         // A back end finds what the call recorded by the span of the call it writes.
         let mut called = None;

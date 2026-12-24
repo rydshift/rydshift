@@ -20,6 +20,7 @@ use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+mod callables;
 pub(in crate::resolve) mod measures;
 mod payloads;
 
