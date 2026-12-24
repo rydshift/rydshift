@@ -45,13 +45,14 @@ pub fn lent_where<Value: Lies + ?Sized>(
     Ok(())
 }
 
-/// Writes where `value` lies, then `value`, each text of the island's own in it with where it lies.
+/// Writes where `value` lies, then `value` as the shared reference it is, which lends its cells
+/// rather than giving copies; each text of the island's own in it says where it lies.
 pub fn lent<Value: Lies + Encode + ?Sized>(
     value: &Value,
     output: &mut Vec<u8>,
 ) -> Result<(), TooLong> {
     lent_where(value, output)?;
-    addressed(|| value.encode(output))
+    addressed(|| Encode::encode(&value, output))
 }
 
 thread_local! {
