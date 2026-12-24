@@ -1,7 +1,12 @@
-//! The types the crate's own code instances the type parameters of its free functions at. Generic
-//! code that reads the address of a pointer to a parameter's type reads it at each of those types,
-//! where the crate alone reaches the function and names them wherever it does; any other parameter
-//! may stand for any type.
+//! The types the crate's own code instances the type parameters of its free functions, its trait
+//! impls and its traits at. Generic code that reads the address of a pointer to a parameter's type reads it at each
+//! of those types, where the crate alone reaches the function or the impl and names them wherever it
+//! does; any other parameter may stand for any type.
+
+mod projected;
+mod selected;
+
+use projected::Targets;
 
 use std::collections::{HashMap, HashSet};
 
@@ -19,15 +24,18 @@ use crate::walk_ref::visit_expression;
 /// at a type made of its parameter has no end of them.
 const MOST_INSTANCES: usize = 256;
 
-/// The types each type parameter of a free function of the crate is instanced at.
-#[derive(Default)]
+/// The types each type parameter of a free function or a trait impl of the crate is instanced at.
+#[derive(Clone, Default)]
 pub struct ParameterInstances {
     /// Those of the functions only the crate calls, and only where it names their arguments.
     known: HashMap<GenericParamId, Vec<Type>>,
+    /// What the projections instances make of known types are.
+    targets: Targets,
 }
 
 impl ParameterInstances {
-    /// The instances `krate`'s bodies name of the type parameters of its free functions.
+    /// The instances `krate`'s bodies name of the type parameters of its free functions, and its
+    /// proofs of those of its trait impls.
     pub fn of(krate: &Crate) -> Self {
         let items = || krate.modules.iter().flat_map(|module| module.items.iter());
         let mut parameters: HashMap<SymbolId, Vec<GenericParamId>> = HashMap::new();
@@ -62,6 +70,10 @@ impl ParameterInstances {
                 return;
             }
             for (param, argument) in params.iter().zip(&call.type_arguments) {
+                // A call at the parameter itself, as a recursive one, instances it at nothing new.
+                if *argument == Type::Parameter(param.clone()) {
+                    continue;
+                }
                 let instances = found.entry(param.clone()).or_default();
                 if !instances.contains(argument) {
                     instances.push(argument.clone());
@@ -80,7 +92,7 @@ impl ParameterInstances {
             });
         }
         unknown.extend(named);
-        let known = parameters
+        let mut known: HashMap<GenericParamId, Vec<Type>> = parameters
             .into_iter()
             .filter(|(symbol, _)| !unknown.contains(symbol))
             .flat_map(|(_, params)| params)
@@ -89,7 +101,12 @@ impl ParameterInstances {
                 (param, instances)
             })
             .collect();
-        ParameterInstances { known }
+        known.extend(selected::impl_instances(krate));
+        known.extend(selected::trait_instances(krate));
+        ParameterInstances {
+            known,
+            targets: Targets::of(krate),
+        }
     }
 
     /// The types `read` stands for: itself at each instance of the parameters it names, where
@@ -101,6 +118,7 @@ impl ParameterInstances {
             let mut params = Vec::new();
             ty.collect_parameters(&mut params);
             let Some(param) = params.first() else {
+                let ty = self.targets.resolved(&ty);
                 if !done.contains(&ty) {
                     done.push(ty);
                 }
@@ -140,10 +158,11 @@ fn bodies(item: &Item) -> Vec<&Body> {
 mod tests {
     use std::collections::HashMap;
 
-    use super::ParameterInstances;
+    use super::super::{Addressed, Addresses};
+    use super::{ParameterInstances, Targets};
     use crate::generics::{GenericParamId, ParamOwner};
     use crate::std_item::StdType;
-    use crate::symbol::{CrateKey, SymbolId};
+    use crate::symbol::{CrateKey, SpanId, SymbolId};
     use crate::types::{IntType, Ty, Type, Tys};
 
     fn parameter(index: u32) -> GenericParamId {
@@ -174,6 +193,7 @@ mod tests {
     fn a_read_at_a_known_parameter_is_read_at_each_instance() {
         let instances = ParameterInstances {
             known: HashMap::from([(parameter(0), vec![Type::Int(IntType::U8), text()])]),
+            targets: Targets::default(),
         };
         let read = instances.instanced(&slice_of(Type::Parameter(parameter(0))));
         assert_eq!(read.len(), 2);
@@ -188,6 +208,7 @@ mod tests {
                 (parameter(0), vec![vector_of(Type::Parameter(parameter(1)))]),
                 (parameter(1), vec![Type::Bool]),
             ]),
+            targets: Targets::default(),
         };
         let read = instances.instanced(&slice_of(Type::Parameter(parameter(0))));
         assert_eq!(read, vec![slice_of(vector_of(Type::Bool))]);
@@ -197,6 +218,7 @@ mod tests {
     fn a_read_at_an_unknown_parameter_stays_as_it_is() {
         let instances = ParameterInstances {
             known: HashMap::from([(parameter(0), vec![Type::Bool])]),
+            targets: Targets::default(),
         };
         let read = slice_of(Type::Parameter(parameter(1)));
         assert_eq!(instances.instanced(&read), vec![read]);
@@ -206,12 +228,38 @@ mod tests {
     fn a_parameter_of_a_function_nothing_calls_is_read_at_nothing() {
         let instances = ParameterInstances {
             known: HashMap::from([(parameter(0), Vec::new())]),
+            targets: Targets::default(),
         };
         assert!(
             instances
                 .instanced(&slice_of(Type::Parameter(parameter(0))))
                 .is_empty()
         );
+    }
+
+    #[test]
+    fn a_projection_an_instance_makes_of_known_types_is_read_as_the_type_it_is() {
+        use crate::call::TraitId;
+        use crate::generics::TraitRef;
+        use crate::std_item::StdTrait;
+        use crate::types::{AssociatedTypeId, StdAssociatedType};
+        let target = |self_ty: Type| Type::Projection {
+            trait_ref: Box::new(TraitRef::of_types(
+                TraitId::Std(StdTrait::Deref),
+                self_ty,
+                Vec::new(),
+            )),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Target),
+        };
+        let instances = ParameterInstances {
+            known: HashMap::from([(parameter(0), vec![vector_of(Type::Int(IntType::U8))])]),
+            targets: Targets::default(),
+        };
+        let read = instances.instanced(&target(Type::Parameter(parameter(0))));
+        assert_eq!(read, vec![slice_of(Type::Int(IntType::U8))]);
+        // One of a type of no known target stays a projection, which may be any type.
+        let unknown = target(Type::Bool);
+        assert_eq!(instances.instanced(&unknown), vec![unknown]);
     }
 
     #[test]
@@ -222,8 +270,35 @@ mod tests {
                 parameter(0),
                 vec![Type::Bool, vector_of(Type::Parameter(parameter(0)))],
             )]),
+            targets: Targets::default(),
         };
         let read = slice_of(Type::Parameter(parameter(0)));
         assert_eq!(instances.instanced(&read), vec![read]);
+    }
+
+    #[test]
+    fn a_pointer_made_at_a_known_parameter_is_refused_only_where_an_instance_is_read() {
+        let instances = ParameterInstances {
+            known: HashMap::from([(parameter(0), vec![text()])]),
+            targets: Targets::default(),
+        };
+        let span = SpanId {
+            krate: CrateKey(1),
+            index: 0,
+        };
+        let made = Type::Parameter(parameter(0));
+        let mut other = Addresses::of(&Addressed::default(), vec![Type::Int(IntType::U32)]);
+        other.unplaced(made.clone(), span);
+        other.instance(&instances);
+        assert!(other.refused().is_empty());
+        let mut instanced = Addresses::of(&Addressed::default(), vec![text()]);
+        instanced.unplaced(made.clone(), span);
+        instanced.instance(&instances);
+        assert_eq!(instanced.refused(), vec![made.clone()]);
+        // Unknown, it may be any type.
+        let mut unknown = Addresses::of(&Addressed::default(), vec![Type::Int(IntType::U32)]);
+        unknown.unplaced(made.clone(), span);
+        unknown.instance(&ParameterInstances::default());
+        assert_eq!(unknown.refused(), vec![made]);
     }
 }

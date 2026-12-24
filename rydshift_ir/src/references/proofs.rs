@@ -23,7 +23,7 @@ fn named(proof: &Proof, symbols: &mut dyn References, met: &mut HashSet<usize>) 
     }
     match &proof.source {
         ProofSource::Local(symbol) => {
-            symbols.symbol(*symbol);
+            symbols.selected(proof, *symbol);
         }
         ProofSource::AssociatedTypeBound { source, own, .. } => {
             named(source, symbols, met);

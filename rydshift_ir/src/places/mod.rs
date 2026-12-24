@@ -72,6 +72,8 @@ pub struct Addresses {
     handed: Vec<(Parameter, Type, SpanId)>,
     /// Where each function reads the places its parameters are handed, or hands them on.
     parameters: BTreeMap<Parameter, Vec<Use>>,
+    /// The types the crate instances its type parameters at, once its reads are instanced.
+    instances: ParameterInstances,
 }
 
 impl Addresses {
@@ -90,9 +92,14 @@ impl Addresses {
         &self.read
     }
 
-    /// Whether the address of a pointer to `made` may be read, or what is reached through one.
+    /// Whether the address of a pointer to `made` may be read, or what is reached through one: of
+    /// `made` at a type parameter, at one of the types the crate instances it at.
     fn may_be_read(&self, made: &Type) -> bool {
-        self.addressed.contains(made) || self.read.iter().any(|read| meets(read, made))
+        self.addressed.contains(made)
+            || self.instances.instanced(made).iter().any(|instance| {
+                self.addressed.contains(instance)
+                    || self.read.iter().any(|read| meets(read, instance))
+            })
     }
 
     /// The address of a pointer to `pointee` is read.
@@ -110,6 +117,7 @@ impl Addresses {
                 self.read(&instanced);
             }
         }
+        self.instances = instances.clone();
     }
 
     /// A pointer to `pointee` is made at `span` of a place the back end cannot name.

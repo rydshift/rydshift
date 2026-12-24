@@ -4,7 +4,7 @@
 use std::collections::BTreeSet;
 
 use crate::body::{Block, Body, Statement};
-use crate::call::{Call, TraitId};
+use crate::call::{Call, Proof, TraitId};
 use crate::coercion::CoercionKind;
 use crate::expression::{ClosureKind, Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Item};
@@ -27,6 +27,11 @@ use shapes::{pattern_symbols, type_symbols};
 /// What a walk of the IR reports: each item it names, and each call it makes.
 pub trait References {
     fn symbol(&mut self, symbol: SymbolId);
+
+    /// `implementation`, an impl of the crate's, is the one `proof` selects.
+    fn selected(&mut self, _proof: &Proof, implementation: SymbolId) {
+        self.symbol(implementation);
+    }
 
     fn call(&mut self, _call: &Call) {}
 
