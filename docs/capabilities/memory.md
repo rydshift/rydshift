@@ -35,6 +35,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::pointer_identity` | held | held | not held | not held |
 | `fixtures::pointer_integers` | held | held | not held | not held |
 | `fixtures_addresses::promoted_constants` | held | held | not held | not held |
+| `fixtures_addresses::ranged_addresses` | held | held | not held | not held |
 | `fixtures_addresses::raw_objects` | held | held | not held | not held |
 | `fixtures_addresses::raw_pointers` | held | held | not held | not held |
 | `fixtures_addresses::replaced_places` | held | held | not held | not held |
@@ -78,6 +79,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::places_replaced` | held | held | not held | not held |
 | `testground::pointers` | held | held | not held | not held |
 | `testground_addresses::promoted_borrows` | held | held | not held | not held |
+| `testground_addresses::ranged_lends` | held | held | not held | not held |
 | `testground_addresses::raw_addresses` | held | held | not held | not held |
 | `testground::raw_identities` | held | held | not held | not held |
 | `testground::sizes_enclosed` | held | held | not held | not held |

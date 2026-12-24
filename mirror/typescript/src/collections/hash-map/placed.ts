@@ -8,14 +8,17 @@ import { fieldRef, type Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { type Option, some } from "../../option/option.ts";
-import { objectPart } from "../../ptr/parts.ts";
+import { type ElementPart, objectPart } from "../../ptr/parts.ts";
 import { placed } from "../../ptr/ptr.ts";
 import type { Hash, PartialEq } from "../../lang/traits.ts";
-import type { BuildHasher } from "../../hash/build.ts";
-import { type Borrow, locateBorrowed } from "./borrowed.ts";
-import type { HashMap } from "./hash-map.ts";
+import { type BuildHasher, hashOne } from "../../hash/build.ts";
+import { type Borrow, disjointBorrowed, locateBorrowed } from "./borrowed.ts";
+import { HashMap } from "./hash-map.ts";
 import type { Entry } from "./entry.ts";
-import type { Located, Store } from "./store/store.ts";
+import { cloneTable } from "./raw/table.ts";
+import { InsertedStore } from "./store/inserted.ts";
+import { ProbedStore } from "./store/probed.ts";
+import type { Located, Pair, Store } from "./store/store.ts";
 
 /** How each laid-out map's entries are laid out: their size and where the key and value lie in one. */
 interface EntryLayout {
@@ -126,4 +129,44 @@ export function keysPlaced<K, V, S>(self: HashMap<K, V, S>): ArrayIter<Ref<K>> {
 /** `values` and `values_mut`, giving the place of each value. */
 export function valuesPlaced<K, V, S>(self: HashMap<K, V, S>): ArrayIter<Ref<V>> {
   return of(self.store.entries().map((located) => entryPart(self, located, "value")));
+}
+
+/** `get_disjoint_mut`, each value given as `valuePart` gives its place. */
+export function getDisjointPlaced<K, V, S, Q, VP>(
+  self: HashMap<K, V, S>, keys: readonly Q[], borrowing: Borrow<K, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>, valuePart: (place: Ref<V>) => VP,
+): Option<VP>[] {
+  return disjointBorrowed(self, keys, borrowing, hashing, comparing, building)
+    .map((located) => located === null ? null : some(valuePart(entryPart(self, located, "value"))));
+}
+
+/**
+ * A map of the entries of `self`, in its order, which holds what `part` gives of each key's place,
+ * and hashes and compares the keys as `self` does.
+ */
+export function keysGiven<K, V, S, P>(self: HashMap<K, V, S>, part: ElementPart<K, P>): HashMap<P, V, S> {
+  const { keyHash, keyEq, state, build, store } = self;
+  const hash: Hash<P> = { hash: (value, hasher) => keyHash.hash(part.read(value), hasher) };
+  const equal: PartialEq<P> = {
+    isEq: keyEq.isEq,
+    eq: (left, right, at) => keyEq.eq(part.read(left), part.read(right), at),
+  };
+  // A store of keys JavaScript compares hashes none; their places it does not compare as Rust
+  // does, so the map of those is by the keys' hashes.
+  const given = (located: Located<K, V>): Pair<P, V> => ({
+    key: part.give(entryPart(self, located, "key")),
+    value: located.pair.value,
+    hash: store.hashed ? located.pair.hash : hashOne(build, state, located.pair.key, keyHash),
+  });
+  if (store instanceof ProbedStore) {
+    const table = cloneTable<Pair<K, V>, Pair<P, V>>(store.table, (pair, index) => given({ pair, index }));
+    return new HashMap(hash, equal, state, build, new ProbedStore(table));
+  }
+  if (!(store instanceof InsertedStore)) throw new Error("a hash map keeps its entries in no store the runtime has");
+  const made = new InsertedStore<P, V>(store.group, store.entrySize, false, store.bucketMask, store.capacity());
+  for (const located of store.entries()) {
+    const pair = given(located);
+    made.insertNoGrow(pair.hash, pair);
+  }
+  return new HashMap(hash, equal, state, build, made);
 }

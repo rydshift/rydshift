@@ -92,10 +92,10 @@ export function containsKeyBorrowed<K, V, S, Q>(
  * The entry of each of `keys` (`RawTable::get_disjoint_mut`): every key is hashed, then each is
  * searched for, and no two may find one entry.
  */
-function disjointBorrowed<K, V, S, Q>(
+export function disjointBorrowed<K, V, S, Q>(
   self: HashMap<K, V, S>, keys: readonly Q[], borrowing: Borrow<K, Q>, hashing: Hash<Q>,
   comparing: PartialEq<Q>, building: BuildHasher<S>,
-): (Pair<K, V> | null)[] {
+): (Located<K, V> | null)[] {
   const sought = keys.map((key) => ({
     key,
     hash: self.store.hashed ? hashOne(building, self.state, key, hashing) : 0n,
@@ -103,9 +103,10 @@ function disjointBorrowed<K, V, S, Q>(
   const found = sought.map(({ key, hash }) =>
     self.store.find(hash, key, (stored) =>
       comparing.eq(key, borrowing.borrow(stored), stdAt(HASH_MAP_EQUIVALENT_KEY))
-    )?.pair ?? null
+    )
   );
-  if (found.some((pair, index) => pair !== null && found.indexOf(pair) < index)) {
+  const pairs = found.map((located) => located?.pair ?? null);
+  if (pairs.some((pair, index) => pair !== null && pairs.indexOf(pair) < index)) {
     panicLiteral("duplicate keys found", stdAt(HASH_MAP_DISJOINT_DUPLICATE));
   }
   return found;
@@ -117,7 +118,7 @@ export function getDisjointMutBorrowed<K, V, S, Q>(
   comparing: PartialEq<Q>, building: BuildHasher<S>,
 ): Option<Ref<V>>[] {
   return disjointBorrowed(self, keys, borrowing, hashing, comparing, building)
-    .map((pair) => pair === null ? null : some(placeOf(pair)));
+    .map((located) => located === null ? null : some(placeOf(located.pair)));
 }
 
 /** `HashMap::get_disjoint_mut` of values that are objects, each lent as itself. */
@@ -126,5 +127,5 @@ export function getDisjointBorrowed<K, V, S, Q>(
   comparing: PartialEq<Q>, building: BuildHasher<S>,
 ): Option<V>[] {
   return disjointBorrowed(self, keys, borrowing, hashing, comparing, building)
-    .map((pair) => pair === null ? null : some(pair.value));
+    .map((located) => located === null ? null : some(located.pair.value));
 }

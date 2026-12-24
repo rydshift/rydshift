@@ -392,14 +392,14 @@ export function shrinkTo<T>(table: RawTable<T>, minimum: number, hasher: (item: 
  * A table of the same buckets and control bytes, its items made by `copy` in order of their
  * buckets. A copy that panics drops those made before it, with `drop` when there is one.
  */
-export function cloneTable<T>(table: RawTable<T>, copy: (item: T) => T, drop?: (item: T) => void): RawTable<T> {
-  const slots = new Array<T | undefined>(table.slots.length).fill(undefined);
-  const made: T[] = [];
+export function cloneTable<T, U>(table: RawTable<T>, copy: (item: T, index: number) => U, drop?: (item: U) => void): RawTable<U> {
+  const slots = new Array<U | undefined>(table.slots.length).fill(undefined);
+  const made: U[] = [];
   for (const index of fullIndices(table)) {
     const item = table.slots[index];
     if (item === undefined) continue;
     try {
-      const copied = copy(item);
+      const copied = copy(item, index);
       slots[index] = copied;
       made.push(copied);
     } catch (error) {

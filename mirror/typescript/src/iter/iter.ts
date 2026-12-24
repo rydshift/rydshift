@@ -1060,6 +1060,10 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   remade(values: readonly T[]): ArrayIter<T> {
     return new ArrayIter(values, this.dropValue, this.reading);
   }
+  /** An iterator of what `each` makes of the elements it still holds, which steps as this one does. */
+  mapped<U>(each: (value: T) => U): ArrayIter<U> {
+    return new ArrayIter(this.asSlice().map(each), undefined, this.reading);
+  }
   /** Whether it has given up any of its elements from the front. */
   get advanced(): boolean {
     return this.front !== 0;
@@ -1136,6 +1140,9 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
 export class UncountedIter<T> extends ArrayIter<T> {
   override remade(values: readonly T[]): ArrayIter<T> {
     return new UncountedIter(values, this.dropValue);
+  }
+  override mapped<U>(each: (value: T) => U): ArrayIter<U> {
+    return new UncountedIter(this.asSlice().map(each));
   }
   override sizeHint(): [number, Option<number>] {
     return [0, null];

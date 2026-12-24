@@ -12,6 +12,7 @@ pub mod given_addresses;
 pub mod mutable_addresses;
 pub mod owner_addresses;
 pub mod promoted_constants;
+pub mod ranged_addresses;
 pub mod raw_objects;
 pub mod raw_pointers;
 pub mod replaced_places;

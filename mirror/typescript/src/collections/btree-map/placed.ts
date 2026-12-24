@@ -5,15 +5,17 @@ import type { Location } from "../../lang/location.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import { PlaceAddress, reserved } from "../../lang/address.ts";
 import { indexRefUnchecked, type Ref } from "../../lang/ref.ts";
-import type { Ord } from "../../lang/traits.ts";
-import type { ArrayIter } from "../../iter/iter.ts";
-import { of } from "../../iter/sources.ts";
+import type { Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
+import type { ArrayIter, UncountedIter } from "../../iter/iter.ts";
+import { of, uncounted } from "../../iter/sources.ts";
+import type { RangeBounds } from "../../ops/range.ts";
 import { type Option, some } from "../../option/option.ts";
 import { objectPart } from "../../ptr/parts.ts";
 import { placed } from "../../ptr/ptr.ts";
-import { type Borrow, type BTreeMap, firstKv, handles, lastKv, searchBorrowed } from "./btree-map.ts";
+import { type Borrow, BTreeMap, firstKv, handles, lastKv, searchBorrowed } from "./btree-map.ts";
 import type { BTreeEntry } from "./entry.ts";
-import type { Handle } from "./tree/node.ts";
+import { rangeHandles } from "./range.ts";
+import { correctLinks, type Handle, Node } from "./tree/node.ts";
 
 /**
  * How each laid-out map's nodes are laid out, as rustc lays out a `LeafNode`, which an
@@ -131,4 +133,37 @@ function parts<K, V, KP, VP>(
   map: BTreeMap<K, V>, kv: Handle<K, V>, keyPart: (place: Ref<K>) => KP, valuePart: (place: Ref<V>) => VP,
 ): [KP, VP] {
   return [keyPart(keyPlace(map, kv)), valuePart(valuePlace(map, kv))];
+}
+
+/** `range` and `range_mut`, each key and value given as `keyPart` and `valuePart` give its place. */
+export function rangePlaced<K, V, KP, VP>(
+  self: BTreeMap<K, V>, bounds: RangeBounds<K>, order: PartialOrd<K>, equal: PartialEq<K>,
+  keyPart: (place: Ref<K>) => KP, valuePart: (place: Ref<V>) => VP,
+): UncountedIter<[KP, VP]> {
+  return uncounted(rangeHandles(self, bounds, "BTreeMap", order, equal).map((kv) => parts(self, kv, keyPart, valuePart)));
+}
+
+/** `range` of the set `self` holds the elements of, giving the place of each. */
+export function rangeKeysPlaced<K, V>(
+  self: BTreeMap<K, V>, bounds: RangeBounds<K>, order: PartialOrd<K>, equal: PartialEq<K>,
+): UncountedIter<Ref<K>> {
+  return uncounted(rangeHandles(self, bounds, "BTreeSet", order, equal).map((kv) => keyPlace(self, kv)));
+}
+
+/** A map of the shape of `self`, node for node, which holds what `give` gives of each key's place, ordered by `ord`. */
+export function keysGiven<K, V, P>(self: BTreeMap<K, V>, ord: Ord<P>, give: (place: Ref<K>) => P): BTreeMap<P, V> {
+  const given = (node: Node<K, V>): Node<P, V> => {
+    const made = new Node<P, V>(node.height);
+    made.keys = node.keys.map((_key, index) => give(keyPlace(self, { node, index })));
+    made.values = node.values.slice();
+    if (node.edges !== null) {
+      made.edges = node.edges.map(given);
+      correctLinks(made, 0, made.edges.length);
+    }
+    return made;
+  };
+  const made = new BTreeMap<P, V>(ord);
+  made.root = self.root === null ? null : given(self.root);
+  made.length = self.length;
+  return made;
 }

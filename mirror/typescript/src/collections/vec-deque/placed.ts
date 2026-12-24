@@ -5,9 +5,13 @@ import { LITERAL, panic } from "../../lang/panic.ts";
 import { layElements } from "../../lang/address.ts";
 import { indexRefUnchecked, type Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
-import { of } from "../../iter/sources.ts";
+import { sliceRange } from "../../slice/range.ts";
+import { stdAt } from "../../lang/std-site.ts";
+import { VEC_DEQUE_SLICE_RANGES } from "../../lang/std-locations.ts";
+import type { RangeBounds } from "../../ops/range.ts";
 import { type Option, some } from "../../option/option.ts";
-import { slot, type VecDeque } from "./vec-deque.ts";
+import { DequeIter, type Lending } from "./iter.ts";
+import { firstLength, slot, type VecDeque } from "./vec-deque.ts";
 
 /** The size and alignment of each deque's elements, where it was laid out. */
 const elementRows = new WeakMap<object, { readonly size: bigint; readonly align: bigint }>();
@@ -47,7 +51,30 @@ export function backPlaced<T>(self: VecDeque<T>): Option<Ref<T>> {
   return getPlaced(self, self.len - 1);
 }
 
+/** The places of the elements `start..end`, as the deque's iterator of them, `lending`, steps. */
+function placesIn<T>(self: VecDeque<T>, start: number, end: number, lending: Lending): ArrayIter<Ref<T>> {
+  const places = Array.from({ length: end - start }, (_slot, offset) => slotPlace(self, start + offset));
+  return new DequeIter(places, firstLength(self, start, end), lending);
+}
+
 /** `iter`, giving the place of each element. */
 export function iterPlaced<T>(self: VecDeque<T>): ArrayIter<Ref<T>> {
-  return of(Array.from({ length: self.len }, (_slot, index) => slotPlace(self, index)));
+  return placesIn(self, 0, self.len, "Iter");
+}
+
+/** `iter_mut`, giving the place of each element. */
+export function iterMutPlaced<T>(self: VecDeque<T>): ArrayIter<Ref<T>> {
+  return placesIn(self, 0, self.len, "IterMut");
+}
+
+/** `range`, giving the place of each element. */
+export function rangePlaced<T>(self: VecDeque<T>, bounds: RangeBounds<number>): ArrayIter<Ref<T>> {
+  const [start, end] = sliceRange(bounds, self.len, stdAt(VEC_DEQUE_SLICE_RANGES));
+  return placesIn(self, start, end, "Iter");
+}
+
+/** `range_mut`, giving the place of each element. */
+export function rangeMutPlaced<T>(self: VecDeque<T>, bounds: RangeBounds<number>): ArrayIter<Ref<T>> {
+  const [start, end] = sliceRange(bounds, self.len, stdAt(VEC_DEQUE_SLICE_RANGES));
+  return placesIn(self, start, end, "IterMut");
 }

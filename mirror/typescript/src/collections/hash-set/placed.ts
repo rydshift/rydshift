@@ -6,9 +6,9 @@ import type { BuildHasher } from "../../hash/build.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import type { Option } from "../../option/option.ts";
 import type { Borrow } from "../hash-map/borrowed.ts";
-import { getKeyValuePlaced, keysPlaced, laidOutEntries } from "../hash-map/placed.ts";
-import { keptPart, valuePart } from "../../ptr/parts.ts";
-import type { HashSet } from "./hash-set.ts";
+import { getKeyValuePlaced, keysGiven, keysPlaced, laidOutEntries } from "../hash-map/placed.ts";
+import { type ElementPart, keptPart, valuePart } from "../../ptr/parts.ts";
+import { HashSet } from "./hash-set.ts";
 
 /** `set`, whose elements are `size` bytes each at `align`. */
 export function laidOutElements<T, S>(set: HashSet<T, S>, size: bigint, align: bigint): HashSet<T, S> {
@@ -28,4 +28,13 @@ export function getPlaced<T, S, Q>(
 /** `iter`, giving the place of each element. */
 export function iterPlaced<T, S>(self: HashSet<T, S>): ArrayIter<Ref<T>> {
   return keysPlaced(self.map);
+}
+
+/**
+ * `self` as an operation on two sets walks it where it lends each element's place: a set of the
+ * same entries that holds what `part` gives of each, and hashes and compares the elements as
+ * `self` does.
+ */
+export function elementsPlaced<T, S, P>(self: HashSet<T, S>, part: ElementPart<T, P>): HashSet<P, S> {
+  return new HashSet(keysGiven(self.map, part));
 }

@@ -14,11 +14,12 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::expressions::access::without_copy;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::collection_method::collection_member;
 use super::super::runtime::option_result::OptionResultMethod;
 
 mod operations;
 
-use operations::{Given, Lent, ObjectsGiven, given_parts, gives_one, placed_member};
+use operations::{Given, Lent, ObjectsGiven, combines_sets, given_parts, gives_one, placed_member};
 
 /// The placed getter of a collection's call: its member, and how what it gives holds objects.
 pub(crate) struct PlacedGetter {
@@ -182,13 +183,51 @@ impl<'a> TsCodegen<'_, 'a> {
         if !places {
             return None;
         }
-        let layout = self.layout_at(span)?;
-        let laid_out = self.laid_out_collection(call.kind, layout)?;
-        let receiver = values.first_mut()?;
-        let held = std::mem::replace(receiver, self.js.null());
-        *receiver = self
-            .js
-            .call(laid_out.0, [held].into_iter().chain(laid_out.1));
+        // An operation on two sets lends the elements of both.
+        let lending = if combines_sets(operation) { 2 } else { 1 };
+        for collection in values.iter_mut().take(lending) {
+            let layout = self.layout_at(span)?;
+            let laid_out = self.laid_out_collection(call.kind, layout)?;
+            let held = std::mem::replace(collection, self.js.null());
+            *collection = self
+                .js
+                .call(laid_out.0, [held].into_iter().chain(laid_out.1));
+        }
+        if combines_sets(operation) {
+            let part = if object(key) {
+                "objectElement"
+            } else if key.is_some_and(generic) {
+                "genericElement"
+            } else {
+                "keptElement"
+            };
+            for set in values.iter_mut().take(lending) {
+                let held = std::mem::replace(set, self.js.null());
+                let part = self
+                    .js
+                    .call(self.runtime_member(RuntimeValue::Ptr, part), []);
+                *set = self.js.call(
+                    self.runtime_member(collection_namespace(call.kind), "elementsPlaced"),
+                    [held, part],
+                );
+            }
+            return Some(PlacedGetter {
+                member: collection_member(operation),
+                given: None,
+            });
+        }
+        if operation == CollectionOperation::GetDisjointMut {
+            let part = if object(value) {
+                "objectPart"
+            } else {
+                "keptPart"
+            };
+            values.push(self.runtime_member(RuntimeValue::Ptr, part));
+            return Some(PlacedGetter {
+                member: placed_member(call.kind, operation)?,
+                given: None,
+            });
+        }
         // An entry's key and value are each its place's `Ref` or the value, as its type holds it.
         if given == Given::Entries
             && matches!(

@@ -100,21 +100,22 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// The call of `item` at `span`, a getter of the standard library's that gives references to
+    /// The call of `item` that is `made`, a getter of the standard library's that gives references to
     /// elements the crate reads the addresses of, as its placed getter. `None` for any other.
     pub(crate) fn placed_std_call(
         &mut self,
         item: StdItem,
         call: &'ir Call,
         arguments: &'ir [Expression],
-        span: SpanId,
+        made: &'ir Expression,
         out: &mut Vec<Statement>,
     ) -> Option<Option<SwiftExpression>> {
+        let span = made.span;
         if let Some(getter) = row_getter(item) {
             return self.placed_row_getter(getter, item, arguments, span, out);
         }
         if let StdItem::CollectionMethod(method) = item {
-            return self.placed_collection_getter(method, call, arguments, span, out);
+            return self.placed_collection_getter(method, (call, &made.ty), arguments, span, out);
         }
         if let Some(split) = self.placed_split_end(item, arguments, span, out) {
             return Some(split);

@@ -56,7 +56,7 @@ mod sync_once;
 mod threads;
 mod time;
 mod traits;
-mod trees;
+pub(crate) mod trees;
 mod unwind;
 mod vecs;
 mod views;
@@ -178,7 +178,8 @@ impl<'ir> Lowering<'ir, '_> {
                 self.function_call(*symbol, call, arguments, &expression.ty, span, out)
             }
             CallItem::Std(item) => {
-                if let Some(placed) = self.placed_std_call(*item, call, arguments, span, out) {
+                if let Some(placed) = self.placed_std_call(*item, call, arguments, expression, out)
+                {
                     let made = placed?;
                     let made = self.caller_handed(made, call, span)?;
                     return self.given_by_bound(made, call, &expression.ty, span);

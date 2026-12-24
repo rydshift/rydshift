@@ -6,7 +6,7 @@
 mod extracted;
 mod functions;
 mod ordered;
-mod range;
+pub(crate) mod range;
 
 use range::RangeCall;
 
@@ -135,6 +135,7 @@ impl<'ir> Lowering<'ir, '_> {
                     call,
                     arguments,
                     output,
+                    placed: Vec::new(),
                 },
                 span,
                 out,
@@ -150,6 +151,7 @@ impl<'ir> Lowering<'ir, '_> {
                     call,
                     arguments,
                     output,
+                    placed: Vec::new(),
                 },
                 span,
                 out,

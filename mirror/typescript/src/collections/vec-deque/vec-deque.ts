@@ -456,7 +456,7 @@ function sliceRanges<T>(deque: VecDeque<T>, start: number, end: number): [[numbe
 
 /** How many of the elements `start..end` are before the ring's end: where a deque's iterator of
  * them splits. */
-function firstLength<T>(deque: VecDeque<T>, start: number, end: number): number {
+export function firstLength<T>(deque: VecDeque<T>, start: number, end: number): number {
   const [front] = sliceRanges(deque, start, end);
   return front[1] - front[0];
 }

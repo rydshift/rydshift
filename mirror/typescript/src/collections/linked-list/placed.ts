@@ -3,10 +3,10 @@
 import { PlaceAddress, reserved } from "../../lang/address.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
-import { of } from "../../iter/sources.ts";
 import { type Option, some } from "../../option/option.ts";
 import { placed } from "../../ptr/ptr.ts";
 import { type LinkedList, type ListNode, place } from "./linked-list.ts";
+import { ListIter } from "./records.ts";
 
 /** The size of each laid-out list's nodes, and where the element lies in one. */
 const nodeLayouts = new WeakMap<object, { readonly size: bigint; readonly element: bigint }>();
@@ -35,9 +35,19 @@ export function backPlaced<T>(self: LinkedList<T>): Option<Ref<T>> {
   return self.tail === null ? null : some(elementPlace(self, self.tail));
 }
 
-/** `iter` and `iter_mut`, giving the place of each element. */
-export function iterPlaced<T>(self: LinkedList<T>): ArrayIter<Ref<T>> {
+/** The places of the list's elements, front to back. */
+function elementPlaces<T>(self: LinkedList<T>): Ref<T>[] {
   const places: Ref<T>[] = [];
   for (let node = self.head; node !== null; node = node.next) places.push(elementPlace(self, node));
-  return of(places);
+  return places;
+}
+
+/** `iter`, giving the place of each element. */
+export function iterPlaced<T>(self: LinkedList<T>): ArrayIter<Ref<T>> {
+  return new ListIter(elementPlaces(self), "Iter");
+}
+
+/** `iter_mut`, giving the place of each element. */
+export function iterMutPlaced<T>(self: LinkedList<T>): ArrayIter<Ref<T>> {
+  return new ListIter(elementPlaces(self), "IterMut");
 }

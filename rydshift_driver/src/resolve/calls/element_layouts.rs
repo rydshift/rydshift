@@ -447,5 +447,12 @@ fn gives_element_references(item: StdItem) -> bool {
                 | CollectionOperation::Back
                 | CollectionOperation::FrontMut
                 | CollectionOperation::BackMut
+                | CollectionOperation::GetDisjointMut
+                | CollectionOperation::Range
+                | CollectionOperation::RangeMut
+                | CollectionOperation::Union
+                | CollectionOperation::Intersection
+                | CollectionOperation::Difference
+                | CollectionOperation::SymmetricDifference
     ))
 }

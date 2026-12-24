@@ -35,6 +35,10 @@ export class ListIter<T> extends ArrayIter<T> {
 		return new ListIter(values, this.lent, this.dropValue);
 	}
 
+	override mapped<U>(each: (value: T) => U): ArrayIter<U> {
+		return new ListIter(this.asSlice().map(each), this.lent);
+	}
+
 	/** `Iter(list, len)` and `IterMut(list, len)`: what is left as a list, then how much;
 	 * `IntoIter(list)`. */
 	debug(item: Debug<T>, formatter: Formatter): FmtResult {

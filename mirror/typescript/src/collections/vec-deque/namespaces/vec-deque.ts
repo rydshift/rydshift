@@ -1,5 +1,5 @@
 // The `VecDeque` namespace: exactly the functions and records generated code reaches through it.
-export { backPlaced, frontPlaced, getPlaced, indexPlaced, iterPlaced, laidOutElements } from "../placed.ts";
+export { backPlaced, frontPlaced, getPlaced, indexPlaced, iterMutPlaced, iterPlaced, laidOutElements, rangeMutPlaced, rangePlaced } from "../placed.ts";
 export {
 	pushBack,
 	pushFront,

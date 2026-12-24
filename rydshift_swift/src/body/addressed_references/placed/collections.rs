@@ -16,6 +16,7 @@ use super::super::super::Lowering;
 use super::element_row;
 use crate::calls::indexing::IndexSite;
 use crate::calls::indexing::collections::Looked;
+use crate::calls::trees::range::RangeCall;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
@@ -111,12 +112,19 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<G
         | CollectionOperation::Back
         | CollectionOperation::BackMut
         | CollectionOperation::Peek
-        | CollectionOperation::PeekMut => Given::Values,
-        CollectionOperation::Keys => Given::Keys,
+        | CollectionOperation::PeekMut
+        | CollectionOperation::GetDisjointMut => Given::Values,
+        CollectionOperation::Keys
+        | CollectionOperation::Union
+        | CollectionOperation::Intersection
+        | CollectionOperation::Difference
+        | CollectionOperation::SymmetricDifference => Given::Keys,
         CollectionOperation::Iter
         | CollectionOperation::IterMut
         | CollectionOperation::FirstKeyValue
-        | CollectionOperation::LastKeyValue => Given::Entries,
+        | CollectionOperation::LastKeyValue
+        | CollectionOperation::Range
+        | CollectionOperation::RangeMut => Given::Entries,
         _ => return None,
     };
     // What a set or a sequence holds is in its keys' place, which each of its getters gives.
@@ -137,6 +145,12 @@ fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option
         (CollectionKind::BinaryHeap, CollectionOperation::PeekMut) => "peekMutPlaced",
         (_, CollectionOperation::Get | CollectionOperation::GetMut) => "getPlaced",
         (_, CollectionOperation::Iter | CollectionOperation::IterMut) => "iterPlaced",
+        (_, CollectionOperation::Range | CollectionOperation::RangeMut) => "rangePlaced",
+        (_, CollectionOperation::GetDisjointMut) => "getDisjointPlaced",
+        (_, CollectionOperation::Union) => "union",
+        (_, CollectionOperation::Intersection) => "intersection",
+        (_, CollectionOperation::Difference) => "difference",
+        (_, CollectionOperation::SymmetricDifference) => "symmetricDifference",
         (_, CollectionOperation::Keys) if map => "keysPlaced",
         (_, CollectionOperation::Values | CollectionOperation::ValuesMut) if map => "valuesPlaced",
         (CollectionKind::BTreeMap, CollectionOperation::FirstKeyValue) => "firstKeyValuePlaced",
@@ -223,8 +237,10 @@ impl<'ir> Lowering<'ir, '_> {
             // A `&mut` of a value held by value is the place, whether or not the crate reads it.
             entries.push(part(
                 value_held
-                    || operation == CollectionOperation::IterMut
-                        && !value.is_some_and(mutable_reference_is_object),
+                    || matches!(
+                        operation,
+                        CollectionOperation::IterMut | CollectionOperation::RangeMut
+                    ) && !value.is_some_and(mutable_reference_is_object),
             ));
         }
         Some(Placing {
@@ -316,7 +332,7 @@ impl<'ir> Lowering<'ir, '_> {
     pub(super) fn placed_collection_getter(
         &mut self,
         method: CollectionCall,
-        call: &'ir Call,
+        (call, output): (&'ir Call, &'ir Type),
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -328,12 +344,59 @@ impl<'ir> Lowering<'ir, '_> {
             row,
             entries,
         } = self.collection_placing(method, &receiver.ty, span)?;
-        let collection = self.value(receiver, out)?;
-        let mut handed = Vec::new();
-        let gets = matches!(
+        // An operation on two sets walks sets of the places of the elements of both.
+        if matches!(
+            operation,
+            CollectionOperation::Union
+                | CollectionOperation::Intersection
+                | CollectionOperation::Difference
+                | CollectionOperation::SymmetricDifference
+        ) {
+            let mut sets = self
+                .operands(arguments.iter(), out)?
+                .into_iter()
+                .map(|set| set.member("elementsPlaced").call(vec![row.clone()]));
+            let first = sets.next()?;
+            let made = first.member(member).call(sets.collect());
+            // A tree's difference and intersection compare the sets' ends as they are made.
+            let compares = kind == CollectionKind::BTreeSet
+                && matches!(
+                    operation,
+                    CollectionOperation::Intersection | CollectionOperation::Difference
+                );
+            return Some(Some(if compares { made.tried() } else { made }));
+        }
+        if matches!(
+            operation,
+            CollectionOperation::Range | CollectionOperation::RangeMut
+        ) {
+            let values = self.operands(arguments.iter(), out)?;
+            if kind != CollectionKind::VecDeque {
+                let placed = std::iter::once(row).chain(entries).collect();
+                let range = RangeCall {
+                    call,
+                    arguments,
+                    output,
+                    placed,
+                };
+                return Some(self.tree_range(member, values, range, span, out));
+            }
+            let mut values = values.into_iter();
+            let deque = values.next()?;
+            return Some(Some(
+                deque
+                    .member(member)
+                    .call(values.chain(std::iter::once(row)).collect())
+                    .tried(),
+            ));
+        }
+        let gets_one = matches!(
             operation,
             CollectionOperation::Get | CollectionOperation::GetMut
         );
+        let gets = gets_one || operation == CollectionOperation::GetDisjointMut;
+        let collection = self.value(receiver, out)?;
+        let mut handed = Vec::new();
         if gets {
             handed.push(self.value(arguments.get(1)?, out)?);
             let witnesses = match kind {
@@ -359,7 +422,7 @@ impl<'ir> Lowering<'ir, '_> {
         handed.push(row);
         handed.extend(entries);
         let borrowed = gets && kind != CollectionKind::VecDeque;
-        let member = if borrowed {
+        let member = if borrowed && gets_one {
             "getPlacedBorrowed"
         } else {
             member

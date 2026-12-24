@@ -1,9 +1,8 @@
 // What a placed getter gives of each part it finds: the reference to its place, the object that
 // lies there, or the value.
 import type { ArrayIter } from "../iter/iter.ts";
-import { of } from "../iter/sources.ts";
 import { placePart } from "../lang/address.ts";
-import { placeOfRef, type Ref, SliceRef } from "../lang/ref.ts";
+import { deref, placeOfRef, type Ref, SliceRef } from "../lang/ref.ts";
 
 /** A part a placed getter gives as the reference to its place, where the program keeps that. */
 export function keptPart<T>(reference: Ref<T>): Ref<T> {
@@ -26,7 +25,7 @@ export function objectPart<T>(reference: Ref<T>): T {
  * the same kind: a shared borrow keeps each where it lies while the iterator reads it.
  */
 export function objectParts<T>(places: ArrayIter<Ref<T>>): ArrayIter<T> {
-	return of(places.asSlice().map(objectPart), undefined, places.reading);
+	return places.mapped((place) => objectPart(place));
 }
 
 /** A part a placed getter gives generic code: an object as itself, where it lies, and a value as its place. */
@@ -37,10 +36,31 @@ export function genericPart<T>(reference: Ref<T>): T | Ref<T> {
 
 /** The parts an iterator of a placed getter gives generic code, an iterator of the same kind. */
 export function genericParts<T>(places: ArrayIter<Ref<T>>): ArrayIter<T | Ref<T>> {
-	return of(places.asSlice().map(genericPart), undefined, places.reading);
+	return places.mapped((place) => genericPart(place));
 }
 
 /** A part a placed getter gives as the value it refers to, where the program reads no place of it. */
 export function valuePart<T>(reference: Ref<T>): T {
 	return reference.v;
+}
+
+/** How a set operation holds the elements it lends: as what is given of the place of each, which is read back to compare it. */
+export interface ElementPart<T, P> {
+	give(place: Ref<T>): P;
+	read(part: P): T;
+}
+
+/** Each element as the reference to its place. */
+export function keptElement<T>(): ElementPart<T, Ref<T>> {
+	return { give: keptPart, read: (place) => place.v };
+}
+
+/** Each element as the object it is, which lies there. */
+export function objectElement<T>(): ElementPart<T, T> {
+	return { give: objectPart, read: (object) => object };
+}
+
+/** Each element as generic code holds it. */
+export function genericElement<T>(): ElementPart<T, T | Ref<T>> {
+	return { give: genericPart, read: deref };
 }

@@ -23,6 +23,7 @@ pub mod generic_pointers;
 pub mod lent_addresses;
 pub mod linked_lends;
 pub mod promoted_borrows;
+pub mod ranged_lends;
 pub mod raw_addresses;
 pub mod std_addresses;
 pub mod trait_addresses;

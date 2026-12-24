@@ -9,6 +9,7 @@ export {
 	laidOutEntry,
 	laidOutNodes,
 	lastKeyValuePlaced,
+	rangePlaced,
 	valuesPlaced,
 } from "../placed.ts";
 export { indexBorrowed } from "../borrowed-index.ts";

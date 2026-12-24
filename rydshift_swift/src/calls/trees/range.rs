@@ -15,18 +15,19 @@ use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// A call of `range` or `range_mut`: the call, what it is handed, and what it gives.
-#[derive(Clone, Copy)]
-pub(super) struct RangeCall<'c> {
-    pub(super) call: &'c Call,
-    pub(super) arguments: &'c [Expression],
-    pub(super) output: &'c Type,
+pub(crate) struct RangeCall<'c> {
+    pub(crate) call: &'c Call,
+    pub(crate) arguments: &'c [Expression],
+    pub(crate) output: &'c Type,
+    /// How the tree's nodes lie and each part of an entry is given, where it lends their places.
+    pub(crate) placed: Vec<SwiftExpression>,
 }
 
 impl Lowering<'_, '_> {
     /// `range` of a tree by a range of its keys, `values` the two evaluated: the ends compared by
     /// the `PartialOrd` and `PartialEq` the call is handed. The range is the call's, so it is
     /// dropped once the search is done, and as it panics.
-    pub(super) fn tree_range(
+    pub(crate) fn tree_range(
         &mut self,
         method: &str,
         values: Vec<SwiftExpression>,
@@ -38,6 +39,7 @@ impl Lowering<'_, '_> {
             call,
             arguments,
             output,
+            placed,
         } = range;
         let key = if let Some(Type::Std(_, parts)) =
             arguments.first().map(|tree| tree.ty.peel_references())
@@ -75,9 +77,14 @@ impl Lowering<'_, '_> {
         let searched = ends
             .receiver
             .member(method)
-            .call(vec![
-                ends.start, ends.end, ordered, comparing, searching, borrowing,
-            ])
+            .call(
+                [
+                    ends.start, ends.end, ordered, comparing, searching, borrowing,
+                ]
+                .into_iter()
+                .chain(placed)
+                .collect(),
+            )
             .tried();
         let dropped = self.range_drop(ends.range, given, ends.coerced, span)?;
         if dropped.is_empty() {

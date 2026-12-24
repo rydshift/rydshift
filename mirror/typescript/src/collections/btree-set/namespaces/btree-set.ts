@@ -1,5 +1,5 @@
 // The `BTreeSet` namespace: exactly the functions and records generated code reaches through it.
-export { firstPlaced, getPlaced, iterPlaced, lastPlaced, laidOutElements } from "../placed.ts";
+export { elementsPlaced, firstPlaced, getPlaced, iterPlaced, lastPlaced, laidOutElements, rangePlaced } from "../placed.ts";
 export {
 	get,
 	getBorrowed,

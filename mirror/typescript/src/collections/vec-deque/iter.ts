@@ -29,6 +29,10 @@ export class DequeIter<T> extends ArrayIter<T> {
     return new DequeIter(values, this.boundary() - this.front, this.lending);
   }
 
+  override mapped<U>(each: (value: T) => U): ArrayIter<U> {
+    return new DequeIter(this.asSlice().map(each), this.boundary() - this.front, this.lending);
+  }
+
   /** The split, within what is left: a fold may have stepped past it from either end. */
   private boundary(): number {
     return Math.min(Math.max(this.split, this.front), this.back);

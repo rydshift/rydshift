@@ -57,7 +57,7 @@ export function rangeIn<K, V>(
 }
 
 /** The pairs in `bounds`, where they are in the tree. */
-function rangeHandles<K, V>(
+export function rangeHandles<K, V>(
   self: BTreeMap<K, V>,
   bounds: RangeBounds<K>,
   collectionName: "BTreeMap" | "BTreeSet",

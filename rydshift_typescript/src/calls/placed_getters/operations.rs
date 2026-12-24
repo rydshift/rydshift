@@ -53,18 +53,23 @@ pub(super) fn given_parts(
             | CollectionOperation::FrontMut
             | CollectionOperation::BackMut
             | CollectionOperation::PeekMut
+            | CollectionOperation::GetDisjointMut
     ) {
         (Given::Values, Lent::Mutable)
-    } else if operation == CollectionOperation::Keys {
+    } else if operation == CollectionOperation::Keys || combines_sets(operation) {
         (Given::Keys, Lent::Shared)
     } else if matches!(
         operation,
         CollectionOperation::Iter
             | CollectionOperation::FirstKeyValue
             | CollectionOperation::LastKeyValue
+            | CollectionOperation::Range
     ) {
         (Given::Entries, Lent::Shared)
-    } else if operation == CollectionOperation::IterMut {
+    } else if matches!(
+        operation,
+        CollectionOperation::IterMut | CollectionOperation::RangeMut
+    ) {
         (Given::Entries, Lent::Mutable)
     } else {
         return None;
@@ -75,6 +80,17 @@ pub(super) fn given_parts(
     } else {
         Some((Given::Keys, given.1))
     }
+}
+
+/// Whether `operation` lends elements of the two sets it takes.
+pub(super) fn combines_sets(operation: CollectionOperation) -> bool {
+    matches!(
+        operation,
+        CollectionOperation::Union
+            | CollectionOperation::Intersection
+            | CollectionOperation::Difference
+            | CollectionOperation::SymmetricDifference
+    )
 }
 
 /// How the placed getter `operation` gives what it gives: one, or each of an iterator.
@@ -115,11 +131,22 @@ pub(super) fn placed_member(
         CollectionOperation::Get | CollectionOperation::GetMut
     ) {
         "getPlaced"
+    } else if linked && operation == CollectionOperation::IterMut {
+        "iterMutPlaced"
     } else if matches!(
         operation,
         CollectionOperation::Iter | CollectionOperation::IterMut
     ) {
         "iterPlaced"
+    } else if kind == CollectionKind::VecDeque && operation == CollectionOperation::RangeMut {
+        "rangeMutPlaced"
+    } else if matches!(
+        operation,
+        CollectionOperation::Range | CollectionOperation::RangeMut
+    ) {
+        "rangePlaced"
+    } else if operation == CollectionOperation::GetDisjointMut {
+        "getDisjointPlaced"
     } else if map && operation == CollectionOperation::Keys {
         "keysPlaced"
     } else if map
