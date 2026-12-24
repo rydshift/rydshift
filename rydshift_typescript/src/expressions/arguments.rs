@@ -151,6 +151,19 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             ty => self.lent_references(value, Some(&declared), ty, span),
         };
+        // What a function gives generic code holds each pinned `Cow` as that code keeps one.
+        let taken = self.callable_parameter_type(
+            declared.peel_references(),
+            callee.parent_generics,
+            &callee.function.generics,
+        );
+        let value =
+            match taken.and_then(|taken| self.kept_function(taken, &argument.ty, &call.proofs)) {
+                Some((taken, function)) => {
+                    self.handed_within_cows(value, (&taken, &function), &call.proofs, (span, index))
+                }
+                None => value,
+            };
         if !matches!(
             declared.as_ref(),
             Type::Reference { mutable: true, pointee }

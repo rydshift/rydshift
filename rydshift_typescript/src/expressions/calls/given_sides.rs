@@ -293,6 +293,34 @@ impl<'a> TsCodegen<'_, 'a> {
         self.side_type((declared, actual), proofs, walk, Side::Kept)
     }
 
+    /// The same of `part`, a declared type and the one handed, before it is written.
+    pub(in crate::expressions) fn kept_argument(
+        &self,
+        part: &(Type, Type),
+        proofs: &[Proof],
+    ) -> Type {
+        self.on_side((&part.0, &part.1), proofs, &[], Side::Kept)
+    }
+
+    /// The function generic code declares it takes as `declared`, a callable of its own type
+    /// parameters, and the one `argument` is: what an object of a trait with a function supertrait
+    /// holds, or itself. None where what it gives holds no pinned `Cow`.
+    pub(in crate::expressions) fn kept_function(
+        &self,
+        declared: Type,
+        argument: &Type,
+        proofs: &[Proof],
+    ) -> Option<(Type, Type)> {
+        let function = match argument.peel_references() {
+            function @ Type::Function { .. } => function.clone(),
+            object => self.callable_object_function(object)?,
+        };
+        let part = (declared, function);
+        let walk = Walk::at(Leaf::Handed(Reach::Exclusive));
+        self.remakes((&part.0, &part.1), proofs, walk)
+            .then_some(part)
+    }
+
     /// `made`, the `Ref` of a place or the object in it that `walk` makes of a `&mut` declared
     /// `declared` of `part`, as the side it makes it for holds one: an object is its own `&mut`
     /// where that side names its type.

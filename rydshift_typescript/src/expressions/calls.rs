@@ -481,7 +481,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // the value that function holds.
             let generics = (callee.parent_generics, &callee.function.generics);
             let handed = self.callable_object_arguments(
-                &call.type_arguments,
+                (&call.type_arguments, &call.proofs),
                 callee.parent_generics,
                 &callee.function.generics,
             );

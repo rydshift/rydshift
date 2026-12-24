@@ -123,8 +123,11 @@ impl<'a> TsCodegen<'_, 'a> {
             return Vec::new();
         };
         // An object with a function supertrait is handed as the function it holds.
-        let handed =
-            self.callable_object_arguments(&call.type_arguments, parent, &function.generics);
+        let handed = self.callable_object_arguments(
+            (&call.type_arguments, &call.proofs),
+            parent,
+            &function.generics,
+        );
         type_parameters(&declaration)
             .zip(handed.iter())
             .map(|(param, argument)| {

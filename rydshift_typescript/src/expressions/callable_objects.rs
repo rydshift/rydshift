@@ -3,7 +3,7 @@
 //! and generic code taking a function is handed.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParamKind, Generics, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{
@@ -128,10 +128,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `arguments`, the type arguments of a call of a function of `generics`, with each object
     /// of a trait with a function supertrait, where the function takes its parameter as a
-    /// function, the function the object holds, which the call hands in its place.
+    /// function, the function the object holds, which the call hands in its place, and each
+    /// function whose results hold a `Cow` one of `proofs` pins as one that gives it kept.
     pub(crate) fn callable_object_arguments(
         &self,
-        arguments: &[Type],
+        (arguments, proofs): (&[Type], &[Proof]),
         parent: Option<&Generics>,
         own: &Generics,
     ) -> Vec<Type> {
@@ -145,17 +146,17 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .map(|(position, argument)| {
-                parameters
-                    .get(position)
-                    .filter(|param| {
-                        self.callable_parameter_type(
-                            &Type::Parameter(param.id.clone()),
-                            parent,
-                            own,
-                        )
-                        .is_some()
-                    })
-                    .and_then(|_| self.callable_object_function(argument))
+                let taken = parameters.get(position).and_then(|param| {
+                    let param = Type::Parameter(param.id.clone());
+                    self.callable_parameter_type(&param, parent, own)
+                });
+                let Some(taken) = taken else {
+                    return argument.clone();
+                };
+                if let Some(part) = self.kept_function(taken, argument, proofs) {
+                    return self.kept_argument(&part, proofs);
+                }
+                self.callable_object_function(argument)
                     .unwrap_or_else(|| argument.clone())
             })
             .collect()
