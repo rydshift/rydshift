@@ -43,7 +43,7 @@ impl SwiftCodegen<'_> {
             return Some(value);
         }
         if matches!(from, Type::RawPointer { .. }) {
-            return self.pointer_cast(value, (from, target), scope, span);
+            return self.pointer_cast(value, (from, target), None, scope, span);
         }
         let truncated = |to: IntType, value: SwiftExpression| {
             SwiftExpression::TypeName(integer(to)).call_labelled("truncatingIfNeeded", value)

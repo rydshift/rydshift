@@ -245,7 +245,8 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if let Type::RawPointer { pointee, .. } = &lhs.ty {
             self.caller_consumed |= caller.is_some();
-            return self.pointer_comparison(op, (lhs, rhs), pointee, span, out);
+            let layouts = proof.and_then(|proof| proof.layouts);
+            return self.pointer_comparison(op, (lhs, rhs), (pointee, layouts), span, out);
         }
         let witnessed = proof.filter(|proof| by_witness(proof, [&lhs.ty, &rhs.ty].into_iter()));
         if let Some(proof) = witnessed {

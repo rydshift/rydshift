@@ -82,13 +82,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 });
         }
         // A pointer to a slice has the address of its first element, which lies at its index
-        // times its element's size into the elements' array: each slice's element, in order.
+        // times its element's size into the elements' array: each slice's element, in order. A
+        // pointer erased of its type keeps that address.
         if matches!(
             item,
             StdItem::Mem(
                 MemFunction::PointerAddress
                     | MemFunction::PointerAddressEq
                     | MemFunction::PointerEq
+                    | MemFunction::PointerCast
             )
         ) {
             let elements: Vec<Ty<'tcx>> = generic_args

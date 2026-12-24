@@ -68,6 +68,7 @@ export {
 	placedSlice,
 	SliceHash,
 	sliceEq,
+	sliceErased,
 	sliceLayoutAddress,
 	sliceLayoutAddressNumber,
 	SliceOrd,

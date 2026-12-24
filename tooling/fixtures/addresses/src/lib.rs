@@ -5,6 +5,7 @@
 
 pub mod dangling_elements;
 pub mod element_pointers;
+pub mod erased_views;
 pub mod given_addresses;
 pub mod mutable_addresses;
 pub mod owner_addresses;

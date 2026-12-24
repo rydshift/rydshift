@@ -48,6 +48,15 @@ export function sliceLayoutAddress(slice: Slice<unknown> | null, layout: SortLay
 	return sliceAddress(slice, layout);
 }
 
+/**
+ * `slice`, of elements laid out as `layout`, erased to `*const ()`: what keeps where its first
+ * element lies, which the erased pointer's address reads, or `null`.
+ */
+export function sliceErased(slice: Slice<unknown> | null, layout: SortLayout): Ref<Slice<unknown>> | null {
+	if (slice === null) return null;
+	return placedSlice(slice, exactSize(layout.size), BigInt(layout.align));
+}
+
 /** The same address in programs configured to represent pointer-sized integers as numbers. */
 export function sliceLayoutAddressNumber(slice: Slice<unknown> | null, layout: SortLayout): number {
 	return Number(sliceAddress(slice, layout));

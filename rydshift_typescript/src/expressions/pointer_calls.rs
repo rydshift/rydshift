@@ -236,6 +236,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.binary(data, BinaryOperator::StrictEquality, js.null())
             }
             MemFunction::PointerCast => match (values.next(), first) {
+                // A pointer to a slice erased of its type keeps where its first element lies.
+                (Some(pointer), Some(from))
+                    if matches!(pointee(Some(from)), Some(Type::Slice(_)))
+                        && matches!(pointee(Some(output)), Some(Type::Unit)) =>
+                {
+                    let Some(layout) = self.slice_pointer_layout(first, &mut elements, span) else {
+                        return js.undefined();
+                    };
+                    js.call(
+                        self.runtime_member(RuntimeValue::Ptr, "sliceErased"),
+                        [pointer, layout],
+                    )
+                }
                 (Some(pointer), Some(from)) => self.pointer_cast(pointer, from, output, span),
                 _ => self.rejected(span, "rydshift: a pointer cast without its pointer"),
             },

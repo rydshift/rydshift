@@ -9,6 +9,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures_addresses::dangling_elements` | held | held | not held | not held |
 | `fixtures::disjoint_borrows` | held | held | not held | not held |
 | `fixtures_addresses::element_pointers` | held | held | not held | not held |
+| `fixtures_addresses::erased_views` | held | held | not held | not held |
 | `fixtures::enclosed_sizes` | held | held | not held | not held |
 | `fixtures::fat_pointers` | held | held | not held | not held |
 | `fixtures::float_bits` | held | held | not held | not held |
@@ -60,9 +61,11 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::cow_places` | held | held | not held | not held |
 | `testground_addresses::dangling_buffers` | held | held | not held | not held |
 | `testground_addresses::element_addresses` | held | held | not held | not held |
+| `testground_addresses::erased_view_pointers` | held | held | not held | not held |
 | `testground_addresses::generic_cows` | held | held | not held | not held |
 | `testground_addresses::generic_pointers` | held | held | not held | not held |
 | `testground_addresses::lent_addresses` | held | held | not held | not held |
+| `testground_addresses::linked_lends` | held | held | not held | not held |
 | `testground::layout_generics` | held | held | not held | not held |
 | `testground::layouts` | held | held | not held | not held |
 | `testground::layouts_framed` | held | held | not held | not held |

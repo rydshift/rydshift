@@ -5,7 +5,7 @@ import { of } from "../src/iter/sources.ts";
 import { LESS } from "../src/cmp/ordering.ts";
 import { address, placed, storage } from "../src/ptr/ptr.ts";
 import { objectParts } from "../src/ptr/parts.ts";
-import { placedRange, placedSlice } from "../src/ptr/slices.ts";
+import { placedRange, placedSlice, sliceErased, sliceLayoutAddress } from "../src/ptr/slices.ts";
 import { sliceMut } from "../src/vec/indexing.ts";
 import { StrHash, StrOrd, StrPointer, textEq } from "../src/ptr/text.ts";
 import { DefaultHasher } from "../src/hash/sip.ts";
@@ -16,6 +16,7 @@ import { placedSliceRange, placedText } from "../src/str/placed.ts";
 import { RustString } from "../src/string/rust-string.ts";
 import { unwrapSome } from "../src/option/option.ts";
 import type { RangeBounds } from "../src/ops/range.ts";
+import type { SortLayout } from "../src/slice/sort/layout.ts";
 
 const plain: FormatSpec = new Formatter().spec;
 
@@ -85,5 +86,16 @@ describe("a range lent by a shared index", () => {
 	it("of a whole row lies where the row does", () => {
 		const row = [5, 6];
 		expect(address(placedRange(row, 8n, 8n))).toBe(address(placedSlice(row, 8n, 8n)));
+	});
+});
+
+describe("a pointer to a slice erased to `*const ()`", () => {
+	it("keeps where the slice's first element lies, and is null where the slice pointer was", () => {
+		const row = [1, 2, 3, 4];
+		const layout: SortLayout = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: null };
+		const tail = sliceMut(row, 2, 4);
+		expect(address(sliceErased(tail, layout))).toBe(sliceLayoutAddress(tail, layout));
+		expect(address(sliceErased(tail, layout)) - address(sliceErased(row, layout))).toBe(8n);
+		expect(sliceErased(null, layout)).toBeNull();
 	});
 });

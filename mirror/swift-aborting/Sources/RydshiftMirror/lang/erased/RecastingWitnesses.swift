@@ -686,6 +686,11 @@ where ValueRecaster.Held == Handed.Value, TargetRecaster.Held == Handed.Target {
         let given: Handed.Target = Handed.asRef(ValueRecaster.back(value))
         return TargetRecaster.made(given)
     }
+
+    public static func asRefLent(_ value: MutRef<Value>) -> MutRef<Target> {
+        let given: MutRef<Handed.Target> = Handed.asRefLent(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }))
+        return given.crossed({ (part2: Handed.Target) in TargetRecaster.placed(part2) }, { (part3: Target) in TargetRecaster.placedBack(part3) })
+    }
 }
 
 /// `Handed`'s `Deref`, of values it holds as other types, each made by its recaster.
@@ -698,6 +703,11 @@ where ValueRecaster.Held == Handed.Value, TargetRecaster.Held == Handed.Target {
         let given: Handed.Target = Handed.deref(ValueRecaster.back(value))
         return TargetRecaster.made(given)
     }
+
+    public static func derefLent(_ value: MutRef<Value>) -> MutRef<Target> {
+        let given: MutRef<Handed.Target> = Handed.derefLent(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }))
+        return given.crossed({ (part2: Handed.Target) in TargetRecaster.placed(part2) }, { (part3: Target) in TargetRecaster.placedBack(part3) })
+    }
 }
 
 /// `Handed`'s `Borrow`, of values it holds as other types, each made by its recaster.
@@ -709,6 +719,11 @@ where ValueRecaster.Held == Handed.Value, BorrowedRecaster.Held == Handed.Borrow
     public static func borrow(_ value: Value) -> Borrowed {
         let given: Handed.Borrowed = Handed.borrow(ValueRecaster.back(value))
         return BorrowedRecaster.made(given)
+    }
+
+    public static func borrowLent(_ value: MutRef<Value>) -> MutRef<Borrowed> {
+        let given: MutRef<Handed.Borrowed> = Handed.borrowLent(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }))
+        return given.crossed({ (part2: Handed.Borrowed) in BorrowedRecaster.placed(part2) }, { (part3: Borrowed) in BorrowedRecaster.placedBack(part3) })
     }
 }
 
@@ -760,6 +775,11 @@ where ValueRecaster.Held == Handed.Value, IdxRecaster.Held == Handed.Idx, Output
     public static func index(_ value: Value, _ index: Idx, at location: Location) -> Output {
         let given: Handed.Output = Handed.index(ValueRecaster.back(value), IdxRecaster.back(index), at: location)
         return OutputRecaster.made(given)
+    }
+
+    public static func indexLent(_ value: MutRef<Value>, _ index: Idx, at location: Location) -> MutRef<Output> {
+        let given: MutRef<Handed.Output> = Handed.indexLent(value.crossed({ (part0: Value) in ValueRecaster.placedBack(part0) }, { (part1: Handed.Value) in ValueRecaster.made(part1) }), IdxRecaster.back(index), at: location)
+        return given.crossed({ (part2: Handed.Output) in OutputRecaster.placed(part2) }, { (part3: Output) in OutputRecaster.placedBack(part3) })
     }
 }
 

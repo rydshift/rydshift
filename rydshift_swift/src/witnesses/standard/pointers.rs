@@ -114,9 +114,26 @@ impl SwiftCodegen<'_> {
             Type::Reference { pointee, .. }
                 if witnessed == Witnessed::Format(FmtTrait::Pointer) =>
             {
-                let witness = match self.pointer_addressing(pointee) {
+                // A reference to the unit is one to a value held by value, though a pointer erased
+                // to `*const ()` is no pointer to one.
+                let addressing = match self.pointer_addressing(pointee) {
+                    Some(Addressing::Erased) if matches!(pointee.as_ref(), Type::Unit) => {
+                        Some(Addressing::Valued)
+                    }
+                    addressing => addressing,
+                };
+                let witness = match addressing {
                     Some(Addressing::Object) => "Referenced",
                     Some(Addressing::Kept) => "KeptReferenced",
+                    // Text lies where the bytes of its storage do, as the branch above writes.
+                    Some(Addressing::Text) => {
+                        self.context.addresses.borrow_mut().read(pointee);
+                        return Some(Some(
+                            Runtime::RawPointers
+                                .ty(Vec::new())
+                                .member("TextReferenced", Vec::new()),
+                        ));
+                    }
                     Some(Addressing::Dynamic) => {
                         self.context.addresses.borrow_mut().read(pointee);
                         "DynamicReferenced"

@@ -222,7 +222,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         .checks())
                 .then(|| self.caller(span)),
             },
-            ExprKind::Cast { source } => ExpressionKind::Cast(Box::new(self.expr(*source))),
+            ExprKind::Cast { source } => match self.erased_slice_cast(*source, expr.ty, span) {
+                Some(erased) => erased,
+                None => ExpressionKind::Cast(Box::new(self.expr(*source))),
+            },
             ExprKind::PointerCoercion { cast, source, .. } => match cast {
                 PointerCoercion::Unsize
                     if span.from_expansion() && self.derived_debug_field(id) =>

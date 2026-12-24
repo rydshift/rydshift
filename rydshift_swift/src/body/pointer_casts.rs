@@ -1,5 +1,6 @@
 //! A raw pointer cast as another pointer, or as its address.
 
+use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Ty, Type};
 
@@ -10,11 +11,14 @@ use crate::swift::{Argument, Expression as SwiftExpression};
 use crate::types::Addressing;
 
 impl SwiftCodegen<'_> {
-    /// `value`, a pointer of type `from`, cast `as to`: another pointer, or its address.
+    /// `value`, a pointer of type `from`, cast `as to`: another pointer, or its address. A pointer
+    /// to a slice erased of its type is handed by `layouts` the layout of its elements, which the
+    /// driver hands every such cast.
     pub(crate) fn pointer_cast(
         &self,
         value: SwiftExpression,
         (from, to): (&Type, &Type),
+        layouts: Option<LayoutSite>,
         scope: CodeScope<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
@@ -43,6 +47,12 @@ impl SwiftCodegen<'_> {
             {
                 Some(value)
             }
+            // A pointer to a slice erased keeps where its first element lies.
+            (Type::Slice(_), Type::Unit) => Some(
+                SwiftExpression::TypeName(self.elements_kind(source, layouts, 0, span)?)
+                    .member("erased")
+                    .call(vec![value]),
+            ),
             // Erased to `*const ()`, a pointer keeps the object it points at, or what it is
             // beside its address.
             (_, Type::Unit) => {
@@ -54,7 +64,8 @@ impl SwiftCodegen<'_> {
                     Addressing::Object
                     | Addressing::Kept
                     | Addressing::Valued
-                    | Addressing::Dynamic,
+                    | Addressing::Dynamic
+                    | Addressing::Text,
                 ) => Some(
                     self.kind_member(target, "unerased", span)?
                         .call(vec![value]),

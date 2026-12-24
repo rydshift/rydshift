@@ -6,8 +6,11 @@ use rustc_middle::thir::{ExprId, ExprKind, Thir};
 use rustc_middle::ty::layout::LayoutError;
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::Span;
+use rydshift_ir::call::Call;
 use rydshift_ir::coercion::{CoercionKind, NullCheck, NullMade};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
@@ -211,5 +214,39 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // ordinary borrow's.
         self.record_borrowed_part(place, borrowed.span, span);
         borrowed
+    }
+
+    /// The cast `as` of `source`, a pointer to a slice, to `ty`, a pointer erased to `*const ()`,
+    /// as the call of `cast` it is: the erased pointer keeps where the slice's elements lie, which
+    /// it is handed the layout of. Another cast is none.
+    pub(super) fn erased_slice_cast(
+        &mut self,
+        source: ExprId,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<ExpressionKind> {
+        let from = self.thir[source].ty;
+        let (TyKind::RawPtr(pointee, _), TyKind::RawPtr(target, _)) = (from.kind(), ty.kind())
+        else {
+            return None;
+        };
+        let TyKind::Slice(element) = pointee.kind() else {
+            return None;
+        };
+        if !target.is_unit() {
+            return None;
+        }
+        let layouts =
+            self.resolver
+                .layout_site(self.owner, span, DemandKind::Standard(vec![*element]));
+        let call = Call {
+            type_arguments: vec![self.ty(*pointee, span), self.ty(*target, span)],
+            layouts: Some(layouts),
+            ..Call::std(StdItem::Mem(MemFunction::PointerCast))
+        };
+        Some(ExpressionKind::Call {
+            call,
+            arguments: vec![self.expr(source)],
+        })
     }
 }

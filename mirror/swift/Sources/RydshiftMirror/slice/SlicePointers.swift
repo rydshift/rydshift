@@ -20,6 +20,12 @@ extension RawPointers {
         public static func first(_ slice: MutSlice<Element>) -> MutRef<Element> {
             RawPointers.elementsPointer(slice.laidOut(ElementRow(Kind.rust)))
         }
+
+        /// The pointer erased to `*const ()`, which keeps where the first element lies beside it.
+        public static func erased(_ pointer: MutSlice<Element>?) -> AnyObject? {
+            guard let pointer else { return nil }
+            return Placement(pointer, address: address(pointer))
+        }
     }
 
     /// `fmt::Pointer` of a reference to a slice that keeps where its elements lie.

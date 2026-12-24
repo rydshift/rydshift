@@ -27,6 +27,8 @@ pub(crate) enum Addressing {
     Valued,
     /// Each a trait object of the crate's, which keeps where the value it was made of lies.
     Dynamic,
+    /// Each the `MutRef` of text, which lies where its first byte does.
+    Text,
 }
 
 impl SwiftCodegen<'_> {
@@ -67,9 +69,11 @@ impl SwiftCodegen<'_> {
 
     /// Whether a shared reference to `pointee` keeps the place it was made of, with its address:
     /// one to a value Swift holds by value whose address the crate reads (`body/addressed_references.rs`).
+    /// The unit is such a value, though a pointer erased to `*const ()` is no pointer to one.
     pub(crate) fn addressed_pointee(&self, pointee: &Type) -> bool {
         self.context.addressed.own().holds(pointee)
-            && matches!(self.pointer_addressing(pointee), Some(Addressing::Valued))
+            && (matches!(pointee, Type::Unit)
+                || matches!(self.pointer_addressing(pointee), Some(Addressing::Valued)))
     }
 
     /// Whether `pointee` is a slice whose address the crate reads where an array was borrowed as
@@ -89,7 +93,8 @@ impl SwiftCodegen<'_> {
                 TraitId::Std(std_trait) => crate::items::objects::placed_standard_object(std_trait)
                     .then_some(Addressing::Dynamic),
             },
-            Type::Slice(_) | Type::Str => None,
+            Type::Slice(_) => None,
+            Type::Str => Some(Addressing::Text),
             Type::Adt(symbol, ..)
                 if self
                     .context
@@ -118,6 +123,7 @@ impl SwiftCodegen<'_> {
             Some(Addressing::Dynamic) => {
                 kinds.member("Dynamic", vec![self.swift_type(pointee, span)?])
             }
+            Some(Addressing::Text) => kinds.member("Text", Vec::new()),
             None => kinds.member("Unaddressed", vec![target()?]),
         })
     }

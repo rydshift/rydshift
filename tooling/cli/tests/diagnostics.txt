@@ -1086,9 +1086,7 @@ internal: rydshift: a standard Error proof names none of the standard error repr
 internal: rydshift: a standard trait-object supertrait traversal is not Error formatting
 internal: rydshift: a ToOwned impl's Owned type lacks its Borrow proof
 internal: rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String, NonZero integers and addresses
-internal: rydshift: a vector's Clone proof lacks its element's
 internal: rydshift: a trait object's type that is no existential of its protocol
-internal: rydshift: a boxed slice's Clone proof lacks its element's
 internal: rydshift: a comparison of `contains` without the equality it extends
 internal: rydshift: a standard Into proof lacks its nested From proof
 internal: rydshift: a standard TryInto proof lacks its nested TryFrom proof
@@ -1445,3 +1443,17 @@ internal: rydshift: the `libc` crate's `{}` is no integer rustc evaluates
 internal: rydshift: the island's {} holds {found} of a text it is numbered at, not {times}: {from}
 internal: rydshift: the island's {} makes {removed} assertions of WASI's errors, not {expected}
 internal: rydshift: `as_ptr` without its slice
+internal: rydshift: `ToOwned::clone_into` of no place to clone into
+internal: rydshift: a call of `ToOwned::clone_into` without its impl or its operands
+internal: rydshift: a call of `ToOwned::clone_into` without its operands
+internal: rydshift: `deref_mut` without its box
+internal: rydshift: `deref` without its box
+internal: rydshift: the `deref` of a reference without its receiver
+internal: rydshift: a `split_at` without its caller location
+internal: rydshift: a placed cut of text without its text
+internal: rydshift: a raw pointer, or a trait object, made of a place Swift holds by value and cannot name, in a crate that reads the address of a pointer to what it points at
+internal: rydshift: a raw pointer, or a trait object, made of a place TypeScript holds by value and cannot name, in a crate that reads the address of a pointer to what it points at
+internal: rydshift: this reads the address a raw pointer holds, and what it points at is a value Swift holds by value, which has no address
+internal: rydshift: this reads the address a raw pointer holds, and what it points at is a value TypeScript holds by value, which has no address
+internal: rydshift: a value that holds references whose places the crate keeps, handed to code that keeps none in a shape no conversion is written of
+internal: rydshift: the Swift back end does not translate {what}

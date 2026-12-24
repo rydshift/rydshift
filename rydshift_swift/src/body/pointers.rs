@@ -43,7 +43,7 @@ impl SwiftCodegen<'_> {
         let addressing = self.pointer_addressing(pointee);
         match addressing {
             None => self.error(span, VALUE_ADDRESS),
-            Some(Addressing::Valued | Addressing::Dynamic) => {
+            Some(Addressing::Valued | Addressing::Dynamic | Addressing::Text) => {
                 self.context.addresses.borrow_mut().read(pointee);
             }
             Some(Addressing::Erased | Addressing::Object | Addressing::Kept) => {}
@@ -86,10 +86,13 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftExpression> {
         Some(match self.addressed(pointee, span)? {
             Addressing::Object => infix("===", left, right),
-            Addressing::Erased | Addressing::Kept | Addressing::Valued | Addressing::Dynamic => {
-                self.kind_member(pointee, "same", span)?
-                    .call(vec![left, right])
-            }
+            Addressing::Erased
+            | Addressing::Kept
+            | Addressing::Valued
+            | Addressing::Dynamic
+            | Addressing::Text => self
+                .kind_member(pointee, "same", span)?
+                .call(vec![left, right]),
         })
     }
 }
@@ -327,7 +330,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let pointer = next("a pointer cast")?;
                 let from = arguments.first().map(|argument| &argument.ty)?;
                 self.module
-                    .pointer_cast(pointer, (from, ty), self.code_scope(), span)
+                    .pointer_cast(pointer, (from, ty), layouts, self.code_scope(), span)
             }
             MemFunction::PointerAddress => {
                 let pointer = next("`addr`")?;
@@ -424,28 +427,40 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// `lhs op rhs` of two raw pointers to `pointee`, which Rust compares by their addresses.
+    /// `lhs op rhs` of two raw pointers to `pointee`, which Rust compares by their addresses: of a
+    /// slice, by where its first element lies, which the elements' layout `layouts` hands says,
+    /// and then by its length.
     pub(crate) fn pointer_comparison(
         &mut self,
         op: BinaryOp,
         (lhs, rhs): (&'ir Expression, &'ir Expression),
-        pointee: &Type,
+        (pointee, layouts): (&Type, Option<LayoutSite>),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        self.module.addressed(pointee, span)?;
+        let kind = match pointee {
+            Type::Slice(_) => self.module.elements_kind(pointee, layouts, 0, span)?,
+            _ => {
+                self.module.addressed(pointee, span)?;
+                self.module.pointer_kind(pointee, Some(span))?
+            }
+        };
         let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
         let (Some(left), Some(right)) = (values.next(), values.next()) else {
             self.module
                 .error(span, "rydshift: an operator with other than two operands");
             return None;
         };
-        let key = self.module.kind_member(pointee, "key", span)?;
+        let same = |module: &SwiftCodegen<'_>, left, right| match pointee {
+            Type::Slice(_) => module.elements_same((left, right), pointee, layouts, span),
+            _ => module.pointers_same((left, right), pointee, span),
+        };
+        let key = SwiftExpression::TypeName(kind).member("key");
         let keyed = |value| key.clone().call(vec![value]);
         let (operator, left, right) = match op {
-            BinaryOp::Eq => return self.module.pointers_same((left, right), pointee, span),
+            BinaryOp::Eq => return same(self.module, left, right),
             BinaryOp::Ne => {
-                let same = self.module.pointers_same((left, right), pointee, span)?;
+                let same = same(self.module, left, right)?;
                 return Some(SwiftExpression::Prefix {
                     operator: "!",
                     operand: Box::new(same),
