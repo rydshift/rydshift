@@ -125,6 +125,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_going_home` | held | held | not held | not held |
 | `testground_islands::crossed_hashed` | held | held | not held | not held |
 | `testground_islands::crossed_held_handles` | held | held | not held | not held |
+| `testground_islands::crossed_held_references` | held | held | not held | not held |
 | `testground_islands::crossed_homes_away` | held | held | not held | not held |
 | `testground_islands::crossed_hosted` | held | held | not held | not held |
 | `testground_islands::crossed_in_bodies` | held | held | not held | not held |
