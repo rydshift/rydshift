@@ -32,8 +32,8 @@ impl<'a> TsCodegen<'_, 'a> {
         (fields.kind == AdtKind::Enum).then_some(fields.discriminant)
     }
 
-    /// The discriminant of `value`, a value of the enum `ty` or a reference to one, and the type
-    /// it is of.
+    /// The discriminant of `value`, a value of the enum `ty` or of the enum a reference `ty` refers
+    /// to, and the type it is of.
     pub(crate) fn discriminant(
         &self,
         value: JsExpression<'a>,
@@ -54,7 +54,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         };
         let discriminant_type = Type::Int(adt.discriminant);
-        let name = self.spill("enum", value, ty);
+        // `value` is the enum itself: an argument is compiled as the value a reference refers to.
+        let name = self.spill("enum", value, ty.peel_references());
         let fieldless = adt.is_fieldless_enum();
         let mut variants = adt.variants.iter().rev();
         // The last variant is what is left when no other matched.
