@@ -3,7 +3,10 @@
 import { address, danglingAt, fixedPlace, PlaceAddress, placePart } from "../lang/address.ts";
 import { type ErrorRecord, isDyn } from "../lang/dyn.ts";
 import { boxedCell, isRef, placeOfRef, type Ref, SliceRef } from "../lang/ref.ts";
+import { stdAt } from "../lang/std-site.ts";
+import { BOX_CLONE_FROM_VALUE, BOX_CLONE_VALUE } from "../lang/std-locations.ts";
 import type { Clone, Default } from "../lang/traits.ts";
+import { cloneFromThrough } from "../mem/clone-from.ts";
 import { exactSize, type RustLayout } from "../slice/sort/rust-layout.ts";
 import { isObject } from "./ptr.ts";
 
@@ -64,10 +67,20 @@ export function boxOfObject<T extends object>(object: T): Ref<T> {
 	return made;
 }
 
-/** `Clone` of a box that is a cell, by `inner`'s of its value: a box of its own. */
-export function CellClone<T>(inner: Clone<T>): Clone<Ref<T>>;
-export function CellClone(inner: Clone<unknown>): Clone<unknown> {
-	return { clone: (boxed, at) => isRef<unknown>(boxed) ? boxedCell(inner.clone(boxed.v, at)) : inner.clone(boxed, at) };
+/**
+ * `Clone` of a box that is a cell, by `inner`'s of its value: a box of its own. Its `clone_from` is
+ * the value's in the cell, which goes on lying where it does.
+ */
+export function CellClone<T>(inner: Clone<T>, dropInner?: (value: T) => void): Clone<Ref<T>>;
+export function CellClone(inner: Clone<unknown>, dropInner?: (value: unknown) => void): Clone<unknown> {
+	const value = (boxed: unknown): unknown => (isRef(boxed) ? boxed.v : boxed);
+	return {
+		clone: (boxed) => {
+			const cloned = inner.clone(value(boxed), stdAt(BOX_CLONE_VALUE));
+			return isRef(boxed) ? boxedCell(cloned) : cloned;
+		},
+		cloneFrom: (place, source) => cloneFromThrough(inner, value(place), value(source), stdAt(BOX_CLONE_FROM_VALUE), dropInner),
+	};
 }
 
 /** `Default` of a box that is a cell, by `inner`'s of its value. */

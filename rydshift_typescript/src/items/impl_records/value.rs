@@ -156,10 +156,11 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             // What hashes a value hands the member the runtime's hasher, whose record is known.
             let hashes = trait_ref.trait_id == TraitId::Std(StdTrait::Hash);
-            // The standard library calls what it hands the method with values.
+            // The standard library calls what it hands the method with values, and with an
+            // iterator's items as the iterator holds them.
             let standard = matches!(trait_ref.trait_id, TraitId::Std(_));
             let called = if standard {
-                CalledWith::Value
+                CalledWith::Either
             } else {
                 CalledWith::Reference
             };

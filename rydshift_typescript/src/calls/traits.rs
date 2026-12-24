@@ -207,7 +207,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // A clone that panics drops the clones already made, with their glue.
         let glue = |part: Option<&Type>| part.and_then(|part| self.drop_function(part));
         match ty.peel_references() {
-            held if cloning && held_clone(held) => {
+            held if cloning && held_clone(held) && !self.celled_box_type(held) => {
                 self.held_clone_record(held, records.into_iter().next()?, span)
             }
             Type::Tuple(parts) => {
@@ -321,10 +321,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                     return None;
                 };
-                Some(
-                    self.js
-                        .call(self.runtime_member(namespace, method), [record]),
-                )
+                // A clone written over the value drops what it held.
+                let glue = cloning.then(|| glue(held.first())).flatten();
+                Some(self.js.call(
+                    self.runtime_member(namespace, method),
+                    std::iter::once(record).chain(glue),
+                ))
             }
             Type::Std(StdType::Box, _) => records.into_iter().next(),
             // The value it holds, whose impls its derived ones are, but for `Debug`, as an

@@ -187,7 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let name = self.temp("v");
-        self.push(js.let_decl(&name, Some(self.compile_type(ty)), None, false));
+        self.push(js.let_decl(&name, Some(self.read_type(ty)), None, false));
         let dest = Dest::Assign(name.clone());
         if *then_ty != Type::Never {
             then_body.extend(self.collect(|| self.deliver(&dest, then_value, then_ty)));
@@ -208,7 +208,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> JsExpression<'a> {
         let js = &self.js;
         let name = self.temp("v");
-        self.push(js.let_decl(&name, Some(self.compile_type(ty)), None, false));
+        self.push(js.let_decl(&name, Some(self.read_type(ty)), None, false));
         let dest = Dest::Assign(name.clone());
         let then_body = self.collect(|| self.expression_into(then, &dest));
         let else_body = self.collect(|| self.expression_into(otherwise, &dest));

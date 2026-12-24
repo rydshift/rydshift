@@ -60,6 +60,11 @@ impl<'a> TsCodegen<'_, 'a> {
             if let Type::Std(StdType::Box, arguments) = target
                 && let Some(Type::TraitObject(object)) = arguments.first()
             {
+                let value = if self.addressed_reference(source) {
+                    self.js.member(value, "v")
+                } else {
+                    value
+                };
                 match self.error_text(value, source.peel_references()) {
                     Ok(text) => self.text_error(text, bound.layouts, span),
                     Err(value) => {

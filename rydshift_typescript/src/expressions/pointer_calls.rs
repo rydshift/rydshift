@@ -248,6 +248,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         ),
                         [reference],
                     )
+                } else if matches!(held, Type::Parameter(_) | Type::Projection { .. }) {
+                    // Generic code's pointer is the `Ref` of a place or the object in it.
+                    js.call(self.runtime(RuntimeValue::Deref), [reference])
                 } else if boxed_mutable_reference(held, self.index) {
                     js.member(reference, "v")
                 } else {

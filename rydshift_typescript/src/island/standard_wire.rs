@@ -195,7 +195,20 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Shared::OsBytes => self.island_member(IslandMember::OsBytes),
             Shared::OsBuffer => self.island_member(IslandMember::OsBuffer),
-            Shared::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
+            // What it borrows is a reference to that, which keeps its place where the crate's do.
+            Shared::Cow => {
+                let borrowed = match arguments.first() {
+                    Some(lent) if self.addressed_pointee(lent) => {
+                        let lent = Type::Reference {
+                            mutable: false,
+                            pointee: lent.clone().into(),
+                        };
+                        self.crossing_wire(&lent, crossing, span)
+                    }
+                    Some(_) | None => part(0),
+                };
+                member(IslandMember::Cow, vec![borrowed, part(1)])
+            }
             // A range of the ends that crossed is made as the program makes one of its type.
             Shared::Range => {
                 let Some(element) = arguments.first() else {

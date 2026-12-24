@@ -160,10 +160,19 @@ impl<'a> TsCodegen<'_, 'a> {
         let other = trait_ref.types().next()?.peel_references();
         let own = trait_ref.self_ty.peel_references();
         let string = |ty: &Type| matches!(ty, Type::Std(StdType::String, _));
+        let placed = self.places_pieces();
         let record = if string(own) && *other == Type::Str {
-            StrMethod::PartialEqStr
+            if placed {
+                StrMethod::PartialEqPlacedStr
+            } else {
+                StrMethod::PartialEqStr
+            }
         } else if *own == Type::Str && string(other) {
-            StrMethod::StrPartialEq
+            if placed {
+                StrMethod::PlacedStrPartialEq
+            } else {
+                StrMethod::StrPartialEq
+            }
         } else {
             return None;
         };

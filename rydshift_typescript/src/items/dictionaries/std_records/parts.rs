@@ -104,13 +104,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 }))),
             }]),
         );
-        let text = Type::Reference {
-            mutable: false,
-            pointee: Ty::new(Type::Str),
-        };
         self.js.ty_intersection(vec![
             self.unary_record(TraitMethod::Source, &value, &caused, false),
-            self.unary_record(TraitMethod::Description, &value, &text, false),
+            // An impl gives its text as the value, wherever that lies.
+            self.unary_record(TraitMethod::Description, &value, &Type::Str, false),
             self.unary_record(TraitMethod::Cause, &value, &caused, false),
         ])
     }

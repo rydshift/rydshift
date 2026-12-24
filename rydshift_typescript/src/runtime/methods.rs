@@ -150,7 +150,9 @@ impl StrMethod {
             Self::From => "from",
             Self::FromChar => "fromChar",
             Self::IntoBytes => "intoBytes",
+            Self::PartialEqPlacedStr => "PartialEqPlacedStr",
             Self::PartialEqStr => "PartialEqStr",
+            Self::PlacedStrPartialEq => "PlacedStrPartialEq",
             Self::StrPartialEq => "StrPartialEq",
             Self::Unspecialized => "unspecialized",
             Self::Contains => "contains",
@@ -341,7 +343,9 @@ pub enum StrMethod {
     IntoBytes,
     /// Text with each of an iterable's items appended.
     /// `String == str` and `str == String`, of a `String` held as an object.
+    PartialEqPlacedStr,
     PartialEqStr,
+    PlacedStrPartialEq,
     StrPartialEq,
     /// A `Display` record without the `to_string` the standard library specializes its type's
     /// by: a reference's, which writes through `Display`.

@@ -84,7 +84,9 @@ export {
 } from "../collect.ts";
 export {
 	PartialEqRustString as PartialEq,
+	PartialEqPlacedStr,
 	PartialEqStrRustString as PartialEqStr,
+	PlacedStrPartialEq,
 	StrPartialEqRustString as StrPartialEq,
 	PartialOrdRustString as PartialOrd,
 	OrdRustString as Ord,

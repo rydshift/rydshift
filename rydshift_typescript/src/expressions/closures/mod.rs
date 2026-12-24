@@ -84,7 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let value = match (&supplied, outer.as_deref().filter(|_| has_glue)) {
                 (Some(param), _) => js.ident(param),
                 (None, Some(outer)) => self.captured_whole(outer, &capture.value),
-                (None, None) => self.compile_expr(&capture.value),
+                (None, None) => self.compile_held(&capture.value),
             };
             let captured = self.temp(&hint);
             bindings.push(TakenBinding {

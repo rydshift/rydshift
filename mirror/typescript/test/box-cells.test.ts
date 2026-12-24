@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { boxed as boxedWire } from "../src/island/boxed.ts";
 import { u32 } from "../src/island/codec.ts";
 import { finish, Reader, Writer, written } from "../src/island/wire.ts";
-import { boxedCell } from "../src/lang/ref.ts";
-import { boxFromRaw, boxObject, boxOfObject, boxPlace } from "../src/ptr/boxes.ts";
+import { boxedCell, cell } from "../src/lang/ref.ts";
+import { boxFromRaw, boxObject, boxOfObject, boxPlace, CellClone } from "../src/ptr/boxes.ts";
 import { address } from "../src/ptr/ptr.ts";
 
 describe("a box that is a cell", () => {
@@ -37,5 +37,26 @@ describe("a box that is a cell", () => {
 		const reader = new Reader(written(writer).slice());
 		expect(wire.decode(reader).v).toBe(9);
 		finish(reader);
+	});
+
+	it("is cloned as a box of its own", () => {
+		const held = boxedCell(5);
+		const clone = CellClone<number>({ clone: (value) => value + 1 }).clone(held);
+		expect(clone.v).toBe(6);
+		expect(held.v).toBe(5);
+		expect(boxPlace(clone).address).not.toBe(boxPlace(held).address);
+	});
+
+	it("is cloned over in the cell it is, what that held dropped", () => {
+		const held = boxedCell(5);
+		const at = boxPlace(held).address;
+		const dropped: number[] = [];
+		const record = CellClone<number>({ clone: (value) => value + 1 }, (value) => { dropped.push(value); });
+		const variable = cell(held);
+		record.cloneFrom?.(variable, boxedCell(8));
+		expect(variable.v).toBe(held);
+		expect(held.v).toBe(9);
+		expect(dropped).toEqual([5]);
+		expect(boxPlace(held).address).toBe(at);
 	});
 });

@@ -132,11 +132,12 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Reference {
                 mutable: false,
                 pointee,
-            } if matches!(crossing, Crossing::Island) && self.addressed_pointee(pointee) => {
+            } if self.addressed_pointee(pointee) => {
                 if **pointee == Type::Str {
                     return self.island_member(IslandMember::PlacedText);
                 }
-                let borrowed = if self.holds_shared(pointee) {
+                let borrowed = if matches!(crossing, Crossing::Island) && self.holds_shared(pointee)
+                {
                     self.js.call(
                         self.island_member(IslandMember::Lending),
                         [self.crossing_wire(pointee, crossing, span)],

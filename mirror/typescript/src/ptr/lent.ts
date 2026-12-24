@@ -57,7 +57,8 @@ function placedAs<T>(reference: Ref<unknown>, value: T): Ref<T> {
 }
 
 /** What the box `boxed` holds, held by value, where the box, a cell, keeps it. */
-export function boxLent<T>(boxed: Ref<T> | Ref<Ref<T>>): Ref<T> {
+export function boxLent<T>(boxed: Ref<T> | Ref<Ref<T>> | Ref<T | Ref<T>>): Ref<T>;
+export function boxLent(boxed: Ref<unknown>): Ref<unknown> {
 	// Generic code is handed a box of an unsized value as that, which is its own reference.
 	if (!isRef<unknown>(boxed)) return boxed;
 	const cell = boxCell(boxed);
@@ -65,7 +66,6 @@ export function boxLent<T>(boxed: Ref<T> | Ref<Ref<T>>): Ref<T> {
 }
 
 /** The cell a box is, itself or behind the reference to where the program holds it. */
-function boxCell<T>(boxed: Ref<T> | Ref<Ref<T>>): Ref<T>;
 function boxCell(boxed: Ref<unknown>): Ref<unknown> {
 	if (boxed instanceof BoxCell) return boxed;
 	const held = boxed.v;

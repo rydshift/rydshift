@@ -9,6 +9,7 @@ import {
 	DEBUG_SET_ENTRIES_NEXT,
 	DEBUG_STRUCT_FIELDS_FINISH,
 } from "../lang/std-locations.ts";
+import { deref, type Ref } from "../lang/ref.ts";
 import type { Debug } from "../lang/traits.ts";
 import { consume } from "../iter/consume.ts";
 import { failed, type FmtResult, Formatter, type FormatSink, OK_UNIT, outcome, pretty, written, writeStrFormatter } from "./fmt.ts";
@@ -83,7 +84,7 @@ export function debugStructField4Finish(self: Formatter, name: string, name1: st
 
 export function debugStructField5Finish(self: Formatter, name: string, name1: string, value1: unknown, name2: string, value2: unknown, name3: string, value3: unknown, name4: string, value4: unknown, name5: string, value5: unknown): FmtResult { return debugStructFieldsFinish(self, name, [name1, name2, name3, name4, name5], [value1, value2, value3, value4, value5]); }
 
-export function debugStructFieldsFinishFormatter(self: Formatter, name: string, names: readonly string[], values: readonly unknown[]): FmtResult { return debugStructFieldsFinish(self, name, names, values); }
+export function debugStructFieldsFinishFormatter(self: Formatter, name: string, names: readonly (string | Ref<string>)[], values: readonly unknown[]): FmtResult { return debugStructFieldsFinish(self, name, names, values); }
 
 export function debugTupleField1Finish(self: Formatter, name: string, value1: unknown): FmtResult { return debugTupleFieldsFinish(self, name, [value1]); }
 
@@ -366,12 +367,12 @@ export function finishNonExhaustiveDebugMap(self: DebugMap): FmtResult {
 	return self.result;
 }
 
-export function debugStructFieldsFinish(formatter: Formatter, name: string, names: readonly string[], values: readonly unknown[], records: readonly Debug<unknown>[] = []): FmtResult {
+export function debugStructFieldsFinish(formatter: Formatter, name: string, names: readonly (string | Ref<string>)[], values: readonly unknown[], records: readonly Debug<unknown>[] = []): FmtResult {
 	if (names.length !== values.length) panic(`assertion \`left == right\` failed\n  left: ${names.length}\n right: ${values.length}`, FORMATTED, "report", stdAt(DEBUG_STRUCT_FIELDS_FINISH));
 	const builder = debugStruct(formatter, name);
 	for (let index = 0; index < names.length; index += 1) {
 		const fieldName = names[index];
-		if (fieldName !== undefined) fieldDebugStruct(builder, fieldName, values[index], records[index]);
+		if (fieldName !== undefined) fieldDebugStruct(builder, deref(fieldName), values[index], records[index]);
 	}
 	return finishDebugStruct(builder);
 }

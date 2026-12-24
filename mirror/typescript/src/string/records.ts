@@ -8,7 +8,7 @@ import type { Clone, Debug, Default, Display, FromStr, Hash, Ord, PartialEq, Par
 import type { Result } from "../result/result.ts";
 import { ok } from "../result/result.ts";
 import { clear, from, newString, pushStr } from "./basics.ts";
-import type { Ref } from "../lang/ref.ts";
+import { deref, type Ref } from "../lang/ref.ts";
 import { replaceThrough } from "../mem/mem.ts";
 import { placed } from "../mem/clone-from.ts";
 import { RustString } from "./rust-string.ts";
@@ -25,6 +25,10 @@ export const IndexRustString = {
 export const PartialEqRustString = { eq: (left: RustString, right: RustString) => left.text === right.text } satisfies PartialEq<RustString>;
 /** `String == str` and `str == String`: by their text. */
 export const PartialEqStrRustString = { eq: (left: RustString, right: string) => left.text === right } satisfies PartialEq<RustString, string>;
+/** `PartialEqStr` of a crate that keeps where a `&str` lies, which hands its `Ref` or the text. */
+export const PartialEqPlacedStr = { eq: (left: RustString, right: string | Ref<string>) => left.text === deref(right) } satisfies PartialEq<RustString, string | Ref<string>>;
+/** `StrPartialEq` of one. */
+export const PlacedStrPartialEq = { eq: (left: string | Ref<string>, right: RustString) => deref(left) === right.text } satisfies PartialEq<string | Ref<string>, RustString>;
 export const StrPartialEqRustString = { eq: (left: string, right: RustString) => left === right.text } satisfies PartialEq<string, RustString>;
 export const PartialOrdRustString = { partialCmp: (left: RustString, right: RustString): Ordering => compare(left.text, right.text) } satisfies PartialOrd<RustString>;
 export const OrdRustString = { cmp: (left: RustString, right: RustString): Ordering => compare(left.text, right.text) } satisfies Ord<RustString>;

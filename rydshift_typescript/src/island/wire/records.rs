@@ -59,15 +59,17 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(field_index, field)| {
                 let key = self.field_key(record.adt.symbol, index, field_index, span);
                 let part = self.js.member(self.js.ident(value), &key);
-                self.write_part(
-                    &record
-                        .adt
-                        .field_type(&field.ty, record.arguments, record.constants),
-                    record.crossing,
-                    writer,
-                    part,
-                    span,
-                )
+                let held = record
+                    .adt
+                    .field_type(&field.ty, record.arguments, record.constants);
+                // A field that refers to a type parameter's value is of either form its values
+                // have, and of one the crate addresses the `Ref`.
+                let part = if self.generic_places(&field.ty, &held) {
+                    self.js.as_type(part, self.compile_type(&held))
+                } else {
+                    part
+                };
+                self.write_part(&held, record.crossing, writer, part, span)
             })
             .collect()
     }

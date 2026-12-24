@@ -310,7 +310,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let name = self.temp("v");
         let declaration =
             self.js
-                .let_decl(&name, Some(self.compile_type(&expression.ty)), None, false);
+                .let_decl(&name, Some(self.read_type(&expression.ty)), None, false);
         self.push(declaration);
         self.expression_into(expression, &Dest::Assign(name.clone()));
         self.js.ident(&name)

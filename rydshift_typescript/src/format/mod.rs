@@ -46,6 +46,7 @@ use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::range::RangeFunction;
+use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_sites::IteratorsSite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
@@ -166,8 +167,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         .body
                         .get()
                         .is_some_and(|body| body.generic_operand(span, position))
-                        // A pattern text is searched for is read, wherever it lies.
-                        && !(position > 0 && matches!(item, StdItem::String(_)))
+                        // A pattern text is searched for, and what is written between joined
+                        // elements, is read, wherever it lies.
+                        && !(position > 0
+                            && matches!(
+                                item,
+                                StdItem::String(_) | StdItem::Slice(SliceFunction::Join)
+                            ))
                         || is_field(position)
                         || position == 0 && self.hands_placed_text(item, arguments, output)
                         || self.keeps_viewed_text(item, position))

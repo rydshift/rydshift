@@ -129,7 +129,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         self.clear_drop_flag(capture.local, span);
                         moved
                     }
-                    None => self.compile_expr(&capture.value),
+                    None => self.compile_held(&capture.value),
                 });
             }
             let param = self.temp(&self.capture_hint(capture.local, "captured"));
@@ -139,7 +139,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         for capture in closure.lent {
             if made_here {
-                values.push(self.compile_expr(&capture.value));
+                values.push(self.compile_held(&capture.value));
             }
             let param = self.temp(&self.capture_hint(capture.local, "lent"));
             params.insert(capture.local, param.clone());

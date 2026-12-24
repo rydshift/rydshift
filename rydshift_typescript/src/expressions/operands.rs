@@ -162,6 +162,17 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// The type of what `compile_expr` gives of an expression of type `ty`: an addressed reference
+    /// as the value it refers to.
+    pub(crate) fn read_type(&self, ty: &Type) -> oxc_ast::ast::TSType<'a> {
+        match ty {
+            Type::Reference { pointee, .. } if self.addressed_reference(ty) => {
+                self.compile_type(pointee)
+            }
+            _ => self.compile_type(ty),
+        }
+    }
+
     /// Runs the later operands inside a `try` whose `finally` drops `held` unless they all
     /// completed, and returns their values.
     fn guarded(
