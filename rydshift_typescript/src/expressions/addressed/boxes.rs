@@ -2,15 +2,19 @@
 //! with an address of its own, and a box of a zero-sized value lies at its alignment.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::expression::Expression;
+use rydshift_ir::call::CallItem;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::places::boxed_pointer;
+use rydshift_ir::places::{PlaceRoot, boxed_pointer, dereferenced_holder, place_root, reborrowed};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
+use super::super::access::without_copy;
 
 /// A box of `held`.
 fn boxed(held: &Type) -> Type {
@@ -116,6 +120,39 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             _ => None,
         }
+    }
+
+    /// The pointer `operand` is made of, where it refers to the `()` a box holds: a box of a
+    /// zero-sized value lies at its alignment, which is one for `()`, and `()` has no value of
+    /// its own to stand for its place. None for any other reference.
+    pub(crate) fn boxed_unit_pointer(&self, operand: &Expression) -> Option<JsExpression<'a>> {
+        let Type::Reference { pointee, .. } = &operand.ty else {
+            return None;
+        };
+        if **pointee != Type::Unit {
+            return None;
+        }
+        let boxed = match &without_copy(reborrowed(operand)).kind {
+            ExpressionKind::Call { call, arguments }
+                if matches!(call.item, CallItem::Std(StdItem::Vec(VecFunction::BoxLeak))) =>
+            {
+                arguments.first().map(|boxed| &boxed.ty)
+            }
+            ExpressionKind::Borrow { place, .. } => match place_root(place)? {
+                (PlaceRoot::Referred(inner), false) => dereferenced_holder(inner)
+                    .map(|holder| &holder.ty)
+                    .or(Some(&inner.ty)),
+                (PlaceRoot::Referred(_) | PlaceRoot::Variable(_) | PlaceRoot::Element(_), _) => {
+                    None
+                }
+            },
+            _ => None,
+        };
+        boxed_pointer(boxed?)?;
+        Some(self.js.call(
+            self.runtime_member(RuntimeValue::Ptr, "danglingCell"),
+            [self.js.undefined(), self.js.bigint("1")],
+        ))
     }
 
     /// Whether the crate keeps the place of any box, which its boxes are made to have.

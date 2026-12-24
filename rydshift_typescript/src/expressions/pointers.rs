@@ -193,6 +193,9 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(leaked) = self.leaked_box_pointer(operand) {
             return leaked;
         }
+        if let Some(unit) = self.boxed_unit_pointer(operand) {
+            return unit;
+        }
         let made = self.unplaced_pointer(operand, span);
         let within = self.laid_or_handed(within, without_copy(operand).span);
         self.placed_pointer(made, operand, within, span)

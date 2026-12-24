@@ -84,6 +84,10 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             let mut held = Vec::new();
             argument.ty.shared_pointees(&mut held);
+            // What a callable gives, as `map`'s closure does, is placed where its code made it.
+            if let Type::Function { output, .. } = argument.ty.peel_references() {
+                output.shared_pointees(&mut held);
+            }
             // An iterator of a type parameter holds the items the parameter's bounds name.
             if matches!(
                 argument.ty.peel_references(),
