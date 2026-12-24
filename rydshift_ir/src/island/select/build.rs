@@ -102,6 +102,7 @@ pub(super) fn build<'selection>(
                 order: &candidate.order,
                 home: &candidate.home,
                 proxies: &candidate.proxies,
+                lent_values: candidate.lent_values,
             });
         crossing.extend(&candidate.records);
     }

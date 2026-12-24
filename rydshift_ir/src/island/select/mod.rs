@@ -12,6 +12,7 @@ mod shared;
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use super::classification::crossing::LentValues;
 use super::classification::handles::{HandleHosting, Instances};
 use super::classification::refusals::CannotCross;
 use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach};
@@ -115,6 +116,7 @@ pub struct Entry {
     /// What `IslandExport::goes_home` says.
     pub goes_home: Vec<u32>,
     pub lent_text: LentText,
+    pub lent_values: LentValues,
     pub params: Vec<String>,
 }
 

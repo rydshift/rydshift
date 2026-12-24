@@ -48,6 +48,7 @@ pub mod kept;
 pub mod lend;
 pub mod lent_out;
 pub mod lent_parts;
+pub mod lent_values;
 pub mod lent_where;
 pub mod located;
 pub mod messages;

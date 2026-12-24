@@ -1,5 +1,6 @@
 //! A binding whose values cross as bytes, each written and read by the codec of its type.
 
+use rydshift_ir::island::classification::crossing::LentValues;
 use rydshift_ir::island::home::{IslandExport, LentText};
 use rydshift_ir::item::Lending;
 use rydshift_ir::symbol::SpanId;
@@ -111,7 +112,11 @@ impl SwiftCodegen<'_> {
             LentText::Copied => IslandMember::Begin,
             LentText::GivenBack | LentText::Placed => IslandMember::BeginPlacing,
         };
-        let begun = Some(island_member(begin).call(Vec::new()));
+        let begun = island_member(begin).call(Vec::new());
+        let begun = Some(match export.lent_values {
+            LentValues::Copied => begun,
+            LentValues::Placed => island_member(IslandMember::GivingLentValues).call(vec![begun]),
+        });
         let mut body = vec![if written.is_empty() {
             Statement::Let {
                 name: writer.clone(),

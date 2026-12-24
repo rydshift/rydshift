@@ -87,15 +87,20 @@ extension MutSlice {
 
 extension IslandCodecs {
     /// `&T` of a sized `T` the program holds where it lies, as a `MutRef`, inside a value that
-    /// crosses: it crosses as the value, and what comes back is a reference of no place the
-    /// program names, whose address is refused where it is read.
+    /// crosses: it crosses as the value. What comes back to a value the call lent is the program's
+    /// own reference (`IslandLentValues.swift`); any other is a reference of no place the program
+    /// names, whose address is refused where it is read.
     public static func heldValue<Value>(_ value: IslandCodec<Value>) -> IslandCodec<MutRef<Value>> {
         IslandCodec(
             encode: { (reference: MutRef<Value>, writer: inout IslandWriter) throws(Panic) in
+                writer.lentValues?[writer.bytes.count, default: []].append(reference)
                 try value.encode(reference.value, &writer)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> MutRef<Value> in
-                RawPointers.fixed(try value.decode(&reader))
+                // Of the references whose values start here, the one to a value of this type.
+                let lent = reader.lentValues[reader.at]?.lazy.compactMap { (noted: Any) in noted as? MutRef<Value> }.first
+                let read = try value.decode(&reader)
+                return lent ?? RawPointers.fixed(read)
             })
     }
 

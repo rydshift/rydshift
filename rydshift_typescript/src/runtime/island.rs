@@ -15,6 +15,9 @@ pub enum IslandMember {
     Begin,
     /// The same, for a function that reads addresses: text it lends crosses with where it lies.
     BeginPlacing,
+    /// The writer begun, noting where it writes each shared reference whose address the crate
+    /// reads, for the answer to give back the one it was lent (`LentValues`).
+    GivingLentValues,
     /// The call in bytes itself, which gives its answer to read.
     Send,
     /// The same, for a function that is lent values to change.

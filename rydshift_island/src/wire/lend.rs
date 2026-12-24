@@ -241,9 +241,11 @@ pub trait Lent<'held>: Sized {
     where
         Self: Forget + 'held,
     {
+        let read_at = super::lent_values::read_at(input);
         let reading = Reading::begin();
         let value = held.lending(input, |input| Self::lend(input, held))?;
         held.hold_shared(value, reading)
+            .inspect(|lent| super::lent_values::lent(read_at, *lent))
     }
 
     /// A value behind a mutable reference: the function's for the call, and given back.

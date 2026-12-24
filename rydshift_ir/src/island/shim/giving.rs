@@ -1,6 +1,6 @@
 //! What an export writes of what an island function gave back, as its crossing says.
 
-use super::super::classification::crossing::{Given, GivenPart};
+use super::super::classification::crossing::{Given, GivenPart, LentValues};
 use super::super::classification::handles::InstanceRecord;
 use super::super::classification::shape::Shape;
 use super::WIRE_MODULE;
@@ -179,4 +179,55 @@ fn recording_wire(host: Option<&str>) -> String {
         || format!("crate::{WIRE_MODULE}"),
         super::bridged::host_wire,
     )
+}
+
+/// The statement that starts noting where an export reads each value it is lent behind a shared
+/// reference, where its answer says where references it gives back to one refer
+/// (`lent_values.rs`).
+pub(super) fn lent_frame(lent_values: LentValues) -> String {
+    match lent_values {
+        LentValues::Copied => String::new(),
+        LentValues::Placed => {
+            format!("let _lent_values = crate::{WIRE_MODULE}::lent_values::Frame::enter(input); ")
+        }
+    }
+}
+
+/// The statements `written` makes that write an answer to `buffer`, which note each reference
+/// in it to a value the export was lent, where it says where those refer.
+pub(super) fn answering(
+    lent_values: LentValues,
+    buffer: &str,
+    written: impl Fn(&str) -> String,
+) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    match lent_values {
+        LentValues::Copied => written(buffer),
+        LentValues::Placed => format!(
+            "{wire}::lent_values::answering({buffer}, |answered| -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {}crate::__rydshift_extern_core::result::Result::Ok(()) }})?; ",
+            written("answered")
+        ),
+    }
+}
+
+/// The statements that write, after an answer that starts `at` bytes into `output`, where the
+/// references it gave to what the export was lent refer.
+pub(super) fn given_lent(lent_values: LentValues, output: &str, at: &str) -> String {
+    match lent_values {
+        LentValues::Copied => String::new(),
+        LentValues::Placed => {
+            format!("crate::{WIRE_MODULE}::lent_values::write_given({output}, {at})?; ")
+        }
+    }
+}
+
+/// How an export that wrote its answer apart from what it changed puts the answer after it.
+pub(super) fn extended(lent_values: LentValues) -> String {
+    match lent_values {
+        LentValues::Copied => "output.extend(written?)".to_owned(),
+        LentValues::Placed => format!(
+            "{{ let answered_at = output.len(); output.extend(written?); {}}}",
+            given_lent(lent_values, "output", "answered_at")
+        ),
+    }
 }

@@ -5,7 +5,7 @@
 use super::super::proxies::{proxy_argument, proxy_items, receiver_sugar, types_read};
 use super::super::{Declaring, Exported, exports_module};
 use super::{DECLARED, home};
-use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend};
+use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend, LentValues};
 use crate::island::classification::homes::Safety;
 use crate::island::classification::proxies::{
     Answered, Arguments, Handed, Implemented, Place, Proxies, ProxyImpl, ProxyInput, ProxyMethod,
@@ -196,6 +196,7 @@ fn the_proxies_module_is_named_by_the_function_as_the_export_need_be_no_identifi
             order: &DECLARED,
             home: &home("super::walk", Safety::Safe),
             proxies: &proxies,
+            lent_values: LentValues::Copied,
         }],
         &[],
         &Declaring::named(),

@@ -13,6 +13,7 @@ mod io;
 mod io_slices;
 mod kept;
 mod lend;
+mod lent_values;
 mod lent_where;
 mod located;
 mod nested;

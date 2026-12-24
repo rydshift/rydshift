@@ -10,6 +10,7 @@ impl IslandMember {
             Self::Claim => "claim",
             Self::Begin => "begin",
             Self::BeginPlacing => "beginPlacing",
+            Self::GivingLentValues => "givingLentValues",
             Self::Send => "send",
             Self::SendChanging => "sendChanging",
             Self::GoesHome => "goesHome",

@@ -346,6 +346,7 @@ mod tests {
             order: ReadOrder::default(),
             goes_home: Vec::new(),
             lent_text: LentText::Copied,
+            lent_values: Default::default(),
         }
     }
 
@@ -404,6 +405,7 @@ mod tests {
             order: ReadOrder::default(),
             goes_home: Vec::new(),
             lent_text: LentText::Copied,
+            lent_values: Default::default(),
         };
         let text = [Type::Str];
         assert_eq!(

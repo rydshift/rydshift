@@ -178,6 +178,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
         names: vec!["value".to_owned()],
         crossing,
         order: ReadOrder::default(),
+        lent_values: Default::default(),
         home: Home {
             relay: Default::default(),
             place: place(file, position),
@@ -244,6 +245,7 @@ pub(super) fn direct(symbol: usize) -> Export {
                 order: ReadOrder::default(),
                 goes_home: Vec::new(),
                 lent_text: crate::island::home::LentText::Copied,
+                lent_values: Default::default(),
                 params: vec!["value".to_owned()],
             },
             forwarded: Vec::new(),

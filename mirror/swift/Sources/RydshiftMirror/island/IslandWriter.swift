@@ -32,6 +32,10 @@ public struct IslandWriter {
     var lentTexts = IslandLentTexts()
     /// The program's errors the call lends, by their handles, which an answer may refer to.
     var lentErrors: [UInt64: DynError] = [:]
+    /// Where a call whose answer may give back a reference to what it lends writes each shared
+    /// reference the program has the place of, by where its value starts, which another's may
+    /// too, as a value's first field does (`IslandLentValues.swift`).
+    var lentValues: [Swift.Int: [Any]]?
     /// Whether text is written with the storage it is in, as a call lends it; bytes that stand
     /// for a value alone, as the corpus's, are written as text of its own.
     var placesText = true

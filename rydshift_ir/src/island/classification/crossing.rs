@@ -117,6 +117,17 @@ pub enum Access {
     Mutable,
 }
 
+/// How an export gives back a shared reference to a sized value it was lent behind one: as the
+/// value, or, where the crate reads addresses, also after its answer as where in its arguments
+/// that value was read, so the program gives its own reference (`rydshift_island`'s
+/// `wire/lent_values.rs`).
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum LentValues {
+    #[default]
+    Copied,
+    Placed,
+}
+
 /// How a borrow is made: to read, or to change, as a slice of values the island keeps is lent.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Borrowed {

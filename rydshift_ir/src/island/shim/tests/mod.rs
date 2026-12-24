@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use super::{Declaring, Exported, codecs_module, exports_module};
-use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend};
+use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend, LentValues};
 use crate::island::classification::homes::{Home, Located, Place, Relay, Safety};
 use crate::island::classification::proxies::Proxies;
 use crate::island::classification::records::{
@@ -86,6 +86,7 @@ fn export(name: &str, crossing: &Crossing, home: &Home) -> String {
             order: &DECLARED,
             home,
             proxies: &NO_PROXIES,
+            lent_values: LentValues::Copied,
         }],
         &[],
         &Declaring::named(),
@@ -147,6 +148,7 @@ fn a_function_that_returns_nothing_and_an_unsafe_one() {
             order: &DECLARED,
             home: &pulse,
             proxies: &NO_PROXIES,
+            lent_values: LentValues::Copied,
         },
         Exported {
             export: "__rydshift_island_2",
@@ -155,6 +157,7 @@ fn a_function_that_returns_nothing_and_an_unsafe_one() {
             order: &DECLARED,
             home: &poke,
             proxies: &NO_PROXIES,
+            lent_values: LentValues::Copied,
         },
     ];
     assert_eq!(
@@ -248,6 +251,60 @@ fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
     );
 }
 
+/// The one export written for a function with `crossing` whose answer says where the shared
+/// references it gives back to what it was lent refer.
+fn placing_lent_values(crossing: &Crossing) -> String {
+    exports_module(
+        &[Exported {
+            export: "__rydshift_island_8",
+            function: island_function("__rydshift_island_8"),
+            crossing,
+            order: &DECLARED,
+            home: &home("super::farther", Safety::Safe),
+            proxies: &NO_PROXIES,
+            lent_values: LentValues::Placed,
+        }],
+        &[],
+        &Declaring::named(),
+    )
+}
+
+#[test]
+fn an_answer_that_places_lent_values_says_after_it_where_its_references_refer() {
+    let wire = "crate::__rydshift_wire";
+    let crossing = Crossing::Bytes {
+        params: vec![lent(false, HeldFor::Call)],
+        output: Given::ENCODED,
+    };
+    let written = placing_lent_values(&crossing);
+    for expected in [
+        format!(
+            "let _kept = {wire}::kept::Frame::enter(); let _lent_values = {wire}::lent_values::Frame::enter(input); let mut input = "
+        ),
+        format!(
+            "let answer = super::farther(lent0); {wire}::lent_values::answering(output, |answered| -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Give::give(answer, answered)?; crate::__rydshift_extern_core::result::Result::Ok(()) }})?; {wire}::lent_values::write_given(output, 0)?; "
+        ),
+    ] {
+        assert!(written.contains(&expected), "{expected}\n{written}");
+    }
+    // Written apart from what the call changed, the answer says where it is once after it.
+    let crossing = Crossing::Bytes {
+        params: vec![lent(true, HeldFor::Call), lent(false, HeldFor::Call)],
+        output: Given::ENCODED,
+    };
+    let written = placing_lent_values(&crossing);
+    for expected in [
+        format!(
+            "let mut written = crate::__rydshift_extern_std::vec::Vec::new(); {wire}::lent_values::answering(&mut written, |answered| "
+        ),
+        format!(
+            "crate::__rydshift_extern_core::result::Result::Ok(written) => {{ let answered_at = output.len(); output.extend(written?); {wire}::lent_values::write_given(output, answered_at)?; }}, "
+        ),
+    ] {
+        assert!(written.contains(&expected), "{expected}\n{written}");
+    }
+}
+
 #[test]
 fn an_unsafe_function_in_bytes_is_called_in_an_unsafe_block() {
     let crossing = Crossing::Bytes {
@@ -280,6 +337,7 @@ fn what_is_written_into_a_module_is_one_line() {
         order: &DECLARED,
         home: &pulse,
         proxies: &NO_PROXIES,
+        lent_values: LentValues::Copied,
     }];
     assert!(!exports_module(&functions, &[], &Declaring::named()).contains('\n'));
     assert!(!codecs_module(&[&row]).contains('\n'));
@@ -323,6 +381,7 @@ fn an_export_reads_its_parameters_in_its_order_and_hands_them_on_in_their_own() 
             order: &order,
             home: &home,
             proxies: &NO_PROXIES,
+            lent_values: LentValues::Copied,
         }],
         &[],
         &Declaring::named(),
@@ -354,6 +413,7 @@ fn the_exports_of_a_copied_module_are_named_by_the_nearest_module_of_its_own() {
             order: &DECLARED,
             home: &home,
             proxies: &NO_PROXIES,
+            lent_values: LentValues::Copied,
         }],
         &[],
         &declaring,
@@ -400,6 +460,7 @@ fn the_exports_of_a_block_are_its_items_inside_an_anonymous_constant() {
             order: &DECLARED,
             home: &home,
             proxies: &NO_PROXIES,
+            lent_values: LentValues::Copied,
         }],
         &[],
         &Declaring::block(),

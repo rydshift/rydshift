@@ -21,7 +21,15 @@ holds the buffer: a vector's elements until they outgrow its capacity, as Rust's
 address of what it holds (`Box.dangling`). A function pointer is refused there, as an island calls
 it with copies. A shared reference to a sized value the program reads the addresses of, nested in
 what crosses (a `&Point` in a `&Pair` or a `&[&Point]`, or given back in an `Option`), crosses as
-the value it refers to: TypeScript's `addressed` wire makes it a cell, Swift's
-`IslandCodecs.heldValue` a pointer of no place (`IslandLentWindows.swift`). The program's own
-references keep their places, and reading the address of one the island gives back is refused
-where it is read, as the wire says where no sized value lies.
+the value it refers to: TypeScript's `addressed` wire, Swift's `IslandCodecs.heldValue`
+(`IslandLentWindows.swift`). The program's own references keep their places. An export lent a value
+behind a shared reference that may give back a shared reference to a sized value
+(`LentValues::Placed`) notes where in its arguments it read each such value, and after its answer
+writes, for each reference the answer gives to one, where in the answer the value is and where in
+the arguments it was read, each a `u32`, then their count (`wire/lent_values.rs`). The program's
+writer notes where it wrote each reference and the type it refers to, as a value's first field
+starts where the value does (`givingLentValues`), and the reference given back is the program's own
+of that type, at its address (`IslandLentValues.swift`, `held-wires.ts`). Any other the island
+gives back is a cell in TypeScript and a pointer of no place in Swift, whose address is refused
+where it is read, as the wire says where no sized value lies. A reference Swift's signature takes
+as a parameter crosses as its value, so one given back to it is of no place too.

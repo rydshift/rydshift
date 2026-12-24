@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 
+use super::classification::crossing::LentValues;
 use super::classification::proxies::{Answered, Handed, Receiver};
 use crate::body::Body;
 use crate::call::{CallItem, TypeIdentity};
@@ -206,6 +207,7 @@ pub struct IslandExport {
     /// the news of its cells, once the last value the call gives that borrows them is dropped.
     pub goes_home: Vec<u32>,
     pub lent_text: LentText,
+    pub lent_values: LentValues,
 }
 
 /// How an export is lent text and runs of elements: with the allocation of the program's each lies

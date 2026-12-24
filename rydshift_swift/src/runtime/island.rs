@@ -45,6 +45,9 @@ pub(crate) enum IslandMember {
     Begin,
     /// `Island.beginPlacing`: one that writes text lent with where it lies.
     BeginPlacing,
+    /// `Island.givingLentValues`: the writer begun, noting where it writes each shared reference
+    /// whose place the program has, for the answer to give back the one it was lent.
+    GivingLentValues,
     /// `Island.send`: a call whose values cross as bytes.
     Send,
     /// `Island.sendChanging`: one that writes back what it lent to be changed.
@@ -132,6 +135,7 @@ impl IslandMember {
             IslandMember::Tracked => "tracked",
             IslandMember::Begin => "begin",
             IslandMember::BeginPlacing => "beginPlacing",
+            IslandMember::GivingLentValues => "givingLentValues",
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
             IslandMember::GoesHome => "goesHome",

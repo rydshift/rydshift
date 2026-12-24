@@ -94,9 +94,11 @@ impl<Value: Decode> Decode for Poll<Value> {
     }
 }
 
-/// What a shared reference refers to is shown: the island keeps holding it.
+/// What a shared reference refers to is shown: the island keeps holding it. One to a value the
+/// call lent is noted where the program reads its address (`lent_values.rs`).
 impl<Value: Encode + ?Sized> Encode for &Value {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        super::lent_values::given(*self, output);
         super::shared::showing(|| (**self).encode(output))
     }
 }

@@ -83,6 +83,17 @@ export class Writer {
   lentRuns = new Map<bigint, RunPlace>();
   /** The program's errors the call lends, by their handles, which an answer may refer to. */
   lentErrors = new Map<bigint, Dyn<ErrorVtable>>();
+  /**
+   * Where a call whose answer may give back a reference to what it lends writes each shared
+   * reference whose address the crate reads, by where its value starts (`held-wires.ts`).
+   */
+  lentValues: Map<number, LentValue[]> | undefined = undefined;
+}
+
+/** A shared reference a call lends whose address the crate reads, by the type it refers to. */
+export interface LentValue {
+  readonly kind: string;
+  readonly reference: Ref<unknown>;
 }
 
 /** Reads what the island left of one place back into it. */
@@ -155,6 +166,11 @@ export class Reader {
    * as the call ended is still the program's, which a reference it gives back is to.
    */
   lentErrors: ReadonlyMap<bigint, Dyn<ErrorVtable>> = new Map();
+  /**
+   * The program's references the answer may give back, by where in it the value of each starts:
+   * each of a value that starts where another does, as a value's first field may.
+   */
+  lentValues: ReadonlyMap<number, readonly LentValue[]> = new Map();
 
   constructor(public bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -165,6 +181,36 @@ export class Reader {
 export function detach(reader: Reader): undefined {
   reader.bytes = reader.bytes.slice();
   reader.view = new DataView(reader.bytes.buffer);
+}
+
+/**
+ * Takes off the end of an answer where each shared reference it gives back to a value the call
+ * lent lies in it, and where in the arguments, which `lent` has the program's references by, the
+ * value was written: each is a `u32` pair, and their count the last `u32`. One to a value written
+ * by a wire that keeps no place of the program's is read as that wire reads it.
+ */
+export function readLentValues(reader: Reader, lent: ReadonlyMap<number, readonly LentValue[]>): undefined {
+  const counted = reader.bytes.length - 4;
+  const count = counted < reader.at ? -1 : reader.view.getUint32(counted, true);
+  const start = counted - count * 8;
+  if (count < 0 || start < reader.at) {
+    throw new Error("the island's answer ends in no count of the references it gave back to what it was lent");
+  }
+  const given = new Map<number, LentValue[]>();
+  for (let entry = start; entry < counted; entry += 8) {
+    const noted = lent.get(reader.view.getUint32(entry + 4, true));
+    if (noted !== undefined) noteLentValues(given, reader.view.getUint32(entry, true), noted);
+  }
+  reader.bytes = reader.bytes.subarray(0, start);
+  reader.view = new DataView(reader.bytes.buffer, reader.bytes.byteOffset, start);
+  reader.lentValues = given;
+}
+
+/** Adds `noted` to what `lent` has where a value starts `at`. */
+export function noteLentValues(lent: Map<number, LentValue[]>, at: number, noted: readonly LentValue[]): undefined {
+  const already = lent.get(at);
+  if (already === undefined) lent.set(at, [...noted]);
+  else already.push(...noted);
 }
 
 /** Steps over `count` bytes and gives where they start. */

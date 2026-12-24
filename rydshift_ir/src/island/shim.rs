@@ -7,13 +7,13 @@ use std::path::Path;
 use rydshift_island::source;
 
 use super::classification::crossing::{
-    Access, Borrowed, Crossing, Given, GivenPart, HeldFor, Lend,
+    Access, Borrowed, Crossing, Given, GivenPart, HeldFor, Lend, LentValues,
 };
 use super::classification::homes::{Home, Located, Safety};
 use super::classification::proxies::Proxies;
 use super::manifest::SourceFile;
 use crate::island::home::{DirectParam, ReadOrder, Scalar};
-use giving::{LENT_PLACES, give};
+use giving::{LENT_PLACES, answering, extended, give, given_lent, lent_frame};
 use taking::take;
 
 pub use rydshift_island::source::LONGEST_TUPLE;
@@ -88,6 +88,7 @@ pub struct Exported<'island> {
     pub home: &'island Home,
     /// The host proxy of each of the function's slots, where it is generic.
     pub proxies: &'island Proxies,
+    pub lent_values: LentValues,
 }
 
 /// The call of the function with `arguments`, from the module of its exports.
@@ -379,18 +380,25 @@ fn bytes_export(
         ));
     }
     let call = call(exported.home, &arguments);
+    let given = |buffer: &str| {
+        answering(exported.lent_values, buffer, |output_buffer| {
+            give(output, "answer", output_buffer, 0)
+        })
+    };
     let run = if changed.is_empty() {
         format!(
-            "let answer = {call}; {}",
-            give(output, "answer", "output", 0)
+            "let answer = {call}; {}{}",
+            given("output"),
+            given_lent(exported.lent_values, "output", "0")
         )
     } else {
         // What the function changed is written first, and whether or not the function
         // returned: a panic leaves it changed too. The answer may borrow from what was
         // lent, so it is written out inside the call, before that is read again.
         format!(
-            "let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, {wire}::TooLong> {{ let answer = {call}; let mut written = crate::__rydshift_extern_std::vec::Vec::new(); {}crate::__rydshift_extern_core::result::Result::Ok(written) }})); {changed}match outcome {{ crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) }} ",
-            give(output, "answer", "&mut written", 0)
+            "let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, {wire}::TooLong> {{ let answer = {call}; let mut written = crate::__rydshift_extern_std::vec::Vec::new(); {}crate::__rydshift_extern_core::result::Result::Ok(written) }})); {changed}match outcome {{ crate::__rydshift_extern_core::result::Result::Ok(written) => {}, crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) }} ",
+            given("&mut written"),
+            extended(exported.lent_values)
         )
     };
     // The proxies are a module of their own, which the code of another export names, and so
@@ -408,8 +416,9 @@ fn bytes_export(
         )
     };
     let body = format!(
-        "{{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
+        "{{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); {lent}let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
         types = proxies::types_read(exported.proxies),
+        lent = lent_frame(exported.lent_values),
     );
     let declared = declaring.function(
         Signature {

@@ -258,13 +258,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             }
         }
-        let begun = match export.lent_text {
-            LentText::GivenBack | LentText::Placed => self
-                .js
-                .call(member(IslandMember::BeginPlacing), [self.island_instance()]),
-            LentText::Copied => self.js.call(member(IslandMember::Begin), []),
-        };
-        body.push(self.js.let_decl(&call, None, Some(begun), true));
+        body.push(
+            self.js
+                .let_decl(&call, None, Some(self.begun(export)), true),
+        );
         // The entries of the parameters' implementations come first.
         if let Some(proxies) = proxies {
             body.push(self.js.expr_stmt(self.js.call(

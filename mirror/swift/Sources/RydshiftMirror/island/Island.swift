@@ -79,7 +79,9 @@ public enum Island {
         try hand(entries, writer)
         calling(export)
         try ended(entries, try outcome(entries))
-        return try answer(entries)
+        var reader = try answer(entries)
+        if let lent = writer.lentValues { reader.givenLentValues(lent) }
+        return reader
     }
 
     /// A call whose function is lent places to change. The island writes them back before its
@@ -101,6 +103,7 @@ public enum Island {
         switch try outcome(entries) {
         case .returned:
             var reader = try answer(entries)
+            if let lent = writer.lentValues { reader.givenLentValues(lent) }
             try changed(&reader)
             return reader
         case .panicked:

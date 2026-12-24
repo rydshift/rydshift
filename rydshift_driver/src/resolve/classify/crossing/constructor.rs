@@ -5,7 +5,7 @@ use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_hir::def::DefKind;
 use rustc_middle::ty::{AdtDef, GenericArgs, Ty, TypingEnv};
 use rydshift_ir::island::classification::Candidate;
-use rydshift_ir::island::classification::crossing::{Access, Crossing, Lend};
+use rydshift_ir::island::classification::crossing::{Access, Crossing, Lend, LentValues};
 use rydshift_ir::island::classification::homes::{Home, Located, Relay, Safety};
 use rydshift_ir::island::home::ReadOrder;
 
@@ -82,6 +82,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
             },
             // A struct's fields borrow nothing, so none is in another.
             order: ReadOrder::default(),
+            // A constructor is lent nothing, so what it gives refers to nothing it was lent.
+            lent_values: LentValues::Copied,
             pointer_sized: walked.pointer_sized,
             records: walked.records,
             handles: walked.handles,

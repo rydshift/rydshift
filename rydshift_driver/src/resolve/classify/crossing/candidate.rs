@@ -10,7 +10,7 @@ use rustc_middle::ty::{self, GenericArgs, GenericArgsRef, Ty, TypeVisitableExt, 
 use rydshift_ir::island::adapters::Adapter;
 use rydshift_ir::island::classification::Candidate;
 use rydshift_ir::island::classification::crossing::{
-    Access, Crossing, Given, GivenPart, HeldFor, Lend,
+    Access, Crossing, Given, GivenPart, HeldFor, Lend, LentValues,
 };
 use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied};
 use rydshift_ir::island::home::{DirectParam, ReadOrder};
@@ -288,14 +288,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 output: given,
             },
         };
-        let order = match crossing {
-            Crossing::Bytes { .. } => read_order(tcx, env, &inputs),
-            Crossing::Direct { .. } => ReadOrder::default(),
+        let (order, lent_values) = match &crossing {
+            Crossing::Bytes { params, .. } => (
+                read_order(tcx, env, &inputs),
+                self.lent_values(params, output, env),
+            ),
+            Crossing::Direct { .. } => (ReadOrder::default(), LentValues::Copied),
         };
         Ok(Candidate {
             names,
             crossing,
             order,
+            lent_values,
             home: home(tcx, def, self.shared)?,
             pointer_sized: walked.pointer_sized,
             records: walked.records,
@@ -303,6 +307,27 @@ impl<'tcx> Crosser<'_, 'tcx> {
             proxies: Default::default(),
             aliases: BTreeSet::new(),
         })
+    }
+}
+
+impl<'tcx> Crosser<'_, 'tcx> {
+    /// How an export lent `lends` gives back a shared reference in `output` to a sized value
+    /// it was lent, `output` typed in `env`: where the program reads addresses, saying where the
+    /// value was read, so the program gives back its own reference (`LentValues`).
+    fn lent_values(&self, lends: &[Lend], output: Ty<'tcx>, env: TypingEnv<'tcx>) -> LentValues {
+        let tcx = self.tcx();
+        let refers = |part: Ty<'tcx>| {
+            matches!(part.kind(), ty::Ref(_, pointee, mutability)
+                if !mutability.is_mut() && pointee.is_sized(tcx, env))
+        };
+        if self.resolver.makes_addresses()
+            && lends.iter().any(|lend| matches!(lend, Lend::Lent { .. }))
+            && self.holds_within(output, &mut Vec::new(), &refers)
+        {
+            LentValues::Placed
+        } else {
+            LentValues::Copied
+        }
     }
 }
 

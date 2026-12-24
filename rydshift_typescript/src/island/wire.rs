@@ -127,7 +127,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Unit => self.island_member(IslandMember::Unit),
             Type::Str => self.island_member(IslandMember::Text),
             // A reference whose place the crate keeps is its `Ref`, and text crosses with where
-            // it lies.
+            // it lies. The type it refers to tells the one the island gives back among those lent
+            // where its value starts (`held-wires.ts`).
             Type::Reference {
                 mutable: false,
                 pointee,
@@ -143,8 +144,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     self.crossing_wire(pointee, crossing, span)
                 };
-                self.js
-                    .call(self.island_member(IslandMember::Addressed), [borrowed])
+                self.js.call(
+                    self.island_member(IslandMember::Addressed),
+                    [borrowed, self.js.string(&format!("{pointee:?}"))],
+                )
             }
             // What is borrowed crosses as what it borrows, and an allocation shared with an
             // island inside it is lent for the call.

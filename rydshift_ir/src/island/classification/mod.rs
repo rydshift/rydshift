@@ -239,6 +239,9 @@ pub struct Candidate {
     /// How what it takes and gives crosses, and the order it reads its parameters in.
     pub crossing: Crossing,
     pub order: ReadOrder,
+    /// Whether its answer says where a shared reference it gives back to a value it was lent
+    /// refers among its arguments.
+    pub lent_values: crossing::LentValues,
     pub home: Home,
     /// A type in what it takes and gives that is as wide as a pointer, as Rust names it.
     pub pointer_sized: Option<String>,

@@ -2,7 +2,8 @@
 //! Shared references to a struct the program reads the addresses of, inside what crosses to an
 //! island: fields of a record lent by reference and by value, elements of a slice lent, and one
 //! given back inside an option, read for what they refer to on both sides; the program's own still
-//! compare by where they lie.
+//! compare by where they lie, and one given back to a point the program lent is the program's
+//! reference to it, at its address.
 
 use crate::aside::set_aside;
 
@@ -61,7 +62,43 @@ pub fn main() {
     let points = [&near, &far, &near];
     println!("summed: {:?}", summed(&points));
     println!("elements: {}", std::ptr::eq(points[2], points[0]));
-    println!("farther: {:?}", farther(Pair { first: &near, second: &far }));
-    println!("farther again: {:?}", farther(Pair { first: &far, second: &near }));
-    println!("level: {:?}", farther(Pair { first: &near, second: &near }));
+    println!(
+        "farther: {:?}",
+        farther(Pair {
+            first: &near,
+            second: &far
+        })
+    );
+    println!(
+        "farther again: {:?}",
+        farther(Pair {
+            first: &far,
+            second: &near
+        })
+    );
+    println!(
+        "level: {:?}",
+        farther(Pair {
+            first: &near,
+            second: &near
+        })
+    );
+    let given = farther(Pair {
+        first: &near,
+        second: &far,
+    });
+    println!(
+        "given back: {} {}",
+        given.is_some_and(|point| std::ptr::eq(point, &far)),
+        given.is_some_and(|point| std::ptr::eq(point, &near))
+    );
+    let again = farther(Pair {
+        first: &far,
+        second: &near,
+    });
+    println!(
+        "address: {} {}",
+        again.map(|point| point as *const Point) == Some(&far as *const Point),
+        again.map(|point| point as *const Point) == Some(&near as *const Point)
+    );
 }
