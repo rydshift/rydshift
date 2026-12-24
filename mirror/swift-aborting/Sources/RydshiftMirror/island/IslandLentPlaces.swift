@@ -9,11 +9,15 @@ public struct IslandPlace {
     let read: () -> Any
     let write: (Any) -> Void
     let parts: IslandParts?
+    /// The variant of what holds it that it is a field of, by its position among them: the only
+    /// one of a struct's or a tuple's.
+    let variant: Swift.Int
 
-    public init(read: @escaping () -> Any, write: @escaping (Any) -> Void, parts: IslandParts?) {
+    public init(read: @escaping () -> Any, write: @escaping (Any) -> Void, parts: IslandParts?, variant: Swift.Int = 0) {
         self.read = read
         self.write = write
         self.parts = parts
+        self.variant = variant
     }
 
     /// What is there, of the type the place holds.
@@ -36,15 +40,23 @@ public struct IslandParts {
     let part: ((IslandPlace, Swift.Int) -> IslandPlace?)?
     let range: ((IslandPlace, Swift.Int, Swift.Int) -> Any?)?
     let through: ((IslandPlace) -> IslandPlace)?
+    /// Where the part at a position lies, of a value whose parts lie apart from it, laid out so.
+    let element: ((IslandPlace, Swift.Int, IslandLentRow) -> PlaceAddress?)?
+    /// Where what a box holds lies.
+    let boxed: ((IslandPlace) -> PlaceAddress?)?
 
     public init(
         part: ((IslandPlace, Swift.Int) -> IslandPlace?)? = nil,
         range: ((IslandPlace, Swift.Int, Swift.Int) -> Any?)? = nil,
-        through: ((IslandPlace) -> IslandPlace)? = nil
+        through: ((IslandPlace) -> IslandPlace)? = nil,
+        element: ((IslandPlace, Swift.Int, IslandLentRow) -> PlaceAddress?)? = nil,
+        boxed: ((IslandPlace) -> PlaceAddress?)? = nil
     ) {
         self.part = part
         self.range = range
         self.through = through
+        self.element = element
+        self.boxed = boxed
     }
 
     /// The parts of a struct's, a tuple's or an enum's value: the place of each field, by its
@@ -53,10 +65,10 @@ public struct IslandParts {
         IslandParts(part: part)
     }
 
-    /// The place of a field of the value at `place`, which `get` reads and `set` makes a value
-    /// of with the field changed.
+    /// The place of a field of the value at `place`, of its `variant`, which `get` reads and `set`
+    /// makes a value of with the field changed.
     public static func field<Record, Field>(
-        _ place: IslandPlace, _ codec: IslandCodec<Field>,
+        _ place: IslandPlace, _ codec: IslandCodec<Field>, variant: Swift.Int = 0,
         get: @escaping (Record) -> Field, set: @escaping (Record, Field) -> Record
     ) -> IslandPlace {
         IslandPlace(
@@ -65,7 +77,7 @@ public struct IslandParts {
                 guard let field = left as? Field else { fatalError("rydshift: a field of the island's place took a \(Swift.type(of: left))") }
                 place.put(set(place.held(Record.self), field))
             },
-            parts: codec.parts)
+            parts: codec.parts, variant: variant)
     }
 }
 
@@ -113,6 +125,11 @@ extension IslandParts {
             },
             range: { (place: IslandPlace, start: Swift.Int, count: Swift.Int) -> Any? in
                 run(place.held(Holder.self)).window(start..<(start + count))
+            },
+            element: { (place: IslandPlace, index: Swift.Int, laid: IslandLentRow) -> PlaceAddress? in
+                guard case .row(let row) = laid else { return nil }
+                let slice = run(place.held(Holder.self))
+                return slice.elementPlace(slice.start + index, row)
             })
     }
 
@@ -124,14 +141,33 @@ extension IslandParts {
             parts: codec.parts)
     }
 
-    /// The parts of a collection, each the place the `index`th of what `places` lists is.
+    /// The parts of a collection, each the place the `index`th of what `places` lists is, or of
+    /// what `keys` do, which nothing is lent to change; `lying` says where one lies.
+    static func listed<Collection, Held, Key>(
+        _ collection: Collection.Type, _ codec: IslandCodec<Held>,
+        _ places: @escaping (Collection, Swift.Int) -> MutRef<Held>?,
+        keys: (codec: IslandCodec<Key>, places: (Collection, Swift.Int) -> Key?),
+        lying: @escaping (Collection, Swift.Int, IslandLentRow) -> PlaceAddress?
+    ) -> IslandParts {
+        IslandParts(
+            part: { (place: IslandPlace, index: Swift.Int) -> IslandPlace? in
+                let held = place.held(Collection.self)
+                if let found = places(held, index) { return referred(found, codec) }
+                guard let key = keys.places(held, index) else { return nil }
+                return IslandPlace(read: { key }, write: { _ in }, parts: keys.codec.parts)
+            },
+            element: { (place: IslandPlace, index: Swift.Int, row: IslandLentRow) -> PlaceAddress? in
+                lying(place.held(Collection.self), index, row)
+            })
+    }
+
+    /// The parts of a collection of one type of elements.
     static func listed<Collection, Held>(
         _ collection: Collection.Type, _ codec: IslandCodec<Held>,
-        _ places: @escaping (Collection, Swift.Int) -> MutRef<Held>?
+        _ places: @escaping (Collection, Swift.Int) -> MutRef<Held>?,
+        lying: @escaping (Collection, Swift.Int, IslandLentRow) -> PlaceAddress?
     ) -> IslandParts {
-        IslandParts(part: { (place: IslandPlace, index: Swift.Int) -> IslandPlace? in
-            places(place.held(Collection.self), index).map { referred($0, codec) }
-        })
+        listed(collection, codec, places, keys: (codec, { _, _ in nil }), lying: lying)
     }
 
     /// The parts of an array, whose place is the array's own.

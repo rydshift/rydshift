@@ -192,7 +192,7 @@ extension IslandCodecs {
             parts: IslandParts.fields { (place: IslandPlace, _: Swift.Int) -> IslandPlace? in
                 guard place.held(Payload?.self) != nil else { return nil }
                 return IslandParts.field(
-                    place, payload,
+                    place, payload, variant: 1,
                     get: { (option: Payload?) -> Payload in
                         guard let held = option else { fatalError("rydshift: an option the island's place names holds nothing") }
                         return held
@@ -253,7 +253,7 @@ extension IslandCodecs {
                         set: { (_: RustResult<Held, Failure>, left: Held) -> RustResult<Held, Failure> in .ok(left) })
                 case .err:
                     return IslandParts.field(
-                        place, err,
+                        place, err, variant: 1,
                         get: { (outcome: RustResult<Held, Failure>) -> Failure in
                             guard case .err(let failure) = outcome else { fatalError("rydshift: a result the island's place names changed side") }
                             return failure
@@ -305,6 +305,8 @@ extension IslandCodecs {
                     read: { boxed.value },
                     write: { (left: Any) in if let left = left as? Inner { boxed.value = left } },
                     parts: inner.parts)
+            }, boxed: { (place: IslandPlace) -> PlaceAddress? in
+                RawPointers.placeAddress(ofBox: place.held(Box<Inner>.self))
             }))
     }
 

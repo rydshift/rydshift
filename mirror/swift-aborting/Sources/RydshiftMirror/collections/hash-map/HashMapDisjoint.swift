@@ -3,7 +3,7 @@
 // one entry (`RawTable::get_disjoint_mut`).
 
 extension HashMap {
-    private func disjoint<
+    func disjoint<
         Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(

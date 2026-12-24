@@ -27,6 +27,21 @@ extension RawPointers {
             guard let pointer else { return nil }
             return Placement(pointer, address: address(pointer))
         }
+
+        /// `pointer as *mut Outer`, where `Outer` is a struct that holds the slice in its last
+        /// field beside fields that take no bytes: the elements read as the struct `made` around
+        /// them and written as the `field` that holds them, where they are, which lies where the
+        /// first element does.
+        public static func wrapped<Outer>(
+            _ pointer: MutSlice<Element>?, in made: @escaping (ArraySlice<Element>) -> Outer,
+            field: @escaping (Outer) -> ArraySlice<Element>
+        ) -> MutRef<Outer>? {
+            guard let pointer else { return nil }
+            let elements = pointer.laidOut(ElementRow(Kind.rust)).lent
+            return MutRef(
+                read: { made(elements.value) }, write: { elements.value = field($0) },
+                exchange: nil, placeAddress: elements.placeAddress)
+        }
     }
 
     /// `fmt::Pointer` of a reference to a slice that keeps where its elements lie.

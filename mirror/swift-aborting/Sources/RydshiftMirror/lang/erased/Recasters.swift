@@ -192,6 +192,37 @@ public enum ResultRecaster<Ok: Recaster, Err: Recaster>: Recaster {
     }
 }
 
+/// A `Cow`, what it borrows made by `Lent` and what it owns by `Owned`.
+public enum CowRecaster<Lent: Recaster, Owned: Recaster>: Recaster {
+    public typealias Held = Cow<Lent.Held, Owned.Held>
+    public typealias Target = Cow<Lent.Target, Owned.Target>
+
+    public static func made(_ held: Held) -> Target { held.crossed(Lent.made, Owned.made) }
+
+    public static func back(_ target: Target) -> Held { target.crossed(Lent.back, Owned.back) }
+
+    public static func placed(_ held: Held) -> Target { held.crossed(Lent.placed, Owned.placed) }
+
+    public static func placedBack(_ target: Target) -> Held {
+        target.crossed(Lent.placedBack, Owned.placedBack)
+    }
+}
+
+/// A window of a slice that generic code holds as the `MutRef` of its run, and that code naming
+/// its elements holds as its `MutSlice`: the same window either way.
+public enum LentSliceRecaster<Element>: Recaster {
+    public typealias Held = MutRef<ArraySlice<Element>>
+    public typealias Target = MutSlice<Element>
+
+    public static func made(_ held: Held) -> Target { MutSlice(slice: held) }
+
+    public static func back(_ target: Target) -> Held { target.genericPlace }
+
+    public static func placed(_ held: Held) -> Target { made(held) }
+
+    public static func placedBack(_ target: Target) -> Held { back(target) }
+}
+
 /// A `&mut`, the same place read made by `Part` as a value in a place, whose objects are views of
 /// the place's, and written made back.
 public enum MutRefRecaster<Part: Recaster>: Recaster {
@@ -239,21 +270,19 @@ where Through.Held == Glue.Value {
 }
 
 extension MutRef {
-    /// This place as one of `Other`: what reads it reads the value made by `toward`, and what
+    /// This place as one of `Other`, which lies where this one does: what reads it reads the value made by `toward`, and what
     /// writes it writes the value made back by `back`, an object of the runtime's taken in place.
     public func crossed<Other>(
         _ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element
     ) -> MutRef<Other> {
         let source = self
-        guard let exchange else {
-            return MutRef<Other>(
-                get: { toward(source.value) },
-                set: { (written: Other) in source.value = back(written) })
+        let exchanging = exchange.map { (exchange: @escaping (Element) -> Element) in
+            { (written: Other) -> Other in toward(exchange(back(written))) }
         }
         return MutRef<Other>(
-            get: { toward(source.value) },
-            set: { (written: Other) in source.value = back(written) },
-            exchange: { (written: Other) in toward(exchange(back(written))) })
+            read: { toward(source.value) },
+            write: { (written: Other) in source.value = back(written) },
+            exchange: exchanging, placeAddress: placeAddress)
     }
 }
 

@@ -7,30 +7,40 @@
 
 extension LinkedSubject {
     /// Asks the island `act` of a cell another thread may reach: none where the loan is over,
-    /// once the value is home.
+    /// once the value is home. A cell is lent from when its call writes it, before the island has
+    /// it, so one the island does not know is asked for again until it is there or home.
     func asked<Answer>(
         _ act: IslandCellAct, _ write: (inout IslandWriter) -> Void,
         _ read: (inout IslandReader) -> Answer
     ) -> Answer? {
-        let answer: Answer?
-        if Threads.current().id == lender {
-            answer = cells.acted(number, act, write, read)
-        } else {
-            answer = cells.answered { () -> Answer? in
-                var writer = Island.begin()
-                writer.number(number)
-                writer.number(act.rawValue)
-                write(&writer)
-                var reader = Island.asked(cells.entries, writer) { cells.entries.cellAct() }
-                guard reader.tag(of: "whether a cell is lent") else { return nil }
-                let answer = read(&reader)
-                reader.finish()
-                return answer
+        if Threads.current().id == lender, let answer = cells.acted(number, act, write, read) { return answer }
+        while true {
+            if Threads.current().id != lender, let answer = answered(act, write, read) { return answer }
+            let gone = homing.locked { () -> Swift.Bool in
+                if live { _ = homing.wait(seconds: 0, nanoseconds: 200_000) }
+                return !live
             }
+            if gone { return nil }
         }
-        // Another thread's call may be sending it home.
-        if answer == nil { homing.locked { while live { homing.wait() } } }
-        return answer
+    }
+
+    /// Asks the island `act` from a thread other than the one that lent the cell: none where the
+    /// island has no such cell now.
+    private func answered<Answer>(
+        _ act: IslandCellAct, _ write: (inout IslandWriter) -> Void,
+        _ read: (inout IslandReader) -> Answer
+    ) -> Answer? {
+        cells.answered { () -> Answer? in
+            var writer = Island.begin()
+            writer.number(number)
+            writer.number(act.rawValue)
+            write(&writer)
+            var reader = Island.asked(cells.entries, writer) { cells.entries.cellAct() }
+            guard reader.tag(of: "whether a cell is lent") else { return nil }
+            let answer = read(&reader)
+            reader.finish()
+            return answer
+        }
     }
 
     /// Marks the value home, for any thread that waits for it.
@@ -47,6 +57,8 @@ extension LinkedSubject {
         // The island's whole answer is whether the cell is lent, which `asked` reads.
         let lent: Swift.Bool? = asked(.loan, { (_: inout IslandWriter) in }) { (_: inout IslandReader) in true }
         guard lent != nil else { return }
+        // What the call changes may hold the cell, which comes back by its number.
+        current.name(numbered, number)
         let depth = ThreadState.current.callingIsland
         current.loans.append((depth, { self.unloaned(numbered) }))
     }
@@ -76,6 +88,13 @@ extension LinkedSubject {
 }
 
 extension IslandCells {
+    /// Lets go of the cells that came home of the call before the one about to be made.
+    static func begin() {
+        let state = ThreadState.current
+        guard state.callingIsland == 0 else { return }
+        for cells in state.islandCells.values { cells.cameHome.removeAll() }
+    }
+
     /// Gives back the loans taken for calls `depth` or deeper into islands, which are over.
     func unloan(from depth: Swift.Int) {
         guard !loans.isEmpty else { return }

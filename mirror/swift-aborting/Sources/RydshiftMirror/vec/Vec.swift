@@ -16,7 +16,16 @@ public final class Vec<Held> {
     /// The slots past its length, once code reached them (`Spare.swift`).
     var spare: AnyObject? = nil
     /// Where its elements lie, once the program reads where (`ElementPlaces.swift`).
-    lazy var elementsLying = ElementLying()
+    var elementsLying: ElementLying {
+        get {
+            if let heldLying { return heldLying }
+            let made = ElementLying()
+            heldLying = made
+            return made
+        }
+        set { heldLying = newValue }
+    }
+    var heldLying: ElementLying? = nil
 
     @inlinable public var elements: [Held] {
         _read { yield storedElements }

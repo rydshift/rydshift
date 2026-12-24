@@ -159,7 +159,7 @@ extension Ref {
 
 extension RefMut {
     public func crossed<Other>(_ crossing: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element) -> RefMut<Other> {
-        RefMut<Other>(place: crossedPlace(place, crossing, back), release: release)
+        RefMut<Other>(place: place.crossed(crossing, back), release: release)
     }
 }
 

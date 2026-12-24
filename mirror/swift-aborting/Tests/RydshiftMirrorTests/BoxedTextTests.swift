@@ -14,7 +14,7 @@ import Testing
 }
 
 @Test func aCloneOfBoxedTextLiesElsewhereAndAnEmptyOneNowhere() throws {
-    let boxed = RustString.placedIntoBoxedStr(RustString(bytes: Array("boxed".utf8)))
+    let boxed = RustString(bytes: Array("boxed".utf8)).intoBoxedStr()
     let start = try #require(boxed.value.placedAt)
     let copy = RustString.BoxedTextClone.clone(boxed, at: StdLocations.current.library.boxCloneValue)
     #expect(copy.value == boxed.value)
@@ -26,7 +26,7 @@ import Testing
 }
 
 @Test func aStringOfBoxedTextLiesWhereTheBoxsTextDid() throws {
-    let boxed = RustString.placedIntoBoxedStr(RustString(bytes: Array("kept".utf8)))
+    let boxed = RustString(bytes: Array("kept".utf8)).intoBoxedStr()
     let start = try #require(boxed.value.placedAt)
     let made = RustString.OfBoxedText.from(boxed)
     #expect(made.str.placedAt == start)

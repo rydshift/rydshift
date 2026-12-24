@@ -70,6 +70,10 @@ final class IslandCells {
     /// into islands each was taken.
     var loans: [(depth: Swift.Int, end: () -> Void)] = []
 
+    /// What the numbers of the cells that came home of the last call name, held until the next: what
+    /// that call changes or gives back may refer to one, which is the program's own again.
+    var cameHome: [any NumberedCell] = []
+
     /// The cells whose values the program has for as long as it borrows them, by number.
     var borrowed: [UInt64: any BorrowedCell] = [:]
 
@@ -119,6 +123,7 @@ final class IslandCells {
                     fatalError("rydshift: an island sent home a cell the program never lent it")
                 }
                 home.numbered.home(&reader)
+                cameHome.append(home.numbered)
             }
         }
     }

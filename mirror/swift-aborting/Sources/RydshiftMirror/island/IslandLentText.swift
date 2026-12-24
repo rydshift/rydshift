@@ -80,10 +80,12 @@ extension IslandWriter {
     }
 
     /// Writes how many `elements` there are, with the array storage they are in where the call
-    /// places what it lends.
-    mutating func runLength<Element>(_ elements: ArraySlice<Element>) {
+    /// places what it lends, which it gives.
+    @discardableResult
+    mutating func runLength<Element>(_ elements: ArraySlice<Element>) -> UInt64? {
         guard placesText, let start = Self.lying(elements) else {
-            return length(elements.count)
+            length(elements.count)
+            return nil
         }
         let first = Swift.UInt(bitPattern: elements.startIndex)
         number(checkedLength(elements.count) | placedRun)
@@ -92,6 +94,7 @@ extension IslandWriter {
         number(allocation)
         number(UInt64(first))
         lentTexts.lent(allocation, run: elements)
+        return allocation
     }
 
     /// Where the first of `elements` lies in their storage, or none where they have none.

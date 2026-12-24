@@ -37,3 +37,11 @@ private typealias Words = RawPointers.Elements<Int32, Word>
     #expect(unerased?.value == text.value)
     #expect(RawPointers.Text.unerased(nil) == nil)
 }
+
+@Test func aUnitPointerIsErasedAndKeepsWhereTheUnitLies() {
+    let place = RawPointers.storage(4)
+    let erased = RawPointers.erasedUnit(RawPointers.fixed((), at: place))
+    #expect(RawPointers.Erased.address(erased) == place.address)
+    #expect(RawPointers.unitPlace(erased).placeAddress?.address == place.address)
+    #expect(RawPointers.Erased.address(RawPointers.erasedUnit(RawPointers.unit())) == 1)
+}

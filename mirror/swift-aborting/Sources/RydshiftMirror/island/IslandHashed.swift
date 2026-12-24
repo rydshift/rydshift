@@ -154,10 +154,18 @@ extension IslandCodecs {
                     held, { (key: Key) in keys.hashOf(held, key) }, keys.keyEq, table)
             },
             // What builds its hashers, then each key and its value.
-            parts: IslandParts.listed(HashMap<Key, Payload, State>.self, value) { (map: HashMap<Key, Payload, State>, index: Swift.Int) in
+            parts: IslandParts.listed(HashMap<Key, Payload, State>.self, value, { (map: HashMap<Key, Payload, State>, index: Swift.Int) in
                 let values = map.valuesMut().items
                 return index >= 2 && index % 2 == 0 && index / 2 - 1 < values.count ? values[index / 2 - 1] : nil
-            })
+            }, keys: (key, { (map: HashMap<Key, Payload, State>, index: Swift.Int) -> Key? in
+                let full = map.table.fullIndices()
+                return index % 2 == 1 && index / 2 < full.count ? map.table.item(full[index / 2]).key : nil
+            }), lying: { (map: HashMap<Key, Payload, State>, index: Swift.Int, row: IslandLentRow) -> PlaceAddress? in
+                let full = map.table.fullIndices()
+                guard case .entries(let entry) = row, index > 0, (index - 1) / 2 < full.count else { return nil }
+                let bucket = full[(index - 1) / 2]
+                return map.table.entryPlace(bucket, entry).at(index % 2 == 1 ? entry.key : entry.value)
+            }))
     }
 
     /// `HashSet<T, S>`: the map of its elements.
@@ -172,6 +180,16 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> HashSet<Element, State> in
                 HashSet(map.decode(&reader))
-            })
+            },
+            // What builds its hashers, then each element, a key of the map.
+            parts: IslandParts.listed(HashSet<Element, State>.self, element, { (set: HashSet<Element, State>, index: Swift.Int) in
+                let full = set.map.table.fullIndices()
+                guard index > 0, index <= full.count else { return nil }
+                return RawPointers.fixed(set.map.table.item(full[index - 1]).key)
+            }, lying: { (set: HashSet<Element, State>, index: Swift.Int, row: IslandLentRow) -> PlaceAddress? in
+                let full = set.map.table.fullIndices()
+                guard case .entries(let entry) = row, index > 0, index <= full.count else { return nil }
+                return set.map.table.entryPlace(full[index - 1], entry).at(entry.key)
+            }))
     }
 }

@@ -14,6 +14,22 @@ extension Elements {
     }
 }
 
+extension Elements {
+    /// `as_slice` of a vector's `IntoIter`: the window of the elements it has not given, where they lie
+    /// in the vector's buffer, laid out in `row`s.
+    public func placedSlice(_ row: ElementRow) -> MutSlice<Item> {
+        let left = elements[front..<back]
+        let lying = buffer?.lying ?? ElementLying()
+        buffer?.lying = lying
+        let slots = Swift.max(Swift.Int(clamping: buffer?.cap ?? 0), elements.endIndex)
+        return MutSlice(slice: RawPointers.fixed(left, at: row.element(lying, front, of: slots))).laidOut(row)
+    }
+
+    /// `as_slice` of a slice's `Iter` that gives the place of each element: the window of those it has
+    /// not given, as its slice was.
+    public func heldSlice<Subject>() -> MutSlice<Subject> where Item == MutRef<Subject> { intoSlice() }
+}
+
 /// `AsRef<[T]>` of a slice's `IterMut` of values the runtime lends by their places.
 public enum PlacesAsSlice<Element>: AsRefWitness {
     public typealias Value = Elements<MutRef<Element>>

@@ -6,6 +6,7 @@ public enum Island {
     /// Calls an export whose values cross as themselves, and gives what it gave back.
     public static func call<Answer>(_ entries: IslandEntries, _ export: () -> Answer) -> Answer {
         entered(entries)
+        IslandCells.begin()
         let answer = calling(export)
         defer { IslandCells.settle() }
         ended(entries, outcome(entries))
@@ -63,6 +64,7 @@ public enum Island {
         // Routed before the arguments are handed: what waits on standard output crosses through
         // the same buffer.
         entered(entries)
+        IslandCells.begin()
         defer { IslandCells.settle() }
         return asked(entries, writer, export)
     }
@@ -80,7 +82,9 @@ public enum Island {
         hand(entries, writer)
         calling(export)
         ended(entries, outcome(entries))
-        return answer(entries)
+        var reader = answer(entries)
+        if let lent = writer.lentValues { reader.givenLentValues(lent, writer.lentLayouts) { IslandLinks.lent(entries.key.description, $0) } }
+        return reader
     }
 
     /// A call whose function is lent places to change. The island writes them back before its
@@ -91,6 +95,7 @@ public enum Island {
         _ changed: (inout IslandReader) -> Void
     ) -> IslandReader {
         entered(entries)
+        IslandCells.begin()
         let state = ThreadState.current
         state.lentTexts.append(writer.lentTexts)
         defer { state.lentTexts.removeLast() }
@@ -102,6 +107,7 @@ public enum Island {
         switch outcome(entries) {
         case .returned:
             var reader = answer(entries)
+            if let lent = writer.lentValues { reader.givenLentValues(lent, writer.lentLayouts) { IslandLinks.lent(entries.key.description, $0) } }
             changed(&reader)
             return reader
         case .panicked:

@@ -103,10 +103,17 @@ extension IslandCodecs {
                 return map
             },
             // Each key and its value, of which only the value is ever lent to change.
-            parts: IslandParts.listed(BTreeMap<Key, Payload>.self, value) { (map: BTreeMap<Key, Payload>, index: Swift.Int) in
+            parts: IslandParts.listed(BTreeMap<Key, Payload>.self, value, { (map: BTreeMap<Key, Payload>, index: Swift.Int) in
                 let values = map.valuesMut().items
                 return index % 2 == 1 && index / 2 < values.count ? values[index / 2] : nil
-            })
+            }, keys: (key, { (map: BTreeMap<Key, Payload>, index: Swift.Int) -> Key? in
+                let handles = map.handles
+                return index % 2 == 0 && index / 2 < handles.count ? handles[index / 2].key : nil
+            }), lying: { (map: BTreeMap<Key, Payload>, index: Swift.Int, row: IslandLentRow) -> PlaceAddress? in
+                let handles = map.handles
+                guard case .nodes(let node) = row, index / 2 < handles.count else { return nil }
+                return map.entryPlace(handles[index / 2], node, key: index % 2 == 0)
+            }))
     }
 
     /// `BTreeSet<T>`: the map of its elements.
@@ -121,6 +128,14 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> BTreeSet<Element> in
                 BTreeSet(map.decode(&reader))
-            })
+            },
+            parts: IslandParts.listed(BTreeSet<Element>.self, element, { (set: BTreeSet<Element>, index: Swift.Int) in
+                let handles = set.map.handles
+                return index < handles.count ? RawPointers.fixed(handles[index].key) : nil
+            }, lying: { (set: BTreeSet<Element>, index: Swift.Int, row: IslandLentRow) -> PlaceAddress? in
+                let handles = set.map.handles
+                guard case .nodes(let node) = row, index < handles.count else { return nil }
+                return set.map.entryPlace(handles[index], node, key: true)
+            }))
     }
 }

@@ -5,14 +5,6 @@
 // so what an operation changes is held as this side holds it. A view of a writer lent mutably
 // shares its buffer and writes through the original's own.
 
-/// `place`, of one side's value, as the place of the other side's: read through `back` and
-/// written through `toward`.
-func crossedPlace<Held, Other>(
-    _ place: MutRef<Other>, _ back: @escaping (Other) -> Held, _ toward: @escaping (Held) -> Other
-) -> MutRef<Held> {
-    MutRef(get: { back(place.value) }, set: { (written: Held) in place.value = toward(written) })
-}
-
 extension Cursor {
     public func crossed<Crossed, Failure: Swift.Error>(
         _ each: (Element) throws(Failure) -> Crossed
@@ -53,16 +45,16 @@ extension BufWriter {
         BufWriter<Other>(
             inner: toward(inner), buf: buf, panicked: panicked,
             write: { (place: MutRef<Other>, bytes: ArraySlice<UInt8>) in
-                self.writeInner(crossedPlace(place, back, toward), bytes)
+                self.writeInner(place.crossed(back, toward), bytes)
             },
             writeAll: { (place: MutRef<Other>, bytes: ArraySlice<UInt8>) in
-                self.writeAllInner(crossedPlace(place, back, toward), bytes)
+                self.writeAllInner(place.crossed(back, toward), bytes)
             },
             flush: { (place: MutRef<Other>) in
-                self.flushInner(crossedPlace(place, back, toward))
+                self.flushInner(place.crossed(back, toward))
             },
             writeVectored: { (place: MutRef<Other>, buffers: ArraySlice<ArraySlice<UInt8>>) in
-                self.writeVectoredInner(crossedPlace(place, back, toward), buffers)
+                self.writeVectoredInner(place.crossed(back, toward), buffers)
             },
             isWriteVectored: { (held: Other) in self.isWriteVectoredInner(back(held)) })
     }
@@ -94,7 +86,7 @@ extension IoBytes {
                 crossedDrop(dropping, back)
             },
             read: { (place: MutRef<Other>, buf: MutSlice<UInt8>) in
-                self.read(crossedPlace(place, back, toward), buf)
+                self.read(place.crossed(back, toward), buf)
             },
             hint: { (held: Other) in self.hint(back(held)) })
     }
@@ -110,7 +102,7 @@ extension IoLines {
                 crossedDrop(dropping, back)
             },
             readLine: { (place: MutRef<Other>, line: RustString) in
-                self.readLine(crossedPlace(place, back, toward), line)
+                self.readLine(place.crossed(back, toward), line)
             })
     }
 }
@@ -126,7 +118,7 @@ extension IoSplit {
             },
             delimiter: delimiter,
             readUntil: { (place: MutRef<Other>, byte: UInt8, run: Vec<UInt8>) in
-                self.readUntil(crossedPlace(place, back, toward), byte, run)
+                self.readUntil(place.crossed(back, toward), byte, run)
             })
     }
 }
