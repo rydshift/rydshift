@@ -94,6 +94,10 @@ pub(in super::super) fn field(name: &str) -> Option<&'static str> {
 }
 
 /// Panics at the location the closure that calls it is handed.
+#[expect(
+    clippy::panic,
+    reason = "the oracle records where a tracked panic is reported, which this raises"
+)]
 #[track_caller]
 fn fail<Value>() -> Value {
     panic!("location oracle probe")

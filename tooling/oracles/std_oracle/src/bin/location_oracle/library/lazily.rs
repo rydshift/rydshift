@@ -7,6 +7,10 @@ use std::sync::LazyLock;
 use super::super::record_caught;
 
 /// Panics at the location the closure that calls it is handed.
+#[expect(
+    clippy::panic,
+    reason = "the oracle records where a tracked panic is reported, which this raises"
+)]
 #[track_caller]
 fn fail<Value>() -> Value {
     panic!("location oracle probe")

@@ -148,21 +148,18 @@ fn non_zero_sites() -> io::Result<()> {
     site("fnMutCallMut", 8, 1, || called_by_fn_mut(tracked_value))?;
     site("fnOnceCallOnce", 8, 1, || called_by_fn_once(tracked_value))?;
     // A borrow of a tracked closure reports the line of the borrow's impl that forwards the call.
-    site("fnRefCall", 8, 1, || called_by_fn(&tracked_closure()))?;
-    site(
-        "fnRefCallMut",
-        8,
-        1,
-        || called_by_fn_mut(&tracked_closure()),
-    )?;
+    site("fnRefCall", 8, 1, || called_by_fn::<&_>(&tracked_closure()))?;
+    site("fnRefCallMut", 8, 1, || {
+        called_by_fn_mut::<&_>(&tracked_closure())
+    })?;
     site("fnRefCallOnce", 8, 1, || {
-        called_by_fn_once(&tracked_closure())
+        called_by_fn_once::<&_>(&tracked_closure())
     })?;
     site("fnMutRefCallMut", 8, 1, || {
         called_by_fn_mut(&mut tracked_closure())
     })?;
     site("fnMutRefCallOnce", 8, 1, || {
-        called_by_fn_once(&mut tracked_closure())
+        called_by_fn_once::<&mut _>(&mut tracked_closure())
     })?;
     // `AssertUnwindSafe`'s `FnOnce` calls what it holds on a line of its own.
     site("assertUnwindSafeCallOnce", 8, 1, || {
@@ -331,15 +328,15 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
     )
 }
 
-fn called_by_fn(called: impl Fn()) {
+fn called_by_fn<Called: Fn()>(called: Called) {
     called();
 }
 
-fn called_by_fn_mut(mut called: impl FnMut()) {
+fn called_by_fn_mut<Called: FnMut()>(mut called: Called) {
     called();
 }
 
-fn called_by_fn_once(called: impl FnOnce()) {
+fn called_by_fn_once<Called: FnOnce()>(called: Called) {
     called();
 }
 

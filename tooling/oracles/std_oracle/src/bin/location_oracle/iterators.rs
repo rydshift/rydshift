@@ -27,7 +27,7 @@ pub(super) const UNREACHABLE: &[&str] = &["iteratorCountAdd", "iteratorPositionA
 
 /// The oracle field of an iterators site.
 pub(super) fn field(name: &str) -> Option<&'static str> {
-    called::field(name).or_else(|| same_named_fields!("iterators", name;
+    called::field(name).or(same_named_fields!("iterators", name;
         "integerSumI8Overflow", "integerSumI16Overflow", "integerSumI32Overflow",
         "integerSumI64Overflow", "integerSumI128Overflow", "integerSumIsizeOverflow",
         "integerSumU8Overflow", "integerSumU16Overflow", "integerSumU32Overflow",
