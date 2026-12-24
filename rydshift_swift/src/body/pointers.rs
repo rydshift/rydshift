@@ -106,6 +106,10 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        // A shared borrow of a trait object is the object (`&*shape` is `shape`), as its pointer is.
+        if let Type::TraitObject(_) = &operand.ty {
+            return self.value(operand, out);
+        }
         let Type::Reference { mutable, pointee } = &operand.ty else {
             self.module
                 .error(span, "rydshift: a raw pointer made of no reference");

@@ -229,6 +229,10 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The pointer `operand`, a reference, is made, without where its place lies.
     fn unplaced_pointer(&self, operand: &Expression, span: SpanId) -> JsExpression<'a> {
+        // A shared borrow of a trait object is the object (`&*shape` is `shape`), as its pointer is.
+        if let Type::TraitObject(_) = &operand.ty {
+            return self.compile_expr(operand);
+        }
         let Type::Reference { mutable, pointee } = &operand.ty else {
             return self.rejected(span, "rydshift: a raw pointer made of no reference");
         };

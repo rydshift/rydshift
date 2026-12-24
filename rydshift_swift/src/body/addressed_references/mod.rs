@@ -249,13 +249,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return viewed;
             }
             if let Type::Slice(_) = pointee.as_ref() {
-                let value = self.value(place, out)?;
-                return Some(self.unplaced_addressed(
-                    unplaced_slice(value),
-                    pointee,
-                    keeping,
-                    span,
-                ));
+                return self.borrowed_slice(inner, place, (pointee, keeping), out);
             }
             let within = self.place_within(inner.span);
             let lying = self.borrowed_address(inner, place, within);

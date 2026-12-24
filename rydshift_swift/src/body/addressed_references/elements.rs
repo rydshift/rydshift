@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use super::super::Lowering;
 use super::super::references::without_copy;
 use super::bounded::bounded;
-use super::fixed;
+use super::{fixed, unplaced_slice};
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 
@@ -45,6 +45,33 @@ fn borrowed_vector(base: &Expression) -> &Expression {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// `borrow`, `&place` of the slice `pointee`: where it ends a struct, the `MutSlice` of the
+    /// field placed where the driver lays it out in the struct's referent, and otherwise a slice
+    /// of no place, which a use that reads its address refuses.
+    pub(super) fn borrowed_slice(
+        &mut self,
+        borrow: &'ir Expression,
+        place: &'ir Expression,
+        (pointee, keeping): (&Type, Keeping),
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let lying = self.borrowed_address(borrow, place, self.place_within(borrow.span));
+        let value = self.value(place, out)?;
+        Some(match lying {
+            Some(lying) => Runtime::MutSlice.value().call_labelled(
+                "slice",
+                Runtime::RawPointers.value().member("fixed").call_with(vec![
+                    Argument::unlabelled(value),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: lying,
+                    },
+                ]),
+            ),
+            None => self.unplaced_addressed(unplaced_slice(value), pointee, keeping, borrow.span),
+        })
+    }
+
     /// `expression`, a shared reference to the slice `pointee` the crate reads the address of,
     /// as the `MutSlice` of where its elements lie, where it is made of where they do: a range
     /// of a reference that keeps that, or an array borrowed whole. `None` for any other.
