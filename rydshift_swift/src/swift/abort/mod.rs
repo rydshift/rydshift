@@ -128,6 +128,7 @@ fn declaration(declaration: Declaration) -> Declaration {
                 .into_iter()
                 .map(|declared| Case {
                     name: declared.name,
+                    indirect: declared.indirect,
                     fields: declared
                         .fields
                         .into_iter()

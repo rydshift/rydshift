@@ -14,6 +14,11 @@ and sees each projection as that parameter, equal to its witness's where a bound
 trait impl's witness is generic at each its bounds do not prove, and at its glue, which a proof
 reads from the type it proves the trait of. An impl of no trait extends its type.
 
+A type that holds a value of its own type where Swift lays it out, as a scope that borrows the one
+around it does, holds that behind an object: an enum's case is `indirect`, and a struct stores the
+field in the runtime's `Apart` beside a computed property of the field's name
+(`items/recursive.rs`).
+
 ## References and places
 
 A shared reference is the value it refers to, and a `&mut` of a place the runtime's `MutRef`, which

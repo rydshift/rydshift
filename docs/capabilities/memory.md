@@ -4,6 +4,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 
 | Fixture | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
+| `fixtures::borrowed_chains` | held | held | not held | not held |
 | `fixtures::borrowed_wrappers` | held | held | not held | not held |
 | `fixtures_addresses::boxed_round_trips` | held | held | not held | not held |
 | `fixtures_addresses::boxes_held_alike` | held | held | not held | not held |
@@ -52,6 +53,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::usize_limits` | held | held | not held | not held |
 | `testground_addresses::addresses_mutable` | held | held | not held | not held |
 | `testground_addresses::addresses_shared` | held | held | not held | not held |
+| `testground::borrowed_scopes` | held | held | not held | not held |
 | `testground::borrows_disjoint` | held | held | not held | not held |
 | `testground::deep_bits` | held | held | not held | not held |
 | `testground::derefs_called` | held | held | not held | not held |

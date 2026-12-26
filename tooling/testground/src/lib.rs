@@ -75,6 +75,7 @@ pub mod any_objects;
 pub mod assignments;
 pub mod associated_records;
 pub mod basics;
+pub mod borrowed_scopes;
 pub mod borrows_disjoint;
 pub mod bound_impls;
 pub mod bound_overrides;

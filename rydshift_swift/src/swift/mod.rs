@@ -180,10 +180,12 @@ pub enum Relation {
     Conforms,
 }
 
-/// A case of an enum: its name and what it holds, each labelled or not.
+/// A case of an enum: its name and what it holds, each labelled or not, behind an object where it is
+/// `indirect`.
 pub struct Case {
     pub name: String,
     pub fields: Vec<(Option<String>, Type)>,
+    pub indirect: bool,
 }
 
 #[derive(Clone, Debug)]

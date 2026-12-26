@@ -171,7 +171,11 @@ pub(super) fn requirements_text(requirements: &[Requirement]) -> String {
 }
 
 pub(super) fn case_text(case: &Case) -> String {
-    let mut out = String::from("case ");
+    let mut out = String::from(if case.indirect {
+        "indirect case "
+    } else {
+        "case "
+    });
     write_identifier(&mut out, &case.name);
     if !case.fields.is_empty() {
         out.push('(');

@@ -67,6 +67,7 @@ extern crate proc_macro;
 
 // Basic features test modules
 pub mod async_closures;
+pub mod borrowed_chains;
 pub mod concrete_parses;
 pub mod console_test;
 pub mod constructor_fix_test;

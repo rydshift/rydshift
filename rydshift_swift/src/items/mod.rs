@@ -14,6 +14,7 @@ pub(crate) mod objects;
 pub(crate) mod projected;
 pub(crate) mod recast;
 pub(crate) mod recasters;
+mod recursive;
 mod scope;
 pub(crate) mod shims;
 pub(crate) mod signature;

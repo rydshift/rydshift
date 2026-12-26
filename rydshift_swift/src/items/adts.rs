@@ -7,6 +7,7 @@
 //! struct of its handle.
 
 use rydshift_ir::adt::{Adt, AdtKind, Field, Opaque, Pointer, Representation, Variant};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
@@ -16,6 +17,7 @@ use crate::generics::type_params;
 use crate::island::header::c_function;
 use crate::island::wire::HANDLE;
 use crate::items::projected::projected_parameters;
+use crate::items::recursive::{apart, apart_name, stored_apart};
 use crate::runtime::{IslandType, Runtime};
 use crate::swift::{
     Argument, Case, Declaration, Expression, Literal, Param, Requirement, Statement,
@@ -114,6 +116,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         (Some(_) | None, _) => None,
                     };
                     let shape = EnumShape {
+                        symbol: adt.symbol,
                         discriminant: fields.discriminant,
                         variants: &fields.variants,
                         kept,
@@ -154,20 +157,28 @@ impl<'ir> SwiftCodegen<'ir> {
         for (index, field) in variant.fields.iter().enumerate() {
             let field_name = field_name(field, index);
             let ty = self.swift_type(&field.ty, span)?;
-            members.push(Declaration::Stored {
-                name: field_name.clone(),
-                ty: ty.clone(),
-            });
+            // The field of what the struct holds of its own type is stored behind an object.
+            let (stored, value) = if self.holds_itself(adt.symbol, &field.ty) {
+                let stored = apart_name(&field_name);
+                members.extend(stored_apart(&field_name, &ty));
+                (stored, apart(Expression::name(&field_name)))
+            } else {
+                members.push(Declaration::Stored {
+                    name: field_name.clone(),
+                    ty: ty.clone(),
+                });
+                (field_name.clone(), Expression::name(&field_name))
+            };
             params.push(Param {
                 escaping: true,
                 label: field.name.clone(),
-                name: field_name.clone(),
+                name: field_name,
                 ty,
                 inout: false,
             });
             body.push(Statement::Assign {
-                target: Expression::SelfValue.member(&field_name),
-                value: Expression::Name(field_name),
+                target: Expression::SelfValue.member(&stored),
+                value,
             });
         }
         if self.kept_destructor_impl(adt).is_some()
@@ -211,6 +222,7 @@ impl<'ir> SwiftCodegen<'ir> {
         span: Option<rydshift_ir::symbol::SpanId>,
     ) -> Option<Declaration> {
         let EnumShape {
+            symbol,
             discriminant,
             variants,
             kept,
@@ -246,6 +258,10 @@ impl<'ir> SwiftCodegen<'ir> {
             cases.push(Case {
                 name: variant.name.clone(),
                 fields,
+                indirect: variant
+                    .fields
+                    .iter()
+                    .any(|field| self.holds_itself(symbol, &field.ty)),
             });
             which.push(Statement::IfCase {
                 case: variant.name.clone(),
@@ -417,6 +433,7 @@ fn held(
 /// What an enum is made of: its variants, the type of its discriminant, and the type of the
 /// destructor each value keeps, where its `Drop` impl is handed witnesses.
 struct EnumShape<'ir> {
+    symbol: SymbolId,
     discriminant: IntType,
     variants: &'ir [Variant],
     kept: Option<SwiftType>,

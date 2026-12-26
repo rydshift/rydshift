@@ -52,6 +52,7 @@ pub(crate) enum Runtime {
     BinaryHeap,
     PeekMut,
     Boolean,
+    Apart,
     Borrowed,
     BorrowedBack,
     BorrowedBackExact,
