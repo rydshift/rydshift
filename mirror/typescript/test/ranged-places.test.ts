@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { getPlaced as getSetPlaced, elementsPlaced, laidOutElements as laidOutSet, rangePlaced as rangeSetPlaced } from "../src/collections/btree-set/placed.ts";
 import { type BTreeSet, insert as insertSet, newBTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { difference, intersection, symmetricDifference, union } from "../src/collections/btree-set/operations.ts";
-import { insert as insertMap, newBTreeMap } from "../src/collections/btree-map/btree-map.ts";
-import { getPlaced as getMapPlaced, laidOutNodes, rangePlaced as rangeMapPlaced } from "../src/collections/btree-map/placed.ts";
+import { getKeyValueBorrowed as getTreeEntry, insert as insertMap, newBTreeMap } from "../src/collections/btree-map/btree-map.ts";
+import { getKeyValuePlaced as getTreeEntryPlaced, getPlaced as getMapPlaced, laidOutNodes, rangePlaced as rangeMapPlaced } from "../src/collections/btree-map/placed.ts";
+import { getKeyValueBorrowed as getHashEntry } from "../src/collections/hash-map/borrowed.ts";
 import { insert as insertHashMap, newHashMap } from "../src/collections/hash-map/hash-map.ts";
-import { getDisjointPlaced, getPlaced as getHashPlaced, laidOutEntries } from "../src/collections/hash-map/placed.ts";
+import { getDisjointPlaced, getKeyValuePlaced as getHashEntryPlaced, getPlaced as getHashPlaced, laidOutEntries } from "../src/collections/hash-map/placed.ts";
 import { WIDE } from "../src/collections/hash-map/raw/group.ts";
 import { difference as differenceHashSet, insert as insertHashSet, newHashSet, union as unionHashSet } from "../src/collections/hash-set/hash-set.ts";
 import { elementsPlaced as elementsHashPlaced, iterPlaced as iterHashPlaced, laidOutElements as laidOutHashSet } from "../src/collections/hash-set/placed.ts";
@@ -154,5 +155,21 @@ describe("ranged places", () => {
 			if (lent === null || lent === undefined) throw new Error("a key the map holds is found");
 			expect(address(unwrapSome(lent))).toBe(address(unwrapSome(getHashPlaced(map, key, itself, NumberHash, NumberOrd, map.build))));
 		}
+	});
+
+	it("gives the entry a key finds, where its key and value lie where the getters say", () => {
+		const tree = laidOutNodes(newBTreeMap<number, number>(NumberOrd), NODES);
+		insertMap(tree, 3, 30);
+		expect(getTreeEntry(tree, 3, itself, NumberOrd)).toEqual([3, 30]);
+		expect(getTreeEntry(tree, 4, itself, NumberOrd)).toBeNull();
+		const inTree = unwrapSome(getTreeEntryPlaced(tree, 3, itself, NumberOrd, keptPart, keptPart));
+		expect([inTree[0].v, inTree[1].v]).toEqual([3, 30]);
+		expect(address(inTree[1])).toBe(address(unwrapSome(getMapPlaced(tree, 3, itself, NumberOrd))));
+		const table = laidOutEntries(newHashMap<number, number>(NumberHash, NumberOrd, undefined, WIDE), 8n, 4n, 0n, 4n);
+		insertHashMap(table, 5, 50);
+		expect(getHashEntry(table, 5, itself, NumberHash, NumberOrd, table.build)).toEqual([5, 50]);
+		expect(getHashEntry(table, 6, itself, NumberHash, NumberOrd, table.build)).toBeNull();
+		const inTable = unwrapSome(getHashEntryPlaced(table, 5, itself, NumberHash, NumberOrd, table.build, keptPart, keptPart));
+		expect(address(inTable[1]) - address(inTable[0])).toBe(4n);
 	});
 });

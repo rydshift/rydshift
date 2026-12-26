@@ -116,3 +116,29 @@ private func lies(_ lent: MutRef<Number>, in sets: BTreeSet<Number>...) throws -
     #expect(found.map { (value: MutRef<Number>?) in value?.value } == [30, nil, 10])
     #expect(try address(map.getPlaced(3, row)) == address(found[0]))
 }
+
+@Test(.stdLocations) func getKeyValueLendsTheEntryWhereItLies() throws {
+    let tree = BTreeMap<Number, Number>.new(Total.self)
+    let table: HashMap<Number, Number, Seen> = try seenMap(Hashing.self, Same.self, size: 8)
+    for key in Number(1)..<4 {
+        _ = try tree.insert(key, key * 10)
+        _ = try table.insert(key, key * 10)
+    }
+    let row = EntryRow(8, 4, 0, 4)
+    let inTree = try #require(
+        try tree.getKeyValuePlacedBorrowed(
+            2, Itself<Number>.self, Total.self, nodes, { (key: MutRef<Number>) in key },
+            { (value: MutRef<Number>) in value }))
+    #expect(inTree.0.value == 2 && inTree.1.value == 20)
+    #expect(try address(tree.getPlaced(2, nodes)) == address(inTree.1))
+    let inTable = try #require(
+        try table.getKeyValuePlacedBorrowed(
+            3, Itself<Number>.self, Hashing.self, Same.self, SeenBuilding.self, row,
+            { (key: MutRef<Number>) in key }, { (value: MutRef<Number>) in value }))
+    #expect(inTable.0.value == 3 && inTable.1.value == 30)
+    #expect(address(inTable.1) == address(inTable.0) + 4)
+    let missing = try table.getKeyValuePlacedBorrowed(
+        9, Itself<Number>.self, Hashing.self, Same.self, SeenBuilding.self, row,
+        { (key: MutRef<Number>) in key }, { (value: MutRef<Number>) in value })
+    #expect(missing == nil)
+}

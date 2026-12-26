@@ -289,6 +289,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let borrowed_query = matches!(
             call.operation,
             CollectionOperation::Get
+                | CollectionOperation::GetKeyValue
                 | CollectionOperation::GetMut
                 | CollectionOperation::GetDisjointMut
                 | CollectionOperation::Remove

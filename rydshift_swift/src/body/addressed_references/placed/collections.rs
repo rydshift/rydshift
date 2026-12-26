@@ -121,6 +121,7 @@ fn given_parts(kind: CollectionKind, operation: CollectionOperation) -> Option<G
         | CollectionOperation::SymmetricDifference => Given::Keys,
         CollectionOperation::Iter
         | CollectionOperation::IterMut
+        | CollectionOperation::GetKeyValue
         | CollectionOperation::FirstKeyValue
         | CollectionOperation::LastKeyValue
         | CollectionOperation::Range
@@ -144,6 +145,7 @@ fn placed_member(kind: CollectionKind, operation: CollectionOperation) -> Option
         (CollectionKind::BinaryHeap, CollectionOperation::Peek) => "peekPlaced",
         (CollectionKind::BinaryHeap, CollectionOperation::PeekMut) => "peekMutPlaced",
         (_, CollectionOperation::Get | CollectionOperation::GetMut) => "getPlaced",
+        (_, CollectionOperation::GetKeyValue) => "getKeyValuePlacedBorrowed",
         (_, CollectionOperation::Iter | CollectionOperation::IterMut) => "iterPlaced",
         (_, CollectionOperation::Range | CollectionOperation::RangeMut) => "rangePlaced",
         (_, CollectionOperation::GetDisjointMut) => "getDisjointPlaced",
@@ -394,7 +396,11 @@ impl<'ir> Lowering<'ir, '_> {
             operation,
             CollectionOperation::Get | CollectionOperation::GetMut
         );
-        let gets = gets_one || operation == CollectionOperation::GetDisjointMut;
+        let gets = gets_one
+            || matches!(
+                operation,
+                CollectionOperation::GetKeyValue | CollectionOperation::GetDisjointMut
+            );
         let collection = self.value(receiver, out)?;
         let mut handed = Vec::new();
         if gets {

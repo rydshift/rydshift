@@ -19,6 +19,7 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::From => "from",
         CollectionOperation::Insert => "insert",
         CollectionOperation::Get => "get",
+        CollectionOperation::GetKeyValue => "getKeyValue",
         CollectionOperation::GetMut => "getMut",
         CollectionOperation::GetDisjointMut => "getDisjointMut",
         CollectionOperation::GetOrInsertWith => "getOrInsertWith",

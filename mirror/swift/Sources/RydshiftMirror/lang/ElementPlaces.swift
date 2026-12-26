@@ -170,6 +170,24 @@ extension HashMap {
         return place
     }
 
+    /// `get_key_value`, of a key the map's keys borrow as, its key and value as `keyPart` and
+    /// `valuePart` make it of its place.
+    public func getKeyValuePlacedBorrowed<
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Comparing: PartialEqWitness, Building: BuildHasherWitness, KeyPart, ValuePart
+    >(
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ comparing: Comparing.Type, _ building: Building.Type, _ row: EntryRow,
+        _ keyPart: (MutRef<MapKey>) -> KeyPart, _ valuePart: (MutRef<Payload>) -> ValuePart
+    ) throws(Panic) -> (KeyPart, ValuePart)?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
+    {
+        try locatedBorrowed(key, borrowing, hashing, comparing, building).map { (bucket: Swift.Int) in
+            (keyPart(rowKeyPlace(bucket, row)), valuePart(rowValuePlace(bucket, row)))
+        }
+    }
+
     /// `Index` by a key the map's keys borrow as, of the place where the value lies.
     public func indexBorrowedPlaced<
         Query, Borrowing: BorrowWitness, Hashing: HashWitness,
@@ -323,6 +341,20 @@ extension BTreeMap {
         Listed(handles.map { (kv: TreeHandle<MapKey, Payload>) in
             (keyPart(rowKeyPlace(kv, row)), valuePart(rowValuePlace(kv, row)))
         })
+    }
+
+    /// `get_key_value`, of a key the map's keys borrow as, its key and value as `keyPart` and
+    /// `valuePart` make it of its place.
+    public func getKeyValuePlacedBorrowed<
+        Query, Borrowing: BorrowWitness, Ordered: OrdWitness, KeyPart, ValuePart
+    >(
+        _ key: Query, _ borrowing: Borrowing.Type, _ ordered: Ordered.Type, _ row: NodeRow,
+        _ keyPart: (MutRef<MapKey>) -> KeyPart, _ valuePart: (MutRef<Payload>) -> ValuePart
+    ) throws(Panic) -> (KeyPart, ValuePart)?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Ordered.Value == Query {
+        try foundBorrowed(key, borrowing, ordered).map { (kv: TreeHandle<MapKey, Payload>) in
+            (keyPart(rowKeyPlace(kv, row)), valuePart(rowValuePlace(kv, row)))
+        }
     }
 
     /// `first_key_value`, its key and value as `keyPart` and `valuePart` make it of its place.

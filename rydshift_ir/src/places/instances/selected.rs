@@ -61,8 +61,7 @@ impl LinkedOwners {
                             .insert(owner, type_parameters(&function.generics));
                     }
                     Some(Item::Impl(implementation))
-                        if implementation.symbol == owner
-                            && implementation.trait_ref.is_some() =>
+                        if implementation.symbol == owner && implementation.trait_ref.is_some() =>
                     {
                         owners
                             .impls

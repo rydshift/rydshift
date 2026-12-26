@@ -244,6 +244,9 @@ impl<'ir> Lowering<'ir, '_> {
             (Ordered::Map, CollectionOperation::Get) | (Ordered::Set, CollectionOperation::Get) => {
                 called("getBorrowed", borrowed(self, values.next())?).tried()
             }
+            (Ordered::Map, CollectionOperation::GetKeyValue) => {
+                called("getKeyValueBorrowed", borrowed(self, values.next())?).tried()
+            }
             (Ordered::Map, CollectionOperation::GetMut) => called(
                 if objects {
                     "getBorrowed"
@@ -414,6 +417,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::MakeContiguous
                 | CollectionOperation::Insert
                 | CollectionOperation::Get
+                | CollectionOperation::GetKeyValue
                 | CollectionOperation::GetMut
                 | CollectionOperation::Remove
                 | CollectionOperation::RemoveEntry

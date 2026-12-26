@@ -202,6 +202,13 @@ export function getBorrowed<K, V, Q>(
   return result.found ? some(valueAt(result.kv)) : null;
 }
 
+export function getKeyValueBorrowed<K, V, Q>(
+  self: BTreeMap<K, V>, key: Q, borrowing: Borrow<K, Q>, ordered: Ord<Q>,
+): Option<[K, V]> {
+  const result = searchBorrowed(self, key, borrowing, ordered);
+  return result.found ? some([keyAt(result.kv), valueAt(result.kv)]) : null;
+}
+
 export function getMut<K, V>(self: BTreeMap<K, V>, key: K): Option<Ref<V>> {
   const result = search(self, key);
   return result.found ? some(place(result.kv)) : null;

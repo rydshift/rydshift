@@ -126,6 +126,11 @@ fn borrowed() {
         hash_map.get("alpha"),
         hash_map.contains_key("beta")
     );
+    println!(
+        "{:?} {:?}",
+        hash_map.get_key_value("alpha"),
+        hash_map.get_key_value("none")
+    );
     println!("{:?}", hash_map.remove_entry("alpha"));
     let mut hash_set: HashSet<Name, Stable> = HashSet::default();
     hash_set.insert(Name("beta".to_owned()));
@@ -139,6 +144,11 @@ fn borrowed() {
         "{:?} {}",
         tree_map.get("gamma"),
         tree_map.contains_key("delta")
+    );
+    println!(
+        "{:?} {:?}",
+        tree_map.get_key_value("gamma"),
+        tree_map.get_key_value("none")
     );
     println!("{:?}", tree_map.remove_entry("gamma"));
     let mut tree_set = BTreeSet::from([Name("delta".to_owned())]);

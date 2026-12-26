@@ -61,6 +61,7 @@ pub(super) fn given_parts(
     } else if matches!(
         operation,
         CollectionOperation::Iter
+            | CollectionOperation::GetKeyValue
             | CollectionOperation::FirstKeyValue
             | CollectionOperation::LastKeyValue
             | CollectionOperation::Range
@@ -98,6 +99,7 @@ pub(super) fn gives_one(operation: CollectionOperation) -> ObjectsGiven {
     if matches!(
         operation,
         CollectionOperation::Get
+            | CollectionOperation::GetKeyValue
             | CollectionOperation::GetMut
             | CollectionOperation::First
             | CollectionOperation::Last
@@ -131,6 +133,8 @@ pub(super) fn placed_member(
         CollectionOperation::Get | CollectionOperation::GetMut
     ) {
         "getPlaced"
+    } else if operation == CollectionOperation::GetKeyValue {
+        "getKeyValuePlaced"
     } else if linked && operation == CollectionOperation::IterMut {
         "iterMutPlaced"
     } else if matches!(

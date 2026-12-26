@@ -17,6 +17,7 @@ export {
 	storedKey,
 	get,
 	getBorrowed,
+	getKeyValueBorrowed,
 	getMut,
 	getMutBorrowed,
 	remove,

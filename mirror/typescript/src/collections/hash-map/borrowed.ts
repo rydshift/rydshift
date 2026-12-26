@@ -52,6 +52,14 @@ export function getBorrowed<K, V, S, Q>(
   return pair === null ? null : some(pair.value);
 }
 
+export function getKeyValueBorrowed<K, V, S, Q>(
+  self: HashMap<K, V, S>, key: Q, borrowing: Borrow<K, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>,
+): Option<[K, V]> {
+  const pair = locatedBorrowed(self, key, borrowing, hashing, comparing, building);
+  return pair === null ? null : some([pair.key, pair.value]);
+}
+
 export function getMutBorrowed<K, V, S, Q>(
   self: HashMap<K, V, S>, key: Q, borrowing: Borrow<K, Q>, hashing: Hash<Q>,
   comparing: PartialEq<Q>, building: BuildHasher<S>,

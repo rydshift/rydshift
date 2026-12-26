@@ -26,6 +26,11 @@ pub fn main() {
     if let Some(value) = hash_map.get_mut("alpha") {
         *value += 2;
     }
+    println!(
+        "{:?} {:?}",
+        hash_map.get_key_value("alpha"),
+        hash_map.get_key_value("none")
+    );
     println!("{:?}", hash_map.remove_entry("alpha"));
 
     let mut hash_set: HashSet<Key, Stable> = HashSet::default();
@@ -43,6 +48,11 @@ pub fn main() {
     if let Some(value) = tree_map.get_mut("gamma") {
         *value += 3;
     }
+    println!(
+        "{:?} {:?}",
+        tree_map.get_key_value("gamma"),
+        tree_map.get_key_value("none")
+    );
     println!("{:?}", tree_map.remove_entry("gamma"));
 
     let mut tree_set = BTreeSet::new();

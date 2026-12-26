@@ -1,11 +1,13 @@
 //! Methods of maps, sets, deques and heaps by collection and operation.
 
 use oxc_ast::ast::Expression as JsExpression;
+use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation, DequeBound};
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -19,6 +21,39 @@ use super::deque_members::deque_object_member;
 use super::placed_getters::collection_namespace;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// `called`, what a call of `item` makes as `output`, of the type it makes where nothing it is
+    /// given says what that holds: what a call given `nothing`, such as `Vec::new()`, makes, and a
+    /// collection of references whose places the crate keeps, which its records take either way.
+    pub(crate) fn made_typed(
+        &self,
+        called: JsExpression<'a>,
+        item: StdItem,
+        nothing: bool,
+        output: &Type,
+    ) -> JsExpression<'a> {
+        let Type::Std(_, parts) = output else {
+            return called;
+        };
+        let empty = matches!(item, StdItem::CollectionMethod(call) if matches!(
+            call.operation,
+            CollectionOperation::New
+                | CollectionOperation::WithCapacity
+                | CollectionOperation::WithHasher
+                | CollectionOperation::WithCapacityAndHasher
+        ));
+        if empty
+            && parts
+                .first()
+                .is_some_and(|key| self.addressed_reference(key))
+        {
+            return self.js.as_type(called, self.compile_type(output));
+        }
+        if !nothing || parts.is_empty() {
+            return called;
+        }
+        JsExpression::new_ts_satisfies_expression(SPAN, called, self.compile_type(output), &self.js)
+    }
+
     pub(crate) fn collection_method(
         &self,
         call: CollectionCall,
@@ -79,6 +114,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let borrowed_query = matches!(
             operation,
             CollectionOperation::Get
+                | CollectionOperation::GetKeyValue
                 | CollectionOperation::GetMut
                 | CollectionOperation::GetDisjointMut
                 | CollectionOperation::Remove
@@ -157,6 +193,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = if borrowed_query {
             match member {
                 "get" => "getBorrowed",
+                "getKeyValue" => "getKeyValueBorrowed",
                 "getMut" => "getMutBorrowed",
                 "getDisjointMut" => "getDisjointMutBorrowed",
                 "getDisjointMutValue" => "getDisjointBorrowed",

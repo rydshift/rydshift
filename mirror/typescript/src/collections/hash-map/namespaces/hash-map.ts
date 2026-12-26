@@ -40,6 +40,7 @@ export {
 } from "../hash-map.ts";
 export {
 	getBorrowed,
+	getKeyValueBorrowed,
 	getMutBorrowed,
 	getDisjointBorrowed,
 	getDisjointMutBorrowed,

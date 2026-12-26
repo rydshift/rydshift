@@ -432,6 +432,7 @@ fn gives_element_references(item: StdItem) -> bool {
     row || matches!(item, StdItem::CollectionMethod(call) if matches!(
             call.operation,
             CollectionOperation::Get
+                | CollectionOperation::GetKeyValue
                 | CollectionOperation::GetMut
                 | CollectionOperation::Peek
                 | CollectionOperation::PeekMut

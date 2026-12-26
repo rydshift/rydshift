@@ -203,20 +203,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         span,
                     )
                 });
-                // A call given nothing, such as `Vec::new()`, learns what it holds from the
-                // type it makes wherever nothing around it says.
-                if arguments.is_empty()
-                    && matches!(output, Type::Std(_, parts) if !parts.is_empty())
-                {
-                    JsExpression::new_ts_satisfies_expression(
-                        SPAN,
-                        called,
-                        self.compile_type(output),
-                        &self.js,
-                    )
-                } else {
-                    called
-                }
+                self.made_typed(called, *item, arguments.is_empty(), output)
             }
             CallItem::TraitMethod {
                 trait_id,
