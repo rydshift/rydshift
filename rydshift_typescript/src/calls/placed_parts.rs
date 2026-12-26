@@ -31,6 +31,16 @@ impl<'a> TsCodegen<'_, 'a> {
         borrow: &Expression,
         place: &Expression,
     ) -> Option<JsExpression<'a>> {
+        // `&*&place`, as a borrow handed to a function is written, is `&place`.
+        if let ExpressionKind::Deref(reborrowed) = &without_copy(place).kind
+            && let inner = without_copy(reborrowed)
+            && let ExpressionKind::Borrow {
+                mutable: false,
+                place,
+            } = &inner.kind
+        {
+            return self.placed_by_index(inner, place);
+        }
         if let Some(placed) = self
             .placed_guarded_part(borrow, place)
             .or_else(|| self.placed_slice_element(place))

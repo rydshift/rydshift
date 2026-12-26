@@ -4,11 +4,13 @@
 //! whose addresses the crate that declares the trait reads.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Function, Item, Trait, TraitMethod};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::generic_pointee;
 
 /// A parameter of a function, by position, or its result.
 #[derive(Clone, Copy, Debug)]
@@ -280,6 +282,50 @@ impl<'ir> TsCodegen<'ir, '_> {
                 (true, true) | (false, false) => continue,
             };
             self.addresses.borrow_mut().through(unkept, kept);
+        }
+    }
+
+    /// Has the crate keep the places of references to what `arguments` instance the type parameters of
+    /// the function `symbol` at, where the function keeps those of one that its bounds name inside
+    /// what it is handed: an iterator's item, or what a callable takes or gives, which pass as the
+    /// caller holds them.
+    pub(crate) fn keeps_bound_references(&self, symbol: SymbolId, arguments: &[Type]) {
+        if arguments.is_empty() || !self.addressed.alike(symbol.krate) {
+            return;
+        }
+        let Some(callee) = self.index.function(symbol) else {
+            return;
+        };
+        let generics = || {
+            callee
+                .parent_generics
+                .into_iter()
+                .chain([&callee.function.generics])
+        };
+        let mut referred = Vec::new();
+        for generics in generics() {
+            let bound = generics.bounds.iter().flat_map(TraitRef::types);
+            let fixed = generics.projections.iter().map(|equality| &equality.value);
+            for ty in bound.chain(fixed) {
+                ty.shared_pointees(&mut referred);
+            }
+        }
+        let params = generics()
+            .flat_map(|generics| &generics.params)
+            .filter(|param| matches!(param.kind, GenericParamKind::Type));
+        for (param, instance) in params.zip(arguments) {
+            let parameter = Type::Parameter(param.id.clone());
+            if referred.contains(&parameter)
+                && self.addressed.own().holds(&parameter)
+                && !generic_pointee(instance)
+                && self.held_by_value(instance)
+                && !matches!(instance, Type::Slice(_))
+                && !self.addressed_pointee(instance)
+            {
+                self.addresses
+                    .borrow_mut()
+                    .through(instance.clone(), parameter);
+            }
         }
     }
 

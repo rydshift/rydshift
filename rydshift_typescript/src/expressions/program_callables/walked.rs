@@ -4,7 +4,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Ty, Type};
+use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
@@ -12,6 +12,7 @@ use super::super::super::runtime::crossing::CrossingMethod;
 use super::super::super::runtime::dynamic::ClosureMethod;
 use super::fields::Direction;
 use super::{Origin, Turning, held_by, shared, transparent};
+use crate::types::yielded::yielded;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether `actual`, which is declared as `declared`, is a mutable reference to an object
@@ -280,34 +281,4 @@ fn held_in_place(ty: &Type) -> bool {
 /// What the iterators `declared` and `actual` both are yield, each way.
 fn iterated(declared: &Type, actual: &Type) -> Option<(Type, Type)> {
     Some((yielded(declared)?, yielded(actual)?))
-}
-
-fn yielded(ty: &Type) -> Option<Type> {
-    let Type::Std(iterator, arguments) = ty else {
-        return None;
-    };
-    let shared = |pointee: &Type| Type::Reference {
-        mutable: false,
-        pointee: Ty::new(pointee.clone()),
-    };
-    match iterator {
-        StdType::SliceIterMut => Some(Type::Reference {
-            mutable: true,
-            pointee: Ty::new(arguments.first()?.clone()),
-        }),
-        StdType::SliceIter | StdType::MapKeys => Some(shared(arguments.first()?)),
-        StdType::MapValues => Some(shared(arguments.get(1)?)),
-        StdType::OptionIter | StdType::MapIntoKeys => arguments.first().cloned(),
-        StdType::MapIntoValues => arguments.get(1).cloned(),
-        StdType::HashMapIntoIter => Some(Type::Tuple(arguments.clone())),
-        StdType::HashMapIter | StdType::BTreeMapRange => Some(Type::Tuple(
-            [shared(arguments.first()?), shared(arguments.get(1)?)]
-                .into_iter()
-                .collect(),
-        )),
-        StdType::Iterator | StdType::Iterated(_) | StdType::Peekable | StdType::VecSplice => {
-            ty.iterator_item().cloned()
-        }
-        _ => None,
-    }
 }

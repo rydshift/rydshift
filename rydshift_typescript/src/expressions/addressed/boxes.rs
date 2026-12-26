@@ -181,15 +181,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CoercionKind::FunctionTraitObject { .. }
                 | CoercionKind::TraitObject { .. }
         );
+        // The elements of a boxed array made a slice start where the array does.
+        let sliced = |value| match (held_in(source), held_in(target)) {
+            (Some(Type::Array { element, .. }), Some(Type::Slice(_)))
+                if unsizes && self.places_item(element) =>
+            {
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "slicedArray"),
+                    [value],
+                )
+            }
+            _ => value,
+        };
         if !unsizes || !self.celled_box_type(source) || self.celled_box_type(target) {
-            return (value, None);
+            return (sliced(value), None);
         }
         let cell = self.spill("cell", value, source);
         let lying = self.js.call(
             self.runtime_member(RuntimeValue::Ptr, "boxPlace"),
             [self.js.ident(&cell)],
         );
-        (self.cell_value(self.js.ident(&cell), source), Some(lying))
+        let held = self.cell_value(self.js.ident(&cell), source);
+        (sliced(held), Some(lying))
     }
 
     /// `Box::leak` of `value`, a box of the type `boxed`: a box that is a cell is already the

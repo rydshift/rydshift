@@ -14,6 +14,7 @@ use rydshift_ir::types::{Ty, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
+use super::super::addressed::generic_pointee;
 use super::super::addressed::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -32,6 +33,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Some(callee) => {
                     let declared = &callee.function.output;
                     let kept = self.signature_ref(callee.function, Slot::Output, declared);
+                    let called = self.given_as_value(called, kept, (declared, output));
                     let called = self.given_apart(called, (callee.function, kept), output, span);
                     let called = self.given_kept_cow(called, callee.function, output);
                     let called = self.given_witnessed_cow(
@@ -72,6 +74,34 @@ impl<'a> TsCodegen<'_, 'a> {
             // The standard library's functions give what they are handed and what the callables
             // they are handed give, each held as this code holds it.
             CallItem::Std(_) | CallItem::Host(_) => called,
+        }
+    }
+
+    /// `called`, what a call gives as `output` of what its function declares `declared`, a reference to
+    /// a type parameter's value whose place the function has `kept`, as the value where this code
+    /// keeps no place of one.
+    fn given_as_value(
+        &self,
+        called: JsExpression<'a>,
+        kept: bool,
+        (declared, output): (&Type, &Type),
+    ) -> JsExpression<'a> {
+        match (declared, output) {
+            (
+                Type::Reference {
+                    mutable: false,
+                    pointee: declared,
+                },
+                Type::Reference { pointee, .. },
+            ) if kept
+                && generic_pointee(declared)
+                && !generic_pointee(pointee)
+                && !self.addressed_pointee(pointee)
+                && !matches!(**pointee, Type::Slice(_) | Type::TraitObject(_)) =>
+            {
+                self.js.call(self.runtime(RuntimeValue::Deref), [called])
+            }
+            _ => called,
         }
     }
 

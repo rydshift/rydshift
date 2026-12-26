@@ -124,6 +124,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         .collect(),
                     None => Vec::new(),
                 };
+                self.keeps_bound_references(*symbol, &call.type_arguments);
                 let operands = self.operands_keeping(&arguments, &kept);
                 // What the arguments lend turned for the call is turned back as it ends.
                 let outer = self.lent_restores.take();

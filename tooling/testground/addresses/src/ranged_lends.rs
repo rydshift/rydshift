@@ -70,6 +70,18 @@ fn ranges() {
         .map(|(held, at)| ring.get(at).is_some_and(|found| lies(found) == lies(held)))
         .collect();
     println!("ring {ends:?} {:?}", ring.range(..=1));
+    let numbers: BTreeMap<u8, u64> = (0..4).map(|key| (key, u64::from(key))).collect();
+    let row: Vec<u64> = numbers.values().copied().collect();
+    let queue: VecDeque<u64> = row.iter().copied().collect();
+    println!(
+        "numbers {} {} {}",
+        numbers
+            .values()
+            .zip(0..)
+            .all(|(value, key)| ptr::from_ref(value).addr() == ptr::from_ref(&numbers[&key]).addr()),
+        ptr::from_ref(&row[1]).addr() - ptr::from_ref(&row[0]).addr(),
+        ptr::from_ref(&queue[3]).addr() - ptr::from_ref(&queue[1]).addr(),
+    );
 }
 
 fn operations() {

@@ -21,6 +21,7 @@ use super::super::super::calls::string::placed_text::holds_text_pieces;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::iterator::IterMethod;
 use super::signatures::Slot;
+use crate::types::yielded::yielded;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether the constant `symbol`, which is an addressed reference where it is read, is given as
@@ -440,16 +441,14 @@ fn fed_item(receiver: &Type) -> Option<Type> {
         return Some(item.clone());
     }
     let receiver = receiver.peel_references();
+    if let Some(item) = yielded(receiver) {
+        return Some(item);
+    }
     if let Type::Std(StdType::Option | StdType::Result, held) = receiver {
         return held.first().cloned();
     }
-    // An iterator over what a slice or an option holds lends each, and `Ref::map`'s closure is
-    // handed a reference to what the guard lends.
-    if let Type::Std(
-        StdType::Ref | StdType::SliceIter | StdType::OptionIter | StdType::MapKeys,
-        held,
-    ) = receiver
-    {
+    // `Ref::map`'s closure is handed a reference to what the guard lends.
+    if let Type::Std(StdType::Ref, held) = receiver {
         return held.first().map(|held| Type::Reference {
             mutable: false,
             pointee: Ty::new(held.clone()),

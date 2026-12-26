@@ -11,6 +11,7 @@ pub(crate) mod known;
 pub(crate) mod lending;
 mod projections;
 mod standard;
+pub(crate) mod yielded;
 
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::TSType;
