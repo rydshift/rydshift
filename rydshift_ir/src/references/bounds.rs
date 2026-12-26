@@ -1,14 +1,19 @@
 //! The traits an item's bounds name, whose records its code is handed.
 
 use crate::call::TraitId;
-use crate::generics::{Generics, TraitRef};
+use crate::generics::{GenericParamKind, Generics, TraitRef};
 
 use super::References;
 use super::shapes::type_symbols;
 
 /// The traits `generics` bounds its parameters by, whose records its code is handed and whose
-/// record types its signature names, and the types the bounds name.
+/// record types its signature names, and the types the bounds and the const parameters name.
 pub fn generics_symbols(generics: &Generics, symbols: &mut dyn References) {
+    for param in &generics.params {
+        if let GenericParamKind::Const(ty) = &param.kind {
+            type_symbols(ty, symbols);
+        }
+    }
     for bound in &generics.bounds {
         bound_symbols(bound, symbols);
     }
