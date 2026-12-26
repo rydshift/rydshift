@@ -160,11 +160,11 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             self.js.array(taken.iter().enumerate().map(|(index, part)| {
                 let argument = self.js.ident(&Positional::Argument.name(index));
-                if self.addressed_reference(part) {
-                    self.js
-                        .call(self.runtime_member(RuntimeValue::Ptr, "kept"), [argument])
-                } else {
-                    argument
+                match part {
+                    Type::Reference { pointee, .. } if self.addressed_reference(part) => {
+                        self.kept_handed(argument, pointee)
+                    }
+                    _ => argument,
                 }
             }))
         };

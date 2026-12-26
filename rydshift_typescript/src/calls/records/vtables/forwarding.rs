@@ -18,7 +18,7 @@ use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::value_case;
 use crate::runtime::RuntimeValue;
-use crate::runtime::dynamic::{DynField, DynRecord};
+use crate::runtime::dynamic::{DynField, DynMade, DynRecord};
 use crate::runtime::records::RecordParameter;
 use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::types::RuntimeType;
@@ -289,6 +289,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.counted_value(receiver(), js.ty_unknown())
             } else if lent {
                 self.object_place(object())
+            } else if self.kept_receiver(method) {
+                js.call(
+                    self.runtime_member(RuntimeValue::Dyn, DynMade::Kept.as_str()),
+                    [receiver()],
+                )
             } else {
                 js.member(receiver(), DynField::Data.as_str())
             };

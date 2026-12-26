@@ -299,6 +299,11 @@ export function kept<T>(handed: T | Ref<T>): Ref<T> {
 	return isRef(handed) ? handed : fixed(handed);
 }
 
+/** The same of a type parameter's value: an object, handed as itself, lies in itself. */
+export function keptGeneric<T>(handed: T | Ref<T>): T | Ref<T> {
+	return isRef(handed) ? handed : placedValueGeneric(handed);
+}
+
 /**
  * A pointer to a value held by value that no place a later write reaches holds: one made of a
  * shared reference, or of a place Rust never writes. Writing through it is undefined in Rust.

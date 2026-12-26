@@ -5,7 +5,7 @@ import { finish, Reader, Writer, written } from "../src/island/wire.ts";
 import { boxedCell, cell, deref, type Ref, ref } from "../src/lang/ref.ts";
 import { boxFromRaw, boxObject, boxOfObject, boxPlace, CellClone } from "../src/ptr/boxes.ts";
 import { genericPlace } from "../src/ptr/handed.ts";
-import { address, placedValueGeneric } from "../src/ptr/ptr.ts";
+import { address, keptGeneric, placedValueGeneric } from "../src/ptr/ptr.ts";
 
 describe("a box that is a cell", () => {
 	it("gives up the object in it where the box lies", () => {
@@ -92,5 +92,13 @@ describe("a reference to a value of a type parameter's", () => {
 		const held = boxedCell(3);
 		expect(deref<Ref<number>>(placedValueGeneric(held, boxPlace(held)))).toBe(held);
 		expect(genericPlace(placedValueGeneric(7))).toBeUndefined();
+	});
+
+	it("is what code hands of it, a value the `Ref` of no place", () => {
+		const point = { x: 1 };
+		const held = boxedCell(3);
+		expect(keptGeneric(point)).toBe(point);
+		expect(keptGeneric(held)).toBe(held);
+		expect(deref(keptGeneric(5))).toBe(5);
 	});
 });

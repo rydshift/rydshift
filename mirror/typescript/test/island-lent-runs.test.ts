@@ -3,7 +3,7 @@ import { u32 } from "../src/island/codec.ts";
 import { lentRowWhere } from "../src/island/lent-where.ts";
 import { ownedVec, vec } from "../src/island/runs.ts";
 import { PLACED_RUN, Reader } from "../src/island/wire.ts";
-import { elementPlace, layElements, PlaceAddress, reserved, rowAddress, runPlace } from "../src/lang/address.ts";
+import { elementPlace, layElements, layGivenBack, PlaceAddress, reserved, rowAddress, runPlace } from "../src/lang/address.ts";
 import { push } from "../src/vec/basics.ts";
 import { capacity } from "../src/vec/capacity.ts";
 
@@ -93,6 +93,17 @@ describe("a run of the island's own it lends a program that reads addresses", ()
     const found = lentRowWhere(reader, vec(u32));
     expect(found).toStrictEqual([8, 9]);
     expect(elementPlace(found, 0)?.address).toBe(place.base.address + 4n);
+  });
+
+  it("lies there where the program lays its run out only once it is given back", () => {
+    const program = ["first", "second"];
+    const place = runPlace(program, 0, 1n);
+    if (place === undefined) throw new Error("a vector's elements are in no allocation");
+    const given = ["first", "second"];
+    layGivenBack(given, place, 0n);
+    layElements(given, 16n, 8n, undefined);
+    expect(rowAddress(given, 16n, 8n)).toBe(rowAddress(program, 16n, 8n));
+    expect(elementPlace(given, 1)?.address).toBe(rowAddress(program, 16n, 8n) + 16n);
   });
 });
 

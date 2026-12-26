@@ -24,6 +24,7 @@ export {
 	intoRaw,
 	intoRawGeneric,
 	kept,
+	keptGeneric,
 	laidOut,
 	objectPlace,
 	placeAddress,

@@ -156,6 +156,12 @@ export function slicedArray<A extends object>(array: A): A {
  * it, or, those of an array made a slice, where that is.
  */
 export function layElements(array: readonly unknown[], size: bigint, align: bigint, lying: PlaceAddress | undefined): void {
+	const viewed = rowViews.get(array);
+	if (viewed !== undefined) {
+		// The elements a copy views lie where the row it was made of has them.
+		if (!layouts.has(viewed.array)) layElements(viewed.array, size, align, undefined);
+		return;
+	}
 	if (lying === undefined && sliced.has(array)) {
 		reserved(array, size * BigInt(array.length));
 		layouts.set(array, { size, align, lying: new PlaceAddress(array, 0n) });
@@ -232,19 +238,19 @@ export function rowPlace(array: readonly unknown[], size: bigint, align: bigint,
 
 /** Where a run of an array's elements is in the allocation they are in. */
 export interface RunPlace {
+	/** The array. */
+	readonly array: readonly unknown[];
 	/** Where the array's first element lies, and which element of the allocation it is. */
 	readonly base: PlaceAddress;
 	readonly start: bigint;
 	readonly allocation: bigint;
 	/** Which element of the allocation the run starts at. */
 	readonly first: bigint;
-	readonly size: bigint;
-	readonly align: bigint;
 }
 
 /** Lays `elements`, given back from `lent`'s allocation from its element `first` on, where they lie there. */
 export function layGivenBack(elements: readonly unknown[], lent: RunPlace, first: bigint): void {
-	layElements(elements, lent.size, lent.align, lent.base.at((first - lent.start) * lent.size));
+	viewRow(elements, lent.array, Number(first - lent.start));
 }
 
 /**
@@ -259,7 +265,7 @@ export function runPlace(array: readonly unknown[], start: number, size: bigint)
 	const allocation = placedAllocation(place);
 	if (allocation === undefined || stride === 0n) return undefined;
 	const base = rowPlace(array, stride, layout?.align ?? size, 0n);
-	return { base, allocation, first: place.offset / stride, start: base.offset / stride, size: stride, align: layout?.align ?? size };
+	return { array, base, allocation, first: place.offset / stride, start: base.offset / stride };
 }
 
 /** A place at `at`, an address no storage of the runtime's stands for, as a dangling pointer's. */

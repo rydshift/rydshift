@@ -56,6 +56,22 @@ impl<'a> TsCodegen<'_, 'a> {
         ]))
     }
 
+    /// The reference to `pointee` that `handed`, its `Ref` or its value as code hands it, is: an object
+    /// a type parameter stands for is itself.
+    pub(in crate::expressions) fn kept_handed(
+        &self,
+        handed: JsExpression<'a>,
+        pointee: &Type,
+    ) -> JsExpression<'a> {
+        let kept = if generic_pointee(pointee) {
+            "keptGeneric"
+        } else {
+            "kept"
+        };
+        self.js
+            .call(self.runtime_member(RuntimeValue::Ptr, kept), [handed])
+    }
+
     /// The `Ref` a closure's parameter to `pointee` is made of what it is `handed`: its `Ref` or
     /// its value as code hands it, or, where it is lent a copy, one in storage of `copied` bytes,
     /// in which a type parameter's object lies in itself.
@@ -75,9 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(size) => self
                 .js
                 .call(self.runtime_member(RuntimeValue::Ptr, lent), [handed, size]),
-            None => self
-                .js
-                .call(self.runtime_member(RuntimeValue::Ptr, "kept"), [handed]),
+            None => self.kept_handed(handed, pointee),
         }
     }
 }
