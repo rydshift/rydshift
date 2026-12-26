@@ -306,6 +306,13 @@ impl<'ir> Lowering<'ir, '_> {
             IterFunction::IsEmpty => call_method("isEmpty", rest, Panics::May),
             IterFunction::IsPartitioned => call_method("isPartitioned", rest, Panics::May),
             IterFunction::PartitionInPlace => call_method("partitionInPlace", rest, Panics::May),
+            // What a reference the crate keeps the place of peeks at lies in the iterator.
+            IterFunction::Peek
+                if matches!(output, Type::Std(StdType::Option, parts)
+                    if parts.first().is_some_and(|part| self.module.held_reference(part))) =>
+            {
+                call_method("peekPlaced", rest, Panics::May)
+            }
             IterFunction::Peek => call_method("peek", rest, Panics::May),
             // A `&mut` of an object that changes in place is the object, which `peek` hands.
             IterFunction::PeekMut => {

@@ -14,6 +14,8 @@ mod glues;
 pub(super) mod handed_values;
 mod handed_within;
 mod kept_cows;
+mod witnessed_callables;
+mod witnessed_cows;
 pub(super) mod trait_methods;
 
 use crate::body::addressed_references::signatures::{Slot, calls_through};
@@ -285,7 +287,6 @@ impl<'ir> Lowering<'ir, '_> {
         {
             *value = self.handed_value(value.clone(), function, (position, &ty), argument, span);
         }
-        self.witnessed_cows(values, (arguments, function, &call.proofs), span);
         self.handed_apart(values, arguments, function, span, out)?;
         self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
@@ -325,6 +326,8 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
+        let deferred = &mut passed_arguments.deferred;
+        self.witnessed_values(values, arguments, (function, parent, call), span, deferred)?;
         // An inherent impl's function the call hands a crossed iterator is named at the type as
         // the callee holds it.
         if let Some(named_at) = handed.named_at.clone() {
@@ -422,7 +425,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         if context.addressed.alike(symbol.krate) {
             self.module
-                .hold_alike(function.given_references(parent, &call.type_arguments));
+                .hold_alike(function.passed_references(parent, &call.type_arguments));
         }
         let called = self.given_apart(called, function, output, span, out)?;
         let called = self.given_back(called, given, span, out)?;

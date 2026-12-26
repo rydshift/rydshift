@@ -12,12 +12,23 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
 
 use super::given_within::parameters_at;
-use super::kept_cows::cow_parts;
+use super::kept_cows::{Taken, cow_parts};
 use crate::body::Lowering;
 use crate::items::recast::Crossing;
 use crate::items::traits::erased_associated::forwarded::adts::local::{Laying, recast_handed};
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
 use crate::types::parameter;
+
+/// How the two sides of a call hold one value.
+pub(super) struct CrossedTypes {
+    /// How the caller does.
+    pub(super) own: SwiftType,
+    /// How the callee does.
+    pub(super) held: SwiftType,
+    /// How each borrow the caller holds by value is placed.
+    pub(super) laid: Vec<(SwiftType, Laying)>,
+}
 
 /// Whether `ty` holds a reference anywhere, behind which generic code reaches the caller's place.
 fn behind_reference(ty: &Type) -> bool {
@@ -34,11 +45,13 @@ fn behind_reference(ty: &Type) -> bool {
 impl Lowering<'_, '_> {
     /// `value`, of `actual`, handed at `site` to what declares it `declared`, which holds values
     /// of its type parameters inside another type, each at a `Cow` whose bound one of `proofs`
-    /// proves by an impl of the crate's for every `Cow`: recast as generic code holds it.
+    /// proves by an impl of the crate's for every `Cow`: recast as generic code holds it, which takes
+    /// it as `taken` says.
     pub(super) fn handed_within_cows(
         &self,
         value: SwiftExpression,
         (declared, actual): (&Type, &Type),
+        taken: Taken,
         proofs: &[Proof],
         site: (SpanId, usize),
     ) -> SwiftExpression {
@@ -54,53 +67,24 @@ impl Lowering<'_, '_> {
         if matches!(own_value, Type::Parameter(_)) {
             return value;
         }
-        let mut found = Vec::new();
-        parameters_at((declared, actual), &mut found);
-        let mut pinned: Vec<(String, SwiftType)> = Vec::new();
-        let mut laid: Vec<(SwiftType, Laying)> = Vec::new();
-        for (generic, instantiated) in &found {
-            let Type::Parameter(id) = generic else {
-                continue;
-            };
-            let name = parameter(id);
-            let witnessed = self
-                .witnessed_cow_param(proofs, (*generic, *instantiated))
-                .zip(cow_parts(instantiated));
-            let Some((param, parts)) = witnessed else {
-                continue;
-            };
-            if pinned.iter().any(|(known, _)| *known == name) {
-                continue;
-            }
-            let Some(form) = self.witnessed_cow_form(&param, parts, span) else {
-                return value;
-            };
-            pinned.push((name, form));
-            let (borrowed, _) = parts;
-            if self.keeps_cow_param(&param)
-                && let Some(laying) = self.laying(borrowed, site)
-            {
-                laid.push(laying);
-            }
-        }
-        if pinned.is_empty() {
+        // One lent `inout` is lent as `lent_within_cows` makes it.
+        if matches!(value, SwiftExpression::InOut(_)) {
             return value;
         }
-        // Every other parameter is what the call has it at.
-        let at_call = declared.with_parameters(&|id| {
-            let name = parameter(id);
-            if pinned.iter().any(|(known, _)| *known == name) {
-                return None;
-            }
-            found.iter().find_map(|(generic, instantiated)| {
-                matches!(generic, Type::Parameter(other) if other == id)
-                    .then(|| (*instantiated).clone())
-            })
-        });
-        let (Some(held), Some(own)) = (self.ty(&at_call, span), self.ty(actual, span)) else {
+        let Some(CrossedTypes { own, held, laid }) =
+            self.crossed_types((declared, actual), proofs, site)
+        else {
             return value;
         };
-        let held = held.substituted(&pinned);
+        // One the taker keeps the place of is handed as that place, however the crate holds it.
+        let own = if taken == Taken::Place
+            && matches!(actual, Type::Reference { mutable: false, .. })
+            && !self.module.held_reference(actual)
+        {
+            Runtime::MutRef.ty(vec![own])
+        } else {
+            own
+        };
         if held == own {
             return value;
         }
@@ -125,10 +109,66 @@ impl Lowering<'_, '_> {
         })
     }
 
+    /// How the caller holds a value of `actual` and how generic code that declares it `declared` does,
+    /// which holds values of its type parameters within, each at a `Cow` whose bound one of `proofs`
+    /// proves by an impl of the crate's for every `Cow`. None where there is no such.
+    pub(super) fn crossed_types(
+        &self,
+        (declared, actual): (&Type, &Type),
+        proofs: &[Proof],
+        site: (SpanId, usize),
+    ) -> Option<CrossedTypes> {
+        let (span, _) = site;
+        let mut found = Vec::new();
+        parameters_at((declared, actual), &mut found);
+        let mut pinned: Vec<(String, SwiftType)> = Vec::new();
+        let mut laid: Vec<(SwiftType, Laying)> = Vec::new();
+        for (generic, instantiated) in &found {
+            let Type::Parameter(id) = generic else {
+                continue;
+            };
+            let name = parameter(id);
+            let witnessed = self
+                .witnessed_cow_param(proofs, (*generic, *instantiated))
+                .zip(cow_parts(instantiated));
+            let Some((param, parts)) = witnessed else {
+                continue;
+            };
+            if pinned.iter().any(|(known, _)| *known == name) {
+                continue;
+            }
+            let form = self.witnessed_cow_form(&param, parts, span)?;
+            pinned.push((name, form));
+            let (borrowed, _) = parts;
+            if self.keeps_cow_param(&param)
+                && let Some(laying) = self.laying(borrowed, site)
+            {
+                laid.push(laying);
+            }
+        }
+        if pinned.is_empty() {
+            return None;
+        }
+        // Every other parameter is what the call has it at.
+        let at_call = declared.with_parameters(&|id| {
+            let name = parameter(id);
+            if pinned.iter().any(|(known, _)| *known == name) {
+                return None;
+            }
+            found.iter().find_map(|(generic, instantiated)| {
+                matches!(generic, Type::Parameter(other) if other == id)
+                    .then(|| (*instantiated).clone())
+            })
+        });
+        let (held, own) = (self.ty(&at_call, span)?, self.ty(actual, span)?);
+        let held = held.substituted(&pinned);
+        Some(CrossedTypes { own, held, laid })
+    }
+
     /// How the caller's borrow of `borrowed`, held by value, is placed for generic code that keeps
     /// where it lies, keyed by how the caller holds it: a slice in the rows the driver gives for
     /// the operand at `site`, and text where its storage says.
-    fn laying(&self, borrowed: &Type, site: (SpanId, usize)) -> Option<(SwiftType, Laying)> {
+    pub(super) fn laying(&self, borrowed: &Type, site: (SpanId, usize)) -> Option<(SwiftType, Laying)> {
         let (span, _) = site;
         if self.module.addressed_slice(borrowed) {
             let window = self.ty(

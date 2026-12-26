@@ -86,9 +86,24 @@ impl SwiftCodegen<'_> {
                 .and_then(|within: &Instantiation| within.stand_in(&Type::Parameter(param.clone())))
         };
         let mut glues = self.handed_glues(implementation, types, span)?;
+        let handed: Vec<(&TraitRef, &Proof)> = implementation
+            .generics
+            .bounds
+            .iter()
+            .filter(|bound| self.witnessed(bound))
+            .zip(witnesses)
+            .collect();
         for (glue, param) in glues.iter_mut().zip(self.witness_dropped(implementation)) {
+            let argument = crate::generics::type_params(&implementation.generics)
+                .zip(types)
+                .find_map(|(known, ty)| (known.id == param.id).then_some(ty));
+            let generic = Type::Parameter(param.id.clone());
             if let Some(held) = stand_in(&param.id) {
                 *glue = held.glue.clone();
+            } else if let Some(argument) = argument
+                && let Some(formed) = self.formed_cow_glue(&generic, argument, &handed, span)
+            {
+                *glue = formed?;
             }
         }
         let erased = erased(&implementation.generics, ErasedOf::Parent);
@@ -101,7 +116,16 @@ impl SwiftCodegen<'_> {
                 (Some(within), Some(_)) => {
                     self.callee_type(&Type::Parameter(param.id.clone()), within, span)?
                 }
-                (_, _) => self.swift_type(ty, Some(span))?,
+                (_, _) => {
+                    let generic = Type::Parameter(param.id.clone());
+                    match self.formed_cow_type(&generic, ty, &handed, span) {
+                        Some(formed) => {
+                            let [_, form] = formed?;
+                            form
+                        }
+                        None => self.swift_type(ty, Some(span))?,
+                    }
+                }
             });
         }
         let bound_witnesses =

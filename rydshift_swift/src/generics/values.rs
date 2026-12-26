@@ -364,6 +364,9 @@ impl<'ir> Lowering<'ir, '_> {
             .enumerate()
         {
             let value = SwiftExpression::Name(name.clone());
+            self.module
+                .refuse_unkept(declared_param, instantiated, span);
+            self.module.keep_required(declared_param, instantiated);
             let passed = crate::items::inout::requirement_place(declared, position).is_some();
             arguments.push(if passed {
                 SwiftExpression::InOut(Box::new(value.member("value")))

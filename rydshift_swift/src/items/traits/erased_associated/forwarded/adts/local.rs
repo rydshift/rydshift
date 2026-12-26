@@ -60,23 +60,6 @@ pub(super) fn laid_lent(
     })
 }
 
-/// `value`, of `from`, as `to`, the caller's of what the call at `place` gives: none where a part
-/// has no conversion, in which case the module declares nothing of it.
-pub(crate) fn recast_at_call(
-    codegen: &SwiftCodegen<'_>,
-    place: SpanId,
-    value: Expression,
-    (from, to): (&SwiftType, &SwiftType),
-) -> Option<Expression> {
-    recast_handed(
-        codegen,
-        place,
-        value,
-        (from, to),
-        (Crossing::Moved, Vec::new()),
-    )
-}
-
 /// `value`, of `from`, as `to`, crossing as `crossing`: what the call at `place` hands generic
 /// code made as it holds it, each borrow of a type `laid` names placed as it says, or what it gives
 /// made the caller's. None where a part has no conversion, the module declaring nothing of it.

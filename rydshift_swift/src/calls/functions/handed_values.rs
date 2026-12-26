@@ -81,10 +81,7 @@ impl Lowering<'_, '_> {
             let declared = declared.replaced(&|part| {
                 matches!(part, Type::Parameter(parameter) if parameter.is_self).then(|| own.clone())
             });
-            if *kept {
-                continue;
-            }
-            *value = if self.module.plain_cow(&declared, &argument.ty) {
+            *value = if !*kept && self.module.plain_cow(&declared, &argument.ty) {
                 value.clone().member("plain")
             } else {
                 self.kept_self_cow(value.clone(), &declared, &argument.ty, (span, position))

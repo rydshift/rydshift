@@ -24,6 +24,12 @@ public final class Peekable<Item>: Iter<Item> {
         return value
     }
 
+    /// `peek`, as the place of what it peeks at, which the iterator holds.
+    public func peekPlaced() throws(Panic) -> MutRef<Item>? {
+        guard let held = try peek() else { return nil }
+        return RawPointers.fixed(held, at: PlaceAddress(self))
+    }
+
     /// `peek_mut`: a mutable reference to what it peeks at, which it takes where it holds none.
     public func peekMut() throws(Panic) -> MutRef<Item>? {
         if peeked == nil {
@@ -34,7 +40,7 @@ public final class Peekable<Item>: Iter<Item> {
         return MutRef(get: { current }, set: { (written: Item) in
             current = written
             self.peeked = .some(written)
-        })
+        }).placed(at: PlaceAddress(self))
     }
 
     /// What was peeked at, which it no longer holds.

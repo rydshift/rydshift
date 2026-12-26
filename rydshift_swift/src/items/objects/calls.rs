@@ -249,6 +249,15 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftExpression> {
         match receiver {
+            // A reference to what holds the object reaches it through that.
+            Some(Type::Reference { pointee, .. })
+                if matches!(
+                    pointee.as_ref(),
+                    Type::Std(StdType::Box | StdType::Rc | StdType::Pin, _)
+                ) =>
+            {
+                self.object_base(Some(pointee), reference, span)
+            }
             Some(Type::Reference { mutable, pointee })
                 if *mutable && !mutable_reference_is_object(pointee) =>
             {

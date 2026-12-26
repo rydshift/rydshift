@@ -100,6 +100,37 @@ where
     ]
 }
 
+/// Where what `slot` held lends lies, once it holds `next`, or nothing where that is none.
+fn refilled<Lending: Lent>(slot: &mut Option<Lending>, next: Option<Lending>) -> Option<usize> {
+    let before = slot.as_ref().map(Lent::lent_address);
+    *slot = next;
+    before
+}
+
+/// Each way a value the caller lends to change holds a `Cow`, and the bound's method as a function.
+fn lent_to_change(array: &[u32; 3]) {
+    let first = address(&array[0]);
+    let mut slot = Some(Cow::from(&array[1..]));
+    let before = refilled(&mut slot, Some(Cow::from(&array[2..])));
+    println!(
+        "{:?} {:?} {slot:?}",
+        before.map(|at| at - first),
+        slot.as_ref().map(|cow| address(&**cow) - first),
+    );
+    println!(
+        "{:?} {slot:?}",
+        refilled(&mut slot, None).map(|at| at - first)
+    );
+    let row = [Cow::from(&array[..]), Cow::from(&array[1..])];
+    println!(
+        "{:?}",
+        row.iter()
+            .map(Lent::lent_address)
+            .map(|at| at - first)
+            .collect::<Vec<_>>(),
+    );
+}
+
 /// How far from the array's first element a `Cow` of a range of it lends, read by a reader
 /// generic code is handed.
 fn read_via<Reading: Reader>(reader: &Reading, array: &[u32; 3]) -> usize {
@@ -159,6 +190,7 @@ pub fn main() {
         viewed - first,
         borrowed_at - first,
     );
+    lent_to_change(&array);
     given_back::cases(&array);
     handed::cases(&array, ranged);
 }

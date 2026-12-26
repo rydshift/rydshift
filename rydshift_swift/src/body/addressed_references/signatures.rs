@@ -280,6 +280,24 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
+    /// Has a trait's method keep the place of `declared`, a shared reference to a type parameter it
+    /// takes, where a call hands it `argument`, whose place the crate keeps.
+    pub(crate) fn keep_required(&self, declared: &Type, argument: &Type) {
+        if let Type::Reference {
+            mutable: false,
+            pointee,
+        } = declared
+            && names_parameter(declared)
+            && self.held_reference(argument)
+            && !self.held_reference(declared)
+        {
+            self.context
+                .addresses
+                .borrow_mut()
+                .alike(pointee.as_ref().clone());
+        }
+    }
+
     /// Whether `function` takes or gives as `declared`, an addressed reference to one of its type
     /// parameters, what is a shared slice at the call, `handed`: the `MutRef` of the window
     /// (`MutSlice.lent`), which keeps where its elements lie.

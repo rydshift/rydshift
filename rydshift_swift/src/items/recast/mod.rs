@@ -396,35 +396,24 @@ pub(crate) fn recast_crossing(
             );
         }
         let read = recast_crossing(
-            value.clone().member("value"),
+            Expression::name("held"),
             (from, to),
             leaf,
             remade,
             Crossing::Placed,
         )?;
         let written = recast_through(Expression::name("written"), to, from, leaf, remade)?;
-        return Some(Runtime::MutRef.value().call_with(vec![
-            Argument {
-                label: Some("get".to_owned()),
-                value: Expression::Closure {
-                    params: Vec::new(),
-                    throws: None,
-                    output: to.clone(),
-                    body: vec![Statement::Return(Some(read))],
-                },
-            },
-            Argument {
-                label: Some("set".to_owned()),
-                value: Expression::Closure {
-                    params: vec![("written".to_owned(), to.clone())],
-                    throws: None,
-                    output: SwiftType::unit(),
-                    body: vec![Statement::Assign {
-                        target: value.member("value"),
-                        value: written,
-                    }],
-                },
-            },
+        let through = |name: &str, (from, to): (&SwiftType, &SwiftType), made: Expression| {
+            Expression::Closure {
+                params: vec![(name.to_owned(), from.clone())],
+                throws: None,
+                output: to.clone(),
+                body: vec![Statement::Return(Some(made))],
+            }
+        };
+        return Some(value.member("crossed").call(vec![
+            through("held", (from, to), read),
+            through("written", (to, from), written),
         ]));
     }
     if let Some(lent) = remade

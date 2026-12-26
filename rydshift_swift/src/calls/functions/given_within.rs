@@ -4,12 +4,14 @@
 //! caller's, part by part (`items::recast`), a struct or an enum of the crate's by a function of
 //! its own (`forwarded::adts::local`).
 
+use rydshift_ir::body::OperandRow;
 use rydshift_ir::call::Proof;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::kept_cows::cow_parts;
 use crate::body::Lowering;
+use crate::items::traits::erased_associated::forwarded::adts::local::Laying;
 use crate::swift::{Expression as SwiftExpression, Type as SwiftType};
 use crate::types::parameter;
 
@@ -106,6 +108,8 @@ impl Lowering<'_, '_> {
         let mut found = Vec::new();
         parameters_at((declared, output), &mut found);
         let mut pinned: Vec<(String, SwiftType)> = Vec::new();
+        // What the caller lends the methods of an object it is given holds the same `Cow`s.
+        let mut laid: Vec<(SwiftType, Laying)> = Vec::new();
         for (generic, instantiated) in &found {
             let Type::Parameter(id) = generic else {
                 continue;
@@ -119,6 +123,12 @@ impl Lowering<'_, '_> {
             };
             if !pinned.iter().any(|(known, _)| *known == name) {
                 pinned.push((name, self.witnessed_cow_form(&param, parts, span)?));
+                let (borrowed, _) = parts;
+                if self.keeps_cow_param(&param)
+                    && let Some(laying) = self.laying(borrowed, (span, OperandRow::OUTPUT))
+                {
+                    laid.push(laying);
+                }
             }
         }
         if pinned.is_empty() {
@@ -137,6 +147,6 @@ impl Lowering<'_, '_> {
         });
         let held = self.ty(&at_call, span)?.substituted(&pinned);
         let own = self.ty(output, span)?;
-        self.recast_cow(called, (&held, &own), span)
+        self.recast_laid_cow(called, (&held, &own), laid, span)
     }
 }

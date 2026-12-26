@@ -209,6 +209,7 @@ impl<'ir> Lowering<'ir, '_> {
             .zip(site.params)
             .filter(|(argument, declared)| {
                 self.module.refuse_unkept(declared, &argument.ty, span);
+                self.module.keep_required(declared, &argument.ty);
                 if let Some(trait_item) = site.trait_item {
                     self.module
                         .refuse_apart(trait_item, declared, &argument.ty, span);
@@ -246,6 +247,13 @@ impl<'ir> Lowering<'ir, '_> {
             site.proofs,
             span,
         );
+        let declared: Vec<&Type> = site.params.iter().collect();
+        self.lent_within_cows(
+            &mut passed_arguments.values,
+            (arguments, &declared, site.proofs),
+            span,
+            &mut passed_arguments.deferred,
+        )?;
         let values = &mut passed_arguments.values;
         // A box of `Self` the protocol takes is its `Box`, of the callable the body holds as one.
         if let Some(self_ty) = site.self_ty {

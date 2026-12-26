@@ -7,6 +7,7 @@ use rydshift_ir::types::{Ty, Type};
 
 use super::{Panics, deref_call, payload};
 use crate::body::Lowering;
+use crate::body::addressed_references::unplaced_slice;
 use crate::calls::proof_of;
 use crate::runtime::Runtime;
 use crate::swift::{Expression, Statement};
@@ -175,6 +176,14 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Function { .. }
             | Type::TraitObject(_) => return refused(self),
         };
+        // A reference the crate keeps the place of is where the payload lends it.
+        let (target, dereferenced) = match payload(output) {
+            Some(given) if self.module.held_reference(given) => (
+                self.ty(given, span)?,
+                self.placed_target(Expression::Name(name.clone()), held, given, dereferenced, span),
+            ),
+            Some(_) | None => (target, dereferenced),
+        };
         let params = vec![(name, self.named_ty(held, span)?)];
         let throws = match panics {
             Panics::Never => None,
@@ -190,6 +199,46 @@ impl<'ir> Lowering<'ir, '_> {
             Panics::Never => mapped,
             Panics::May => mapped.tried(),
         })
+    }
+
+    /// The place `payload`, of `held`, dereferences to, of `given`, a shared reference the crate keeps
+    /// the place of, and `value` what is there: a guard's own, a box's, and a vector's window.
+    /// What any other lends has no place Swift names.
+    fn placed_target(
+        &self,
+        payload: Expression,
+        held: &Type,
+        given: &Type,
+        value: Expression,
+        span: SpanId,
+    ) -> Expression {
+        let raw = |name: &str| Runtime::RawPointers.value().member(name);
+        if guard(held) {
+            return payload.member("placed");
+        }
+        match held {
+            Type::Std(StdType::Vec, _) => {
+                Runtime::MutSlice.value().call_labelled("vector", payload)
+            }
+            Type::Std(StdType::Box, _) => {
+                let lying = raw("placeAddress").call_labelled("ofBox", payload);
+                raw("fixed")
+                    .call(vec![value])
+                    .member("placed")
+                    .call_labelled("at", lying)
+            }
+            _ => {
+                if let Type::Reference { pointee, .. } = given {
+                    self.unplaced(pointee, span);
+                }
+                if matches!(given, Type::Reference { pointee, .. } if matches!(**pointee, Type::Slice(_)))
+                {
+                    unplaced_slice(value)
+                } else {
+                    raw("fixed").call(vec![value])
+                }
+            }
+        }
     }
 
     /// `as_deref_mut` of `option`, a `&mut` of an option of `ty`, giving `output`: an option of

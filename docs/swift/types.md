@@ -118,8 +118,10 @@ laid out by the row the driver records for a `Cow` of a slice handed to generic 
 `resolve/calls/element_layouts.rs`), and text as the place it says it lies at. Generic code whose
 type parameter a call fixes at a `Cow` that such an impl's witness proves the bound of holds a value
 of it as that witness's `Value`: the caller's `Cow` is crossed to the impl's where the call hands it,
-and what the code gives back crossed to the caller's (`witnessed_cows`, and `witnessed_method_cows`
-for a trait's method generic over its own). The standard library's witnesses of other bounds on the
+and what the code gives back crossed to the caller's (`witnessed_cows.rs`; `witnessed_method_cows` is
+for a trait's method generic over its own). A reference to one whose place the code keeps crosses as
+that place, which lies where it did (`MutRef.crossed`), and a function that takes or gives one as a
+function that takes and gives the impl's (`witnessed_callables.rs`). The standard library's witnesses of other bounds on the
 same parameter are written at that `Value` too: the borrow's witness that of the `MutRef` and the
 `ToOwned` a `HeldOwning` where the impl keeps the place, and the value's own where it keeps none,
 and the glue of a `Cow` handed for the parameter the `CowGlue` of that form

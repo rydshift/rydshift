@@ -27,9 +27,9 @@ impl Impl {
 
 impl Function {
     /// What each shared reference that names a type parameter refers to in what this function
-    /// gives; with the type that is at `arguments`, the type arguments of `parent`, the generics it
+    /// takes and gives; with the type that is at `arguments`, the type arguments of `parent`, the generics it
     /// is declared within, and of its own.
-    pub fn given_references(
+    pub fn passed_references(
         &self,
         parent: Option<&Generics>,
         arguments: &[Type],
@@ -38,14 +38,19 @@ impl Function {
             .into_iter()
             .chain(std::iter::once(&self.generics))
             .flat_map(|generics| &generics.params);
-        references_at(std::iter::once(&self.output), params, arguments)
+        let taken = self.parameter_types();
+        let types = taken
+            .iter()
+            .map(AsRef::as_ref)
+            .chain(std::iter::once(&self.output));
+        references_at(types, params, arguments)
     }
 }
 
 /// What each shared reference that names a type parameter refers to in `types`, with the type that is
 /// where each type parameter of `params` is what `arguments` has at its place.
-fn references_at<'item>(
-    types: impl Iterator<Item = &'item Type>,
+fn references_at<'ty, 'item>(
+    types: impl Iterator<Item = &'ty Type>,
     params: impl Iterator<Item = &'item GenericParam>,
     arguments: &[Type],
 ) -> Vec<(Type, Type)> {

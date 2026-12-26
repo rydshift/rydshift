@@ -269,21 +269,19 @@ where Through.Held == Glue.Value {
 }
 
 extension MutRef {
-    /// This place as one of `Other`: what reads it reads the value made by `toward`, and what
+    /// This place as one of `Other`, which lies where this one does: what reads it reads the value made by `toward`, and what
     /// writes it writes the value made back by `back`, an object of the runtime's taken in place.
     public func crossed<Other>(
         _ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element
     ) -> MutRef<Other> {
         let source = self
-        guard let exchange else {
-            return MutRef<Other>(
-                get: { toward(source.value) },
-                set: { (written: Other) in source.value = back(written) })
+        let exchanging = exchange.map { (exchange: @escaping (Element) -> Element) in
+            { (written: Other) -> Other in toward(exchange(back(written))) }
         }
         return MutRef<Other>(
-            get: { toward(source.value) },
-            set: { (written: Other) in source.value = back(written) },
-            exchange: { (written: Other) in toward(exchange(back(written))) })
+            read: { toward(source.value) },
+            write: { (written: Other) in source.value = back(written) },
+            exchange: exchanging, placeAddress: placeAddress)
     }
 }
 

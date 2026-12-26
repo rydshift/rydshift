@@ -102,10 +102,44 @@ impl SwiftCodegen<'_> {
         })
     }
 
-    /// The glue handed for `param`, a type parameter, at `argument`, a `Cow` that one of `handed`
-    /// proves a bound of the parameter's of by the crate's impl for every `Cow`, where that impl
-    /// holds it otherwise than the crate does: the glue of a `Cow` as the impl holds it, which drops
-    /// what one owns. `None` for any other.
+    /// How code holds a value of `param`, a type parameter, at `argument`, a `Cow` that one of
+    /// `handed` proves a bound of the parameter's of by the crate's impl for every `Cow`, where that
+    /// impl holds it otherwise than the crate does: how it holds the borrow, and the `Cow`. `None`
+    /// for any other.
+    pub(crate) fn formed_cow_type(
+        &self,
+        param: &Type,
+        argument: &Type,
+        handed: &[(&TraitRef, &Proof)],
+        span: SpanId,
+    ) -> Option<Option<[SwiftType; 2]>> {
+        let (borrowed, owned) = cow_parts(argument)?;
+        let kept = handed.iter().find_map(|(bound, proof)| {
+            (bound.self_ty == *param && proof.trait_ref.self_ty == *argument)
+                .then(|| self.keeping_cow_impl(proof))
+                .flatten()
+        })?;
+        let types = || {
+            Some((
+                self.swift_type(argument, Some(span))?,
+                self.swift_type(borrowed, Some(span))?,
+                self.swift_type(owned, Some(span))?,
+            ))
+        };
+        let Some((own, lent, owner)) = types() else {
+            return Some(None);
+        };
+        let borrow = if kept {
+            runtime_type(Runtime::MutRef, vec![lent])
+        } else {
+            lent
+        };
+        let form = runtime_type(Runtime::Cow, vec![borrow.clone(), owner]);
+        (form != own).then_some(Some([borrow, form]))
+    }
+
+    /// The glue handed for `param` at `argument`, where code holds it as `formed_cow_type` says: that
+    /// of a `Cow` it holds so, which drops what one owns. `None` for any other.
     pub(crate) fn formed_cow_glue(
         &self,
         param: &Type,
@@ -113,33 +147,16 @@ impl SwiftCodegen<'_> {
         handed: &[(&TraitRef, &Proof)],
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
-        let (borrowed, owned) = cow_parts(argument)?;
-        let kept = handed.iter().find_map(|(bound, proof)| {
-            (bound.self_ty == *param && proof.trait_ref.self_ty == *argument)
-                .then(|| self.keeping_cow_impl(proof))
-                .flatten()
-        })?;
-        let formed = || {
-            let own = self.swift_type(argument, Some(span))?;
-            let lent = self.swift_type(borrowed, Some(span))?;
-            let borrow = if kept {
-                runtime_type(Runtime::MutRef, vec![lent])
-            } else {
-                lent
-            };
-            let owner = self.swift_type(owned, Some(span))?;
-            let form = runtime_type(Runtime::Cow, vec![borrow.clone(), owner]);
-            if form == own {
-                return self.drop_glue_type(argument, span);
-            }
+        let (_, owned) = cow_parts(argument)?;
+        let formed = self.formed_cow_type(param, argument, handed, span)?;
+        Some(formed.and_then(|[borrow, form]| {
             Some(if self.glue(argument) == Glue::Nothing {
                 Runtime::NoGlue.ty(vec![form])
             } else {
                 let owned = self.drop_glue_type(owned, span)?;
                 runtime_type(Runtime::Placed(PlacedName::CowGlue), vec![borrow, owned])
             })
-        };
-        Some(formed())
+        }))
     }
 
     /// Whether the crate's impl for every `Cow` that `proof` selects keeps where what its `Cow`

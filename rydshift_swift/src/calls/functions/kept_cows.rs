@@ -3,8 +3,6 @@
 //! gives or reads borrows the place its argument was made of. Code that keeps none is noted as code
 //! that must, which the crate's next generation makes it (`places::Addresses::through`).
 
-use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
@@ -14,7 +12,10 @@ use rydshift_ir::types::{Ty, Type};
 use crate::body::Lowering;
 use crate::generics::type_params;
 use crate::index::Owner;
-use crate::items::traits::erased_associated::forwarded::adts::local::recast_at_call;
+use crate::items::recast::Crossing;
+use crate::items::traits::erased_associated::forwarded::adts::local::{
+    Laying, recast_handed,
+};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -30,7 +31,7 @@ pub(super) fn cow_parts(ty: &Type) -> Option<(&Type, &Type)> {
 }
 
 /// The same of a `Cow` held by value or behind a shared reference, as a method's `&self` is.
-fn lent_cow_parts(ty: &Type) -> Option<(&Type, &Type)> {
+pub(super) fn lent_cow_parts(ty: &Type) -> Option<(&Type, &Type)> {
     if let Type::Reference {
         mutable: false,
         pointee,
@@ -44,22 +45,33 @@ fn lent_cow_parts(ty: &Type) -> Option<(&Type, &Type)> {
 
 /// The type parameter a `Cow` of `ty`, by value or behind a shared reference, borrows, where it
 /// borrows one.
-fn cow_param(ty: &Type) -> Option<&Type> {
+pub(super) fn cow_param(ty: &Type) -> Option<&Type> {
     let (param, _) = lent_cow_parts(ty)?;
     matches!(param, Type::Parameter(_)).then_some(param)
 }
 
 /// A shared reference to `pointee`.
-fn shared(pointee: &Type) -> Type {
+pub(super) fn shared(pointee: &Type) -> Type {
     Type::Reference {
         mutable: false,
         pointee: Ty::new(pointee.clone()),
     }
 }
 
+/// How a call hands an argument that is a value of a type parameter, or a shared reference to one.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum Taken {
+    /// As the value.
+    Value,
+    /// As the `MutRef` of the place it was made of.
+    Place,
+    /// As something the taker's own type parameters do not decide.
+    Other,
+}
+
 /// Whether `ty`, by value or behind a shared reference, is one of the type parameters `generics`
 /// declares.
-fn own_value(generics: &Generics, ty: &Type) -> bool {
+pub(super) fn own_value(generics: &Generics, ty: &Type) -> bool {
     let value = if let Type::Reference {
         mutable: false,
         pointee,
@@ -103,7 +115,7 @@ impl Lowering<'_, '_> {
     }
 
     /// `param` is noted as a type parameter whose code must keep where what its `Cow` borrows lies.
-    fn keep_cow_param(&self, param: &Type) {
+    pub(super) fn keep_cow_param(&self, param: &Type) {
         self.module
             .context
             .addresses
@@ -113,7 +125,7 @@ impl Lowering<'_, '_> {
 
     /// The type code that keeps where what its `Cow` of a type parameter borrows lies holds that
     /// `Cow` as, at a call that makes it a `Cow` of `borrowed` owned by `owned`.
-    fn kept_cow_type(&self, (borrowed, owned): (&Type, &Type), span: SpanId) -> Option<SwiftType> {
+    pub(super) fn kept_cow_type(&self, (borrowed, owned): (&Type, &Type), span: SpanId) -> Option<SwiftType> {
         Some(Runtime::Cow.ty(vec![
             Runtime::MutRef.ty(vec![self.ty(borrowed, span)?]),
             self.ty(owned, span)?,
@@ -125,13 +137,25 @@ impl Lowering<'_, '_> {
     pub(super) fn recast_cow(
         &self,
         value: SwiftExpression,
+        types: (&SwiftType, &SwiftType),
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        self.recast_laid_cow(value, types, Vec::new(), span)
+    }
+
+    /// `recast_cow`, each borrow `laid` names, held by value, placed as it says.
+    pub(super) fn recast_laid_cow(
+        &self,
+        value: SwiftExpression,
         (from, to): (&SwiftType, &SwiftType),
+        laid: Vec<(SwiftType, Laying)>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         if from == to {
             return Some(value);
         }
-        let made = recast_at_call(self.module, span, value, (from, to));
+        let crossing = (Crossing::Moved, laid);
+        let made = recast_handed(self.module, span, value, (from, to), crossing);
         if made.is_none() {
             self.module.error(
                 span,
@@ -193,10 +217,72 @@ impl Lowering<'_, '_> {
             return self.kept_self_cow(value, declared, handed, (span, position));
         }
         if cow_param(declared).is_some_and(|param| self.keeps_cow_param(param)) {
-            self.crossed_to_kept(value, handed, (span, position))
+            let taken = self.taken_as(handed);
+            self.crossed_to_kept(value, (handed, taken), (span, position))
         } else {
             value
         }
+    }
+
+    /// How `handed`, a `Cow` or a shared reference to one, is handed to code that keeps the place
+    /// of what its `Cow` borrows: as the reference's place where the crate keeps that.
+    pub(super) fn taken_as(&self, handed: &Type) -> Taken {
+        if self.module.held_reference(handed) {
+            Taken::Place
+        } else {
+            Taken::Value
+        }
+    }
+
+    /// `value`, the `MutRef` of where a `Cow` of `borrowed` owned by `owned` lies, as code whose
+    /// `Cow` keeps where what it borrows lies holds it: the same place, read as that `Cow`.
+    fn crossed_cow_place(
+        &self,
+        value: SwiftExpression,
+        (borrowed, owned): (&Type, &Type),
+        site: (SpanId, usize),
+    ) -> SwiftExpression {
+        let (span, _) = site;
+        let cow = Type::Std(
+            StdType::Cow,
+            vec![borrowed.clone(), owned.clone()].into(),
+        );
+        let types = self
+            .ty(&cow, span)
+            .zip(self.kept_cow_type((borrowed, owned), span));
+        let Some((own, kept)) = types else {
+            return value;
+        };
+        if own == kept {
+            return value;
+        }
+        let place = |held: SwiftType| Runtime::MutRef.ty(vec![held]);
+        let laid = self.laying(borrowed, site).into_iter().collect();
+        self.recast_place(value, (&place(own), &place(kept)), laid, span)
+    }
+
+    /// `value`, a place of `from`, as the same place of `to`, each borrow `laid` names placed so.
+    fn recast_place(
+        &self,
+        value: SwiftExpression,
+        types: (&SwiftType, &SwiftType),
+        laid: Vec<(SwiftType, Laying)>,
+        span: SpanId,
+    ) -> SwiftExpression {
+        let made = recast_handed(
+            self.module,
+            span,
+            value.clone(),
+            types,
+            (Crossing::Placed, laid),
+        );
+        made.unwrap_or_else(|| {
+            self.module.error(
+                span,
+                "rydshift: a `Cow` of a type parameter whose place generic code keeps, of a borrow no conversion is written of",
+            );
+            value
+        })
     }
 
     /// `value`, a `Cow` of `handed` lowered, handed at `position` of the call at `span` to the
@@ -214,7 +300,8 @@ impl Lowering<'_, '_> {
             return value;
         };
         if self.keeps_cow_param(param) {
-            return self.crossed_to_kept(value, handed, site);
+            let taken = self.taken_as(handed);
+            return self.crossed_to_kept(value, (handed, taken), site);
         }
         if lent_cow_parts(handed)
             .is_some_and(|(borrowed, _)| self.module.held_reference(&shared(borrowed)))
@@ -229,10 +316,10 @@ impl Lowering<'_, '_> {
     /// the driver gives at `position` of the call at `span`, text as the place it says it lies at,
     /// and any other as the code's `Cow` is made of the crate's. Where the caller is itself generic
     /// over what its `Cow` borrows, it is noted as code that must keep the place too.
-    fn crossed_to_kept(
+    pub(super) fn crossed_to_kept(
         &self,
         value: SwiftExpression,
-        handed: &Type,
+        (handed, taken): (&Type, Taken),
         (span, position): (SpanId, usize),
     ) -> SwiftExpression {
         let Some((borrowed, owned)) = lent_cow_parts(handed) else {
@@ -242,8 +329,8 @@ impl Lowering<'_, '_> {
             self.keep_cow_param(borrowed);
         }
         // A `Cow` held as its `MutRef` is handed so where the code takes one.
-        if self.module.held_reference(handed) {
-            return value;
+        if taken == Taken::Place {
+            return self.crossed_cow_place(value, (borrowed, owned), (span, position));
         }
         let part = SwiftExpression::name("part");
         let lent = if self.module.addressed_slice(borrowed) {
@@ -281,188 +368,5 @@ impl Lowering<'_, '_> {
         value
             .member("crossed")
             .call(vec![part_closure(from, to, place), owned_part])
-    }
-
-    /// The type parameter of the impl of the crate's for every `Cow` that one of `proofs` selects
-    /// for `instantiated`, the `Cow` `generic`, a type parameter of generic code, is at: the impl's
-    /// witness pins what generic code holds a value of that parameter as to the impl's `Cow`. A
-    /// proof of a bound of another parameter at the same `Cow` pins none of it.
-    pub(super) fn witnessed_cow_param(
-        &self,
-        proofs: &[Proof],
-        (generic, instantiated): (&Type, &Type),
-    ) -> Option<Type> {
-        cow_parts(instantiated)?;
-        proofs.iter().find_map(|proof| {
-            let ProofSource::Local(symbol) = &proof.source else {
-                return None;
-            };
-            let other = proof
-                .declared_trait_ref
-                .as_deref()
-                .is_some_and(|declared| declared.self_ty != *generic);
-            if proof.trait_ref.self_ty != *instantiated || other {
-                return None;
-            }
-            let implementation = self.module.context.index.implementation(*symbol)?;
-            cow_param(&implementation.self_ty).cloned()
-        })
-    }
-
-    /// `declared`, a type of what is called, and `actual`, what the call has it at, each as a
-    /// value: a shared reference to a type parameter and a `Cow` not held as its `MutRef` are the
-    /// value, given with the type parameter. One the callee takes as its `MutRef`, as `taken`
-    /// says, is none.
-    fn witnessed_value<'ty>(
-        &self,
-        (declared, actual): (&'ty Type, &'ty Type),
-        taken: bool,
-    ) -> Option<(&'ty Type, &'ty Type)> {
-        let (generic, instantiated) = if let (
-            Type::Reference {
-                mutable: false,
-                pointee: generic,
-            },
-            Type::Reference {
-                mutable: false,
-                pointee: instantiated,
-            },
-        ) = (declared, actual)
-        {
-            (generic.as_ref(), instantiated.as_ref())
-        } else {
-            (declared, actual)
-        };
-        let held = taken || self.module.held_reference(actual);
-        (matches!(generic, Type::Parameter(_)) && !held).then_some((generic, instantiated))
-    }
-
-    /// `witnessed_cows_at` of a call of `function`, which takes as its `MutRef` each addressed
-    /// reference its signature holds.
-    pub(super) fn witnessed_cows(
-        &self,
-        values: &mut [SwiftExpression],
-        (arguments, function, proofs): (&[Expression], &Function, &[Proof]),
-        span: SpanId,
-    ) {
-        let params = function.parameter_types();
-        let declared: Vec<(&Type, bool)> = params
-            .iter()
-            .map(|ty| (&**ty, self.module.addressed_parameter(function, ty)))
-            .collect();
-        self.witnessed_cows_at(values, (arguments, &declared, proofs), span);
-    }
-
-    /// `witnessed_cows_at` of a call of a trait's method generic at `generics` that declares it
-    /// takes `params`: of those that are values of its own type parameters, `Self` none of them.
-    pub(super) fn witnessed_method_cows(
-        &self,
-        values: &mut [SwiftExpression],
-        (arguments, params, generics): (&[Expression], &[Type], &Generics),
-        proofs: &[Proof],
-        span: SpanId,
-    ) {
-        let declared: Vec<(&Type, bool)> = params
-            .iter()
-            .map(|ty| (ty, !own_value(generics, ty)))
-            .collect();
-        self.witnessed_cows_at(values, (arguments, &declared, proofs), span);
-    }
-
-    /// `given_witnessed_cow` of a call of a trait's method generic at `generics` that declares it
-    /// gives `declared`, where that is a value of one of its own type parameters, and
-    /// `given_within_cows` where it holds them inside another type.
-    pub(super) fn given_method_cow(
-        &self,
-        called: SwiftExpression,
-        (declared, generics, proofs): (&Type, &Generics, &[Proof]),
-        output: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        if !own_value(generics, declared) {
-            return self.given_within_cows(called, (declared, proofs), output, span);
-        }
-        self.given_witnessed_cow(called, (declared, proofs), output, span)
-    }
-
-    /// Each of `values`, of `arguments` to what declares them as `declared`, each with whether it
-    /// takes it as its `MutRef`, that is a value of one of its type parameters at a `Cow` whose
-    /// bound one of `proofs` proves by an impl of the crate's for every `Cow`, as that impl's
-    /// witness holds it: crossed where the impl keeps where what its `Cow` borrows lies, and
-    /// otherwise the `Cow` of the value, the impl noted as one that must keep the place where the
-    /// caller's `Cow` does.
-    pub(super) fn witnessed_cows_at(
-        &self,
-        values: &mut [SwiftExpression],
-        (arguments, declared, proofs): (&[Expression], &[(&Type, bool)], &[Proof]),
-        span: SpanId,
-    ) {
-        for (position, ((value, argument), (declared, taken))) in
-            values.iter_mut().zip(arguments).zip(declared).enumerate()
-        {
-            let witnessed = self.witnessed_value((*declared, &argument.ty), *taken);
-            let param = witnessed.and_then(|witnessed| self.witnessed_cow_param(proofs, witnessed));
-            let Some(param) = param else {
-                // One that holds such values inside another type is recast whole.
-                if witnessed.is_none() {
-                    let handed = value.clone();
-                    let site = (span, position);
-                    *value =
-                        self.handed_within_cows(handed, (*declared, &argument.ty), proofs, site);
-                }
-                continue;
-            };
-            if self.keeps_cow_param(&param) {
-                *value = self.crossed_to_kept(value.clone(), &argument.ty, (span, position));
-            } else if lent_cow_parts(&argument.ty)
-                .is_some_and(|(borrowed, _)| self.module.held_reference(&shared(borrowed)))
-            {
-                self.keep_cow_param(&param);
-                *value = value.clone().member("plain");
-            }
-        }
-    }
-
-    /// `called`, what a call gives as `output` of what declares it `declared`, as the crate holds
-    /// it where that is a value of one of the callee's type parameters at a `Cow` whose bound one
-    /// of `proofs` proves by an impl of the crate's for every `Cow`, which pins it to that impl's
-    /// `Cow`. One held inside another type is `given_within_cows`.
-    pub(super) fn given_witnessed_cow(
-        &self,
-        called: SwiftExpression,
-        (declared, proofs): (&Type, &[Proof]),
-        output: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let Some((generic, instantiated)) = self.witnessed_value((declared, output), false) else {
-            return self.given_within_cows(called, (declared, proofs), output, span);
-        };
-        let (Some(param), Some(parts)) = (
-            self.witnessed_cow_param(proofs, (generic, instantiated)),
-            cow_parts(instantiated),
-        ) else {
-            return Some(called);
-        };
-        let held = self.witnessed_cow_form(&param, parts, span)?;
-        let own = self.ty(instantiated, span)?;
-        self.recast_cow(called, (&held, &own), span)
-    }
-
-    /// The type generic code holds a `Cow` of `borrowed` owned by `owned` as, where the impl for
-    /// every `Cow` of `param` pins it: the impl's, which is noted as one that must keep where what
-    /// it borrows lies where the caller's `Cow` does.
-    pub(super) fn witnessed_cow_form(
-        &self,
-        param: &Type,
-        (borrowed, owned): (&Type, &Type),
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        if self.keeps_cow_param(param) {
-            return self.kept_cow_type((borrowed, owned), span);
-        }
-        if self.module.held_reference(&shared(borrowed)) {
-            self.keep_cow_param(param);
-        }
-        Some(Runtime::Cow.ty(vec![self.ty(borrowed, span)?, self.ty(owned, span)?]))
     }
 }
