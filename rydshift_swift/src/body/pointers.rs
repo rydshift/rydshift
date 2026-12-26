@@ -150,6 +150,7 @@ impl<'ir> Lowering<'ir, '_> {
                 return viewed;
             }
             let shared = self.value(operand, out)?;
+            self.unplaced(pointee, span);
             return Some(
                 Runtime::MutSlice
                     .value()

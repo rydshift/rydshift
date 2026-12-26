@@ -121,7 +121,8 @@ of it as that witness's `Value`: the caller's `Cow` is crossed to the impl's whe
 and what the code gives back crossed to the caller's (`witnessed_cows`, and `witnessed_method_cows`
 for a trait's method generic over its own). The standard library's witnesses of other bounds on the
 same parameter are written at that `Value` too: the borrow's witness that of the `MutRef` and the
-`ToOwned` a `HeldOwning` where the impl keeps the place, and the value's own where it keeps none
+`ToOwned` a `HeldOwning` where the impl keeps the place, and the value's own where it keeps none,
+and the glue of a `Cow` handed for the parameter the `CowGlue` of that form
 (`witnesses/cow_forms.rs`); its `Deref`, `AsRef` and `Borrow` are `PlacedCow` of the `MutRef`, or
 `PlacedCowLentRow` for a slice, where the impl keeps the place, and otherwise the plain `Cow`'s,
 the impl noted as one that must (`witnesses/cow_views.rs`). What the code gives back holding such

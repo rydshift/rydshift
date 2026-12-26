@@ -321,7 +321,13 @@ impl<'ir> Lowering<'ir, '_> {
             });
             SwiftExpression::name("_")
         };
-        let glue = self.object_glue(owning, held.clone().member("value"), span)?;
+        // A box of a function is the function's own `Owning`.
+        let boxed = if self.module.callable_signature(concrete).is_some() {
+            held.clone()
+        } else {
+            held.clone().member("value")
+        };
+        let glue = self.object_glue(owning, boxed, span)?;
         // What holds no glue is never handed any.
         let glue = self.spill(glue, out);
         let Some(object) = object_behind(ty) else {

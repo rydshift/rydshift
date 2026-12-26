@@ -1,7 +1,7 @@
 //! What generic code is handed to drop its type parameters' values: the glue type of each
 //! parameter whose values it may drop, and the refusal of what it would drop none of.
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -57,16 +57,21 @@ impl SwiftCodegen<'_> {
 
     /// The glue types a call hands generic code, one for each of `params` whose values it may
     /// drop, at the type `arguments` has at its place. A parameter of `owning` is the runtime's
-    /// `Owning`, which drops what it holds itself.
+    /// `Owning`, which drops what it holds itself. `proofs` are of those of `proven` that take one.
     pub(crate) fn drop_glue_arguments<'param, 'bound>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,
         bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
         owning: &[GenericParamId],
         arguments: &[Type],
+        (proven, proofs): (impl Iterator<Item = &'bound TraitRef>, &[Proof]),
         span: SpanId,
     ) -> Option<Vec<Expression>> {
         let types = params.filter(|param| matches!(param.kind, GenericParamKind::Type));
+        let handed: Vec<(&TraitRef, &Proof)> = proven
+            .filter(|bound| self.proof_bearing(bound))
+            .zip(proofs)
+            .collect();
         let mut glues = Vec::new();
         for (param, argument) in types.zip(arguments) {
             if !self.drops_values(param, bounds.clone()) {
@@ -84,9 +89,15 @@ impl SwiftCodegen<'_> {
                 }
                 continue;
             }
-            let glue = match self.asserted_glue(param, bounds.clone(), argument, span) {
-                Some(asserted) => asserted?,
-                None => self.drop_glue_type(argument, span)?,
+            let generic = Type::Parameter(param.id.clone());
+            let glue = if let Some(asserted) =
+                self.asserted_glue(param, bounds.clone(), argument, span)
+            {
+                asserted?
+            } else if let Some(formed) = self.formed_cow_glue(&generic, argument, &handed, span) {
+                formed?
+            } else {
+                self.drop_glue_type(argument, span)?
             };
             glues.push(Expression::Metatype(glue));
         }

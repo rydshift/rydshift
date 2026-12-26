@@ -125,6 +125,7 @@ impl<'ir> SwiftCodegen<'ir> {
             trait_item.generics.bounds.iter().chain(&own.bounds),
             &owning_params(own),
             arguments,
+            (own.bounds.iter(), proofs),
             span,
         )?;
         glues.extend(self.own_projected_glues(own, proofs, span)?);
@@ -156,6 +157,7 @@ impl<'ir> SwiftCodegen<'ir> {
             own.bounds.iter(),
             &owning_params(own),
             arguments,
+            (own.bounds.iter(), proofs),
             span,
         )?;
         glues.extend(self.own_projected_glues(own, proofs, span)?);

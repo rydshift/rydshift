@@ -211,7 +211,8 @@ impl SwiftCodegen<'_> {
                         Some(witness) => witness,
                         None => self.witness_index(library, proof, span),
                     }?;
-                self.placed_witness(library, proof, own, span)
+                let placed = self.placed_witness(library, proof, own, span)?;
+                self.keyed_witness(proof, placed, span)
             }
             Library::SliceIndex => self.slice_index_witness(proof, span),
             Library::IntoIterator => self.witness_into_iterator(proof, span),

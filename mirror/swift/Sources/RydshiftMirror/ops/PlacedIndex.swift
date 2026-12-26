@@ -162,3 +162,37 @@ where Borrowing.Value == Key, Borrowing.Borrowed == Query, Ordered.Value == Quer
         return try value.value.indexBorrowedPlaced(key, Borrowing.self, Ordered.self, Kind.row, at: location)
     }
 }
+
+/// `Own`, an `Index<&Q>`, handed its key as the place the key lies in.
+public enum IndexByPlace<Own: IndexWitness>: IndexWitness {
+    public typealias Value = Own.Value
+    public typealias Idx = MutRef<Own.Idx>
+    public typealias Output = Own.Output
+
+    public static func index(_ value: Value, _ key: Idx, at location: Location) throws(Panic) -> Output {
+        try Own.index(value, key.value, at: location)
+    }
+
+    public static func indexLent(_ value: MutRef<Value>, _ key: Idx, at location: Location) throws(Panic)
+        -> MutRef<Output>
+    {
+        try Own.indexLent(value, key.value, at: location)
+    }
+}
+
+/// `Own`, an `Index<&[T]>`, handed its key as the window of where the key's elements lie.
+public enum IndexByRow<Own: IndexWitness, Element>: IndexWitness where Own.Idx == ArraySlice<Element> {
+    public typealias Value = Own.Value
+    public typealias Idx = MutSlice<Element>
+    public typealias Output = Own.Output
+
+    public static func index(_ value: Value, _ key: Idx, at location: Location) throws(Panic) -> Output {
+        try Own.index(value, key.shared, at: location)
+    }
+
+    public static func indexLent(_ value: MutRef<Value>, _ key: Idx, at location: Location) throws(Panic)
+        -> MutRef<Output>
+    {
+        try Own.indexLent(value, key.shared, at: location)
+    }
+}

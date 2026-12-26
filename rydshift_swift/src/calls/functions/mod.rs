@@ -420,6 +420,10 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             called.tried()
         };
+        if context.addressed.alike(symbol.krate) {
+            self.module
+                .hold_alike(function.given_references(parent, &call.type_arguments));
+        }
         let called = self.given_apart(called, function, output, span, out)?;
         let called = self.given_back(called, given, span, out)?;
         let called = self.given_generic(called, function, output);

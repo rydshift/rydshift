@@ -23,6 +23,12 @@ pub(crate) enum Slot {
     Output,
 }
 
+/// Whether a trait declares `declared` as a value of a type parameter or a projection, `Self` or
+/// `Self::Token`: a reference that stands for one is held as generic code holds any value of it.
+fn generic_value(declared: &Type) -> bool {
+    matches!(declared, Type::Parameter(_) | Type::Projection { .. })
+}
+
 impl<'ir> SwiftCodegen<'ir> {
     /// Whether `ty` is a shared reference held as the `MutRef` of its place wherever its type is
     /// written: one to a value Swift holds by value whose address the crate reads, or to a slice of
@@ -60,7 +66,9 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         self.trait_requirement_of(function.symbol)
             .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
-            .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
+            .is_some_and(|(trait_item, declared)| {
+                generic_value(declared) || self.kept_requirement(trait_item, declared)
+            })
     }
 
     /// Whether `function`, the method of an impl of a trait of the standard library's that lends a
@@ -127,7 +135,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 .index
                 .declared_method(method)
                 .and_then(|(trait_item, method)| Some((trait_item, declared_at(method, slot)?)))
-                .is_some_and(|(trait_item, declared)| self.kept_requirement(trait_item, declared))
+                .is_some_and(|(trait_item, declared)| {
+                    generic_value(declared) || self.kept_requirement(trait_item, declared)
+                })
     }
 
     /// The type of the impl of a trait of the crate's whose method `call` calls, where the trait's
@@ -262,6 +272,7 @@ impl<'ir> SwiftCodegen<'ir> {
         {
             let mut addresses = self.context.addresses.borrow_mut();
             addresses.unplaced(pointee.as_ref().clone(), span);
+            addresses.changed(pointee.as_ref().clone(), declared.as_ref().clone());
             // Every impl takes the place its trait's method does, whatever reads it.
             if !lends_apart(pointee) {
                 addresses.through(pointee.as_ref().clone(), declared.as_ref().clone());

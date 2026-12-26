@@ -84,6 +84,15 @@ extension Cow: PlainCow {
     public static func of(_ cow: Cow<Borrow, Owner>) -> Cow<Borrow, Owner> { cow }
 }
 
+/// The glue of a `Cow` whose borrow is held as `Borrow`: of what one owns, `Owned`.
+public enum CowGlue<Borrow, Owned: DropGlue>: DropGlue {
+    public typealias Value = Cow<Borrow, Owned.Value>
+
+    public static func drop(_ value: Value) throws(Panic) {
+        if case .Owned(let owned) = value { try Owned.drop(owned) }
+    }
+}
+
 /// `ToOwned` of what `Held` borrows, `Owning`, by the borrow.
 public enum HeldOwning<Held: HeldBorrow, Owning: ToOwnedWitness>: ToOwnedWitness where Owning.Value == Held.Plain {
     public typealias Value = Held

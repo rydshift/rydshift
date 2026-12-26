@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
-use crate::types::mutable_reference_is_object;
+use crate::types::{Addressing, mutable_reference_is_object};
 
 impl<'ir> Lowering<'ir, '_> {
     /// `Box::leak` of `value`, the box `arguments` holds: the box, which nothing else names, is
@@ -63,6 +63,9 @@ impl<'ir> Lowering<'ir, '_> {
                             .call_labelled("ofBox", SwiftExpression::Name(leaked)),
                     )
                 } else {
+                    if self.module.pointer_addressing(held) == Some(Addressing::Valued) {
+                        self.unplaced(held, span);
+                    }
                     reference
                 }
             }

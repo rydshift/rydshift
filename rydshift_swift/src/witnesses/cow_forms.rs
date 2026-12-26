@@ -14,6 +14,7 @@ use rydshift_ir::types::{Ty, Type};
 use super::cow_views::cow_view;
 use super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
+use crate::drops::Glue;
 use crate::runtime::{PlacedName, Runtime};
 use crate::swift::Type as SwiftType;
 
@@ -98,6 +99,62 @@ impl SwiftCodegen<'_> {
                     .through(param.clone(), param.clone());
             }
             Some(kept)
+        })
+    }
+
+    /// The glue handed for `param`, a type parameter, at `argument`, a `Cow` that one of `handed`
+    /// proves a bound of the parameter's of by the crate's impl for every `Cow`, where that impl
+    /// holds it otherwise than the crate does: the glue of a `Cow` as the impl holds it, which drops
+    /// what one owns. `None` for any other.
+    pub(crate) fn formed_cow_glue(
+        &self,
+        param: &Type,
+        argument: &Type,
+        handed: &[(&TraitRef, &Proof)],
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        let (borrowed, owned) = cow_parts(argument)?;
+        let kept = handed.iter().find_map(|(bound, proof)| {
+            (bound.self_ty == *param && proof.trait_ref.self_ty == *argument)
+                .then(|| self.keeping_cow_impl(proof))
+                .flatten()
+        })?;
+        let formed = || {
+            let own = self.swift_type(argument, Some(span))?;
+            let lent = self.swift_type(borrowed, Some(span))?;
+            let borrow = if kept {
+                runtime_type(Runtime::MutRef, vec![lent])
+            } else {
+                lent
+            };
+            let owner = self.swift_type(owned, Some(span))?;
+            let form = runtime_type(Runtime::Cow, vec![borrow.clone(), owner]);
+            if form == own {
+                return self.drop_glue_type(argument, span);
+            }
+            Some(if self.glue(argument) == Glue::Nothing {
+                Runtime::NoGlue.ty(vec![form])
+            } else {
+                let owned = self.drop_glue_type(owned, span)?;
+                runtime_type(Runtime::Placed(PlacedName::CowGlue), vec![borrow, owned])
+            })
+        };
+        Some(formed())
+    }
+
+    /// Whether the crate's impl for every `Cow` that `proof` selects keeps where what its `Cow`
+    /// borrows lies: none where it selects no such impl.
+    fn keeping_cow_impl(&self, proof: &Proof) -> Option<bool> {
+        let ProofSource::Local(symbol) = &proof.source else {
+            return None;
+        };
+        let implementation = self.context.index.implementation(*symbol)?;
+        let (param, _) = cow_parts(&implementation.self_ty)?;
+        matches!(param, Type::Parameter(_)).then(|| {
+            self.held_reference(&Type::Reference {
+                mutable: false,
+                pointee: Ty::new(param.clone()),
+            })
         })
     }
 

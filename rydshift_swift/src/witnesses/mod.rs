@@ -203,7 +203,13 @@ impl SwiftCodegen<'_> {
         if !self.context.addressed.alike(implementation.symbol.krate) {
             return;
         }
-        for (declared, actual) in implementation.handed_references(arguments) {
+        self.hold_alike(implementation.handed_references(arguments));
+    }
+
+    /// Has code of the crate's hold a reference to each declared type of `references` as this crate
+    /// holds one to what that type stands for where it is used, the other of the two.
+    pub(crate) fn hold_alike(&self, references: Vec<(Type, Type)>) {
+        for (declared, actual) in references {
             let kept = self.held_reference(&Type::Reference {
                 mutable: false,
                 pointee: Ty::new(actual),

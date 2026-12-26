@@ -202,6 +202,7 @@ impl<'ir> Lowering<'ir, '_> {
             bounds(),
             &owning,
             &call.type_arguments,
+            (bounds(), &call.proofs),
             span,
         )?);
         let projections: Vec<_> = parent

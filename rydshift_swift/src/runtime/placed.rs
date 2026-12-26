@@ -11,6 +11,9 @@ pub(crate) enum PlacedName {
     DequeIndexMut,
     HashMapIndex,
     BTreeMapIndex,
+    /// An `Index` of a map whose key is handed as the place it lies in, or as a slice's.
+    IndexByPlace,
+    IndexByRow,
     Row,
     RowMut,
     /// How what a collection holds lies, as a type, and the runtime's of the layouts code is handed.
@@ -28,6 +31,8 @@ pub(crate) enum PlacedName {
     /// One of a slice as generic code that keeps where what its `Cow` borrows lies holds it.
     CowLentRow,
     HeldOwning,
+    /// What drops a `Cow` whatever holds its borrow.
+    CowGlue,
     FromHeldCow,
     IntoHeldCow,
 }
@@ -41,6 +46,8 @@ impl PlacedName {
             PlacedName::DequeIndexMut => "PlacedDequeIndexMut",
             PlacedName::HashMapIndex => "PlacedHashMapIndex",
             PlacedName::BTreeMapIndex => "PlacedBTreeMapIndex",
+            PlacedName::IndexByPlace => "IndexByPlace",
+            PlacedName::IndexByRow => "IndexByRow",
             PlacedName::Row => "PlacedRow",
             PlacedName::RowMut => "PlacedRowMut",
             PlacedName::LaidKind => "LaidKind",
@@ -55,6 +62,7 @@ impl PlacedName {
             PlacedName::CowRow => "PlacedCowRow",
             PlacedName::CowLentRow => "PlacedCowLentRow",
             PlacedName::HeldOwning => "HeldOwning",
+            PlacedName::CowGlue => "CowGlue",
             PlacedName::FromHeldCow => "FromHeldCow",
             PlacedName::IntoHeldCow => "IntoHeldCow",
         }

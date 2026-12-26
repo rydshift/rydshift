@@ -55,6 +55,7 @@ impl Lowering<'_, '_> {
                     bounds(),
                     &owning,
                     &call.type_arguments,
+                    (bounds(), &call.proofs),
                     span,
                 )?;
                 drops.extend(self.module.projected_drop_glues(

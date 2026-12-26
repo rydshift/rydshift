@@ -108,6 +108,30 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// `own`, the witness of an `Index`, as the one handed the key of a map as the crate holds a
+    /// reference to one: as the place it was made of where the crate keeps that.
+    pub(super) fn keyed_witness(
+        &self,
+        proof: &Proof,
+        own: SwiftType,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let key = self.library_argument(proof, span)?;
+        let Type::Reference { pointee, .. } = key else {
+            return Some(own);
+        };
+        if !self.held_reference(key) {
+            return Some(own);
+        }
+        Some(match &**pointee {
+            Type::Slice(element) => runtime_type(
+                Runtime::Placed(PlacedName::IndexByRow),
+                vec![own, self.swift_type(element, Some(span))?],
+            ),
+            _ => runtime_type(Runtime::Placed(PlacedName::IndexByPlace), vec![own]),
+        })
+    }
+
     /// The witness of the `Index` or `IndexMut` of a row, by what its `SliceIndex` reaches.
     fn placed_row_index(
         &self,
