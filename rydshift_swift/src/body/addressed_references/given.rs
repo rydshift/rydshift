@@ -403,14 +403,14 @@ fn holds_type(outer: &Type, inner: &Type) -> bool {
 }
 
 /// Whether `item` gives a part of what a reader or a writer of the standard library's buffers, which
-/// is its own whatever it reads.
+/// is its own whatever it reads, or an adapter of a reader, which holds the one it is handed.
 pub(crate) fn gives_buffer(item: &CallItem) -> bool {
     match item {
         CallItem::Std(StdItem::Io(_)) => true,
         CallItem::TraitMethod {
             method: TraitMethodId::Std(method),
             ..
-        } => method.trait_id == StdTrait::BufRead,
+        } => matches!(method.trait_id, StdTrait::BufRead | StdTrait::IoRead),
         CallItem::Std(_)
         | CallItem::Host(_)
         | CallItem::Function(_)

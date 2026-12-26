@@ -2,7 +2,7 @@
 //! and the standard library's functions on them, through the runtime's `RawPointers`. Only a
 //! pointer to an object of the runtime's, or to a value an island keeps, has an address.
 
-use rydshift_ir::coercion::{NullCheck, NullMade};
+use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::places::Keeping;
@@ -97,6 +97,25 @@ impl SwiftCodegen<'_> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
+    /// The pointer `operand`, a reference, is made, which keeps where the place lies, `within` what it
+    /// is a part of. One to the unit is erased, as every `*const ()` is.
+    pub(crate) fn reference_pointer(
+        &mut self,
+        operand: &'ir Expression,
+        within: Option<PlaceWithin>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let made = self.valued_pointer(operand, within, span, out)?;
+        let unit =
+            matches!(&operand.ty, Type::Reference { pointee, .. } if **pointee == Type::Unit);
+        Some(if unit {
+            raw("erasedUnit").call(vec![made])
+        } else {
+            made
+        })
+    }
+
     /// The pointer `operand`, a reference, is made, without where its place lies: the reference
     /// where a `&mut` or an object is written as it is, and of a shared one to a value Swift holds
     /// by value, the `MutRef` of the place it borrows, which reads what is written there later.
@@ -106,9 +125,10 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        // A shared borrow of a trait object is the object (`&*shape` is `shape`), as its pointer is.
+        // A shared borrow of a trait object is the object (`&*shape` is `shape`).
         if let Type::TraitObject(_) = &operand.ty {
-            return self.value(operand, out);
+            let object = self.value(operand, out)?;
+            return Some(raw("fixed").call(vec![object]));
         }
         let Type::Reference { mutable, pointee } = &operand.ty else {
             self.module
@@ -300,6 +320,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .borrow_mut()
                         .through(viewed.as_ref().clone(), element.clone());
                 }
+                self.unplaced(element, span);
                 Some(raw("elementsPointer").call(vec![slice]))
             }
             // The place of text's first byte, which lies where the text does.

@@ -36,6 +36,14 @@ impl Lowering<'_, '_> {
         let forced = SwiftExpression::Forced(Box::new(pointer.clone()));
         Some(match held {
             Type::Slice(_) => forced.member("boxedFromRaw"),
+            Type::Unit => SwiftExpression::TypeName(self.ty(ty, span)?)
+                .member("fromRaw")
+                .call(vec![
+                    Runtime::RawPointers
+                        .value()
+                        .member("unitPlace")
+                        .call(vec![pointer]),
+                ]),
             // A box of a function is its `Owning`, which the leak lent in a place of its own.
             _ if self.module.callable_signature(held).is_some() => place(pointer).member("value"),
             // An object lies in itself, which a box of it keeps.

@@ -54,10 +54,11 @@ mod writers;
 use rydshift_ir::call::{
     ConstArgument, EqCapability, Proof, ProofSource, TraitId, TrustedCapability,
 };
+use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 use conversions::Library;
 
@@ -196,6 +197,23 @@ impl SwiftCodegen<'_> {
         Some(witness)
     }
 
+    /// Has `implementation`, selected at `arguments`, hold each reference to what its type parameters
+    /// name as this crate holds one to what they stand for here.
+    fn hold_impl_alike(&self, implementation: &Impl, arguments: &[Type]) {
+        if !self.context.addressed.alike(implementation.symbol.krate) {
+            return;
+        }
+        for (declared, actual) in implementation.handed_references(arguments) {
+            let kept = self.held_reference(&Type::Reference {
+                mutable: false,
+                pointee: Ty::new(actual),
+            });
+            if kept && !self.context.addressed.own().holds(&declared) {
+                self.context.addresses.borrow_mut().alike(declared);
+            }
+        }
+    }
+
     fn unmarked_witness_type(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
         match &proof.source {
             ProofSource::Local(implementation) => {
@@ -204,6 +222,7 @@ impl SwiftCodegen<'_> {
                     self.error(span, "rydshift: a trait impl the crate does not have");
                     return None;
                 };
+                self.hold_impl_alike(implementation, &proof.type_arguments);
                 let layouts = self.witness_layouts(implementation.symbol, proof.layouts, span)?;
                 let witness = self.laid_witness(
                     implementation,

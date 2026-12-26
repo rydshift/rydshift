@@ -243,7 +243,7 @@ impl<'ir> Lowering<'ir, '_> {
         let owned = if searcher_owns(searched, arguments) {
             Vec::new()
         } else {
-            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?
+            self.owned_closures(&mut values, arguments, None, Called::ByPattern, span, out)?
         };
         let made = self.searched(searched, values, arguments, span)?;
         self.patterns_released(made, owned, searched.stepped(), output, span)

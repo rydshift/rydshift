@@ -50,7 +50,7 @@ impl Lowering<'_, '_> {
 
 /// The span of the function of the program's `argument` makes a value of, as a call is handed it.
 pub(crate) fn function_value_span(argument: &Expression) -> Option<SpanId> {
-    if let ExpressionKind::Function(_) = &argument.kind {
+    if let ExpressionKind::Function(_) | ExpressionKind::Item(_) = &argument.kind {
         return Some(argument.span);
     }
     let (ExpressionKind::Scope { value, .. }

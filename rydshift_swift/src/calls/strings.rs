@@ -52,7 +52,7 @@ impl<'ir> Lowering<'ir, '_> {
         {
             Vec::new()
         } else {
-            self.owned_closures(&mut values, arguments, None, Called::ByReference, span, out)?
+            self.owned_closures(&mut values, arguments, None, Called::ByPattern, span, out)?
         };
         let mut values = values.into_iter();
         let mut receiver = || {

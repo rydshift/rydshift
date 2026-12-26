@@ -119,6 +119,19 @@ public enum RawPointers {
     public static func unit() -> MutRef<()> {
         MutRef(get: { () }, set: { _ in })
     }
+
+    /// The pointer to the unit `reference` refers to, erased as every `*const ()` is, which keeps
+    /// where the unit lies: at its alignment where nothing says.
+    public static func erasedUnit(_ reference: MutRef<()>) -> AnyObject? {
+        Placement(reference, address: reference.placeAddress?.address ?? 1)
+    }
+
+    /// The place of the unit `pointer`, an erased pointer to one, points at.
+    public static func unitPlace(_ pointer: AnyObject?) -> MutRef<()> {
+        guard let placement = pointer as? Placement, let unit = placement.pointer as? MutRef<()>
+        else { mismatched() }
+        return unit
+    }
 }
 
 extension RawPointers {

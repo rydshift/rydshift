@@ -334,9 +334,9 @@ impl<'ir> Lowering<'ir, '_> {
         self.place_addresses.known.insert(local, name);
     }
 
-    /// The pointer `operand`, a reference, is made, which keeps where the place lies, `within`
-    /// what it is a part of, where Swift holds what it points at by value.
-    pub(crate) fn reference_pointer(
+    /// The pointer `operand`, a reference to other than the unit, is made, which keeps where the place
+    /// lies, `within` what it is a part of, where Swift holds what it points at by value.
+    pub(super) fn valued_pointer(
         &mut self,
         operand: &'ir Expression,
         within: Option<PlaceWithin>,

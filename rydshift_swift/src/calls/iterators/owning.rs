@@ -7,7 +7,7 @@ use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iter::IterFunction;
-use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::std_sites::{IteratorsSite, LibrarySite};
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{Cloning, Type};
 
@@ -40,6 +40,8 @@ pub(crate) enum Called {
     /// By reference, as often as it calls it: what the closure owns is dropped once the library
     /// lets go of it.
     ByReference,
+    /// By reference, from the one line a search of text matches a `char` by its pattern from.
+    ByPattern,
     /// By value, once at most: what its body leaves of what it owns is dropped as that call ends,
     /// and the whole of it as the method returns where it is never called.
     ByValue,
@@ -218,7 +220,7 @@ impl<'ir> Lowering<'ir, '_> {
         let output = self.ty(&output, span)?;
         let made = owning.clone().member("call").call(handed).tried();
         let made = match called {
-            Called::ByReference => made,
+            Called::ByReference | Called::ByPattern => made,
             Called::ByValue => cleaned_up(made, output.clone(), vec![owning]),
         };
         Some(SwiftExpression::Closure {
@@ -340,7 +342,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<[SwiftExpression; 2]> {
         let site = match called {
-            Called::ByReference => LibrarySite::FnMutCallMut,
+            Called::ByReference | Called::ByPattern => LibrarySite::FnMutCallMut,
             Called::ByValue => LibrarySite::FnOnceCallOnce,
         };
         match sited {
@@ -354,7 +356,14 @@ impl<'ir> Lowering<'ir, '_> {
                 self.caller_location(trait_caller, span)?,
             ]),
             Sited::Unread => Some([
-                Runtime::Location.value().member("libraryCall"),
+                match called {
+                    Called::ByPattern => std_location(StdPanicSite::Iterators(
+                        IteratorsSite::StrPatternPredicateCalled,
+                    )),
+                    Called::ByReference | Called::ByValue => {
+                        Runtime::Location.value().member("libraryCall")
+                    }
+                },
                 std_location(StdPanicSite::Library(site)),
             ]),
         }
