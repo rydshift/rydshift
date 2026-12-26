@@ -275,7 +275,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Records how the elements lie of each slice the call of `def_id` at `site` hands as a
-    /// reference to a type parameter, or borrowed by a `Cow` generic code takes (`cow_row`).
+    /// reference to a type parameter or in a box of one, or borrowed by a `Cow` generic code takes
+    /// (`cow_row`).
     pub(super) fn record_operand_rows(&mut self, def_id: DefId, site: &CallSite<'tcx>) {
         let tcx = self.resolver.tcx;
         if !self.resolver.makes_addresses() || !tcx.def_kind(def_id).is_fn_like() {
@@ -297,7 +298,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 && let Some(elements) = self.measures().laid_elements(measured, site.span)
             {
                 self.pending.rows.push((position, None, elements));
-            } else if let Some(row) = cow_row(tcx, *declared, *handed)
+            } else if let Some(row) = boxed_row(*declared, *handed)
+                .or_else(|| cow_row(tcx, *declared, *handed))
                 && let Some(measured) = row_layout(row)
                 && let Some(elements) = self.measures().laid_elements(measured, site.span)
             {
@@ -389,6 +391,20 @@ fn nested_cow_rows<'tcx>(
         }
         _ => {}
     }
+}
+
+/// The slice a box of one holds, `handed` by value or behind a reference, where the callee declares
+/// it `declared`, a box of a type parameter's value or a reference to one: generic code that reads
+/// where what its box holds lies places it by how its elements lie.
+fn boxed_row<'tcx>(declared: Ty<'tcx>, handed: Ty<'tcx>) -> Option<Ty<'tcx>> {
+    let (declared, handed) = match (declared.kind(), handed.kind()) {
+        (TyKind::Ref(_, declared, _), TyKind::Ref(_, handed, _)) => (*declared, *handed),
+        _ => (declared, handed),
+    };
+    let parameter = declared.boxed_ty()?;
+    let row = handed.boxed_ty()?;
+    (matches!(parameter.kind(), TyKind::Param(_) | TyKind::Alias(..)) && row.is_slice())
+        .then_some(row)
 }
 
 /// The slice a `Cow` of one borrows, `handed` by value or behind a reference, where the callee

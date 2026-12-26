@@ -106,6 +106,7 @@ export {
 	cellGeneric,
 	danglingCell,
 	danglingObject,
+	laidBox,
 } from "../boxes.ts";
 export { boxedCell, laidOutElement } from "../../lang/ref.ts";
 export { slicedArray } from "../../lang/address.ts";

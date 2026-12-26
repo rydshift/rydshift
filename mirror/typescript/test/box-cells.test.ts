@@ -3,7 +3,8 @@ import { boxed as boxedWire } from "../src/island/boxed.ts";
 import { u32 } from "../src/island/codec.ts";
 import { finish, Reader, Writer, written } from "../src/island/wire.ts";
 import { boxedCell, cell, deref, type Ref, ref } from "../src/lang/ref.ts";
-import { boxFromRaw, boxObject, boxOfObject, boxPlace, CellClone } from "../src/ptr/boxes.ts";
+import { boxFromRaw, boxObject, boxOfObject, boxPlace, CellClone, laidBox } from "../src/ptr/boxes.ts";
+import { rowAddress } from "../src/lang/address.ts";
 import { genericPlace } from "../src/ptr/handed.ts";
 import { address, keptGeneric, placedValueGeneric } from "../src/ptr/ptr.ts";
 
@@ -24,6 +25,16 @@ describe("a box that is a cell", () => {
 		});
 		expect(boxObject(place)).toBe(point);
 		expect(address(point)).toBe(boxPlace(boxed).address);
+	});
+
+	it("of a slice lies where its elements do, once those are laid out", () => {
+		const slice = [1, 2, 3];
+		expect(() => boxPlace(slice)).toThrow("the address of a boxed slice no code laid out");
+		expect(laidBox(slice, 4n, 4n)).toBe(slice);
+		expect(boxPlace(slice).address).toBe(rowAddress(slice, 4n, 4n));
+		const place = boxedCell([4, 5]);
+		expect(laidBox(place, 4n, 4n)).toBe(place);
+		expect(boxPlace(place.v).address).toBe(rowAddress(place.v, 4n, 4n));
 	});
 
 	it("has no place where generic code holds its value", () => {

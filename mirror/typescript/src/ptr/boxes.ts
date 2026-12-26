@@ -1,8 +1,8 @@
 // Boxes in a crate that reads their addresses: a box of a value held by value is a cell, which has
 // an address of its own, and a box of a zero-sized value lies at its alignment, as Rust's does.
-import { address, danglingAt, fixedPlace, PlaceAddress, placePart } from "../lang/address.ts";
+import { address, danglingAt, elementPlace, fixedPlace, layElements, PlaceAddress, placePart } from "../lang/address.ts";
 import { type ErrorRecord, isDyn } from "../lang/dyn.ts";
-import { boxedCell, isRef, placeOfRef, type Ref, SliceRef } from "../lang/ref.ts";
+import { boxedCell, deref, isRef, placeOfRef, type Ref, SliceRef } from "../lang/ref.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { BOX_CLONE_FROM_VALUE, BOX_CLONE_VALUE } from "../lang/std-locations.ts";
 import type { Clone, Default } from "../lang/traits.ts";
@@ -52,8 +52,21 @@ export function boxPlace(boxed: unknown): PlaceAddress {
 		throw new Error("rydshift: the address of a box held as its value");
 	}
 	const held: object = boxed;
+	if (Array.isArray(held)) {
+		// The elements of an unsized slice, which the code that handed the box laid out.
+		const row = elementPlace(held, 0);
+		if (row === undefined) throw new Error("rydshift: the address of a boxed slice no code laid out");
+		return row;
+	}
 	if (!isDyn(held)) return new PlaceAddress(held, 0n);
 	return held.place ?? new PlaceAddress(isObject(held.data) ? held.data : held, 0n);
+}
+
+/** `boxed`, a box of a slice of `size`-byte elements or the place of one, whose elements lie in a row. */
+export function laidBox<B>(boxed: B, size: bigint, align: bigint): B {
+	const held: unknown = deref<unknown>(boxed);
+	if (Array.isArray(held) && elementPlace(held, 0) === undefined) layElements(held, size, align, undefined);
+	return boxed;
 }
 
 /** The object the box `boxed`, a cell, or the place that holds one, holds, which lies where the box does. */

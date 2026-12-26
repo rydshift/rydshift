@@ -161,7 +161,8 @@ pub struct Body {
     /// handed, where a parameter declared a reference is handed what that refers to.
     #[serde(default)]
     pub generic_operands: Vec<(SpanId, Vec<usize>)>,
-    /// How the elements lie of each slice a call hands as a reference to a type parameter.
+    /// How the elements lie of each slice a call hands as a reference to a type parameter, or in a
+    /// box of one.
     #[serde(default)]
     pub operand_rows: Vec<OperandRow>,
     /// What each closure parameter that is a shared reference refers to, as it is laid out.
@@ -260,7 +261,7 @@ impl Body {
     }
 
     /// How the elements lie of the slice the call at `span` hands at `position` as a reference to
-    /// a type parameter.
+    /// a type parameter, or in a box of one.
     pub fn operand_row(&self, span: SpanId, position: usize) -> Option<&LaidElements> {
         self.operand_rows
             .iter()

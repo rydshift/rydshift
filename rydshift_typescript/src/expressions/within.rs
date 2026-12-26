@@ -153,13 +153,32 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// `value`, the operand of type `actual` the call at `span` hands at `position` as `declared`:
     /// a slice handed as a reference to a type parameter whose addresses are read, as the `Ref`
-    /// of where its elements start.
+    /// of where its elements start, and one in a box that is a cell of any sized value, laid out.
     pub(crate) fn laid_operand(
         &self,
         value: JsExpression<'a>,
         (declared, actual): (&Type, &Type),
         (span, position): (SpanId, usize),
     ) -> JsExpression<'a> {
+        if self.boxes_slice(declared, actual) {
+            let laid = self
+                .body
+                .get()
+                .and_then(|body| body.operand_row(span, position))
+                .and_then(|laid| self.laid_elements(laid, span));
+            return match laid {
+                Some(ElementLayout::Row { size, align }) => self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "laidBox"),
+                    [value, size, align],
+                ),
+                Some(
+                    ElementLayout::Entries { .. }
+                    | ElementLayout::Nodes { .. }
+                    | ElementLayout::Payloads { .. },
+                )
+                | None => value,
+            };
+        }
         let (
             Type::Reference {
                 pointee: parameter, ..

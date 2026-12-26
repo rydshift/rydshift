@@ -147,6 +147,17 @@ impl<'a> TsCodegen<'_, 'a> {
         found.get()
     }
 
+    /// Whether `actual` is a box of a slice, or a reference to one, handed as `declared`, one of a type
+    /// parameter's value that is a cell where that is sized.
+    pub(crate) fn boxes_slice(&self, declared: &Type, actual: &Type) -> bool {
+        let boxed = |ty: &Type| match ty {
+            Type::Reference { pointee, .. } => held_in(pointee).cloned(),
+            _ => held_in(ty).cloned(),
+        };
+        matches!(boxed(actual), Some(Type::Slice(_)))
+            && boxed(declared).is_some_and(|held| generic_pointee(&held) && self.celled_box(&held))
+    }
+
     /// Whether a shared reference to `pointee` that keeps its place may be the object it refers to
     /// instead, which lies in itself: one to a type parameter's value, and one to a box of what may
     /// be unsized, which is no cell where it is.
