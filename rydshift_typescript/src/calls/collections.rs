@@ -17,8 +17,6 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::PeekMutMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::iterator::IterMethod;
-use super::super::types::boxed::boxed_mutable_reference;
-use crate::index::CrateIndex;
 
 mod proofs;
 
@@ -358,7 +356,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 values.extend(self.entry_value_glue(arguments));
                 (
                     kind,
-                    if boxed_output(output, self.index) {
+                    if boxed_output(output, self) {
                         CollectionMethod::OrInsert
                     } else {
                         CollectionMethod::OrInsertValue
@@ -367,7 +365,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             CollectionFunction::AndModify(kind) => (
                 kind,
-                if boxed_entry_output(output, self.index) {
+                if boxed_entry_output(output, self) {
                     CollectionMethod::AndModify
                 } else {
                     CollectionMethod::AndModifyValue
@@ -381,7 +379,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
                 (
                     kind,
-                    if boxed_output(output, self.index) {
+                    if boxed_output(output, self) {
                         CollectionMethod::OrDefault
                     } else {
                         CollectionMethod::OrDefaultValue
@@ -390,7 +388,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             CollectionFunction::OrInsertWith(kind) => (
                 kind,
-                if boxed_output(output, self.index) {
+                if boxed_output(output, self) {
                     CollectionMethod::OrInsertWith
                 } else {
                     CollectionMethod::OrInsertWithValue
@@ -398,7 +396,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             CollectionFunction::OrInsertWithKey(kind) => (
                 kind,
-                if boxed_output(output, self.index) {
+                if boxed_output(output, self) {
                     CollectionMethod::OrInsertWithKey
                 } else {
                     CollectionMethod::OrInsertWithKeyValue
@@ -410,7 +408,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // its own place.
             CollectionFunction::OccupiedGetMut(kind) => (
                 kind,
-                if boxed_output(output, self.index) {
+                if boxed_output(output, self) {
                     CollectionMethod::OccupiedGetMut
                 } else {
                     CollectionMethod::OccupiedGet
@@ -437,20 +435,20 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 }
 
-fn boxed_output(output: &Type, index: &CrateIndex<'_>) -> bool {
-    matches!(output, Type::Reference { pointee, .. } if boxed_mutable_reference(pointee, index))
+fn boxed_output(output: &Type, codegen: &TsCodegen<'_, '_>) -> bool {
+    matches!(output, Type::Reference { pointee, .. } if codegen.lends_place(pointee))
 }
 
 /// Whether `and_modify` of an entry `output` is of hands its closure a reference object: where
 /// the closure's `&mut V` is one, as it is not of a value changed in place through itself.
-fn boxed_entry_output(output: &Type, index: &CrateIndex<'_>) -> bool {
+fn boxed_entry_output(output: &Type, codegen: &TsCodegen<'_, '_>) -> bool {
     let Type::Std(StdType::HashEntry(_) | StdType::BTreeEntry(_), parts) = output.peel_references()
     else {
         return true;
     };
     parts
         .get(1)
-        .is_some_and(|value| boxed_mutable_reference(value, index))
+        .is_some_and(|value| codegen.lends_place(value))
 }
 
 /// The runtime's constant for a group of control bytes.

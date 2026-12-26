@@ -81,12 +81,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(method) => method
                         .params
                         .get(index)
-                        .is_some_and(|declared| object_reference(declared, ty, self.index)),
+                        .is_some_and(|declared| object_reference(declared, ty, self)),
                     None => {
                         index == 0
                             && matches!(unpinned(ty), Type::Reference { mutable: true, pointee }
                                 if **pointee == implementation.self_ty)
-                            && held_object(ty, self.index)
+                            && held_object(ty, self)
                     }
                 })
                 .collect();

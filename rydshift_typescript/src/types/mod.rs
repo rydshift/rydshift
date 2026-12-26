@@ -121,13 +121,15 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether `ty` is a mutable reference to a type parameter or an associated type. Generic
     /// code cannot know whether its caller holds such a value behind a reference object or as
     /// an object in place, so the reference is either, and is read and written through the
-    /// runtime. A borrow of a wrapper that is the value it holds is one of that value.
+    /// runtime. A borrow of a wrapper that is the value it holds is one of that value, and one of a
+    /// box that is a cell whatever it holds is of where the cell is held.
     pub(crate) fn generic_reference(&self, ty: &Type) -> bool {
         matches!(
             ty,
             Type::Reference { mutable: true, pointee }
                 if matches!(held_value(pointee), Type::Parameter(_) | Type::Projection { .. })
                     && self.reference_is_boxed(pointee)
+                    && !self.always_cell(pointee)
         )
     }
 

@@ -44,6 +44,11 @@ export function valuePart<T>(reference: Ref<T>): T {
 	return reference.v;
 }
 
+/** What each of `places`, the places of keys looked up, holds, or the object that is one itself. */
+export function valuesOf<T>(places: readonly (T | Ref<T>)[]): T[] {
+	return places.map((place) => deref(place));
+}
+
 /** How a set operation holds the elements it lends: as what is given of the place of each, which is read back to compare it. */
 export interface ElementPart<T, P> {
 	give(place: Ref<T>): P;

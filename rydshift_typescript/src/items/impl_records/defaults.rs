@@ -187,7 +187,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(index, ty)| {
                 let concrete = at_impl(ty);
                 let compiled = self.compile_type(&concrete);
-                let param_ty = if super::value::object_reference(ty, &concrete, self.index) {
+                let param_ty = if super::value::object_reference(ty, &concrete, self) {
                     self.js.ty_union(vec![
                         compiled.clone_in(self.js.allocator()),
                         self.runtime_type_with_arguments(RuntimeType::Ref, vec![compiled]),

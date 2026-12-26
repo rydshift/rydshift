@@ -17,7 +17,6 @@ use crate::runtime::collection_method::collection_member;
 use crate::runtime::iterator::IteratorMethod;
 use crate::runtime::javascript::{ArrayMember, JavaScriptGlobal};
 use crate::runtime::option_result::OptionResultMethod;
-use crate::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn for_loop(
@@ -68,7 +67,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Err(compiled) => (compiled, false),
         };
         let compiled = match lent_items(&iterable.ty)
-            .filter(|(_, held)| !placed && boxed_mutable_reference(held, self.index))
+            .filter(|(_, held)| !placed && self.lends_place(held))
         {
             Some((namespace, _)) => js.call(
                 self.runtime_member(namespace, collection_member(CollectionOperation::IterMut)),
@@ -330,7 +329,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     js.bool(
                         parts
                             .first()
-                            .is_some_and(|held| boxed_mutable_reference(held, self.index)),
+                            .is_some_and(|held| self.lends_place(held)),
                     ),
                 ],
             ),

@@ -13,7 +13,6 @@ use super::super::calls::option_result::option_result_method;
 use super::super::place::nullish::may_be_nullish;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::option_result::OptionResultMethod;
-use super::super::types::boxed::boxed_mutable_reference;
 
 /// `bool::then` in the runtime's `Option` namespace.
 const BOOL_THEN: &str = "boolThen";
@@ -57,7 +56,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // Whether a mutable reference to a part is a reference object.
         let through_reference = |part: Option<&Type>| {
-            js.bool(part.is_some_and(|held| boxed_mutable_reference(held, self.index)))
+            js.bool(part.is_some_and(|held| self.lends_place(held)))
         };
         match function {
             OptionResultFunction::TryFromOutput
@@ -316,7 +315,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     None
                 };
                 arguments.push(
-                    js.bool(pointee.is_some_and(|held| boxed_mutable_reference(held, self.index))),
+                    js.bool(pointee.is_some_and(|held| self.lends_place(held))),
                 );
                 self.js.call(
                     self.runtime_member(
@@ -371,7 +370,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         let Type::Reference { pointee, .. } = ty else {
                             return false;
                         };
-                        boxed_mutable_reference(pointee, self.index)
+                        self.lends_place(pointee)
                     })
                 };
                 let types = if let Type::Std(StdType::Result, types) = output {

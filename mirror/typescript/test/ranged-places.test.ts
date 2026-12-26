@@ -18,8 +18,8 @@ import type { Hash, Ord, PartialEq, PartialOrd } from "../src/lang/traits.ts";
 import { numericRange } from "../src/ops/range.ts";
 import { unwrapSome } from "../src/option/option.ts";
 import type { Ref } from "../src/lang/ref.ts";
-import { keptElement, keptPart, objectElement, objectParts, valuePart } from "../src/ptr/parts.ts";
-import { address } from "../src/ptr/ptr.ts";
+import { keptElement, keptPart, objectElement, objectParts, valuePart, valuesOf } from "../src/ptr/parts.ts";
+import { address, fixed } from "../src/ptr/ptr.ts";
 
 const order = (left: number, right: number) => (left < right ? "Less" : left > right ? "Greater" : "Equal");
 const NumberOrd: Ord<number> & PartialOrd<number> & PartialEq<number> = {
@@ -171,5 +171,13 @@ describe("ranged places", () => {
 		expect(getHashEntry(table, 6, itself, NumberHash, NumberOrd, table.build)).toBeNull();
 		const inTable = unwrapSome(getHashEntryPlaced(table, 5, itself, NumberHash, NumberOrd, table.build, keptPart, keptPart));
 		expect(address(inTable[1]) - address(inTable[0])).toBe(4n);
+	});
+});
+
+describe("the keys a map is asked for at once", () => {
+	it("are looked up by their values, and by the objects that are them", () => {
+		const key = { name: "one" };
+		expect(valuesOf([fixed("two"), fixed("one")])).toEqual(["two", "one"]);
+		expect(valuesOf([key])[0]).toBe(key);
 	});
 });

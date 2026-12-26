@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { boxed as boxedWire } from "../src/island/boxed.ts";
 import { u32 } from "../src/island/codec.ts";
 import { finish, Reader, Writer, written } from "../src/island/wire.ts";
-import { boxedCell, cell } from "../src/lang/ref.ts";
+import { boxedCell, cell, deref, type Ref, ref } from "../src/lang/ref.ts";
 import { boxFromRaw, boxObject, boxOfObject, boxPlace, CellClone } from "../src/ptr/boxes.ts";
-import { address } from "../src/ptr/ptr.ts";
+import { genericPlace } from "../src/ptr/handed.ts";
+import { address, placedValueGeneric } from "../src/ptr/ptr.ts";
 
 describe("a box that is a cell", () => {
 	it("gives up the object in it where the box lies", () => {
@@ -13,6 +14,20 @@ describe("a box that is a cell", () => {
 		const at = boxPlace(cell).address;
 		expect(boxObject(cell)).toBe(point);
 		expect(address(point)).toBe(at);
+	});
+
+	it("gives up the object in it through the place that holds the box", () => {
+		const point = { x: 1 };
+		let boxed = boxedCell(point);
+		const place = ref(() => boxed, (value) => {
+			boxed = value;
+		});
+		expect(boxObject(place)).toBe(point);
+		expect(address(point)).toBe(boxPlace(boxed).address);
+	});
+
+	it("has no place where generic code holds its value", () => {
+		expect(() => boxPlace("text")).toThrow("the address of a box held as its value");
 	});
 
 	it("is made again of an object's pointer where the object lies", () => {
@@ -58,5 +73,24 @@ describe("a box that is a cell", () => {
 		expect(held.v).toBe(9);
 		expect(dropped).toEqual([5]);
 		expect(boxPlace(held).address).toBe(at);
+	});
+});
+
+describe("a reference to a value of a type parameter's", () => {
+	it("is an object itself, at its place, and the `Ref` of any other value's", () => {
+		const cell = boxedCell({ x: 1 });
+		const place = boxPlace(cell);
+		const object = placedValueGeneric(cell.v, place);
+		expect(object).toBe(cell.v);
+		expect(address(cell.v)).toBe(place.address);
+		const number = placedValueGeneric(7, place);
+		expect(deref(number)).toBe(7);
+		expect(genericPlace(number)?.address).toBe(place.address);
+	});
+
+	it("refers to a reference the value is, and has no place where none is known", () => {
+		const held = boxedCell(3);
+		expect(deref<Ref<number>>(placedValueGeneric(held, boxPlace(held)))).toBe(held);
+		expect(genericPlace(placedValueGeneric(7))).toBeUndefined();
 	});
 });

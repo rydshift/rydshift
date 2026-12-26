@@ -171,10 +171,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // Generic code gives a box of its parameter as one of a sized value or an unsized one,
         // which the type the caller has says.
-        let called = if matches!(declared, Type::Std(StdType::Box, held)
-            if matches!(held.first(), Some(Type::Parameter(_))))
-            && self.celled_box_type(declared)
-        {
+        let called = if self.gives_unsized_box(declared) {
             self.js.as_type(called, self.compile_type(output))
         } else {
             called

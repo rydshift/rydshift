@@ -16,7 +16,6 @@ use crate::runtime::RuntimeValue;
 use crate::runtime::javascript::{ReferenceField, std_field_member};
 use crate::runtime::option_result::OptionResultMethod;
 use crate::runtime::vec::VecMethod;
-use crate::types::boxed::boxed_mutable_reference;
 use crate::{TsCodegen, index_number};
 
 #[derive(Clone, Debug)]
@@ -271,7 +270,6 @@ impl PatternPlace {
         pointee: &Type,
         codegen: &TsCodegen<'_, '_>,
     ) -> Self {
-        let index = codegen.index;
         if let Self::Valued(base) = self {
             return *base;
         }
@@ -286,7 +284,7 @@ impl PatternPlace {
             {
                 Self::GenericDeref(Box::new(self))
             }
-            ReferenceMutability::Mutable if boxed_mutable_reference(pointee, index) => {
+            ReferenceMutability::Mutable if codegen.lends_place(pointee) => {
                 Self::RefValue(Box::new(self))
             }
             ReferenceMutability::Mutable => Self::ObjectDeref(Box::new(self)),

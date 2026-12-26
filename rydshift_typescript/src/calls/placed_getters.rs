@@ -203,9 +203,11 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             for set in values.iter_mut().take(lending) {
                 let held = std::mem::replace(set, self.js.null());
-                let part = self
-                    .js
-                    .call(self.runtime_member(RuntimeValue::Ptr, part), []);
+                let part = self.js.call_typed(
+                    self.runtime_member(RuntimeValue::Ptr, part),
+                    key.map(|key| self.compile_type(key)).into_iter().collect(),
+                    [],
+                );
                 *set = self.js.call(
                     self.runtime_member(collection_namespace(call.kind), "elementsPlaced"),
                     [held, part],

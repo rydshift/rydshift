@@ -14,7 +14,6 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;
 use super::super::runtime::javascript::ReferenceField;
-use super::super::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn cell_call(
@@ -214,7 +213,7 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         let through_reference = matches!(
             output,
-            Type::Reference { mutable: true, pointee } if boxed_mutable_reference(pointee, self.index)
+            Type::Reference { mutable: true, pointee } if self.lends_place(pointee)
         );
         // An `AssertUnwindSafe` lends what it holds at `0`, through a reference object onto
         // that field where the value is value-like.

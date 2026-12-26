@@ -9,7 +9,7 @@ use oxc_allocator::Allocator;
 use rydshift_ir::Crate;
 use rydshift_ir::backend::{Diagnostics, GeneratedCrate, Items, OutputFile};
 use rydshift_ir::places::{
-    Addressed, Addresses, Asked, BoxedAlike, CrateAddresses, ParameterInstances,
+    Addressed, Addresses, Asked, BoxedAlike, CrateAddresses, ParameterInstances, boxed_pointer,
 };
 use rydshift_ir::plugin::{Islands, Kept};
 use rydshift_ir::std_item::StdType;
@@ -120,10 +120,18 @@ fn celled(addressed: CrateAddresses, boxes: &BoxedAlike, index: &CrateIndex<'_>)
         | Type::Function { .. }
         | Type::Adt(..)
         | Type::Std(..)
-        | Type::Host(_) => boxed_mutable_reference(held, index),
+        | Type::Host(_) => {
+            boxed_mutable_reference(held, index)
+                || boxed_pointer(held).is_some_and(
+                    |pointer| matches!(pointer, Type::Std(_, parts) if parts.first().is_some_and(|part| own.cells_box(part))),
+                )
+        }
     };
     let cells = boxes.held_as(asked, by_value);
-    addressed.with_cells(cells)
+    let grows = cells.iter().any(|held| !own.set().cells_box(held));
+    let grown = addressed.with_cells(cells);
+    // A box of a box that is a cell holds it by value, so it may be one in turn.
+    if grows { celled(grown, boxes, index) } else { grown }
 }
 
 /// The file of each module of the crate that holds an item generated.

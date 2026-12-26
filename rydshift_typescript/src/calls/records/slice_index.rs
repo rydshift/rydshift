@@ -16,7 +16,6 @@ use super::super::super::runtime::methods::StrMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::vec::VecMethod;
-use crate::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record of the standard impl of `SliceIndex` `bound` proves: its `get`, `getMut`,
@@ -69,7 +68,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     |method: VecMethod| self.runtime_member(RuntimeValue::Vec, method.as_str());
                 let get_mut = if !position {
                     VecMethod::GetMutRange
-                } else if boxed_mutable_reference(element, self.index) {
+                } else if self.lends_place(element) {
                     VecMethod::GetMut
                 } else {
                     VecMethod::Get

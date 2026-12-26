@@ -384,6 +384,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         {
             return self.addressed_place(local, pointee, inner.span);
         }
+        // So does one held in a part of a local, which reading changes nothing of.
+        if let PlaceRoot::Referred(inner) = root
+            && only_places(inner)
+            && self.holds_addressed(inner)
+            && let Type::Reference { pointee, .. } = &inner.ty
+        {
+            return Some(self.held_place(self.expression(without_copy(inner)), pointee));
+        }
         // A mutable reference to a value the crate reads the addresses of is placed where it is
         // made, so a local that holds one says where its place lies.
         if let PlaceRoot::Referred(inner) = root

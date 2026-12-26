@@ -15,7 +15,6 @@ use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
-use crate::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, of `from`, as `to` where the conversion owns a clone of what `from` borrows, a
@@ -105,7 +104,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.bool(
                         payloads
                             .first()
-                            .is_some_and(|payload| boxed_mutable_reference(payload, self.index)),
+                            .is_some_and(|payload| self.lends_place(payload)),
                     ),
                 );
             }

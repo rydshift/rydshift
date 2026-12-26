@@ -8,11 +8,12 @@ use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
+use rydshift_ir::item::Item;
 use rydshift_ir::places::{carried_back, changed_box};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
 
 use super::super::super::TsCodegen;
@@ -22,6 +23,34 @@ use super::super::super::runtime::iterator::IterMethod;
 use super::signatures::Slot;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// Whether the constant `symbol`, which is an addressed reference where it is read, is given as
+    /// its `Ref`: one of a module is, and one a trait or an impl declares is as the crate that
+    /// declares it writes its type.
+    pub(super) fn constant_gives_ref(&self, symbol: SymbolId) -> bool {
+        let declared = match self.index.item_of(symbol) {
+            Some(Item::Constant(_)) => return true,
+            Some(Item::Trait(trait_item)) => trait_item
+                .associated_constants
+                .iter()
+                .find(|constant| constant.symbol == symbol)
+                .map(|constant| &constant.ty),
+            Some(Item::Impl(implementation)) => implementation
+                .associated_constants
+                .iter()
+                .find(|constant| constant.symbol == symbol)
+                .map(|constant| &constant.ty),
+            Some(Item::Adt(_) | Item::TypeAlias(_) | Item::Function(_)) | None => None,
+        };
+        match declared {
+            Some(Type::Reference { pointee, .. }) => {
+                self.addressed.crate_holds(symbol.krate, pointee) && self.held_by_value(pointee)
+            }
+            // One of a type parameter's or an associated type is what that stands for here.
+            Some(_) => true,
+            None => false,
+        }
+    }
+
     /// Whether the call `call` gives the addressed reference `output` as its `Ref`.
     pub(super) fn gives_ref(
         &self,

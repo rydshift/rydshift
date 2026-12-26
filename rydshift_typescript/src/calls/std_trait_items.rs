@@ -1,7 +1,6 @@
 //! The standard function a standard trait's method is for a type.
 
-use super::super::types::boxed::boxed_mutable_reference;
-use crate::index::CrateIndex;
+use crate::TsCodegen;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::cell::CellFunction;
@@ -25,7 +24,7 @@ pub(super) fn from_item(ty: &Type) -> Option<StdItem> {
         .or(Some(StdItem::Num(NumFunction::From)))
 }
 
-pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
+pub(super) fn deref_item(ty: &Type, codegen: &TsCodegen<'_, '_>) -> Option<StdItem> {
     Some(match ty.peel_references() {
         Type::Std(StdType::Rc, _) => StdItem::Cell(CellFunction::RcDeref),
         // A lazy cell dereferences to the value it makes the first time.
@@ -43,7 +42,7 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
             if matches!(
                 pinned.first(),
                 Some(Type::Reference { mutable: true, pointee })
-                    if boxed_mutable_reference(pointee, index)
+                    if codegen.lends_place(pointee)
             ) =>
         {
             StdItem::Cell(CellFunction::RefMutDeref)

@@ -360,7 +360,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let item = match method {
             StdTraitMethodName::From => from_item(&proof.trait_ref.self_ty),
-            StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self.index),
+            StdTraitMethodName::Deref => deref_item(&proof.trait_ref.self_ty, self),
             StdTraitMethodName::DerefMut
                 if matches!(
                     proof.trait_ref.self_ty.peel_references(),

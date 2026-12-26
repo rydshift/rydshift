@@ -9,7 +9,6 @@ use super::super::super::runtime::methods::StrMethod;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::TraitMethod;
 use super::super::super::runtime::vec::VecMethod;
-use super::super::super::types::boxed::boxed_mutable_reference;
 use super::super::records::slice_index::slice_index_proof;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
@@ -287,7 +286,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return None;
         };
         let range = matches!(pointee.peel_references(), Type::Slice(_));
-        let boxed = *mutable && boxed_mutable_reference(pointee, self.index);
+        let boxed = *mutable && self.lends_place(pointee);
         match receiver.peel_references() {
             Type::Std(StdType::String, _)
                 if *mutable

@@ -155,7 +155,45 @@ fn listed<Held>(held: Held) -> Box<Vec<Held>> {
     boxed
 }
 
+/// Puts `with` where `boxed` is held: whether what is held there lies where `with` did.
+fn put<Held>(boxed: &mut Box<Held>, with: Box<Held>) -> bool {
+    let at = lies(&with);
+    *boxed = with;
+    lies(boxed) == at
+}
+
+/// Boxes that change places, each taking where it lies with it.
+fn moved() {
+    let (mut near, mut far) = (
+        Box::new(Point { x: 1, y: 2 }),
+        Box::new(Point { x: 3, y: 4 }),
+    );
+    let (near_at, far_at) = (lies(&near), lies(&far));
+    std::mem::swap(&mut near, &mut far);
+    println!(
+        "swapped {near:?} {far:?} {} {}",
+        lies(&near) == far_at,
+        lies(&far) == near_at
+    );
+    println!("put {} {near:?}", put(&mut near, far));
+    let mut boxes = vec![Box::new(Point { x: 5, y: 5 }), near];
+    if let Some(first) = boxes.first_mut() {
+        println!(
+            "put {} {first:?}",
+            put(first, Box::new(Point { x: 6, y: 7 }))
+        );
+    }
+    for boxed in &mut boxes {
+        boxed.shift();
+        **boxed = Point { x: boxed.x, y: 0 };
+    }
+    println!("boxes {boxes:?}");
+    let mut number = Box::new(1_u8);
+    println!("put {} {number}", put(&mut number, Box::new(2)));
+}
+
 pub fn main() {
+    moved();
     let (same, number) = kept(made(7_u32));
     println!("number {same} {number}");
     println!("opened {}", opened(number));

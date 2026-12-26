@@ -14,7 +14,6 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::vec::VecMethod;
-use super::super::types::boxed::boxed_mutable_reference;
 use super::records::slice_index::slice_index_proof;
 use super::vec::element_of;
 use rydshift_ir::std_item::slice::generic_index;
@@ -200,7 +199,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         // A mutable borrow of an element that is an object is the object itself; any other
         // is a reference to its place in the slice.
-        let boxed = element.is_some_and(|held| boxed_mutable_reference(held, self.index));
+        let boxed = element.is_some_and(|held| self.lends_place(held));
         // `get` takes a position or a range of them.
         let by_range = !matches!(
             arguments.get(1).map(|index| index.ty.peel_references()),

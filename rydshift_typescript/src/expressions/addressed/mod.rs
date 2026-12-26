@@ -17,7 +17,7 @@ use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::places::Keeping;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
-use rydshift_ir::symbol::{LocalId, SpanId, SymbolId};
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 mod bounded;
@@ -169,9 +169,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         if let ExpressionKind::Call { call, arguments } = &inner.kind {
             return self.gives_ref(call, arguments, &inner.ty, inner.span);
         }
-        // The crate's constant gives the `Ref` its value is made as.
+        // A constant gives the `Ref` its value is made as.
         if let ExpressionKind::Constant { symbol, .. } = &inner.kind {
-            return matches!(self.index.item_of(*symbol), Some(Item::Constant(_)));
+            return self.constant_gives_ref(*symbol);
         }
         // A place is held where it lies, and what a callable gives is as its signature holds it.
         matches!(
@@ -198,7 +198,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
         // Generic code is handed the object itself where what it is instantiated at is one.
         match &expression.ty {
-            Type::Reference { pointee, .. } if generic_pointee(pointee) => {
+            Type::Reference { pointee, .. } if self.of_either_form(pointee) => {
                 self.js.call(self.runtime(RuntimeValue::Deref), [value])
             }
             _ => self.js.member(value, ReferenceField::Value.as_str()),
@@ -289,6 +289,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }
             // A reference to a reference that keeps its place refers to that one's `Ref`.
             let value = self.compile_held(place);
+            // Generic code hands a reference to an object as the object, whatever it knows of it.
+            if generic_pointee(&pointee) {
+                let placed = lying.is_some();
+                let reference = self.js.call(
+                    self.runtime_member(RuntimeValue::Ptr, "placedValueGeneric"),
+                    std::iter::once(value).chain(lying),
+                );
+                return if placed {
+                    reference
+                } else {
+                    self.unplaced_addressed(reference, &pointee, keeping, inner.span)
+                };
+            }
             let fixed = self
                 .js
                 .call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [value]);
@@ -369,31 +382,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             super::super::runtime::types::RuntimeType::Ref,
             vec![self.compile_type(pointee)],
         );
-        if generic_pointee(pointee) {
+        if self.of_either_form(pointee) {
             return self.js.ty_union(vec![self.compile_type(pointee), placed]);
         }
         placed
-    }
-
-    /// Where the place the addressed reference local `local` refers to lies, read at `span`.
-    pub(crate) fn addressed_place(
-        &self,
-        local: LocalId,
-        pointee: &Type,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        let name = self.local_name(local)?;
-        self.use_addressed(local, pointee, span);
-        // An object generic code is handed lies in itself, and has no place of its own.
-        let place = if generic_pointee(pointee) {
-            "genericPlace"
-        } else {
-            "placeOf"
-        };
-        Some(self.js.call(
-            self.runtime_member(RuntimeValue::Ptr, place),
-            [self.js.ident(&name)],
-        ))
     }
 
     /// What the parameter of type `ty`, a reference to `pointee`, is handed no place of where the

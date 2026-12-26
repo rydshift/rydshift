@@ -47,15 +47,21 @@ export function cellGeneric<T>(value: T, layout: RustLayout): Ref<T> {
 }
 
 /** Where the value of the box `boxed` lies: in the cell, or where an unsized value says. */
-export function boxPlace<T extends object>(boxed: T): PlaceAddress {
+export function boxPlace(boxed: unknown): PlaceAddress {
+	if ((typeof boxed !== "object" && typeof boxed !== "function") || boxed === null) {
+		throw new Error("rydshift: the address of a box held as its value");
+	}
 	const held: object = boxed;
 	if (!isDyn(held)) return new PlaceAddress(held, 0n);
 	return held.place ?? new PlaceAddress(isObject(held.data) ? held.data : held, 0n);
 }
 
-/** The object the box `boxed`, a cell, holds, which lies where the box does. */
-export function boxObject<T extends object>(boxed: Ref<T>): T {
+/** The object the box `boxed`, a cell, or the place that holds one, holds, which lies where the box does. */
+export function boxObject<T extends object>(boxed: Ref<Ref<T>>): T;
+export function boxObject<T extends object>(boxed: Ref<T>): T;
+export function boxObject<T extends object>(boxed: Ref<T> | Ref<Ref<T>>): T {
 	const held = boxed.v;
+	if (isRef<T>(held)) return boxObject<T>(held);
 	placePart(held, boxPlace(boxed));
 	return held;
 }

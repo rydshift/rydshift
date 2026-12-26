@@ -7,9 +7,34 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use super::called::Handed;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// Where the place the addressed reference local `local` refers to lies, read at `span`.
+    pub(crate) fn addressed_place(
+        &self,
+        local: LocalId,
+        pointee: &Type,
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        let name = self.local_name(local)?;
+        self.use_addressed(local, pointee, span);
+        Some(self.held_place(self.js.ident(&name), pointee))
+    }
+
+    /// Where what `reference`, an addressed reference to `pointee`, refers to lies: an object generic
+    /// code is handed lies in itself, and has no place of its own.
+    pub(crate) fn held_place(&self, reference: JsExpression<'a>, pointee: &Type) -> JsExpression<'a> {
+        let place = if self.of_either_form(pointee) {
+            "genericPlace"
+        } else {
+            "placeOf"
+        };
+        self.js
+            .call(self.runtime_member(RuntimeValue::Ptr, place), [reference])
+    }
+
     /// Starts the addressed locals of a body: none.
     pub(crate) fn start_addressed_locals(&self) {
         *self.addressed_locals.borrow_mut() = KeptReferences::default();

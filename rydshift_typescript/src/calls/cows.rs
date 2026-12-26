@@ -15,7 +15,6 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::AdtField;
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::super::types::boxed::boxed_mutable_reference;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The runtime's member for `function`, a method of `Cow`, called on `arguments`: none for a
@@ -40,7 +39,7 @@ impl<'a> TsCodegen<'_, 'a> {
             "intoOwned"
         } else if parts
             .get(1)
-            .is_some_and(|owned| boxed_mutable_reference(owned, self.index))
+            .is_some_and(|owned| self.lends_place(owned))
         {
             "toMutRef"
         } else {

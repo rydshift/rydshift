@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -27,7 +28,19 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         matches!(peeled, Type::Parameter(parameter)
             if self.callable_parameters.borrow().contains_key(parameter))
-            || boxed_mutable_reference(pointee, self.index)
+            || self.lends_place(pointee)
+    }
+
+    /// Whether what `pointee` itself is makes a mutable borrow of it a reference object. A box that
+    /// is a cell is one of the values it is replaced as, so a borrow of it is of where it is held:
+    /// writing another there leaves the cell where it lies.
+    pub(crate) fn lends_place(&self, pointee: &Type) -> bool {
+        if let Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell, held) = pointee
+            && let Some(held) = held.first()
+        {
+            return self.lends_place(held);
+        }
+        self.celled_box_type(pointee) || boxed_mutable_reference(pointee, self.index)
     }
 
     /// `value`, a `&mut` of `borrowed`, as what steps or hashes into it takes it: the object the

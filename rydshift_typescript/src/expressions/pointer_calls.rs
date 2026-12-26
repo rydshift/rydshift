@@ -12,7 +12,6 @@ use rydshift_ir::types::{IntType, Type};
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
-use super::super::types::boxed::boxed_mutable_reference;
 use super::super::types::is_bigint;
 use super::pointers::Addressed;
 
@@ -251,7 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else if matches!(held, Type::Parameter(_) | Type::Projection { .. }) {
                     // Generic code's pointer is the `Ref` of a place or the object in it.
                     js.call(self.runtime(RuntimeValue::Deref), [reference])
-                } else if boxed_mutable_reference(held, self.index) {
+                } else if self.lends_place(held) {
                     js.member(reference, "v")
                 } else {
                     js.as_type(reference, self.compile_type(output))

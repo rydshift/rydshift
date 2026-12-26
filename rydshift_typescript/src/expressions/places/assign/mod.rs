@@ -281,7 +281,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.push(js.expr_stmt(store));
             return;
         }
-        if let Some(replaced) = replaced_in_place(target, self.index) {
+        if let Some(replaced) = replaced_in_place(target, self) {
             let value = match self.try_assign_struct_fields(replaced.reference, &target.ty, value) {
                 Ok(()) => return,
                 Err(value) => value,

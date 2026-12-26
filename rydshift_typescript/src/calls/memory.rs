@@ -17,7 +17,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::DiscriminantMember;
 use super::super::runtime::methods::MemMethod;
 use super::super::runtime::trait_records::TraitMethod;
-use super::super::types::boxed::{boxed_mutable_reference, held_value};
+use super::super::types::boxed::held_value;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn memory_call(
@@ -132,14 +132,14 @@ impl<'a> TsCodegen<'_, 'a> {
             MemFunction::Swap if generic => MemMethod::SwapThrough,
             MemFunction::Replace | MemFunction::Take if generic => MemMethod::ReplaceThrough,
             MemFunction::Swap => {
-                if boxed_mutable_reference(place_type, self.index) {
+                if self.lends_place(place_type) {
                     MemMethod::Swap
                 } else {
                     MemMethod::SwapObjects
                 }
             }
             MemFunction::Replace | MemFunction::Take => {
-                if boxed_mutable_reference(place_type, self.index) {
+                if self.lends_place(place_type) {
                     MemMethod::Replace
                 } else if matches!(
                     held.peel_references(),

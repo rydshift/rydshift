@@ -17,7 +17,6 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::IterMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
-use super::super::types::boxed::boxed_mutable_reference;
 use super::accumulation::streams::stream_extension;
 
 /// The element type of a vector, an array or a slice, behind any references.
@@ -160,7 +159,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && matches!(
                 receiver_ty,
                 Type::Reference { mutable: true, pointee }
-                    if boxed_mutable_reference(pointee, self.index)
+                    if self.lends_place(pointee)
             )
         {
             let taken = std::mem::replace(receiver, self.js.null());
@@ -203,7 +202,7 @@ impl<'a> TsCodegen<'_, 'a> {
             receiver_ty.and_then(element_of)
         };
         // A mutable borrow of an element that is an object is the object itself.
-        let objects = element.is_some_and(|element| !boxed_mutable_reference(element, self.index));
+        let objects = element.is_some_and(|element| !self.lends_place(element));
         // A getter gives the places of the elements where the crate reads their addresses.
         let gets_elements = matches!(function, VecFunction::First | VecFunction::Iter)
             || function == VecFunction::IntoIter

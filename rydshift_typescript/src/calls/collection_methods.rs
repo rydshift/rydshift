@@ -14,9 +14,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Type, Tys};
 
 use super::super::TsCodegen;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::collection_method::{EntryGlue, ValueMember, collection_member};
 use super::super::runtime::trait_records::TraitRecordMember;
-use super::super::types::boxed::boxed_mutable_reference;
 use super::deque_members::deque_object_member;
 use super::placed_getters::collection_namespace;
 
@@ -128,6 +128,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 | CollectionKind::BTreeMap
                 | CollectionKind::BTreeSet
         );
+        if operation == CollectionOperation::GetDisjointMut
+            && let (Some(keys), Some(held)) = (arguments.get(1), values.get_mut(1))
+            && let Type::Array { element, .. } = keys.ty.peel_references()
+            && self.addressed_reference(element)
+        {
+            // Each key is looked up by its value, wherever it lies.
+            let places = std::mem::replace(held, js.null());
+            *held = js.call(self.runtime_member(RuntimeValue::Ptr, "valuesOf"), [places]);
+        }
         let mut values = if borrowed_query {
             values
         } else {
@@ -152,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         // Values that are objects are handed out themselves, not through a reference object.
         let direct_values = if map { second } else { first }
-            .is_some_and(|value| !boxed_mutable_reference(value, self.index));
+            .is_some_and(|value| !self.lends_place(value));
         let value_member = if map && operation == CollectionOperation::GetMut {
             Some(ValueMember::Get)
         } else if map && operation == CollectionOperation::GetDisjointMut {

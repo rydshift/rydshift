@@ -9,10 +9,8 @@ use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
 use crate::expressions::properties::is_total_statement;
-use crate::index::CrateIndex;
 use crate::runtime::RuntimeValue;
 use crate::runtime::methods::MemMethod;
-use crate::types::boxed::boxed_mutable_reference;
 
 /// Where an assignment puts its value, computed before the old value there is dropped.
 enum Replaced<'a> {
@@ -71,7 +69,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// Computes the place `target` names, holding what it is computed from.
     fn replaced_place(&self, target: &Expression, span: SpanId) -> Option<Replaced<'a>> {
-        if let Some(replaced) = replaced_in_place(target, self.index) {
+        if let Some(replaced) = replaced_in_place(target, self) {
             // The reference is evaluated once and named: both the drop and the store use it.
             let reference = self.held_base(
                 self.compile_expr(replaced.reference),
@@ -212,7 +210,7 @@ pub(super) struct ReplacedInPlace<'ir> {
 
 pub(super) fn replaced_in_place<'target>(
     target: &'target Expression,
-    index: &CrateIndex<'_>,
+    codegen: &TsCodegen<'_, '_>,
 ) -> Option<ReplacedInPlace<'target>> {
     let ExpressionKind::Deref(reference) = &target.kind else {
         return None;
@@ -224,7 +222,7 @@ pub(super) fn replaced_in_place<'target>(
     else {
         return None;
     };
-    if boxed_mutable_reference(pointee, index) {
+    if codegen.lends_place(pointee) {
         return None;
     }
     let method = if matches!(

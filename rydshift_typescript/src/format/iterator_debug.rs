@@ -17,11 +17,24 @@ use self::of_type::{Parts, record_of};
 use self::record::IterDebugRecord;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::records::RefRecordMethod;
+use crate::types::yielded::yielded;
 
 mod of_type;
 mod record;
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// What the references an iterator of type `iterator` yields refer to whose places the crate
+    /// keeps, each of which it holds as the `Ref` of its place.
+    fn lent_places(&self, iterator: &Type) -> Vec<Type> {
+        let mut lent = Vec::new();
+        if let Some(item) = yielded(iterator.peel_references()) {
+            item.shared_pointees(&mut lent);
+        }
+        lent.retain(|pointee| self.addressed_pointee(pointee));
+        lent
+    }
+
     /// The `Debug` record of the standard iterator `bound` proves it of; `None` where its type
     /// is no iterator the runtime writes, and `Some(None)` where a record it is made of is not.
     pub(super) fn iterator_debug_record(
@@ -81,11 +94,19 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             record
         };
+        let lent = self.lent_places(&bound.trait_ref.self_ty);
         let mut records = Vec::with_capacity(parts.len());
         for (position, proof) in parts.iter().copied().enumerate() {
             let Some(mut made) = self.fmt_record_for_bound(proof, span) else {
                 return Some(None);
             };
+            // An iterator that lends what this writes holds the `Ref` of each place it keeps.
+            if lent.contains(&proof.trait_ref.self_ty) {
+                made = self.js.call(
+                    self.runtime_member(RuntimeValue::RefRecord, RefRecordMethod::Fmt.as_str()),
+                    [made],
+                );
+            }
             // An adapter holds a program's iterator as the runtime steps it, by its record: the
             // iterator's `Debug` writes the value the record steps. What the record holds of
             // another kind, an item or a state, its `Debug` writes as itself.
@@ -138,11 +159,13 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             // A record of the elements it holds is typed by the element, whatever more it writes,
             // as a vector's record of a slice's elements: the iterator's type is of the element.
-            self.js.call_typed(
-                member,
-                vec![self.compile_type(&element.trait_ref.self_ty)],
-                records,
-            )
+            let element = &element.trait_ref.self_ty;
+            let held = if lent.contains(element) {
+                self.addressed_type(element)
+            } else {
+                self.compile_type(element)
+            };
+            self.js.call_typed(member, vec![held], records)
         } else {
             self.js.call(member, records)
         };

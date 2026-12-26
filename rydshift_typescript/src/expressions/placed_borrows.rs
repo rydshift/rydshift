@@ -14,6 +14,7 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::vec::VecMethod;
 use super::access::without_copy;
+use super::addressed::generic_pointee;
 use super::within::Within;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -99,10 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.unplaced(pointee, span);
             return made;
         };
-        let placing = if matches!(
-            pointee.as_ref(),
-            Type::Parameter(_) | Type::Projection { .. }
-        ) {
+        let placing = if generic_pointee(pointee) {
             "placedGeneric"
         } else {
             "placed"

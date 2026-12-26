@@ -10,8 +10,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
-use crate::index::CrateIndex;
-use crate::types::boxed::boxed_mutable_reference;
 
 /// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
 /// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
@@ -19,13 +17,13 @@ use crate::types::boxed::boxed_mutable_reference;
 pub(in crate::items::impl_records) fn object_reference(
     declared: &Type,
     concrete: &Type,
-    index: &CrateIndex<'_>,
+    codegen: &TsCodegen<'_, '_>,
 ) -> bool {
     matches!(
         unpinned(declared),
         Type::Reference { mutable: true, pointee }
             if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
-    ) && held_object(concrete, index)
+    ) && held_object(concrete, codegen)
 }
 
 /// `ty` without the `Pin` around a mutable reference, which is the reference.
@@ -40,14 +38,14 @@ pub(super) fn unpinned(ty: &Type) -> &Type {
 
 /// Whether `concrete` is a mutable reference to an object, pinned or not, which the reference
 /// is.
-pub(super) fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
+pub(super) fn held_object(concrete: &Type, codegen: &TsCodegen<'_, '_>) -> bool {
     matches!(
         unpinned(concrete),
         Type::Reference { mutable: true, pointee }
             if !matches!(
                 pointee.as_ref(),
                 Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } | Type::TraitObject(_)
-            ) && !boxed_mutable_reference(pointee, index)
+            ) && !codegen.lends_place(pointee)
     )
 }
 

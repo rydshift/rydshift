@@ -22,7 +22,7 @@ use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::types::RuntimeType;
 use super::super::access::without_copy;
-use crate::types::boxed::boxed_mutable_reference;
+use super::generic_pointee;
 
 /// A box of `held`.
 fn boxed(held: &Type) -> Type {
@@ -134,6 +134,33 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
+    /// Whether a value generic code gives as `declared` is or holds a box of a type parameter that
+    /// may be a cell or none.
+    pub(crate) fn gives_unsized_box(&self, declared: &Type) -> bool {
+        let found = std::cell::Cell::new(false);
+        declared.replaced(&|part| {
+            if self.celled_box_type(part) && !self.always_cell(part) {
+                found.set(true);
+            }
+            None
+        });
+        found.get()
+    }
+
+    /// Whether a shared reference to `pointee` that keeps its place may be the object it refers to
+    /// instead, which lies in itself: one to a type parameter's value, and one to a box of what may
+    /// be unsized, which is no cell where it is.
+    pub(crate) fn of_either_form(&self, pointee: &Type) -> bool {
+        generic_pointee(pointee) || self.celled_box_type(pointee) && !self.always_cell(pointee)
+    }
+
+    /// Whether `ty` is a box that is a cell whatever it holds: a box of a type parameter that may
+    /// stand for an unsized type is none where it does.
+    pub(crate) fn always_cell(&self, ty: &Type) -> bool {
+        self.celled_box_type(ty)
+            && !held_in(ty).is_some_and(|held| self.addressed.may_be_unsized(held))
+    }
+
     /// Whether `ty` is a `Box<str>` held as the cell of its text.
     pub(crate) fn boxed_text_cell(&self, ty: &Type) -> bool {
         matches!(ty, Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
@@ -176,7 +203,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if held
             .first()
-            .is_some_and(|held| boxed_mutable_reference(held, self.index))
+            .is_some_and(|held| self.lends_place(held))
         {
             return self.js.call(self.runtime(RuntimeValue::CellRef), [value]);
         }

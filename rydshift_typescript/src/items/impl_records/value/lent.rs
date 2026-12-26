@@ -12,7 +12,6 @@ use super::either::unpinned;
 use crate::TsCodegen;
 use crate::runtime::RuntimeValue;
 use crate::runtime::types::RuntimeType;
-use crate::types::boxed::boxed_mutable_reference;
 
 /// How an impl's function takes what generic code lends of a value.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -50,7 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         (lends(trait_id)
             && !matches!(value, Type::Parameter(_) | Type::Projection { .. })
-            && boxed_mutable_reference(value, self.index))
+            && self.lends_place(value))
         .then_some(how)
     }
 

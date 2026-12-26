@@ -174,6 +174,19 @@ export function takesEither(called: unknown): unknown {
 	return called;
 }
 
+/**
+ * The reference to `value`, a value of a type parameter's, that lies at `place`, where it has one: an
+ * object as itself, which lies there, and any other value as the `Ref` of its place.
+ */
+export function placedValueGeneric<T>(value: T, place?: PlaceAddress): T | Ref<T> {
+	if (typeof value === "function") return value;
+	if (typeof value === "object" && value !== null && !isRef(value)) {
+		return place === undefined ? value : placedPart(value, place);
+	}
+	const reference = fixed(value);
+	return place === undefined ? reference : new PlacedRef(reference, place);
+}
+
 /** `value`, the part of a type parameter's that lies at `place`: an object lies there itself. */
 export function placedGenericPart<T>(value: T | Ref<T>, place: PlaceAddress): T | Ref<T> {
 	if (isRef(value)) return new PlacedRef(value, place);

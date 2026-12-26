@@ -31,6 +31,7 @@ export {
 	unplaced,
 	placedGeneric,
 	placedGenericPart,
+	placedValueGeneric,
 	takesEither,
 	placedPart,
 	placedRow,
@@ -60,7 +61,7 @@ export {
 export { elementAddress, guarded, guardLent, guardPlace, mapGuardFromRef, mapGuardObjectToRef, mapGuardToRef, optionPlaced, placedValue, resultPlaced, unplacedPart } from "../payloads.ts";
 export { guardedObject } from "../../cell/borrow-guards.ts";
 export { arrayLent, arrayRow, boxLent, cowKept, cowLent, cowSlice, cowText, countedLent, countedObject, firstPart, indexedLent, lazyLent, lazyObject, lending, lentBy, referredLent } from "../lent.ts";
-export { genericElement, genericPart, genericParts, keptElement, keptPart, objectElement, objectPart, objectParts, valuePart } from "../parts.ts";
+export { genericElement, genericPart, genericParts, keptElement, keptPart, objectElement, objectPart, objectParts, valuePart, valuesOf } from "../parts.ts";
 export { StrHash, StrOrd, StrPartialEq, StrPartialOrd, StrPointer, textEq, textFirstByte } from "../text.ts";
 export { genericPlace, handedAlign, handedElement, handedField, handedSize } from "../handed.ts";
 export { lentCopies, lentCopy, lentGenericCopy } from "../copies.ts";
