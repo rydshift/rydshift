@@ -6,7 +6,7 @@
 import { cellsOf } from "./cells.ts";
 import { changed } from "./changing.ts";
 import type { Island } from "./island.ts";
-import { type Change, type Reader, writeU64, type Writer } from "./wire.ts";
+import { type Change, lentPlaces, type Reader, writeU64, type Writer } from "./wire.ts";
 
 /**
  * Names the value about to be written to `writer`, whose changes `back` reads when they go home:
@@ -24,6 +24,7 @@ export function homeNamed(island: Island, writer: Writer): bigint {
 	const number = cells.next;
 	cells.next += 1n;
 	writeU64(writer, number);
+	cells.lentBeside.set(number, lentPlaces(writer));
 	return number;
 }
 

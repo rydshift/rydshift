@@ -14,7 +14,10 @@ import { celled } from "./held-wires.ts";
 import { LINKED } from "./linked-cells.ts";
 import {
 	finish,
+	lentPlaces,
+	type LentPlaces,
 	moved,
+	NOTHING_LENT,
 	type Reader,
 	readI8,
 	readU32,
@@ -81,6 +84,8 @@ export class Cells {
 	readonly borrowed = new Set<Borrowed>();
 	/** What was lent to change and goes home once what borrows it is gone (`going-home.ts`). */
 	readonly going = new Set<Numbered>();
+	/** What the call that lent each value that comes home lent beside it, by the value's number. */
+	readonly lentBeside = new Map<bigint, LentPlaces>();
 	/** Forgets the number of each cell nothing reaches. */
 	readonly forgotten = new FinalizationRegistry((number: bigint) => {
 		if (this.numbered.get(number)?.deref() === undefined) this.numbered.delete(number);
@@ -97,6 +102,8 @@ export class Cells {
 			if (numbered === undefined) throw new Error("an island sent home a cell the program never lent it");
 			this.lent -= 1;
 			numbered.loaned = false;
+			reader.lent = this.lentBeside.get(number) ?? NOTHING_LENT;
+			this.lentBeside.delete(number);
 			numbered.home(reader);
 		}
 	}
@@ -350,6 +357,7 @@ export function share<T, Kind extends object>(
 	// One in a shared allocation stays linked for as long as the allocation does.
 	if (writer.sharing === undefined) {
 		cells.lent += 1;
+		cells.lentBeside.set(linked.number, lentPlaces(writer));
 		linked.loaned = true;
 	}
 	linked.link();
@@ -394,6 +402,7 @@ function handed<T, Kind extends object>(linked: Linked<T, Kind>): undefined {
 	linked.live = false;
 	if (!linked.loaned) return;
 	linked.loaned = false;
+	linked.cells.lentBeside.delete(linked.number);
 	linked.cells.lent -= 1;
 }
 

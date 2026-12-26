@@ -63,7 +63,7 @@ describe("text of the island's own it lends a program that reads addresses", () 
     view.setUint32(41, text.length, true);
     new Uint8Array(view.buffer).set(text, 45);
     const reader = new Reader(new Uint8Array(view.buffer));
-    reader.lentTexts = new Map([[allocation, [whole]]]);
+    reader.lent = { ...reader.lent, lentTexts: new Map([[allocation, [whole]]]) };
     const found = lentWhere(reader, placedText);
     expect(found.v).toBe("xy");
     expect(placeOfRef(found)?.address).toBe(allocation + 1n);

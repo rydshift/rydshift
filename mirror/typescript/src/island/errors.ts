@@ -260,7 +260,7 @@ export function islandIoError(island: Island): Wire<IoError> {
 			if (tag === 7) {
 				const kind = kinds.decode(reader);
 				const handle = readU64(reader);
-				const error = reader.lentErrors.get(handle) ?? held(island.instance.host.errors, handle);
+				const error = reader.lent.lentErrors.get(handle) ?? held(island.instance.host.errors, handle);
 				return new IoError({ tag: "Custom", kind, error });
 			}
 			if (tag === 8) {

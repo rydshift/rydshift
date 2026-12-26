@@ -5,6 +5,7 @@ public enum Island {
     /// Calls an export whose values cross as themselves, and gives what it gave back.
     public static func call<Answer>(_ entries: IslandEntries, _ export: () -> Answer) throws(Panic) -> Answer {
         try entered(entries)
+        IslandCells.begin()
         let answer = calling(export)
         defer { IslandCells.settle() }
         try ended(entries, try outcome(entries))
@@ -62,6 +63,7 @@ public enum Island {
         // Routed before the arguments are handed: what waits on standard output crosses through
         // the same buffer.
         try entered(entries)
+        IslandCells.begin()
         defer { IslandCells.settle() }
         return try asked(entries, writer, export)
     }
@@ -92,6 +94,7 @@ public enum Island {
         _ changed: (inout IslandReader) throws(Panic) -> Void
     ) throws(Panic) -> IslandReader {
         try entered(entries)
+        IslandCells.begin()
         let state = ThreadState.current
         state.lentTexts.append(writer.lentTexts)
         defer { state.lentTexts.removeLast() }

@@ -87,6 +87,13 @@ extension LinkedSubject {
 }
 
 extension IslandCells {
+    /// Lets go of the cells that came home of the call before the one about to be made.
+    static func begin() {
+        let state = ThreadState.current
+        guard state.callingIsland == 0 else { return }
+        for cells in state.islandCells.values { cells.cameHome.removeAll() }
+    }
+
     /// Gives back the loans taken for calls `depth` or deeper into islands, which are over.
     func unloan(from depth: Swift.Int) {
         guard !loans.isEmpty else { return }

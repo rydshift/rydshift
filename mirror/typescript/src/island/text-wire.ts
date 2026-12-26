@@ -85,7 +85,7 @@ export const placedText: Wire<Ref<string>> = {
     if (typeof placement === "bigint") return new PlacedRef(cell(value), fixedPlace(placement));
     const [allocation, offset] = placement;
     const end = offset + BigInt(textLength(value));
-    for (const lent of reader.lentTexts.get(allocation) ?? []) {
+    for (const lent of reader.lent.lentTexts.get(allocation) ?? []) {
       const lying = placeOfRef(lent);
       if (lying === undefined) continue;
       if (lying.offset <= offset && end <= lying.offset + BigInt(textLength(lent.v))) {

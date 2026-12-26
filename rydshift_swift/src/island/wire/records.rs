@@ -26,6 +26,7 @@ use crate::swift::{
 const ENCODE: &str = "encode";
 const DECODE: &str = "decode";
 const PARTS: &str = "parts";
+const EXTENT: &str = "extent";
 const VALUE: &str = "value";
 const WRITER: &str = "writer";
 const READER: &str = "reader";
@@ -47,9 +48,33 @@ fn numbered(depth: usize) -> (String, String, String) {
     )
 }
 
+/// What gives the metadata of a pointer to a value of `adt`, `ty`, that stays in the island, where
+/// only a pointer knows its size: the island makes a weak reference to one dropped of it.
+fn handle_extent(adt: &Adt, ty: &SwiftType) -> Option<Expression> {
+    let Representation::Opaque(opaque) = &adt.representation else {
+        return None;
+    };
+    match opaque.pointer {
+        Pointer::Thin => None,
+        Pointer::Wide => Some(Expression::Closure {
+            params: vec![(VALUE.to_owned(), ty.clone())],
+            throws: None,
+            output: SwiftType::named("Swift", &["UInt"]),
+            body: vec![Statement::Return(Some(
+                held_for_call(opaque, Expression::name(VALUE)).member(EXTENT),
+            ))],
+        }),
+    }
+}
+
 /// The codec the local `encode` and `decode` make, which finds the parts of a value as the local
-/// `parts` says, where there is one.
-fn codec_value(encode: &str, decode: &str, parts: Option<&str>) -> Expression {
+/// `parts` says, where there is one, and gives the metadata `extent` does.
+fn codec_value(
+    encode: &str,
+    decode: &str,
+    parts: Option<&str>,
+    extent: Option<Expression>,
+) -> Expression {
     let mut arguments = vec![
         Argument {
             label: Some(ENCODE.to_owned()),
@@ -68,6 +93,10 @@ fn codec_value(encode: &str, decode: &str, parts: Option<&str>) -> Expression {
                 .member("fields")
                 .call(vec![Expression::name(parts)]),
         }
+    }));
+    arguments.extend(extent.map(|value| Argument {
+        label: Some(EXTENT.to_owned()),
+        value,
     }));
     Runtime::Island(IslandType::Codec)
         .value()
@@ -179,7 +208,7 @@ impl SwiftCodegen<'_> {
         let parts = self.record_parts_function(PARTS, adt, own, &ty, span)?;
         let named = parts.is_some().then_some(PARTS);
         body.extend(parts);
-        body.push(Statement::Return(Some(codec_value(ENCODE, DECODE, named))));
+        body.push(Statement::Return(Some(codec_value(ENCODE, DECODE, named, handle_extent(adt, &ty)))));
         Some(Some(Declaration::Function(SwiftFunction {
             name: CODEC.to_owned(),
             is_static: true,
@@ -211,7 +240,7 @@ impl SwiftCodegen<'_> {
             let (encode, decode, parts) = numbered(depth);
             let named =
                 (adt.fields().is_some() && self.answers_in_place()).then_some(parts.as_str());
-            return Some(codec_value(&encode, &decode, named));
+            return Some(codec_value(&encode, &decode, named, None));
         }
         let depth = {
             let mut writing = self.writing_records.borrow_mut();
@@ -228,6 +257,7 @@ impl SwiftCodegen<'_> {
         });
         self.writing_records.borrow_mut().pop();
         let (swift, (encode, decode), parts) = written?;
+        let extent = handle_extent(adt, &swift);
         let mut body = codec_functions(&swift, (&encode_name, encode), (&decode_name, decode));
         let named = parts.is_some().then_some(parts_name.as_str());
         body.extend(parts);
@@ -235,6 +265,7 @@ impl SwiftCodegen<'_> {
             &encode_name,
             &decode_name,
             named,
+            extent,
         ))));
         Some(
             Expression::Closure {

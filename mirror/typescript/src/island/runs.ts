@@ -108,7 +108,7 @@ export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Inpu
       }
       if (Array.isArray(placement)) {
         // What it is of what the call lent lies where the program has it.
-        const lent = reader.lentRuns.get(placement[0]);
+        const lent = reader.lent.lentRuns.get(placement[0]);
         if (lent !== undefined) layGivenBack(value, lent, placement[1]);
       } else if (placement !== undefined) {
         // One of the island's own it lends a program that reads addresses lies where it says.

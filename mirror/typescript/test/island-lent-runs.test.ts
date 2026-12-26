@@ -89,7 +89,7 @@ describe("a run of the island's own it lends a program that reads addresses", ()
     expect(place).toBeDefined();
     if (place === undefined) return;
     const reader = run([1, place.allocation, 1n], [8, 9], 0x9000n);
-    reader.lentRuns = new Map([[place.allocation, place]]);
+    reader.lent = { ...reader.lent, lentRuns: new Map([[place.allocation, place]]) };
     const found = lentRowWhere(reader, vec(u32));
     expect(found).toStrictEqual([8, 9]);
     expect(elementPlace(found, 0)?.address).toBe(place.base.address + 4n);

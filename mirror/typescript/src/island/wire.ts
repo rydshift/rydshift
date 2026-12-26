@@ -147,6 +147,26 @@ export function written(writer: Writer): Uint8Array<ArrayBuffer> {
   return writer.bytes.subarray(0, writer.length);
 }
 
+/** What a call lent of the program's that the island may say it gives back, by where each is. */
+export interface LentPlaces {
+  /** The text it lent, by the allocation each lies in. */
+  readonly lentTexts: ReadonlyMap<bigint, readonly Ref<string>[]>;
+  /** Where the runs it lent lie, by the allocation each is in. */
+  readonly lentRuns: ReadonlyMap<bigint, RunPlace>;
+  /**
+   * The program's errors it lent, by their handles: one the island let go of as the call ended is
+   * still the program's, which a reference it gives back is to.
+   */
+  readonly lentErrors: ReadonlyMap<bigint, Dyn<ErrorVtable>>;
+}
+
+/** What `writer` lent. */
+export function lentPlaces({ lentTexts, lentRuns, lentErrors }: Writer): LentPlaces {
+  return { lentTexts, lentRuns, lentErrors };
+}
+
+export const NOTHING_LENT: LentPlaces = { lentTexts: new Map(), lentRuns: new Map(), lentErrors: new Map() };
+
 /** The bytes an island answered a call with, read from the front. */
 export class Reader {
   view: DataView;
@@ -157,15 +177,8 @@ export class Reader {
   parts = 0;
   /** The island of the cell whose value is being read. */
   cell: Island | undefined = undefined;
-  /** The text the call this answers lent, by the allocation each lies in. */
-  lentTexts: ReadonlyMap<bigint, readonly Ref<string>[]> = new Map();
-  /** Where the runs the call this answers lent lie, by the allocation each is in. */
-  lentRuns: ReadonlyMap<bigint, RunPlace> = new Map();
-  /**
-   * The program's errors the call this answers lent, by their handles: one the island let go of
-   * as the call ended is still the program's, which a reference it gives back is to.
-   */
-  lentErrors: ReadonlyMap<bigint, Dyn<ErrorVtable>> = new Map();
+  /** What the call lent that what is read says where it is of. */
+  lent: LentPlaces = NOTHING_LENT;
   /**
    * Where each shared reference the answer gives refers, by where in it the value of each starts,
    * in the order they are read: a value's first field may start where the value does.
