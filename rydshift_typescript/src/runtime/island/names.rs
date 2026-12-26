@@ -17,6 +17,8 @@ impl IslandMember {
             Self::Send => "send",
             Self::SendChanging => "sendChanging",
             Self::GoesHome => "goesHome",
+            Self::HomeNamed => "homeNamed",
+            Self::ChangesGoHome => "changesGoHome",
             Self::Finish => "finish",
             Self::Proxies => "proxies",
             Self::ProxySlot => "proxySlot",

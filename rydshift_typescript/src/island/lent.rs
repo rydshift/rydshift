@@ -80,6 +80,46 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
         }
     }
+
+    /// Names the argument about to be written to `call`, whose changes go home once the last value
+    /// the call gives that borrows it is dropped: the name of the number it is named by.
+    pub(super) fn home_named(&self, call: &str, chunk: &mut Vec<Statement<'a>>) -> String {
+        let home = self.names.borrow_mut().fresh("home");
+        let named = self.js.call(
+            self.island_member(IslandMember::HomeNamed),
+            [self.island_instance(), self.js.ident(call)],
+        );
+        chunk.push(self.js.let_decl(&home, None, Some(named), true));
+        home
+    }
+
+    /// Takes the places the argument just written to `call` lends to change inside another type:
+    /// what reads them back from `changed` after the call, none where they go home as `home` names.
+    pub(super) fn nested_changes(
+        &self,
+        call: &str,
+        changed: &str,
+        home: Option<String>,
+        chunk: &mut Vec<Statement<'a>>,
+    ) -> Option<Statement<'a>> {
+        let taken = self.js.call(
+            self.island_member(IslandMember::Changes),
+            [self.js.ident(call)],
+        );
+        if let Some(home) = home {
+            chunk.push(self.js.expr_stmt(self.js.call(
+                self.island_member(IslandMember::ChangesGoHome),
+                [self.island_instance(), self.js.ident(&home), taken],
+            )));
+            return None;
+        }
+        let places = self.names.borrow_mut().fresh("places");
+        chunk.push(self.js.let_decl(&places, None, Some(taken), true));
+        Some(self.js.expr_stmt(self.js.call(
+            self.island_member(IslandMember::Changed),
+            [self.js.ident(&places), self.js.ident(changed)],
+        )))
+    }
 }
 
 /// An argument of a call in bytes: the codec that writes it, the value that is written, and

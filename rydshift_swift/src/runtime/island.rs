@@ -55,6 +55,8 @@ pub(crate) enum IslandMember {
     /// Names a value lent to change whose changes go home once the values the call gives that
     /// borrow it are gone (`IslandExport::goes_home`).
     GoesHome,
+    HomeNamed,
+    ChangesGoHome,
     /// `IslandWriter.changes`: what the parameter just written lends to change inside it.
     Changes,
     /// `IslandWriter.lent`: the place of a parameter that is a mutable reference, recorded; and
@@ -139,6 +141,8 @@ impl IslandMember {
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
             IslandMember::GoesHome => "goesHome",
+            IslandMember::HomeNamed => "homeNamed",
+            IslandMember::ChangesGoHome => "changesGoHome",
             IslandMember::Changes => "changes",
             IslandMember::Lent => "lent",
             IslandMember::Broken => "broken",

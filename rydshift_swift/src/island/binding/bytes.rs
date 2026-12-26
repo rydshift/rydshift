@@ -76,6 +76,21 @@ impl SwiftCodegen<'_> {
                     ]),
                 ));
             }
+            let nested =
+                !matches!(ty, Type::Reference { mutable: true, .. }) && self.lends_to_change(ty);
+            // What it lends to change inside another type goes home under a number of its own.
+            let home = (nested && export.goes_home.contains(&position)).then(|| {
+                let home = names.fresh("home");
+                chunk.push(Statement::Let {
+                    name: home.clone(),
+                    ty: None,
+                    value: Some(
+                        island_member(IslandMember::HomeNamed)
+                            .call(vec![self.island_entries(), inout(&writer)]),
+                    ),
+                });
+                home
+            });
             chunk.push(encoded(lent.codec, lent.value, &writer));
             if placing {
                 let (kept, places) =
@@ -83,23 +98,32 @@ impl SwiftCodegen<'_> {
                 chunk.extend(kept);
                 lent_places.push(Expression::Name(places));
             }
-            if !matches!(ty, Type::Reference { mutable: true, .. }) && self.lends_to_change(ty) {
-                let places = names.fresh("places");
-                chunk.push(Statement::Let {
-                    name: places.clone(),
-                    ty: None,
-                    value: Some(
-                        Expression::name(&writer)
-                            .member(IslandMember::Changes.as_str())
-                            .call(Vec::new()),
-                    ),
-                });
-                written_back.push(Statement::Expression(
-                    Expression::Name(places)
-                        .member(IslandMember::ReadChanges.as_str())
-                        .call(vec![inout(&changed)])
-                        .tried(),
-                ));
+            if nested {
+                let taken = Expression::name(&writer)
+                    .member(IslandMember::Changes.as_str())
+                    .call(Vec::new());
+                if let Some(home) = home {
+                    chunk.push(Statement::Expression(
+                        island_member(IslandMember::ChangesGoHome).call(vec![
+                            self.island_entries(),
+                            Expression::Name(home),
+                            taken,
+                        ]),
+                    ));
+                } else {
+                    let places = names.fresh("places");
+                    chunk.push(Statement::Let {
+                        name: places.clone(),
+                        ty: None,
+                        value: Some(taken),
+                    });
+                    written_back.push(Statement::Expression(
+                        Expression::Name(places)
+                            .member(IslandMember::ReadChanges.as_str())
+                            .call(vec![inout(&changed)])
+                            .tried(),
+                    ));
+                }
             }
             written_back.extend(lent.back);
             chunks.push(Some(chunk));

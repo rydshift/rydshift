@@ -98,7 +98,8 @@ is lent to change is kept so too, as the future of an `async fn` that takes a `&
 it: the program writes a number before it, as it does a cell's, and what it holds goes home among
 the news of the cells under that number once the last value that keeps it is dropped, which is
 when Rust's borrow of it ends, in place of when the call does (`IslandExport::goes_home`,
-`kept::keep_going_home`, `Island.goesHome`). What holds an `io::Error` cannot be kept so, and such
+`kept::keep_going_home`, `Island.goesHome`, and `Island.homeNamed` and `Island.changesGoHome`
+where the argument holds the `&mut`s it lends inside another type). What holds an `io::Error` cannot be kept so, and such
 a handle is refused where its lifetime is one of those (`BorrowsLent`). A `&mut Formatter`
 crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a
 formatter made from them, which the standard library offers only with the

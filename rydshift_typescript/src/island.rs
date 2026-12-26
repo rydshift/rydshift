@@ -362,6 +362,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 back => back,
             };
+            let nested =
+                !matches!(ty, Type::Reference { mutable: true, .. }) && self.lends_to_change(ty);
+            let home = (nested && export.goes_home.contains(&position))
+                .then(|| self.home_named(&call, &mut chunk));
             chunk.push(self.js.expr_stmt(self.codec_call(
                 lent.codec,
                 CodecMethod::Encode,
@@ -370,27 +374,8 @@ impl<'a> TsCodegen<'_, 'a> {
             if placing {
                 lent_places.push(Some(self.kept_places(&call, ty, name, span, &mut chunk)));
             }
-            let nested = match ty {
-                Type::Reference { mutable: true, .. } => false,
-                _ => self.lends_to_change(ty),
-            };
             if nested {
-                let places = self.names.borrow_mut().fresh("places");
-                chunk.push(
-                    self.js.let_decl(
-                        &places,
-                        None,
-                        Some(
-                            self.js
-                                .call(member(IslandMember::Changes), [self.js.ident(&call)]),
-                        ),
-                        true,
-                    ),
-                );
-                written_back.push(self.js.expr_stmt(self.js.call(
-                    member(IslandMember::Changed),
-                    [self.js.ident(&places), self.js.ident(&changed)],
-                )));
+                written_back.extend(self.nested_changes(&call, &changed, home, &mut chunk));
             }
             written_back.extend(back);
             chunks.push(Some(chunk));

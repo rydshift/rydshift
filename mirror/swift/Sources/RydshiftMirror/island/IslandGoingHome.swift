@@ -22,11 +22,33 @@ extension Island {
         _ entries: IslandEntries, _ writer: inout IslandWriter,
         _ back: @escaping (inout IslandReader) throws(Panic) -> Void
     ) -> UInt64 {
-        let cells = IslandCells.of(entries)
-        let number = cells.number()
-        writer.number(number)
-        let going = IslandGoingHome(back)
-        cells.lend(going, going, number)
+        let number = homeNamed(entries, &writer)
+        awaited(entries, number, back)
         return number
+    }
+
+    /// The number the value about to be written to `writer` is named by, whose changes go home.
+    public static func homeNamed(_ entries: IslandEntries, _ writer: inout IslandWriter) -> UInt64 {
+        let number = IslandCells.of(entries).number()
+        writer.number(number)
+        return number
+    }
+
+    /// Has `changes`, what the value named `number` lent to change, read back when it goes home.
+    public static func changesGoHome(
+        _ entries: IslandEntries, _ number: UInt64, _ changes: IslandChanges
+    ) {
+        awaited(entries, number) { (reader: inout IslandReader) throws(Panic) in
+            try changes.read(&reader)
+        }
+    }
+
+    /// Has `back` read what the value named `number` left when it goes home.
+    private static func awaited(
+        _ entries: IslandEntries, _ number: UInt64,
+        _ back: @escaping (inout IslandReader) throws(Panic) -> Void
+    ) {
+        let going = IslandGoingHome(back)
+        IslandCells.of(entries).lend(going, going, number)
     }
 }

@@ -32,6 +32,8 @@ pub enum IslandMember {
     /// Names a value lent to change whose changes go home once the values the call gives that
     /// borrow it are gone (`IslandExport::goes_home`).
     GoesHome,
+    HomeNamed,
+    ChangesGoHome,
     /// The check that an answer was read to its end.
     Finish,
     /// What a call of a generic export hands its proxies (`island/proxies.ts`).

@@ -38,7 +38,7 @@ export { lentRowWhere, lentWhere } from "../lent-where.ts";
 export { tracked } from "../tracked.ts";
 export { changed, changes, changing, changingKept, changingObject, changingSlice, changingVec } from "../changing.ts";
 export { cell as linkedCell, refCell as linkedRefCell } from "../cells.ts";
-export { goesHome } from "../going-home.ts";
+export { changesGoHome, goesHome, homeNamed } from "../going-home.ts";
 export { linkedAtomic, linkedMutex, linkedOnce, linkedRwLock } from "../sync-cells.ts";
 export { lending, shared, weak } from "../shared.ts";
 export {
