@@ -19,6 +19,7 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let alike = self.impl_held_alike(symbol, bound);
         let mut arguments: Vec<_> = bound
             .const_arguments
             .iter()
@@ -67,7 +68,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .bound_projections(None, &implementation.generics)
                     .is_empty()
             });
-        Some(if !factory {
+        let record = if !factory {
             record
         } else if inferred {
             match self.factory_type_arguments(symbol, bound) {
@@ -102,7 +103,34 @@ impl<'a> TsCodegen<'_, 'a> {
                     .collect(),
                 arguments,
             )
+        };
+        // The impl's types say its references are places or values, and what is handed here says
+        // which.
+        Some(if alike {
+            self.js.as_type(record, self.record_type(&bound.trait_ref))
+        } else {
+            record
         })
+    }
+
+    /// Has the impl `symbol`, where `bound` selects it, hold each reference to what its type
+    /// parameters name as this crate holds one to what they stand for here: whether some keep
+    /// their places.
+    fn impl_held_alike(&self, symbol: SymbolId, bound: &Proof) -> bool {
+        let Some(implementation) = self.index.implementation_of(symbol) else {
+            return false;
+        };
+        let mut alike = false;
+        for (declared, actual) in implementation.handed_references(&bound.type_arguments) {
+            if !self.addressed_pointee(&actual) {
+                continue;
+            }
+            alike = true;
+            if self.addressed.alike(symbol.krate) && !self.addressed.own().holds(&declared) {
+                self.addresses.borrow_mut().alike(declared);
+            }
+        }
+        alike
     }
 
     /// The type arguments of the factory of the impl `symbol` where `bound` proves it: the impl's

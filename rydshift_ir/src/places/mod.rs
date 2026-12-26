@@ -69,6 +69,8 @@ pub struct Addresses {
     /// What the crate's shared references keep the places of already, which a pointer to each is
     /// made of a named place for, whatever reads its address.
     addressed: Vec<Type>,
+    /// Those and the types whose places it keeps though it reads no address of them.
+    held: Vec<Type>,
     unplaced: Vec<(Type, SpanId)>,
     /// What a reference reaches a part of where a pointer to the part is made of no place the
     /// back end can name, with the part.
@@ -76,6 +78,9 @@ pub struct Addresses {
     /// What is handed to change to code that keeps where a value of a type parameter lies, with
     /// that parameter.
     changed: Vec<(Type, Type)>,
+    /// What an impl's references refer to where code that holds its trait's parameters keeps the
+    /// places of those it hands the impl.
+    alike: Vec<Type>,
     /// References of no place handed to parameters of the crate's functions, with what they
     /// point at and where.
     handed: Vec<(Parameter, Type, SpanId)>,
@@ -92,6 +97,7 @@ impl Addresses {
         Self {
             read,
             addressed: addressed.types().to_vec(),
+            held: addressed.every().cloned().collect(),
             ..Self::default()
         }
     }
@@ -196,13 +202,31 @@ impl Addresses {
         self.changed.push((changed, parameter));
     }
 
+    /// An impl holds a reference to `pointee`, a type its parameters name, as the place it was made
+    /// of: code that holds its trait's parameters hands it one so.
+    pub fn alike(&mut self, pointee: Type) {
+        self.alike.push(pointee);
+    }
+
     /// The types handed to change to code that keeps where they lie, of which the crate may read
-    /// the address: a generic read that no instance settles meets any type.
+    /// the address: a generic read that no instance settles meets any type, and what stands for a
+    /// parameter whose place its taker keeps is kept with it, as is what a part whose place is kept
+    /// is reached through. With them, those an impl holds as what hands them does.
     pub fn kept(&self) -> Vec<Type> {
         self.changed
             .iter()
-            .filter(|(changed, parameter)| self.may_be_read(parameter) && self.may_be_read(changed))
+            .filter(|(changed, parameter)| {
+                self.held.contains(parameter)
+                    || self.may_be_read(parameter) && self.may_be_read(changed)
+            })
             .map(|(changed, _)| changed.clone())
+            .chain(
+                self.through
+                    .iter()
+                    .filter(|(_, part)| self.held.contains(part))
+                    .map(|(holder, _)| holder.clone()),
+            )
+            .chain(self.alike.iter().cloned())
             .collect()
     }
 
@@ -413,6 +437,28 @@ mod tests {
         let mut next = Addresses::of(&addressed, vec![Type::Char]);
         next.unplaced(Type::Bool, span);
         assert!(next.refused().is_empty());
+    }
+
+    #[test]
+    fn what_stands_for_a_parameter_whose_place_is_kept_is_kept_with_it() {
+        let addressed = Addressed::default()
+            .grown(vec![parameter()], Vec::new())
+            .unwrap_or_default();
+        let mut addresses = Addresses::of(&addressed, vec![Type::Char]);
+        addresses.changed(Type::Bool, parameter());
+        assert_eq!(addresses.kept(), vec![Type::Bool]);
+    }
+
+    #[test]
+    fn what_a_kept_part_is_reached_through_is_kept_though_neither_is_read() {
+        let kept = Addressed::default()
+            .grown(Vec::new(), vec![Type::Bool])
+            .unwrap_or_default();
+        let mut addresses = Addresses::of(&kept, Vec::new());
+        addresses.through(Type::Char, Type::Bool);
+        addresses.through(Type::Str, Type::Unit);
+        assert_eq!(addresses.kept(), vec![Type::Char]);
+        assert!(addresses.refused().is_empty());
     }
 
     #[test]

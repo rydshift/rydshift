@@ -6,7 +6,9 @@ use super::adt::Adt;
 use super::body::Body;
 use super::call::Proof;
 use super::expression::{Expression, ExpressionKind};
-use super::generics::{Generics, ProjectionEquality, TraitRef};
+use super::generics::{
+    GenericParamId, GenericParamKind, Generics, ProjectionEquality, TraitRef,
+};
 use super::host::HostProtocol;
 use super::symbol::{LocalId, PanicLocation, SpanId, SymbolId};
 use super::types::{AssociatedTypeId, Type};
@@ -299,6 +301,44 @@ impl Impl {
     /// are functions of the impl's module, as a trait impl's are.
     pub fn on_its_type(&self) -> bool {
         self.trait_ref.is_none() && matches!(self.self_ty.peel_references(), Type::Adt(..))
+    }
+
+    /// What each shared reference that names a type parameter refers to in the types code holding
+    /// the trait's parameters has of this impl: the type it is for, what its trait is at, and what
+    /// it declares the associated types as; with the type that is at `arguments`, the impl's type
+    /// arguments.
+    pub fn handed_references(&self, arguments: &[Type]) -> Vec<(Type, Type)> {
+        let Some(trait_ref) = &self.trait_ref else {
+            return Vec::new();
+        };
+        let declared = self.associated_types.iter().map(|associated| &associated.ty);
+        let mut referred = Vec::new();
+        for ty in std::iter::once(&trait_ref.self_ty)
+            .chain(trait_ref.types())
+            .chain(declared)
+        {
+            ty.shared_pointees(&mut referred);
+        }
+        let given: Vec<(&GenericParamId, &Type)> = self
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .map(|param| &param.id)
+            .zip(arguments)
+            .collect();
+        let at = |id: &GenericParamId| {
+            let found = given.iter().find(|(param, _)| *param == id);
+            found.map(|(_, argument)| (*argument).clone())
+        };
+        referred
+            .into_iter()
+            .filter(Type::mentions_parameters)
+            .map(|pointee| {
+                let actual = pointee.with_parameters(&at);
+                (pointee, actual)
+            })
+            .collect()
     }
 }
 
