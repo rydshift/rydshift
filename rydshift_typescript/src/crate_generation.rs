@@ -48,7 +48,7 @@ pub(super) fn generated(
     let instances = ParameterInstances::of(lowered.krate)?;
     let boxes = BoxedAlike::of(lowered.krate)?;
     // A reference to what a linked crate reads the address of may reach that reading.
-    let mut read = addressed.own().set().types().to_vec();
+    let mut read = addressed.read_elsewhere();
     loop {
         addressed = celled(addressed, &boxes, lowered.index);
         let kept = Kept::default();

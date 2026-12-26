@@ -62,6 +62,7 @@ export {
 	handedSlice,
 	lending,
 	lentMut,
+	lentMutRef,
 	plainIn,
 	returned,
 } from "../kept-handed.ts";

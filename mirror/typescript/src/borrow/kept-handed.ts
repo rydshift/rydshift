@@ -77,13 +77,33 @@ export function lentMut<T>(lending: Lending, place: T | Ref<T>, handed: (value: 
 		});
 		return made;
 	}
-	if (made !== value) assignThrough(place, made);
+	lendInPlace(lending, place, made, given);
+	return place;
+}
+
+/**
+ * A `&mut` the caller lends generic code, `place`, of a reference, or of a type parameter's value,
+ * which may be one: what it refers to placed by `handed` in the place itself, which the callee reads
+ * the reference out of, and made the caller's by `given` as the call ends. An object that is its own
+ * place is lent as `lentMut` lends it.
+ */
+export function lentMutRef<T, H>(lending: Lending, place: Ref<T>, handed: (value: T) => H, given: (value: H) => T): Ref<H>;
+export function lentMutRef<T, H>(lending: Lending, place: T | Ref<T>, handed: (value: T) => H, given: (value: H) => T): H | Ref<H>;
+export function lentMutRef<T>(lending: Lending, place: T | Ref<T>, handed: (value: T) => T, given: (value: T) => T): T | Ref<T> {
+	if (!isRef(place)) return lentMut(lending, place, handed, given);
+	lendInPlace(lending, place, handed(place.v), given);
+	return place;
+}
+
+/** Writes `made` through `place`, and what `given` makes of what is there as the call ends. */
+function lendInPlace<T>(lending: Lending, place: T | Ref<T>, made: T, given: (value: T) => T): undefined {
+	if (made !== deref(place)) assignThrough(place, made);
 	lending.push(() => {
 		const now = deref(place);
 		const back = given(now);
 		if (back !== now) assignThrough(place, back);
 	});
-	return place;
+	return undefined;
 }
 
 /** Makes what `lending` was lent the caller's again, the last lent first. */

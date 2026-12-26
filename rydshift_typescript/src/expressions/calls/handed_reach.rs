@@ -209,7 +209,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.pointee_made(part, proofs, walk),
                     self.pointee_made(part, proofs, back),
                 ];
-                let lent = self.given_by("lentMut", operands);
+                // What a `&mut` of a reference refers to is that reference, whatever it refers to, and
+                // a type parameter's value may be one.
+                let member = match part.1 {
+                    Type::Reference { .. } => return Ok(self.given_by("lentMutRef", operands)),
+                    Type::Parameter(_) | Type::Projection { .. } => "lentMutRef",
+                    _ => "lentMut",
+                };
+                let lent = self.given_by(member, operands);
                 Ok(self.lent_place(lent, declared, part, walk))
             }
             Leaf::Handed(_) => {

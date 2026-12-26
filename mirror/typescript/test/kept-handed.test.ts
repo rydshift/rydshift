@@ -10,6 +10,7 @@ import {
 	handedSlice,
 	lending,
 	lentMut,
+	lentMutRef,
 	plainIn,
 	returned,
 } from "../src/borrow/kept-handed.ts";
@@ -70,6 +71,39 @@ describe("a Cow the caller hands generic code, as a shell of its own", () => {
 		if (!isRef(handed)) Object.assign(handed, { tag: "Owned", 0: [6] });
 		returned(lent);
 		expect(isRef(place) && place.v).toEqual({ tag: "Owned", 0: [6] });
+	});
+
+	it("keeps a &mut of a &mut to a Cow the place of what it lends, the shell in it until the call ends", () => {
+		const caller: Row = { tag: "Borrowed", 0: [4, 5] };
+		const place = cell<Row>(caller);
+		const lent = lending();
+		const handed = lentMutRef<Row, Shell>(
+			lent,
+			place,
+			(value) => handedShell(value, 4n, 4n, true),
+			(value) => plainGivenIn<Slice<number>, number[]>(value),
+		);
+		expect(isRef(handed)).toBe(true);
+		expect(handed.v).not.toBe(caller);
+		Object.assign(handed.v, { tag: "Owned", 0: [6] });
+		returned(lent);
+		expect(place.v).toBe(caller);
+		expect(caller).toEqual({ tag: "Owned", 0: [6] });
+	});
+
+	it("lends an object that is its own place as itself where what it lends may be a reference", () => {
+		const caller: Row = { tag: "Borrowed", 0: [4, 5] };
+		const lent = lending();
+		const handed = lentMutRef<Row, Shell>(
+			lent,
+			caller,
+			(value) => handedShell(value, 4n, 4n, true),
+			(value) => plainGivenIn<Slice<number>, number[]>(value),
+		);
+		expect(isRef(handed)).toBe(false);
+		Object.assign(handed, { tag: "Owned", 0: [6] });
+		returned(lent);
+		expect(caller).toEqual({ tag: "Owned", 0: [6] });
 	});
 
 	it("places what else a &mut lends in itself, and makes it the caller's again last first", () => {
