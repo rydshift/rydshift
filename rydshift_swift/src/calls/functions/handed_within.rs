@@ -168,7 +168,11 @@ impl Lowering<'_, '_> {
     /// How the caller's borrow of `borrowed`, held by value, is placed for generic code that keeps
     /// where it lies, keyed by how the caller holds it: a slice in the rows the driver gives for
     /// the operand at `site`, and text where its storage says.
-    pub(super) fn laying(&self, borrowed: &Type, site: (SpanId, usize)) -> Option<(SwiftType, Laying)> {
+    pub(super) fn laying(
+        &self,
+        borrowed: &Type,
+        site: (SpanId, usize),
+    ) -> Option<(SwiftType, Laying)> {
         let (span, _) = site;
         if self.module.addressed_slice(borrowed) {
             let window = self.ty(

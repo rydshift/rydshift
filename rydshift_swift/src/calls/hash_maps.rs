@@ -219,15 +219,18 @@ impl<'ir> Lowering<'ir, '_> {
                 borrowed(self, values.next())?,
             )
             .tried(),
-            (Hashed::Map, CollectionOperation::GetDisjointMut) => called(
-                if objects {
+            (Hashed::Map, CollectionOperation::GetDisjointMut) => {
+                let looked = match values.next().zip(arguments.get(1)) {
+                    Some((keys, looked)) => Some(self.read_keys(keys, &looked.ty, span)?),
+                    None => None,
+                };
+                let member = if objects {
                     "getDisjointBorrowed"
                 } else {
                     "getDisjointMutBorrowed"
-                },
-                borrowed(self, values.next())?,
-            )
-            .tried(),
+                };
+                called(member, borrowed(self, looked)?).tried()
+            }
             (Hashed::Map, CollectionOperation::ContainsKey) => {
                 called("containsKeyBorrowed", borrowed(self, values.next())?).tried()
             }

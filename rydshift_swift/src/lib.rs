@@ -148,7 +148,7 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) written_for: Cell<types::passed::WrittenFor>,
     /// Whether the callables whose types are being written are the standard library's, which calls
     /// them with values where the program's take references that keep where they lie.
-    pub(crate) library_called: Cell<bool>,
+    pub(crate) library_called: RefCell<Option<Vec<generics::handed::valued::ValuedCallable>>>,
     /// The proofs of the bounds of associated types generic over parameters of their own whose
     /// associated types the values of the bodies generated are of, each with where its body is:
     /// the witness a projection of one is the associated type of (`Body::erased`).
@@ -314,7 +314,7 @@ impl<'ir> SwiftCodegen<'ir> {
             island_places: Cell::new(false),
             type_depth: Cell::new(0),
             written_for: Cell::new(types::passed::WrittenFor::Own),
-            library_called: Cell::new(false),
+            library_called: RefCell::new(None),
             erased_proofs: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             writing_records: RefCell::new(Vec::new()),

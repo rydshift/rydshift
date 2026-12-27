@@ -5,6 +5,7 @@ use super::runtime_named;
 use crate::SwiftCodegen;
 use crate::runtime::{CommandIterator, FsName, Runtime};
 use crate::swift::Type as SwiftType;
+use crate::types;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::iterator_type::{Drainer, Extractor, Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
@@ -38,10 +39,12 @@ impl SwiftCodegen<'_> {
                 vec![item.clone(), witness],
             ))
         };
+        let yielded = types::iterators::yielded(&proof.trait_ref.self_ty);
+        let item_debug = || self.yielded_debug(yielded.as_ref(), proof, 0, span);
         let elements = |member: &str| {
             erased(
                 runtime_type(Runtime::Elements, vec![item.clone()])
-                    .member(member, vec![self.debug_part(proof, 0, span)?]),
+                    .member(member, vec![item_debug()?]),
             )
         };
         let lent_elements = |member: &str| {
@@ -57,17 +60,9 @@ impl SwiftCodegen<'_> {
             )
         };
         let operation = |name: &str| {
-            erased(
-                runtime_named(name, vec![item.clone()])
-                    .member("Debug", vec![self.debug_part(proof, 0, span)?]),
-            )
+            erased(runtime_named(name, vec![item.clone()]).member("Debug", vec![item_debug()?]))
         };
-        let listed = |name: &str| {
-            Some(runtime_named(
-                name,
-                vec![item.clone(), self.debug_part(proof, 0, span)?],
-            ))
-        };
+        let listed = |name: &str| Some(runtime_named(name, vec![item.clone(), item_debug()?]));
         match kind {
             StdIterator::SlicePieces | StdIterator::SlicePiecesMut => erased(
                 runtime_named(

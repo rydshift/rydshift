@@ -160,7 +160,8 @@ impl<'ir> Lowering<'ir, '_> {
             } => {
                 self.unplaced_shared_given(&expression.ty, arguments, span);
             }
-            CallItem::Function(_) => {
+            CallItem::Function(symbol) => {
+                self.keeps_bound_references(*symbol, &call.type_arguments);
                 self.unplaced_handed(call, arguments, &expression.ty, span);
                 self.unkept_given(call, &expression.ty, span);
             }
@@ -275,7 +276,7 @@ impl<'ir> Lowering<'ir, '_> {
         let before = self.std_closures.len();
         let fed = arguments
             .first()
-            .and_then(|receiver| crate::body::addressed_references::given::fed_item(&receiver.ty));
+            .and_then(|receiver| self.fed_by(&receiver.ty));
         // One that comes first is what the call holds or makes something of, as `Box::new` does.
         for argument in arguments.iter().skip(1) {
             if let Some(closure) = handed_closure(argument) {

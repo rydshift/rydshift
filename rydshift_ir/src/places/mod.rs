@@ -27,7 +27,7 @@ mod unconverted;
 
 pub use bound::{bound_parts, names_reference, parts_behind};
 pub use boxes::BoxedAlike;
-pub use callables::{Enclosing, Receiving, bound_params, carried_back};
+pub use callables::{Enclosing, Receiving, bound_params, carried_back, referred_in_bounds};
 pub use guards::{
     cow_borrowed, dereferenced_guard, entered_map, forced_lazy, generic_cow, guard_local,
     lends_to_change_by_bound,

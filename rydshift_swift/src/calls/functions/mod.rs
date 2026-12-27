@@ -14,9 +14,9 @@ mod glues;
 pub(super) mod handed_values;
 mod handed_within;
 mod kept_cows;
+pub(super) mod trait_methods;
 mod witnessed_callables;
 mod witnessed_cows;
-pub(super) mod trait_methods;
 
 use crate::body::addressed_references::signatures::{Slot, calls_through};
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};

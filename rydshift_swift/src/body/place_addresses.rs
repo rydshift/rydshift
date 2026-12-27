@@ -4,6 +4,7 @@
 //! place out at, in the storage a pointer it is read through keeps, or in that of the place a
 //! reference local of the body was made of (`rydshift_ir::places`).
 
+mod held_parts;
 mod lasting;
 mod machine;
 mod temporary_parts;
@@ -24,6 +25,7 @@ use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
+use self::held_parts::behind;
 use super::Lowering;
 use super::addressed_references::bound::optional_place;
 use super::names::Names;
@@ -55,7 +57,7 @@ pub(crate) struct PlaceAddresses {
     /// declares and one lowered elsewhere does not.
     declared: bool,
     /// The calls whose reference is only read or written through where it is given.
-    dereferenced: HashSet<SpanId>,
+    pub(super) dereferenced: HashSet<SpanId>,
     /// The async body being lowered, whose steps reach none of the function's storage.
     machine: Option<Box<machine::MachinePlaces>>,
 }
@@ -295,6 +297,26 @@ impl<'ir> Lowering<'ir, '_> {
                     };
                     return Some(raw("placeAddress").call_labelled("ofBox", boxed));
                 }
+                // One in a part of a variable is the box that part holds.
+                if matches!(inner.ty, Type::Std(StdType::Box, _))
+                    && let Some(boxed) = self.held_part_of(inner, &held)
+                {
+                    return Some(raw("placeAddress").call_labelled("ofBox", boxed));
+                }
+                // A reference in a part of a variable, or behind another, keeps where it lies.
+                if let Type::Reference {
+                    mutable: false,
+                    pointee,
+                } = &inner.ty
+                    && self.module.addressed_pointee(pointee)
+                    && referring_local(inner).is_none()
+                    && let Some(reference) = self.held_part_of(inner, &held)
+                {
+                    if let Some(local) = behind(inner) {
+                        self.use_addressed(local, pointee, inner.span);
+                    }
+                    return Some(raw("placeAddress").call(vec![reference]));
+                }
                 // One of a value not addressed yet was borrowed with no place.
                 if let Some(local) = guard_local(inner)
                     && let Type::Reference { pointee, .. } = &inner.ty
@@ -343,11 +365,15 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let borrow = without_copy(operand);
+        // A pointer outlives the borrow it is made of, so one to a place the program writes reads
+        // what the place holds then.
+        let written = matches!(&borrow.kind, ExpressionKind::Borrow { mutable: false, place }
+            if !matches!(place.ty, Type::Slice(_)) && self.place_written(place));
         // An addressed reference's `MutRef` is the pointer, which keeps where its place lies.
-        if self.module.held_reference(&operand.ty) {
+        if self.module.held_reference(&operand.ty) && !written {
             return self.addressed(operand, Keeping::Elsewhere, out);
         }
-        let borrow = without_copy(operand);
         if let ExpressionKind::Borrow { place, .. } = &borrow.kind
             && self.module.pointer_addressing(&place.ty) == Some(Addressing::Valued)
             && let Some(placed) = self
@@ -413,71 +439,6 @@ impl<'ir> Lowering<'ir, '_> {
                 self.unplaced(pointee, borrow.span);
                 made
             }
-        }
-    }
-
-    /// Refuses, at `span`, each `&mut` to a value the crate reads the addresses of that the call
-    /// of `item` gives without being handed it, as no borrow placed it: a function generated
-    /// with the crate's code gives what its body placed, where its result is generic over no parameter.
-    pub(crate) fn unplaced_given(
-        &self,
-        item: &CallItem,
-        output: &Type,
-        arguments: &[Expression],
-        span: SpanId,
-    ) {
-        let context = self.module.context;
-        let callee = match item {
-            CallItem::Function(symbol) if context.addressed.alike(symbol.krate) => {
-                context.index.function(*symbol).map(|(_, callee)| callee)
-            }
-            _ => None,
-        };
-        // A leaked box lends its value where the box keeps it (`leaked_box`).
-        if callee.is_some_and(|callee| !callee.output.mentions_parameters())
-            || matches!(item, CallItem::Std(StdItem::Vec(VecFunction::BoxLeak)))
-        {
-            return;
-        }
-        let mut given = Vec::new();
-        output.mutable_pointees(&mut given);
-        given.retain(|pointee| self.module.addressed_pointee(pointee));
-        // A getter of the standard library's places what it lends where the driver lays out
-        // what it gets from, as it does what it gives shared.
-        if given.is_empty() || self.placed_getter(span) {
-            return;
-        }
-        let mut handed = Vec::new();
-        for argument in arguments {
-            argument.ty.mutable_pointees(&mut handed);
-        }
-        // A reference only written or read through where it is given has no address anything reads.
-        let through = match output {
-            Type::Reference { pointee, .. }
-                if self.place_addresses.dereferenced.contains(&span) =>
-            {
-                Some(pointee.as_ref())
-            }
-            _ => None,
-        };
-        given.retain(|pointee| !handed.contains(pointee) && through != Some(pointee));
-        if given.is_empty() {
-            return;
-        }
-        // A function of the crate's gives what its body placed where it keeps the places of what
-        // its result is generic over, and refuses it there otherwise: those are what is refused.
-        if let Some(callee) = callee {
-            let mut declared = Vec::new();
-            callee.output.mutable_pointees(&mut declared);
-            for pointee in declared {
-                if !self.module.addressed_pointee(&pointee) {
-                    self.unplaced(&pointee, span);
-                }
-            }
-            return;
-        }
-        for pointee in given {
-            self.unplaced(&pointee, span);
         }
     }
 

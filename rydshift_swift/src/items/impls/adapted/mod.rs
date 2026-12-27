@@ -14,6 +14,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::shims::requirement_shim;
 use crate::SwiftCodegen;
+use crate::generics::handed::valued::valued_callables;
 use crate::generics::{drop_glue_value_name, own_bound};
 use crate::items::Member;
 use crate::runtime::{Runtime, Tries};
@@ -356,9 +357,10 @@ impl<'ir> SwiftCodegen<'ir> {
         // generic code hands a witness of, though the impl's types may name no parameter.
         let outer_witnessing = self.witnessing_declared.replace(true);
         // The standard library calls the callables it hands the method with values.
-        let outer_called = self.library_called.replace(true);
+        let valued = valued_callables(function);
+        let outer_called = self.library_called.replace(Some(valued));
         let requirement = self.requirement(&method, &standard);
-        self.library_called.set(outer_called);
+        self.library_called.replace(outer_called);
         self.witnessing_declared.set(outer_witnessing);
         // Its own generics are named apart from the impl's witness's, which they would shadow: the
         // impl's type parameters, their glue and the witness of each of its bounds.

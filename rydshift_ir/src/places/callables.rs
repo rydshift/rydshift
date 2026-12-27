@@ -4,7 +4,7 @@
 use crate::body::{Body, Statement};
 use crate::call::{CallItem, TraitId};
 use crate::expression::{Expression, ExpressionKind};
-use crate::generics::TraitRef;
+use crate::generics::{GenericParam, GenericParamKind, Generics, TraitRef};
 use crate::item::Param;
 use crate::pattern::Pattern;
 use crate::std_item::StdTrait;
@@ -101,10 +101,16 @@ impl<'ir> Enclosing<'ir> {
                 .declared
                 .as_ref()
                 .and_then(|declared| declared.get(position));
+            let named = receiving.parameter.is_some();
             let valued = match declared {
-                Some(Type::Reference { pointee, .. }) if !addressed(pointee) => Some(pointee),
+                Some(Type::Reference { pointee, .. }) if named && !addressed(pointee) => {
+                    Some(pointee)
+                }
                 Some(_) | None => None,
             };
+            // A trait's method that declares no reference there is handed what its caller holds.
+            let unplaced = !named
+                && !matches!(declared, Some(declared) if !matches!(declared, Type::Reference { .. }));
             if let Some(holder) = valued {
                 addresses.through(holder.as_ref().clone(), pointee.as_ref().clone());
             }
@@ -112,7 +118,7 @@ impl<'ir> Enclosing<'ir> {
             let lies = matches!(declared, Some(Type::Reference { mutable: false, pointee })
                 if !pointee.mentions_parameters() && !matches!(**pointee, Type::TraitObject(_)));
             let copied = receiving.copies && !lies;
-            if copied || valued.is_some() || receiving.parameter.is_none() {
+            if copied || valued.is_some() || unplaced {
                 addresses.refuse(used.clone());
             }
             if let Some(parameter) = receiving.parameter {
@@ -160,7 +166,8 @@ impl<'ir> Enclosing<'ir> {
 /// What takes a callable it is handed.
 #[derive(Clone, Debug)]
 pub struct Receiving {
-    /// `None` for a trait's method, which any impl may be: it may call it with values of no place.
+    /// `None` for a trait's method, which any impl may be: it may call it with values of no place
+    /// where its trait declares references, or where what that declares is not known.
     pub parameter: Option<Parameter>,
     /// What it declares the callable is called with, where that is a type parameter's.
     pub declared: Option<Vec<Type>>,
@@ -186,6 +193,29 @@ pub fn bound_params<'bound>(
         Some(Type::Unit) | None => Vec::new(),
         Some(param) => vec![param.clone()],
     })
+}
+
+/// Each type parameter of a function of `generics`, its owner's and its own, that a bound names a
+/// shared reference to, inside what it bounds: an iterator's item, or what a callable takes or
+/// gives. Each is given with its position among the function's type arguments.
+pub fn referred_in_bounds<'generics>(
+    generics: &[&'generics Generics],
+) -> Vec<(usize, &'generics GenericParam)> {
+    let mut referred = Vec::new();
+    for generics in generics {
+        let bound = generics.bounds.iter().flat_map(TraitRef::types);
+        let fixed = generics.projections.iter().map(|equality| &equality.value);
+        for ty in bound.chain(fixed) {
+            ty.shared_pointees(&mut referred);
+        }
+    }
+    generics
+        .iter()
+        .flat_map(|generics| &generics.params)
+        .filter(|param| matches!(param.kind, GenericParamKind::Type))
+        .enumerate()
+        .filter(|(_, param)| referred.contains(&Type::Parameter(param.id.clone())))
+        .collect()
 }
 
 /// The callable `expression` is or borrows in `body`. None where neither the body nor a local of it

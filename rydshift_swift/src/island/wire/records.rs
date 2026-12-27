@@ -208,7 +208,12 @@ impl SwiftCodegen<'_> {
         let parts = self.record_parts_function(PARTS, adt, own, &ty, span)?;
         let named = parts.is_some().then_some(PARTS);
         body.extend(parts);
-        body.push(Statement::Return(Some(codec_value(ENCODE, DECODE, named, handle_extent(adt, &ty)))));
+        body.push(Statement::Return(Some(codec_value(
+            ENCODE,
+            DECODE,
+            named,
+            handle_extent(adt, &ty),
+        ))));
         Some(Some(Declaration::Function(SwiftFunction {
             name: CODEC.to_owned(),
             is_static: true,

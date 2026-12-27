@@ -4,8 +4,8 @@
 //! whose addresses the crate that declares the trait reads.
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Function, Item, Trait, TraitMethod};
+use rydshift_ir::places::referred_in_bounds;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -296,27 +296,17 @@ impl<'ir> TsCodegen<'ir, '_> {
         let Some(callee) = self.index.function(symbol) else {
             return;
         };
-        let generics = || {
-            callee
-                .parent_generics
-                .into_iter()
-                .chain([&callee.function.generics])
-        };
-        let mut referred = Vec::new();
-        for generics in generics() {
-            let bound = generics.bounds.iter().flat_map(TraitRef::types);
-            let fixed = generics.projections.iter().map(|equality| &equality.value);
-            for ty in bound.chain(fixed) {
-                ty.shared_pointees(&mut referred);
-            }
-        }
-        let params = generics()
-            .flat_map(|generics| &generics.params)
-            .filter(|param| matches!(param.kind, GenericParamKind::Type));
-        for (param, instance) in params.zip(arguments) {
+        let generics: Vec<_> = callee
+            .parent_generics
+            .into_iter()
+            .chain([&callee.function.generics])
+            .collect();
+        for (position, param) in referred_in_bounds(&generics) {
+            let Some(instance) = arguments.get(position) else {
+                continue;
+            };
             let parameter = Type::Parameter(param.id.clone());
-            if referred.contains(&parameter)
-                && self.addressed.own().holds(&parameter)
+            if self.addressed.own().holds(&parameter)
                 && !generic_pointee(instance)
                 && self.held_by_value(instance)
                 && !matches!(instance, Type::Slice(_))

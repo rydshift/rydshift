@@ -121,6 +121,15 @@ extension RawPointers {
         return boxed
     }
 
+    /// `boxed`, a box of a function made in generic code, lies at its alignment where `layout` says
+    /// the function is zero-sized.
+    public static func dangling<each Argument, Output>(
+        _ boxed: Owning<repeat each Argument, Output>, layout: RustLayout
+    ) -> Owning<repeat each Argument, Output> {
+        if layout.size == 0 { boxed.dangling = Swift.UInt(layout.align) }
+        return boxed
+    }
+
     /// Where what `owner` holds lies, which a pointer made of a place in it keeps: what its
     /// `fmt::Pointer` writes.
     public static func placeAddress<Held>(ofBox owner: Box<Held>) -> PlaceAddress? {

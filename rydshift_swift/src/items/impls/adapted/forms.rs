@@ -9,14 +9,14 @@ use rydshift_ir::types::Type;
 
 use super::{AtImpl, param_ids};
 use crate::SwiftCodegen;
-use crate::body::addressed_references::signatures::Slot;
+use crate::body::addressed_references::signatures::{Slot, names_parameter};
 use crate::generics::crossed::Instantiation;
 use crate::generics::crossed::instantiation::projections;
 use crate::items::inout::requirement_place;
 use crate::items::projected::matched;
 use crate::runtime::Runtime;
 use crate::swift::{Declaration, Function as SwiftFunction, Param, Type as SwiftType};
-use crate::types::parameter;
+use crate::types::{mutable_reference_is_object, parameter};
 
 /// The types a requirement takes and gives, of the impl's types and the method's own parameters.
 pub(in crate::items::impls) struct Forms {
@@ -92,6 +92,19 @@ impl SwiftCodegen<'_> {
             if let Some(param) = taken.get(position)
                 && let Type::Reference { pointee, .. } = &param.ty
                 && self.takes_generic_slice(function, Slot::Parameter(position), &param.ty)
+            {
+                params.push(Runtime::MutRef.ty(vec![self.swift_type(pointee, Some(span))?]));
+                continue;
+            }
+            // So is the place of an object the requirement keeps, which the method takes as itself.
+            if let Some(param) = taken.get(position)
+                && let Type::Reference {
+                    mutable: false,
+                    pointee,
+                } = &param.ty
+                && names_parameter(declared)
+                && self.held_reference(declared)
+                && mutable_reference_is_object(pointee)
             {
                 params.push(Runtime::MutRef.ty(vec![self.swift_type(pointee, Some(span))?]));
                 continue;

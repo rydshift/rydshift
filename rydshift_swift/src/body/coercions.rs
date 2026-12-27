@@ -221,9 +221,17 @@ impl<'ir> Lowering<'ir, '_> {
                     && let Some(Type::Array { .. }) = held.first() =>
             {
                 let boxed = self.value(operand, out)?;
-                Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![
-                    SwiftExpression::Whole(Box::new(boxed.member("value"))),
-                ]))
+                let boxed = self.spill_typed(boxed, &operand.ty, span, out)?;
+                let whole = SwiftExpression::Whole(Box::new(boxed.clone().member("value")));
+                Some(
+                    SwiftExpression::TypeName(self.ty(ty, span)?).call_with(vec![
+                        Argument::unlabelled(whole),
+                        Argument {
+                            label: Some("unsizing".to_owned()),
+                            value: boxed,
+                        },
+                    ]),
+                )
             }
             // Whatever else holds an array, as what holds a slice.
             CoercionKind::Unsize => {

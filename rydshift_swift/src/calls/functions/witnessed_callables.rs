@@ -7,7 +7,7 @@ use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Tys, Type};
+use rydshift_ir::types::{Type, Tys};
 
 use super::handed_within::CrossedTypes;
 use super::kept_cows::cow_parts;

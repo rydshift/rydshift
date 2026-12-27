@@ -5,17 +5,16 @@
 
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::{Generics, TraitRef};
-use rydshift_ir::item::Code;
-use rydshift_ir::places::{Enclosing, Parameter, Receiving, bound_params, carried_back};
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::places::carried_back;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Ty, Type};
 
 use super::super::Lowering;
 use super::signatures::Slot;
-use crate::index::Owner;
 
 impl<'ir> Lowering<'ir, '_> {
     /// Whether the call `call` gives the addressed reference `output` as its `MutRef`.
@@ -90,14 +89,93 @@ impl<'ir> Lowering<'ir, '_> {
                 output.shared_pointees(&mut held);
             }
             // An iterator of a type parameter holds the items the parameter's bounds name.
-            if let iterator @ (Type::Parameter(_) | Type::Projection { .. }) =
-                argument.ty.peel_references()
-                && let Some(item) = self.fixed_projection(&iterator_item(iterator))
-            {
+            if let Some(item) = self.bound_item(&argument.ty) {
                 item.shared_pointees(&mut held);
             }
             held.contains(pointee)
         })
+    }
+
+    /// What `iterator`, a type parameter's value or an associated type's, yields, where the bounds in
+    /// scope name it.
+    fn bound_item(&self, iterator: &Type) -> Option<Type> {
+        match iterator.peel_references() {
+            iterator @ (Type::Parameter(_) | Type::Projection { .. }) => {
+                self.fixed_projection(&iterator_item(iterator))
+            }
+            _ => None,
+        }
+    }
+
+    /// What the standard library feeds a closure handed beside `receiver`: what that yields, holds
+    /// or lends (`fed_item`).
+    pub(crate) fn fed_by(&self, receiver: &Type) -> Option<Type> {
+        fed_item(receiver).or_else(|| self.bound_item(receiver))
+    }
+
+    /// Refuses, at `span`, each `&mut` to a value the crate reads the addresses of that the call
+    /// of `item` gives without being handed it, as no borrow placed it: a function generated
+    /// with the crate's code gives what its body placed, where its result is generic over no parameter.
+    pub(crate) fn unplaced_given(
+        &self,
+        item: &CallItem,
+        output: &Type,
+        arguments: &[Expression],
+        span: SpanId,
+    ) {
+        let context = self.module.context;
+        let callee = match item {
+            CallItem::Function(symbol) if context.addressed.alike(symbol.krate) => {
+                context.index.function(*symbol).map(|(_, callee)| callee)
+            }
+            _ => None,
+        };
+        // A leaked box lends its value where the box keeps it (`leaked_box`).
+        if callee.is_some_and(|callee| !callee.output.mentions_parameters())
+            || matches!(item, CallItem::Std(StdItem::Vec(VecFunction::BoxLeak)))
+        {
+            return;
+        }
+        let mut given = Vec::new();
+        output.mutable_pointees(&mut given);
+        given.retain(|pointee| self.module.addressed_pointee(pointee));
+        // A getter of the standard library's places what it lends where the driver lays out
+        // what it gets from, as it does what it gives shared.
+        if given.is_empty() || self.placed_getter(span) {
+            return;
+        }
+        let mut handed = Vec::new();
+        for argument in arguments {
+            argument.ty.mutable_pointees(&mut handed);
+        }
+        // A reference only written or read through where it is given has no address anything reads.
+        let through = match output {
+            Type::Reference { pointee, .. }
+                if self.place_addresses.dereferenced.contains(&span) =>
+            {
+                Some(pointee.as_ref())
+            }
+            _ => None,
+        };
+        given.retain(|pointee| !handed.contains(pointee) && through != Some(pointee));
+        if given.is_empty() {
+            return;
+        }
+        // A function of the crate's gives what its body placed where it keeps the places of what
+        // its result is generic over, and refuses it there otherwise: those are what is refused.
+        if let Some(callee) = callee {
+            let mut declared = Vec::new();
+            callee.output.mutable_pointees(&mut declared);
+            for pointee in declared {
+                if !self.module.addressed_pointee(&pointee) {
+                    self.unplaced(&pointee, span);
+                }
+            }
+            return;
+        }
+        for pointee in given {
+            self.unplaced(&pointee, span);
+        }
     }
 
     /// Refuses, at `span`, each shared reference to a value the crate reads the addresses of that
@@ -198,65 +276,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// The item being lowered, whose body calls callables and hands them on.
-    pub(crate) fn enclosing(&self) -> Option<Enclosing<'ir>> {
-        let (owner, function) = self.module.context.index.function(self.item)?;
-        let parent = owner_generics(owner);
-        Some(Enclosing {
-            item: self.item,
-            params: self.entered,
-            body: self.body,
-            bounds: parent
-                .into_iter()
-                .flat_map(|generics| &generics.bounds)
-                .chain(&function.generics.bounds)
-                .collect(),
-            through_trait: matches!(owner, Owner::TraitImpl(_) | Owner::Trait(_)),
-        })
-    }
-
-    /// `callable`, where it is one, is handed at `span` to the function and as the parameter at the
-    /// position `taking` says, or to a trait's method (`Enclosing::hand`).
-    pub(crate) fn called_by(
-        &self,
-        taking: Option<(SymbolId, usize)>,
-        callable: &Expression,
-        span: SpanId,
-    ) {
-        let Some(enclosing) = self.enclosing() else {
-            return;
-        };
-        let Some(params) = enclosing.callable_params(&callable.ty) else {
-            return;
-        };
-        let mut receiving = Receiving {
-            parameter: None,
-            declared: None,
-            copies: false,
-        };
-        if let Some((function, position)) = taking
-            && let Some((owner, declaration)) = self.module.context.index.function(function)
-        {
-            receiving.parameter = Some(Parameter::Function { function, position });
-            receiving.copies = matches!(declaration.code, Code::Island(_));
-            let types = declaration.parameter_types();
-            receiving.declared = types.get(position).and_then(|callable| {
-                let bounds = owner_generics(owner)
-                    .into_iter()
-                    .flat_map(|generics| &generics.bounds)
-                    .chain(&declaration.generics.bounds);
-                bound_params(bounds, callable.peel_references())
-            });
-        }
-        enclosing.hand(
-            &receiving,
-            (callable, &params),
-            span,
-            &|pointee| self.module.addressed_pointee(pointee),
-            &mut self.module.context.addresses.borrow_mut(),
-        );
-    }
-
     /// Refuses, at `span`, what the generic function `call` calls gives nested in `output` of its
     /// references to a type parameter whose place it does not keep, which it gives as values.
     pub(crate) fn unkept_given(&self, call: &Call, output: &Type, span: SpanId) {
@@ -289,45 +308,10 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// Where the call of `callee` at each position hands what it is given, for those the crate
-    /// reads the addresses of references to: to the parameter of the callable it names.
-    pub(crate) fn callable_operands(
-        &mut self,
-        callee: &'ir Expression,
-        arguments: &'ir [Expression],
-    ) -> Vec<&'ir Expression> {
-        let enclosing = self.enclosing();
-        let mut kept = Vec::new();
-        for (position, argument) in arguments.iter().enumerate() {
-            if !self.module.held_reference(&argument.ty) {
-                continue;
-            }
-            if let Some(parameter) = enclosing
-                .as_ref()
-                .and_then(|enclosing| enclosing.called_parameter(callee, position))
-            {
-                self.operand_parameters.push((argument, parameter));
-            }
-            kept.push(argument);
-        }
-        kept
-    }
-
     /// Whether the call at `span` is a getter of the standard library's whose elements the driver
     /// lays out, which the back end places what it gives in.
     pub(crate) fn placed_getter(&self, span: SpanId) -> bool {
         self.body.lays_out(span)
-    }
-}
-
-/// The generics of what `owner` is, which a function of it may name.
-fn owner_generics<'ir>(owner: Owner<'ir>) -> Option<&'ir Generics> {
-    match owner {
-        Owner::Module => None,
-        Owner::Inherent(implementation) | Owner::TraitImpl(implementation) => {
-            Some(&implementation.generics)
-        }
-        Owner::Trait(trait_item) => Some(&trait_item.generics),
     }
 }
 
@@ -345,7 +329,7 @@ fn iterator_item(iterator: &Type) -> Type {
 
 /// What a value of type `receiver`, an iterator, an `Option`, a `Result` or a `Ref`, yields, holds
 /// or lends.
-pub(crate) fn fed_item(receiver: &Type) -> Option<Type> {
+fn fed_item(receiver: &Type) -> Option<Type> {
     if let Some(item) = crate::types::iterators::yielded(receiver.peel_references()) {
         return Some(item);
     }

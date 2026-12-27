@@ -170,7 +170,7 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// Whether Swift holds `place` where a write reaches it: in a variable, or behind a `&mut`.
-    fn place_written(&self, place: &Expression) -> bool {
+    pub(super) fn place_written(&self, place: &Expression) -> bool {
         match &without_copy(place).kind {
             ExpressionKind::Local(local) => self.variable(*local),
             ExpressionKind::TupleField { base, .. }

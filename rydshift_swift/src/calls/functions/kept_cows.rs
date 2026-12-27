@@ -13,9 +13,7 @@ use crate::body::Lowering;
 use crate::generics::type_params;
 use crate::index::Owner;
 use crate::items::recast::Crossing;
-use crate::items::traits::erased_associated::forwarded::adts::local::{
-    Laying, recast_handed,
-};
+use crate::items::traits::erased_associated::forwarded::adts::local::{Laying, recast_handed};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
@@ -125,7 +123,11 @@ impl Lowering<'_, '_> {
 
     /// The type code that keeps where what its `Cow` of a type parameter borrows lies holds that
     /// `Cow` as, at a call that makes it a `Cow` of `borrowed` owned by `owned`.
-    pub(super) fn kept_cow_type(&self, (borrowed, owned): (&Type, &Type), span: SpanId) -> Option<SwiftType> {
+    pub(super) fn kept_cow_type(
+        &self,
+        (borrowed, owned): (&Type, &Type),
+        span: SpanId,
+    ) -> Option<SwiftType> {
         Some(Runtime::Cow.ty(vec![
             Runtime::MutRef.ty(vec![self.ty(borrowed, span)?]),
             self.ty(owned, span)?,
@@ -243,10 +245,7 @@ impl Lowering<'_, '_> {
         site: (SpanId, usize),
     ) -> SwiftExpression {
         let (span, _) = site;
-        let cow = Type::Std(
-            StdType::Cow,
-            vec![borrowed.clone(), owned.clone()].into(),
-        );
+        let cow = Type::Std(StdType::Cow, vec![borrowed.clone(), owned.clone()].into());
         let types = self
             .ty(&cow, span)
             .zip(self.kept_cow_type((borrowed, owned), span));

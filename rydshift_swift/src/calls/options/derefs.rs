@@ -180,7 +180,13 @@ impl<'ir> Lowering<'ir, '_> {
         let (target, dereferenced) = match payload(output) {
             Some(given) if self.module.held_reference(given) => (
                 self.ty(given, span)?,
-                self.placed_target(Expression::Name(name.clone()), held, given, dereferenced, span),
+                self.placed_target(
+                    Expression::Name(name.clone()),
+                    held,
+                    given,
+                    dereferenced,
+                    span,
+                ),
             ),
             Some(_) | None => (target, dereferenced),
         };

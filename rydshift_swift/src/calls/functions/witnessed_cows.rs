@@ -192,7 +192,8 @@ impl Lowering<'_, '_> {
         output: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let Some((generic, instantiated)) = self.witnessed_value((declared, output), Taken::Value) else {
+        let Some((generic, instantiated)) = self.witnessed_value((declared, output), Taken::Value)
+        else {
             return self.given_within_cows(called, (declared, proofs), output, span);
         };
         let (Some(param), Some(parts)) = (

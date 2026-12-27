@@ -13,7 +13,6 @@ use rydshift_ir::types::{Cloning, Type};
 
 use crate::body::Lowering;
 use crate::body::addressed_references::copied::{copy_lent, function_value_span};
-use crate::body::addressed_references::given::fed_item;
 use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::body::locations::std_location;
 use crate::calls::handed_closure;
@@ -123,7 +122,7 @@ impl<'ir> Lowering<'ir, '_> {
             let feeds = Feeds {
                 item: arguments
                     .first()
-                    .and_then(|receiver| fed_item(&receiver.ty)),
+                    .and_then(|receiver| self.fed_by(&receiver.ty)),
                 written: handed_closure(argument).is_some(),
                 function: function_value_span(argument),
             };

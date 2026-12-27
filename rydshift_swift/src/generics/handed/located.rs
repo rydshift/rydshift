@@ -23,14 +23,17 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        self.located_callable_giving(value, (ty, WrittenFor::Own), span, out)
+        self.located_callable_giving(value, (ty, WrittenFor::Own), &[], span, out)
     }
 
-    /// The same, which gives what a function value of `ty` does as `gives` code holds it.
+    /// The same, which gives what a function value of `ty` does as `gives` code holds it. `referred`
+    /// says which of what it takes the callee declares a reference, which the standard library calls
+    /// it with the value of.
     pub(in crate::generics) fn located_callable_giving(
         &mut self,
         value: SwiftExpression,
         (ty, gives): (&Type, WrittenFor),
+        referred: &[bool],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -49,12 +52,13 @@ impl Lowering<'_, '_> {
         let adapted = self.fresh("adapted");
         let mut taken = Vec::new();
         let mut values = Vec::new();
-        for param in &params {
+        for (position, param) in params.iter().enumerate() {
             let name = self.fresh("argument");
+            let read = referred.get(position).copied().unwrap_or_default();
             // One of no place was refused where the callable was handed on.
             let (ty, value) = match param {
                 Type::Reference { pointee, .. }
-                    if self.called_with_values && self.module.held_reference(param) =>
+                    if read && self.called_with_values && self.module.held_reference(param) =>
                 {
                     let value = SwiftExpression::Name(name.clone());
                     let kept = if matches!(**pointee, Type::Slice(_)) {

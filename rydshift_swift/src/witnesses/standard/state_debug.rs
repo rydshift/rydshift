@@ -38,6 +38,33 @@ impl SwiftCodegen<'_> {
             .collect()
     }
 
+    /// The witness of the `Debug` of an item `yielded`, or of a part of one, by the part `index` of
+    /// `proof`: of the place of what the part writes where the iterator gives a shared reference to
+    /// one whose place the crate keeps.
+    fn yielded_debug(
+        &self,
+        yielded: Option<&Type>,
+        proof: &Proof,
+        index: usize,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let inner = self.debug_part(proof, index, span)?;
+        let written = self
+            .debug_parts(proof)
+            .get(index)
+            .map(|part| &part.trait_ref.self_ty);
+        let Some(item @ Type::Reference { pointee, .. }) = yielded else {
+            return Some(inner);
+        };
+        if written != Some(pointee.as_ref()) || !self.held_reference(item) {
+            return Some(inner);
+        }
+        Some(
+            self.swift_type(item, Some(span))?
+                .member("Debug", vec![inner]),
+        )
+    }
+
     /// The witness of the `Debug` part `index` of `proof`.
     fn debug_part(&self, proof: &Proof, index: usize, span: SpanId) -> Option<SwiftType> {
         let Some(part) = self.debug_parts(proof).get(index).copied() else {
@@ -120,11 +147,16 @@ impl SwiftCodegen<'_> {
 
     /// A map's pairs, as a list of tuples of its keys' and its values' `Debug`.
     pub(super) fn entries_debug(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
+        let item = types::iterators::yielded(&proof.trait_ref.self_ty);
+        let part = |index: usize| match &item {
+            Some(Type::Tuple(parts)) => parts.get(index),
+            Some(_) | None => None,
+        };
         Some(runtime_named(
             "EntriesDebug",
             vec![
-                self.debug_part(proof, 0, span)?,
-                self.debug_part(proof, 1, span)?,
+                self.yielded_debug(part(0), proof, 0, span)?,
+                self.yielded_debug(part(1), proof, 1, span)?,
             ],
         ))
     }
@@ -135,7 +167,7 @@ impl SwiftCodegen<'_> {
             "ListedDebug",
             vec![
                 self.yielded_type(ty, span)?,
-                self.debug_part(proof, 0, span)?,
+                self.yielded_debug(types::iterators::yielded(ty).as_ref(), proof, 0, span)?,
             ],
         ))
     }

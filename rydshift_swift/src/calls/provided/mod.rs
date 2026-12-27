@@ -213,8 +213,8 @@ impl<'ir> Lowering<'ir, '_> {
             called_on: handed.type_arguments.first(),
             receiver: None,
         };
-        for argument in site.arguments {
-            self.called_by(None, argument, site.span);
+        for (position, argument) in site.arguments.iter().enumerate() {
+            self.called_by_provided(provided, position, argument, site.span);
         }
         let outer = std::mem::replace(&mut self.called_with_values, true);
         let made = self.witness_method_call(&call, site.arguments, output, site.span, out);

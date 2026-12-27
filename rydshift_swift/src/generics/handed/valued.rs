@@ -3,20 +3,65 @@
 //! the trait's does, and calls it as its own.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::item::Function;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{Type, Tys};
 
-use super::super::callables::{Erased, ErasedAs};
+use super::super::callables::{Erased, ErasedAs, ErasedOf, erased};
+use super::super::type_params;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
+/// A callable a method of a standard trait takes, by the type parameter of the impl's own method, and
+/// which of what it takes the trait declares a reference: the library calls it with the value of
+/// each, and with anything else, an item among them, as it holds that.
+pub(crate) struct ValuedCallable {
+    pub(crate) param: GenericParamId,
+    pub(crate) referred: Vec<bool>,
+}
+
+/// Which of what `callable` takes is declared a reference.
+pub(crate) fn referred_params(callable: &Erased) -> Vec<bool> {
+    callable
+        .params
+        .iter()
+        .map(|param| matches!(param, Type::Reference { .. }))
+        .collect()
+}
+
+/// Each callable the standard trait whose provided method `function` is an impl's own of declares
+/// that method to take.
+pub(crate) fn valued_callables(function: &Function) -> Vec<ValuedCallable> {
+    let Some(declared) = &function.declared else {
+        return Vec::new();
+    };
+    let own: Vec<&GenericParam> = type_params(&function.generics).collect();
+    let ids: Vec<&GenericParamId> = type_params(declared).map(|param| &param.id).collect();
+    erased(declared, ErasedOf::Function)
+        .iter()
+        .filter_map(|callable| {
+            let position = ids.iter().position(|id| **id == callable.param)?;
+            Some(ValuedCallable {
+                param: own.get(position)?.id.clone(),
+                referred: referred_params(callable),
+            })
+        })
+        .collect()
+}
+
 impl SwiftCodegen<'_> {
     /// The callable the parameter of type `ty` of a method of `trait_id`'s impl is, where the
     /// standard library calls it with values: as the method calls it, and as the trait declares it.
-    pub(crate) fn called_with_values(&self, trait_id: TraitId, ty: &Type) -> Option<[Erased; 2]> {
+    pub(crate) fn called_with_values(
+        &self,
+        trait_id: TraitId,
+        function: &Function,
+        ty: &Type,
+    ) -> Option<[Erased; 2]> {
         let (TraitId::Std(_), Type::Parameter(param)) = (trait_id, ty) else {
             return None;
         };
@@ -26,20 +71,26 @@ impl SwiftCodegen<'_> {
             .iter()
             .find(|erased| erased.param == *param)
             .cloned()?;
-        let declared = self.called_with_values_of(&own)?;
+        let valued = valued_callables(function);
+        let declared = self.called_with_values_of(&own, &valued)?;
         Some([own, declared])
     }
 
-    /// `own` as code that calls it with values holds it. `None` where it takes no reference that
-    /// keeps where it lies.
-    pub(crate) fn called_with_values_of(&self, own: &Erased) -> Option<Erased> {
-        if !own.params.iter().any(|param| self.held_reference(param)) {
+    /// `own` as code that calls it with values holds it, where `valued` says which of what it takes
+    /// its trait declares a reference. `None` where none of those keeps where it lies.
+    pub(crate) fn called_with_values_of(
+        &self,
+        own: &Erased,
+        valued: &[ValuedCallable],
+    ) -> Option<Erased> {
+        let valued = valued.iter().find(|valued| valued.param == own.param)?;
+        let read = |param: &Type, referred: bool| referred && self.held_reference(param);
+        let params = || own.params.iter().zip(&valued.referred);
+        if !params().any(|(param, referred)| read(param, *referred)) {
             return None;
         }
-        let values = own.params.iter().map(|param| match param {
-            Type::Reference { pointee, .. } if self.held_reference(param) => {
-                pointee.as_ref().clone()
-            }
+        let values = params().map(|(param, referred)| match param {
+            Type::Reference { pointee, .. } if read(param, *referred) => pointee.as_ref().clone(),
             _ => param.clone(),
         });
         Some(Erased {

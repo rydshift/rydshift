@@ -304,7 +304,9 @@ impl<'ir> SwiftCodegen<'ir> {
             let slot = Slot::Parameter(position);
             let generic_slice = self.takes_generic_slice(function, slot, &param.ty);
             let fed_values = match member {
-                Member::TraitImpl { trait_id, .. } => self.called_with_values(trait_id, &param.ty),
+                Member::TraitImpl { trait_id, .. } => {
+                    self.called_with_values(trait_id, function, &param.ty)
+                }
                 Member::Module
                 | Member::Inherent(_)
                 | Member::Platform(_)

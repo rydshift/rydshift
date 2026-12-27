@@ -6,6 +6,7 @@ use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
+use super::super::handed::valued::referred_params;
 use super::{ERASED_UNBOUND, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
@@ -103,7 +104,8 @@ impl Lowering<'_, '_> {
         if !located || self.module.takes_locations(instantiated) {
             Some(owned)
         } else {
-            self.located_callable_giving(owned, (instantiated, gives), span, out)
+            let referred = erased.map(referred_params).unwrap_or_default();
+            self.located_callable_giving(owned, (instantiated, gives), &referred, span, out)
         }
     }
 

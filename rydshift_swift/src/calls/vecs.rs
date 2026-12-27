@@ -11,9 +11,7 @@ use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
 use crate::calls::ranges::slice_bounds;
 use crate::runtime::Runtime;
-use crate::swift::{
-    Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
-};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::changed_in_place;
 use deduped::Deduping;
 use spliced::Splicing;
@@ -156,13 +154,12 @@ impl<'ir> Lowering<'ir, '_> {
             VecFunction::ShrinkToFit => receiver()?.member("shrinkToFit").call(Vec::new()),
             // A boxed slice is its elements, which the vector made of them holds no more than.
             VecFunction::IntoVec => {
-                let slice = receiver()?.member("value");
+                let slice = receiver()?;
                 let growth = self.vec_growth(call.layouts, span)?;
                 made(self)?.call_with(vec![
                     Argument {
-                        label: Some("elements".to_owned()),
-                        value: SwiftExpression::TypeName(SwiftType::named("Swift", &["Array"]))
-                            .call(vec![slice]),
+                        label: Some("boxed".to_owned()),
+                        value: slice,
                     },
                     Argument {
                         label: Some("growth".to_owned()),
@@ -291,8 +288,7 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A boxed slice is a box of the elements.
             VecFunction::AsSlice if matches!(ty, Type::Std(StdType::Box, _)) => {
-                let elements = SwiftExpression::Whole(Box::new(receiver()?.member("elements")));
-                made(self)?.call(vec![elements])
+                receiver()?.member("boxedSlice")
             }
             // A mutable borrow of a vector as a slice writes back to the vector, as `as_mut_slice`
             // and a leaked vector are.
@@ -306,9 +302,7 @@ impl<'ir> Lowering<'ir, '_> {
                 SwiftExpression::Whole(Box::new(receiver()?.member("elements")))
             }
             // A boxed slice owns the vector's elements at their current length.
-            VecFunction::IntoBoxedSlice => made(self)?.call(vec![SwiftExpression::Whole(
-                Box::new(receiver()?.member("elements")),
-            )]),
+            VecFunction::IntoBoxedSlice => receiver()?.member("boxedSlice"),
             // An element an object of the runtime's is what a `&mut` of it is.
             VecFunction::RetainMut => {
                 let changed = arguments.first().is_some_and(|vector| {

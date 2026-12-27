@@ -295,9 +295,9 @@ impl SwiftCodegen<'_> {
     pub(crate) fn erased_type(&self, erased: &Erased, span: Option<SpanId>) -> Option<SwiftType> {
         let values = self
             .library_called
-            .get()
-            .then(|| self.called_with_values_of(erased))
-            .flatten();
+            .borrow()
+            .as_ref()
+            .and_then(|valued| self.called_with_values_of(erased, valued));
         let erased = values.as_ref().unwrap_or(erased);
         self.called_by_program(|| match erased.held {
             ErasedAs::Function => {

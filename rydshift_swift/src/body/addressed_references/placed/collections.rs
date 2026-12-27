@@ -331,6 +331,34 @@ impl<'ir> Lowering<'ir, '_> {
         }))
     }
 
+    /// `keys`, of type `ty`, what a getter looks up: an array of references that keep where they
+    /// lie as one of what each refers to, which the getter hashes and compares.
+    pub(crate) fn read_keys(
+        &self,
+        keys: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Type::Array { element, .. } = ty else {
+            return Some(keys);
+        };
+        let Type::Reference { pointee, .. } = element.as_ref() else {
+            return Some(keys);
+        };
+        if !self.module.held_reference(element) {
+            return Some(keys);
+        }
+        let key = "key".to_owned();
+        Some(keys.member("map").call(vec![SwiftExpression::Closure {
+            params: vec![(key.clone(), self.module.swift_type(element, Some(span))?)],
+            throws: None,
+            output: self.module.swift_type(pointee, Some(span))?,
+            body: vec![Statement::Return(Some(
+                SwiftExpression::Name(key).member("value"),
+            ))],
+        }]))
+    }
+
     pub(super) fn placed_collection_getter(
         &mut self,
         method: CollectionCall,
@@ -341,6 +369,16 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Option<SwiftExpression>> {
         let CollectionCall { kind, operation } = method;
         let receiver = arguments.first()?;
+        // The pieces of a deque's ring, kept where they lie, are its windows.
+        if operation == CollectionOperation::AsSlices
+            && let Type::Tuple(slices) = output
+            && slices
+                .first()
+                .is_some_and(|slice| self.module.addressed_reference(slice))
+        {
+            let deque = self.value(receiver, out);
+            return Some(deque.map(|deque| deque.member("asMutSlices").call(Vec::new())));
+        }
         let Placing {
             member,
             row,
@@ -404,7 +442,9 @@ impl<'ir> Lowering<'ir, '_> {
         let collection = self.value(receiver, out)?;
         let mut handed = Vec::new();
         if gets {
-            handed.push(self.value(arguments.get(1)?, out)?);
+            let looked = arguments.get(1)?;
+            let keys = self.value(looked, out)?;
+            handed.push(self.read_keys(keys, &looked.ty, span)?);
             let witnesses = match kind {
                 CollectionKind::HashMap | CollectionKind::HashSet => vec![
                     StdTrait::View(ViewTrait::Borrow),
