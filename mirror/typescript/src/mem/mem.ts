@@ -1,4 +1,4 @@
-import { address } from "../lang/address.ts";
+import { address, moveElements } from "../lang/address.ts";
 import { panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import { isRef } from "../lang/ref.ts";
@@ -59,12 +59,14 @@ function replaceDescriptors(
 /** Gives `into`, which holds the elements of `values`, the buffer and the room `values` keeps. */
 function arrayMoved(values: readonly unknown[], into: unknown[]): undefined {
   moved(values, into);
+  moveElements(values, into);
   spareMoved(values, into);
 }
 
 /** Makes `place` hold the elements, the buffer and the room of `value`, which nothing else holds. */
 function arrayTaken(place: unknown[], value: readonly unknown[]): undefined {
   adopt(place, value);
+  moveElements(value, place);
   spareMoved(value, place);
 }
 

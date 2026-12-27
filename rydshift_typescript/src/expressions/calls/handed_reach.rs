@@ -210,10 +210,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.pointee_made(part, proofs, back),
                 ];
                 // What a `&mut` of a reference refers to is that reference, whatever it refers to, and
-                // a type parameter's value may be one.
+                // a type parameter's value may be one. An option is held as what it holds, whose own
+                // place is no place of the option's.
                 let member = match part.1 {
                     Type::Reference { .. } => return Ok(self.given_by("lentMutRef", operands)),
-                    Type::Parameter(_) | Type::Projection { .. } => "lentMutRef",
+                    Type::Parameter(_)
+                    | Type::Projection { .. }
+                    | Type::Std(StdType::Option, _) => "lentMutRef",
                     _ => "lentMut",
                 };
                 let lent = self.given_by(member, operands);

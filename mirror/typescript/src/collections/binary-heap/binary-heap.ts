@@ -15,6 +15,7 @@ import { type ArrayIter, Iter } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";
 import { debugList as debugListFormatter, debugTuple as debugTupleFormatter, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
+import { moveElements } from "../../lang/address.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import {
 	BINARY_HEAP_SIFT_DOWN_CHILDREN_LE,
@@ -89,7 +90,9 @@ export function shrinkTo<T>(heap: BinaryHeap<T>, minimum: number): undefined {
 /** `into_iter`: its vector's own, which holds the vector's buffer. */
 export function intoIter<T>(heap: BinaryHeap<T>, dropValue?: (value: T) => void): ArrayIter<T> {
   const buffer = bufferOf(heap.values);
-  const iterator = of(heap.values.splice(0), dropValue);
+  const taken = bufferTaken(heap.values);
+  const iterator = of(taken, dropValue);
+  iterator.origin = taken;
   iterator.buffer = buffer;
   iterator.direct = true;
   return iterator;
@@ -378,12 +381,19 @@ export function intoSortedVec<T>(self: BinaryHeap<T>, dropValue?: (value: T) => 
       siftDownRange(self, 0, end);
     }
   });
-  return moved(self.values, self.values.splice(0));
+  return bufferTaken(self.values);
+}
+
+/** What `values` holds, given up in the buffer it lies in. */
+function bufferTaken<T>(values: T[]): T[] {
+  const taken = moved(values, values.splice(0));
+  moveElements(values, taken);
+  return taken;
 }
 
 /** `into_vec`: its vector, in its buffer. */
 export function intoVec<T>(self: BinaryHeap<T>): T[] {
-  return moved(self.values, self.values.splice(0));
+  return bufferTaken(self.values);
 }
 
 /** `Clone`: the vector cloned as it is, in the heap's order, as a vector's clone is. */

@@ -23,6 +23,7 @@ import { fold, forEach } from "./consumers.ts";
 import { of } from "./sources.ts";
 import { ShuntIter, type Step, optionStep, resultStep, shunted } from "./shunt.ts";
 import { dropEach } from "../vec/element.ts";
+import { moveElements } from "../lang/address.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import { stdAt, type StdSite } from "../lang/std-site.ts";
 import {
@@ -67,6 +68,7 @@ export function collectVec<T, L extends RustLayout>(self: Iter<T>, dropValue?: (
       if (dropValue !== undefined) dropEach(values, dropValue);
     });
     self.drop();
+    if (Array.isArray(inPlace.origin)) moveElements(inPlace.origin, values);
     return values;
   }
   if (self.trustedLen) {
@@ -157,7 +159,10 @@ function collectedBack<T>(self: ArrayIter<T>, buffer: Buffer, layout: RustLayout
   const advanced = self.advanced;
   const kept = self.takeRest();
   // Rust halves the capacity as an integer: two left of five are kept in place.
-  if (!advanced || kept.length >= Math.floor(buffer.cap / 2)) return made(kept, layout ?? buffer.layout, buffer.cap);
+  if (!advanced || kept.length >= Math.floor(buffer.cap / 2)) {
+    if (Array.isArray(self.origin)) moveElements(self.origin, kept);
+    return made(kept, layout ?? buffer.layout, buffer.cap);
+  }
   const values = made<T, RustLayout>([], layout ?? buffer.layout, 0);
   reserved(values, kept.length);
   values.push(...kept);

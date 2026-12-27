@@ -23,7 +23,7 @@ import { at } from "../lang/tracked.ts";
 import { cloneEach, dropEach } from "./element.ts";
 import { type ArrayIter, ByRefIter, isPresent, Iter, type SpliceIter } from "../iter/iter.ts";
 import { collectVec } from "../iter/collect.ts";
-import { bufferOf, capacityOverflow, full, grownByOne, layoutOf, made, moved, reserved } from "./capacity.ts";
+import { capacityOverflow, full, grownByOne, layoutOf, made, reserved } from "./capacity.ts";
 import { consume } from "../iter/consume.ts";
 import { forEach } from "../iter/consumers.ts";
 import {
@@ -380,13 +380,6 @@ export function splitOff<T>(values: T[], atIndex: number, at?: Location): T[] {
       "report",
       at,
     );
-  }
-  // Split at its start, the vector hands its buffer over and takes one of the same room.
-  if (atIndex === 0) {
-    const room = bufferOf(values)?.cap ?? 0;
-    const taken = moved(values, values.splice(0));
-    made(values, layoutOf(taken), room);
-    return taken;
   }
   return made(values.splice(atIndex), layoutOf(values));
 }

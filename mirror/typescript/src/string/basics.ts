@@ -92,11 +92,7 @@ export function retain(value: RustString, predicate: (character: string) => bool
 }
 export function splitOff(value: RustString, byteIndex: Integer, at?: Location): [RustString, RustString] {
 	const [head, tail] = splitOffPrimitive(value.text, byteIndex, at);
-	const split = from(tail);
-	// At its start the tail takes the buffer, and the string keeps one of the same capacity.
-	return byteIndex === 0
-		? [new RustString(head, textLength(head), value.cap), new RustString(tail, split.len, value.cap, value.buffer)]
-		: [new RustString(head, textLength(head), value.cap, value.buffer), split];
+	return [new RustString(head, textLength(head), value.cap, value.buffer), from(tail)];
 }
 export function drain(value: RustString, start: number, end: number): [RustString, string] {
 	const [text, drained] = drainPrimitive(value.text, start, end);

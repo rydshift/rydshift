@@ -10,6 +10,7 @@ import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
+import { moveElements } from "../../lang/address.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import { VEC_DEQUE_RESERVE, VEC_DEQUE_RESERVE_EXACT, VEC_DEQUE_SLICE_RANGES } from "../../lang/std-locations.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
@@ -61,6 +62,12 @@ export function ringOf<T>(elements: readonly T[], head: number, buffer: Buffer |
     ring[position < size ? position : position - size] = value;
   });
   return new VecDeque(ring, head, elements.length, buffer);
+}
+
+/** `deque`, made of the buffer whose elements `origin` holds or gave up, which lie where they did. */
+function inBuffer<T>(deque: VecDeque<T>, origin: readonly T[] | SliceMut<T> | undefined): VecDeque<T> {
+  if (Array.isArray(origin)) moveElements(origin, deque.ring);
+  return deque;
 }
 
 /** Whether the deque's elements take no room. */
@@ -247,12 +254,12 @@ export function shrinkTo<T>(deque: VecDeque<T>, minimum: number): undefined {
  */
 export function from<T>(values: Iterable<T>, layout?: SortLayout, dropValue?: (value: T) => void): VecDeque<T> {
   if (Array.isArray(values)) {
-    return ringOf(values, 0, bufferOf(layoutOf(values) === undefined ? made(values, layout) : values));
+    return inBuffer(ringOf(values, 0, bufferOf(layoutOf(values) === undefined ? made(values, layout) : values)), values);
   }
   if (values instanceof ArrayIter) {
     if (values.direct && values.buffer !== undefined) {
       const head = values.front;
-      return ringOf(values.takeRest(), head, values.buffer);
+      return inBuffer(ringOf(values.takeRest(), head, values.buffer), values.origin);
     }
     if (values.dequeBuffer !== undefined) {
       const consumed = values.front;
@@ -265,12 +272,12 @@ export function from<T>(values: Iterable<T>, layout?: SortLayout, dropValue?: (v
         return deque;
       }
       const size = deque.ring.length;
-      return ringOf(elements(deque), size === 0 ? 0 : (Number(values.dequeHead) + consumed) % size, buffer);
+      return inBuffer(ringOf(elements(deque), size === 0 ? 0 : (Number(values.dequeHead) + consumed) % size, buffer), values.origin);
     }
   }
   if (values instanceof Iter) {
     const vector = collectVec(values, dropValue, layout);
-    return ringOf(vector, 0, bufferOf(vector));
+    return inBuffer(ringOf(vector, 0, bufferOf(vector)), vector);
   }
   const gathered = made(Array.from(values), layout);
   return ringOf(gathered, 0, bufferOf(gathered));
@@ -282,6 +289,7 @@ export function intoIter<T>(deque: VecDeque<T>, dropValue?: (value: T) => void):
   const iterator = of(elements(deque), dropValue);
   iterator.dequeBuffer = deque.buffer === undefined ? undefined : { layout: deque.buffer.layout, cap: deque.buffer.cap };
   iterator.dequeHead = zeroSized(deque) ? deque.zeroHead : BigInt(deque.head);
+  iterator.origin = deque.ring;
   forget(deque);
   return iterator;
 }
@@ -290,6 +298,7 @@ export function intoIter<T>(deque: VecDeque<T>, dropValue?: (value: T) => void):
 export function intoVec<T>(deque: VecDeque<T>): T[] {
   const vector = elements(deque);
   if (deque.buffer !== undefined) made(vector, deque.buffer.layout, deque.buffer.cap);
+  moveElements(deque.ring, vector);
   forget(deque);
   return vector;
 }

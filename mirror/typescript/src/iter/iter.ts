@@ -677,6 +677,8 @@ export function lend<T, R>(value: T, drop: (value: T) => void, call: (value: T) 
  */
 export interface InPlaceSource {
   readonly buffer: Buffer;
+  /** The elements of the buffer as its vector gave them up, which lie where they did. */
+  readonly origin: unknown;
   dropRemaining(): undefined;
 }
 
@@ -1056,7 +1058,7 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   }
   override get inPlace(): InPlaceSource | undefined {
     const buffer = this.buffer;
-    return buffer === undefined ? undefined : { buffer, dropRemaining: () => this.drop() };
+    return buffer === undefined ? undefined : { buffer, origin: this.origin, dropRemaining: () => this.drop() };
   }
   /** An iterator of `values`, what this one still holds, made as this one is: a clone keeps
    * what its kind knows beside its items. */
