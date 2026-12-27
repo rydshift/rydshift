@@ -6,6 +6,7 @@
 //! which it holds as bigints, in maps, ranges, durations, sums and sorts.
 
 use std::collections::{BTreeMap, HashMap};
+use std::num::NonZero;
 use std::ops::Add;
 use std::time::Duration;
 
@@ -144,6 +145,39 @@ pub fn main() {
         0x10_0000_0000_u64.trailing_zeros(),
         0xFF_FFFF_FFFF_u64.count_ones(),
         (-1_i64).unsigned_abs()
+    );
+    println!(
+        "{:?} {:?} {:?}",
+        [0_u8, 127, 128, 255].map(u8::cast_signed),
+        [i32::MIN, -1, i32::MAX].map(i32::cast_unsigned),
+        (
+            u64::MAX.cast_signed(),
+            i64::MIN.cast_unsigned(),
+            (1_u64 << 60).cast_signed(),
+            u128::MAX.cast_signed(),
+            i128::MIN.cast_unsigned(),
+            usize::MAX.cast_signed(),
+            (-1_isize).cast_unsigned(),
+        )
+    );
+    println!(
+        "{:?}",
+        (
+            7_u32 as usize,
+            -7_i32 as isize,
+            u64::MAX as usize,
+            usize::MAX.wrapping_add(1),
+            7_usize.checked_sub(8),
+            5_usize.pow(3),
+            usize::MAX.count_ones(),
+            (1_usize << 40) as isize,
+            -1_i8 as i64,
+        )
+    );
+    println!(
+        "{:?} {:?}",
+        NonZero::new(u16::MAX).map(NonZero::<u16>::cast_signed),
+        NonZero::new(-1_i64).map(|held| held.cast_unsigned())
     );
     println!(
         "{:x} {:X} {:o} {:b} {:>20}|{:<12}|{:^9}",

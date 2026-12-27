@@ -275,6 +275,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 return value;
             }
             if *std_type == StdType::Vec {
+                // A boxed slice hands over its buffer.
+                if matches!(source, Type::Std(StdType::Box, held) if matches!(held.first(), Some(Type::Slice(_))))
+                {
+                    return self.made_vec(value, layouts, span);
+                }
                 // A deque or a heap hands over its elements in its own buffer.
                 let collection = match source {
                     Type::Std(StdType::VecDeque, _) => Some(RuntimeValue::VecDeque),
@@ -360,13 +365,20 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(source) = self.cast_source(from, span) else {
             return self.js.undefined();
         };
+        let numbers = self.program.integers == IntegerHolding::Number;
+        let wide = |int: IntType| {
+            is_bigint(int, IntegerHolding::Exact) || is_hybrid(int, IntegerHolding::Exact)
+        };
         match to {
-            // Where every integer is a number, a wider one is cast as the runtime holds it and
-            // rounded, as anything past 2^53 is: a cast never panics.
-            Type::Int(int)
-                if self.program.integers == IntegerHolding::Number
-                    && is_bigint(*int, IntegerHolding::Exact) =>
-            {
+            // Where every integer is a number, one that holds each value of the other is that
+            // number, and any other wide one is cast as the runtime holds it and rounded, as
+            // anything past 2^53 is: a cast never panics.
+            Type::Int(int) if numbers && wide(*int) => {
+                if matches!(from.peel_references(), Type::Int(held) if !wide(*held)
+                    && (int.is_signed() || !held.is_signed()))
+                {
+                    return value;
+                }
                 let exact = self.js.call(
                     self.runtime_member(
                         RuntimeValue::of_int(*int, IntegerHolding::Exact),
@@ -459,12 +471,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         }
     }
-}
-
-/// An integer literal as the number that holds it.
-pub(crate) fn signed_number(magnitude: u128, negative: bool) -> f64 {
-    let value = magnitude.to_string().parse::<f64>().unwrap_or_default();
-    if negative { -value } else { value }
 }
 
 /// Whether a value of `ty` owns a descriptor, which the runtime holds as a file however it is held.

@@ -44,6 +44,15 @@ impl<'ir> Lowering<'ir, '_> {
                     Numeric::Int(_) | Numeric::Float(_) => method,
                 };
                 let values = self.operands(arguments.iter(), out)?;
+                if let (Numeric::Int(int), NumMethod::CastSigned | NumMethod::CastUnsigned) =
+                    (numeric, method)
+                {
+                    let (from, to) = (Type::Int(int), Type::Int(int.of_other_sign()));
+                    let value = values.into_iter().next()?;
+                    return self
+                        .module
+                        .cast_value(value, &from, &to, self.code_scope(), span);
+                }
                 let namespace = match numeric {
                     Numeric::Int(int) => Runtime::Integer.ty(vec![integer(int)]),
                     Numeric::Float(float_type) => Runtime::Floating.ty(vec![float(float_type)]),
@@ -280,6 +289,8 @@ pub(crate) fn throws(numeric: Numeric, method: NumMethod) -> bool {
         | NumMethod::SaturatingAbs
         | NumMethod::OverflowingAbs
         | NumMethod::UnsignedAbs
+        | NumMethod::CastSigned
+        | NumMethod::CastUnsigned
         | NumMethod::CheckedAdd
         | NumMethod::CheckedSub
         | NumMethod::CheckedMul

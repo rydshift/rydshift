@@ -20,6 +20,7 @@ impl RuntimeValue {
             IntType::I128 if number => Self::I128Number,
             IntType::I128 => Self::I128,
             IntType::Isize if bigint => Self::IsizeWide,
+            IntType::Isize if number => Self::IsizeNumber,
             IntType::Isize => Self::Isize,
             IntType::U8 => Self::U8,
             IntType::U16 => Self::U16,
@@ -29,6 +30,7 @@ impl RuntimeValue {
             IntType::U128 if number => Self::U128Number,
             IntType::U128 => Self::U128,
             IntType::Usize if bigint => Self::UsizeWide,
+            IntType::Usize if number => Self::UsizeNumber,
             IntType::Usize => Self::Usize,
         }
     }

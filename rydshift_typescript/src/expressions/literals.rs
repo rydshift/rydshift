@@ -10,7 +10,7 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::process::TimeConstant;
 use super::super::types::{is_bigint, is_hybrid};
-use super::casts::signed_number;
+use super::numeric::signed_number;
 
 const MAX_EXACT_NUMBER: u128 = 1 << 53;
 

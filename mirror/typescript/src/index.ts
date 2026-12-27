@@ -158,6 +158,7 @@ export {
   I8,
   IntegerCrossing,
   Isize,
+  IsizeNumber,
   IsizeWide,
   ParseIntError,
   TryFromIntError,
@@ -169,6 +170,7 @@ export {
   U64Number,
   U8,
   Usize,
+  UsizeNumber,
   UsizeWide,
 } from "./num/integer/index.ts";
 export type { ParseIntErrorType, TryFromIntErrorType } from "./num/integer/index.ts";

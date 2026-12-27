@@ -54,7 +54,9 @@ export function bigintValue<T extends Integer>(
   value: T,
 ): bigint {
   if (standsIn(spec) && value === spec.exposedMaximum) return spec.maximum;
-  return BigInt(value);
+  const exact = BigInt(value);
+  // The runtime counts a pointer-sized maximum as the power of two past it.
+  return spec.hybrid && exact === spec.maximum + 1n ? spec.maximum : exact;
 }
 
 export function represented<T extends Integer>(

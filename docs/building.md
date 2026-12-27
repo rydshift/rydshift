@@ -101,8 +101,9 @@ library that is itself packaged imports it and is refused.
 How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
 `isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
 counts in numbers. Under the default `exact`, pointer-sized integers are numbers while they are
-safe integers and canonical bigints otherwise. Under `number`, the 64- and 128-bit integers are numbers (`U64Number`, `I128Number`:
-exact up to 2^53, each bound the power of two nearest it, as `usize`'s is), and the runtime
+safe integers and canonical bigints otherwise. Under `number`, the 64- and 128-bit integers and the
+pointer-sized ones are numbers (`U64Number`, `I128Number`, `UsizeNumber`: exact up to 2^53, each
+bound the power of two nearest it), and the runtime
 still holds them as bigints. The resolver notes where the signature of each standard function a
 call reaches has an integer of its own (`resolve/crossing.rs`: in its parameters, its output, the
 closures it calls and the items of the iterator it makes), whatever the back end, and wraps the

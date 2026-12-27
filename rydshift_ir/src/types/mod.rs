@@ -51,6 +51,25 @@ impl IntType {
             Self::U8 | Self::U16 | Self::U32 | Self::U64 | Self::U128 | Self::Usize => false,
         }
     }
+
+    /// The type of the same width that holds negative values where this one does not, and the
+    /// other way round: what `cast_signed` and `cast_unsigned` give.
+    pub const fn of_other_sign(self) -> Self {
+        match self {
+            Self::I8 => Self::U8,
+            Self::I16 => Self::U16,
+            Self::I32 => Self::U32,
+            Self::I64 => Self::U64,
+            Self::I128 => Self::U128,
+            Self::Isize => Self::Usize,
+            Self::U8 => Self::I8,
+            Self::U16 => Self::I16,
+            Self::U32 => Self::I32,
+            Self::U64 => Self::I64,
+            Self::U128 => Self::I128,
+            Self::Usize => Self::Isize,
+        }
+    }
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]

@@ -50,7 +50,7 @@ const PATH: &str = "core::num::nonzero::NonZero";
 /// the same name, applied to what the `NonZero` holds and to its other arguments as they are.
 /// `abs` among them overflows as the integer's does: by the overflow checks of the crate the
 /// call is compiled in, as `#[rustc_inherit_overflow_checks]` makes it.
-const INTEGER_METHODS: [NumMethod; 28] = [
+const INTEGER_METHODS: [NumMethod; 30] = [
     NumMethod::CheckedAdd,
     NumMethod::SaturatingAdd,
     NumMethod::CheckedMul,
@@ -75,6 +75,8 @@ const INTEGER_METHODS: [NumMethod; 28] = [
     NumMethod::SaturatingAbs,
     NumMethod::OverflowingAbs,
     NumMethod::UnsignedAbs,
+    NumMethod::CastSigned,
+    NumMethod::CastUnsigned,
     NumMethod::CheckedNeg,
     NumMethod::WrappingNeg,
     NumMethod::SaturatingNeg,

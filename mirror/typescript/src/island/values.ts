@@ -21,6 +21,7 @@ import {
   I64Number,
   I8,
   Isize,
+  IsizeNumber,
   IsizeWide,
   U128,
   U128Number,
@@ -30,6 +31,7 @@ import {
   U64Number,
   U8,
   Usize,
+  UsizeNumber,
   UsizeWide,
 } from "../num/integer/index.ts";
 import { exactSize, layoutSize, type RustLayout } from "../slice/sort/rust-layout.ts";
@@ -424,8 +426,8 @@ export const location: Wire<Location> = {
 
 /** The integers a discriminant is one of, each holding the records a discriminant of it keeps. */
 const discriminantIntegers = [
-  I8, I16, I32, I64, I64Number, I128, I128Number, Isize, IsizeWide,
-  U8, U16, U32, U64, U64Number, U128, U128Number, Usize, UsizeWide,
+  I8, I16, I32, I64, I64Number, I128, I128Number, Isize, IsizeNumber, IsizeWide,
+  U8, U16, U32, U64, U64Number, U128, U128Number, Usize, UsizeNumber, UsizeWide,
 ];
 
 /** A `mem::Discriminant`: which integer it is, whether that is held as a `bigint`, and its value. */

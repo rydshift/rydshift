@@ -44,6 +44,10 @@ named_methods! {
         SaturatingAbs = "saturating_abs",
         OverflowingAbs = "overflowing_abs",
         UnsignedAbs = "unsigned_abs",
+        /// `as` the signed integer of the same width, which a back end generates as the cast.
+        CastSigned = "cast_signed",
+        /// `as` the unsigned one.
+        CastUnsigned = "cast_unsigned",
         Pow = "pow",
         CheckedAdd = "checked_add",
         CheckedSub = "checked_sub",
@@ -279,6 +283,31 @@ mod tests {
             ))
         );
         assert_eq!(NumMethod::LnOnePlus.name(), "ln_1p");
+    }
+
+    #[test]
+    fn a_cast_to_the_other_sign_is_of_the_integer_or_of_its_non_zero() {
+        for (path, int, method, given) in [
+            (
+                "core::num::u16::cast_signed",
+                IntType::U16,
+                NumMethod::CastSigned,
+                IntType::I16,
+            ),
+            (
+                "core::num::nonzero::NonZero<isize>::cast_unsigned",
+                IntType::Isize,
+                NumMethod::CastUnsigned,
+                IntType::Usize,
+            ),
+        ] {
+            assert_eq!(
+                NumFunction::parse(path),
+                Some(NumFunction::Method(Numeric::Int(int), method))
+            );
+            assert_eq!(int.of_other_sign(), given);
+            assert_eq!(given.of_other_sign(), int);
+        }
     }
 
     #[test]

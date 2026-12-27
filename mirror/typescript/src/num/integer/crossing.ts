@@ -6,6 +6,7 @@
 import { panic } from "../../lang/panic.ts";
 import { CrossedIter, type Iter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";
+import type { Integer } from "./spec.ts";
 
 const USIZE_MAX = (1n << 64n) - 1n;
 const ISIZE_MAX = (1n << 63n) - 1n;
@@ -111,10 +112,10 @@ export function bigI128(value: number): bigint {
 }
 
 /**
- * An integer of 64 or 128 bits the runtime gave, as a program holding it as a number holds it:
- * rounded past 2^53, each maximum to the power of two that stands in for it.
+ * An integer of 64 or 128 bits, or a pointer-sized one, the runtime gave, as a program holding it
+ * as a number holds it: rounded past 2^53, each maximum to the power of two that stands in for it.
  */
-export function rounded(value: bigint): number {
+export function rounded(value: Integer): number {
 	return Number(value);
 }
 

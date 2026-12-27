@@ -425,9 +425,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Num(NumFunction::TryFrom | NumFunction::TryInto) => {
                 self.try_from_call(impls, arguments, output, span, values.collect())
             }
-            StdItem::Num(NumFunction::Method(numeric, method)) => self
-                .js
-                .call(self.numeric_member(numeric, method, span), values),
+            StdItem::Num(NumFunction::Method(numeric, method)) => {
+                self.numeric_call(numeric, method, values.collect(), span)
+            }
             StdItem::Num(NumFunction::Ascii(method)) => self.js.call(
                 self.runtime_member(RuntimeValue::Ascii, &member_case(method.name())),
                 values,

@@ -8,7 +8,7 @@ type Representation = "narrow" | "hybrid" | "pointer" | "big";
  * One integer type as one representation of it: `module` names its module and namespace where
  * the type has more than one. `isize` and `usize` use canonical numbers or bigints by default,
  * and only bigints for a build whose `holding` decision is `bigint`; the 64- and 128-bit types
- * are bigints, or numbers for a build whose `holding` decision is `number`.
+ * are bigints. Each is a number for a build whose `holding` decision is `number`.
  */
 interface Kind {
 	kind: string;
@@ -43,6 +43,20 @@ const KINDS: Kind[] = [
 		bits: 64,
 		signed: false,
 		representation: "big",
+	},
+	{
+		kind: "isize",
+		module: "isize-number",
+		bits: 64,
+		signed: true,
+		representation: "pointer",
+	},
+	{
+		kind: "usize",
+		module: "usize-number",
+		bits: 64,
+		signed: false,
+		representation: "pointer",
 	},
 	{
 		kind: "i64",

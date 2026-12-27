@@ -6,7 +6,7 @@
 
 use std::collections::HashSet;
 use std::fmt::Display;
-use std::num::{Saturating, Wrapping};
+use std::num::{NonZero, Saturating, Wrapping};
 use std::ops::{Add, Neg};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -470,4 +470,26 @@ fn methods() {
     let rounded: Vec<f64> = [1.4, 2.6].iter().copied().map(f64::ceil).collect();
     let magnitudes: Vec<i32> = [-1, 2].iter().copied().map(i32::abs).collect();
     println!("{:?} {:?}", rounded, magnitudes);
+    casts();
+}
+
+/// Each integer as the one of the same width and the other sign, called and handed on.
+fn casts() {
+    println!(
+        "{:?} {:?} {:?}",
+        [0_u8, 127, 128, 255].map(u8::cast_signed),
+        [i16::MIN, -1, i16::MAX].map(i16::cast_unsigned),
+        (u32::MAX.cast_signed(), i32::MIN.cast_unsigned()),
+    );
+    println!(
+        "{:?} {:?} {:?}",
+        (u64::MAX.cast_signed(), i64::MIN.cast_unsigned()),
+        (u128::MAX.cast_signed(), i128::MIN.cast_unsigned()),
+        (usize::MAX.cast_signed(), (-2_isize).cast_unsigned()),
+    );
+    println!(
+        "{:?} {:?}",
+        NonZero::new(u16::MAX).map(NonZero::<u16>::cast_signed),
+        NonZero::new(-2_i64).map(|held| held.cast_unsigned())
+    );
 }

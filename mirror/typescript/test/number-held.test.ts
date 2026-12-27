@@ -3,7 +3,7 @@ import { i128Number, i64Number, u128Number, u64Number } from "../src/island/code
 import { finish, Reader, Writer, written } from "../src/island/wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { bigI128, bigI64, bigU128, bigU64, rounded } from "../src/num/integer/crossing.ts";
-import { I64Number, U128Number, U64, U64Number } from "../src/num/integer/index.ts";
+import { I64Number, Isize, IsizeNumber, U128Number, U64, U64Number, Usize, UsizeNumber } from "../src/num/integer/index.ts";
 
 describe("an integer of 64 or 128 bits a program holds as a number", () => {
 	it("crosses into the runtime exactly, each maximum from the power of two that stands in for it", () => {
@@ -19,6 +19,21 @@ describe("an integer of 64 or 128 bits a program holds as a number", () => {
 		expect(rounded(9_007_199_254_740_991n)).toBe(9_007_199_254_740_991);
 		expect(rounded(18446744073709551615n)).toBe(2 ** 64);
 		expect(rounded(9_007_199_254_740_993n)).toBe(9_007_199_254_740_992);
+		expect(rounded(Usize.cast(-1, "isize"))).toBe(2 ** 64);
+		expect(rounded(Isize.cast(2 ** 64, "usize"))).toBe(-1);
+	});
+
+	it("reads a pointer-sized one's stand-in as the maximum", () => {
+		expect(Usize.toString(2 ** 64)).toBe("18446744073709551615");
+		expect(Usize.wrappingAdd(2 ** 64, 1)).toBe(0);
+		expect(Isize.toString(2 ** 63)).toBe("9223372036854775807");
+	});
+
+	it("is a number whatever a pointer-sized one's method gives", () => {
+		expect(UsizeNumber.MAX).toBe(2 ** 64);
+		expect(UsizeNumber.wrappingAdd(UsizeNumber.MAX, 1)).toBe(0);
+		expect(UsizeNumber.checkedSub(7, 8)).toBe(null);
+		expect(IsizeNumber.wrappingNeg(IsizeNumber.MIN)).toBe(IsizeNumber.MIN);
 	});
 
 	it("has its bounds as the powers of two nearest them, which its functions read exactly", () => {
