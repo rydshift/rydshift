@@ -4,7 +4,6 @@
 //! variable of the callee's type.
 
 use rydshift_ir::call::{Call, Proof};
-use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
@@ -15,6 +14,7 @@ use super::kept_cows::cow_parts;
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
 use crate::generics::callables::{Erased, ErasedOf, erased};
+use crate::generics::crossed::inout::constant;
 use crate::generics::type_params;
 use crate::items::recast::Crossing;
 use crate::items::traits::erased_associated::forwarded::adts::local::recast_handed;
@@ -27,22 +27,26 @@ use crate::types::parameter;
 type Instances<'ty> = Vec<(Type, &'ty Type)>;
 
 impl Lowering<'_, '_> {
-    /// Each of `values`, of `arguments` of `call`, which hands them to `function`, declared within
+    /// Each of `values`, of types `arguments`, of `call`, which hands them to `function`, declared within
     /// `parent`, that an impl for every `Cow` pins, as that impl holds it: made once what the call
     /// instantiates is the callee's in the caller's terms.
-    pub(super) fn witnessed_values(
+    pub(crate) fn witnessed_values(
         &mut self,
         values: &mut [SwiftExpression],
-        arguments: &[Expression],
-        (function, parent, call): (&Function, Option<&Generics>, &Call),
+        (arguments, (function, parent, call)): (&[&Type], (&Function, Option<&Generics>, &Call)),
         span: SpanId,
-        deferred: &mut Vec<Deferred>,
+        (out, deferred): (&mut [Statement], &mut Vec<Deferred>),
     ) -> Option<()> {
         self.witnessed_cows(values, (arguments, function, &call.proofs), span);
         self.witnessed_callables(values, (function, parent, call), span);
         let params = function.parameter_types();
         let declared: Vec<&Type> = params.iter().map(AsRef::as_ref).collect();
-        self.lent_within_cows(values, (arguments, &declared, &call.proofs), span, deferred)
+        self.lent_within_cows(
+            values,
+            (arguments, &declared, &call.proofs),
+            span,
+            (out, deferred),
+        )
     }
 
     /// Each of `values`, what `call` hands `function`, declared within `parent`, that is a function
@@ -148,16 +152,16 @@ impl Lowering<'_, '_> {
         self.crossed_or_refused(made, span)
     }
 
-    /// Each of `values`, of `arguments` at `span` to what declares them `declared`, that is lent
+    /// Each of `values`, of types `arguments` at `span` to what declares them `declared`, that is lent
     /// `inout` and holds values of its type parameters one of `proofs` pins, lent as a variable of
     /// the callee's type: a mutable slice's a view of the caller's elements, and any other's a value
     /// made of the place, which is made the caller's again as the call ends, however it does.
-    pub(super) fn lent_within_cows(
+    pub(crate) fn lent_within_cows(
         &mut self,
         values: &mut [SwiftExpression],
-        (arguments, declared, proofs): (&[Expression], &[&Type], &[Proof]),
+        (arguments, declared, proofs): (&[&Type], &[&Type], &[Proof]),
         span: SpanId,
-        deferred: &mut Vec<Deferred>,
+        (out, deferred): (&mut [Statement], &mut Vec<Deferred>),
     ) -> Option<()> {
         for (position, ((value, argument), declared)) in
             values.iter_mut().zip(arguments).zip(declared).enumerate()
@@ -172,14 +176,14 @@ impl Lowering<'_, '_> {
                     pointee: actual_place,
                     ..
                 },
-            ) = (&*value, declared, &argument.ty)
+            ) = (&*value, declared, *argument)
             else {
                 continue;
             };
             let place = (**place).clone();
             let viewed = matches!(actual_place.as_ref(), Type::Slice(_));
             let types = if viewed {
-                (*declared, &argument.ty)
+                (*declared, *argument)
             } else {
                 (declared_place.as_ref(), actual_place.as_ref())
             };
@@ -196,6 +200,10 @@ impl Lowering<'_, '_> {
             } else {
                 Crossing::Moved
             };
+            // The variable the slice was to be lent in is only read where the view is lent instead.
+            if viewed && let SwiftExpression::Name(name) = &place {
+                constant(name, out);
+            }
             let made = recast_handed(
                 self.module,
                 span,

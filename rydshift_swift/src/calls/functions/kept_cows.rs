@@ -169,7 +169,7 @@ impl Lowering<'_, '_> {
     /// function gives a `Cow` of one of its type parameters that keeps where what it borrows lies.
     /// Where the function keeps no such place but the crate's `Cow` does, the function is noted as
     /// one that must.
-    pub(super) fn given_kept_cow(
+    pub(crate) fn given_kept_cow(
         &self,
         called: SwiftExpression,
         function: &Function,

@@ -18,6 +18,7 @@ use rydshift_ir::types::{CallerTracking, Type};
 
 use super::super::Resolver;
 use super::super::body::{BodyResolver, FnTrait};
+use super::CallSite;
 
 /// How a call through `trait_id` takes what it calls, where it is one of the function traits or
 /// of the async ones.
@@ -148,12 +149,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Expression {
         // The span is the value's once, which what is recorded of it is found by.
         let at = self.resolver.span(span);
+        let mark = self.pending_mark();
         if let TyKind::FnDef(def_id, _) = ty.kind() {
             self.resolver.record_function_value(self.owner, ty, span);
             if self.resolver.is_user(*def_id) {
                 self.record_value_referents(id, ty, (span, at));
+                self.record_value_rows(*def_id, ty, span);
             }
         }
+        self.claim_pending(mark, Some(at));
         let kind = self.function_named(id, ty, span);
         let mut written = self.ty(ty, span);
         // One made where its context fixes what it reports is handed no location.
@@ -169,6 +173,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: written,
             span: at,
         }
+    }
+
+    /// Records how the elements lie that a call of the function `def_id`, made a value of `ty` at
+    /// `span`, hands it, as a call written there would.
+    fn record_value_rows(&mut self, def_id: DefId, ty: Ty<'tcx>, span: Span) {
+        let tcx = self.resolver.tcx;
+        let signature = tcx.instantiate_bound_regions_with_erased(ty.fn_sig(tcx));
+        let signature = tcx
+            .try_normalize_erasing_regions(
+                self.typing_env,
+                rustc_middle::ty::Unnormalized::new_wip(signature),
+            )
+            .unwrap_or(signature);
+        let operands = signature.inputs().to_vec();
+        self.record_operand_rows(
+            def_id,
+            &CallSite {
+                span,
+                fn_span: span,
+                output: signature.output(),
+                underlying: operands.clone(),
+                operands,
+                thir: None,
+            },
+        );
     }
 
     /// The function `ty` names, as `function_item` makes it a value.

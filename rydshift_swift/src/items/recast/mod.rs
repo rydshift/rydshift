@@ -152,6 +152,15 @@ fn swift_slice(element: &SwiftType) -> SwiftType {
     }
 }
 
+/// Whether reading `value` again does nothing over: a variable, or a part of one.
+fn settled(value: &Expression) -> bool {
+    match value {
+        Expression::Name(_) => true,
+        Expression::Member(base, _) => settled(base),
+        _ => false,
+    }
+}
+
 /// A closure that makes a value of `from` one of `to`, where they differ, crossing as `crossing`.
 fn each(
     from: &SwiftType,
@@ -222,6 +231,18 @@ pub(crate) fn recast_crossing(
     if let (SwiftType::Tuple(froms), SwiftType::Tuple(tos)) = (from, to)
         && froms.len() == tos.len()
     {
+        // One a call makes is made once, whatever its parts are read by.
+        if !settled(&value) {
+            let bound = Expression::name("parts");
+            let made = recast_crossing(bound, (from, to), leaf, remade, crossing)?;
+            let binding = Expression::Closure {
+                params: vec![("parts".to_owned(), from.clone())],
+                throws: None,
+                output: to.clone(),
+                body: vec![Statement::Return(Some(made))],
+            };
+            return Some(binding.call(vec![value]));
+        }
         let mut parts = Vec::new();
         for (index, (from, to)) in froms.iter().zip(tos).enumerate() {
             parts.push(recast_crossing(
@@ -339,7 +360,7 @@ pub(crate) fn recast_crossing(
     }
     let element = |from: &SwiftType, to: &SwiftType| each(from, to, leaf, remade, crossing);
     let back = |from: &SwiftType, to: &SwiftType| each(from, to, leaf, remade, Crossing::Moved);
-    if let Some(sliced) = recast_slice(value.clone(), (from, to), (&element, &back), crossing) {
+    if let Some(sliced) = recast_slice(value.clone(), (from, to), (&element, &back)) {
         return sliced;
     }
     // A `Cow` is one of either form of what it holds.

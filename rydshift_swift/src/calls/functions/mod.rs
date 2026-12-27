@@ -327,7 +327,8 @@ impl<'ir> Lowering<'ir, '_> {
         passed_arguments.deferred.extend(handed.deferred);
         let given = handed.given;
         let deferred = &mut passed_arguments.deferred;
-        self.witnessed_values(values, arguments, (function, parent, call), span, deferred)?;
+        let types = (argument_types.as_slice(), (function, parent, call));
+        self.witnessed_values(values, types, span, (out, deferred))?;
         // An inherent impl's function the call hands a crossed iterator is named at the type as
         // the callee holds it.
         if let Some(named_at) = handed.named_at.clone() {

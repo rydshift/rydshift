@@ -1,7 +1,7 @@
 //! A `&mut` generic code holds as a `MutRef` made what code that names the type holds it as, an
 //! object of the runtime's or a `MutSlice`, and one of those made a `MutRef`.
 
-use super::{Crossing, runtime_arguments, swift_arguments, swift_slice};
+use super::{runtime_arguments, swift_arguments, swift_slice};
 use crate::body::addressed_references::{fixed, unplaced_slice};
 use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
@@ -12,13 +12,12 @@ type Element<'each> = &'each dyn Fn(&SwiftType, &SwiftType) -> Option<Expression
 
 /// `value`, of `from`, as `to`, where they are slices, one or both a `MutSlice`, whose elements
 /// `each` makes one's of the other's where they differ: none where they are no slices, and the
-/// inner none where no conversion is written of their elements. Two `MutSlice`s in a place both
-/// sides reach are one view of the other, each write made back by `back` (`MutSlicePlaced.swift`).
+/// inner none where no conversion is written of their elements. One `MutSlice` made another is a view
+/// of it, which lies where it does, each write made back by `back` (`MutSlicePlaced.swift`).
 pub(super) fn recast_slice(
     value: Expression,
     (from, to): (&SwiftType, &SwiftType),
     (each, back): (Element<'_>, Element<'_>),
-    crossing: Crossing,
 ) -> Option<Option<Expression>> {
     let viewed = |ty: &SwiftType| match runtime_arguments(ty, Runtime::MutSlice) {
         Some([element]) => Some((element.clone(), true)),
@@ -28,13 +27,13 @@ pub(super) fn recast_slice(
         },
     };
     let ((from, from_placed), (to, to_placed)) = (viewed(from)?, viewed(to)?);
-    if from_placed && to_placed && from != to && crossing == Crossing::Placed {
+    if from_placed && to_placed && from != to {
         let toward = each(&from, &to);
         let made_back = back(&to, &from);
         return Some(
             toward
                 .zip(made_back)
-                .map(|(toward, made_back)| value.member("placed").call(vec![toward, made_back])),
+                .map(|(toward, made_back)| value.member("crossed").call(vec![toward, made_back])),
         );
     }
     // Two views of one place differ in their elements alone, which are written through neither.

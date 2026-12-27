@@ -57,11 +57,11 @@ impl Lowering<'_, '_> {
     /// `Cow` borrows: a `Cow` whose borrow keeps its place as the `Cow` of the value, or as the
     /// impl's `Cow` where it keeps the place too (`kept_cows.rs`). One handed as its `MutRef`, as
     /// `kept` says, keeps its place.
-    pub(super) fn plain_selves(
+    pub(crate) fn plain_selves(
         &self,
         values: &mut [SwiftExpression],
         (receiver, params): (Option<&Proof>, &[Type]),
-        (arguments, kept): (&[Expression], &[bool]),
+        (arguments, kept): (&[&Type], &[bool]),
         span: SpanId,
     ) {
         let Some(ProofSource::Local(symbol)) = receiver.map(|proof| &proof.source) else {
@@ -81,10 +81,10 @@ impl Lowering<'_, '_> {
             let declared = declared.replaced(&|part| {
                 matches!(part, Type::Parameter(parameter) if parameter.is_self).then(|| own.clone())
             });
-            *value = if !*kept && self.module.plain_cow(&declared, &argument.ty) {
+            *value = if !*kept && self.module.plain_cow(&declared, argument) {
                 value.clone().member("plain")
             } else {
-                self.kept_self_cow(value.clone(), &declared, &argument.ty, (span, position))
+                self.kept_self_cow(value.clone(), &declared, argument, (span, position))
             };
         }
     }

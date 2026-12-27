@@ -12,7 +12,7 @@ use crate::swift::{Expression as SwiftExpression, Function, Statement, Type as S
 use crate::types::mutable_reference_is_object;
 
 /// The declaration of the variable `name` among `out` made a constant.
-fn constant(name: &str, out: &mut [Statement]) {
+pub(crate) fn constant(name: &str, out: &mut [Statement]) {
     for statement in out.iter_mut().rev() {
         if let Statement::Var {
             name: declared,

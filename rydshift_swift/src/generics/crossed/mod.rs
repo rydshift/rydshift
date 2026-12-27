@@ -14,7 +14,7 @@ pub(crate) mod adts;
 mod alike;
 mod erased;
 mod functions;
-mod inout;
+pub(crate) mod inout;
 mod instanced;
 pub(crate) mod instantiation;
 mod iterators;

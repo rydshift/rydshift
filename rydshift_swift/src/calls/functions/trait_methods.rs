@@ -235,24 +235,25 @@ impl<'ir> Lowering<'ir, '_> {
             span,
             out,
         )?;
+        let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         self.plain_selves(
             &mut passed_arguments.values,
             (site.receiver, site.params),
-            (arguments, &kept_at),
+            (&argument_types, &kept_at),
             span,
         );
         self.witnessed_method_cows(
             &mut passed_arguments.values,
-            (arguments, site.params, site.generics),
+            (&argument_types, site.params, site.generics),
             site.proofs,
             span,
         );
         let declared: Vec<&Type> = site.params.iter().collect();
         self.lent_within_cows(
             &mut passed_arguments.values,
-            (arguments, &declared, site.proofs),
+            (&argument_types, &declared, site.proofs),
             span,
-            &mut passed_arguments.deferred,
+            (out, &mut passed_arguments.deferred),
         )?;
         let values = &mut passed_arguments.values;
         // A box of `Self` the protocol takes is its `Box`, of the callable the body holds as one.
@@ -283,7 +284,6 @@ impl<'ir> Lowering<'ir, '_> {
             self_ty: site.called_on,
             given: Some(output),
         };
-        let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(
             values,
             &argument_types,

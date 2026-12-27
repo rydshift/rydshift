@@ -71,21 +71,6 @@ extension OnceCell {
     }
 }
 
-extension MutSlice {
-    /// `&mut [T]` as generic code holds it: each element read is this slice's crossed, and each
-    /// written is crossed back into this slice's place.
-    public func crossed<Other>(_ crossing: @escaping (Subject) -> Other, _ back: @escaping (Other) -> Subject) -> MutSlice<Other> {
-        let source = self
-        return MutSlice<Other>(
-            .slice(MutRef(
-                get: { ArraySlice(source.shared.map(crossing)) },
-                set: { (written: ArraySlice<Other>) in
-                    for (offset, element) in written.enumerated() { source[offset] = back(element) }
-                })),
-            0, count)
-    }
-}
-
 extension LinkedList {
     /// The list as generic code holds it: each element as that side holds the element's type, in
     /// the same order.

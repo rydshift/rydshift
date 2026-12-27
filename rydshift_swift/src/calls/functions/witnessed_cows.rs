@@ -4,7 +4,6 @@
 //! (`kept_cows.rs`).
 
 use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
@@ -79,7 +78,7 @@ impl Lowering<'_, '_> {
     pub(super) fn witnessed_cows(
         &self,
         values: &mut [SwiftExpression],
-        (arguments, function, proofs): (&[Expression], &Function, &[Proof]),
+        (arguments, function, proofs): (&[&Type], &Function, &[Proof]),
         span: SpanId,
     ) {
         let params = function.parameter_types();
@@ -103,10 +102,10 @@ impl Lowering<'_, '_> {
 
     /// `witnessed_cows_at` of a call of a trait's method generic at `generics` that declares it
     /// takes `params`: of those that are values of its own type parameters, `Self` none of them.
-    pub(super) fn witnessed_method_cows(
+    pub(crate) fn witnessed_method_cows(
         &self,
         values: &mut [SwiftExpression],
-        (arguments, params, generics): (&[Expression], &[Type], &Generics),
+        (arguments, params, generics): (&[&Type], &[Type], &Generics),
         proofs: &[Proof],
         span: SpanId,
     ) {
@@ -115,7 +114,7 @@ impl Lowering<'_, '_> {
             .zip(arguments)
             .map(|(ty, argument)| {
                 let taken = if own_value(generics, ty) {
-                    self.taken_as(&argument.ty)
+                    self.taken_as(argument)
                 } else {
                     Taken::Other
                 };
@@ -128,7 +127,7 @@ impl Lowering<'_, '_> {
     /// `given_witnessed_cow` of a call of a trait's method generic at `generics` that declares it
     /// gives `declared`, where that is a value of one of its own type parameters, and
     /// `given_within_cows` where it holds them inside another type.
-    pub(super) fn given_method_cow(
+    pub(crate) fn given_method_cow(
         &self,
         called: SwiftExpression,
         (declared, generics, proofs): (&Type, &Generics, &[Proof]),
@@ -141,7 +140,7 @@ impl Lowering<'_, '_> {
         self.given_witnessed_cow(called, (declared, proofs), output, span)
     }
 
-    /// Each of `values`, of `arguments` to what declares them as `declared`, each with how it takes
+    /// Each of `values`, of types `arguments` to what declares them as `declared`, each with how it takes
     /// it, that is a value of one of its type parameters at a `Cow` whose
     /// bound one of `proofs` proves by an impl of the crate's for every `Cow`, as that impl's
     /// witness holds it: crossed where the impl keeps where what its `Cow` borrows lies, and
@@ -150,28 +149,28 @@ impl Lowering<'_, '_> {
     pub(super) fn witnessed_cows_at(
         &self,
         values: &mut [SwiftExpression],
-        (arguments, declared, proofs): (&[Expression], &[(&Type, Taken)], &[Proof]),
+        (arguments, declared, proofs): (&[&Type], &[(&Type, Taken)], &[Proof]),
         span: SpanId,
     ) {
         for (position, ((value, argument), (declared, taken))) in
             values.iter_mut().zip(arguments).zip(declared).enumerate()
         {
-            let witnessed = self.witnessed_value((*declared, &argument.ty), *taken);
+            let witnessed = self.witnessed_value((*declared, argument), *taken);
             let param = witnessed.and_then(|witnessed| self.witnessed_cow_param(proofs, witnessed));
             let Some(param) = param else {
                 // One that holds such values inside another type is recast whole.
                 if witnessed.is_none() {
                     let handed = value.clone();
                     let site = (span, position);
-                    let types = (*declared, &argument.ty);
+                    let types = (*declared, *argument);
                     *value = self.handed_within_cows(handed, types, *taken, proofs, site);
                 }
                 continue;
             };
             if self.keeps_cow_param(&param) {
-                let handed = (&argument.ty, *taken);
+                let handed = (*argument, *taken);
                 *value = self.crossed_to_kept(value.clone(), handed, (span, position));
-            } else if lent_cow_parts(&argument.ty)
+            } else if lent_cow_parts(argument)
                 .is_some_and(|(borrowed, _)| self.module.held_reference(&shared(borrowed)))
             {
                 self.keep_cow_param(&param);
@@ -186,7 +185,7 @@ impl Lowering<'_, '_> {
     /// it where that is a value of one of the callee's type parameters at a `Cow` whose bound one
     /// of `proofs` proves by an impl of the crate's for every `Cow`, which pins it to that impl's
     /// `Cow`. One held inside another type is `given_within_cows`.
-    pub(super) fn given_witnessed_cow(
+    pub(crate) fn given_witnessed_cow(
         &self,
         called: SwiftExpression,
         (declared, proofs): (&Type, &[Proof]),

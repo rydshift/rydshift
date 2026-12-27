@@ -6,12 +6,24 @@
 extension MutSlice {
     /// The slice as the other side holds it: reads made `toward`, writes made `back` into this
     /// slice's own elements, which stay where they lie.
-    public func placed<Other>(
+    public func crossed<Other>(
         _ toward: @escaping (Subject) -> Other, _ back: @escaping (Other) -> Subject
     ) -> MutSlice<Other> {
         let source = lent
-        return MutSlice<Other>(slice: MutRef(
-            get: { ArraySlice(source.value.map(toward)) },
-            set: { (written: ArraySlice<Other>) in source.value = ArraySlice(written.map(back)) }))
+        let lying = ViewedRun { [self] (index: Swift.Int, row: ElementRow) in elementPlace(start + index, row) }
+        let place = MutRef<ArraySlice<Other>>(
+            read: { ArraySlice(source.value.map(toward)) },
+            write: { (written: ArraySlice<Other>) in source.value = ArraySlice(written.map(back)) },
+            exchange: nil, placeAddress: nil, window: lying)
+        return MutSlice<Other>(.slice(place), 0, count, placedRow)
+    }
+}
+
+/// Where each element of a slice viewed as the other side holds it lies: where the one it views does.
+final class ViewedRun {
+    let lying: (Swift.Int, ElementRow) -> PlaceAddress?
+
+    init(_ lying: @escaping (Swift.Int, ElementRow) -> PlaceAddress?) {
+        self.lying = lying
     }
 }

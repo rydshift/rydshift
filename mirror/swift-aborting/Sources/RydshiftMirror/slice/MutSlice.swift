@@ -39,7 +39,12 @@ public struct MutSlice<Subject> {
         case .deque(let deque, let slots): deque.slotPlace(slots.lowerBound + index, row)
         case .boxed(let boxed): boxed.lying.at(offset)
         case .array(let place): place.placeAddress?.at(offset)
-        case .slice(let place): (place.placeAddress ?? islandLying?.place)?.at(offset)
+        case .slice(let place):
+            if let viewed = place.window as? ViewedRun {
+                viewed.lying(index, row)
+            } else {
+                (place.placeAddress ?? islandLying?.place)?.at(offset)
+            }
         }
     }
 

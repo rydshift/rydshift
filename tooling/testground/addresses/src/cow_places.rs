@@ -17,6 +17,7 @@
 //! and a lock borrowed through the bound while a closure borrows the caller's.
 
 use std::borrow::{Borrow, Cow};
+use std::cell::Cell;
 use std::fmt::Debug;
 use std::ops::Deref;
 use std::ptr;
@@ -107,6 +108,12 @@ fn refilled<Lending: Lent>(slot: &mut Option<Lending>, next: Option<Lending>) ->
     before
 }
 
+/// `lending` given back beside how often this was called, which `calls` counts.
+fn counted<Lending: Lent>(calls: &Cell<u32>, lending: Lending) -> (Lending, u32) {
+    calls.set(calls.get() + 1);
+    (lending, calls.get())
+}
+
 /// Each way a value the caller lends to change holds a `Cow`, and the bound's method as a function.
 fn lent_to_change(array: &[u32; 3]) {
     let first = address(&array[0]);
@@ -123,12 +130,27 @@ fn lent_to_change(array: &[u32; 3]) {
     );
     let row = [Cow::from(&array[..]), Cow::from(&array[1..])];
     println!(
-        "{:?}",
+        "{:?} {:?}",
         row.iter()
             .map(Lent::lent_address)
             .map(|at| at - first)
             .collect::<Vec<_>>(),
+        row.iter()
+            .map(lent_through)
+            .map(|at| at - first)
+            .collect::<Vec<_>>(),
     );
+    let given = row.map(passed);
+    println!(
+        "{:?} {given:?}",
+        given
+            .iter()
+            .map(|cow| address(&**cow) - first)
+            .collect::<Vec<_>>(),
+    );
+    let calls = Cell::new(0);
+    let (back, call) = counted(&calls, Cow::from(&array[1..]));
+    println!("{} {call} {}", address(&*back) - first, calls.get());
 }
 
 /// How far from the array's first element a `Cow` of a range of it lends, read by a reader
