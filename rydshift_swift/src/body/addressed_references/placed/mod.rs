@@ -18,6 +18,7 @@ use rydshift_ir::places::indexes;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
 use rydshift_ir::std_item::vec::VecFunction;
@@ -119,6 +120,19 @@ impl<'ir> Lowering<'ir, '_> {
         }
         if let Some(split) = self.placed_split_end(item, arguments, span, out) {
             return Some(split);
+        }
+        // What a slice's `Iter` that gives places has left, read as the elements.
+        if item == StdItem::Library(LibraryFunction::SliceIterAsSlice)
+            && let Some(iterator) = arguments.first()
+            && let Type::Std(StdType::SliceIter, elements) = iterator.ty.peel_references()
+            && elements.first().is_some_and(|element| self.held_part(element))
+        {
+            let left = self.value(iterator, out);
+            return Some(left.map(|left| {
+                left.member("heldSlice")
+                    .call(Vec::new())
+                    .member("shared")
+            }));
         }
         self.placed_lending(item, arguments, span, out)
     }

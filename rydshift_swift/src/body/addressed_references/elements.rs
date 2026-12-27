@@ -1,17 +1,21 @@
 //! A shared slice the crate reads the address of made of where its elements lie: a vector's, a
 //! range of a slice whose reference keeps where it lies, or an array borrowed whole.
 
+use rydshift_ir::call::CallItem;
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::located::handed_location;
 use rydshift_ir::places::{Keeping, indexes, part_holder};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::Lowering;
 use super::super::references::without_copy;
 use super::bounded::bounded;
+use super::placed::{element_row, row_element};
 use super::{fixed, unplaced_slice};
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
@@ -116,6 +120,14 @@ impl<'ir> Lowering<'ir, '_> {
                 let base = borrowed_vector(base);
                 Some(self.viewed_range(base, index, handed_location(call), span, out))
             }
+            ExpressionKind::Call { call, arguments }
+                if matches!(
+                    call.item,
+                    CallItem::Std(StdItem::Library(LibraryFunction::SliceIterAsSlice))
+                ) =>
+            {
+                self.iterated_slice(arguments.first()?, pointee, span, out)
+            }
             ExpressionKind::Coerce {
                 kind: CoercionKind::Unsize,
                 operand,
@@ -124,6 +136,38 @@ impl<'ir> Lowering<'ir, '_> {
             }
             _ => None,
         }
+    }
+
+    /// `as_slice` at `at` of `iterator`, a slice's `Iter` or a vector's `IntoIter`, whose elements left
+    /// are `slice`, as the `MutSlice` of where they lie: the vector's buffer, as the driver lays it
+    /// out, or the slice, where the iterator gives the places of its elements, which it does once
+    /// they are kept.
+    fn iterated_slice(
+        &mut self,
+        iterator: &'ir Expression,
+        slice: &Type,
+        at: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<Option<SwiftExpression>> {
+        let Type::Std(kind, _) = iterator.ty.peel_references() else {
+            return None;
+        };
+        if *kind == StdType::SliceIter {
+            let element = row_element(slice)?;
+            if !self.held_part(element) {
+                self.module
+                    .context
+                    .addresses
+                    .borrow_mut()
+                    .through(element.clone(), slice.clone());
+                return None;
+            }
+            let left = self.value(iterator, out);
+            return Some(left.map(|left| left.member("heldSlice").call(Vec::new())));
+        }
+        let row = self.layout_at(at).and_then(element_row)?;
+        let left = self.value(iterator, out);
+        Some(left.map(|left| left.member("placedSlice").call(vec![row])))
     }
 
     /// `borrow`, a shared borrow of a range of a row, as the `MutSlice` of where the range lies:

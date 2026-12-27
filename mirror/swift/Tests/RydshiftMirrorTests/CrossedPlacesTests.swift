@@ -40,3 +40,21 @@ import Testing
     _ = try peekable.next()
     #expect(try peekable.peekPlaced() == nil)
 }
+
+@Test(.stdLocations) func whatAnIteratorHasLeftLiesWhereItsVectorsElementsDid() throws {
+    let row = ElementRow(4, 4)
+    let vector = Vec(elements: [UInt32(1), 2, 3])
+    let start = vector.elementPlace(0, row).address
+    let left = vector.intoIter(.coercible)
+    #expect(try left.next() == 1)
+    #expect(left.placedSlice(row).placedRow != nil)
+    #expect(left.placedSlice(row).place(0).placeAddress?.address == start + 4)
+    #expect(Array(left.placedSlice(row).shared) == [2, 3])
+    // One whose vector's place nothing read lies in one place too.
+    let unread = Vec(elements: [UInt32(1), 2]).intoIter(.coercible)
+    #expect(unread.placedSlice(row).place(1).placeAddress?.address == unread.placedSlice(row).place(0).placeAddress.map { $0.address + 4 })
+    let held = MutSlice(vector: vector).laidOut(row)
+    let walked = held.iterMut()
+    _ = try walked.next()
+    #expect(walked.heldSlice().place(0).placeAddress?.address == start + 4)
+}

@@ -443,7 +443,11 @@ fn gives_element_references(item: StdItem) -> bool {
                     | SliceFunction::SplitFirstMut
                     | SliceFunction::SplitLastMut
             )
-            | StdItem::Library(LibraryFunction::SliceSplitFirst | LibraryFunction::SliceSplitLast)
+            | StdItem::Library(
+                LibraryFunction::SliceSplitFirst
+                    | LibraryFunction::SliceSplitLast
+                    | LibraryFunction::SliceIterAsSlice
+            )
     );
     row || matches!(item, StdItem::CollectionMethod(call) if matches!(
             call.operation,

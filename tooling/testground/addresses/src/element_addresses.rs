@@ -1,6 +1,7 @@
 //! The addresses of what an index reaches: an element of a vector, a slice, an array or a deque,
 //! by a position written or computed, a map's value, and a field of each, borrowed shared, to
-//! change, or as a raw pointer.
+//! change, or as a raw pointer; and what an iterator over a slice or out of a vector has left, which
+//! lies where the slice's or the vector's elements do.
 
 use std::collections::{BTreeMap, HashMap, VecDeque};
 
@@ -183,6 +184,37 @@ fn ranges() {
     println!("changed {}", changed_at(&mut held[1..]) - held_at);
 }
 
+/// Where what `left`, out of a vector of any type, has left starts, and its last element.
+fn left_at<Held>(left: &std::vec::IntoIter<Held>) -> (usize, usize) {
+    let slice = left.as_slice();
+    (address(slice), slice.last().map_or(0, |last| address(last)))
+}
+
+fn left() {
+    let listed = vec![1u32, 2, 3, 4];
+    let listed_at = address(&listed[0]);
+    let mut out_of = listed.into_iter();
+    let taken = (out_of.next(), out_of.next_back());
+    let (starts, ends) = left_at(&out_of);
+    println!(
+        "left {taken:?} {} {} {} {:?}",
+        address(&out_of.as_slice()[0]) - listed_at,
+        starts - listed_at,
+        ends - listed_at,
+        out_of.as_slice()
+    );
+    let row = [5u32, 6, 7];
+    let row_at = address(&row);
+    let mut walked = row.iter();
+    let first = walked.next();
+    println!(
+        "walked {first:?} {} {} {:?}",
+        address(walked.as_slice()) - row_at,
+        address(&walked.as_slice()[1]) - row_at,
+        walked.as_slice()
+    );
+}
+
 pub fn main() {
     arrays();
     ranges();
@@ -190,6 +222,7 @@ pub fn main() {
     nested();
     changed();
     raw();
+    left();
 }
 
 /// An array read past its end by a computed position panics as it does in place.

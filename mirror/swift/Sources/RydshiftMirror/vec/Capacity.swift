@@ -42,10 +42,12 @@ public struct VecGrowth: Sendable {
 /// it was collected in place of a vector whose was.
 @usableFromInline typealias Cap = Swift.UInt?
 
-/// The buffer a vector's `IntoIter` holds: what its vector grew by, and its cap.
+/// The buffer a vector's `IntoIter` holds: what its vector grew by, its cap, and where it lies, once
+/// the program reads where.
 struct VecBuffer {
     let growth: VecGrowth
     let cap: Cap
+    var lying: ElementLying? = nil
 }
 
 /// `RawVec`'s arithmetic, of a buffer of `cap` that holds `len` elements: a vector's, a deque's
@@ -166,7 +168,7 @@ extension Vec {
     /// `collect` of it may reuse.
     public func intoIter(_ reading: Access) -> Elements<Held> {
         let iterator = Elements(elements, reading)
-        iterator.buffer = VecBuffer(growth: growth, cap: cap)
+        iterator.buffer = VecBuffer(growth: growth, cap: cap, lying: heldLying)
         return iterator
     }
 
