@@ -114,7 +114,9 @@ a function-pointer-to-integer cast; `RawPointers` reads through a raw pointer, c
 and its witnesses through the kind of its type: an object's own, an island's for a value it keeps,
 and for a value Swift holds by value where its place lies, in storage reserved for its variable,
 which a `MutRef` and a trait object's conformer keep (`lang/PointerKinds.swift`,
-`lang/PlaceAddresses.swift`, `lang/PointerWitnesses.swift`, `island/IslandPlaced.swift`), and
+`lang/PlaceAddresses.swift`, `lang/PointerWitnesses.swift`, `island/IslandPlaced.swift`); what a box
+or the buffer of a vector or a deque holds lies where it did once another takes it, as two change
+places or one is made another (`boxed/Box.swift`, `vec/MovedBuffers.swift`), and
 `RustAtomicPointer` is `AtomicPtr` of a kind, under a `Monitor` (`sync/atomic/`); `MutSlice` keeps a vector, array place, or boxed slice as its
 storage, writing mutations of boxed elements back to that box. Its windows lend a `&mut [T; N]`
 as a `MutRef` of their elements (`first_chunk_mut` and its kin, `as_mut_array`), and lend

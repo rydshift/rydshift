@@ -255,6 +255,10 @@ another view. So the text `to_str` and `to_string_lossy` give of one lies where 
 (`calls/string/placed_views.rs`, `path/placed-os-str.ts`, `path/placed-paths.ts`,
 `ffi/placed-c-str.ts`). A crate that reads no text address keeps the plain copies.
 
+The elements of a vector, a deque or a heap that another takes lie where they did: `moveElements`
+(`lang/address.ts`) hands on where they lie as two change places, one replaces another, one is
+converted to another, and `into_iter`'s are collected in the buffer they came out of.
+
 An owned conversion that Rust makes by handing a buffer on keeps where it lies, in a crate that
 reads the address of text, of a byte or of a slice of bytes: `into_bytes`, `Vec::from` and the
 `OsString` and `PathBuf` of a string lay the bytes where its text was, and `from_utf8`,

@@ -73,6 +73,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground_addresses::generic_pointers` | held | held | not held | not held |
 | `testground_addresses::lent_addresses` | held | held | not held | not held |
 | `testground_addresses::linked_lends` | held | held | not held | not held |
+| `testground_addresses::moved_buffers` | held | held | not held | not held |
 | `testground::layout_generics` | held | held | not held | not held |
 | `testground::layouts` | held | held | not held | not held |
 | `testground::layouts_framed` | held | held | not held | not held |

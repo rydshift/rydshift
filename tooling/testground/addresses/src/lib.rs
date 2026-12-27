@@ -22,6 +22,7 @@ pub mod generic_cows;
 pub mod generic_pointers;
 pub mod lent_addresses;
 pub mod linked_lends;
+pub mod moved_buffers;
 pub mod promoted_borrows;
 pub mod ranged_lends;
 pub mod raw_addresses;
