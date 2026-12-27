@@ -106,9 +106,9 @@ export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddres
 	return place === undefined ? undefined : place.at(offset);
 }
 
-/** The reference `pointer` to a place held by value, which lies at `place`. */
-export function placed<T>(pointer: Ref<T>, place: PlaceAddress): Ref<T> {
-	return new PlacedRef(pointer, place);
+/** The reference `pointer` to a place held by value, which lies at `place`, where that is known. */
+export function placed<T>(pointer: Ref<T>, place: PlaceAddress | undefined): Ref<T> {
+	return place === undefined ? pointer : new PlacedRef(pointer, place);
 }
 
 /**

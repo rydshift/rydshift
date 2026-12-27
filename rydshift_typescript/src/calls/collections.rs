@@ -446,9 +446,7 @@ fn boxed_entry_output(output: &Type, codegen: &TsCodegen<'_, '_>) -> bool {
     else {
         return true;
     };
-    parts
-        .get(1)
-        .is_some_and(|value| codegen.lends_place(value))
+    parts.get(1).is_some_and(|value| codegen.lends_place(value))
 }
 
 /// The runtime's constant for a group of control bytes.

@@ -55,9 +55,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(_) | None => &[],
         };
         // Whether a mutable reference to a part is a reference object.
-        let through_reference = |part: Option<&Type>| {
-            js.bool(part.is_some_and(|held| self.lends_place(held)))
-        };
+        let through_reference =
+            |part: Option<&Type>| js.bool(part.is_some_and(|held| self.lends_place(held)));
         match function {
             OptionResultFunction::TryFromOutput
             | OptionResultFunction::TryBranch
@@ -314,9 +313,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     None
                 };
-                arguments.push(
-                    js.bool(pointee.is_some_and(|held| self.lends_place(held))),
-                );
+                arguments.push(js.bool(pointee.is_some_and(|held| self.lends_place(held))));
                 self.js.call(
                     self.runtime_member(
                         RuntimeValue::Option,

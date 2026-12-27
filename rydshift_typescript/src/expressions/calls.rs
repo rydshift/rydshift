@@ -241,10 +241,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     return self.rejected(span, "rydshift: trait method without its name");
                 };
                 let mut values = self.method_arguments(*method, &arguments, span);
-                self.plain_selves(&mut values, (proof, *method), &arguments, span);
+                let handed: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
+                self.plain_selves(&mut values, (proof, *method), &handed, span);
                 self.witnessed_method_cows(
                     &mut values,
-                    (*method, &arguments),
+                    (*method, &handed),
                     call.proofs.get(1..).unwrap_or_default(),
                     span,
                 );

@@ -66,15 +66,14 @@ impl<'a> TsCodegen<'_, 'a> {
             Ok(placed) => (placed, true),
             Err(compiled) => (compiled, false),
         };
-        let compiled = match lent_items(&iterable.ty)
-            .filter(|(_, held)| !placed && self.lends_place(held))
-        {
-            Some((namespace, _)) => js.call(
-                self.runtime_member(namespace, collection_member(CollectionOperation::IterMut)),
-                [compiled],
-            ),
-            None => compiled,
-        };
+        let compiled =
+            match lent_items(&iterable.ty).filter(|(_, held)| !placed && self.lends_place(held)) {
+                Some((namespace, _)) => js.call(
+                    self.runtime_member(namespace, collection_member(CollectionOperation::IterMut)),
+                    [compiled],
+                ),
+                None => compiled,
+            };
         // A `&mut` of an iterator is stepped as the iterator its borrows reach, by its own record.
         let (compiled, stepped_ty, iterator) = match (&iterable.ty, iterator) {
             (
@@ -326,11 +325,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 OptionResultMethod::IterMut,
                 vec![
                     value,
-                    js.bool(
-                        parts
-                            .first()
-                            .is_some_and(|held| self.lends_place(held)),
-                    ),
+                    js.bool(parts.first().is_some_and(|held| self.lends_place(held))),
                 ],
             ),
             Type::Unit

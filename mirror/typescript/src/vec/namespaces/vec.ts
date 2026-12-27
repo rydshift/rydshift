@@ -59,6 +59,8 @@ export {
 	iter,
 	iterMut,
 	iterMutObjects,
+	iterAsSlice,
+	iterPlacesAsSlice,
 	iterMutIntoSlice,
 	intoIter,
 	splitAt,
@@ -192,6 +194,5 @@ export {
 	eqIgnoreAsciiCase,
 	escapeAscii,
 } from "../ascii.ts";
-export { remaining as iterAsSlice } from "../../iter/debug.ts";
 export { chunkBy, chunkByMut, cloneChunkBy } from "../chunk-by.ts";
 export { cloneUtf8Chunks, utf8Chunks } from "../../str/lossy.ts";

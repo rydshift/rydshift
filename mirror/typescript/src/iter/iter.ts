@@ -2,6 +2,7 @@ import type { Ordering } from "../cmp/cmp.ts";
 import { FORMATTED, LITERAL, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import type { Buffer } from "../vec/capacity.ts";
+import type { SliceMut } from "../vec/slice-mut.ts";
 import { stdAt, StdSite } from "../lang/std-site.ts";
 import {
 	BOX_IS_EMPTY_IS_EMPTY,
@@ -999,6 +1000,8 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   back: number;
   /** The buffer of the vector it gives up the elements of, where it is a `vec::IntoIter`. */
   buffer: Buffer | undefined = undefined;
+  /** The slice it walks, or what that vector gave up, which lies where it did: where what it has left lies. */
+  origin: readonly T[] | SliceMut<T> | undefined = undefined;
   /** Whether it is that vector's own `IntoIter`, not a clone of one. */
   direct = false;
   /** The buffer of the deque it gives up the elements of, which a deque collected from it keeps. */

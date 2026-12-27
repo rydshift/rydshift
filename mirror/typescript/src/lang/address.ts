@@ -89,6 +89,9 @@ export function reserved(storage: object, size: bigint): bigint {
 	return given;
 }
 
+/** Whether where any array's elements lie was read, which a program that reads no address never does. */
+let laid = false;
+
 /** Where the elements each array keeps lie, and the bytes they were given. */
 const elements = new WeakMap<object, { readonly address: bigint; readonly spanned: bigint }>();
 
@@ -100,6 +103,7 @@ const elements = new WeakMap<object, { readonly address: bigint; readonly spanne
 export function elementsAddress(array: object, size: bigint): bigint {
 	const known = elements.get(array);
 	if (known !== undefined && size <= known.spanned) return known.address;
+	laid = true;
 	const spanned = size > ADDRESS_STRIDE ? (size + ADDRESS_STRIDE - 1n) / ADDRESS_STRIDE * ADDRESS_STRIDE : ADDRESS_STRIDE;
 	const given = { address: nextAddress, spanned };
 	nextAddress += spanned;
@@ -112,7 +116,9 @@ export function elementsAddress(array: object, size: bigint): bigint {
  * them. Elements of no bytes lie at their alignment, wherever that side says.
  */
 export function elementsAt(array: object, at: bigint, spanned: bigint): void {
-	if (spanned > 0n) elements.set(array, { address: at, spanned });
+	if (spanned === 0n) return;
+	laid = true;
+	elements.set(array, { address: at, spanned });
 }
 
 /**
@@ -156,6 +162,7 @@ export function slicedArray<A extends object>(array: A): A {
  * it, or, those of an array made a slice, where that is.
  */
 export function layElements(array: readonly unknown[], size: bigint, align: bigint, lying: PlaceAddress | undefined): void {
+	laid = true;
 	const viewed = rowViews.get(array);
 	if (viewed !== undefined) {
 		// The elements a copy views lie where the row it was made of has them.
@@ -180,6 +187,20 @@ const rowViews = new WeakMap<readonly unknown[], { readonly array: readonly unkn
 export function viewRow(copy: readonly unknown[], array: readonly unknown[], start: number): void {
 	const viewed = rowViews.get(array);
 	rowViews.set(copy, viewed === undefined ? { array, start } : { array: viewed.array, start: viewed.start + start });
+}
+
+/** `taken` holds the elements `array` gave up, which lie where they did, as a vector's buffer does as it moves. */
+export function moveElements(array: readonly unknown[], taken: readonly unknown[]): void {
+	if (!laid) return;
+	const lying = elements.get(array);
+	const layout = layouts.get(array);
+	const viewed = rowViews.get(array);
+	if (lying !== undefined) elements.set(taken, lying);
+	if (layout !== undefined) layouts.set(taken, layout);
+	if (viewed !== undefined) rowViews.set(taken, viewed);
+	elements.delete(array);
+	layouts.delete(array);
+	rowViews.delete(array);
 }
 
 /** Whether the elements of `array` were laid out where they lie. */

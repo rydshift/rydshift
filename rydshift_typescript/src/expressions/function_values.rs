@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem};
+use rydshift_ir::item::Function;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
@@ -47,26 +48,39 @@ impl<'a> TsCodegen<'_, 'a> {
             parameters.push(call_site);
             parameters.push(self.caller_param());
         }
-        let values: Vec<_> = parameters
-            .iter()
-            .take(params.len())
-            .map(|parameter| self.js.ident(&parameter.name))
-            .chain(handed)
-            .collect();
-        let called = self.js.call_typed(
-            self.symbol(*symbol, span),
-            self.explicit_type_arguments(call, *symbol, params, output),
-            values,
-        );
-        let declared = self
-            .index
-            .function(*symbol)
-            .map(|callee| &callee.function.output);
-        let called = self.given_as_declared(called, declared, output);
-        self.js.arrow(
-            parameters,
-            Some(self.compile_type(output)),
-            vec![self.js.ret(Some(called))],
-        )
+        let callee = self.index.function(*symbol).map(|callee| callee.function);
+        let own = callee.map(Function::parameter_types).unwrap_or_default();
+        // What converts an argument is written where the value is called.
+        let mut given = None;
+        let mut body = self.collect(|| {
+            let mut values = Vec::new();
+            for (index, (parameter, ty)) in parameters.iter().zip(params.iter()).enumerate() {
+                let value = self.js.ident(&parameter.name);
+                values.push(match (callee, own.get(index)) {
+                    (Some(function), Some(own)) => {
+                        let types = (&**own, ty);
+                        self.taken_as_declared(value, function, types, &call.proofs, (span, index))
+                    }
+                    _ => value,
+                });
+            }
+            values.extend(handed);
+            let called = self.js.call_typed(
+                self.symbol(*symbol, span),
+                self.explicit_type_arguments(call, *symbol, params, output),
+                values,
+            );
+            let called = match callee {
+                Some(function) => {
+                    self.given_by_function(called, function, &call.proofs, output, span)
+                }
+                None => called,
+            };
+            let declared = callee.map(|function| &function.output);
+            given = Some(self.given_as_declared(called, declared, output));
+        });
+        body.push(self.js.ret(given));
+        self.js
+            .arrow(parameters, Some(self.compile_type(output)), body)
     }
 }

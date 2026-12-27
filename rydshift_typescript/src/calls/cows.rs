@@ -37,10 +37,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         Some(if function == LibraryFunction::CowIntoOwned {
             "intoOwned"
-        } else if parts
-            .get(1)
-            .is_some_and(|owned| self.lends_place(owned))
-        {
+        } else if parts.get(1).is_some_and(|owned| self.lends_place(owned)) {
             "toMutRef"
         } else {
             "toMut"

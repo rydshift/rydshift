@@ -37,6 +37,11 @@ describe("place addresses", () => {
 		expect(at(undefined, 4n)).toBeUndefined();
 	});
 
+	it("leaves a reference as it is where nothing says where it lies", () => {
+		const reference = fixed(3);
+		expect(placed(reference, undefined)).toBe(reference);
+	});
+
 	it("lays a variable that holds an object in the object, at the object's own address", () => {
 		const held = { across: 4, down: 5 };
 		const whole = objectPlace(held, 32n);

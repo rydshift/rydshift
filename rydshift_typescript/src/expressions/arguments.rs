@@ -1,8 +1,9 @@
 //! The arguments of a call of a function of the crate, as the function takes them.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -70,6 +71,25 @@ impl<'a> TsCodegen<'_, 'a> {
             _ => self.js.call(self.runtime(RuntimeValue::CellRef), [value]),
         }
     }
+    /// `value`, of `handed`, as `function` holds what it declares `declared`, handed it at `site`, the
+    /// span of the call, or of the value the function is made, and the argument's position: a
+    /// slice laid out where the function keeps its place, and a `Cow` as the function's own.
+    pub(super) fn taken_as_declared(
+        &self,
+        value: JsExpression<'a>,
+        function: &Function,
+        (declared, handed): (&Type, &Type),
+        proofs: &[Proof],
+        site: (SpanId, usize),
+    ) -> JsExpression<'a> {
+        let types = (declared, handed);
+        let value = self.laid_operand(value, types, site);
+        let kept = self.signature_ref(function, Slot::Parameter(site.1), declared);
+        let value = self.plain_cow(value, declared, handed, kept);
+        let value = self.handed_apart(value, function, types, kept, site);
+        let value = self.handed_kept_cow(value, function, types, kept, site);
+        self.witnessed_cow(value, types, (proofs, kept), site)
+    }
     /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
     /// runtime's, and a vector or an array borrowed mutably as a slice as a view of all of it.
     pub(super) fn function_argument(
@@ -105,27 +125,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     own,
                     &argument.ty,
                 );
-                let value = self.laid_operand(value, (own, &argument.ty), (span, index));
-                let kept = self.signature_ref(callee.function, Slot::Parameter(index), own);
-                let value = self.plain_cow(value, own, &argument.ty, kept);
-                let value = self.handed_apart(
+                let value = self.taken_as_declared(
                     value,
                     callee.function,
                     (&**own, &argument.ty),
-                    kept,
-                    (span, index),
-                );
-                let value = self.handed_kept_cow(
-                    value,
-                    callee.function,
-                    (&**own, &argument.ty),
-                    kept,
-                    (span, index),
-                );
-                let value = self.witnessed_cow(
-                    value,
-                    (&**own, &argument.ty),
-                    (&call.proofs, kept),
+                    &call.proofs,
                     (span, index),
                 );
                 self.lent_guard(value, own, argument, span)

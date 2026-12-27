@@ -4,6 +4,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Function, Item, Trait, TraitMethod};
 use rydshift_ir::places::{cow_borrowed, generic_cow};
 use rydshift_ir::std_item::StdType;
@@ -31,18 +32,13 @@ impl<'a> TsCodegen<'_, 'a> {
         match &call.item {
             CallItem::Function(symbol) => match self.index.function(*symbol) {
                 Some(callee) => {
-                    let declared = &callee.function.output;
-                    let kept = self.signature_ref(callee.function, Slot::Output, declared);
+                    let function = callee.function;
+                    let declared = &function.output;
+                    let kept = self.signature_ref(function, Slot::Output, declared);
                     let called = self.given_as_value(called, kept, (declared, output));
-                    let called = self.given_apart(called, (callee.function, kept), output, span);
-                    let called = self.given_kept_cow(called, callee.function, output);
-                    let called = self.given_witnessed_cow(
-                        called,
-                        (&callee.function.output, &call.proofs),
-                        output,
-                        span,
-                    );
-                    self.given_by_generic(called, Some(&callee.function.output), output, span)
+                    let called =
+                        self.given_by_function(called, function, &call.proofs, output, span);
+                    self.given_by_generic(called, Some(declared), output, span)
                 }
                 None => called,
             },
@@ -75,6 +71,23 @@ impl<'a> TsCodegen<'_, 'a> {
             // they are handed give, each held as this code holds it.
             CallItem::Std(_) | CallItem::Host(_) => called,
         }
+    }
+
+    /// `called`, what a call of `function` at `span` gives as `output`, with each `Cow` in it as this
+    /// code holds one.
+    pub(in crate::expressions) fn given_by_function(
+        &self,
+        called: JsExpression<'a>,
+        function: &Function,
+        proofs: &[Proof],
+        output: &Type,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let declared = &function.output;
+        let kept = self.signature_ref(function, Slot::Output, declared);
+        let called = self.given_apart(called, (function, kept), output, span);
+        let called = self.given_kept_cow(called, function, output);
+        self.given_witnessed_cow(called, (declared, proofs), output, span)
     }
 
     /// `called`, what a call gives as `output` of what its function declares `declared`, a reference to
@@ -118,7 +131,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .enumerate()
             .map(|(position, argument)| {
-                self.refuse_unkept_argument(method, position, argument);
+                self.refuse_unkept_argument(method, position, (&argument.ty, argument.span));
                 self.requirement_ref(method, Slot::Parameter(position), &argument.ty)
             })
             .collect();
@@ -126,33 +139,84 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some((_, declared)) = self.declared_method(method) else {
             return values;
         };
-        let method_generics = &declared.generics;
         values
             .into_iter()
             .zip(arguments)
             .enumerate()
             .map(
                 |(index, (value, argument))| match declared.params.get(index) {
-                    Some(declared) => {
-                        // An impl may name the type a parameter of its trait stands for, and
-                        // takes one of the method's own as the method declares it.
-                        let own = matches!(declared, Type::Reference { pointee, .. }
-                            if matches!(&**pointee, Type::Parameter(parameter)
-                                if method_generics
-                                    .params
-                                    .iter()
-                                    .any(|param| param.id == *parameter)));
-                        let value = if own {
-                            self.laid_operand(value, (declared, &argument.ty), (span, index))
-                        } else {
-                            value
-                        };
-                        self.lent_references(value, Some(declared), &argument.ty, span)
+                    Some(taken) => {
+                        let value = self.laid_method_operand(
+                            value,
+                            &declared.generics,
+                            (taken, &argument.ty),
+                            (span, index),
+                        );
+                        self.lent_references(value, Some(taken), &argument.ty, span)
                     }
                     None => value,
                 },
             )
             .collect()
+    }
+
+    /// `value`, of `handed`, laid out at `site` where a method of `generics` declares it `declared`, a
+    /// reference to one of its own type parameters: an impl takes that as the method declares it,
+    /// and may name the type a parameter of its trait stands for.
+    fn laid_method_operand(
+        &self,
+        value: JsExpression<'a>,
+        generics: &Generics,
+        (declared, handed): (&Type, &Type),
+        site: (SpanId, usize),
+    ) -> JsExpression<'a> {
+        let own = matches!(declared, Type::Reference { pointee, .. }
+            if matches!(&**pointee, Type::Parameter(parameter)
+                if generics.params.iter().any(|param| param.id == *parameter)));
+        if own {
+            self.laid_operand(value, (declared, handed), site)
+        } else {
+            value
+        }
+    }
+
+    /// `values`, each a parameter of `handed` of the function a trait's `method` is made at `span`,
+    /// as the record `proof` makes takes them, `proofs` those of the method's own bounds.
+    pub(in crate::expressions) fn method_value_arguments(
+        &self,
+        values: Vec<JsExpression<'a>>,
+        (proof, method, proofs): (&Proof, SymbolId, &[Proof]),
+        handed: &[&Type],
+        span: SpanId,
+    ) -> Vec<JsExpression<'a>> {
+        let Some((_, declared)) = self.declared_method(method) else {
+            return values;
+        };
+        let mut values: Vec<_> = values
+            .into_iter()
+            .zip(handed)
+            .enumerate()
+            .map(|(position, (value, handed))| {
+                self.refuse_unkept_argument(method, position, (handed, span));
+                let slot = Slot::Parameter(position);
+                // The value's caller hands the place of a reference its type keeps one of.
+                if self.addressed_reference(handed) && !self.requirement_ref(method, slot, handed) {
+                    return self.js.call(self.runtime(RuntimeValue::Deref), [value]);
+                }
+                match declared.params.get(position) {
+                    Some(taken) => self.laid_method_operand(
+                        value,
+                        &declared.generics,
+                        (taken, handed),
+                        (span, position),
+                    ),
+                    None => value,
+                }
+            })
+            .collect();
+        self.plain_selves(&mut values, (proof, method), handed, span);
+        self.witnessed_method_cows(&mut values, (method, handed), proofs, span);
+        values
     }
 
     /// The method `method` of a trait of the crate's, with the trait.
@@ -215,7 +279,7 @@ fn reaches_program(proof: &Proof) -> bool {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// Each of `values`, of `arguments` to `method` at the call at `span`, handed as `Self` to the
+    /// Each of `values`, of `arguments`' types to `method` at the call at `span`, handed as `Self` to the
     /// impl `proof` selects where that impl is generic over what a `Cow` borrows: a `Cow` whose
     /// borrow keeps where what it borrows lies as the `Cow` of the value, or as the impl's `Cow`
     /// where it keeps the place too. One handed as its `Ref` keeps its place.
@@ -223,7 +287,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         values: &mut [JsExpression<'a>],
         (proof, method): (&Proof, SymbolId),
-        arguments: &[&Expression],
+        arguments: &[&Type],
         span: SpanId,
     ) {
         let ProofSource::Local(symbol) = proof.source else {
@@ -236,7 +300,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return;
         };
         let own = &implementation.self_ty;
-        for (position, ((value, argument), declared)) in values
+        for (position, ((value, handed_ty), declared)) in values
             .iter_mut()
             .zip(arguments)
             .zip(&declared.params)
@@ -245,10 +309,10 @@ impl<'a> TsCodegen<'_, 'a> {
             let declared = declared.replaced(&|part| {
                 matches!(part, Type::Parameter(parameter) if parameter.is_self).then(|| own.clone())
             });
-            let kept = self.requirement_ref(method, Slot::Parameter(position), &argument.ty);
+            let kept = self.requirement_ref(method, Slot::Parameter(position), handed_ty);
             let handed = std::mem::replace(value, self.js.undefined());
-            let handed = self.plain_cow(handed, &declared, &argument.ty, kept);
-            *value = self.kept_self_cow(handed, &declared, &argument.ty, kept, (span, position));
+            let handed = self.plain_cow(handed, &declared, handed_ty, kept);
+            *value = self.kept_self_cow(handed, &declared, handed_ty, kept, (span, position));
         }
     }
 

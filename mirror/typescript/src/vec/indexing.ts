@@ -3,6 +3,7 @@ import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { indexRef, indexRefUnchecked } from "../lang/ref.ts";
+import { moveElements, viewRow } from "../lang/address.ts";
 import { hasElement } from "./element.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
@@ -224,7 +225,9 @@ export function contains<T>(
 
 /** A slice's `iter`, which the standard library reads by position wherever. */
 export function iter<T>(values: Slice<T>): ArrayIter<T> {
-  return of(arrayOf(values), undefined, "coercible");
+  const iterator = of(arrayOf(values), undefined, "coercible");
+  iterator.origin = values;
+  return iterator;
 }
 
 export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
@@ -240,7 +243,24 @@ export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
 export function iterMutObjects<T extends object>(
   values: T[] | SliceMut<T>,
 ): ArrayIter<T> {
-  return new SliceIterMut(arrayOf(values), values);
+  const iterator = new SliceIterMut(arrayOf(values), values);
+  iterator.origin = values;
+  return iterator;
+}
+
+/** `as_slice` of a slice's `Iter` or a vector's `IntoIter`: what it has not given, which lies where that has it. */
+export function iterAsSlice<T>(iterator: ArrayIter<T>): T[] {
+  const left = iterator.asSlice();
+  const origin = iterator.origin;
+  if (origin instanceof SliceMut) viewRow(left, origin.array, origin.start + iterator.front);
+  else if (origin !== undefined) viewRow(left, origin, iterator.front);
+  return left;
+}
+
+/** `slice::Iter::as_slice` of an iterator that lends the place of each element: what it has not given, a view of its slice. */
+export function iterPlacesAsSlice<T>(iterator: ArrayIter<Ref<T>>): Slice<T> {
+  // One no slice made, as `Default` makes, has nothing.
+  return iterator.len() === 0 && !(iterator instanceof SliceIterMut) ? [] : iterMutIntoSlice(iterator);
 }
 
 /** `slice::IterMut::into_slice`: what the iterator has not given, lent as its slice was. */
@@ -258,7 +278,9 @@ export function intoIter<T>(
 ): ArrayIter<T> {
   const buffer = bufferOf(values);
   const moved = values.splice(0);
+  moveElements(values, moved);
   const iterator = of(moved, dropValue, reading);
+  iterator.origin = moved;
   iterator.buffer = buffer;
   iterator.direct = true;
   return iterator;

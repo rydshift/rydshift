@@ -6,7 +6,6 @@
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::body::ElementLayout;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Function, Item};
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -312,13 +311,13 @@ impl<'a> TsCodegen<'_, 'a> {
         value
     }
 
-    /// Each of `values`, of `arguments` to the method `method` of a trait of the crate's at the
+    /// Each of `values`, of `arguments`' types to the method `method` of a trait of the crate's at the
     /// call at `span`, that is a value of one of the method's own type parameters, `witnessed_cow`
     /// by `proofs`, the proofs of the method's own bounds.
     pub(in crate::expressions) fn witnessed_method_cows(
         &self,
         values: &mut [JsExpression<'a>],
-        (method, arguments): (SymbolId, &[&Expression]),
+        (method, arguments): (SymbolId, &[&Type]),
         proofs: &[Proof],
         span: SpanId,
     ) {
@@ -334,14 +333,9 @@ impl<'a> TsCodegen<'_, 'a> {
             if !own_value(&declared.generics, own) {
                 continue;
             }
-            let kept = self.requirement_ref(method, Slot::Parameter(position), &argument.ty);
+            let kept = self.requirement_ref(method, Slot::Parameter(position), argument);
             let handed = std::mem::replace(value, self.js.undefined());
-            *value = self.witnessed_cow(
-                handed,
-                (own, &argument.ty),
-                (proofs, kept),
-                (span, position),
-            );
+            *value = self.witnessed_cow(handed, (own, argument), (proofs, kept), (span, position));
         }
     }
 

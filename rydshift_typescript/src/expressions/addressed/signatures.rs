@@ -6,7 +6,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::{Function, Item, Trait, TraitMethod};
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
@@ -82,7 +82,7 @@ impl<'ir> TsCodegen<'ir, '_> {
         )
     }
 
-    /// Refuses `argument`, handed at `position` of the trait's method `method`, where the trait
+    /// Refuses a value of `handed` at `span`, handed at `position` of the trait's method `method`, where the trait
     /// declares a shared reference to a type parameter there whose address the crate reads and
     /// the argument's type is held by value but not addressed: generic code reads the address of
     /// what it is handed, which addressing that type places.
@@ -90,7 +90,7 @@ impl<'ir> TsCodegen<'ir, '_> {
         &self,
         method: SymbolId,
         position: usize,
-        argument: &rydshift_ir::expression::Expression,
+        (handed, span): (&Type, SpanId),
     ) {
         let declared = self
             .declared_method(method)
@@ -100,7 +100,7 @@ impl<'ir> TsCodegen<'ir, '_> {
         let Some((trait_item, declared)) = declared else {
             return;
         };
-        self.refuse_apart(trait_item, declared, &argument.ty, argument.span);
+        self.refuse_apart(trait_item, declared, handed, span);
         let Type::Reference {
             mutable: false,
             pointee: declared,
@@ -111,13 +111,13 @@ impl<'ir> TsCodegen<'ir, '_> {
         if !names_parameter(declared) || !self.addressed.own().holds(declared) {
             return;
         }
-        self.refuse_unaddressed(&argument.ty, declared, argument.span);
+        self.refuse_unaddressed(handed, declared, span);
     }
 
     /// Refuses the shared reference type `ty` at `span` where what it points at is held by value
     /// but not addressed, and has no place of its own as a slice, text or a trait object does.
     /// `declared` is what the trait declares there, whose place every impl takes, whatever reads it.
-    fn refuse_unaddressed(&self, ty: &Type, declared: &Type, span: rydshift_ir::symbol::SpanId) {
+    fn refuse_unaddressed(&self, ty: &Type, declared: &Type, span: SpanId) {
         let Type::Reference {
             mutable: false,
             pointee,

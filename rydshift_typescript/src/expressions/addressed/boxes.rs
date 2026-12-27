@@ -225,10 +225,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if self.celled_box_type(boxed) {
             return self.cell_borrowed(value, boxed);
         }
-        if held
-            .first()
-            .is_some_and(|held| self.lends_place(held))
-        {
+        if held.first().is_some_and(|held| self.lends_place(held)) {
             return self.js.call(self.runtime(RuntimeValue::CellRef), [value]);
         }
         value

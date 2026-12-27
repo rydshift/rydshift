@@ -59,12 +59,13 @@ impl<'a> TsCodegen<'_, 'a> {
             parameters.push(call_site);
             parameters.push(self.caller_param());
         }
-        let mut arguments: Vec<_> = parameters
+        let handed: Vec<&Type> = params.iter().collect();
+        let taken = parameters
             .iter()
             .take(params.len())
             .map(|parameter| self.js.ident(&parameter.name))
             .collect();
-        arguments.extend(self.method_generic_arguments(
+        let generics = self.method_generic_arguments(
             proof.trait_ref.trait_id,
             method,
             OwnArguments {
@@ -77,16 +78,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 call: None,
             },
             span,
-        ));
-        let value = self.js.call(self.js.member(record, &member), arguments);
+        );
         let declared = self
             .declared_method(method)
             .map(|(_, declared)| &declared.output);
-        let value = self.given_as_declared(value, declared, output);
-        self.js.arrow(
-            parameters,
-            Some(self.compile_type(output)),
-            vec![self.js.ret(Some(value))],
-        )
+        // What converts an argument is written where the value is called.
+        let mut given = None;
+        let mut body = self.collect(|| {
+            let called = (proof, method, own.proofs.as_slice());
+            let mut arguments = self.method_value_arguments(taken, called, &handed, span);
+            arguments.extend(generics);
+            let value = self.js.call(self.js.member(record, &member), arguments);
+            let value = self.given_method_cow(value, (method, &own.proofs), output, span);
+            given = Some(self.given_as_declared(value, declared, output));
+        });
+        body.push(self.js.ret(given));
+        self.js
+            .arrow(parameters, Some(self.compile_type(output)), body)
     }
 }

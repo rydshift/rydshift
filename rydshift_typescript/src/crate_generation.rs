@@ -104,7 +104,8 @@ fn celled(addressed: CrateAddresses, boxes: &BoxedAlike, index: &CrateIndex<'_>)
         let boxed = Type::Std(StdType::Box, vec![held.clone()].into());
         own.cells_box(held) || own.holds(&boxed) || boxes.exposes(held)
     };
-    let by_value = |held: &Type| match held {
+    let by_value = |held: &Type| {
+        match held {
         // A linked crate that holds a box of its parameter as a cell does so at any type.
         Type::Parameter(_) | Type::Projection { .. } => own.cells_box(held),
         Type::Unit | Type::Str | Type::Slice(_) | Type::TraitObject(_) => false,
@@ -126,12 +127,17 @@ fn celled(addressed: CrateAddresses, boxes: &BoxedAlike, index: &CrateIndex<'_>)
                     |pointer| matches!(pointer, Type::Std(_, parts) if parts.first().is_some_and(|part| own.cells_box(part))),
                 )
         }
+    }
     };
     let cells = boxes.held_as(asked, by_value);
     let grows = cells.iter().any(|held| !own.set().cells_box(held));
     let grown = addressed.with_cells(cells);
     // A box of a box that is a cell holds it by value, so it may be one in turn.
-    if grows { celled(grown, boxes, index) } else { grown }
+    if grows {
+        celled(grown, boxes, index)
+    } else {
+        grown
+    }
 }
 
 /// The file of each module of the crate that holds an item generated.

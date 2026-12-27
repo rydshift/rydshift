@@ -25,7 +25,11 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// Where what `reference`, an addressed reference to `pointee`, refers to lies: an object generic
     /// code is handed lies in itself, and has no place of its own.
-    pub(crate) fn held_place(&self, reference: JsExpression<'a>, pointee: &Type) -> JsExpression<'a> {
+    pub(crate) fn held_place(
+        &self,
+        reference: JsExpression<'a>,
+        pointee: &Type,
+    ) -> JsExpression<'a> {
         let place = if self.of_either_form(pointee) {
             "genericPlace"
         } else {
