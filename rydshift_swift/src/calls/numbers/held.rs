@@ -66,6 +66,14 @@ impl Lowering<'_, '_> {
             {
                 return Some(made(text));
             }
+            // A vector boxed gives up its buffer.
+            if *std_type == StdType::Box
+                && let (Some(Type::Slice(element)), Type::Std(StdType::Vec, elements)) =
+                    (held, source)
+                && elements.first() == Some(element.as_ref())
+            {
+                return Some(Some(value.member("boxedSlice")));
+            }
             if let Some(Type::Slice(element)) = held
                 && let Some(elements) = owned_elements(value.clone(), source, element)
             {
@@ -84,7 +92,7 @@ impl Lowering<'_, '_> {
                 && let Some(Type::Slice(element)) = boxed.first()
                 && held == Some(element.as_ref())
             {
-                return Some(self.vector_of(value.member("value"), target, layouts, span));
+                return Some(self.vector_of(("boxed", value), target, layouts, span));
             }
             // The bytes of text, which a string gives up and a `str` is copied of.
             if held == Some(&Type::Int(IntType::U8))
@@ -96,7 +104,9 @@ impl Lowering<'_, '_> {
                 && let Some(text) = held_text(value.clone(), source)
                 && matches!(source, Type::Reference { .. })
             {
-                return Some(self.vector_of(text.member("bytes"), target, layouts, span));
+                let bytes = SwiftExpression::TypeName(SwiftType::named("Swift", &["Array"]))
+                    .call(vec![text.member("bytes")]);
+                return Some(self.vector_of(("elements", bytes), target, layouts, span));
             }
         }
         // The text boxed text holds, and where the crate reads where text lies, the box's buffer.
@@ -119,10 +129,11 @@ impl Lowering<'_, '_> {
         None
     }
 
-    /// The vector of `target` made of `elements`, which grows by the layout `layouts` hands on.
+    /// The vector of `target` made of `held`, handed by its label: an array of its elements, or the
+    /// box whose buffer it takes. It grows by the layout `layouts` hands on.
     fn vector_of(
         &self,
-        elements: SwiftExpression,
+        (label, held): (&str, SwiftExpression),
         target: &Type,
         layouts: Option<LayoutSite>,
         span: SpanId,
@@ -131,9 +142,8 @@ impl Lowering<'_, '_> {
         let growth = self.vec_growth(layouts, span)?;
         Some(SwiftExpression::TypeName(ty).call_with(vec![
             Argument {
-                label: Some("elements".to_owned()),
-                value: SwiftExpression::TypeName(SwiftType::named("Swift", &["Array"]))
-                    .call(vec![elements]),
+                label: Some(label.to_owned()),
+                value: held,
             },
             Argument {
                 label: Some("growth".to_owned()),

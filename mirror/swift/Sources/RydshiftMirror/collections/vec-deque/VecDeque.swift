@@ -21,7 +21,8 @@ public final class VecDeque<Held> {
     /// as a change of it ends.
     @usableFromInline var viewers: Viewers? = nil
     /// Where its ring lies, once the program reads where (`ElementPlaces.swift`).
-    lazy var elementsLying = ElementLying()
+    var elementsLying: ElementLying { lyingShared }
+    var heldLying: ElementLying? = nil
 
     init(
         ring: [Held?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap,
@@ -89,6 +90,7 @@ public final class VecDeque<Held> {
         }
         let crossed = VecDeque<Crossed>(ring: ring, head: head, count: count, growth: growth, cap: cap)
         crossed.zeroHead = zeroHead
+        crossed.heldLying = elementsLying
         return crossed
     }
 
@@ -107,7 +109,7 @@ public final class VecDeque<Held> {
             if elements.direct, let buffer = elements.buffer {
                 let head = elements.front
                 elements.front = elements.back
-                return VecDeque(elements: held, head: head, growth: buffer.growth, cap: buffer.cap)
+                return VecDeque(elements: held, head: head, growth: buffer.growth, cap: buffer.cap).lying(in: buffer.lying)
             }
             if let buffer = elements.dequeBuffer {
                 let consumed = elements.front
@@ -119,16 +121,16 @@ public final class VecDeque<Held> {
                 }
                 let size = deque.ring.count
                 let head = size == 0 ? 0 : (Swift.Int(elements.dequeHead) + consumed) % size
-                return VecDeque(elements: held, head: head, growth: buffer.growth, cap: buffer.cap)
+                return VecDeque(elements: held, head: head, growth: buffer.growth, cap: buffer.cap).lying(in: buffer.lying)
             }
         }
         let vector = try items.collectVec(growth)
-        return VecDeque(elements: vector.elements, head: 0, growth: vector.growth, cap: vector.cap)
+        return VecDeque(elements: vector.elements, head: 0, growth: vector.growth, cap: vector.cap).lying(in: vector.knownLying)
     }
 
     /// `Vec::from` of the deque: its elements, made contiguous, in its buffer.
     public func intoVec() -> Vec<Held> {
-        let vector = Vec(elements: elements, growth: growth, cap: cap)
+        let vector = Vec(elements: elements, growth: growth, cap: cap).lying(in: knownLying)
         forget()
         return vector
     }
@@ -441,7 +443,7 @@ public final class VecDeque<Held> {
     /// a deque collected from it keeps.
     public func intoIter() -> Elements<Held> {
         let iterator = Elements(elements, .sequential)
-        iterator.dequeBuffer = VecBuffer(growth: growth, cap: cap)
+        iterator.dequeBuffer = VecBuffer(growth: growth, cap: cap, lying: knownLying)
         iterator.dequeHead = zeroSized ? zeroHead : Swift.UInt(head)
         return iterator
     }
@@ -469,6 +471,8 @@ public final class VecDeque<Held> {
     public func replace(with other: VecDeque<Held>) -> VecDeque<Held> {
         let old = VecDeque(ring: ring, head: head, count: count, growth: growth, cap: cap)
         old.zeroHead = zeroHead
+        old.heldLying = knownLying
+        knownLying = other.knownLying
         ring = other.ring
         head = other.head
         zeroHead = other.zeroHead

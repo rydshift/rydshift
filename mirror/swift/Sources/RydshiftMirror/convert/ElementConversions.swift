@@ -41,7 +41,9 @@ public enum VecOfElements<Read: ElementsRead, Items: TableItemsKind>: FromWitnes
     public typealias Source = Read.Value
 
     public static func from(_ value: Read.Value) throws(Panic) -> Vec<Read.Element> {
-        Vec(elements: Swift.Array(Read.elements(value)), growth: VecGrowth(Items.self))
+        let vector = Vec(elements: Swift.Array(Read.elements(value)), growth: VecGrowth(Items.self))
+        if let boxed = value as? HousedBox { vector.takeBuffer(of: boxed) }
+        return vector
     }
 }
 
@@ -51,7 +53,8 @@ public enum BoxOfElements<Read: ElementsRead>: FromWitness {
     public typealias Source = Read.Value
 
     public static func from(_ value: Read.Value) throws(Panic) -> Box<ArraySlice<Read.Element>> {
-        Box(Read.elements(value))
+        let boxed = Box(Read.elements(value))
+        return (value as? LyingElements).map(boxed.lying(in:)) ?? boxed
     }
 }
 

@@ -384,11 +384,7 @@ impl Lowering<'_, '_> {
             ),
         };
         let wrap = |value: SwiftExpression| match converted {
-            Converted::Slice(_) => {
-                SwiftExpression::TypeName(made.clone()).call(vec![SwiftExpression::Whole(
-                    Box::new(value.member("elements")),
-                )])
-            }
+            Converted::Slice(_) => value.member("boxedSlice"),
             Converted::OwnedText | Converted::OwnedSlice(_) => {
                 SwiftExpression::TypeName(made.clone())
                     .member("Owned")

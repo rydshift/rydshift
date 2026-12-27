@@ -13,6 +13,8 @@ public final class Box<Subject> {
     /// Where it lies where no storage of the runtime's stands for it: at the alignment of a
     /// zero-sized value, as Rust's box of one does, or where an island has what it moved.
     public var dangling: Swift.UInt? = nil
+    /// Where it lies once it took another box's place, or gave its own (`swap`, `replace`).
+    var home: BoxHome? = nil
 
     @inlinable public var value: Subject {
         _read { yield storedValue }
@@ -52,7 +54,9 @@ public final class Box<Subject> {
     /// by `each`; a view of another's place crossed back is that box.
     public func crossed<Other>(_ each: (Subject) -> Other) -> Box<Other> {
         if let source = placing?.source as? Box<Other> { return source }
-        return Box<Other>(each(storedValue))
+        let crossed = Box<Other>(each(storedValue))
+        crossed.takePlace(of: owner)
+        return crossed
     }
 
     /// The box as the other side of a call holds it, where both reach it as one place: a view
@@ -74,18 +78,67 @@ public final class Box<Subject> {
     }
 
     /// `mem::replace` of the box a `&mut` is, and an assignment through one: it holds
-    /// `other`'s value, and what it held is a box of its own.
+    /// `other`'s value, and what it held is a box of its own, each lying where the value did.
     public func replace(with other: Box<Subject>) -> Box<Subject> {
         let old = Box(value)
+        old.takePlace(of: owner)
+        owner.takePlace(of: other.owner)
         value = other.value
         return old
     }
 
     /// `mem::swap` of two boxes.
     public func swap(with other: Box<Subject>) {
-        if self === other { return }
+        let (own, others) = (owner, other.owner)
+        if own === others { return }
+        let place = (own.kept, own.dangling)
+        own.takePlace(of: others)
+        (others.home, others.dangling) = place
         Swift.swap(&value, &other.value)
     }
+}
+
+/// The address of a box whose value another box took, or of a buffer one did, which no other object
+/// is given while this is kept: an object's memory outlives it for as long as it is referred to
+/// unowned, and a buffer's storage is kept.
+final class BoxHome {
+    private unowned let box: AnyObject
+    private let storage: AnyObject?
+    let address: Swift.UInt
+
+    init(_ box: AnyObject) {
+        self.box = box
+        storage = nil
+        address = RawPointers.objectAddress(box)
+    }
+
+    init(_ buffer: PlaceAddress) {
+        box = buffer.storage
+        storage = buffer.storage
+        address = buffer.address
+    }
+}
+
+/// A box of any type, by where it lies.
+protocol HousedBox: AnyObject {
+    var home: BoxHome? { get set }
+    var dangling: Swift.UInt? { get set }
+    var owner: HousedBox { get }
+}
+
+extension HousedBox {
+    /// Where it lies, for another box to keep.
+    var kept: BoxHome { home ?? BoxHome(self) }
+
+    /// Lies where `other` does from here on.
+    func takePlace(of other: HousedBox) {
+        (home, dangling) = (other.kept, other.dangling)
+    }
+}
+
+extension Box: HousedBox {
+    /// The box whose place this one is: another's where it is a view of that (`placed`).
+    var owner: HousedBox { (placing?.source as? HousedBox)?.owner ?? self }
 }
 
 // Each impl of the standard library's for a box is its value's, as Rust's forward to it.

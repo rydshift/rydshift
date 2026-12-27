@@ -32,3 +32,48 @@ extension Comparisons {
         #expect(try Box<Int32>.PartialEq<Primitive<Int32>>.ne(Box(1), Box(2)))
     }
 }
+
+@Test(.stdLocations) func boxesThatChangePlacesTakeWhereTheyLieWithThem() {
+    let near = Box<UInt32>(1)
+    let far = Box<UInt32>(2)
+    let (nearAt, farAt) = (near.lying.address, far.lying.address)
+    near.swap(with: far)
+    #expect((near.value, far.value) == (2, 1))
+    #expect((near.lying.address, far.lying.address) == (farAt, nearAt))
+    near.swap(with: near)
+    #expect(near.lying.address == farAt)
+    near.swap(with: far)
+    #expect((near.lying.address, far.lying.address) == (nearAt, farAt))
+}
+
+@Test(.stdLocations) func aBoxPutInAnothersPlaceLiesWhereItDid() {
+    let held = Box<UInt32>(1)
+    let heldAt = held.lying.address
+    var given: Box<UInt32>? = Box<UInt32>(2)
+    let givenAt = given?.lying.address
+    let old = held.replace(with: given ?? held)
+    given = nil
+    #expect((held.value, old.value) == (2, 1))
+    #expect((held.lying.address, old.lying.address) == (givenAt, heldAt))
+    // The address of a box that is gone is given to no other while one lies there.
+    let others = (0 ..< 64).map { Box<UInt32>($0) }
+    #expect(!others.contains { $0.lying.address == givenAt })
+}
+
+@Test(.stdLocations) func aViewOfABoxMovesTheBoxItIsOf() {
+    let source = Box<UInt32>(1)
+    let view = source.placed({ Int($0) }, { UInt32($0) })
+    let other = Box<Int>(5)
+    let otherAt = other.lying.address
+    _ = view.replace(with: other)
+    #expect((source.value, view.value) == (5, 5))
+    #expect((source.lying.address, view.lying.address) == (otherAt, otherAt))
+}
+
+@Test(.stdLocations) func aPlaceOfASwappedBoxIsStillTheBoxs() {
+    let near = Box<UInt32>(1)
+    let far = Box<UInt32>(2)
+    near.swap(with: far)
+    #expect(near.lying.storage === near)
+    #expect(near.lying.at(4).address == near.lying.address + 4)
+}

@@ -148,9 +148,11 @@ extension Box {
     /// Where the value lies: an object of the runtime's where it is, a trait object where what it
     /// was made of does, and any other in the box.
     var lying: PlaceAddress {
-        if let dangling { return PlaceAddress(self, dangling: dangling) }
+        let owner = self.owner
+        if let dangling = owner.dangling { return PlaceAddress(owner, dangling: dangling) }
         let held = value
         if Subject.self is AnyClass { return PlaceAddress(held as AnyObject) }
-        return RawPointers.placeAddress(ofObject: held) ?? PlaceAddress(placing?.source ?? self)
+        if let object = RawPointers.placeAddress(ofObject: held) { return object }
+        return PlaceAddress(owner, dangling: owner.home?.address)
     }
 }
