@@ -107,3 +107,9 @@ private struct OtherLent: DynamicLayout {
     #expect(lying?.address != RawPointers.placeAddress(ofBox: other)?.address)
     #expect(RawPointers.at(lying, 4)?.address == boxed.lying.address + 4)
 }
+
+@Test(.stdLocations) func aBoxOfAFunctionGenericCodeMadeLiesAtItsAlignmentWhereItIsZeroSized() {
+    let held = RydshiftMirror.Owning<Int32>({ () -> Int32 in 1 }, drop: nil)
+    #expect(RawPointers.dangling(held, layout: RustLayout(size: 8, align: 8)).dangling == nil)
+    #expect(RawPointers.dangling(held, layout: RustLayout(size: 0, align: 4)).dangling == 4)
+}

@@ -17,13 +17,8 @@ public final class Vec<Held> {
     var spare: AnyObject? = nil
     /// Where its elements lie, once the program reads where (`ElementPlaces.swift`).
     var elementsLying: ElementLying {
-        get {
-            if let heldLying { return heldLying }
-            let made = ElementLying()
-            heldLying = made
-            return made
-        }
-        set { heldLying = newValue }
+        get { lyingShared }
+        set { knownLying = newValue }
     }
     var heldLying: ElementLying? = nil
 
@@ -89,13 +84,17 @@ public final class Vec<Held> {
     /// A view of another's place crossed back is that vector, which holds each of its changes.
     public func crossed<Crossed, Failure: Swift.Error>(_ each: (Held) throws(Failure) -> Crossed) throws(Failure) -> Vec<Crossed> {
         if let source = placing?.source as? Vec<Crossed> { return source }
-        return Vec<Crossed>(elements: try storedElements.map(each), growth: storedGrowth, cap: storedCap)
+        let crossed = Vec<Crossed>(elements: try storedElements.map(each), growth: storedGrowth, cap: storedCap)
+        crossed.heldLying = elementsLying
+        return crossed
     }
 
     /// `mem::replace` of the vector a `&mut` is, and an assignment through one: it holds
-    /// `other`'s elements, and what it held is a vector of its own.
+    /// `other`'s elements, and what it held is a vector of its own, each in the buffer they lie in.
     public func replace(with other: Vec<Held>) -> Vec<Held> {
         let old = Vec(elements: elements, growth: growth, cap: cap)
+        (old.heldLying, old.spare) = (knownLying, spare)
+        (knownLying, spare) = (other.knownLying, other.spare)
         elements = other.elements
         growth = other.growth
         cap = other.cap
@@ -105,6 +104,8 @@ public final class Vec<Held> {
     /// `mem::swap` of two vectors.
     public func swap(with other: Vec<Held>) {
         if self === other { return }
+        (knownLying, other.knownLying) = (other.knownLying, knownLying)
+        (spare, other.spare) = (other.spare, spare)
         Swift.swap(&elements, &other.elements)
         Swift.swap(&growth, &other.growth)
         Swift.swap(&cap, &other.cap)

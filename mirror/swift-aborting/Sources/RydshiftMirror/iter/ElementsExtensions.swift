@@ -35,7 +35,7 @@ extension Elements {
         let kept = Swift.Array(elements[front..<back])
         front = back
         guard let cap = buffer.cap, advanced, Swift.UInt(kept.count) < cap / 2 else {
-            return Vec(elements: kept, growth: growth, cap: buffer.cap)
+            return Vec(elements: kept, growth: growth, cap: buffer.cap).lying(in: buffer.lying)
         }
         let vector = Vec<Item>(growth: growth)
         vector.reserve(Swift.UInt(kept.count))

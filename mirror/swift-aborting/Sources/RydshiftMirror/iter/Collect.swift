@@ -131,7 +131,7 @@ extension Iter {
         // the whole chain is `TrustedRandomAccessNoCoerce`, as many as its hint's lower bound, and
         // otherwise by a `try_fold`.
         if let buffer = inPlace, let cap = Vec<Item>.inPlaceCap(buffer, growth) {
-            let vector = Vec<Item>(elements: [], growth: growth, cap: cap)
+            let vector = Vec<Item>(elements: [], growth: growth, cap: cap).lying(in: buffer.lying)
             gathering(vector) { () in
                 if access >= .positional {
                     let (length, _) = sizeHint()

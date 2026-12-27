@@ -169,7 +169,7 @@ extension Vec {
     /// `collect` of it may reuse.
     public func intoIter(_ reading: Access) -> Elements<Held> {
         let iterator = Elements(elements, reading)
-        iterator.buffer = VecBuffer(growth: growth, cap: cap, lying: heldLying)
+        iterator.buffer = VecBuffer(growth: growth, cap: cap, lying: knownLying)
         return iterator
     }
 

@@ -361,7 +361,7 @@ extension BinaryHeap {
     /// though it is not the vector's own `IntoIter`.
     public func intoIter() -> Elements<Held> {
         let iterator = Elements(values, .sequential)
-        iterator.buffer = VecBuffer(growth: data.growth, cap: data.cap)
+        iterator.buffer = VecBuffer(growth: data.growth, cap: data.cap, lying: data.knownLying)
         iterator.direct = false
         values.removeAll()
         return iterator
